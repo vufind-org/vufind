@@ -47,6 +47,6 @@ trait SolrPortTrait
      */
     protected function getSolrPort(): int
     {
-        return (int)(getenv('SOLR_PORT') ?? '8983');
+        return (int)($_SERVER['SOLR_PORT'] ?? $_ENV['SOLR_PORT'] ?? getenv('SOLR_PORT') ?? '8983');
     }
 }

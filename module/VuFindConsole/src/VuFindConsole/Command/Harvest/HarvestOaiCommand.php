@@ -82,7 +82,7 @@ class HarvestOaiCommand extends \VuFindHarvest\OaiPmh\HarvesterCommand
      */
     protected function checkLocalSetting(OutputInterface $output)
     {
-        if (!getenv('VUFIND_LOCAL_DIR')) {
+        if (!($_SERVER['VUFIND_LOCAL_DIR'] ?? $_ENV['VUFIND_LOCAL_DIR'] ?? getenv('VUFIND_LOCAL_DIR'))) {
             $output->writeln(
                 'WARNING: The VUFIND_LOCAL_DIR environment variable is not set.'
             );

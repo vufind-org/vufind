@@ -27,7 +27,10 @@ if (APPLICATION_ENV === 'development' || APPLICATION_ENV === 'testing') {
     }
     $modules[] = 'VuFindDevTools';
 }
-if ($localModules = getenv('VUFIND_LOCAL_MODULES')) {
+$localModules = $_SERVER['VUFIND_LOCAL_MODULES']
+    ?? $_ENV['VUFIND_LOCAL_MODULES']
+    ?? getenv('VUFIND_LOCAL_MODULES');
+if ($localModules) {
     $localModules = array_map('trim', explode(',', $localModules));
     foreach ($localModules as $current) {
         if (!empty($current)) {
@@ -38,8 +41,14 @@ if ($localModules = getenv('VUFIND_LOCAL_MODULES')) {
 
 // Set up cache directory (be sure to keep separate cache for CLI vs. web and
 // to account for potentially variant environment settings):
-$baseDir = getenv('VUFIND_LOCAL_DIR') ?: APPLICATION_PATH . '/data';
-$cacheDir = getenv('VUFIND_CACHE_DIR') ?: $baseDir . '/cache';
+$baseDir = $_SERVER['VUFIND_LOCAL_DIR']
+    ?? $_ENV['VUFIND_LOCAL_DIR']
+    ?? getenv('VUFIND_LOCAL_DIR')
+    ?: APPLICATION_PATH . '/data';
+$cacheDir = $_SERVER['VUFIND_CACHE_DIR']
+    ?? $_ENV['VUFIND_CACHE_DIR']
+    ?? getenv('VUFIND_CACHE_DIR')
+    ?: $baseDir . '/cache';
 if (!is_dir($cacheDir)) {
     mkdir($cacheDir);
 }

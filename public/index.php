@@ -1,7 +1,9 @@
 <?php
 
 // If the profiler is enabled, set it up now:
-$vufindProfiler = getenv('VUFIND_PROFILER_XHPROF');
+$vufindProfiler = $_SERVER['VUFIND_PROFILER_XHPROF']
+    ?? $_ENV['VUFIND_PROFILER_XHPROF']
+    ?? getenv('VUFIND_PROFILER_XHPROF');
 if (!empty($vufindProfiler)) {
     include __DIR__ . '/../module/VuFind/functions/profiler.php';
     enableVuFindProfiling($vufindProfiler);
@@ -14,7 +16,7 @@ if (PHP_SAPI === 'cli') {
         ->get(\VuFindConsole\ConsoleRunner::class)->run();
 } else {
     // Setup remote code coverage if enabled:
-    if (getenv('VUFIND_CODE_COVERAGE')) {
+    if ($_SERVER['VUFIND_CODE_COVERAGE'] ?? $_ENV['VUFIND_CODE_COVERAGE'] ?? getenv('VUFIND_CODE_COVERAGE')) {
         $modules = $app->getServiceManager()
             ->get(\Laminas\ModuleManager\ModuleManager::class)->getModules();
         include __DIR__ . '/../module/VuFind/functions/codecoverage.php';
