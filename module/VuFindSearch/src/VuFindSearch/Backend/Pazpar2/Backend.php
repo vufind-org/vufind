@@ -167,7 +167,7 @@ class Backend extends AbstractBackend
         $hits = $response->hit ?? [];
         $collection = $this->createRecordCollection(
             $hits,
-            (int)$response['merged'],
+            (int)$response->merged,
             $offset
         );
         $this->injectSourceIdentifier($collection);
