@@ -15,7 +15,15 @@ $config = [
     ],
     'vufind' => [
         'plugin_managers' => [
-            'command' => [ /* see VuFindConsole\Command\PluginManager for defaults */ ],
+            'command' => [
+                /* see VuFindConsole\Command\PluginManager for defaults */
+                'abstract_factories' => [
+                    \VuFindConsole\Command\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+            ],
         ],
     ],
 ];

@@ -31,8 +31,6 @@ declare(strict_types=1);
 
 namespace VuFind\OnlinePayment\Handler;
 
-use VuFind\ServiceManager\AbstractPluginFactory;
-
 /**
  * Online payment handler plugin manager.
  *
@@ -54,23 +52,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
         'stripe' => Stripe::class,
         'test' => Test::class,
     ];
-
-    /**
-     * Constructor.
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param mixed $configOrContainerInstance Configuration or container instance
-     * @param array $v3config                  If $configOrContainerInstance is a
-     * container, this value will be passed to the parent constructor.
-     */
-    public function __construct(
-        $configOrContainerInstance = null,
-        array $v3config = []
-    ) {
-        parent::__construct($configOrContainerInstance, $v3config);
-        $this->addAbstractFactory(AbstractPluginFactory::class);
-    }
 
     /**
      * Return the name of the base class or interface that plug-ins must conform
