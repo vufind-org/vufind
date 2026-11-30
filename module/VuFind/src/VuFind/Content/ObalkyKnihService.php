@@ -29,8 +29,6 @@
 
 namespace VuFind\Content;
 
-use PHPMD\Attribute\SuppressWarnings;
-use PHPMD\Rule\UnusedLocalVariable;
 use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;

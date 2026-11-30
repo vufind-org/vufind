@@ -37,8 +37,6 @@ use Laminas\Router\RouteMatch;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use Laminas\Uri\Http;
 use Laminas\View\Model\ViewModel;
-use PHPMD\Attribute\SuppressWarnings;
-use PHPMD\Rule\Design\NumberOfChildren;
 use VuFind\Action\ActionDispatchListener;
 use VuFind\Auth\UserSessionPersistenceInterface;
 use VuFind\Captcha\Service\CaptchaService;

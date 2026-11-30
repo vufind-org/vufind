@@ -32,8 +32,6 @@
 
 namespace VuFind\RecordDriver;
 
-use PHPMD\Attribute\SuppressWarnings;
-use PHPMD\Rule\ExcessivePublicCount;
 use VuFind\ServiceManager\Factory\DefaultFactory;
 use VuFindSearch\Command\SearchCommand;
 
