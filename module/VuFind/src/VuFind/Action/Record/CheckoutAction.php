@@ -36,10 +36,11 @@ use Psr\Http\Message\ServerRequestInterface;
 use VuFind\ActionHelper\CheckoutHelper;
 use VuFind\ActionHelper\FlashMessagesHelper;
 use VuFind\ActionHelper\LoginHelper;
-use VuFind\Auth\Manager as AuthManager;
+use VuFind\Application\CurrentContext;
 use VuFind\Config\ConfigManager;
 use VuFind\Crypt\HMAC;
 use VuFind\Date\Converter as DateConverter;
+use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\AuditEventService;
 use VuFind\Db\Type\AuditEventSubtype;
 use VuFind\Db\Type\AuditEventType;
@@ -50,7 +51,7 @@ use VuFind\RecordTab\TabManager;
 use VuFind\Search\Memory as SearchMemory;
 use VuFind\Search\ResultScroller;
 use VuFind\ServiceManager\Factory\Autowire;
-use VuFind\View\Helper\Root\Session;
+use VuFind\View\GlobalsContainer;
 
 use function is_array;
 
@@ -70,24 +71,25 @@ class CheckoutAction extends AbstractRecordAction
     /**
      * Constructor.
      *
-     * @param SearchMemory      $searchMemory      Search memory
-     * @param TabManager        $tabManager        Tab manager
-     * @param AuthManager       $authManager       Authentication manager
-     * @param ConfigManager     $configManager     Configuration manager
-     * @param RecordLoader      $recordLoader      Record loader
-     * @param RecordRouter      $recordRouter      Record router
-     * @param ResultScroller    $resultScroller    Result scroller
-     * @param array             $config            VuFind configuration
-     * @param Connection        $ilsConnection     ILS connection
-     * @param AuditEventService $auditEventService Audit event service
-     * @param DateConverter     $dateConverter     Date converter
-     * @param Session           $sessionViewHelper Session view helper
-     * @param HMAC              $hmac              HMAC generator
+     * @param SearchMemory         $searchMemory      Search memory
+     * @param TabManager           $tabManager        Tab manager
+     * @param ?UserEntityInterface $currentUser       Current user
+     * @param ConfigManager        $configManager     Configuration manager
+     * @param RecordLoader         $recordLoader      Record loader
+     * @param RecordRouter         $recordRouter      Record router
+     * @param ResultScroller       $resultScroller    Result scroller
+     * @param array                $config            VuFind configuration
+     * @param Connection           $ilsConnection     ILS connection
+     * @param AuditEventService    $auditEventService Audit event service
+     * @param DateConverter        $dateConverter     Date converter
+     * @param GlobalsContainer     $globalsContainer  Global data container
+     * @param HMAC                 $hmac              HMAC generator
      */
     public function __construct(
         SearchMemory $searchMemory,
         TabManager $tabManager,
-        AuthManager $authManager,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        ?UserEntityInterface $currentUser,
         ConfigManager $configManager,
         RecordLoader $recordLoader,
         RecordRouter $recordRouter,
@@ -97,14 +99,13 @@ class CheckoutAction extends AbstractRecordAction
         protected Connection $ilsConnection,
         protected AuditEventService $auditEventService,
         protected DateConverter $dateConverter,
-        #[Autowire(container: 'ViewHelperManager')]
-        protected Session $sessionViewHelper,
+        protected GlobalsContainer $globalsContainer,
         protected HMAC $hmac,
     ) {
         parent::__construct(
             $searchMemory,
             $tabManager,
-            $authManager,
+            $currentUser,
             $configManager,
             $recordLoader,
             $recordRouter,
@@ -242,12 +243,12 @@ class CheckoutAction extends AbstractRecordAction
             if (!empty($results['warningMessage'])) {
                 $flashMessagesHelper->addWarningMessage($results['warningMessage']);
             }
-            $this->sessionViewHelper->put('reset_account_status', true);
+            $this->globalsContainer['reset_account_status'] = true;
 
             $this->auditEventService->addEvent(
                 AuditEventType::ILS,
                 AuditEventSubtype::PlaceCheckout,
-                $this->getUser(),
+                $this->currentUser,
                 data: [
                     'username' => $patron['cat_username'],
                     'details' => $checkoutDetails,
