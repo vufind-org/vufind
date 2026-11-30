@@ -37,6 +37,7 @@ use VuFind\Navigation\Feature\SectionKeyTrait;
 use VuFind\Role\PermissionManager;
 use VuFind\Section\SectionServiceInterface;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function array_key_exists;
 use function count;
@@ -57,13 +58,14 @@ class SiteMap extends AbstractMenu
     /**
      * Constructor.
      *
-     * @param SectionServiceInterface $sectionService    Section service
-     * @param array                   $sectionConfig     Section configuration
-     * @param array                   $config            Main configuration
-     * @param Request                 $request           Request
-     * @param Application             $application       Application
-     * @param RouteHelper             $routeHelper       Route helper
-     * @param PermissionManager       $permissionManager Permission manager
+     * @param SectionServiceInterface   $sectionService    Section service
+     * @param array                     $sectionConfig     Section configuration
+     * @param array                     $config            Main configuration
+     * @param TemplateRendererInterface $templateRenderer  Template renderer
+     * @param Request                   $request           Request
+     * @param Application               $application       Application
+     * @param RouteHelper               $routeHelper       Route helper
+     * @param PermissionManager         $permissionManager Permission manager
      */
     public function __construct(
         SectionServiceInterface $sectionService,
@@ -71,6 +73,7 @@ class SiteMap extends AbstractMenu
         array $sectionConfig,
         #[Autowire(config: 'config')]
         array $config,
+        protected TemplateRendererInterface $templateRenderer,
         #[Autowire(service: 'Request')]
         Request $request,
         #[Autowire(service: 'Application')]
@@ -208,10 +211,10 @@ class SiteMap extends AbstractMenu
               MenuItems:
                 - label: 'Home Page'
                   route: home
-            
+
             HeaderBar:
               section: HeaderBar
-            
+
             FooterMenu:
               section: FooterMenu
             YAML;

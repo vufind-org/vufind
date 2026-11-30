@@ -11,7 +11,7 @@
 <div class="<?=$this->layoutClass('mainbody', $hasSidebar)?><?= !$hasSidebar ? ' solo' : '' ?>">
   <h1><?=$this->transEsc('Add Notice')?></h1>
   <?=$this->flashmessages()?>
-  <?=$this->partial('form', ['formData' => $this->formData])?>
+  <?=$this->partial('admin/notices/form.phtml', ['formData' => $this->formData])?>
 </div>
 
 <?php if ($hasSidebar): ?>

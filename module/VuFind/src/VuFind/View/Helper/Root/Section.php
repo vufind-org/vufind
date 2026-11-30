@@ -29,12 +29,12 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Renderer\RendererInterface;
 use Laminas\View\Resolver\ResolverInterface;
 use VuFind\Section\PageRegion;
 use VuFind\Section\Plugin\SectionInterface;
 use VuFind\Section\SectionServiceInterface;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function call_user_func_array;
 use function is_callable;
@@ -99,19 +99,19 @@ class Section
     /**
      * Constructor.
      *
-     * @param SectionServiceInterface $sectionService Section service
-     * @param Context                 $contextHelper  Context helper
-     * @param RendererInterface       $viewRenderer   View renderer
-     * @param ResolverInterface       $viewResolver   View resolver
+     * @param SectionServiceInterface   $sectionService   Section service
+     * @param Context                   $contextHelper    Context helper
+     * @param TemplateRendererInterface $templateRenderer Template renderer
+     * @param ResolverInterface         $viewResolver     View resolver
      */
     public function __construct(
         protected SectionServiceInterface $sectionService,
         #[Autowire(container: 'ViewHelperManager')]
         Context $contextHelper,
-        RendererInterface $viewRenderer,
+        TemplateRendererInterface $templateRenderer,
         ResolverInterface $viewResolver
     ) {
-        $this->setClassBasedTemplateRendererDependencies($viewRenderer, $viewResolver, $contextHelper);
+        $this->setClassBasedTemplateRendererDependencies($templateRenderer, $viewResolver, $contextHelper);
     }
 
     /**
@@ -178,7 +178,7 @@ class Section
         $mergedContext[self::ADDITIONAL_CONTEXT_KEY] = $context;
         $template ??= $this->template ?? ($this->defaultTemplateDir . '/' . $this->key . '.phtml');
         if ($template && $this->viewResolver->resolve($template)) {
-            return $this->viewRenderer->render($template, $mergedContext);
+            return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
         }
         $className = $this->section::class;
         // If a page region is specified, try to use a region specific template.
@@ -186,7 +186,7 @@ class Section
             $briefClass = $this->getBriefClass($className);
             $template = "{$this->defaultTemplateDir}/$briefClass/$briefClass-{$pageRegion->value}.phtml";
             if ($this->viewResolver->resolve($template)) {
-                return $this->viewRenderer->render($template, $mergedContext);
+                return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
             }
         }
         // Finally try regular class-based template rendering.

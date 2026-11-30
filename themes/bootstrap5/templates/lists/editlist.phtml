@@ -58,7 +58,7 @@
     <input class="btn btn-primary" type="submit" name="submitButton" value="<?=$this->transEscAttr('Save') ?>">
   </div>
 </form>
-<?php if ($this->auth()->getIdentity() && $this->layout()->getTemplate() !== 'layout/lightbox') :?>
+<?php if ($this->auth()->getIdentity() && !$this->globals()['inLightbox']) :?>
   </div>
   <?=$this->section('AccountMenu')->render(['active' => empty($listId) ? 'editlist/NEW' : 'list' . $listId], \VuFind\Section\PageRegion::Sidebar)?>
 <?php endif; ?>

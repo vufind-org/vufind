@@ -171,4 +171,4 @@
 
 <?=$this->section('AccountMenu')->render(pageRegion: \VuFind\Section\PageRegion::Sidebar)?>
 
-<?=$this->render('account/notify-account-status.phtml', ['method' => 'illRequests', 'accountStatus' => $this->accountStatus]); ?>
+<?=$this->context($this)->renderInContext('account/notify-account-status.phtml', ['method' => 'illRequests', 'accountStatus' => $this->accountStatus]); ?>
