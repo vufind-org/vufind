@@ -93,7 +93,7 @@
       $account = $this->auth()->getManager();
       if ($account->ajaxEnabled()) {
         $this->assetManager()->appendScriptLink('account_ajax.js');
-        if ($this->session()->put('reset_account_status', null)) {
+        if ($this->globals()['reset_account_status']) {
           $this->assetManager()->appendScriptString(
               script: 'VuFind.account.clearAllCaches();',
               attrs: ['data-lightbox-run' => 'always']

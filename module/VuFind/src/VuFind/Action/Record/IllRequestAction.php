@@ -53,7 +53,7 @@ use VuFind\RecordTab\TabManager;
 use VuFind\Search\Memory as SearchMemory;
 use VuFind\Search\ResultScroller;
 use VuFind\ServiceManager\Factory\Autowire;
-use VuFind\View\Helper\Root\Session;
+use VuFind\View\GlobalsContainer;
 
 use function in_array;
 use function is_array;
@@ -87,7 +87,7 @@ class IllRequestAction extends AbstractRecordAction implements TranslatorAwareIn
      * @param Connection        $ilsConnection     ILS connection
      * @param AuditEventService $auditEventService Audit event service
      * @param DateConverter     $dateConverter     Date converter
-     * @param Session           $sessionViewHelper Session view helper
+     * @param GlobalsContainer  $globalsContainer  Global data container
      */
     public function __construct(
         SearchMemory $searchMemory,
@@ -102,8 +102,7 @@ class IllRequestAction extends AbstractRecordAction implements TranslatorAwareIn
         protected Connection $ilsConnection,
         protected AuditEventService $auditEventService,
         protected DateConverter $dateConverter,
-        #[Autowire(container: 'ViewHelperManager')]
-        protected Session $sessionViewHelper,
+        protected GlobalsContainer $globalsContainer,
     ) {
         parent::__construct(
             $searchMemory,
@@ -196,7 +195,7 @@ class IllRequestAction extends AbstractRecordAction implements TranslatorAwareIn
                     ],
                 ];
                 $flashMessagesHelper->addSuccessMessage($msg);
-                $this->sessionViewHelper->put('reset_account_status', true);
+                $this->globalsContainer['reset_account_status'] = true;
 
                 $this->auditEventService->addEvent(
                     AuditEventType::ILS,
