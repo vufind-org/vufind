@@ -31,9 +31,6 @@
 
 namespace VuFind\RecordDriver;
 
-use PHPMD\Attribute\SuppressWarnings;
-use PHPMD\Rule\ExcessivePublicCount;
-
 /**
  * Default model for Search2 records -- used when a more specific model based on
  * the record_format field cannot be found.
@@ -47,7 +44,6 @@ use PHPMD\Rule\ExcessivePublicCount;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:record_drivers Wiki
  */
-#[SuppressWarnings(ExcessivePublicCount::class)]
 class Search2Default extends SolrDefault
 {
     /**

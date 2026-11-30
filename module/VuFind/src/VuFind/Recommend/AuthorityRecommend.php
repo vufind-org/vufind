@@ -153,7 +153,6 @@ class AuthorityRecommend implements RecommendInterface
      *
      * @return void
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         // Save user search query:

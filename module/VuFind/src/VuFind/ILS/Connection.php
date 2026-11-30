@@ -725,7 +725,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodgetMyTransactions(array $functionConfig, array $params): array
     {
         if ($this->checkCapability('getMyTransactions', [$params ?: []])) {
@@ -746,7 +745,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodgetMyTransactionHistory(array $functionConfig, array $params): array
     {
         if ($this->checkCapability('getMyTransactionHistory', [$params ?: []])) {
@@ -767,7 +765,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodpurgeTransactionHistory(array $functionConfig, array $params): array
     {
         if ($this->checkCapability('purgeTransactionHistory', [$params ?: []])) {
@@ -788,7 +785,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodgetMyHolds(array $functionConfig, array $params): array
     {
         if ($this->checkCapability('getMyHolds', [$params ?: []])) {

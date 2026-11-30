@@ -98,7 +98,6 @@ class ReCaptcha extends AbstractBase
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function verify(array $postParams, array $queryParams): bool
     {
         $responseField = $postParams['g-recaptcha-response'] ?? null;

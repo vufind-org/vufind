@@ -185,7 +185,6 @@ class AutowiringFactory implements FactoryInterface
      *
      * @return mixed
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function resolveService(
         ContainerInterface $container,
         ReflectionParameter $reflectionParameter,
@@ -194,13 +193,13 @@ class AutowiringFactory implements FactoryInterface
         $name = $autowireArgs['service'] ?? null;
         if (null === $name) {
             $type = $reflectionParameter->getType();
-            $name = $type?->getName();
-            if (null === $name || !($type instanceof ReflectionNamedType)) {
+            if (!($type instanceof ReflectionNamedType)) {
                 throw new LogicException('Unable to resolve type of parameter ' . $reflectionParameter->getName());
             }
+            $name = $type->getName();
             if ($type->isBuiltIn()) {
                 $builtInError = 'Unable to autowire parameter "' . $reflectionParameter->getName() . '" of type '
-                    . $type->getName();
+                    . $name;
                 // If we have a literal default, we can use it now -- but if a path is set, something is misconfigured
                 // and we should go ahead with throwing an exception.
                 if (isset($autowireArgs['path'])) {
@@ -222,7 +221,9 @@ class AutowiringFactory implements FactoryInterface
         $containerToUse = ($containerName = $autowireArgs['container'] ?? null)
             ? $container->get($containerName)
             : $container;
-        return $containerToUse->get((string)$name);
+        return ($autowireArgs['lazyLoad'] ?? false)
+            ? fn () => $containerToUse->get((string)$name)
+            : $containerToUse->get((string)$name);
     }
 
     /**
