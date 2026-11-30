@@ -32,11 +32,18 @@
     $hiddenFilters = $this->searchTabs()->getHiddenFilters($this->searchClassId, true);
   }
 
-  // Step 1: Load the javascript
+  // Step 1: Change the URL if tempSearchId is defined
+  if (isset($this->tempSearchId)) {
+    $this->assetManager()->appendScriptString(
+      $this->partial('search/advanced/update_url.phtml')
+    );
+  }
+
+  // Step 2: Load the javascript
   $this->assetManager()->appendScriptLink(
       $this->advancedSearchJsOverride ?? 'advanced_search.js'
   );
-  // Step 2: Build the page
+  // Step 3: Build the page
   $this->assetManager()->appendScriptString(
       $this->partial(
           $this->buildPageOverride ?? 'search/advanced/build_page.phtml',
@@ -73,6 +80,9 @@
 <?=$this->flashmessages()?>
 <div role="search">
   <form name="searchForm" id="advSearchForm" method="get" action="<?=$this->url($this->options->getSearchAction())?>">
+    <?php if (isset($this->tempSearchId)): ?>
+      <input type="hidden" name="tempSearchId" value="<?=$this->tempSearchId?>">
+    <?php endif; ?>
     <?php foreach ($hiddenFilters as $key => $filter): ?>
       <?php foreach ($filter as $value): ?>
         <input type="hidden" name="hiddenFilters[]" value="<?=$this->escapeHtmlAttr($key) . ':' . $this->escapeHtmlAttr($value)?>">

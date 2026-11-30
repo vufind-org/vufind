@@ -33,9 +33,11 @@
 namespace VuFind\Action\Search;
 
 use Exception;
+use Laminas\Session\Container;
 use Laminas\Session\ManagerInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use Ramsey\Uuid\Uuid;
 use VuFind\Action\AbstractTemplateRenderingAction;
 use VuFind\Action\BackendIdInterface;
 use VuFind\Action\CheckEnabledInterface;
@@ -66,6 +68,8 @@ use VuFind\Solr\Utils as SolrUtils;
 use VuFind\View\Helper\Root\ResultFeed;
 use VuFindTheme\ThemeInfo;
 
+use function array_key_exists;
+use function array_search;
 use function count;
 use function in_array;
 use function intval;
@@ -119,6 +123,13 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Should we check the config that the backend is enabled?
      */
     protected bool $checkEnabled = false;
+
+    /**
+     * Session data.
+     *
+     * @var Container
+     */
+    protected Container $session;
 
     /**
      * Constructor.
@@ -311,6 +322,15 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         // the correct type is passed to restoreAdvancedSearch.
         $saved = null;
         $searchId = intval($this->getQueryParam('sid') ?? $this->getQueryParam('edit') ?? 0);
+
+        // Get a temporary search id.
+        $tempSearchId = $this->getTempSearchId($searchId);
+        // If needed and possible, get the search id from the temporary search id.
+        if ($searchId === 0) {
+            $tempSearchIds = $this->getSession()->tempSearchIds ?? [];
+            $searchId = $tempSearchIds[$tempSearchId] ?? 0;
+        }
+
         if ($searchId > 0) {
             $saved = $this->restoreAdvancedSearch($searchId);
         }
@@ -323,6 +343,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         }
 
         $templateParams = $this->createTemplateParams(compact('options', 'saved'));
+        $templateParams['tempSearchId'] = $tempSearchId;
         if ($setupCallback) {
             $templateParams = $setupCallback($templateParams);
         }
@@ -378,6 +399,15 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         // Add to search history:
         if ($this->saveToHistory) {
             $this->saveSearchToHistory($templateParams['results']);
+        }
+
+        // Associate the temporary search id with the search id.
+        $sid = $templateParams['results']->getSearchId();
+        $tempSearchId = $this->getTempSearchId($sid);
+        $tempSearchIds = $this->getSession()->tempSearchIds ?? [];
+        if (array_key_exists($tempSearchId, $tempSearchIds)) {
+            $tempSearchIds[$tempSearchId] = $sid;
+            $this->getSession()->tempSearchIds = $tempSearchIds;
         }
 
         // Jump to only result, if configured:
@@ -1148,5 +1178,80 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
     protected function getOptionsForClass(): \VuFind\Search\Base\Options
     {
         return $this->searchOptionsPluginManager->get($this->getSearchClassId());
+    }
+
+    /**
+     * Grab the Container object for storing helper-specific session data.
+     *
+     * @return Container
+     */
+    protected function getSession(): Container
+    {
+        if (!isset($this->session)) {
+            $this->session = new Container(
+                'AbstractSearchAndResultsAction_Helper',
+                $this->sessionManager
+            );
+        }
+        return $this->session;
+    }
+
+    /**
+     * Create a new temporary search id, save it into the session, and return it to be used as a parameter.
+     *
+     * @param int $searchId search id or 0
+     *
+     * @return string
+     */
+    protected function createTempSearchId($searchId): string
+    {
+        $tempSearchIds = $this->getSession()->tempSearchIds ?? [];
+        // Use a UUID as opposed to an incremented counter so that a user bookmarking the Advanced search home page
+        // and using it in another session will not see values of a previous search.
+        $tempSearchId = Uuid::uuid4()->toString();
+        // If the search id is not given, the value will be changed when it is created.
+        $tempSearchIds[$tempSearchId] = $searchId === 0 ? null : $searchId;
+        $this->getSession()->tempSearchIds = $tempSearchIds;
+        return $tempSearchId;
+    }
+
+    /**
+     * Return a provided temporary search id query parameter, assuming it is valid,
+     * or a temporary search id matching the given search id, if any.
+     * Return a new temporary search id if none is found.
+     *
+     * @param int $searchId search id or 0
+     *
+     * @return string
+     */
+    protected function getTempSearchId($searchId): string
+    {
+        // Try to use a provided temporary search id.
+        $tempSearchId = $this->getQueryParam('tempSearchId');
+        // Discard if it is invalid or unknown.
+        $tempSearchIds = $this->getSession()->tempSearchIds ?? [];
+        if (
+            $tempSearchId !== null
+            && (
+                !Uuid::isValid($tempSearchId)
+                || !array_key_exists($tempSearchId, $tempSearchIds)
+            )
+        ) {
+            $tempSearchId = null;
+        }
+        // If a search id is given, look for a matching temporary search id.
+        if ($tempSearchId === null && $searchId > 0) {
+            $key = array_search($searchId, $tempSearchIds);
+            if ($key !== false) {
+                $tempSearchId = $key;
+            }
+        }
+        // If we still don't have a temporary search id, create a new one and save it in the session.
+        // We need a temporary search id even if there is a search id
+        // (because otherwise we might come back to an old search instead of the last edited one).
+        if ($tempSearchId === null) {
+            $tempSearchId = $this->createTempSearchId($searchId);
+        }
+        return $tempSearchId;
     }
 }
