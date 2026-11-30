@@ -78,7 +78,7 @@ class BasicSearchTest extends \VuFindTest\Integration\MinkTestCase
     public function testOutOfBoundsPage()
     {
         $session = $this->getMinkSession();
-        $baseUrl = $this->getVuFindUrl() . '/Search/Results?lookfor=id:testbug1';
+        $baseUrl = $this->getVuFindUrl() . '/Search/Results?lookfor=' . urlencode('id:testbug1');
         $session->visit($baseUrl . '&page=1000');
         $this->assertEquals($baseUrl . '&page=1', $session->getCurrentUrl());
         $page = $session->getPage();
@@ -323,5 +323,28 @@ class BasicSearchTest extends \VuFindTest\Integration\MinkTestCase
         $this->getMinkSession()->executeScript(
             'typeof VuFind.search !== "undefined" && VuFind.search.scrollToResults("instant")'
         );
+    }
+
+    /**
+     * Test that the single cite control works.
+     *
+     * @return void
+     */
+    public function testSingleCite(): void
+    {
+        $this->changeConfigs(['config' => ['Citation' => ['search_single' => true]]]);
+        $page = $this->performSearch('Dewey');
+
+        // Click cite link
+        $this->clickCss($page, '.result-links .cite');
+        $this->waitForPageLoad($page);
+
+        // Check that citations are rendered
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->assertStringContainsString(
+                'Person, F',
+                $this->findCssAndGetText($page, '#modal #citation-' . $format)
+            );
+        }
     }
 }

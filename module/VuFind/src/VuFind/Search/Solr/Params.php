@@ -30,7 +30,6 @@
 
 namespace VuFind\Search\Solr;
 
-use Laminas\Stdlib\Parameters;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Exception\BadConfig;
 use VuFindSearch\ParamBag;
@@ -177,21 +176,19 @@ class Params extends \VuFind\Search\Base\Params
         $this->facetHelper = $facetHelper;
 
         // Use basic facet limit by default, if set:
-        $config = $configManager->getConfigObject($options->getFacetsIni());
-        $this->initFacetLimitsFromConfig($config->Results_Settings ?? null);
-        $this->initFacetRestrictionsFromConfig($config->Results_Settings ?? null);
-        if (isset($config->LegacyFields)) {
-            $this->facetAliases = $config->LegacyFields->toArray();
+        $config = $configManager->getConfigArray($options->getFacetsIni());
+        $resultsSettings = $config['Results_Settings'] ?? null;
+        $this->initFacetLimitsFromConfig($resultsSettings);
+        $this->initFacetRestrictionsFromConfig($resultsSettings);
+        if (isset($config['LegacyFields'])) {
+            $this->facetAliases = $config['LegacyFields'];
         }
-        if (
-            isset($config->Results_Settings->sorted_by_index)
-            && count($config->Results_Settings->sorted_by_index) > 0
-        ) {
+        if (count($config['Results_Settings']['sorted_by_index'] ?? []) > 0) {
             $this->setIndexSortedFacets(
-                $config->Results_Settings->sorted_by_index->toArray()
+                $config['Results_Settings']['-sorted_by_index']
             );
         }
-        $this->customFilterFieldName = $config->CustomFilters->custom_filter_field ?? 'vufind';
+        $this->customFilterFieldName = $config['CustomFilters']['custom_filter_field'] ?? 'vufind';
         $searchConfig = $this->configManager->getConfigArray($this->getOptions()->getSearchIni());
         $localSortDefinitions = $searchConfig['LocalSortDefinitions'] ?? [];
         foreach ($localSortDefinitions as $alias => $localSortDefinition) {
@@ -271,7 +268,7 @@ class Params extends \VuFind\Search\Base\Params
             $facetSet['limit'] = $this->facetLimit;
             foreach (array_keys($this->facetConfig) as $facetField) {
                 $fieldLimit = $this->getFacetLimitForField($facetField);
-                if ($fieldLimit != $this->facetLimit) {
+                if ($fieldLimit !== $this->facetLimit) {
                     $facetSet["f.{$facetField}.facet.limit"] = $fieldLimit;
                 }
                 $fieldPrefix = $this->getFacetPrefixForField($facetField);
@@ -294,7 +291,7 @@ class Params extends \VuFind\Search\Base\Params
                     $facetSet["f.{$facetField}.facet.range.gap"] = '+1YEAR';
                     $facetSet['range'][] = $facetField;
                 } else {
-                    if ($this->getFacetOperator($facetField) == 'OR') {
+                    if ($this->getFacetOperator($facetField) === 'OR') {
                         $facetField = '{!ex=' . $facetField . '_filter}' . $facetField;
                     }
                     $facetSet['field'][] = $facetField;
@@ -339,15 +336,15 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Initialize the object's search settings from a request object.
      *
-     * @param Parameters $request Parameter object representing user
+     * @param array $request Parameter array representing user
      * request.
      *
      * @return void
      */
-    protected function initSearch(Parameters $request): void
+    protected function initSearch(array $request): void
     {
         // Special case -- did we get a list of IDs instead of a standard query?
-        $ids = $request->get('overrideIds', null);
+        $ids = $request['overrideIds'] ?? null;
         if (is_array($ids)) {
             $this->setQueryIDs($ids);
         } else {
@@ -441,8 +438,9 @@ class Params extends \VuFind\Search\Base\Params
     protected function initFacetList(string $facetList, string $facetSettings, ?string $cfgFile = null): bool
     {
         $facetConfigName = $cfgFile ?? $this->getOptions()->getFacetsIni();
-        $config = ($facetConfigName !== null) ? $this->configManager->getConfigObject($facetConfigName) : [];
-        $this->initFacetLimitsFromConfig($config->$facetSettings ?? null);
+        $config = ($facetConfigName !== null) ? $this->configManager->getConfigArray($facetConfigName) : [];
+        $facetSettingsConfig = $config['$facetSettings'] ?? null;
+        $this->initFacetLimitsFromConfig($facetSettingsConfig);
         return parent::initFacetList($facetList, $facetSettings, $cfgFile);
     }
 
@@ -485,17 +483,17 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Add filters to the object based on values found in the request object.
      *
-     * @param Parameters $request Parameter object representing user
+     * @param array $request Parameter array representing user
      * request.
      *
      * @return void
      */
-    protected function initFilters(Parameters $request): void
+    protected function initFilters(array $request): void
     {
         // Use the default behavior of the parent class, but add support for the
         // special illustrations filter.
         parent::initFilters($request);
-        switch ($request->get('illustration', -1)) {
+        switch ($request['illustration'] ?? -1) {
             case 1:
                 $this->addFilter('illustrated:Illustrated');
                 break;
@@ -721,8 +719,8 @@ class Params extends \VuFind\Search\Base\Params
             // Case insensitive case: [x TO y] OR [X TO Y]; convert
             // only if values in both ranges match up!
             if (
-                strtolower($matches[3]) == strtolower($matches[1])
-                && strtolower($matches[4]) == strtolower($matches[2])
+                strtolower($matches[3]) === strtolower($matches[1])
+                && strtolower($matches[4]) === strtolower($matches[2])
             ) {
                 $filter['displayText'] = $matches[1] . ' - ' . $matches[2];
             }

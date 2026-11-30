@@ -35,7 +35,6 @@ use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
-use VuFind\Config\Config;
 use VuFindSearch\Backend\EIT\Backend;
 use VuFindSearch\Backend\EIT\Connector;
 use VuFindSearch\Backend\EIT\QueryBuilder;
@@ -63,9 +62,9 @@ class EITBackendFactory extends AbstractBackendFactory
     /**
      * VuFind configuration.
      *
-     * @var Config
+     * @var array
      */
-    protected Config $config;
+    protected array $config;
 
     /**
      * Create an object.
@@ -80,16 +79,15 @@ class EITBackendFactory extends AbstractBackendFactory
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
         ?array $options = null
     ) {
         $this->setup($container);
-        $this->config = $this->getService(\VuFind\Config\ConfigManagerInterface::class)->getConfigObject('EIT');
+        $this->config = $this->getService(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('EIT');
         if ($this->serviceLocator->has(\VuFind\Log\Logger::class)) {
             $this->logger = $this->getService(\VuFind\Log\Logger::class);
         }
@@ -120,11 +118,11 @@ class EITBackendFactory extends AbstractBackendFactory
      */
     protected function createConnector(): Connector
     {
-        $prof = $this->config->General->prof ?? null;
-        $pwd = $this->config->General->pwd ?? null;
-        $base = $this->config->General->base_url
+        $prof = $this->config['General']['prof'] ?? null;
+        $pwd = $this->config['General']['pwd'] ?? null;
+        $base = $this->config['General']['base_url']
             ?? 'https://eit.ebscohost.com/Services/SearchService.asmx/Search';
-        $dbs = $this->config->General->dbs ?? null;
+        $dbs = $this->config['General']['dbs'] ?? null;
         $connector = new Connector(
             $base,
             $this->createHttpClient(),

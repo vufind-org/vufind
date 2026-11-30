@@ -71,11 +71,11 @@ interface AuthInterface
     /**
      * Set configuration.
      *
-     * @param \VuFind\Config\Config $config Configuration to set
+     * @param ?array $config Configuration to set
      *
      * @return void
      */
-    public function setConfig($config);
+    public function setConfig(?array $config): void;
 
     /**
      * Whether this authentication method needs CSRF checking for the request.
@@ -246,8 +246,6 @@ interface AuthInterface
      *   string email    User's email address
      *   string username Username (optional, for display)
      *   array  details  Array of user details required for resetPassword request
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getPasswordRecoveryData(array $params): ?array;
 }

@@ -52,6 +52,7 @@ use function strlen;
 final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 {
     use \VuFindTest\Feature\AutocompleteTrait;
+    use \VuFindTest\Feature\EmailTrait;
     use \VuFindTest\Feature\LiveDatabaseTrait;
     use \VuFindTest\Feature\SearchSortTrait;
     use \VuFindTest\Feature\TagTrait;
@@ -74,7 +75,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @return Element
      */
-    protected function gotoRecord(string $query = 'Dewey'): Element
+    protected function goToRecord(string $query = 'Dewey'): Element
     {
         $page = $this->performSearch($query);
         $this->clickCss($page, '.result a.title');
@@ -108,7 +109,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
     public function testAddComment(): void
     {
         // Go to a record view
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         // Click add comment without logging in
         $this->clickCss($page, '.record-tabs #tab-button-usercomments');
         $this->findCss($page, '.comment-form');
@@ -154,7 +155,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
             ]
         );
         // Go to a record view
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         // Click add comment without logging in
         $this->clickCss($page, '.record-tabs #tab-button-usercomments');
         $this->findCss($page, '.comment-form');
@@ -200,7 +201,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
     public function testAddTag(): void
     {
         // Go to a record view
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         // Click to add tag
         $this->clickCss($page, '.tag-record');
         // Lightbox login open?
@@ -217,17 +218,21 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->assertSame(['2', 'five', 'one', 'three 4'], $this->getTagsFromPage($page));
         // Remove a tag
         $this->clickCss($page, '.tagList .tag button');
-        $this->waitForPageLoad($page);
-        $tags = $page->findAll('css', '.tagList .tag');
-        // Count tags with missing
-        $sum = 0;
-        foreach ($tags as $t) {
-            $link = $t->find('css', 'button');
-            if ($link) {
-                $sum += intval($link->getText());
+        $this->assertSameWithTimeout(
+            3,
+            function () use ($page): int {
+                $tags = $page->findAll('css', '.tagList .tag');
+                // Count tags with missing
+                $sum = 0;
+                foreach ($tags as $t) {
+                    $link = $t->find('css', 'button');
+                    if ($link) {
+                        $sum += intval($link->getText());
+                    }
+                }
+                return $sum;
             }
-        }
-        $this->assertSame(3, $sum);
+        );
         // Log out
         $this->clickCss($page, '.logoutOptions a.logout');
         $this->waitForPageLoad($page);
@@ -241,7 +246,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->fillInLoginForm($page, 'username1', 'test');
         $this->clickCss($page, '.modal-body .btn.btn-primary');
         $this->waitForPageLoad($page);
-        // $page = $this->gotoRecord();
+        // $page = $this->goToRecord();
         // Check selected == 0
         $this->unFindCss($page, '.tagList .tag.selected');
         $this->findCss($page, '.tagList .tag');
@@ -277,6 +282,9 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $page = $this->performSearch('five', 'tag');
         $this->assertResultTitles($page, 3, 'Dewey browse test', '<HTML> The Basics');
         $this->assertSelectedSort($page, 'title');
+        // Click on a record to be sure that the results lead to the right place:
+        $page->clickLink('Dewey browse test');
+        $this->assertSame('Dewey browse test', $this->findCssAndGetText($page, 'h1'));
     }
 
     /**
@@ -314,6 +322,26 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->waitForPageLoad($page);
         $this->assertResultTitles($page, 3, $expectedFirst, $expectedLast);
         $this->assertSelectedSort($page, $expectedSort);
+    }
+
+    /**
+     * Test sorting persists in last search link.
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testTagSearchSort')]
+    public function testTagSearchSortPersistsInLastSearchLink(): void
+    {
+        $page = $this->performSearch('five', 'tag');
+        $this->clickCss($page, $this->sortControlSelector . ' option', null, 1);
+        $this->waitForPageLoad($page);
+        $this->assertSelectedSort($page, 'author');
+        $page->clickLink('Dewey browse test');
+        $this->assertSame('Dewey browse test', $this->findCssAndGetText($page, 'h1'));
+        // Click on search results in breadcrumb to go back to search and check that
+        // author sort is still selected
+        $page->clickLink('Search Results');
+        $this->assertSelectedSort($page, 'author');
     }
 
     /**
@@ -361,7 +389,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
             ]
         );
         // Login
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         $this->clickCss($page, '.tag-record');
         $this->fillInLoginForm($page, 'username2', 'test');
         $this->submitLoginForm($page);
@@ -576,6 +604,30 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Test record view cite.
+     *
+     * @return void
+     */
+    public function testCite(): void
+    {
+        // Go to a record view
+        $page = $this->goToRecord();
+
+        // Click Cite
+        $this->clickCss($page, '.cite-record');
+        $this->waitForPageLoad($page);
+
+        // Check that citations are rendered
+        $this->waitForPageLoad($page);
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->assertStringContainsString(
+                'Person, F',
+                $this->findCssAndGetText($page, '#modal #citation-' . $format)
+            );
+        }
+    }
+
+    /**
      * Test record view email.
      *
      * @return void
@@ -586,13 +638,17 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->changeConfigs(
             [
                 'config' => [
-                    'Mail' => ['testOnly' => 1],
+                    'Mail' => [
+                        'testOnly' => true,
+                        'message_log' => $this->getEmailLogPath(),
+                        'message_log_format' => $this->getEmailLogFormat(),
+                    ],
                 ],
             ]
         );
 
         // Go to a record view
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         // Click email record without logging in
         $this->clickCss($page, '.mail-record');
         $this->findCss($page, $this->openModalUsernameFieldSelector);
@@ -613,8 +669,10 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         // Logout
         $this->clickCss($page, '.logoutOptions a.logout');
 
+        $this->resetEmailLog();
+
         // Go to a record view
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         // Click email record without logging in
         $this->clickCss($page, '.mail-record');
         $this->findCss($page, ' [name="username"]');
@@ -637,6 +695,11 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->closeLightbox($page);
         // Logout
         $this->clickCss($page, '.logoutOptions a.logout');
+
+        $email = (string)$this->getLoggedEmail()->getBody()->getBody();
+        $this->resetEmailLog();
+        $this->assertStringContainsString('This email was sent from: asdf@vufind.org', $email);
+        $this->assertStringContainsString('Dewey browse test', $email);
     }
 
     /**
@@ -656,7 +719,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         // Go to a record view
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         // Click SMS
         $this->clickCss($page, '.sms-record');
         // Type invalid phone numbers
@@ -712,7 +775,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->waitForPageLoad($page);
 
         // Make sure we're printing
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             'print=1',
             function () {
                 return $this->getCurrentQueryString(true);
@@ -731,7 +794,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
     public function testRatingDisabled(): void
     {
         // Go to a record view
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         // Check that rating is not displayed:
         $this->unFindCss($page, 'div.rating');
     }
@@ -774,7 +837,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $checked = 'div.rating-average input:checked';
 
         // Go to a record view
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         // Click to add rating
         $this->clickCss($page, $ratingLink);
         // Click login link in lightbox:
@@ -877,7 +940,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->findCss($page, 'form.comment-form a');
         $this->clickCss($page, 'form.comment-form .btn-primary');
         // Check result (wait for the value to update):
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             [1, '80'],
             function () use ($page, $checked) {
                 $inputs = $page->findAll('css', $checked);
@@ -890,7 +953,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
             $this->clickCss($page, 'form.comment-form a');
             $this->clickCss($page, 'form.comment-form .btn-primary');
             // Check result (wait for the value to update):
-            $this->assertEqualsWithTimeout(
+            $this->assertSameWithTimeout(
                 [1, '70'],
                 function () use ($page, $checked) {
                     $inputs = $page->findAll('css', $checked);
@@ -925,7 +988,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
             ]
         );
 
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         $this->waitForPageLoad($page);
         $this->clickCss($page, '#loginOptions a');
         $this->findCss($page, $this->openModalUsernameFieldSelector);
@@ -955,14 +1018,14 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Remove comments, tags and ratings from user account menu
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/MyResearch/UserContent');
+        $session->visit($this->getVuFindUrl() . '/Account/UserContent');
         $page = $session->getPage();
         $this->findCss($page, '.usercontent-table');
         $this->assertCount(2, $page->findAll('css', 'div.user-comment-truncate'));
         $this->clickCss($page, '.select-all-container input[name="selectAll"]');
         $this->clickCss($page, 'button#cancelSelected');
         $this->clickCss($page, 'a#confirm_cancel_selected_yes');
-        $this->unfindCss($page, '.usercontent-table');
+        $this->unFindCss($page, '.usercontent-table');
         $this->assertStringContainsString(
             'No Comments',
             $page->getContent()
@@ -975,7 +1038,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickCss($page, '.select-all-container input[name="selectAll"]');
         $this->clickCss($page, 'button#cancelSelected');
         $this->clickCss($page, 'a#confirm_cancel_selected_yes');
-        $this->unfindCss($page, '.usercontent-table');
+        $this->unFindCss($page, '.usercontent-table');
         $this->assertStringContainsString(
             'No Tags',
             $page->getContent()
@@ -990,7 +1053,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickCss($page, '.select-all-container input[name="selectAll"]');
         $this->clickCss($page, 'button#cancelSelected');
         $this->clickCss($page, 'a#confirm_cancel_selected_yes');
-        $this->unfindCss($page, '.usercontent-table');
+        $this->unFindCss($page, '.usercontent-table');
         $this->assertStringContainsString(
             'No Ratings',
             $page->getContent()
@@ -1005,7 +1068,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
     public function testRefWorksExportButton(): void
     {
         // Go to a record view
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         // Click the first Export option in the drop-down menu
         $this->clickCss($page, '.export-toggle');
         $this->clickCss($page, '#export-options li a');

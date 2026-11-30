@@ -59,8 +59,6 @@ class GetItemStatusesFactory implements \Laminas\ServiceManager\Factory\FactoryI
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,
@@ -70,7 +68,7 @@ class GetItemStatusesFactory implements \Laminas\ServiceManager\Factory\FactoryI
         if (!empty($options)) {
             throw new \Exception('Unexpected options passed to factory.');
         }
-        $config = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigObject('config');
+        $config = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('config');
         $getThisEnabled = ($config['Record']['getThisEnabled'] ?? null) == true;
         $getThis = $getThisEnabled ? $container->get(\VuFind\GetThis\GetThisLoader::class) : null;
         $handler = new $requestedName(

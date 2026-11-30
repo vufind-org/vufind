@@ -89,6 +89,8 @@ class UserContentHelper implements HelperInterface
      */
     public function getUserContentRecordTitles(Paginator $contents): Paginator
     {
+        // Clone the object to avoid modifying the original data as a side-effect:
+        $contents = clone $contents;
         $ids = array_map(
             fn (array $content) => $content['source'] . '|' . $content['record_id'],
             iterator_to_array($contents)
@@ -98,6 +100,16 @@ class UserContentHelper implements HelperInterface
             $c['recordTitle'] = $records[$i]->getTitle() ?? '';
         }
         return $contents;
+    }
+
+    /**
+     * Get enabled tabs for user content as an array with controller names as keys and tab titles as values.
+     *
+     * @return array
+     */
+    public function getUserContentTabs(): array
+    {
+        return $this->accountCapabilities->getUserContentTabs();
     }
 
     /**
@@ -170,5 +182,15 @@ class UserContentHelper implements HelperInterface
     public function tagsEnabled(): bool
     {
         return $this->accountCapabilities->getTagSetting() !== 'disabled';
+    }
+
+    /**
+     * Are list tags enabled?
+     *
+     * @return bool
+     */
+    public function listTagsEnabled(): bool
+    {
+        return $this->accountCapabilities->getListTagSetting() === 'enabled';
     }
 }

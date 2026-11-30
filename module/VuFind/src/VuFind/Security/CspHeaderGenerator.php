@@ -32,6 +32,8 @@ namespace VuFind\Security;
 use Laminas\Http\Header\ContentSecurityPolicy;
 use Laminas\Http\Header\ContentSecurityPolicyReportOnly;
 use Laminas\Http\Header\GenericHeader;
+use PHPMD\Attribute\SuppressWarnings;
+use PHPMD\Rule\Design\NumberOfChildren;
 
 use function in_array;
 
@@ -45,20 +47,12 @@ use function in_array;
  * @author   Josef Moravec <moravec@mzk.cz>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/ Wiki
- *
- * @SuppressWarnings(PHPMD.NumberOfChildren)
  */
+#[SuppressWarnings(NumberOfChildren::class)]
 class CspHeaderGenerator implements
     \Psr\Log\LoggerAwareInterface
 {
     use \VuFind\Log\LoggerAwareTrait;
-
-    /**
-     * Configuration for generator from contensecuritypolicy.ini.
-     *
-     * @var array
-     */
-    protected $config;
 
     /**
      * Generated nonce used for one request.
@@ -77,13 +71,12 @@ class CspHeaderGenerator implements
     /**
      * CspHeaderGenerator constructor.
      *
-     * @param \VuFind\Config\Config           $config         Configuration
+     * @param array                           $config         Configuration
      * @param \VuFind\Security\NonceGenerator $nonceGenerator Nonce generator
      */
-    public function __construct($config, $nonceGenerator)
+    public function __construct(protected array $config, $nonceGenerator)
     {
         $this->nonce = $nonceGenerator->getNonce();
-        $this->config = $config->toArray();
     }
 
     /**

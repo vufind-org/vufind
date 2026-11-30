@@ -32,13 +32,14 @@ namespace VuFind\ChannelProvider;
 use VuFind\Cache\Manager as CacheManager;
 use VuFind\ChannelProvider\PluginManager as ChannelManager;
 use VuFind\Http\PhpEnvironment\Request as HttpRequest;
+use VuFind\I18n\Locale\LocaleSettings;
 use VuFind\Record\Loader as RecordLoader;
 use VuFind\Search\Base\Results;
 use VuFind\Search\SearchRunner;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 use function in_array;
-use function intval;
 
 /**
  * Channel loader.
@@ -54,25 +55,39 @@ class ChannelLoader
     use BatchTrait;
 
     /**
+     * Current locale (used for caching).
+     *
+     * @var string
+     */
+    protected string $locale;
+
+    /**
      * Constructor.
      *
-     * @param array          $config         Channels configuration
-     * @param CacheManager   $cacheManager   Cache manager
-     * @param ChannelManager $channelManager Channel manager
-     * @param SearchRunner   $searchRunner   Search runner
-     * @param RecordLoader   $recordLoader   Record loader
-     * @param HttpRequest    $request        HTTP request
-     * @param string         $locale         Current locale (used for caching)
+     * @param array                 $config         Channels configuration
+     * @param CacheManager          $cacheManager   Cache manager
+     * @param ChannelManager        $channelManager Channel manager
+     * @param SearchRunner          $searchRunner   Search runner
+     * @param RecordLoader          $recordLoader   Record loader
+     * @param HttpRequest           $request        HTTP request
+     * @param string|LocaleSettings $locale         Current locale, or LocalSettings to provide it (used for caching)
      */
+    #[Autowire]
     public function __construct(
+        #[Autowire(config: 'channels')]
         protected array $config,
         protected CacheManager $cacheManager,
         protected ChannelManager $channelManager,
         protected SearchRunner $searchRunner,
         protected RecordLoader $recordLoader,
+        #[Autowire(service: 'Request')]
         protected HttpRequest $request,
-        protected string $locale = ''
+        #[Autowire(service: LocaleSettings::class)]
+        string|LocaleSettings $locale = ''
     ) {
+        $this->locale = $locale instanceof LocaleSettings
+            ? $locale->getUserLocale()
+            : $locale;
     }
 
     /**
@@ -143,9 +158,8 @@ class ChannelLoader
      * @param string $source        Backend to use
      *
      * @return Results
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function performChannelSearch($searchRequest, $providers, $source)
     {
         // Perform search and configure providers:
@@ -194,8 +208,10 @@ class ChannelLoader
     protected function getChannelProviders($source, $configSection, $activeId = null)
     {
         $providerIds = $this->config["source.$source"][$configSection] ?? [];
-        $finalIds = (!empty($activeId) && in_array($activeId, $providerIds))
-            ? [$activeId] : $providerIds;
+        // If an active ID is set, find that ID or return nothing; otherwise, return all available providers.
+        $finalIds = !empty($activeId)
+            ? (in_array($activeId, $providerIds) ? [$activeId] : [])
+            : $providerIds;
         return array_map([$this, 'getChannelProvider'], $finalIds);
     }
 
@@ -251,7 +267,7 @@ class ChannelLoader
         }
 
         // Only use the cache for the first page of results:
-        $page = intval($this->request->getQuery('page', 1));
+        $page = (int)($this->request->getQuery('page', 1));
         $useCache = ($cacheKey && $page === 1);
 
         // Fetch channel data from cache, or populate cache if necessary:
@@ -279,6 +295,7 @@ class ChannelLoader
      * @param string $activeChannel  Channel being requested (optional, used w/ token)
      * @param string $source         Search backend to use
      * @param array  $configSections Prioritized list of configuration sections to check
+     * @param string $context        Context of channel load ('default' for normal Channels page, 'tab' for record tab)
      *
      * @return array
      */
@@ -287,7 +304,8 @@ class ChannelLoader
         $token = null,
         $activeChannel = null,
         $source = DEFAULT_SEARCH_BACKEND,
-        array $configSections = ['record']
+        array $configSections = ['record'],
+        string $context = 'default'
     ) {
         // Load record:
         $driver = $this->recordLoader->load($recordId, $source);
@@ -304,14 +322,15 @@ class ChannelLoader
         // Collect details:
         $channels = [];
         foreach ($providers as $provider) {
+            $provider->applyPaginationFromRequest($this->request);
             $channels = array_merge(
                 $channels,
-                $provider->getFromRecord($driver, $token)
+                $provider->getFromRecord($driver, $token, $context)
             );
         }
 
         // Return context array:
-        return $this->addConfigToContext(compact('driver', 'channels', 'token'));
+        return $this->addConfigToContext(compact('driver', 'channels', 'token', 'configSections'));
     }
 
     /**

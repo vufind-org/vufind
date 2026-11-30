@@ -33,9 +33,10 @@ use Laminas\Mvc\MvcEvent;
 use Laminas\Stdlib\RequestInterface as Request;
 use Laminas\View\Resolver\TemplatePathStack;
 use Psr\Container\ContainerInterface;
-use VuFind\Config\Config;
 use VuFind\Cookie\CookieManager;
 use VuFind\View\GlobalsContainer;
+
+use function is_callable;
 
 /**
  * VuFind Theme Initializer.
@@ -48,13 +49,6 @@ use VuFind\View\GlobalsContainer;
  */
 class Initializer
 {
-    /**
-     * Theme configuration object.
-     *
-     * @var Config
-     */
-    protected $config;
-
     /**
      * Map of theme aliases to theme names (null if uninitialized).
      *
@@ -107,7 +101,7 @@ class Initializer
     /**
      * Constructor.
      *
-     * @param Config                      $config           Configuration object
+     * @param array                       $config           Configuration array
      * containing these keys:
      * <ul>
      *   <li>theme - the name of the default theme for non-mobile devices</li>
@@ -126,11 +120,8 @@ class Initializer
      * @param MvcEvent|ContainerInterface $eventOrContainer Laminas MVC Event object
      * OR service container object
      */
-    public function __construct(Config $config, $eventOrContainer)
+    public function __construct(protected array $config, $eventOrContainer)
     {
-        // Store parameters:
-        $this->config = $config;
-
         if ($eventOrContainer instanceof MvcEvent) {
             $this->event = $eventOrContainer;
             $this->serviceManager = $this->event->getApplication()
@@ -210,16 +201,16 @@ class Initializer
     {
         if ($this->themeMap === null) {
             // Set up special-case 'standard', 'mobile' and 'admin' aliases:
-            $this->themeMap = ['standard' => $this->config->theme];
-            if (isset($this->config->mobile_theme)) {
-                $this->themeMap['mobile'] = $this->config->mobile_theme;
+            $this->themeMap = ['standard' => $this->config['theme']];
+            if (isset($this->config['mobile_theme'])) {
+                $this->themeMap['mobile'] = $this->config['mobile_theme'];
             }
-            if (isset($this->config->admin_theme)) {
-                $this->themeMap['admin'] = $this->config->admin_theme;
+            if (isset($this->config['admin_theme'])) {
+                $this->themeMap['admin'] = $this->config['admin_theme'];
             }
 
             // Parse the alternate theme settings for additional options:
-            $parts = explode(',', $this->config->alternate_themes ?? '');
+            $parts = explode(',', $this->config['alternate_themes'] ?? '');
             foreach ($parts as $part) {
                 $subparts = explode(':', $part);
                 if (!empty($subparts[1])) {
@@ -251,14 +242,14 @@ class Initializer
             isset($this->event)
             && ($routeMatch = $this->event->getRouteMatch())
             && $routeMatch->getParam('admin_route')
-            && ($this->config->admin_enabled ?? false)
+            && ($this->config['admin_enabled'] ?? false)
             && isset($themes['admin'])
         ) {
             return 'admin';
         }
 
         // Load standard configuration options:
-        if (PHP_SAPI == 'cli') {
+        if (PHP_SAPI === 'cli') {
             return 'standard';
         }
 
@@ -311,8 +302,8 @@ class Initializer
     protected function getThemeOptions(string $selectedUI, string $currentTheme): array
     {
         $options = [];
-        if (isset($this->config->selectable_themes)) {
-            $parts = explode(',', $this->config->selectable_themes);
+        if (isset($this->config['selectable_themes'])) {
+            $parts = explode(',', $this->config['selectable_themes']);
             $foundSelected = false;
             foreach ($parts as $part) {
                 $subparts = explode(':', $part);
@@ -374,8 +365,8 @@ class Initializer
         $resources = $this->serviceManager->get(ResourceContainer::class);
 
         // Set generator if necessary:
-        if (isset($this->config->generator)) {
-            $resources->setGenerator($this->config->generator);
+        if (isset($this->config['generator'])) {
+            $resources->setGenerator($this->config['generator']);
         }
 
         // Determine doctype and apply it:
@@ -445,16 +436,13 @@ class Initializer
         }
 
         if (!empty($pathStack)) {
-            try {
-                $translator = $this->serviceManager
-                    ->get(\Laminas\Mvc\I18n\Translator::class);
-                $pm = $translator->getPluginManager();
-                $pm->get('ExtendedIni')->addToPathStack($pathStack);
-            } catch (\Laminas\Mvc\I18n\Exception\BadMethodCallException $e) {
-                // This exception likely indicates that translation is disabled,
-                // so we can't proceed.
+            $translator = $this->serviceManager->get(\Laminas\Translator\TranslatorInterface::class);
+            if (!is_callable([$translator, 'getPluginManager'])) {
+                // Translation is disabled, or translator is not compatible with Laminas\I18n\Translator\Translator.
                 return;
             }
+            $pm = $translator->getPluginManager();
+            $pm->get('ExtendedIni')->addToPathStack($pathStack);
 
             // Override the default cache with a theme-specific cache to avoid
             // key collisions in a multi-theme environment.

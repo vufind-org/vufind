@@ -29,13 +29,14 @@
 
 namespace VuFindTest\Auth;
 
+use Closure;
 use Laminas\Http\PhpEnvironment\Request;
+use Laminas\Session\ManagerInterface;
 use Laminas\Session\SessionManager;
 use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Auth\Manager;
 use VuFind\Auth\PluginManager;
 use VuFind\Auth\UserSessionPersistenceInterface;
-use VuFind\Config\Config;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\UserServiceInterface;
 
@@ -550,7 +551,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @param array                            $config         Configuration
      * @param ?UserSessionPersistenceInterface $userSession    User session persistence service
-     * @param ?SessionManager                  $sessionManager Session manager
+     * @param ?ManagerInterface                $sessionManager Session manager
      * @param ?PluginManager                   $pm             Authentication plugin manager
      *
      * @return Manager
@@ -558,10 +559,9 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     protected function getManager(
         array $config = [],
         ?UserSessionPersistenceInterface $userSession = null,
-        ?SessionManager $sessionManager = null,
+        ?ManagerInterface $sessionManager = null,
         ?PluginManager $pm = null
     ): Manager {
-        $config = new Config($config);
         $cookies = new \VuFind\Cookie\CookieManager([]);
         $csrf = new \VuFind\Validator\SessionCsrf(
             [
@@ -572,7 +572,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         $loginTokenManager = $this->createMock(\VuFind\Auth\LoginTokenManager::class);
         $ils = $this->createMock(\VuFind\ILS\Connection::class);
         $ils->method('loginIsHidden')->willReturn(false);
-        $viewRenderer = $this->createMock(\Laminas\View\Renderer\RendererInterface::class);
         return new Manager(
             $config,
             $this->createMock(UserServiceInterface::class),
@@ -583,7 +582,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
             $csrf,
             $loginTokenManager,
             $ils,
-            $viewRenderer,
+            Closure::fromCallable(fn () => 'http://localhost/'),
             $this->createMock(\VuFind\Db\Service\AuditEventServiceInterface::class)
         );
     }
@@ -591,11 +590,11 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     /**
      * Get a mock session manager.
      *
-     * @return MockObject&SessionManager
+     * @return MockObject&ManagerInterface
      */
-    protected function getMockSessionManager(): MockObject&SessionManager
+    protected function getMockSessionManager(): MockObject&ManagerInterface
     {
-        return $this->createMock(\Laminas\Session\SessionManager::class);
+        return $this->createMock(\Laminas\Session\ManagerInterface::class);
     }
 
     /**

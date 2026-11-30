@@ -29,7 +29,6 @@
 
 namespace VuFindTest\ILS;
 
-use VuFind\Config\Config;
 use VuFind\ILS\Connection;
 use VuFindTest\Feature\ConfigRelatedServicesTrait;
 
@@ -60,9 +59,9 @@ class ConnectionTest extends \PHPUnit\Framework\TestCase
      */
     public function setUp(): void
     {
-        $config = new Config(['driver' => 'Demo']);
+        $config = ['driver' => 'Demo'];
         $driverManager = $this->createMock(\VuFind\ILS\Driver\PluginManager::class);
-        $driverManager->method('has')->willReturn('Demo');
+        $driverManager->method('has')->willReturn(true);
         $mockConfigManager = $this->getMockConfigManager();
         $this->connection = new Connection(
             $config,

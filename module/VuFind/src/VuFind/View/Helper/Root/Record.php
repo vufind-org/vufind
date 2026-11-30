@@ -29,11 +29,9 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Helper\ServerUrl;
-use Laminas\View\Renderer\RendererInterface;
 use Laminas\View\Resolver\ResolverInterface;
-use VuFind\Config\Config;
 use VuFind\Cover\Router as CoverRouter;
+use VuFind\Db\Entity\CommentsEntityInterface;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Entity\UserListEntityInterface;
 use VuFind\Db\Service\CommentsServiceInterface;
@@ -41,11 +39,14 @@ use VuFind\Db\Service\DbServiceAwareInterface;
 use VuFind\Db\Service\DbServiceAwareTrait;
 use VuFind\Db\Service\UserListServiceInterface;
 use VuFind\Db\Service\UserResourceServiceInterface;
+use VuFind\Http\RouteHelper;
+use VuFind\Http\ServerUrlHelper;
 use VuFind\Search\Memory;
 use VuFind\Search\UrlQueryHelper;
 use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Tags\TagsService;
 use VuFind\View\GlobalsContainer;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function get_class;
 use function in_array;
@@ -77,23 +78,23 @@ class Record implements DbServiceAwareInterface
     /**
      * Constructor.
      *
-     * @param TagsService       $tagsService       Tags service
-     * @param CoverRouter       $coverRouter       Cover router
-     * @param Memory            $searchMemory      Search memory
-     * @param Context           $contextHelper     Context helper
-     * @param RendererInterface $viewRenderer      View renderer
-     * @param ResolverInterface $viewResolver      View resolver
-     * @param SearchTabs        $searchTabs        SearchTabs helper
-     * @param TransEsc          $transEsc          TransEsc helper
-     * @param Highlight         $highlight         Highlight helper
-     * @param AddEllipsis       $addEllipsis       AddEllipsis helper
-     * @param EscapeOrCleanHtml $escapeOrCleanHtml EscapeOrCleanHtml helper
-     * @param Truncate          $truncate          Truncate helper
-     * @param Auth              $auth              Auth helper
-     * @param Url               $url               Url helper
-     * @param ServerUrl         $serverUrl         ServerUrl helper
-     * @param GlobalsContainer  $globalsContainer  Global data container
-     * @param ?Config           $config            Configuration from config.ini
+     * @param TagsService               $tagsService       Tags service
+     * @param CoverRouter               $coverRouter       Cover router
+     * @param Memory                    $searchMemory      Search memory
+     * @param Context                   $contextHelper     Context helper
+     * @param TemplateRendererInterface $templateRenderer  Template renderer
+     * @param ResolverInterface         $viewResolver      View resolver
+     * @param SearchTabs                $searchTabs        SearchTabs helper
+     * @param TransEsc                  $transEsc          TransEsc helper
+     * @param Highlight                 $highlight         Highlight helper
+     * @param AddEllipsis               $addEllipsis       AddEllipsis helper
+     * @param EscapeOrCleanHtml         $escapeOrCleanHtml EscapeOrCleanHtml helper
+     * @param Truncate                  $truncate          Truncate helper
+     * @param Auth                      $auth              Auth helper
+     * @param RouteHelper               $routeHelper       RouteHelper
+     * @param ServerUrlHelper           $serverUrlHelper   Server URL helper
+     * @param GlobalsContainer          $globalsContainer  Global data container
+     * @param ?array                    $config            Configuration from config.ini
      */
     public function __construct(
         protected TagsService $tagsService,
@@ -101,7 +102,7 @@ class Record implements DbServiceAwareInterface
         protected Memory $searchMemory,
         #[Autowire(container: 'ViewHelperManager')]
         Context $contextHelper,
-        RendererInterface $viewRenderer,
+        TemplateRendererInterface $templateRenderer,
         ResolverInterface $viewResolver,
         #[Autowire(container: 'ViewHelperManager')]
         protected SearchTabs $searchTabs,
@@ -117,15 +118,13 @@ class Record implements DbServiceAwareInterface
         protected Truncate $truncate,
         #[Autowire(container: 'ViewHelperManager')]
         protected Auth $auth,
-        #[Autowire(container: 'ViewHelperManager')]
-        protected Url $url,
-        #[Autowire(container: 'ViewHelperManager')]
-        protected ServerUrl $serverUrl,
+        protected RouteHelper $routeHelper,
+        protected ServerUrlHelper $serverUrlHelper,
         protected GlobalsContainer $globalsContainer,
-        #[Autowire(config: 'config', configType: 'object')]
-        protected ?Config $config = null
+        #[Autowire(config: 'config', configType: 'array')]
+        protected ?array $config = null
     ) {
-        $this->setClassBasedTemplateRendererDependencies($viewRenderer, $viewResolver, $contextHelper);
+        $this->setClassBasedTemplateRendererDependencies($templateRenderer, $viewResolver, $contextHelper);
     }
 
     /**
@@ -158,10 +157,12 @@ class Record implements DbServiceAwareInterface
     {
         $template = 'RecordDriver/%s/' . $name;
         $className = get_class($this->driver);
+        $context ??= [];
+        $context['driver'] ??= $this->driver;
         return $this->renderClassTemplate(
             $template,
             $className,
-            $context ?? ['driver' => $this->driver],
+            $context,
             $throw
         );
     }
@@ -204,7 +205,7 @@ class Record implements DbServiceAwareInterface
     public function getComments(): array
     {
         return $this->getDbService(CommentsServiceInterface::class)->getRecordComments(
-            $this->driver->getUniqueId(),
+            $this->driver->getUniqueID(),
             $this->driver->getSourceIdentifier()
         );
     }
@@ -299,7 +300,7 @@ class Record implements DbServiceAwareInterface
     public function getListNotes($list_id = null, $user_id = null)
     {
         $data = $this->getDbService(UserResourceServiceInterface::class)->getFavoritesForRecord(
-            $this->driver->getUniqueId(),
+            $this->driver->getUniqueID(),
             $this->driver->getSourceIdentifier(),
             $list_id,
             $user_id
@@ -399,7 +400,7 @@ class Record implements DbServiceAwareInterface
         UserEntityInterface|int|null $ownerOrId = null
     ): array {
         return $this->tagsService->getRecordTags(
-            $this->driver->getUniqueId(),
+            $this->driver->getUniqueID(),
             $this->driver->getSourceIdentifier(),
             0,
             $listOrId,
@@ -427,7 +428,7 @@ class Record implements DbServiceAwareInterface
         UserEntityInterface|int|null $ownerOrId = null
     ): array {
         return $this->tagsService->getRecordTagsFromFavorites(
-            $this->driver->getUniqueId(),
+            $this->driver->getUniqueID(),
             $this->driver->getSourceIdentifier(),
             0,
             $listOrId,
@@ -526,10 +527,8 @@ class Record implements DbServiceAwareInterface
         $context = ['driver' => $this->driver, 'tab' => $tab];
         $classParts = explode('\\', $tab::class);
         $template = 'RecordTab/' . strtolower(array_pop($classParts)) . '.phtml';
-        $oldContext = $this->contextHelper->apply($context);
-        $html = $this->viewRenderer->render($template);
-        $this->contextHelper->restore($oldContext);
-        return $html;
+
+        return $this->getTemplateRenderer()->renderTemplateAsString(null, $template, $context);
     }
 
     /**
@@ -545,13 +544,14 @@ class Record implements DbServiceAwareInterface
     /**
      * Render a search result for the specified view mode.
      *
-     * @param string $view View mode to use.
+     * @param string $view    View mode to use
+     * @param array  $context Rendering context
      *
      * @return string
      */
-    public function getSearchResult($view)
+    public function getSearchResult($view, array $context = [])
     {
-        return $this->renderTemplate('result-' . $view . '.phtml');
+        return $this->renderTemplate('result-' . $view . '.phtml', $context);
     }
 
     /**
@@ -606,10 +606,10 @@ class Record implements DbServiceAwareInterface
     {
         static $previewContexts = false;
         if (false === $previewContexts) {
-            $previewContexts = isset($this->config->Content->linkPreviewsToCovers)
+            $previewContexts = isset($this->config['Content']['linkPreviewsToCovers'])
                 ? array_map(
                     'trim',
-                    explode(',', $this->config->Content->linkPreviewsToCovers)
+                    explode(',', $this->config['Content']['linkPreviewsToCovers'])
                 ) : ['*'];
         }
         return in_array('*', $previewContexts)
@@ -665,15 +665,12 @@ class Record implements DbServiceAwareInterface
      */
     protected function getCoverSize($context, $default = 'medium')
     {
-        if (
-            isset($this->config->Content->coversize)
-            && !$this->config->Content->coversize
-        ) {
+        if (!($this->config['Content']['coversize'] ?? true)) {
             // covers disabled entirely
             return false;
         }
         // check for context-specific overrides
-        return $this->config->Content->coversize[$context] ?? $default;
+        return $this->config['Content']['coversize'][$context] ?? $default;
     }
 
     /**
@@ -686,10 +683,8 @@ class Record implements DbServiceAwareInterface
     public function getThumbnailAlignment($context = 'result')
     {
         $configField = $context . 'ThumbnailsOnLeft';
-        $left = !isset($this->config->Site->$configField)
-            ? true : $this->config->Site->$configField;
-        $mirror = !isset($this->config->Site->mirrorThumbnailsRTL)
-            ? true : $this->config->Site->mirrorThumbnailsRTL;
+        $left = $this->config['Site'][$configField] ?? true;
+        $mirror = $this->config['Site']['mirrorThumbnailsRTL'] ?? true;
         if ($this->globalsContainer['rtl'] && !$mirror) {
             $left = !$left;
         }
@@ -714,7 +709,7 @@ class Record implements DbServiceAwareInterface
         $size = 3,
         $margin = 4
     ) {
-        if (!isset($this->config->QRCode)) {
+        if (!isset($this->config['QRCode'])) {
             return false;
         }
 
@@ -727,10 +722,7 @@ class Record implements DbServiceAwareInterface
                 return false;
         }
 
-        if (
-            !isset($this->config->QRCode->$key)
-            || !$this->config->QRCode->$key
-        ) {
+        if (!($this->config['QRCode'][$key] ?? false)) {
             return false;
         }
 
@@ -745,7 +737,7 @@ class Record implements DbServiceAwareInterface
             'text' => $text, 'level' => $level, 'size' => $size, 'margin' => $margin,
         ];
 
-        return ($this->url)('qrcode-show') . '?' . http_build_query($qrcode);
+        return $this->routeHelper->getUrlFromRoute('qrcode-show', queryParams: $qrcode);
     }
 
     /**
@@ -761,7 +753,7 @@ class Record implements DbServiceAwareInterface
         // Find out whether or not AJAX covers are enabled; this will control
         // whether dynamic URLs are resolved immediately or deferred until later
         // (see third parameter of getUrl() below).
-        $ajaxcovers = $this->config->Content->ajaxcovers ?? false;
+        $ajaxcovers = $this->config['Content']['ajaxcovers'] ?? false;
         return $this->coverRouter
             ? $this->coverRouter->getUrl($this->driver, $size, !$ajaxcovers)
             : false;
@@ -809,8 +801,8 @@ class Record implements DbServiceAwareInterface
             if (!isset($link['url'])) {
                 $routeParams = $link['routeParams'] ?? [];
 
-                $link['url'] = ($this->serverUrl)(
-                    ($this->url)($link['route'], $routeParams)
+                $link['url'] = $this->serverUrlHelper->getUrlForPath(
+                    $this->routeHelper->getUrlFromRoute($link['route'], $routeParams)
                 );
                 if (isset($link['queryString'])) {
                     $link['url'] .= $link['queryString'];
@@ -839,7 +831,7 @@ class Record implements DbServiceAwareInterface
      */
     protected function hasOpenUrlReplaceSetting()
     {
-        return $this->config?->OpenURL?->replace_other_urls ?? false;
+        return $this->config['OpenURL']['replace_other_urls'] ?? false;
     }
 
     /**
@@ -873,7 +865,7 @@ class Record implements DbServiceAwareInterface
             '_',
             ($idPrefix ? $idPrefix . '-' : '')
             . ($resultSetId ? $resultSetId . '-' : '')
-            . $this->driver->getUniqueId()
+            . $this->driver->getUniqueID()
         );
     }
 
@@ -886,7 +878,7 @@ class Record implements DbServiceAwareInterface
     {
         if ($this->driver) {
             return "{$this->driver->getSourceIdentifier()}"
-                . "|{$this->driver->getUniqueId()}";
+                . "|{$this->driver->getUniqueID()}";
         }
         throw new \Exception('No record driver found.');
     }

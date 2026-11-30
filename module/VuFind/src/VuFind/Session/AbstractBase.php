@@ -31,7 +31,6 @@
 
 namespace VuFind\Session;
 
-use VuFind\Config\Config;
 use VuFind\Db\Service\DbServiceAwareTrait;
 use VuFind\Db\Service\ExternalSessionServiceInterface;
 use VuFind\Db\Service\SearchServiceInterface;
@@ -71,13 +70,13 @@ abstract class AbstractBase implements HandlerInterface
     /**
      * Constructor.
      *
-     * @param ?Config $config Session configuration ([Session] section of
+     * @param ?array $config Session configuration ([Session] section of
      * config.ini)
      */
-    public function __construct(?Config $config = null)
+    public function __construct(?array $config = null)
     {
-        if (isset($config->lifetime)) {
-            $this->lifetime = $config->lifetime;
+        if (isset($config['lifetime'])) {
+            $this->lifetime = $config['lifetime'];
         }
     }
 
@@ -109,9 +108,8 @@ abstract class AbstractBase implements HandlerInterface
      * @param string $sess_name Session name
      *
      * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function open($sess_path, $sess_name): bool
     {
         return true;
@@ -154,9 +152,8 @@ abstract class AbstractBase implements HandlerInterface
      * @param int $sessMaxLifetime Maximum session lifetime.
      *
      * @return int|false
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function gc($sessMaxLifetime): int|false
     {
         // how often does this get called (if at all)?
