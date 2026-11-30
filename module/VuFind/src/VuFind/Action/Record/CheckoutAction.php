@@ -225,7 +225,7 @@ class CheckoutAction extends AbstractRecordAction
 
         // Success: Go to Display Checkouts
         if ($results['success'] ?? false) {
-            $checkedOutUrl = $this->routeHelper->getUrlFromRoute('myresearch-checkedout');
+            $checkedOutUrl = $this->routeHelper->getUrlFromRoute('checkouts-list');
             $dueDate = $results['dueDate'] ?? null;
             $msg = [
                 'html' => true,
