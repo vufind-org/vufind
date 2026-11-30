@@ -16,7 +16,6 @@ updates:
   - package-ecosystem: "npm"
     directories:
       - "/"
-      - "themes/bootstrap5"
     schedule:
       interval: "weekly"
     groups:
