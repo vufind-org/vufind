@@ -818,7 +818,6 @@ class KohaILSDI extends AbstractBase implements HttpServiceAwareInterface, Logge
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $this->debug(
@@ -1044,7 +1043,6 @@ class KohaILSDI extends AbstractBase implements HttpServiceAwareInterface, Logge
      *
      * @return string         URL to ILS's OPAC's place hold screen.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
 
     /*public function getHoldLink($id, $details)
     {
@@ -1598,7 +1596,6 @@ class KohaILSDI extends AbstractBase implements HttpServiceAwareInterface, Logge
      * @throws ILSException
      * @return array An array with the acquisitions data on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getPurchaseHistory($id)
     {
         try {

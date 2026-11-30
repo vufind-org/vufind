@@ -79,7 +79,6 @@ use function is_object;
  * @method Plugin\StorageRetrievalRequests storageRetrievalRequests()
  * StorageRetrievalRequests plugin
  */
-#[SuppressWarnings(NumberOfChildren::class)]
 class AbstractBase extends AbstractActionController implements AccessPermissionInterface, TranslatorAwareInterface
 {
     use EmailSettingsTrait;

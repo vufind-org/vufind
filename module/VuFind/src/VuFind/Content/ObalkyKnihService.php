@@ -188,7 +188,6 @@ class ObalkyKnihService implements
      * @return \stdClass|null
      * @throws \Exception
      */
-    #[SuppressWarnings(UnusedLocalVariable::class)]
     protected function getFromService(array $ids): ?\stdClass
     {
         $param = 'multi';

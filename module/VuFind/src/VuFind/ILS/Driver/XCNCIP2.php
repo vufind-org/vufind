@@ -929,7 +929,6 @@ class XCNCIP2 extends AbstractBase implements
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getConsortialHoldings(
         $id,
         ?array $patron = null,
@@ -1026,7 +1025,6 @@ class XCNCIP2 extends AbstractBase implements
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $ids = null;
@@ -1055,7 +1053,6 @@ class XCNCIP2 extends AbstractBase implements
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getPurchaseHistory($id)
     {
         // NCIP is not able to send acquisition data

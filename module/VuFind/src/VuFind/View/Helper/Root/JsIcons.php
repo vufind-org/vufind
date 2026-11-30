@@ -62,7 +62,6 @@ class JsIcons extends AbstractJsStrings
      *
      * @return string
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function mapValue($icon, string $key): string
     {
         return ($this->iconHelper)($icon);

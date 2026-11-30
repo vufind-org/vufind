@@ -449,7 +449,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         return $this->getItemStatusesForBiblio($id, $patron, $options);
@@ -465,7 +464,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      *
      * @return mixed     An array with the acquisitions data on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getPurchaseHistory($id)
     {
         return [];
@@ -594,7 +592,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * @return ?array          Associative array of patron info on successful login,
      * null on unsuccessful login.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function patronLogin($username, $password)
     {
         if (empty($username)) {
@@ -1064,7 +1061,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * @return array        An array of associative arrays with locationID and
      * locationDisplay keys
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getPickUpLocations($patron = false, $holdDetails = null)
     {
         $bibId = $holdDetails['id'] ?? null;
@@ -1955,7 +1951,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      *
      * @return array An array with key-value pairs.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getConfig(string $function, array $params = []): array
     {
         if ('getMyTransactionHistory' === $function) {

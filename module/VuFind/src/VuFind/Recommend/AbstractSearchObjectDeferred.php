@@ -157,7 +157,6 @@ abstract class AbstractSearchObjectDeferred implements RecommendInterface
      *
      * @return void
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function process($results)
     {
         // No action needed
