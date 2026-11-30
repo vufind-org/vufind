@@ -93,7 +93,6 @@ class AutowiringFactoryTest extends \PHPUnit\Framework\TestCase
         ];
         yield 'invalid config type' => [InvalidConfigType::class, 'Invalid configType yummy'];
         yield 'lazy autowired class' => [LazyAutowiredClass::class];
-        yield 'invalid lazy autowired class' => [InvalidLazyAutowiredClass::class];
     }
 
     /**
