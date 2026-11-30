@@ -398,7 +398,6 @@ class ComposedDriver extends AbstractMultiDriver
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         return $this->combineArraysOfAssociativeArrays(
@@ -759,7 +758,6 @@ class ComposedDriver extends AbstractMultiDriver
      *
      * @return bool True if holdings exist, False if they do not
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function hasHoldings($id)
     {
         return $this->defaultCall('hasHoldings', func_get_args());

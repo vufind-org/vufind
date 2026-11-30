@@ -123,7 +123,6 @@ class HTMLTree extends AbstractBase implements \VuFind\I18n\Translator\Translato
      *
      * @return mixed The desired hierarchy tree output (or false on error)
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function render(
         string $context,
         string $mode,

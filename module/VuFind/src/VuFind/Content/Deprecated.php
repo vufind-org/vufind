@@ -51,7 +51,6 @@ class Deprecated extends \VuFind\Content\AbstractBase
      * @throws \Exception
      * @return array     Returns array with table of contents data.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function loadByIsbn($key, \VuFindCode\ISBN $isbnObj)
     {
         error_log('Deprecated content provider called; check configuration.');

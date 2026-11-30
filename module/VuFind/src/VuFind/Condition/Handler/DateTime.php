@@ -50,7 +50,6 @@ class DateTime extends AbstractBase
      *
      * @return string
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getBaseValue(array $condition): string
     {
         return (new \DateTime())->format('Y-m-d H:i:s');

@@ -113,7 +113,6 @@ class Backend extends AbstractBackend
      *
      * @return RecordCollectionInterface
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function retrieve($id, ?ParamBag $params = null)
     {
         $response   = $this->connector->getRecord($id);

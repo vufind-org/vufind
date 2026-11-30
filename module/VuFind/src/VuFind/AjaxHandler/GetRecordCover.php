@@ -92,7 +92,7 @@ class GetRecordCover extends AbstractBase implements AjaxHandlerInterface
         $record = $this->recordLoader->load($recordId, $recordSource, true);
         $metadata = $this->coverRouter->getMetadata(
             $record,
-            $size ?? 'small',
+            $size,
             true,
             $this->useCoverFallbacksOnFail,
             true

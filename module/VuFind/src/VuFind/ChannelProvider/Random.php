@@ -113,7 +113,6 @@ class Random extends AbstractChannelProvider implements TranslatorAwareInterface
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -133,7 +132,6 @@ class Random extends AbstractChannelProvider implements TranslatorAwareInterface
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         $params = $results->getParams();

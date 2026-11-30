@@ -80,7 +80,6 @@ class Options extends \VuFind\Search\Base\Options
      *
      * @return array associative: location (top/side/etc.) => search settings
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getRecommendationSettings(?string $handler = null): array
     {
         $recommend = [];
