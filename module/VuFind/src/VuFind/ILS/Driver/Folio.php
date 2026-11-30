@@ -1816,11 +1816,11 @@ class Folio extends AbstractAPI implements
     }
 
     /**
-     * Get list of patron groups from FOLIO.  Cache as needed.
+     * Get list of patron groups from FOLIO. Cache as needed.
      *
      * @return array An array mapping a patron group UUID to its group name.
      */
-    protected function getPatronGroups()
+    protected function getPatronGroups(): array
     {
         $cacheKey = 'patronGroups';
         $patronGroups = $this->getCachedData($cacheKey);
