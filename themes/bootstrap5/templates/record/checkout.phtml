@@ -3,11 +3,11 @@
   $this->globals()['searchbox'] = false;
 ?>
 
-<h1><?= $this->driver->getTitle() ?></h1>
+<h1><?= $this->record($this->driver)->getTitleHtml() ?></h1>
 
 <dl>
   <dt>Author</dt>
-  <dd><?= $this->driver->getPrimaryAuthor() ?></dd>
+  <dd><?= $this->escapeHtml($this->driver->getPrimaryAuthor()) ?></dd>
 </dl>
 
 <a class="toolbar-btn icon-link" 
