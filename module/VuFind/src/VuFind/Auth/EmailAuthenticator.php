@@ -90,6 +90,7 @@ class EmailAuthenticator implements \VuFind\I18n\Translator\TranslatorAwareInter
         protected ServerUrlHelper $serverUrlHelper,
         protected RouteHelper $routeHelper,
         protected UserIpReader $userIpReader,
+        #[Autowire(config: 'config')]
         protected array $config,
         #[Autowire(container: DbServicePluginManager::class)]
         protected AuthHashServiceInterface $authHashService
