@@ -864,6 +864,44 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
+     * Data provider for testGetMyHoldsExcludeLocations.
+     *
+     * @return \Iterator<(int | string), array<mixed>>
+     */
+    public static function getMyHoldsExcludeLocationsProvider(): \Iterator
+    {
+        yield 'no locations' => [[], 'get-my-holds-single'];
+        yield 'one location' => [['ILL_SERVICE_1_PSEUDO_LOCATION'], 'get-my-holds-exclude-one-location'];
+        yield 'two locations' => [
+            ['ILL_SERVICE_1_PSEUDO_LOCATION', 'ILL_SERVICE_2_PSEUDO_LOCATION'],
+            'get-my-holds-exclude-two-locations',
+        ];
+    }
+
+    /**
+     * Test that list_exclude_location_codes adds location exclusions to the holds query.
+     *
+     * @param string[] $excludeCodes Value of the list_exclude_location_codes setting
+     * @param string   $fixture      Fixture asserting on the expected requests query
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('getMyHoldsExcludeLocationsProvider')]
+    public function testGetMyHoldsExcludeLocations(array $excludeCodes, string $fixture): void
+    {
+        $config = $this->defaultDriverConfig;
+        if (!empty($excludeCodes)) {
+            $config['Holds']['list_exclude_location_codes'] = $excludeCodes;
+        }
+        // The fixture asserts on the generated query; the result is unaffected by it.
+        $this->createConnector($fixture, $config);
+        $result = $this->driver->getMyHolds(['id' => 'foo']);
+        $this->assertEquals(1, $result['count']);
+        $this->assertEquals('fake-request-num', $result['records'][0]['reqnum']);
+    }
+
+    /**
      * Test calls to isHoldable when no excludeHoldLocationsCompareMode
      * config value is set.
      *

@@ -2358,7 +2358,7 @@ class Folio extends AbstractAPI implements
         $userQuery = '(requesterId == "' . $patron['id'] . '" '
             . 'or proxyUserId == "' . $patron['id'] . '")';
         $excludeLocationsQuery = $this->getHoldsExcludeLocationsQuery();
-        $query = ['query' => '(' . $userQuery . ' and status == Open* ' . $excludeLocationsQuery . ')'];
+        $query = ['query' => '(' . $userQuery . ' and status == Open*' . $excludeLocationsQuery . ')'];
         $holds = [];
 
         if ($limit = $params['limit'] ?? null) {
@@ -2448,7 +2448,7 @@ class Folio extends AbstractAPI implements
     /**
      * Helper function to getMyHolds. Generate a query to exclude items from
      * the results if their itemEffectiveLocation is one of a configured list.
-     * Coulc be used to exclude items that will also be retrieved in getMyILLRequests.
+     * Could be used to exclude items that will also be retrieved in getMyILLRequests.
      *
      * @return string The subquery string, or empty string if no exclusions are configured.
      */
