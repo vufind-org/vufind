@@ -61,7 +61,6 @@ class LoggedIn extends AbstractBase
      *
      * @return string
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getBaseValue(array $condition): string
     {
         return ($this->authManager->getIdentity() === null) ? 'false' : 'true';

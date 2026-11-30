@@ -1932,7 +1932,6 @@ class PAIA extends DAIA
      *
      * @return bool True if request is valid, false if not
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function checkStorageRetrievalRequestIsValid($id, $data, $patron)
     {
         return $this->checkRequestIsValid($id, $data, $patron);

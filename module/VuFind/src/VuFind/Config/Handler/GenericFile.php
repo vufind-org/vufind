@@ -54,7 +54,6 @@ class GenericFile extends AbstractBase
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function parseConfig(ConfigLocationInterface $configLocation, bool $handleParentConfig = true): array
     {
         $content = file_get_contents($configLocation->getPath());
