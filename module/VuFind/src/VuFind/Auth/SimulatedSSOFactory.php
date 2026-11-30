@@ -33,6 +33,7 @@ use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
+use VuFind\Application\CurrentContext;
 use VuFind\Http\RouteHelper;
 use VuFind\Http\ServerUrlHelper;
 
@@ -83,7 +84,7 @@ class SimulatedSSOFactory implements \Laminas\ServiceManager\Factory\FactoryInte
             $getUrl,
             $config,
             $container->get(\VuFind\Auth\ILSAuthenticator::class),
-            $container->get(\Laminas\Session\ManagerInterface::class)
+            $container->get(CurrentContext::class)->get('SessionId')
         );
     }
 }
