@@ -13,7 +13,7 @@
             ...$plugin->getSectionContext(),
             ...$item,
         ];
-        $html = $this->render($templateToUse, $context);
+        $html = $this->context($this)->renderInContext($templateToUse, $context);
       ?>
       <?= $this->makeTag($groupHasLabel ? 'li' : 'h2', $html, options: ['escapeContent' => false]) ?>
     <?php else: ?>

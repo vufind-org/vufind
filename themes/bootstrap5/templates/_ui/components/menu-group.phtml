@@ -35,7 +35,7 @@
             ...$item,
           ];
           if (isset($item['template'])) {
-            $renderedItem = $this->render($item['template'], $context);
+            $renderedItem = $this->context($this)->renderInContext($item['template'], $context);
           } else {
             $renderedItem = $this->component('menu-item', $context);
           }
