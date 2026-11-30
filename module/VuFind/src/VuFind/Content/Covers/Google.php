@@ -64,8 +64,6 @@ class Google extends \VuFind\Content\AbstractCover implements \VuFind\Http\Cachi
      * pointing to an ISBN object and 'issn' pointing to a string)
      *
      * @return string|bool URL of the image, or false if no valid image is found
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getUrl($key, $size, $ids)
     {

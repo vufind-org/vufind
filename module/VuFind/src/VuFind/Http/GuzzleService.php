@@ -165,7 +165,7 @@ class GuzzleService implements HttpServiceInterface
             'headers' => array_merge(
                 [
                     'Content-Type' => $type,
-                    'Content-Length' => strlen($body ?? ''),
+                    'Content-Length' => (string)strlen($body ?? ''),
                 ],
                 $headers
             ),

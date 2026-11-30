@@ -35,8 +35,6 @@ use VuFindSearch\Query\AbstractQuery;
 use VuFindSearch\Response\RecordCollectionFactoryInterface;
 use VuFindSearch\Response\RecordCollectionInterface;
 
-use function intval;
-
 /**
  * Pazpar2 backend.
  *
@@ -169,7 +167,7 @@ class Backend extends AbstractBackend
         $hits = $response->hit ?? [];
         $collection = $this->createRecordCollection(
             $hits,
-            intval($response->merged),
+            (int)$response->merged,
             $offset
         );
         $this->injectSourceIdentifier($collection);
@@ -254,8 +252,6 @@ class Backend extends AbstractBackend
      * @param int   $offset  Search offset
      *
      * @return RecordCollectionInterface
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function createRecordCollection($records, $total = 0, $offset = 0)
     {

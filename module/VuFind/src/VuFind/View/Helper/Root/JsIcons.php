@@ -61,8 +61,6 @@ class JsIcons extends AbstractJsStrings
      * @param string $key  JSON object key
      *
      * @return string
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function mapValue($icon, string $key): string
     {

@@ -45,8 +45,6 @@ use function get_class;
  * @author   Thomas Wagener <wagener@hebis.uni-frankfurt.de>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
- *
- * @SuppressWarnings(PHPMD.NumberOfChildren)
  */
 abstract class AbstractBase implements HandlerInterface
 {

@@ -188,7 +188,7 @@ class Innovative extends AbstractBase implements
 
                 // If this is the first row, it is the header row and has the column
                 // names
-                if ($count == 1) {
+                if ($count === 1) {
                     $keys[$i] = $cols[$i];
                 } elseif ($count > 1) { // not the first row, has holding info
                     //look for location column
@@ -276,8 +276,6 @@ class Innovative extends AbstractBase implements
      * @return array         On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
@@ -294,8 +292,6 @@ class Innovative extends AbstractBase implements
      *
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getPurchaseHistory($id)
     {
@@ -314,9 +310,8 @@ class Innovative extends AbstractBase implements
      * @param array  $details Item details from getHoldings return array
      *
      * @return string         URL to ILS's OPAC's place hold screen.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getHoldLink($id, $details)
     {
         // Strip ID

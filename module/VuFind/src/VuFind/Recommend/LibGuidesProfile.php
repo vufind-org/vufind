@@ -152,8 +152,6 @@ class LibGuidesProfile implements
      * request.
      *
      * @return void
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {

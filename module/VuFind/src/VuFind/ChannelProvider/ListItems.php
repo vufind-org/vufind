@@ -138,8 +138,6 @@ class ListItems extends AbstractChannelProvider
      * Channels page, 'tab' for record tab)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getFromRecord(
         RecordDriver $driver,
@@ -157,8 +155,6 @@ class ListItems extends AbstractChannelProvider
      * to load (if omitted, all channels will be loaded)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
@@ -278,7 +274,8 @@ class ListItems extends AbstractChannelProvider
             return $retVal;
         }
         $results = $this->resultsManager->get('Favorites');
-        $results->getParams()->initFromRequest(['id' => $list->getId()]);
+        $results->getParams()->initFromRequest(['id' => $list->getId(), 'page' => $this->page]);
+        $results->getParams()->setLimit($this->limit ?? $this->batchSize);
         $retVal['contents'] = $this->summarizeRecordDrivers($results->getResults());
         $retVal['links'][] = [
             'label' => 'channel_search',

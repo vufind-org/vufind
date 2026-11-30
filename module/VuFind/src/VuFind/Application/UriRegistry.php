@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Session view helper.
+ * URI registry plugin manager.
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2023.
+ * Copyright (C) The National Library of Finland 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,74 +21,69 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
- * @package  View_Helpers
+ * @package  Application
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
 
-namespace VuFind\View\Helper\Root;
+namespace VuFind\Application;
 
-use Laminas\Session\Container as SessionContainer;
+use VuFind\Http\RouteHelper;
+use VuFind\Http\ServerUrlHelper;
 use VuFind\ServiceManager\Factory\Autowire;
-use VuFind\Session\SessionContainerRegistry;
 
 /**
- * Session view helper.
+ * URI registry plugin manager.
  *
  * @category VuFind
- * @package  View_Helpers
+ * @package  Application
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class Session
+class UriRegistry extends \VuFind\ServiceManager\AbstractValueContainer
 {
     /**
-     * Config constructor.
+     * Constructor.
      *
-     * @param SessionContainer $sessionContainer Session container
+     * @param ServerUrlHelper $serverUrlHelper Server URL helper
+     * @param RouteHelper     $routeHelper     Route helper
      */
+    #[Autowire]
     public function __construct(
-        #[Autowire(container: SessionContainerRegistry::class, service: 'SessionHelper')]
-        protected SessionContainer $sessionContainer
+        protected ServerUrlHelper $serverUrlHelper,
+        protected RouteHelper $routeHelper,
     ) {
     }
 
     /**
-     * Return this object.
+     * Get absolute base URL.
      *
-     * @return static
+     * @return string
      */
-    public function __invoke(): static
+    protected function getValueAbsoluteBaseUrl(): string
     {
-        return $this;
+        return $this->serverUrlHelper->getUrlForPath($this->getValueBaseUrlPath());
     }
 
     /**
-     * Get an item from the session container.
+     * Get absolute URL for the account-home route.
      *
-     * @param string $name Item name
-     *
-     * @return mixed
+     * @return string
      */
-    public function get(string $name)
+    protected function getValueAccountHomeAbsoluteUrl(): string
     {
-        return $this->sessionContainer->$name ?? null;
+        return $this->serverUrlHelper->getUrlForPath($this->routeHelper->getUrlFromRoute('account-home'));
     }
 
     /**
-     * Put an item to the session container.
+     * Get base path.
      *
-     * @param string $name  Item name
-     * @param mixed  $value Item value
-     *
-     * @return mixed Previous value
+     * @return string
      */
-    public function put(string $name, $value)
+    protected function getValueBaseUrlPath(): string
     {
-        $oldValue = $this->sessionContainer->$name ?? null;
-        $this->sessionContainer->$name = $value;
-        return $oldValue;
+        return $this->routeHelper->getUrlFromRoute('home');
     }
 }

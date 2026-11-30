@@ -50,8 +50,6 @@ class Deprecated extends \VuFind\Content\AbstractBase
      *
      * @throws \Exception
      * @return array     Returns array with table of contents data.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function loadByIsbn($key, \VuFindCode\ISBN $isbnObj)
     {

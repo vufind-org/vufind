@@ -185,8 +185,6 @@ class ObalkyKnihService implements
      *
      * @return \stdClass|null
      * @throws \Exception
-     *
-     * @SuppressWarnings(PHPMD.UnusedLocalVariable)
      */
     protected function getFromService(array $ids): ?\stdClass
     {
