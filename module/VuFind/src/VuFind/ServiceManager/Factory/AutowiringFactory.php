@@ -30,7 +30,6 @@
 namespace VuFind\ServiceManager\Factory;
 
 use ArrayAccess;
-use Closure;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 use LogicException;
 use Psr\Container\ContainerInterface;
@@ -223,12 +222,9 @@ class AutowiringFactory implements FactoryInterface
         $containerToUse = ($containerName = $autowireArgs['container'] ?? null)
             ? $container->get($containerName)
             : $container;
-        if ($autowireArgs['lazyLoad'] ?? false) {
-            $result = Closure::fromCallable(fn () => $containerToUse->get((string)$name));
-        } else {
-            $result = $containerToUse->get((string)$name);
-        }
-        return $result;
+        return ($autowireArgs['lazyLoad'] ?? false)
+            ? fn () => $containerToUse->get((string)$name)
+            : $containerToUse->get((string)$name);
     }
 
     /**
