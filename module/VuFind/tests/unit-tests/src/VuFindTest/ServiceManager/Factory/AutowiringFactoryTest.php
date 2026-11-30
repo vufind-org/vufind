@@ -52,7 +52,6 @@ use VuFindTest\ServiceManager\Factory\TestHarness\InvalidAutowiredClass2;
 use VuFindTest\ServiceManager\Factory\TestHarness\InvalidAutowiredClass3;
 use VuFindTest\ServiceManager\Factory\TestHarness\InvalidAutowiredClass4;
 use VuFindTest\ServiceManager\Factory\TestHarness\InvalidConfigType;
-use VuFindTest\ServiceManager\Factory\TestHarness\InvalidLazyAutowiredClass;
 use VuFindTest\ServiceManager\Factory\TestHarness\LazyAutowiredClass;
 
 /**
