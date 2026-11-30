@@ -134,7 +134,7 @@ class Facets extends AbstractChannelProvider implements TranslatorAwareInterface
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -181,6 +181,7 @@ class Facets extends AbstractChannelProvider implements TranslatorAwareInterface
      *
      * @return array
      */
+    #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         if (null !== $channelToken) {

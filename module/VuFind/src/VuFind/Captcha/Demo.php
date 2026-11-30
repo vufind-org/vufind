@@ -50,7 +50,7 @@ class Demo extends AbstractBase
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function verify(array $postParams, array $queryParams): bool
     {
         return ($postParams['demo_captcha'] ?? null) === 'demo';

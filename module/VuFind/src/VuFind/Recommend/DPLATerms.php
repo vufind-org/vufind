@@ -139,7 +139,7 @@ class DPLATerms implements RecommendInterface
      *
      * @return void
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         // No action needed.

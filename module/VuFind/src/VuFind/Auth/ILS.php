@@ -137,7 +137,7 @@ class ILS extends AbstractBase
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function supportsPasswordRecovery(?string $target = null): bool
     {
         return !empty($this->getCatalog()->checkFunction('resetPassword'));

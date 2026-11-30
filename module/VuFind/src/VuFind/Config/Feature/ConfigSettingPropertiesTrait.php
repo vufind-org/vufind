@@ -96,7 +96,7 @@ trait ConfigSettingPropertiesTrait
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function isRequiredSetting(
         string $setting,
         array $context = [],

@@ -108,7 +108,7 @@ class NewSearchItems extends AbstractChannelProvider implements TranslatorAwareI
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -128,7 +128,7 @@ class NewSearchItems extends AbstractChannelProvider implements TranslatorAwareI
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         $params = $this->paramManager->get($results->getParams()->getSearchClassId());
