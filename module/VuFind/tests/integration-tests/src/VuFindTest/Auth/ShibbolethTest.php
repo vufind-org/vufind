@@ -135,7 +135,7 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
             ? new SingleIdPConfigurationLoader($config)
             : new MultiIdPConfigurationLoader($config, $shibConfig);
         $obj = new Shibboleth(
-            $this->createMock(\Laminas\Session\ManagerInterface::class),
+            '<session id>',
             $loader,
             $this->createMock(\Laminas\Http\PhpEnvironment\Request::class),
             $this->createMock(\VuFind\Auth\ILSAuthenticator::class)
