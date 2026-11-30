@@ -76,7 +76,6 @@ class PayAction extends AbstractFinesAction implements LoggerAwareInterface
     /**
      * Constructor.
      *
-     * @param ?UserEntityInterface       $currentUser          Current user
      * @param Connection                 $ilsConnection        ILS connection
      * @param RecordsHelper              $ilsRecordsHelper     ILS records helper
      * @param CurrencyFormatter          $currencyFormatter    Currency formatter
@@ -86,10 +85,9 @@ class PayAction extends AbstractFinesAction implements LoggerAwareInterface
      * @param array                      $config               VuFind configuration
      * @param CsrfInterface              $csrf                 CSRF validator
      * @param ServerUrlHelper            $serverUrlHelper      Server URL helper
+     * @param ?UserEntityInterface       $currentUser          Current user
      */
     public function __construct(
-        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
-        ?UserEntityInterface $currentUser,
         Connection $ilsConnection,
         RecordsHelper $ilsRecordsHelper,
         CurrencyFormatter $currencyFormatter,
@@ -102,9 +100,10 @@ class PayAction extends AbstractFinesAction implements LoggerAwareInterface
         array $config,
         protected CsrfInterface $csrf,
         protected ServerUrlHelper $serverUrlHelper,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        protected ?UserEntityInterface $currentUser,
     ) {
         parent::__construct(
-            $currentUser,
             $ilsConnection,
             $ilsRecordsHelper,
             $currencyFormatter,
