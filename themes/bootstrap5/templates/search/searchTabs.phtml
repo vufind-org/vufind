@@ -2,6 +2,7 @@
   <?php
     $hasSelectedTab = false;
     $resultTotal = $this->results?->getResultTotal() ?? -1;
+    $showDisabledTabs = $this->config()->getArray('config')['SearchTabsSettings']['show_disabled_tabs'] ?? false;
   ?>
   <ul class="nav nav-tabs">
     <?php foreach ($searchTabs as $tab): ?>
@@ -15,6 +16,9 @@
             'class' => 'nav-item',
           ];
           if ($tab['disabled'] ?? false) {
+            if (!$showDisabledTabs) {
+              continue;
+            }
             $linkAttributes['class'] .= ' disabled';
             $linkAttributes['aria-disabled'] = 'true';
             $linkAttributes['tabindex'] = '-1';
