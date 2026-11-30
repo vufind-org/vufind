@@ -98,7 +98,8 @@ class EzproxyLoginAction extends AbstractTemplateRenderingAction
             if (!($ezproxyConfig['disable_ticket_auth_logging'] ?? false)) {
                 $this->log(
                     LogLevel::INFO,
-                    "EZproxy login to '" . $ezproxyHost . "' for '" . ($this->currentUser?->getUsername() ?? 'anonymous')
+                    "EZproxy login to '" . $ezproxyHost . "' for '"
+                    . ($this->currentUser?->getUsername() ?? 'anonymous')
                     . "' from IP address " . $request->getServerParams()['REMOTE_ADDR'] ?? '<unknown>',
                     prependClass: true
                 );
