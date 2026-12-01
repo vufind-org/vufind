@@ -64,6 +64,7 @@ use VuFind\Search\ResultScroller;
 use VuFind\Search\SearchNormalizer;
 use VuFind\Search\SearchRunner;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Session\SessionContainerRegistry;
 use VuFind\Solr\Utils as SolrUtils;
 use VuFind\View\Helper\Root\ResultFeed;
 use VuFindTheme\ThemeInfo;
@@ -150,6 +151,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param ThemeInfo                  $themeInfo                  Theme info
      * @param SearchHistory              $searchHistory              Search history
      * @param SearchOptionsPluginManager $searchOptionsPluginManager Search options plugin manager
+     * @param SessionContainerRegistry   $registry                   Registry for session containers
      */
     public function __construct(
         protected SearchRunner $searchRunner,
@@ -172,8 +174,10 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         protected ThemeInfo $themeInfo,
         protected SearchHistory $searchHistory,
         protected SearchOptionsPluginManager $searchOptionsPluginManager,
+        protected SessionContainerRegistry $registry,
     ) {
         parent::__construct();
+        $this->session = $registry->get('AbstractSearchAndResultsAction_Helper');
     }
 
     /**
@@ -329,7 +333,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         $tempSearchId = $this->getTempSearchId($searchId);
         // If needed and possible, get the search id from the temporary search id.
         if ($searchId === 0) {
-            $tempSearchIds = $this->getSession()->tempSearchIds ?? [];
+            $tempSearchIds = $this->session->tempSearchIds ?? [];
             $searchId = $tempSearchIds[$tempSearchId] ?? 0;
         }
 
@@ -414,10 +418,10 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         // Associate the temporary search id with the search id.
         $sid = $templateParams['results']->getSearchId();
         $tempSearchId = $this->getTempSearchId($sid);
-        $tempSearchIds = $this->getSession()->tempSearchIds ?? [];
+        $tempSearchIds = $this->session->tempSearchIds ?? [];
         if (array_key_exists($tempSearchId, $tempSearchIds)) {
             $tempSearchIds[$tempSearchId] = $sid;
-            $this->getSession()->tempSearchIds = $tempSearchIds;
+            $this->session->tempSearchIds = $tempSearchIds;
         }
 
         // Jump to only result, if configured:
@@ -1181,22 +1185,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
     }
 
     /**
-     * Grab the Container object for storing helper-specific session data.
-     *
-     * @return Container
-     */
-    protected function getSession(): Container
-    {
-        if (!isset($this->session)) {
-            $this->session = new Container(
-                'AbstractSearchAndResultsAction_Helper',
-                $this->sessionManager
-            );
-        }
-        return $this->session;
-    }
-
-    /**
      * Create a new temporary search id, save it into the session, and return it to be used as a parameter.
      *
      * @param int $searchId search id or 0
@@ -1205,13 +1193,13 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      */
     protected function createTempSearchId(int $searchId): string
     {
-        $tempSearchIds = $this->getSession()->tempSearchIds ?? [];
+        $tempSearchIds = $this->session->tempSearchIds ?? [];
         // Use a UUID as opposed to an incremented counter so that a user bookmarking the Advanced search home page
         // and using it in another session will not see values of a previous search.
         $tempSearchId = Uuid::uuid4()->toString();
         // If the search id is not given, the value will be changed when it is created.
         $tempSearchIds[$tempSearchId] = $searchId === 0 ? null : $searchId;
-        $this->getSession()->tempSearchIds = $tempSearchIds;
+        $this->session->tempSearchIds = $tempSearchIds;
         return $tempSearchId;
     }
 
@@ -1229,7 +1217,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         // Try to use a provided temporary search id.
         $tempSearchId = $this->getQueryParam('tempSearchId');
         // Discard if it is invalid or unknown.
-        $tempSearchIds = $this->getSession()->tempSearchIds ?? [];
+        $tempSearchIds = $this->session->tempSearchIds ?? [];
         if (
             $tempSearchId !== null
             && (
