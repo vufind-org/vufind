@@ -52,6 +52,7 @@ use function strlen;
 final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 {
     use \VuFindTest\Feature\AutocompleteTrait;
+    use \VuFindTest\Feature\EmailTrait;
     use \VuFindTest\Feature\LiveDatabaseTrait;
     use \VuFindTest\Feature\SearchSortTrait;
     use \VuFindTest\Feature\TagTrait;
@@ -217,7 +218,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->assertSame(['2', 'five', 'one', 'three 4'], $this->getTagsFromPage($page));
         // Remove a tag
         $this->clickCss($page, '.tagList .tag button');
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             3,
             function () use ($page): int {
                 $tags = $page->findAll('css', '.tagList .tag');
@@ -603,6 +604,30 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Test record view cite.
+     *
+     * @return void
+     */
+    public function testCite(): void
+    {
+        // Go to a record view
+        $page = $this->goToRecord();
+
+        // Click Cite
+        $this->clickCss($page, '.cite-record');
+        $this->waitForPageLoad($page);
+
+        // Check that citations are rendered
+        $this->waitForPageLoad($page);
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->assertStringContainsString(
+                'Person, F',
+                $this->findCssAndGetText($page, '#modal #citation-' . $format)
+            );
+        }
+    }
+
+    /**
      * Test record view email.
      *
      * @return void
@@ -613,7 +638,11 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->changeConfigs(
             [
                 'config' => [
-                    'Mail' => ['testOnly' => 1],
+                    'Mail' => [
+                        'testOnly' => true,
+                        'message_log' => $this->getEmailLogPath(),
+                        'message_log_format' => $this->getEmailLogFormat(),
+                    ],
                 ],
             ]
         );
@@ -640,6 +669,8 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         // Logout
         $this->clickCss($page, '.logoutOptions a.logout');
 
+        $this->resetEmailLog();
+
         // Go to a record view
         $page = $this->goToRecord();
         // Click email record without logging in
@@ -664,6 +695,11 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->closeLightbox($page);
         // Logout
         $this->clickCss($page, '.logoutOptions a.logout');
+
+        $email = (string)$this->getLoggedEmail()->getBody()->getBody();
+        $this->resetEmailLog();
+        $this->assertStringContainsString('This email was sent from: asdf@vufind.org', $email);
+        $this->assertStringContainsString('Dewey browse test', $email);
     }
 
     /**
@@ -739,7 +775,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->waitForPageLoad($page);
 
         // Make sure we're printing
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             'print=1',
             function () {
                 return $this->getCurrentQueryString(true);
@@ -904,7 +940,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->findCss($page, 'form.comment-form a');
         $this->clickCss($page, 'form.comment-form .btn-primary');
         // Check result (wait for the value to update):
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             [1, '80'],
             function () use ($page, $checked) {
                 $inputs = $page->findAll('css', $checked);
@@ -917,7 +953,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
             $this->clickCss($page, 'form.comment-form a');
             $this->clickCss($page, 'form.comment-form .btn-primary');
             // Check result (wait for the value to update):
-            $this->assertEqualsWithTimeout(
+            $this->assertSameWithTimeout(
                 [1, '70'],
                 function () use ($page, $checked) {
                     $inputs = $page->findAll('css', $checked);
@@ -982,7 +1018,7 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Remove comments, tags and ratings from user account menu
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/MyResearch/UserContent');
+        $session->visit($this->getVuFindUrl() . '/Account/UserContent');
         $page = $session->getPage();
         $this->findCss($page, '.usercontent-table');
         $this->assertCount(2, $page->findAll('css', 'div.user-comment-truncate'));

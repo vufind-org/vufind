@@ -54,8 +54,6 @@ class Deprecated extends AbstractChannelProvider
      * Channels page, 'tab' for record tab)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getFromRecord(
         RecordDriver $driver,
@@ -73,8 +71,6 @@ class Deprecated extends AbstractChannelProvider
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {

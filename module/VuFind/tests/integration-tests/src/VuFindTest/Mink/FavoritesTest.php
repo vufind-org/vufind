@@ -436,6 +436,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     public function testListSorting(): void
     {
         $session = $this->getMinkSession();
+        // Use legacy path intentionally:
         $session->visit($this->getVuFindUrl() . '/MyResearch/Favorites');
         $page = $session->getPage();
         $this->fillInLoginForm($page, 'username2', 'test', false);
@@ -476,7 +477,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     public function testFavoriteFaceting(): void
     {
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/MyResearch/Favorites');
+        $session->visit($this->getVuFindUrl() . '/Lists/AllItems');
         $page = $session->getPage();
         $this->fillInLoginForm($page, 'username2', 'test', false);
         $this->submitLoginForm($page, false);
@@ -569,7 +570,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
         $this->submitLoginForm($page);
         $this->waitForPageLoad($page);
         // Go to saved lists
-        $path = '/MyResearch/Home';
+        $path = '/Account/Home';
         $session->visit($this->getVuFindUrl() . $path);
         $this->waitForPageLoad($page);
         return $page;
@@ -578,17 +579,14 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Adjust configs for bulk testing, then go to user account.
      *
+     * @param array $extraConfig Extra config settings
+     *
      * @return DocumentElement
      */
-    protected function setupBulkTest(): DocumentElement
+    protected function setupBulkTest($extraConfig = []): DocumentElement
     {
-        $this->changeConfigs(
-            ['config' =>
-                [
-                    'Mail' => ['testOnly' => 1],
-                ],
-            ]
-        );
+        $extraConfig['config']['Mail']['testOnly'] = 1;
+        $this->changeConfigs($extraConfig);
         return $this->goToUserAccount();
     }
 
@@ -653,6 +651,61 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Test that the single cite control works.
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
+    public function testSingleCite(): void
+    {
+        $this->changeConfigs(['config' => ['Citation' => ['list_single' => true]]]);
+        $page = $this->goToUserAccount();
+
+        // Click cite link
+        $this->clickCss($page, '.result-links .cite');
+        $this->waitForPageLoad($page);
+
+        // Check that citations are rendered
+        $this->waitForPageLoad($page);
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->assertStringContainsString(
+                'Person, F',
+                $this->findCssAndGetText($page, '#modal #citation-' . $format)
+            );
+        }
+    }
+
+    /**
+     * Test that the bulk cite control works.
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
+    public function testBulkCite(): void
+    {
+        $page = $this->setupBulkTest(['config' => ['Citation' => ['list_bulk' => true]]]);
+
+        // First try clicking without selecting anything:
+        $button = $this->findCss($page, '[name=bulkActionForm] [name=cite]');
+        $button->click();
+        $this->checkForNonSelectedMessage($page);
+
+        // Now do it for real -- we should get an cite option list:
+        $this->selectAllItemsInList($page);
+        $button->click();
+
+        // Check that citations are rendered
+        $this->waitForPageLoad($page);
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->findCss($page, '#modal #tab-button-' . $format);
+            $this->assertStringContainsString(
+                'Person, F',
+                $this->findCssAndGetText($page, '#modal .tab-pane #citation-' . $format . '-0')
+            );
+        }
+    }
+
+    /**
      * Test that the export control works.
      *
      * @return void
@@ -702,7 +755,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
         $this->selectAllItemsInList($page);
         $this->clickCss($page, '[name=bulkActionForm] [name=print]');
 
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             'print=true',
             function () {
                 return $this->getCurrentQueryString(true);

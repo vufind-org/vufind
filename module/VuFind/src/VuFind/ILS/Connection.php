@@ -441,9 +441,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * @param array $params         An array of function-specific params (or null)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodcancelHolds(array $functionConfig, array $params): array
     {
         $response = [];
@@ -475,9 +474,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * @param array $params         An array of function-specific params (or null)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodRenewals(array $functionConfig, array $params): array
     {
         $response = [];
@@ -544,9 +542,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * @param array $params         An array of function-specific params (or null)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodcancelStorageRetrievalRequests(
         array $functionConfig,
         array $params
@@ -613,7 +610,7 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
                 $response['extraFields'] = $functionConfig['extraFields'];
             }
             $response['helpText']
-                = $this->getHelpText($functionConfig['helpText']);
+                = $this->getHelpText($functionConfig['helpText'] ?? '');
         }
         return $response;
     }
@@ -629,9 +626,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * @param array $params         An array of function-specific params (or null)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodcancelILLRequests(array $functionConfig, array $params): array
     {
         $response = [];
@@ -675,9 +671,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * @param array $params         Patron data
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodchangePassword(array $functionConfig, array $params): array
     {
         if ($this->checkCapability('changePassword', [$params ?: []])) {
@@ -729,8 +724,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * @param array $params         Patron data
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function checkMethodgetMyTransactions(array $functionConfig, array $params): array
     {
@@ -751,8 +744,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * @param array $params         Patron data
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function checkMethodgetMyTransactionHistory(array $functionConfig, array $params): array
     {
@@ -773,8 +764,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * @param array $params         Patron data
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function checkMethodpurgeTransactionHistory(array $functionConfig, array $params): array
     {
@@ -795,8 +784,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * @param array $params         Patron data
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function checkMethodgetMyHolds(array $functionConfig, array $params): array
     {
@@ -817,9 +804,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * @param array $params         An array of function-specific params (or null)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodpatronLogin(array $functionConfig, array $params): array
     {
         return $functionConfig;
@@ -832,9 +818,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * @param array $params         An array of function-specific params (or null)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodregisterPayment(array $functionConfig, array $params): array
     {
         if ($this->checkCapability('registerPayment', [$params ?: []])) {

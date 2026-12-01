@@ -29,6 +29,8 @@
 
 namespace VuFindTest\Integration\View\Helper\Root;
 
+use VuFind\Http\RouteHelper;
+use VuFind\Http\ServerUrlHelper;
 use VuFind\View\Helper\Root\ResultFeed;
 
 /**
@@ -57,7 +59,6 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
         // Give up if we're not running in CI:
         if (!$this->continuousIntegrationRunning()) {
             $this->markTestSkipped('Continuous integration not running.');
-            return;
         }
     }
 
@@ -87,7 +88,7 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
             ->setConstructorArgs([
                 $router,
                 $memory,
-                $url,
+                new RouteHelper(fn () => $url),
                 $searchOptionsManager,
                 $translate,
                 $truncate,
@@ -96,10 +97,7 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
             ->getMock();
         $recordLinker->method('getUrl')->willReturn('test/url');
 
-        $serverUrl = $this->createMock(\Laminas\View\Helper\ServerUrl::class);
-        $serverUrl->method('__invoke')->willReturn('http://server/url');
-
-        return compact('currentPath', 'record', 'recordLinker') + ['serverurl' => $serverUrl];
+        return compact('currentPath', 'record', 'recordLinker');
     }
 
     /**
@@ -130,17 +128,21 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
         // Set up a request -- we'll sort by title to ensure a predictable order
         // for the result list (relevance or last_indexed may lead to unstable test
         // cases).
-        $request = new \Laminas\Stdlib\Parameters();
-        $request->set('lookfor', 'id:testbug2 OR id:testsample1');
-        $request->set('skip_rss_sort', 1);
-        $request->set('sort', 'title');
-        $request->set('view', 'rss');
+        $request = [
+            'lookfor' => 'id:testbug2 OR id:testsample1',
+            'skip_rss_sort' => 1,
+            'sort' => 'title',
+            'view' => 'rss',
+        ];
 
         $results = $this->getResultsObject();
         $results->getParams()->initFromRequest($request);
         $plugins = $this->getPlugins();
+        $serverUrlHelper = $this->createMock(ServerUrlHelper::class);
+        $serverUrlHelper->method('getUrlForPath')->willReturn('http://server/url');
+
         $helper = new ResultFeed(
-            $plugins['serverurl'],
+            $serverUrlHelper,
             $plugins['currentPath'],
             $plugins['recordLinker'],
             $plugins['record'],

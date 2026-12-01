@@ -33,6 +33,7 @@ use VuFind\Config\Location\ConfigLocationInterface;
 use VuFind\Config\PathResolver;
 use VuFind\Exception\ConfigException;
 use VuFind\Exception\FileAccess as FileAccessException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function get_class;
 
@@ -44,8 +45,6 @@ use function get_class;
  * @author   Thomas Wagener <wagener@hebis.uni-frankfurt.de>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
- *
- * @SuppressWarnings(PHPMD.NumberOfChildren)
  */
 abstract class AbstractBase implements HandlerInterface
 {
@@ -54,6 +53,7 @@ abstract class AbstractBase implements HandlerInterface
      *
      * @param PathResolver $pathResolver Path Resolver
      */
+    #[Autowire]
     public function __construct(
         protected PathResolver $pathResolver,
     ) {

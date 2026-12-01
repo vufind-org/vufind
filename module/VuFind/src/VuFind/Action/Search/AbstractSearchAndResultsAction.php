@@ -33,8 +33,6 @@
 namespace VuFind\Action\Search;
 
 use Exception;
-use Laminas\Session\SessionManager;
-use Laminas\Stdlib\Parameters;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Action\AbstractTemplateRenderingAction;
@@ -43,10 +41,11 @@ use VuFind\Action\CheckEnabledInterface;
 use VuFind\Action\SearchClassIdInterface;
 use VuFind\ActionHelper\FlashMessagesHelper;
 use VuFind\ActionHelper\RedirectHelper;
-use VuFind\Auth\Manager as AuthManager;
+use VuFind\Application\CurrentContext;
 use VuFind\Config\ConfigManager;
 use VuFind\ContentBlock\BlockLoader;
 use VuFind\Db\Entity\SearchEntityInterface;
+use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\PluginManager as DbServicePluginManager;
 use VuFind\Db\Service\SearchServiceInterface;
 use VuFind\Exception\ConfigException;
@@ -132,9 +131,9 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param BlockLoader                $blockLoader                Content block loader
      * @param ConfigManager              $configManager              Configuration manager
      * @param RecordRouter               $recordRouter               Record router
-     * @param SessionManager             $sessionManager             Session manager
+     * @param string                     $sessionId                  Session ID
      * @param SearchServiceInterface     $searchService              Search service
-     * @param AuthManager                $authManager                Authentication manager
+     * @param ?UserEntityInterface       $currentUser                Current user
      * @param SearchNormalizer           $searchNormalizer           Search normalize
      * @param ResultFeed                 $resultFeedHelper           Result feed view helper
      * @param ThemeInfo                  $themeInfo                  Theme info
@@ -150,10 +149,12 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         protected BlockLoader $blockLoader,
         protected ConfigManager $configManager,
         protected RecordRouter $recordRouter,
-        protected SessionManager $sessionManager,
+        #[Autowire(container: CurrentContext::class, service: 'SessionId')]
+        protected string $sessionId,
         #[Autowire(container: DbServicePluginManager::class)]
         protected SearchServiceInterface $searchService,
-        protected AuthManager $authManager,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        protected ?UserEntityInterface $currentUser,
         protected SearchNormalizer $searchNormalizer,
         #[Autowire(container: 'ViewHelperManager')]
         protected ResultFeed $resultFeedHelper,
@@ -320,7 +321,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         // to properly populate special controls on the advanced screen.
         if (!$saved && count($options->getDefaultFilters()) > 0) {
             $saved = $this->resultsPluginManager->get($this->getSearchClassId());
-            $saved->getParams()->initFromRequest(new \Laminas\Stdlib\Parameters([]));
+            $saved->getParams()->initFromRequest([]);
         }
 
         $templateParams = $this->createTemplateParams(compact('options', 'saved'));
@@ -351,7 +352,15 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
             return $this->redirectToSavedSearch((int)$savedId);
         }
 
-        $templateParams = $this->getSearchResultsTemplateParams($request, $this->getSearchClassId(), $setupCallback);
+        try {
+            $templateParams
+                = $this->getSearchResultsTemplateParams($request, $this->getSearchClassId(), $setupCallback);
+        } catch (\VuFindSearch\Backend\Exception\DeepPagingException $e) {
+            return $this->redirectToLegalSearchPage(
+                $request->getQueryParams() + $request->getParsedBody(),
+                $e->getLegalPage()
+            );
+        }
 
         // For page parameter being out of results list, we want to redirect to correct page
         $page = $templateParams['params']->getPage();
@@ -422,16 +431,12 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         $templateParams['request'] = $request->getQueryParams() + $request->getParsedBody();
 
         $lastView = $this->searchMemory->retrieveLastSetting($searchClassId, 'view');
-        try {
-            $templateParams['results'] = $results = $this->searchRunner->run(
-                $templateParams['request'],
-                $searchClassId,
-                $setupCallback ?: $this->getSearchSetupCallback($request),
-                $lastView
-            );
-        } catch (\VuFindSearch\Backend\Exception\DeepPagingException $e) {
-            return $this->redirectToLegalSearchPage($templateParams['request'], $e->getLegalPage());
-        }
+        $templateParams['results'] = $results = $this->searchRunner->run(
+            $templateParams['request'],
+            $searchClassId,
+            $setupCallback ?: $this->getSearchSetupCallback($request),
+            $lastView
+        );
         $templateParams['params'] = $results->getParams();
 
         // If we received an EmptySet back, that indicates that the real search
@@ -480,7 +485,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         // Get results
         $results = $this->resultsPluginManager->get($this->getSearchClassId());
         $params = $results->getParams();
-        $params->initFromRequest(new Parameters($this->request->getQueryParams()));
+        $params->initFromRequest($this->request->getQueryParams());
         // Get parameters
         $facet = $this->getQueryParam('facet', '');
         $contains = $this->getQueryParam('contains', '');
@@ -791,7 +796,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         if (
             $jumpto
             && ($this->configManager->getConfigArray('config')['Record']['jump_to_single_search_result'] ?? false)
-            && $results->getResultTotal() == 1
+            && $results->getResultTotal() === 1
             && $recordList = $results->getResults()
         ) {
             return $this->getRedirectForRecord(
@@ -837,8 +842,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      */
     protected function retrieveSearchSecurely(int $searchId): ?SearchEntityInterface
     {
-        $sessId = $this->sessionManager->getId();
-        return $this->searchService->getSearchByIdAndOwner($searchId, $sessId, $this->authManager->getUserObject());
+        return $this->searchService->getSearchByIdAndOwner($searchId, $this->sessionId, $this->currentUser);
     }
 
     /**
@@ -850,12 +854,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      */
     protected function saveSearchToHistory(Results $results): void
     {
-        $sessId = $this->sessionManager->getId();
-        $this->searchNormalizer->saveNormalizedSearch(
-            $results,
-            $sessId,
-            $this->authManager->getUserObject()?->getId()
-        );
+        $this->searchNormalizer->saveNormalizedSearch($results, $this->sessionId, $this->currentUser?->getId());
     }
 
     /**
@@ -881,7 +880,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         }
 
         // Fail if this is not the right type of search:
-        if ($savedSearch->getParams()->getSearchType() != 'advanced') {
+        if ($savedSearch->getParams()->getSearchType() !== 'advanced') {
             try {
                 $savedSearch->getParams()->convertToAdvancedSearch();
             } catch (\Exception $ex) {
