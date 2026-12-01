@@ -2,6 +2,7 @@
   <?php
     $hasSelectedTab = false;
     $resultTotal = $this->results?->getResultTotal() ?? -1;
+    $showDisabledTabs = $this->config()->getArray('config')['SearchTabsSettings']['show_disabled_tabs'] ?? false;
   ?>
   <ul class="nav nav-tabs">
     <?php foreach ($searchTabs as $tab): ?>
@@ -11,7 +12,18 @@
             'data-source' => $tab['class'],
             'class' => 'nav-link',
           ];
-          if ($tab['selected']) {
+          $liAttributes = [
+            'class' => 'nav-item',
+          ];
+          if ($tab['disabled'] ?? false) {
+            if (!$showDisabledTabs) {
+              continue;
+            }
+            $linkAttributes['class'] .= ' disabled';
+            $linkAttributes['aria-disabled'] = 'true';
+            $linkAttributes['tabindex'] = '-1';
+            $liAttributes['title'] = $this->translate('search_tab_unavailable');
+          } elseif ($tab['selected']) {
             $hasSelectedTab = true;
             $linkAttributes['class'] .= ' active';
             $linkAttributes['aria-current'] = 'page';
@@ -23,8 +35,11 @@
           } else {
             $linkAttributes['href'] = $tab['url'];
           }
+          if ($this->showCounts) {
+            $liAttributes['data-show-counts'] = true;
+          }
         ?>
-        <li class="nav-item"<?=$this->showCounts ? ' data-show-counts' : ''?>>
+        <li<?=$this->htmlAttributes($liAttributes)?>>
           <a<?=$this->htmlAttributes($linkAttributes)?>><?=$this->transEsc($tab['label']); ?></a>
         </li>
       <?php elseif ($block = $this->permission()->getAlternateContent($tab['permission'])): ?>
