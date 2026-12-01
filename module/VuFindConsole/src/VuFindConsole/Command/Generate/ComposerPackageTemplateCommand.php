@@ -462,9 +462,9 @@ class ComposerPackageTemplateCommand extends AbstractCommand
         while ($child != null) {
             $next = $child->nextSibling;
             if ($child instanceof \DOMElement) {
-                if ($child->tagName == 'description') {
+                if ($child->tagName === 'description') {
                     $description = $child;
-                } elseif ($child->tagName == 'file') {
+                } elseif ($child->tagName === 'file') {
                     $dom->documentElement->removeChild($child);
                 }
             }
