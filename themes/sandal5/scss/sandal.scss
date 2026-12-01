@@ -162,7 +162,8 @@ a:hover .login-dropdown-caret {
 .breadcrumb a { color: $link-color-hover; }
 .breadcrumb .active { color: $black; }
 .breadcrumb .active a { color: #37474F; } /* Material Blue Grey 800 */
-.breadcrumb .active a:hover { color: $link-color-hover; } /* Material Blue Grey 900 */
+// The links already use the hover color, so take the text color on hover.
+.breadcrumb a:hover { color: inherit; }
 .breadcrumb > li+li::before {
   font-weight: 900;
   color: #fff;
