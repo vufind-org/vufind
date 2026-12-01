@@ -130,8 +130,7 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      *
      * @param string    $url            URL
      * @param array     $params         Request parameters (query string)
-     *                                  (either an associative key=>value array, or a regular array of preformatted
-     *                                  key=value strings)
+     * (either an associative key=>value array, or a regular array of preformatted key=value strings)
      * @param array     $headers        Additional request headers (e.g. User-Agent)
      * @param ?callable $decodeCallback Callback for decoding
      *
@@ -215,7 +214,7 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      * @param string            $url        URL
      * @param ResponseInterface $response   Response
      * @param mixed             $finalValue The final version of the response body
-     *                                      (raw or decoded, if a decodeCallback was specified)
+     * (raw or decoded, if a decodeCallback was specified)
      *
      * @return void
      */
