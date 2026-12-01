@@ -40,9 +40,6 @@ use VuFind\Session\Settings as SessionSettings;
 /**
  * AJAX handler to edit notices.
  *
- * This will check the ILS for being online and will return the ils-offline
- * template upon failure.
- *
  * @category VuFind
  * @package  AJAX
  * @author   Johannes Schultze <schultze@effective-webwork.de>
