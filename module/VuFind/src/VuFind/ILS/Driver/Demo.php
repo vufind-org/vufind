@@ -748,7 +748,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * @return mixed     On success, an associative array with the following keys:
      * id, availability (boolean), status, location, reserve, callnumber.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getSimulatedStatus($id, ?array $patron = null)
     {
         $id = (string)$id;
@@ -1160,7 +1159,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed        Array of the patron's fines on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyFines($patron)
     {
         $this->checkIntermittentFailure();
@@ -1241,7 +1239,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed        Array of the patron's holds on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyHolds($patron, $params = [])
     {
         $this->checkIntermittentFailure();
@@ -1271,7 +1268,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed        Array of the patron's holds
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyStorageRetrievalRequests($patron)
     {
         $this->checkIntermittentFailure();
@@ -1292,7 +1288,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed        Array of the patron's ILL requests
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyILLRequests($patron)
     {
         $this->checkIntermittentFailure();
@@ -1425,7 +1420,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed        Array of the patron's transactions on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyTransactions($patron, $params = [])
     {
         $this->checkIntermittentFailure();
@@ -1549,7 +1543,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed        Array of the patron's historic transactions on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyTransactionHistory($patron, $params)
     {
         $this->checkIntermittentFailure();
@@ -1891,7 +1884,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed An array of associative arrays representing reserve items.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function findReserves($course, $inst, $dept)
     {
         $this->checkIntermittentFailure();

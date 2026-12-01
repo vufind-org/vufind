@@ -49,7 +49,6 @@ class Deprecated extends \VuFind\Content\AbstractCover
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function supports($ids)
     {
         error_log('Deprecated cover provider called; check configuration.');
@@ -66,7 +65,6 @@ class Deprecated extends \VuFind\Content\AbstractCover
      *
      * @return string|bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getUrl($key, $size, $ids)
     {
         return false;
