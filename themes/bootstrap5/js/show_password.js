@@ -8,7 +8,7 @@ VuFind.register('showPassword', () => {
    * @param {boolean}     hide   True if the password should be hidden
    */
   function _setupButton(button, hide) {
-    const title = hide ? 'Show password' : 'Hide password';
+    const title = VuFind.translate(hide ? 'show_password' : 'hide_password');
     const icon = hide ? 'password-hidden' : 'password-shown';
     button.setAttribute('title', title);
     button.setAttribute('aria-label', title);

@@ -93,4 +93,13 @@ if ($this->config()->ajaxCoversEnabled()) {
   );
 }
 
+if ($this->config()->getArray('config')['Site']['buttonToShowPasswords'] ?? false) {
+  $this->jsTranslations()->addStrings(
+      [
+        'show_password' => 'show_password',
+        'hide_password' => 'hide_password',
+      ]
+      );
+}
+
 echo $this->jsTranslations()->getJSON();
