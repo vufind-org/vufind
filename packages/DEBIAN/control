@@ -4,7 +4,7 @@ Section: World Wide Web
 Priority: Optional
 Architecture: all
 Depends: apache2,
-         default-jdk | java-compiler,
+         default-jdk (>= 2:1.21) | java21-sdk,
          libapache2-mod-php | php-fpm,
          mysql-server | virtual-mysql-server-core,
          php-pear,
