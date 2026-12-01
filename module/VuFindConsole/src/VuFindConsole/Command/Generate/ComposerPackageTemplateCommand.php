@@ -436,6 +436,7 @@ class ComposerPackageTemplateCommand extends AbstractCommand
             [$this->moduleTargetDirRelative, $this->qaTargetDirRelative]
         );
         $this->rewritePhpCsFixerPaths('vufind_templates.php-cs-fixer.php', [$this->mixinTargetDirRelative]);
+        $this->rewritePhpStanPaths('phpstan.neon');
         $this->rewriteRectorPaths([$this->moduleTargetDirRelative, $this->qaTargetDirRelative]);
     }
 
@@ -511,6 +512,27 @@ class ComposerPackageTemplateCommand extends AbstractCommand
         }
 
         $configModified = preg_replace($pattern, $replace, $config);
+        $this->filesystem->dumpFile($configPath, $configModified);
+    }
+
+    /**
+     * Rewrite paths in a PHPstan related file.
+     *
+     * @param string $configFilename Name of the config file
+     *
+     * @return void
+     */
+    protected function rewritePhpStanPaths(string $configFilename): void
+    {
+        $configPath = $this->qaTargetDirAbsolute . DIRECTORY_SEPARATOR . $configFilename;
+        $config = $this->readFile($configPath);
+        $configModified = $config;
+
+        $configModified = preg_replace('"^\s*- \'#Class .* not found#\'\s*$"m', '', $configModified);
+        $configModified = preg_replace('"^\s*# Analysis would crash on PHP 8 due to a signature change in PDO\s*$"m', '', $configModified);
+        $configModified = preg_replace('"^\s*- %currentWorkingDirectory%/module/VuFind/src/VuFind/ILS/Driver/Voyager.php\s*$"m', '', $configModified);
+        $configModified = preg_replace('"%currentWorkingDirectory%/module"', '%currentWorkingDirectory%/src', $configModified);
+
         $this->filesystem->dumpFile($configPath, $configModified);
     }
 
