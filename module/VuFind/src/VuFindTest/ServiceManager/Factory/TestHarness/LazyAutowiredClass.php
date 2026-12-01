@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Session view helper Test Class.
+ * Autowiring factory test class.
  *
  * PHP version 8
  *
- * Copyright (C) Villanova University 2023.
+ * Copyright (C) The National Library of Finland 2025.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -22,43 +22,42 @@
  *
  * @category VuFind
  * @package  Tests
- * @author   Demian Katz <demian.katz@villanova.edu>
+ * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:testing:unit_tests Wiki
  */
 
-namespace VuFindTest\View\Helper\Root;
+declare(strict_types=1);
 
-use Laminas\Session\Container;
-use VuFind\View\Helper\Root\Session;
+namespace VuFindTest\ServiceManager\Factory\TestHarness;
+
+use Closure;
+use VuFind\Auth\Manager;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
- * Session view helper Test Class.
+ * Autowiring factory test class.
  *
  * @category VuFind
  * @package  Tests
- * @author   Demian Katz <demian.katz@villanova.edu>
+ * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:testing:unit_tests Wiki
  */
-class SessionTest extends \PHPUnit\Framework\TestCase
+class LazyAutowiredClass
 {
     /**
-     * Test the helper.
+     * Constructor.
      *
-     * @return void
+     * @param Closure $authManagerFactory Authentication manager factory callback
      */
-    public function testSession()
-    {
-        $session = new Session(new Container('SessionTest'));
-        // Values default to null
-        $this->assertNull($session->get('foo'));
-        // Put returns last assigned value
-        $this->assertNull($session->put('foo', 'bar'));
-        $this->assertEquals('bar', $session->put('foo', 'baz'));
-        // Getter works after setter
-        $this->assertEquals('baz', $session->get('foo'));
-        // Invoke works
-        $this->assertEquals($session, $session());
+    public function __construct(
+        #[Autowire(service: Manager::class, lazyLoad: true)]
+        Closure $authManagerFactory,
+    ) {
+        $manager = $authManagerFactory();
+        if (!($manager instanceof Manager)) {
+            throw new \Exception('Invalid factory callback result: ' . $manager::class);
+        }
     }
 }
