@@ -1203,7 +1203,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      *
      * @return string
      */
-    protected function createTempSearchId($searchId): string
+    protected function createTempSearchId(int $searchId): string
     {
         $tempSearchIds = $this->getSession()->tempSearchIds ?? [];
         // Use a UUID as opposed to an incremented counter so that a user bookmarking the Advanced search home page
@@ -1224,7 +1224,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      *
      * @return string
      */
-    protected function getTempSearchId($searchId): string
+    protected function getTempSearchId(int $searchId): string
     {
         // Try to use a provided temporary search id.
         $tempSearchId = $this->getQueryParam('tempSearchId');
