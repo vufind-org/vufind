@@ -374,22 +374,21 @@ class GVIDefault extends SolrMarc
             return false;
         }
 
-        $isbns = $this->getISBNs();
-        $issns = $this->getISSNs();
-        $isxns = array_merge($isbns, $issns);
-        if (empty($isxns)) {
-            return false;
-        }
-
         $parts = [];
-        foreach ($isxns as $isxn) {
-            $parts[] = 'isbn:"' . addcslashes($isxn, '"') . '"';
+        foreach ($this->getISBNs() as $isbn) {
+            $parts[] = 'isbn:"' . addcslashes($isbn, '"') . '"';
+        }
+        foreach ($this->getISSNs() as $issn) {
+            $parts[] = 'issn:"' . addcslashes($issn, '"') . '"';
+        }
+        if (empty($parts)) {
+            return false;
         }
         $query = new Query(implode(' OR ', $parts));
         $params = ['hl' => ['false']];
         $consortium = $this->getGviConfig()['ILL']['consortium'] ?? '';
         if (!empty($consortium)) {
-            $params['filter'] = ['consortium:' . $consortium];
+            $params['fq'] = ['consortium:"' . addcslashes($consortium, '"') . '"'];
         }
         $command = new SearchCommand($this->sourceIdentifier, $query, 0, 50, new ParamBag($params));
         $results = $this->searchService->invoke($command)->getResult();

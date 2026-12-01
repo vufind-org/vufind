@@ -70,7 +70,8 @@ class GVIInterlibraryLoan extends AbstractBase
      */
     public function isActive()
     {
-        return true;
+        // Without a form URL there is nothing to order:
+        return !empty($this->gviConfig['ILL']['ill_base_url']);
     }
 
     /**

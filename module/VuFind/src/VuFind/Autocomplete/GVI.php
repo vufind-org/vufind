@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Abstract base class for GVI search actions.
+ * GVI Autocomplete Module.
  *
  * PHP version 8
  *
@@ -13,7 +13,7 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
@@ -21,35 +21,31 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
- * @package  Action
+ * @package  Autocomplete
  * @author   Stefan Weil <sw@weilnetz.de>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org Main Site
+ * @link     https://vufind.org/wiki/development:plugins:autosuggesters Wiki
  */
 
-namespace VuFind\Action\GVI;
-
-use VuFind\Action\Search\AbstractSearchAndResultsAction;
+namespace VuFind\Autocomplete;
 
 /**
- * Abstract base class for GVI search actions.
+ * GVI Autocomplete Module.
+ *
+ * This class provides suggestions by using the GVI Solr index.
  *
  * @category VuFind
- * @package  Action
+ * @package  Autocomplete
  * @author   Stefan Weil <sw@weilnetz.de>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org Main Site
+ * @link     https://vufind.org/wiki/development:plugins:autosuggesters Wiki
  */
-abstract class AbstractGVISearchAndResultsAction extends AbstractSearchAndResultsAction
+class GVI extends Solr
 {
     /**
-     * Initialize the action.
+     * Search object family to use.
      *
-     * @return void
+     * @var string
      */
-    protected function init(): void
-    {
-        parent::init();
-        $this->searchClassId = 'GVI';
-    }
+    protected $searchClassId = 'GVI';
 }

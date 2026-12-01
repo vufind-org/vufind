@@ -61,7 +61,7 @@ class Options extends \VuFind\Search\Solr\Options
      */
     public function getFacetListAction(): ?string
     {
-        return $this->facetListAction;
+        return 'gvi-facetlist';
     }
 
     /**
@@ -72,7 +72,7 @@ class Options extends \VuFind\Search\Solr\Options
      */
     public function getVersionsAction(): ?string
     {
-        return $this->displayRecordVersions ? 'gvi-versions' : false;
+        return $this->displayRecordVersions ? 'gvi-versions' : null;
     }
 
     /**
