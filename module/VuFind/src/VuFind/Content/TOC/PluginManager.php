@@ -41,18 +41,6 @@ namespace VuFind\Content\TOC;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'demo' => Demo::class,
-        'obalkyknih' => ObalkyKnih::class,
-        'syndetics' => Syndetics::class,
-        'syndeticsplus' => 'syndetics',
-    ];
-
-    /**
      * Default plugin factories.
      *
      * @var array

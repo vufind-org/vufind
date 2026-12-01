@@ -41,17 +41,6 @@ namespace VuFind\Search\FacetCache;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'search2' => \VuFind\Search\Search2\FacetCache::class,
-        'solr' => \VuFind\Search\Solr\FacetCache::class,
-        'summon' => \VuFind\Search\Summon\FacetCache::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

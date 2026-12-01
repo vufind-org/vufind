@@ -29,8 +29,6 @@
 
 namespace VuFind\Content\Reviews;
 
-use VuFind\Content\Deprecated;
-
 /**
  * Reviews content loader plugin manager.
  *
@@ -42,24 +40,6 @@ use VuFind\Content\Deprecated;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        Amazon::class => Deprecated::class,
-        AmazonEditorial::class => Deprecated::class,
-        Booksite::class => Deprecated::class,
-        'amazon' => Deprecated::class,
-        'amazoneditorial' => Deprecated::class,
-        'booksite' => Deprecated::class,
-        'demo' => Demo::class,
-        'guardian' => Guardian::class,
-        'syndetics' => Syndetics::class,
-        'syndeticsplus' => 'syndetics',
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

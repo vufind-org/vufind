@@ -43,7 +43,7 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
     /**
      * Return the base class or interface that plug-ins must conform to.
      *
-     * @return class
+     * @return string
      */
     protected function getExpectedInterface()
     {

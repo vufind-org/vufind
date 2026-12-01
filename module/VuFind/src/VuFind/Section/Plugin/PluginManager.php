@@ -29,12 +29,6 @@
 
 namespace VuFind\Section\Plugin;
 
-use VuFind\Navigation\AccountMenu;
-use VuFind\Navigation\AdminMenu;
-use VuFind\Navigation\FooterMenu;
-use VuFind\Navigation\HeaderBar;
-use VuFind\Navigation\SiteMap;
-
 /**
  * Section plugin manager.
  *
@@ -46,22 +40,6 @@ use VuFind\Navigation\SiteMap;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'accountMenu' => AccountMenu::class,
-        'adminMenu' => AdminMenu::class,
-        'footerMenu' => FooterMenu::class,
-        'headerBar' => HeaderBar::class,
-        'siteMap' => SiteMap::class,
-        // Reserved for future plugins.
-        // 'container' => Container::class,
-        // 'tabs' => Tabs::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

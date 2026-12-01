@@ -41,30 +41,6 @@ namespace VuFind\Auth;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'almadatabase' => AlmaDatabase::class,
-        'choiceauth' => ChoiceAuth::class,
-        'database' => Database::class,
-        'email' => Email::class,
-        'facebook' => Facebook::class,
-        'ils' => ILS::class,
-        'ldap' => LDAP::class,
-        'multiauth' => MultiAuth::class,
-        'multiils' => MultiILS::class,
-        'openidconnect' => OpenIDConnect::class,
-        'shibboleth' => Shibboleth::class,
-        'simulatedsso' => SimulatedSSO::class,
-        'sip2' => SIP2::class,
-        // for legacy 1.x compatibility
-        'db' => Database::class,
-        'sip' => SIP2::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

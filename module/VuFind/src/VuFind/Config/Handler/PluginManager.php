@@ -43,18 +43,6 @@ use VuFind\Config\Location\ConfigLocationInterface;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'file' => GenericFile::class,
-        'env_var' => Env::class,
-        'ini' => Ini::class,
-        'yaml' => Yaml::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

@@ -41,40 +41,6 @@ namespace VuFind\Db\Entity;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        AccessTokenEntityInterface::class => AccessToken::class,
-        ApiKeyEntityInterface::class => ApiKey::class,
-        AuthHashEntityInterface::class => AuthHash::class,
-        ChangeTrackerEntityInterface::class => ChangeTracker::class,
-        CommentsEntityInterface::class => Comments::class,
-        AuditEventEntityInterface::class => AuditEvent::class,
-        ExternalSessionEntityInterface::class => ExternalSession::class,
-        FeedbackEntityInterface::class => Feedback::class,
-        LoginTokenEntityInterface::class => LoginToken::class,
-        NoticeEntityInterface::class => Notice::class,
-        NoticeTranslationEntityInterface::class => NoticeTranslation::class,
-        OaiResumptionEntityInterface::class => OaiResumption::class,
-        PaymentEntityInterface::class => Payment::class,
-        PaymentFeeEntityInterface::class => PaymentFee::class,
-        RatingsEntityInterface::class => Ratings::class,
-        RecordEntityInterface::class => Record::class,
-        ResourceEntityInterface::class => Resource::class,
-        ResourceTagsEntityInterface::class => ResourceTags::class,
-        SearchEntityInterface::class => Search::class,
-        SessionEntityInterface::class => Session::class,
-        ShortlinksEntityInterface::class => Shortlinks::class,
-        TagsEntityInterface::class => Tags::class,
-        UserEntityInterface::class => User::class,
-        UserCardEntityInterface::class => UserCard::class,
-        UserListEntityInterface::class => UserList::class,
-        UserResourceEntityInterface::class => UserResource::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

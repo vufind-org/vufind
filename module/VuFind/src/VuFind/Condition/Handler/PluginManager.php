@@ -41,23 +41,6 @@ namespace VuFind\Condition\Handler;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'date' => Date::class,
-        'date_time' => DateTime::class,
-        'env' => Env::class,
-        'filetype' => Filetype::class,
-        'logged_in' => LoggedIn::class,
-        'string' => StringHandler::class,
-        'time' => Time::class,
-        'url_path' => UrlPath::class,
-        'user_ip' => UserIp::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

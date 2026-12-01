@@ -41,16 +41,6 @@ namespace VuFind\Hierarchy\TreeDataSource;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'solr' => Solr::class,
-        'search2' => Search2::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

@@ -41,19 +41,6 @@ namespace VuFind\Captcha;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'demo' => Demo::class,
-        'dumb' => Dumb::class,
-        'image' => Image::class,
-        'interval' => Interval::class,
-        'recaptcha' => ReCaptcha::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

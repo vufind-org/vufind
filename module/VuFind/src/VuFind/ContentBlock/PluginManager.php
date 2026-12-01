@@ -41,19 +41,6 @@ namespace VuFind\ContentBlock;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'channels' => Channels::class,
-        'facetlist' => FacetList::class,
-        'ilsstatusmonitor' => IlsStatusMonitor::class,
-        'recommend' => Recommend::class,
-        'templatebased' => TemplateBased::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

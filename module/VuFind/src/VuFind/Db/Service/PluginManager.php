@@ -29,8 +29,6 @@
 
 namespace VuFind\Db\Service;
 
-use VuFind\Auth\UserSessionPersistenceInterface;
-
 /**
  * Database service plugin manager.
  *
@@ -42,40 +40,6 @@ use VuFind\Auth\UserSessionPersistenceInterface;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        AccessTokenServiceInterface::class => AccessTokenService::class,
-        ApiKeyServiceInterface::class => ApiKeyService::class,
-        AuthHashServiceInterface::class => AuthHashService::class,
-        ChangeTrackerServiceInterface::class => ChangeTrackerService::class,
-        CommentsServiceInterface::class => CommentsService::class,
-        AuditEventServiceInterface::class => AuditEventService::class,
-        ExternalSessionServiceInterface::class => ExternalSessionService::class,
-        FeedbackServiceInterface::class => FeedbackService::class,
-        LoginTokenServiceInterface::class => LoginTokenService::class,
-        NoticeServiceInterface::class => NoticeService::class,
-        OaiResumptionServiceInterface::class => OaiResumptionService::class,
-        PaymentServiceInterface::class => PaymentService::class,
-        PaymentFeeServiceInterface::class => PaymentFeeService::class,
-        RatingsServiceInterface::class => RatingsService::class,
-        RecordServiceInterface::class => RecordService::class,
-        ResourceServiceInterface::class => ResourceService::class,
-        ResourceTagsServiceInterface::class => ResourceTagsService::class,
-        SearchServiceInterface::class => SearchService::class,
-        SessionServiceInterface::class => SessionService::class,
-        ShortlinksServiceInterface::class => ShortlinksService::class,
-        TagServiceInterface::class => TagService::class,
-        UserCardServiceInterface::class => UserCardService::class,
-        UserListServiceInterface::class => UserListService::class,
-        UserResourceServiceInterface::class => UserResourceService::class,
-        UserServiceInterface::class => UserService::class,
-        UserSessionPersistenceInterface::class => UserService::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

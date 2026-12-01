@@ -44,34 +44,6 @@ namespace VuFind\Session;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'database' => Database::class,
-        'file' => File::class,
-        'memcache' => Memcache::class,
-        'redis' => Redis::class,
-        // for legacy 1.x compatibility
-        'filesession' => File::class,
-        'memcachesession' => Memcache::class,
-        'mysqlsession' => Database::class,
-    ];
-
-    /**
-     * Default delegator factories.
-     *
-     * @var string[][]|\Laminas\ServiceManager\Factory\DelegatorFactoryInterface[][]
-     */
-    protected $delegators = [
-        Database::class => [SecureDelegatorFactory::class],
-        File::class => [SecureDelegatorFactory::class],
-        Memcache::class => [SecureDelegatorFactory::class],
-        Redis::class => [SecureDelegatorFactory::class],
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

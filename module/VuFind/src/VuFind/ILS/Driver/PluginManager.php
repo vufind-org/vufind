@@ -41,57 +41,6 @@ namespace VuFind\ILS\Driver;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'aleph' => Aleph::class,
-        'alma' => Alma::class,
-        'amicus' => Amicus::class,
-        'composeddriver' => ComposedDriver::class,
-        'daia' => DAIA::class,
-        'demo' => Demo::class,
-        'evergreen' => Evergreen::class,
-        'folio' => Folio::class,
-        'genieplus' => GeniePlus::class,
-        'horizon' => Horizon::class,
-        'horizonxmlapi' => HorizonXMLAPI::class,
-        'innovative' => Innovative::class,
-        'koha' => Koha::class,
-        'kohailsdi' => KohaILSDI::class,
-        'koharest' => KohaRest::class,
-        'multibackend' => MultiBackend::class,
-        'newgenlib' => NewGenLib::class,
-        'noils' => NoILS::class,
-        'paia' => PAIA::class,
-        'polaris' => Polaris::class,
-        'sample' => Sample::class,
-        'sierrarest' => SierraRest::class,
-        'symphony' => Symphony::class,
-        'unicorn' => Unicorn::class,
-        'virtua' => Virtua::class,
-        'voyager' => Voyager::class,
-        'voyagerrestful' => VoyagerRestful::class,
-        'xcncip2' => XCNCIP2::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        Alma::class => DriverWithDateConverterFactory::class,
-        DAIA::class => DriverWithDateConverterFactory::class,
-        Evergreen::class => DriverWithDateConverterFactory::class,
-        Horizon::class => DriverWithDateConverterFactory::class,
-        HorizonXMLAPI::class => DriverWithDateConverterFactory::class,
-        Koha::class => DriverWithDateConverterFactory::class,
-        KohaILSDI::class => DriverWithDateConverterFactory::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

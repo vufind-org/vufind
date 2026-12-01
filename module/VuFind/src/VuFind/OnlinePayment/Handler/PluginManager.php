@@ -43,17 +43,6 @@ namespace VuFind\OnlinePayment\Handler;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'paytrail' => Paytrail::class,
-        'stripe' => Stripe::class,
-        'test' => Test::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

@@ -95,6 +95,8 @@ trait LiveDatabaseTrait
      */
     protected function addDoctrineDependenciesToContainer($container): void
     {
+        $pluginManagerConfig = include __DIR__ . '/../../../config/pluginmanager.config.php';
+
         $container->setAlias(
             \Doctrine\ORM\EntityManagerInterface::class,
             \Doctrine\ORM\EntityManager::class
@@ -106,11 +108,11 @@ trait LiveDatabaseTrait
         );
         $container->set(
             \VuFind\Db\Entity\PluginManager::class,
-            new \VuFind\Db\Entity\PluginManager($container, [])
+            new \VuFind\Db\Entity\PluginManager($container, $pluginManagerConfig['db_entity'])
         );
         $container->set(
             \VuFind\Db\Service\PluginManager::class,
-            new \VuFind\Db\Service\PluginManager($container, [])
+            new \VuFind\Db\Service\PluginManager($container, $pluginManagerConfig['db_service'])
         );
         $entityManagerFactory = new \VuFind\Db\EntityManagerFactory();
         $container->set(
@@ -154,9 +156,11 @@ trait LiveDatabaseTrait
     public function getLiveDatabaseContainer(): MockContainer
     {
         if (!$this->liveDatabaseContainer) {
+            $pluginManagerConfig = include __DIR__ . '/../../../config/pluginmanager.config.php';
+
             $container = $this->getMockContainerWithDoctrineDependencies();
             $container->set(\VuFind\Log\Logger::class, $this->createMock(\Psr\Log\LoggerInterface::class));
-            $liveServiceManager = new ServiceManager($container, []);
+            $liveServiceManager = new ServiceManager($container, $pluginManagerConfig['db_service']);
             $container->set(ServiceManager::class, $liveServiceManager);
             $container->set(
                 \VuFind\Tags\TagsService::class,

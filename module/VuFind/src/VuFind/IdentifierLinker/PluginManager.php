@@ -41,17 +41,6 @@ namespace VuFind\IdentifierLinker;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'browzine' => BrowZine::class,
-        'demo' => Demo::class,
-        'unpaywall' => Unpaywall::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

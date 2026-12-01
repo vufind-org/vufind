@@ -41,36 +41,6 @@ namespace VuFind\RecordTab;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'channels' => Channels::class,
-        'collectionhierarchytree' => CollectionHierarchyTree::class,
-        'collectionlist' => CollectionList::class,
-        'componentparts' => ComponentParts::class,
-        'description' => Description::class,
-        'excerpt' => Excerpt::class,
-        'formats' => Formats::class,
-        'hierarchytree' => HierarchyTree::class,
-        'holdingsils' => HoldingsILS::class,
-        'holdingsworldcat2' => HoldingsWorldCat2::class,
-        'map' => Map::class,
-        'preview' => Preview::class,
-        'reviews' => Reviews::class,
-        'search2collectionlist' => Search2CollectionList::class,
-        'staffviewarray' => StaffViewArray::class,
-        'staffviewmarc' => StaffViewMARC::class,
-        'staffviewoverdrive' => StaffViewOverdrive::class,
-        'toc' => TOC::class,
-        'usercomments' => UserComments::class,
-        'versions' => Versions::class,
-        // Legacy backward compatibility:
-        'similaritemscarousel' => Channels::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

@@ -41,17 +41,6 @@ namespace VuFind\Content\Excerpts;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'demo' => Demo::class,
-        'syndetics' => Syndetics::class,
-        'syndeticsplus' => 'syndetics',
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

@@ -29,8 +29,6 @@
 
 namespace VuFind\Content\Covers;
 
-use VuFind\Content\ObalkyKnihContentFactory;
-
 /**
  * Covers content loader plugin manager.
  *
@@ -42,42 +40,6 @@ use VuFind\Content\ObalkyKnihContentFactory;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        Amazon::class => Deprecated::class,
-        Booksite::class => Deprecated::class,
-        'amazon' => Deprecated::class,
-        'bokinfo' => Bokinfo::class,
-        'booksite' => Deprecated::class,
-        'buchhandel' => Buchhandel::class,
-        'browzine' => BrowZine::class,
-        'contentcafe' => ContentCafe::class,
-        'demo' => Demo::class,
-        'eds' => EDS::class,
-        'google' => Google::class,
-        'koha' => Koha::class,
-        'librarything' => LibraryThing::class,
-        'localfile' => LocalFile::class,
-        'obalkyknih' => ObalkyKnih::class,
-        'openlibrary' => OpenLibrary::class,
-        'orb' => Orb::class,
-        'summon' => Summon::class,
-        'syndetics' => Syndetics::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        ObalkyKnih::class => ObalkyKnihContentFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

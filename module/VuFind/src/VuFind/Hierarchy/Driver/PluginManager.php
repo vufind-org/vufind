@@ -41,28 +41,6 @@ namespace VuFind\Hierarchy\Driver;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'default' => HierarchyDefault::class,
-        'flat' => HierarchyFlat::class,
-        'search2' => HierarchySearch2::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        HierarchyDefault::class => ConfigurationBasedFactory::class,
-        HierarchyFlat::class => ConfigurationBasedFactory::class,
-        HierarchySearch2::class => ConfigurationBasedFactory::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

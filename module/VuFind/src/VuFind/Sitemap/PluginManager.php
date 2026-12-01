@@ -41,17 +41,6 @@ namespace VuFind\Sitemap;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'ContentPages' => Plugin\ContentPages::class,
-        'Index' => Plugin\Index::class,
-        'StartPage' => Plugin\StartPage::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

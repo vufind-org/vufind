@@ -41,69 +41,6 @@ namespace VuFind\Recommend;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'alphabrowselink' => AlphaBrowseLink::class,
-        'authorfacets' => AuthorFacets::class,
-        'authorinfo' => AuthorInfo::class,
-        'authorityrecommend' => AuthorityRecommend::class,
-        'catalogresults' => CatalogResults::class,
-        'channels' => Channels::class,
-        'collectionsidefacets' => CollectionSideFacets::class,
-        'consortialvufind' => ConsortialVuFind::class,
-        'consortialvufinddeferred' => ConsortialVuFindDeferred::class,
-        'databases' => Databases::class,
-        'doi' => DOI::class,
-        'dplaterms' => DPLATerms::class,
-        'edsresults' => EDSResults::class,
-        'edsresultsdeferred' => EDSResultsDeferred::class,
-        'epfresults' => EPFResults::class,
-        'epfresultsdeferred' => EPFResultsDeferred::class,
-        'europeanaresults' => EuropeanaResults::class,
-        'europeanaresultsdeferred' => EuropeanaResultsDeferred::class,
-        'expandfacets' => ExpandFacets::class,
-        'externalsearch' => ExternalSearch::class,
-        'facetcloud' => FacetCloud::class,
-        'favoritefacets' => FavoriteFacets::class,
-        'libguidesprofile' => LibGuidesProfile::class,
-        'libguidesresults' => LibGuidesResults::class,
-        'libguidesresultsdeferred' => LibGuidesResultsDeferred::class,
-        'libguidesazresults' => LibGuidesAZResults::class,
-        'libguidesazresultsdeferred' => LibGuidesAZResultsDeferred::class,
-        'libraryh3lp' => Libraryh3lp::class,
-        'mapselection' => MapSelection::class,
-        'proquestfsgresults' => ProQuestFSGResults::class,
-        'proquestfsgresultsdeferred' => ProQuestFSGResultsDeferred::class,
-        'sidefacets' => SideFacets::class,
-        'sidefacetsdeferred' => SideFacetsDeferred::class,
-        'openlibrarysubjects' => OpenLibrarySubjects::class,
-        'openlibrarysubjectsdeferred' => OpenLibrarySubjectsDeferred::class,
-        'pubdatevisajax' => PubDateVisAjax::class,
-        'randomrecommend' => RandomRecommend::class,
-        'recommendlinks' => RecommendLinks::class,
-        'removefilters' => RemoveFilters::class,
-        'resultgooglemapajax' => Deprecated::class,
-        'spellingsuggestions' => SpellingSuggestions::class,
-        'summonbestbets' => SummonBestBets::class,
-        'summonbestbetsdeferred' => SummonBestBetsDeferred::class,
-        'summondatabases' => SummonDatabases::class,
-        'summondatabasesdeferred' => SummonDatabasesDeferred::class,
-        'summonresults' => SummonResults::class,
-        'summonresultsdeferred' => SummonResultsDeferred::class,
-        'summontopics' => SummonTopics::class,
-        'switchquery' => SwitchQuery::class,
-        'switchtype' => SwitchType::class,
-        'topfacets' => TopFacets::class,
-        'visualfacets' => VisualFacets::class,
-        'webresults' => WebResults::class,
-        'worldcatidentities' => Deprecated::class,
-        'worldcatterms' => Deprecated::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

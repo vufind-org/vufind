@@ -41,36 +41,6 @@ namespace VuFind\Resolver\Driver;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        '360link' => Threesixtylink::class,
-        'alma' => Alma::class,
-        'demo' => Demo::class,
-        'ezb' => Jop::class,
-        'jop' => Jop::class,
-        'linkiq' => LinkIq::class,
-        'sfx' => Sfx::class,
-        'redi' => Redi::class,
-        'threesixtylink' => Threesixtylink::class,
-        'generic' => Generic::class,
-        'other' => 'generic',
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        Threesixtylink::class => DriverWithHttpClientFactory::class,
-        Sfx::class => DriverWithHttpClientFactory::class,
-        Redi::class => DriverWithHttpClientFactory::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

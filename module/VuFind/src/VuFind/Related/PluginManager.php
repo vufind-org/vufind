@@ -41,21 +41,6 @@ namespace VuFind\Related;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'channels' => Channels::class,
-        'bookplate' => Bookplate::class,
-        'editions' => Deprecated::class,
-        'morebyauthorsolr' => MoreByAuthorSolr::class,
-        'similar' => Similar::class,
-        'worldcateditions' => Deprecated::class,
-        'worldcat2similar' => WorldCat2Similar::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

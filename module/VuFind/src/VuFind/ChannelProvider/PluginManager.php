@@ -41,23 +41,6 @@ namespace VuFind\ChannelProvider;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'alphabrowse' => AlphaBrowse::class,
-        'facets' => Facets::class,
-        'listitems' => ListItems::class,
-        'newilsitems' => Deprecated::class,
-        'newsearchitems' => NewSearchItems::class,
-        'random' => Random::class,
-        'recentlyreturned' => RecentlyReturned::class,
-        'similaritems' => SimilarItems::class,
-        'trendingilsitems' => TrendingILSItems::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *
