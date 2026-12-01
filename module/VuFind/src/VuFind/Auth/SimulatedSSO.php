@@ -100,6 +100,12 @@ class SimulatedSSO extends AbstractBase
      */
     public function authenticate($request)
     {
+        // We expect to have gotten here using the target URL from getSessionInitiator below.
+        // If the auth_method set there is missing, we're not in a normal authentication workflow.
+        if ($request->getQuery('auth_method') !== 'SimulatedSSO') {
+            throw new AuthException('Simulated failure');
+        }
+
         // If we made it this far, we should log in the user!
         $username = $this->simulatedSSOConfig['General']['username'] ?? 'fakeuser1';
         if (!$username) {
