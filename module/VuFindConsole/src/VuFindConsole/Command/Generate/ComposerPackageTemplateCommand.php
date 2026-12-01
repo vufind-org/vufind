@@ -356,7 +356,7 @@ class ComposerPackageTemplateCommand extends AbstractCommand
      */
     protected function generateBuildXml(): void
     {
-        $buildXmlTemplateFileAbsolute = $this->vuFindHomeDirAbsolute . DIRECTORY_SEPARATOR . 'build.xml';
+        $buildXmlTemplateFileAbsolute = $this->vuFindHomeDirAbsolute . DIRECTORY_SEPARATOR . 'build.mypackage.xml';
         $buildXmlTargetFileAbsolute = $this->targetDirAbsolute . DIRECTORY_SEPARATOR . 'build.xml';
         $this->output->writeln('Generating build.xml...');
         $dom = new \DOMDocument();
@@ -364,7 +364,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
 
         $dom->documentElement->setAttribute('name', $this->moduleNamespace);
 
-        // TODO: Which properties do we need to remove/modify/add?
         $dom->save($buildXmlTargetFileAbsolute);
     }
 
