@@ -84,7 +84,6 @@ class ObalkyKnih extends \VuFind\Content\AbstractCover
      *
      * @return string|bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getUrl($key, $size, $ids)
     {
         $data = $this->service->getData($ids);
