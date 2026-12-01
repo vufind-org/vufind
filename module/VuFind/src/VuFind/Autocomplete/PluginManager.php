@@ -48,6 +48,7 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
     protected $aliases = [
         'none' => None::class,
         'eds' => Eds::class,
+        'gvi' => GVI::class,
         'oclcidentities' => None::class,
         'search2' => Search2::class,
         'search2cn' => Search2CN::class,

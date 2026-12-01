@@ -52,6 +52,7 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      * @var array
      */
     protected $aliases = [
+        'gvi' => \VuFind\Search\GVI\Explanation::class,
         'solr' => \VuFind\Search\Solr\Explanation::class,
         'search2' => \VuFind\Search\Search2\Explanation::class,
     ];
@@ -62,6 +63,7 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      * @var array
      */
     protected $factories = [
+        \VuFind\Search\GVI\Explanation::class => ExplanationFactory::class,
         \VuFind\Search\Solr\Explanation::class => ExplanationFactory::class,
         \VuFind\Search\Search2\Explanation::class => ExplanationFactory::class,
     ];
