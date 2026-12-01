@@ -75,7 +75,7 @@
 #                          With configured field 'siteCode' enables prefilling the field with
 #                          /Feedback/Form/FeedbackSite?siteCode=website
 #
-#   fields (array) List of form elements with the following options (see also commonFields):
+#   fields (array) List of form elements with the following options (see also commonFields below):
 #
 #     name (string)        Element name (see below for reserved element names)
 #     label (string)       Element label (translation key)
