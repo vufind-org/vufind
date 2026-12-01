@@ -54,13 +54,13 @@ class Holds
      * @param \VuFind\Auth\ILSAuthenticator $ilsAuth ILS authenticator
      * @param ILSConnection                 $catalog A catalog connection
      * @param \VuFind\Crypt\HMAC            $hmac    HMAC generator
-     * @param \VuFind\Config\Config         $config  VuFind configuration
+     * @param array                         $config  VuFind configuration
      */
     public function __construct(
         protected \VuFind\Auth\ILSAuthenticator $ilsAuth,
         protected ILSConnection $catalog,
         protected \VuFind\Crypt\HMAC $hmac,
-        protected \VuFind\Config\Config $config
+        protected array $config
     ) {
     }
 
@@ -93,13 +93,13 @@ class Holds
                         if (empty($item[$fieldName])) {
                             // begin aliasing
                             if (
-                                $fieldName == 'notes'
+                                $fieldName === 'notes'
                                 && !empty($item['holdings_notes'])
                             ) {
                                 // using notes as alias for holdings_notes
                                 $item[$fieldName] = $item['holdings_notes'];
                             } elseif (
-                                $fieldName == 'holdings_notes'
+                                $fieldName === 'holdings_notes'
                                 && !empty($item['notes'])
                             ) {
                                 // using holdings_notes as alias for notes
@@ -299,7 +299,7 @@ class Holds
         $holdings = [];
         $any_available = false;
 
-        $holds_override = $this->config->Catalog->allow_holds_override ?? false;
+        $holds_override = $this->config['Catalog']['allow_holds_override'] ?? false;
 
         if ($result['total']) {
             foreach ($result['holdings'] as $copy) {
@@ -337,7 +337,7 @@ class Holds
                                 break;
                             case 'availability':
                                 $addlink = !$copy['availability']->isAvailable()
-                                    && ($any_available == false);
+                                    && ($any_available === false);
                                 break;
                             default:
                                 $addlink = false;
@@ -455,7 +455,7 @@ class Holds
             return $holdings;
         }
 
-        // Are storage retrieval requests allowed?
+        // Are ILL requests allowed?
         $requestConfig = $this->catalog->checkFunction(
             'ILLRequests',
             compact('id', 'patron')
@@ -552,7 +552,7 @@ class Holds
     protected function getHoldingsGroupKey($copy)
     {
         // Group by holdings id and location unless configured otherwise
-        $grouping = $this->config->Catalog->holdings_grouping
+        $grouping = $this->config['Catalog']['holdings_grouping']
             ?? 'holdings_id,location';
 
         $groupKey = '';
@@ -572,7 +572,7 @@ class Holds
             }
 
             if (isset($copy[$key])) {
-                if ($groupKey != '') {
+                if ($groupKey !== '') {
                     $groupKey .= '|';
                 }
                 $groupKey .= $copy[$key];
@@ -580,7 +580,7 @@ class Holds
         }
 
         // default:
-        if ($groupKey == '') {
+        if ($groupKey === '') {
             $groupKey = $copy['location'];
         }
 
@@ -594,6 +594,6 @@ class Holds
      */
     public function getSuppressedLocations()
     {
-        return (array)($this->config?->Record?->hide_holdings?->toArray() ?? []);
+        return (array)($this->config['Record']['hide_holdings'] ?? []);
     }
 }

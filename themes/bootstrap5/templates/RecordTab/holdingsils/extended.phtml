@@ -5,9 +5,9 @@
     $checkILLRequest = $holding['checkILLRequest'] ?? false;
     $availabilityStatus = $holding['availability'];
     $getThisLoader = $tab->getGetThisLoader();
-    if ($getThisEnabled = $getThisLoader?->areItemsSupported([$holding])) {
+    if ($getThisLoader?->areItemsSupported([$holding])) {
         $getThisLoader->setItems([$holding]);
-        $getThisLoader->setRecordDriver($this->record($this->driver));
+        $getThisLoader->setRecordDriver($this->driver);
         $isOnlineResource = $getThisLoader->isOnlineResource($holding['item_id'] ?? null);
         $getThisURL = $isOnlineResource ? null : $this->url(
             'record-getthis',
@@ -119,7 +119,7 @@
       <?php endif; ?>
       <?php if (!empty($holding['bound_with_records'])): ?>
         <?=
-          $this->render(
+          $this->context($this)->renderInContext(
               'RecordTab/holdingsils/boundwith.phtml',
               [
                 'boundWithRecords' => $holding['bound_with_records'],

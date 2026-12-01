@@ -70,7 +70,7 @@ abstract class AbstractBase implements
     /**
      * Configuration settings.
      *
-     * @var \VuFind\Config\Config
+     * @var ?array
      */
     protected $config = null;
 
@@ -101,7 +101,7 @@ abstract class AbstractBase implements
      * exception if the configuration is invalid.
      *
      * @throws AuthException
-     * @return \VuFind\Config\Config
+     * @return ?array
      */
     public function getConfig()
     {
@@ -123,8 +123,6 @@ abstract class AbstractBase implements
      *
      * @throws AuthException
      * @return void
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function preLoginCheck($request)
     {
@@ -145,11 +143,11 @@ abstract class AbstractBase implements
     /**
      * Set configuration.
      *
-     * @param \VuFind\Config\Config $config Configuration to set
+     * @param ?array $config Configuration to set
      *
      * @return void
      */
-    public function setConfig($config)
+    public function setConfig(?array $config): void
     {
         $this->config = $config;
         $this->configValidated = false;
@@ -161,8 +159,6 @@ abstract class AbstractBase implements
      * @param Request $request Request object.
      *
      * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function needsCsrfCheck($request)
     {
@@ -176,8 +172,6 @@ abstract class AbstractBase implements
      * @param Request $request Request object.
      *
      * @return string|bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getDelegateAuthMethod(Request $request)
     {
@@ -272,8 +266,6 @@ abstract class AbstractBase implements
      *
      * @throws AuthException
      * @return UserEntityInterface New user entity.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function create($request)
     {
@@ -289,8 +281,6 @@ abstract class AbstractBase implements
      *
      * @throws AuthException
      * @return UserEntityInterface Updated user entity.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function updatePassword($request)
     {
@@ -307,9 +297,8 @@ abstract class AbstractBase implements
      *
      * @throws AuthException
      * @return void
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function resetPassword(array $recoveryData, array $params)
     {
         throw new AuthException('Account password reset not supported by ' . static::class);
@@ -333,8 +322,6 @@ abstract class AbstractBase implements
      * send user after login (some drivers may override this).
      *
      * @return ?string
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getSessionInitiator(string $target): ?string
     {
@@ -398,8 +385,6 @@ abstract class AbstractBase implements
      *   string email    User's email address
      *   string username Username (optional, for display)
      *   array  details  Array of user details required for resetPassword request
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getPasswordRecoveryData(array $params): ?array
     {
@@ -450,9 +435,7 @@ abstract class AbstractBase implements
     {
         $policy = [];
         $config = $this->getConfig();
-        $authConfig = isset($config->Authentication)
-            ? $config->Authentication->toArray()
-            : [];
+        $authConfig = $config['Authentication'] ?? [];
         /* Map settings to the policy array, e.g.:
          *
          * password_minimum_length or username_minimum_length => minLength

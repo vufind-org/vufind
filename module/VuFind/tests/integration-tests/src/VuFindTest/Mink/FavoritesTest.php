@@ -70,7 +70,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @return Element
      */
-    protected function gotoSearch(string $query = 'Dewey'): element
+    protected function goToSearch(string $query = 'Dewey'): element
     {
         $page = $this->getSearchHomePage();
         $this->findCssAndSetValue($page, '#searchForm_lookfor', $query);
@@ -87,9 +87,9 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @return Element
      */
-    protected function gotoRecord(string $query = 'Dewey'): Element
+    protected function goToRecord(string $query = 'Dewey'): Element
     {
-        $page = $this->gotoSearch($query);
+        $page = $this->goToSearch($query);
         $this->clickCss($page, '.result a.title');
         $this->waitForPageLoad($page);
         return $page;
@@ -116,7 +116,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
      */
     public function testAddRecordToFavoritesNewAccount(): void
     {
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
 
         $this->clickCss($page, '.save-record');
         $this->clickCss($page, '.modal-body .createAccountLink');
@@ -187,7 +187,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
     public function testAddRecordToFavoritesLogin(): void
     {
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
 
         $this->clickCss($page, '.save-record');
         // Login
@@ -236,7 +236,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
     public function testAddRecordToFavoritesLoggedIn(): void
     {
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         // Login
         $this->clickCss($page, '#loginOptions a');
         $this->waitForPageLoad($page);
@@ -260,7 +260,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
     public function testAddSearchItemToFavoritesNewAccount(): void
     {
-        $page = $this->gotoSearch('id:"017791359-1"');
+        $page = $this->goToSearch('id:"017791359-1"');
 
         $this->clickCss($page, '.save-record');
         $this->waitForPageLoad($page);
@@ -334,7 +334,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     #[\PHPUnit\Framework\Attributes\Depends('testAddSearchItemToFavoritesNewAccount')]
     public function testAddSearchItemToFavoritesLogin(): void
     {
-        $page = $this->gotoSearch();
+        $page = $this->goToSearch();
 
         $this->clickCss($page, '.save-record');
         // Login
@@ -378,7 +378,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     #[\PHPUnit\Framework\Attributes\Depends('testAddSearchItemToFavoritesLogin')]
     public function testAddSearchItemToFavoritesLoggedIn(): void
     {
-        $page = $this->gotoSearch();
+        $page = $this->goToSearch();
         // Login
         $this->clickCss($page, '#loginOptions a');
         $this->fillInLoginForm($page, 'username2', 'test');
@@ -436,6 +436,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     public function testListSorting(): void
     {
         $session = $this->getMinkSession();
+        // Use legacy path intentionally:
         $session->visit($this->getVuFindUrl() . '/MyResearch/Favorites');
         $page = $session->getPage();
         $this->fillInLoginForm($page, 'username2', 'test', false);
@@ -476,7 +477,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     public function testFavoriteFaceting(): void
     {
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/MyResearch/Favorites');
+        $session->visit($this->getVuFindUrl() . '/Lists/AllItems');
         $page = $session->getPage();
         $this->fillInLoginForm($page, 'username2', 'test', false);
         $this->submitLoginForm($page, false);
@@ -523,7 +524,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
                 ],
             ]
         );
-        $page = $this->gotoSearch('id:testbug2');
+        $page = $this->goToSearch('id:testbug2');
 
         // Login
         $this->clickCss($page, '.save-record');
@@ -556,7 +557,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @return DocumentElement
      */
-    protected function gotoUserAccount(string $username = 'username1'): DocumentElement
+    protected function goToUserAccount(string $username = 'username1'): DocumentElement
     {
         // Go home
         $session = $this->getMinkSession();
@@ -569,7 +570,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
         $this->submitLoginForm($page);
         $this->waitForPageLoad($page);
         // Go to saved lists
-        $path = '/MyResearch/Home';
+        $path = '/Account/Home';
         $session->visit($this->getVuFindUrl() . $path);
         $this->waitForPageLoad($page);
         return $page;
@@ -578,18 +579,15 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Adjust configs for bulk testing, then go to user account.
      *
+     * @param array $extraConfig Extra config settings
+     *
      * @return DocumentElement
      */
-    protected function setupBulkTest(): DocumentElement
+    protected function setupBulkTest($extraConfig = []): DocumentElement
     {
-        $this->changeConfigs(
-            ['config' =>
-                [
-                    'Mail' => ['testOnly' => 1],
-                ],
-            ]
-        );
-        return $this->gotoUserAccount();
+        $extraConfig['config']['Mail']['testOnly'] = 1;
+        $this->changeConfigs($extraConfig);
+        return $this->goToUserAccount();
     }
 
     /**
@@ -653,6 +651,61 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Test that the single cite control works.
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
+    public function testSingleCite(): void
+    {
+        $this->changeConfigs(['config' => ['Citation' => ['list_single' => true]]]);
+        $page = $this->goToUserAccount();
+
+        // Click cite link
+        $this->clickCss($page, '.result-links .cite');
+        $this->waitForPageLoad($page);
+
+        // Check that citations are rendered
+        $this->waitForPageLoad($page);
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->assertStringContainsString(
+                'Person, F',
+                $this->findCssAndGetText($page, '#modal #citation-' . $format)
+            );
+        }
+    }
+
+    /**
+     * Test that the bulk cite control works.
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
+    public function testBulkCite(): void
+    {
+        $page = $this->setupBulkTest(['config' => ['Citation' => ['list_bulk' => true]]]);
+
+        // First try clicking without selecting anything:
+        $button = $this->findCss($page, '[name=bulkActionForm] [name=cite]');
+        $button->click();
+        $this->checkForNonSelectedMessage($page);
+
+        // Now do it for real -- we should get an cite option list:
+        $this->selectAllItemsInList($page);
+        $button->click();
+
+        // Check that citations are rendered
+        $this->waitForPageLoad($page);
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->findCss($page, '#modal #tab-button-' . $format);
+            $this->assertStringContainsString(
+                'Person, F',
+                $this->findCssAndGetText($page, '#modal .tab-pane #citation-' . $format . '-0')
+            );
+        }
+    }
+
+    /**
      * Test that the export control works.
      *
      * @return void
@@ -702,7 +755,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
         $this->selectAllItemsInList($page);
         $this->clickCss($page, '[name=bulkActionForm] [name=print]');
 
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             'print=true',
             function () {
                 return $this->getCurrentQueryString(true);
@@ -870,7 +923,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
                 ],
             ]
         );
-        $page = $this->gotoUserAccount();
+        $page = $this->goToUserAccount();
         // Click on the first list and tag it:
         $link = $this->findAndAssertLink($page, 'Test List');
         $link->click();
@@ -886,7 +939,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
             $this->assertSame('Test List', $this->findCssAndGetText($page, 'h2.channel-title'));
             $this->assertCount(1, $page->findAll('css', 'li.channel-item'));
         } else {
-            $this->unfindCss($page, 'h2.channel-title');
+            $this->unFindCss($page, 'h2.channel-title');
         }
     }
 
@@ -939,7 +992,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     #[\PHPUnit\Framework\Attributes\Depends('testAddSearchItemToFavoritesNewAccount')]
     public function testDeleteSingleFavoriteItem(): void
     {
-        $page = $this->gotoUserAccount('username2');
+        $page = $this->goToUserAccount('username2');
 
         // Get the initial count of items
         $initialItems = $page->findAll('css', '.result');

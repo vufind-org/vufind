@@ -39,6 +39,8 @@ use VuFind\RecordDriver\AbstractBase as BaseRecord;
 use VuFind\Search\Base\Results;
 use VuFind\Search\Memory as SearchMemory;
 use VuFind\Search\Results\PluginManager as ResultsManager;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Session\SessionContainerRegistry;
 
 use function count;
 use function is_array;
@@ -80,12 +82,14 @@ class ResultScroller
      * @param bool                   $enabled        Is the scroller enabled?
      */
     public function __construct(
+        #[Autowire(container: SessionContainerRegistry::class, service: 'ResultScroller')]
         protected SessionContainer $session,
         protected ResultsManager $resultsManager,
         protected SearchMemory $searchMemory,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected SearchServiceInterface $searchService,
         protected RouteHelper $routeHelper,
-        protected $enabled = true
+        protected bool $enabled = true
     ) {
     }
 
@@ -537,7 +541,7 @@ class ResultScroller
         }
 
         // build a full ID string using the driver:
-        $id = $driver->getSourceIdentifier() . '|' . $driver->getUniqueId();
+        $id = $driver->getSourceIdentifier() . '|' . $driver->getUniqueID();
 
         // find where this record is in the current result page
         $pos = is_array($this->data->currIds)
@@ -554,43 +558,37 @@ class ResultScroller
             if ($pos > 0 && $pos < $count - 1) {
                 // the current record is somewhere in the middle of the current
                 // page, ie: not first or last
-                return $this->scrollOnCurrentPage($retVal, $pos);
+                $retVal = $this->scrollOnCurrentPage($retVal, $pos);
             } elseif ($pos == 0) {
                 // this record is first record on the current page
-                return $this
-                    ->fetchPreviousPage($retVal, $lastSearch, $pos, $count);
+                $retVal = $this->fetchPreviousPage($retVal, $lastSearch, $pos, $count);
             } elseif ($pos == $count - 1) {
                 // this record is last record on the current page
-                return $this->fetchNextPage($retVal, $lastSearch, $pos);
+                $retVal = $this->fetchNextPage($retVal, $lastSearch, $pos);
             }
         } else {
             // the current record is not on the current page
-            // if there is something on the previous page
-            if (!empty($this->data->prevIds)) {
-                // check if current record is on the previous page
-                $pos = is_array($this->data->prevIds)
-                    ? array_search($id, $this->data->prevIds) : false;
-                if ($pos !== false) {
-                    return $this
-                        ->scrollToPreviousPage($retVal, $lastSearch, $pos);
-                }
-            }
-            // if there is something on the next page
-            if (!empty($this->data->nextIds)) {
-                // check if current record is on the next page
-                $pos = is_array($this->data->nextIds)
-                    ? array_search($id, $this->data->nextIds) : false;
-                if ($pos !== false) {
-                    return $this->scrollToNextPage($retVal, $lastSearch, $pos);
-                }
-            }
-            if ($this->data->firstlast) {
+            if (($pos = array_search($id, $this->data->prevIds ?? [])) !== false) {
+                // if there is something on the previous page
+                $retVal = $this->scrollToPreviousPage($retVal, $lastSearch, $pos);
+            } elseif (($pos = array_search($id, $this->data->nextIds ?? [])) !== false) {
+                // if there is something on the next page
+                $retVal = $this->scrollToNextPage($retVal, $lastSearch, $pos);
+            } elseif ($this->data->firstlast) {
                 if ($id == $retVal['firstRecord']) {
-                    return $this->scrollToFirstRecord($retVal, $lastSearch);
+                    $retVal = $this->scrollToFirstRecord($retVal, $lastSearch);
+                } elseif ($id == $retVal['lastRecord']) {
+                    $retVal = $this->scrollToLastRecord($retVal, $lastSearch);
                 }
-                if ($id == $retVal['lastRecord']) {
-                    return $this->scrollToLastRecord($retVal, $lastSearch);
-                }
+            }
+        }
+
+        // The results total of the initial search might have changed by the time we reach the end of the list.
+        // Therefore, we should update it here to avoid confusion.
+        if (!($retVal['nextRecord'] ?? null) && $currentPos = $retVal['currentPosition'] ?? null) {
+            $retVal['resultTotal'] = $this->data->total = $currentPos;
+            if ($this->data->firstlast) {
+                $retVal['lastRecord'] = $this->data->lastId = end($this->data->currIds);
             }
         }
 
@@ -619,7 +617,7 @@ class ResultScroller
                 return false;
             }
             $retVal[]
-                = $record->getSourceIdentifier() . '|' . $record->getUniqueId();
+                = $record->getSourceIdentifier() . '|' . $record->getUniqueID();
         }
         return $retVal;
     }

@@ -58,8 +58,6 @@ class LibGuidesProfileFactory implements \Laminas\ServiceManager\Factory\Factory
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,
@@ -71,7 +69,7 @@ class LibGuidesProfileFactory implements \Laminas\ServiceManager\Factory\Factory
         }
         return new $requestedName(
             $container->get(\VuFind\Connection\LibGuides::class),
-            $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigObject('LibGuidesAPI'),
+            $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('LibGuidesAPI'),
             $container->get(\VuFind\Cache\Manager::class)
                 ->getCache('object'),
         );

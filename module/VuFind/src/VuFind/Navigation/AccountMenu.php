@@ -38,6 +38,7 @@ use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\DigitalContent\OverdriveConnector;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\ILS\Connection;
+use VuFind\Section\SectionServiceInterface;
 
 use function array_key_exists;
 use function count;
@@ -58,22 +59,24 @@ class AccountMenu extends AbstractMenu
     /**
      * Constructor.
      *
-     * @param array               $sectionConfig       Menu configuration
-     * @param AccountCapabilities $accountCapabilities Account capabilities
-     * @param Manager             $authManager         Authentication manager
-     * @param Connection          $ilsConnection       ILS connection
-     * @param ILSAuthenticator    $ilsAuthenticator    ILS authenticator
-     * @param ?OverdriveConnector $overdriveConnector  Overdrive connector
-     * @param array               $config              Main configuration
+     * @param SectionServiceInterface $sectionService      Section service
+     * @param array                   $sectionConfig       Section configuration
+     * @param array                   $config              Main configuration
+     * @param AccountCapabilities     $accountCapabilities Account capabilities
+     * @param Manager                 $authManager         Authentication manager
+     * @param Connection              $ilsConnection       ILS connection
+     * @param ILSAuthenticator        $ilsAuthenticator    ILS authenticator
+     * @param ?OverdriveConnector     $overdriveConnector  Overdrive connector
      */
     public function __construct(
+        SectionServiceInterface $sectionService,
         array $sectionConfig,
+        array $config,
         protected AccountCapabilities $accountCapabilities,
         protected Manager $authManager,
         protected Connection $ilsConnection,
         protected ILSAuthenticator $ilsAuthenticator,
-        protected ?OverdriveConnector $overdriveConnector,
-        array $config = []
+        protected ?OverdriveConnector $overdriveConnector
     ) {
         if (isset($sectionConfig['MenuItems'])) {
             // backward compatibility for outdated legacy AccountMenu configurations
@@ -103,7 +106,7 @@ class AccountMenu extends AbstractMenu
             ],
             self::ITEM_CONTEXT
         );
-        parent::__construct($sectionConfig, $config);
+        parent::__construct($sectionService, $sectionConfig, $config);
     }
 
     /**
@@ -168,13 +171,13 @@ class AccountMenu extends AbstractMenu
               MenuItems:
                 - name: favorites
                   label: saved_items
-                  route: myresearch-favorites
+                  route: lists-allitems
                   icon: user-favorites
                   checkMethod: checkFavorites
 
                 - name: checkedout
                   label: Checked Out Items
-                  route: myresearch-checkedout
+                  route: checkouts-list
                   icon: user-checked-out
                   status: true
                   checkMethod: checkCheckedout
@@ -194,28 +197,28 @@ class AccountMenu extends AbstractMenu
 
                 - name: storageRetrievalRequests
                   label: Storage Retrieval Requests
-                  route: myresearch-storageretrievalrequests
+                  route: storageretrievalrequests-list
                   icon: user-storage-retrievals
                   status: true
                   checkMethod: checkStorageRetrievalRequests
 
                 - name: ILLRequests
                   label: Interlibrary Loan Requests
-                  route: myresearch-illrequests
+                  route: illrequests-list
                   icon: user-ill-requests
                   status: true
                   checkMethod: checkILLRequests
 
                 - name: fines
                   label: Fines
-                  route: myresearch-fines
+                  route: fines-list
                   status: true
                   checkMethod: checkFines
                   iconMethod: finesIcon
 
                 - name: profile
                   label: Profile
-                  route: myresearch-profile
+                  route: account-profile
                   icon: profile
 
                 - name: librarycards
@@ -232,19 +235,19 @@ class AccountMenu extends AbstractMenu
 
                 - name: history
                   label: Search History
-                  route: search-history
+                  route: searchhistory-list
                   icon: search
                   checkMethod: checkHistory
 
                 - name: usercontent
                   label: user_content
-                  route: myresearch-usercontent
+                  route: account-usercontent
                   icon: user-content
                   checkMethod: checkUserContent
 
                 - name: logout
                   label: Log Out
-                  route: myresearch-logout
+                  route: account-logout
                   icon: sign-out
                   checkMethod: checkLogout
 
@@ -253,7 +256,7 @@ class AccountMenu extends AbstractMenu
               id: acc-menu-lists-header
               checkMethod: checkUserlistMode
               MenuItems:
-                - template: myresearch/menu-mylists.phtml
+                - template: account/menu-mylists.phtml
                   icon: user-list
 
                 - name: newlist

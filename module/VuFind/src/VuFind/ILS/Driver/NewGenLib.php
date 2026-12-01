@@ -97,8 +97,6 @@ class NewGenLib extends AbstractBase
      * @return array           On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getHolding($RecordID, ?array $patron = null, array $options = [])
     {
@@ -490,8 +488,6 @@ class NewGenLib extends AbstractBase
      *
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getPurchaseHistory($id)
     {

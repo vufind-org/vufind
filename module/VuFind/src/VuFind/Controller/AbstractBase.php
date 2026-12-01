@@ -56,6 +56,7 @@ use VuFind\I18n\Translator\TranslatorAwareTrait;
 use VuFind\Service\GetServiceTrait;
 use VuFind\Session\Helper\FollowupHelper;
 use VuFind\View\FlashMessenger\FlashMessengerInterface;
+use VuFind\View\GlobalsContainer;
 
 use function intval;
 use function is_object;
@@ -75,8 +76,6 @@ use function is_object;
  * @method Plugin\Permission permission() Permission plugin
  * @method Plugin\StorageRetrievalRequests storageRetrievalRequests()
  * StorageRetrievalRequests plugin
- *
- * @SuppressWarnings(PHPMD.NumberOfChildren)
  */
 class AbstractBase extends AbstractActionController implements AccessPermissionInterface, TranslatorAwareInterface
 {
@@ -218,9 +217,10 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
         $query = $lightboxParentUrl->getQueryAsArray();
         unset($query['lightboxChild']);
         $lightboxParentUrl->setQuery($query);
-        $this->layout()->lightboxParent = $lightboxParentUrl->toString();
+        $globals = $this->getService(GlobalsContainer::class);
+        $globals['lightboxParent'] = $lightboxParentUrl->toString();
         if ($lightboxChild = $this->getRequest()->getQuery('lightboxChild')) {
-            $this->layout()->lightboxChild = $lightboxChild;
+            $globals['lightboxChild'] = $lightboxChild;
         }
         return new ViewModel($params);
     }
@@ -297,15 +297,13 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     }
 
     /**
-     * Get the authorization service (note that we're doing this on-demand
-     * rather than through injection with the AuthorizationServiceAwareInterface
-     * to minimize expensive initialization when authorization is not needed.
+     * Get the authorization service.
      *
-     * @return \Lmc\Rbac\Mvc\Service\AuthorizationService
+     * @return \VuFind\Service\AuthorizationServiceInterface
      */
     protected function getAuthorizationService()
     {
-        return $this->getService(\Lmc\Rbac\Mvc\Service\AuthorizationService::class);
+        return $this->getService(\VuFind\Service\AuthorizationService::class);
     }
 
     /**
@@ -367,9 +365,9 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
         $this->getRequest()->getPost()->set('forcingLogin', true);
 
         if ($forward) {
-            return $this->forwardTo('MyResearch', 'Login');
+            return $this->forwardTo('Account', 'Login');
         }
-        return $this->redirect()->toRoute('myresearch-home');
+        return $this->redirect()->toRoute('account-home');
     }
 
     /**
@@ -431,7 +429,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
                     $this->getDbService(UserSessionPersistenceInterface::class)
                         ->setLibraryCardAuthenticationData($authData);
                     $this->setFollowupUrlToReferer();
-                    return $this->redirect()->toRoute('myresearch-verifyotp');
+                    return $this->redirect()->toRoute('account-verifyotp');
                 } else {
                     $patron = $ilsAuth->newCatalogLogin($username, $password, $user);
 
@@ -463,7 +461,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
 
         // If catalog login failed, send the user to the right page:
         if (!$patron && $forwardToCatalogLogin) {
-            return $this->forwardTo('MyResearch', 'CatalogLogin');
+            return $this->forwardTo('Account', 'CatalogLogin');
         }
 
         // Send either null or patron array back to caller:
@@ -776,21 +774,20 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
         if (empty($referer) || !$this->isLocalUrl($referer)) {
             return;
         }
-        // If the referer is the MyResearch/Home action, it probably means
+        // If the referer is the Account/Home action, it probably means
         // that the user is repeatedly mistyping their password. We should
         // ignore this and instead rely on any previously stored referer.
         $refererNorm = $this->normalizeUrlForComparison($referer);
-        $myResearchHomeUrl = $this->getServerUrl('myresearch-home');
-        $mrhuNorm = $this->normalizeUrlForComparison($myResearchHomeUrl);
+        $accountHomeUrl = $this->getServerUrl('account-home');
+        $mrhuNorm = $this->normalizeUrlForComparison($accountHomeUrl);
         if ($mrhuNorm === $refererNorm) {
             return;
         }
 
-        // If the referer is the MyResearch/UserLogin action, it probably means
+        // If the referer is the Account/UserLogin action, it probably means
         // that the user is repeatedly mistyping their password. We should
         // ignore this and instead rely on any previously stored referer.
-        $myUserLogin = $this->getServerUrl('myresearch-userlogin');
-        $mulNorm = $this->normalizeUrlForComparison($myUserLogin);
+        $mulNorm = $this->normalizeUrlForComparison($this->getServerUrl('account-userlogin'));
         if (str_starts_with($refererNorm, $mulNorm)) {
             return;
         }

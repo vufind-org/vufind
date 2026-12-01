@@ -36,11 +36,13 @@ use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Action\AbstractTemplateRenderingAction;
 use VuFind\ActionHelper\LoginHelper;
 use VuFind\ActionHelper\UserContentHelper;
-use VuFind\Auth\Manager as AuthManager;
+use VuFind\Application\CurrentContext;
+use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\PluginManager as DbServicePluginManager;
 use VuFind\Db\Service\ResourceTagsServiceInterface;
 use VuFind\Exception\Forbidden as ForbiddenException;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Tags\TagsService;
 
 /**
  * Tag list action.
@@ -68,13 +70,16 @@ class UserListAction extends AbstractTemplateRenderingAction
     /**
      * Constructor.
      *
-     * @param AuthManager                  $authManager         Authentication manager
+     * @param ?UserEntityInterface         $currentUser         Current user
      * @param ResourceTagsServiceInterface $resourceTagsService Resource tags database service
+     * @param TagsService                  $tagsService         Tags service
      */
     public function __construct(
-        protected AuthManager $authManager,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        protected ?UserEntityInterface $currentUser,
         #[Autowire(container: DbServicePluginManager::class)]
         protected ResourceTagsServiceInterface $resourceTagsService,
+        protected TagsService $tagsService,
     ) {
         parent::__construct();
     }
@@ -91,7 +96,7 @@ class UserListAction extends AbstractTemplateRenderingAction
         ServerRequestInterface $request,
         ResponseInterface $response,
     ): ResponseInterface {
-        if (!($user = $this->authManager->getUserObject())) {
+        if (!$this->currentUser) {
             return $this->getHelper(LoginHelper::class)->forceLogin($request, $response);
         }
         $userContentHelper = $this->getHelper(UserContentHelper::class);
@@ -101,12 +106,13 @@ class UserListAction extends AbstractTemplateRenderingAction
         $paging = $userContentHelper->getPagingParams($request, $this->sortList);
         $tags = $userContentHelper->getUserContentRecordTitles(
             $this->resourceTagsService->getResourceTagsPaginator(
-                $user->getId(),
+                $this->currentUser->getId(),
                 null,
                 null,
                 $paging['sort'],
                 $paging['page'],
                 $paging['limit'],
+                $this->tagsService->hasCaseSensitiveTags()
             )
         );
         return $this->renderTemplate(

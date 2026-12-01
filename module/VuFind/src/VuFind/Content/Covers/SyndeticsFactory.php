@@ -58,8 +58,6 @@ class SyndeticsFactory implements \Laminas\ServiceManager\Factory\FactoryInterfa
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,
@@ -69,10 +67,7 @@ class SyndeticsFactory implements \Laminas\ServiceManager\Factory\FactoryInterfa
         if (!empty($options)) {
             throw new \Exception('Unexpected options passed to factory.');
         }
-        $config = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigObject('config');
-        $syndetics = new $requestedName($config->Syndetics ?? null);
-        $cachingDownloader = $container->get(\VuFind\Http\CachingDownloader::class);
-        $syndetics->setCachingDownloader($cachingDownloader);
-        return $syndetics;
+        $config = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('config');
+        return new $requestedName($config['Syndetics'] ?? null);
     }
 }

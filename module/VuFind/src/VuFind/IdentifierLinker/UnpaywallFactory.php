@@ -58,8 +58,6 @@ class UnpaywallFactory implements \Laminas\ServiceManager\Factory\FactoryInterfa
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,
@@ -69,8 +67,8 @@ class UnpaywallFactory implements \Laminas\ServiceManager\Factory\FactoryInterfa
         if (!empty($options)) {
             throw new \Exception('Unexpected options passed to factory.');
         }
-        $fullConfig = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigObject('config');
-        $config = $fullConfig->IdentifierLinks ?? $fullConfig->DOI ?? null;
+        $fullConfig = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('config');
+        $config = $fullConfig['IdentifierLinks'] ?? $fullConfig['DOI'] ?? [];
         return new $requestedName($config);
     }
 }

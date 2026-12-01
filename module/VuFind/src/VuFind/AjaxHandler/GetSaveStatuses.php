@@ -30,11 +30,15 @@
 namespace VuFind\AjaxHandler;
 
 use Psr\Http\Message\ServerRequestInterface;
+use VuFind\Application\CurrentContext;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Entity\UserResourceEntityInterface;
+use VuFind\Db\Service\PluginManager as DbServiceManager;
 use VuFind\Db\Service\UserResourceServiceInterface;
+use VuFind\Http\HttpStatus;
 use VuFind\Http\RouteHelper;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Session\Settings as SessionSettings;
 
 use function is_array;
@@ -64,8 +68,10 @@ class GetSaveStatuses extends AbstractBase implements TranslatorAwareInterface
      */
     public function __construct(
         SessionSettings $ss,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
         protected ?UserEntityInterface $user,
         protected RouteHelper $routeHelper,
+        #[Autowire(container: DbServiceManager::class)]
         protected UserResourceServiceInterface $userResourceService
     ) {
         parent::__construct($ss);
@@ -128,7 +134,7 @@ class GetSaveStatuses extends AbstractBase implements TranslatorAwareInterface
         if (!$this->user) {
             return $this->formatResponse(
                 $this->translate('You must be logged in first'),
-                self::STATUS_HTTP_NEED_AUTH
+                HttpStatus::NEED_AUTH
             );
         }
 
@@ -138,7 +144,7 @@ class GetSaveStatuses extends AbstractBase implements TranslatorAwareInterface
         if (!is_array($ids) || !is_array($sources)) {
             return $this->formatResponse(
                 $this->translate('Argument must be array.'),
-                self::STATUS_HTTP_BAD_REQUEST
+                HttpStatus::BAD_REQUEST
             );
         }
         $statuses = $this->getDataFromUser($ids, $sources);

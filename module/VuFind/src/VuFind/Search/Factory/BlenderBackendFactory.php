@@ -97,9 +97,8 @@ class BlenderBackendFactory implements FactoryInterface
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
@@ -107,9 +106,8 @@ class BlenderBackendFactory implements FactoryInterface
     ) {
         $this->container = $container;
         $this->configManager = $container->get(ConfigManagerInterface::class);
-        $blenderConfig = $this->configManager->getConfigObject($this->searchConfig);
-        $backendConfig = $blenderConfig->Backends
-            ? $blenderConfig->Backends->toArray() : [];
+        $blenderConfig = $this->configManager->getConfigArray($this->searchConfig);
+        $backendConfig = $blenderConfig['Backends'] ?? [];
         if (!$backendConfig) {
             throw new \Exception("No backends enabled in {$this->searchConfig}.ini");
         }

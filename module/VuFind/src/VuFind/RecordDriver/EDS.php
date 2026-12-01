@@ -29,6 +29,9 @@
 
 namespace VuFind\RecordDriver;
 
+use Laminas\Cache\Storage\StorageInterface;
+use VuFind\ServiceManager\Factory\Autowire;
+
 use function count;
 use function floatval;
 use function in_array;
@@ -48,6 +51,7 @@ use function strlen;
 class EDS extends DefaultRecord
 {
     use Feature\IlsAwareTrait;
+    use \VuFind\Cache\CacheTrait;
 
     /**
      * Document types that are treated as ePub links.
@@ -62,6 +66,39 @@ class EDS extends DefaultRecord
      * @var array
      */
     protected $pdfTypes = ['ebook-pdf', 'pdflink'];
+
+    /**
+     * Constructor.
+     *
+     * @param ?array            $mainConfig   VuFind main configuration (omit for built-in defaults)
+     * @param ?array            $recordConfig Record-specific configuration file
+     * @param ?StorageInterface $cache        Cache
+     */
+    public function __construct(
+        #[Autowire(config: 'config')]
+        ?array $mainConfig = null,
+        #[Autowire(config: 'EDS')]
+        ?array $recordConfig = null,
+        #[Autowire(container: \VuFind\Cache\Manager::class, service: 'object')]
+        ?StorageInterface $cache = null,
+    ) {
+        if ($cache) {
+            $this->setCacheStorage($cache);
+        }
+        parent::__construct($mainConfig, $recordConfig);
+    }
+
+    /**
+     * Set the key to store in the cache to share between EDS cover loader and record driver.
+     *
+     * @param string $key Key to put in the cache
+     *
+     * @return string The determined key
+     */
+    protected function getCacheKey($key = '')
+    {
+        return 'EDS_Shared_' . md5($key);
+    }
 
     /**
      * Return the unique identifier of this record within EDS API;
@@ -87,10 +124,10 @@ class EDS extends DefaultRecord
     {
         $dbid = $this->fields['Header']['DbId'];
         $an = $this->fields['Header']['An'];
-        $catId = $this->recordConfig?->Catalog?->CatalogDatabaseId ?? '';
+        $catId = $this->recordConfig['Catalog']['CatalogDatabaseId'] ?? '';
 
-        $regexArray = $this->recordConfig?->Catalog?->CatalogANRegex ?? [];
-        $replaceArray = $this->recordConfig?->Catalog?->CatalogANReplace ?? [];
+        $regexArray = $this->recordConfig['Catalog']['CatalogANRegex'] ?? [];
+        $replaceArray = $this->recordConfig['Catalog']['CatalogANReplace'] ?? [];
 
         if ($dbid === $catId && $this->pubTypeRtacEnabled()) {
             $returnValue = $an;
@@ -111,8 +148,8 @@ class EDS extends DefaultRecord
     public function hasCatalog()
     {
         $dbid = $this->fields['Header']['DbId'];
-        $hasCatalog = $this->recordConfig?->Catalog?->EDSHasCatalog ?? false;
-        $catId = $this->recordConfig?->Catalog?->CatalogDatabaseId ?? '';
+        $hasCatalog = $this->recordConfig['Catalog']['EDSHasCatalog'] ?? false;
+        $catId = $this->recordConfig['Catalog']['CatalogDatabaseId'] ?? '';
 
         // if config empty or false, return false
         if (!$hasCatalog) {
@@ -211,6 +248,24 @@ class EDS extends DefaultRecord
         }
 
         return false;
+    }
+
+    /**
+     * Get a highlighted title string, if available.
+     *
+     * @return string
+     */
+    public function getHighlightedTitle()
+    {
+        // If highlighting is available, it will be in the item data; the raw data will
+        // include <highlight> tags, but these get converted into spans by deeper layers
+        // of the record driver and should be further translated into highlight markers
+        // for appropriate processing by the highlight view helper.
+        return preg_replace(
+            '|<span class="highlight">([^<]*)</span>|',
+            '{{{{START_HILITE}}}}$1{{{{END_HILITE}}}}',
+            $this->getItemsTitle()
+        );
     }
 
     /**
@@ -390,8 +445,7 @@ class EDS extends DefaultRecord
      */
     protected function itemIsIncluded(array $item, array $filter): bool
     {
-        $globalFilter = isset($this->recordConfig->ItemGlobalFilter)
-            ? $this->recordConfig->ItemGlobalFilter->toArray() : [];
+        $globalFilter = $this->recordConfig['ItemGlobalFilter'] ?? [];
 
         $filter['exclude']['Label'] =
             array_merge($globalFilter['excludeLabel'] ?? [], $filter['exclude']['Label'] ?? []);
@@ -444,7 +498,7 @@ class EDS extends DefaultRecord
     ): array {
         $items = [];
         if (is_array($this->fields['Items'] ?? null)) {
-            $itemGlobalOrderConfig = $this->recordConfig?->ItemGlobalOrder?->toArray() ?? [];
+            $itemGlobalOrderConfig = $this->recordConfig['ItemGlobalOrder'] ?? [];
             $origItems = $this->fields['Items'];
             // Only sort by label if we have a sort config:
             if (!empty($itemGlobalOrderConfig)) {
@@ -635,6 +689,7 @@ class EDS extends DefaultRecord
      */
     public function getThumbnail($size = 'small')
     {
+        $thumbnail = null;
         // Create a ranked list of sizes so we can use "best available" when appropriate.
         // Note that "thumb" is a value used by EBSCO, not by VuFind; it is included so
         // it can be matched up with requests for "small."
@@ -647,7 +702,8 @@ class EDS extends DefaultRecord
             $target = $image['Target'] ?? '';
             if ($target) {
                 if ($currentFit === $desiredFit) {
-                    return $target;
+                    $thumbnail = $target;
+                    break;
                 }
                 // Aim for the best match that is smaller than the requested size; we
                 // don't want to overflow, but something small is better than nothing.
@@ -658,14 +714,39 @@ class EDS extends DefaultRecord
             }
         }
 
+        if (!$thumbnail && $closestMatch) {
+            $thumbnail = $closestMatch;
+        }
+
         // If EDS actually returned cover image data, use it.  EDS only provides this data
         // for certain ebook packages.
-        if ($closestMatch) {
-            return $closestMatch;
+        if ($thumbnail) {
+            // Determine if we are using the cover loader method or direct load
+            $loadDirectly = $this->recordConfig['Cover']['loadDirectly'] ?? true;
+            $edsCoverLoader = str_contains('EDS', ($this->mainConfig['Content']['coverimages'] ?? ''));
+            if ($loadDirectly || !$edsCoverLoader) {
+                return $thumbnail;
+            } else {
+                $lifetime = $this->recordConfig['Cover']['cacheLifetime'] ?? 3600;
+                // Refresh the cache if the existing entry is older than half its lifetime
+                // (guaranteeing at least half of the cache life for the cover loader)
+                $maxAge = (int)($lifetime / 2);
+                $cacheKey = "vfcover-{$size}-{$this->getUniqueID()}";
+                $cache = $this->getCachedData($cacheKey, $maxAge);
+                // Only update and save if the cached value is missing or different
+                if ($cache === null || $cache !== $thumbnail) {
+                    $this->putCachedData($cacheKey, $thumbnail, $lifetime);
+                }
+                return [
+                    'recordid' => $this->getUniqueID(),
+                    'size' => $size,
+                    'source' => 'EDS',
+                ];
+            }
         }
 
         // Optionally use VuFind's default cover loader
-        $fallBackToCoverLoader = $this->recordConfig?->Cover?->fallBackToCoverLoader?->toArray() ?? [];
+        $fallBackToCoverLoader = $this->recordConfig['Cover']['fallBackToCoverLoader'] ?? [];
         if ($fallBackToCoverLoader) {
             $parentThumbnail = parent::getThumbnail($size);
 
@@ -1063,7 +1144,7 @@ class EDS extends DefaultRecord
     }
 
     /**
-     * Get year of containing record.
+     * Get the start page of the item that contains this record.
      *
      * @return string
      */
@@ -1095,6 +1176,25 @@ class EDS extends DefaultRecord
                     }
                 }
             }
+        }
+        return '';
+    }
+
+    /**
+     * Get the page count.
+     *
+     * @return string
+     */
+    public function getPageCount(): string
+    {
+        if (
+            $pageCount = $this->extractEbscoDataFromRecordInfo(
+                'BibRecord/BibEntity/PhysicalDescription/Pagination/PageCount'
+            )[0] ?? ''
+        ) {
+            return $pageCount;
+        } elseif ($pageCount = $this->getItem('Name', 'Pages')[0]['Data'] ?? '') {
+            return $pageCount;
         }
         return '';
     }
@@ -1296,6 +1396,6 @@ class EDS extends DefaultRecord
                     : $this->recurseIntoRecordInfo($data[$key], $path);
             }
         }
-        return count($values) == 1 ? $values[0] : $values;
+        return count($values) === 1 ? $values[0] : $values;
     }
 }

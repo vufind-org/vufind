@@ -431,7 +431,7 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
     protected function getAlphabetList(string $action): array
     {
         // Get base alphabet:
-        $chars = $this->config->Browse->alphabet_letters
+        $chars = $this->config['Browse']['alphabet_letters']
             ?? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
         // Put numbers in the front for Era since years are important:
@@ -446,7 +446,7 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
         $callback = function ($letter) use ($action) {
             // Tag is a special case because it is database-backed; for everything
             // else, use a Solr query that will allow case-insensitive lookups.
-            $value = ($action == 'Tag')
+            $value = ($action === 'Tag')
                 ? $letter
                 : '(' . strtoupper($letter) . '* OR ' . strtolower($letter) . '*)';
             return ['value' => $value, 'displayText' => $letter];
