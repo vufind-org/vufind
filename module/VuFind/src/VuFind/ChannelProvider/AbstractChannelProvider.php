@@ -88,7 +88,6 @@ abstract class AbstractChannelProvider implements ChannelProviderInterface
      *
      * @return void
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function configureSearchParams(Params $params, HttpRequest $request): void
     {
         $this->applyPaginationFromRequest($request);
@@ -138,7 +137,6 @@ abstract class AbstractChannelProvider implements ChannelProviderInterface
      *
      * @return void
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function setOptions(array $options)
     {
         // No options required by default

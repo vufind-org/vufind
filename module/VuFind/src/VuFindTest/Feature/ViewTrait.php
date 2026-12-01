@@ -40,7 +40,7 @@ use Laminas\View\View;
 use Laminas\View\ViewInterface;
 use Psr\Container\ContainerInterface;
 use VuFind\Application;
-use VuFind\Application\UriRegistry;
+use VuFind\Application\CurrentContext;
 use VuFind\Cache\Manager as CacheManager;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Escaper\Escaper;
@@ -97,9 +97,15 @@ trait ViewTrait
             $helperPluginManager->setService($key, $value);
         }
         $container->set(HelperPluginManagerInterface::class, $helperPluginManager);
-        $uriRegistry = $this->createMock(UriRegistry::class);
-        $uriRegistry->method('get')->with('BaseUrlPath')->willReturn('/');
-        $container->set(UriRegistry::class, $uriRegistry);
+        $mockCurrentContext = $this->createMock(CurrentContext::class);
+        $mockCurrentContext->method('get')
+            ->willReturnCallback(
+                fn ($s) => match ($s) {
+                    'BaseUrlPath' => '/',
+                }
+            );
+        $container->set(CurrentContext::class, $mockCurrentContext);
+        $container->set(HelperPluginManager::class, $helperPluginManager);
         $factory = new AssetManagerFactory();
         $assetManager = $factory($container, AssetManager::class);
 

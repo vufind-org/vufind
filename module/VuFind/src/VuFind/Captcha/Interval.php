@@ -95,7 +95,6 @@ class Interval extends AbstractBase implements TranslatorAwareInterface
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function verify(array $postParams, array $queryParams): bool
     {
         if (isset($this->sessionData->lastProtectedActionTime)) {

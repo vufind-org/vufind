@@ -31,10 +31,10 @@ namespace VuFind;
 
 use GuzzleHttp\Psr7\Message;
 use Laminas\EventManager\EventManagerInterface;
-use Laminas\Http\Response;
 use Laminas\Router\Http\HttpRouteMatch;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\ResponseInterface;
+use VuFind\Application\CurrentContext;
 use VuFind\Cookie\CookieManager;
 use VuFind\EventManager\Event;
 use VuFind\EventManager\EventInterface;
@@ -169,9 +169,8 @@ class Bootstrapper
                 $cookies->set('language', $language);
             }
             // Store last selected language in user account, if applicable:
-            $authManager = $this->container->get(\VuFind\Auth\Manager::class);
             if (
-                ($user = $authManager->getUserObject())
+                ($user = $this->container->get(CurrentContext::class)->get('CurrentUser'))
                 && $user->getLastLanguage() != $language
             ) {
                 $user->setLastLanguage($language);
