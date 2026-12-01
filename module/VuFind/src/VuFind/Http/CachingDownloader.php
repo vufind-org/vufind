@@ -189,7 +189,6 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      * @return void
      * @throws HttpDownloadException
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function validateResponse(string $url, ResponseInterface $response)
     {
         if ($response->getStatusCode() !== 200) {
@@ -217,6 +216,7 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      *
      * @return void
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function validateResponseBody(string $url, ResponseInterface $response, $finalValue)
     {
         // default: No specific body-related validation
