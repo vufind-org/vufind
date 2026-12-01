@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Interlibrary Loan tab.
+ * GVI interlibrary loan tab.
  *
  * PHP version 8
  *
@@ -29,8 +29,10 @@
 
 namespace VuFind\RecordTab;
 
+use VuFind\ServiceManager\Factory\Autowire;
+
 /**
- * Interlibrary Loan tab.
+ * GVI interlibrary loan tab.
  *
  * @category VuFind
  * @package  RecordTabs
@@ -38,23 +40,17 @@ namespace VuFind\RecordTab;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:record_tabs Wiki
  */
-class InterlibraryLoan extends AbstractBase
+class GVIInterlibraryLoan extends AbstractBase
 {
-    /**
-     * GVI configuration.
-     *
-     * @var array
-     */
-    protected $gviConfig;
-
     /**
      * Constructor.
      *
      * @param array $gviConfig GVI configuration
      */
-    public function __construct(array $gviConfig)
-    {
-        $this->gviConfig = $gviConfig;
+    public function __construct(
+        #[Autowire(config: 'GVI')]
+        protected array $gviConfig
+    ) {
     }
 
     /**

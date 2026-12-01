@@ -39,7 +39,6 @@ use function explode;
 use function in_array;
 use function is_string;
 use function str_replace;
-use function strlen;
 use function trim;
 
 /**
@@ -58,15 +57,15 @@ use function trim;
  */
 class GVIDefault extends SolrMarc
 {
+    use Feature\MarcBasicTrait {
+        Feature\MarcBasicTrait::getLanguages as getMarcLanguages;
+    }
+
     /**
      * Used for identifying search backends.
      *
      * @var string
      */
-    use Feature\MarcAdvancedTrait {
-        Feature\MarcAdvancedTrait::getShortTitlesAltScript as getMarcTitles;
-    }
-
     protected $sourceIdentifier = 'GVI';
 
     /**
@@ -113,10 +112,24 @@ class GVIDefault extends SolrMarc
     }
 
     /**
+     * Return the unique identifier of this record within the GVI index.
+     *
+     * MarcBasicTrait would return MARC 001 (see getPPN()), which is not the ID
+     * of the record in the index.
+     *
+     * @return string Unique identifier.
+     */
+    public function getUniqueID()
+    {
+        return parent::getUniqueID();
+    }
+
+    /**
      * Get the full title of the record.
      *
      * Combines MARC 245 subfields a (main title), b (subtitle), n (number of
-     * part/section) and p (name of part/section).
+     * part/section) and p (name of part/section); MarcBasicTrait only uses
+     * subfields a and b.
      *
      * @return string
      */
@@ -127,29 +140,23 @@ class GVIDefault extends SolrMarc
     }
 
     /**
-     * Get the short (pre-subtitle) title of the record.
+     * Get a sortable title for the record (i.e. no leading articles).
+     *
+     * Not taken from MarcBasicTrait, which expects a numeric second indicator
+     * in MARC 245.
      *
      * @return string
      */
-    public function getShortTitle()
+    public function getSortTitle()
     {
-        return $this->getFirstFieldValue('245', ['a']);
-    }
-
-    /**
-     * Get the subtitle of the record.
-     *
-     * @return string
-     */
-    public function getSubtitle()
-    {
-        return $this->getFirstFieldValue('245', ['b']);
+        return parent::getSortTitle();
     }
 
     /**
      * Get the main authors of the record.
      *
-     * Returns names from MARC 100 (personal name) and 110 (corporate name).
+     * Returns names from MARC 100 (personal name) and, unlike MarcBasicTrait,
+     * 110 (corporate name).
      *
      * @return array
      */
@@ -164,7 +171,8 @@ class GVIDefault extends SolrMarc
     /**
      * Get an array of all secondary authors (complementing getPrimaryAuthors()).
      *
-     * Returns names from MARC 700 (personal name) and 710 (corporate name).
+     * Returns names from MARC 700 (personal name) and, unlike MarcBasicTrait,
+     * 710 (corporate name).
      *
      * @return array
      */
@@ -204,53 +212,11 @@ class GVIDefault extends SolrMarc
     }
 
     /**
-     * Get the publishers of the record.
-     *
-     * Reads from MARC 264 (indicator2=1) and falls back to 260, subfield b.
-     *
-     * @return array
-     */
-    public function getPublishers()
-    {
-        return $this->getPublicationInfo('b');
-    }
-
-    /**
-     * Get the publication dates of the record.
-     *
-     * Reads from MARC 264 (indicator2=1) and falls back to 260, subfield c.
-     *
-     * @return array
-     */
-    public function getPublicationDates()
-    {
-        return $this->getPublicationInfo('c');
-    }
-
-    /**
-     * Get the edition of the current record.
-     *
-     * @return string
-     */
-    public function getEdition()
-    {
-        return $this->getFirstFieldValue('250', ['a']);
-    }
-
-    /**
-     * Get an array of physical descriptions of the item.
-     *
-     * @return array
-     */
-    public function getPhysicalDescriptions()
-    {
-        return $this->getFieldArray('300', ['a', 'b', 'c', 'e'], true);
-    }
-
-    /**
      * Get an array of all ISBNs associated with the record (may be empty).
      *
      * Reads from MARC 020, subfield a. Strips dashes for normalization.
+     * MarcBasicTrait also returns invalid and linked ISBNs, which must not be
+     * used for the local holdings lookup and the ILL form.
      *
      * @return array
      */
@@ -266,7 +232,9 @@ class GVIDefault extends SolrMarc
     /**
      * Get an array of all ISSNs associated with the record (may be empty).
      *
-     * Reads from MARC 022, subfield a.
+     * Reads from MARC 022, subfield a. MarcBasicTrait also returns the ISSNs of
+     * series and linked titles, which must not be used for the local holdings
+     * lookup and the ILL form.
      *
      * @return array
      */
@@ -278,30 +246,16 @@ class GVIDefault extends SolrMarc
     /**
      * Get an array of all the languages associated with the record.
      *
-     * Reads from the fixed-length field 008 (positions 35–37) and from
-     * MARC 041 subfield a (excluding transliteration codes, indicator2=7).
+     * Same as MarcBasicTrait, but without a blank code from field 008.
      *
      * @return array
      */
     public function getLanguages()
     {
-        $retVal = [];
-        $field = $this->getMarcReader()->getField('008');
-        if ($field && strlen($field) >= 38) {
-            $lang = substr($field, 35, 3);
-            if ($lang && trim($lang) !== '') {
-                $retVal[] = $lang;
-            }
-        }
-        $fields = $this->getMarcReader()->getFields('041');
-        foreach ($fields as $field) {
-            if ($field['i2'] !== '7') {
-                foreach ($this->getSubfields($field, 'a') as $subfield) {
-                    $retVal[] = $subfield;
-                }
-            }
-        }
-        return array_unique($retVal);
+        return array_filter(
+            $this->getMarcLanguages(),
+            fn ($lang) => trim($lang) !== ''
+        );
     }
 
     /**
