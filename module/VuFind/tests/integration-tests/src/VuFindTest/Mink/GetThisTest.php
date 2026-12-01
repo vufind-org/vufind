@@ -463,18 +463,6 @@ class GetThisTest extends MinkTestCase
         $presence = str_contains($lightbox->getHtml(), 'title-in-heading">Letterhead enclosure');
         $this->assertTrue($presence);
 
-        $this->changeConfigs(
-            static::getVufindConfigArray(
-                'autocomplete1',
-                false,
-                [
-                    'CallNumberOne',
-                    'CallNumberTwo',
-                    'CallNumberThree',
-                    'CallNumberFour',
-                ]
-            )
-        );
         $this->changeYamlConfigs([
             'GetThis' => [
                 'truncateTitle' => 10,

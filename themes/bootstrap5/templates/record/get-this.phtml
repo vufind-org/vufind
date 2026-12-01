@@ -11,7 +11,7 @@ if ($this->getThisLoader->getTruncateTitleLength() > 0) {
 echo $this->component(
     'page-title',
     [
-        'title' => $this->translate('Get This') . ' : <span class="title-in-heading">' . $this->escapeHtml($recordTitle) . '</span>',
+        'title' => $this->transEsc('Get This') . ' : <span class="title-in-heading">' . $this->escapeHtml($recordTitle) . '</span>',
         'level' => 1,
         'headTitle' => $this->translate('Get This') . ' : ' . $recordTitle,
         'escape' => false,

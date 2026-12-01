@@ -130,10 +130,10 @@ class GetThisLoader implements LoggerAwareInterface
      * The function returns whether the regex matches the given element, it can be only one of :
      *  - itemKey : the value of $item's given key
      *  - function : the result of a local function
-     * The result is negated if the first char is "!".
+     * The result is negated if the first char of the regex name is "!".
      *
      * @param array{name: string, itemKey?: string, function?: string} $config The config containing the regex name
-     *                                                                       and the value to match against
+     * and the value to match against
      *
      * @return bool
      * @throws Exception

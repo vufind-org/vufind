@@ -560,10 +560,7 @@ class GetThisLoaderTest extends TestCase
 
         $this->expectException(Exception::class);
         $this->expectExceptionMessageMatches(
-            '/^Error with the get this configuration :/'
-        );
-        $this->expectExceptionMessageMatches(
-            '/The condition function "wrong" does not exist/'
+            '/^Error with the get this configuration :.*The condition function "wrong" does not exist/'
         );
         $getThis->getSubTemplates();
     }
