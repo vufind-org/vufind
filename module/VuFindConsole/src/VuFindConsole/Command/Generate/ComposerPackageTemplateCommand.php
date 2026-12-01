@@ -528,10 +528,26 @@ class ComposerPackageTemplateCommand extends AbstractCommand
         $config = $this->readFile($configPath);
         $configModified = $config;
 
-        $configModified = preg_replace('"^\s*- \'#Class .* not found#\'\s*$"m', '', $configModified);
-        $configModified = preg_replace('"^\s*# Analysis would crash on PHP 8 due to a signature change in PDO\s*$"m', '', $configModified);
-        $configModified = preg_replace('"^\s*- %currentWorkingDirectory%/module/VuFind/src/VuFind/ILS/Driver/Voyager.php\s*$"m', '', $configModified);
-        $configModified = preg_replace('"%currentWorkingDirectory%/module"', '%currentWorkingDirectory%/src', $configModified);
+        $configModified = preg_replace(
+            '"^\s*- \'#Class .* not found#\'\s*$"m',
+            '',
+            $configModified
+        );
+        $configModified = preg_replace(
+            '"^\s*# Analysis would crash on PHP 8 due to a signature change in PDO\s*$"m',
+            '',
+            $configModified
+        );
+        $configModified = preg_replace(
+            '"^\s*- %currentWorkingDirectory%/module/VuFind/src/VuFind/ILS/Driver/Voyager.php\s*$"m',
+            '',
+            $configModified
+        );
+        $configModified = preg_replace(
+            '"%currentWorkingDirectory%/module"',
+            '%currentWorkingDirectory%/src',
+            $configModified
+        );
 
         $this->filesystem->dumpFile($configPath, $configModified);
     }
