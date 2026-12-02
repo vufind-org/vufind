@@ -156,8 +156,6 @@ trait LiveDatabaseTrait
     public function getLiveDatabaseContainer(): MockContainer
     {
         if (!$this->liveDatabaseContainer) {
-            $pluginManagerConfig = include __DIR__ . '/../../../config/pluginmanager.config.php';
-
             $container = $this->getMockContainerWithDoctrineDependencies();
             $container->set(\VuFind\Log\Logger::class, $this->createMock(\Psr\Log\LoggerInterface::class));
 
