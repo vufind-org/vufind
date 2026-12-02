@@ -594,7 +594,8 @@ return [
         'aliases' => [
             'demo' => \VuFind\Content\Excerpts\Demo::class,
             'syndetics' => \VuFind\Content\Excerpts\Syndetics::class,
-            'syndeticsplus' => 'syndetics',
+            // legacy:
+            'syndeticsplus' => \VuFind\Content\Excerpts\Syndetics::class,
         ],
     ],
     'content_reviews' => [
