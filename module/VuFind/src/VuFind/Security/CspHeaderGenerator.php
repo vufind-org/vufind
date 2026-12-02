@@ -45,8 +45,6 @@ use function in_array;
  * @author   Josef Moravec <moravec@mzk.cz>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/ Wiki
- *
- * @SuppressWarnings(PHPMD.NumberOfChildren)
  */
 class CspHeaderGenerator implements
     \Psr\Log\LoggerAwareInterface

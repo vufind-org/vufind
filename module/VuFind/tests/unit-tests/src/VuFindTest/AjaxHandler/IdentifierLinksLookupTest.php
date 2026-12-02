@@ -126,6 +126,7 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      *
      * @return array
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getHandlerResults($requested = [['doi' => 'bar']])
     {
         $serverUrlHelper = $this->createMock(ServerUrlHelper::class);
@@ -170,6 +171,7 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
             );
 
         $this->container->set(TemplateRendererInterface::class, $mockRenderer);
+        $this->container->set('ViewHelperManager', $viewHelperManager);
 
         $handler = $this->getAutowiredObject(IdentifierLinksLookup::class, $this->container);
         $request = $this->getRequest(content: json_encode($requested));

@@ -32,7 +32,6 @@
 namespace VuFind\Action\Fines;
 
 use VuFind\Action\AbstractTemplateRenderingAction;
-use VuFind\Auth\Manager as AuthManager;
 use VuFind\Config\Feature\EmailSettingsTrait;
 use VuFind\Db\Service\AuditEventServiceInterface;
 use VuFind\Db\Service\PaymentServiceInterface;
@@ -68,7 +67,6 @@ abstract class AbstractFinesAction extends AbstractTemplateRenderingAction imple
     /**
      * Constructor.
      *
-     * @param AuthManager                $authManager          Authentication manager
      * @param Connection                 $ilsConnection        ILS connection
      * @param RecordsHelper              $ilsRecordsHelper     ILS records helper
      * @param CurrencyFormatter          $currencyFormatter    Currency formatter
@@ -78,7 +76,6 @@ abstract class AbstractFinesAction extends AbstractTemplateRenderingAction imple
      * @param array                      $config               VuFind configuration
      */
     public function __construct(
-        protected AuthManager $authManager,
         protected Connection $ilsConnection,
         protected RecordsHelper $ilsRecordsHelper,
         protected CurrencyFormatter $currencyFormatter,
@@ -177,7 +174,7 @@ abstract class AbstractFinesAction extends AbstractTemplateRenderingAction imple
         $templateParams['payableOnline'] = $paymentDetails['amount'];
         $templateParams['payableTotal'] = $paymentDetails['amount'] + $templateParams['serviceFee'];
         $templateParams['payableOnlineCnt'] = count($paymentDetails['fines']);
-        $templateParams['nonPayableFines'] = count($fines) != count($paymentDetails['fines']);
+        $templateParams['nonPayableFines'] = count($fines) !== count($paymentDetails['fines']);
         $templateParams['registerPayment'] = false;
         $templateParams['selectFees'] = $selectFees;
         $templateParams['selectedIds'] = $selectedIds;

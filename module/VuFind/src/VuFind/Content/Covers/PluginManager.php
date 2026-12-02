@@ -29,7 +29,6 @@
 
 namespace VuFind\Content\Covers;
 
-use VuFind\Content\ObalkyKnihContentFactory;
 use VuFind\ServiceManager\AbstractPluginFactory;
 
 /**
@@ -71,15 +70,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
     ];
 
     /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        ObalkyKnih::class => ObalkyKnihContentFactory::class,
-    ];
-
-    /**
      * Constructor.
      *
      * Make sure plugins are properly initialized.
@@ -92,8 +82,8 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
         $configOrContainerInstance = null,
         array $v3config = []
     ) {
-        $this->addAbstractFactory(AbstractPluginFactory::class);
         parent::__construct($configOrContainerInstance, $v3config);
+        $this->addAbstractFactory(AbstractPluginFactory::class);
     }
 
     /**
