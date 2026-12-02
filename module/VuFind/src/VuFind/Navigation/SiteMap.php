@@ -68,7 +68,6 @@ class SiteMap extends AbstractMenu
         #[Autowire(config: 'config')]
         array $config,
         CustomLinkManager $customLinkManager,
-        #[Autowire(service: 'ViewRenderer')]
         protected TemplateRendererInterface $templateRenderer,
     ) {
         $this->addRequiredSettings(
