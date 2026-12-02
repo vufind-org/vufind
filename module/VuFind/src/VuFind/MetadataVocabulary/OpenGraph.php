@@ -31,6 +31,7 @@ namespace VuFind\MetadataVocabulary;
 
 use Laminas\View\HelperPluginManager;
 use VuFind\Config\ConfigManagerInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function in_array;
 use function is_string;
@@ -55,7 +56,9 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
      * @param HelperPluginManager    $viewHelperManager View Helper Manager
      */
     public function __construct(
+        #[Autowire(container: ConfigManagerInterface::class)]
         protected ConfigManagerInterface $configManager,
+        #[Autowire(container: HelperPluginManager::class)]
         protected HelperPluginManager $viewHelperManager
     ) {
     }

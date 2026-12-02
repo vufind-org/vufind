@@ -41,15 +41,6 @@ namespace VuFind\MetadataVocabulary;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        OpenGraph::class => OpenGraphFactory::class,
-    ];
-
-    /**
      * Constructor.
      *
      * Make sure plugins are properly initialized.
