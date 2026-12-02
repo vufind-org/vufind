@@ -548,7 +548,8 @@ return [
         'aliases' => [
             'demo' => \VuFind\Content\AuthorNotes\Demo::class,
             'syndetics' => \VuFind\Content\AuthorNotes\Syndetics::class,
-            'syndeticsplus' => 'syndetics',
+            // legacy:
+            'syndeticsplus' => \VuFind\Content\AuthorNotes\Syndetics::class,
         ],
     ],
     'content_covers' => [
