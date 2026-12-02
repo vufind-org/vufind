@@ -29,7 +29,6 @@
 
 namespace VuFind\Content\Covers;
 
-use VuFind\Content\ObalkyKnihContentFactory;
 use VuFind\ServiceManager\AbstractPluginFactory;
 
 /**
@@ -68,15 +67,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
         'orb' => Orb::class,
         'summon' => Summon::class,
         'syndetics' => Syndetics::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        ObalkyKnih::class => ObalkyKnihContentFactory::class,
     ];
 
     /**
