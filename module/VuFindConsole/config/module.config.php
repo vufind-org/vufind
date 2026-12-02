@@ -16,7 +16,7 @@ $config = [
     'vufind' => [
         'plugin_managers' => [
             'command' => [
-                /* Configuration for VuFindConsole\Command\PluginManager */
+                // Configuration for VuFindConsole\Command\PluginManager
                 'abstract_factories' => [
                     \VuFindConsole\Command\PluginFactory::class,
                 ],

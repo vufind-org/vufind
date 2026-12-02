@@ -2,6 +2,7 @@
 
 // This array is the contents of the plugin_managers configuration key for module.config.php.
 return [
+    // Configuration for VuFind\Action\PluginManager
     'action' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\Factory\AbstractAutowiringFactory::class,
@@ -10,7 +11,7 @@ return [
             \VuFind\Action\ActionInitializer::class,
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
-        // We do not want to create shared instances of actions; build a new one every time!
+        // These objects are not meant to be shared; build a new one every time!
         'shared_by_default' => false,
         'aliases' => [
             'account/cataloglogin' => \VuFind\Action\Account\CatalogLoginAction::class,
@@ -354,6 +355,8 @@ return [
             'VuFind\Action' => true,
         ],
     ],
+
+    // Configuration for VuFind\ActionHelper\PluginManager
     'actionhelper' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\Factory\AbstractAutowiringFactory::class,
@@ -362,6 +365,8 @@ return [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
     ],
+
+    // Configuration for VuFind\AjaxHandler\PluginManager
     'ajaxhandler' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -408,6 +413,8 @@ return [
             'tagRecord' => \VuFind\AjaxHandler\TagRecord::class,
         ],
     ],
+
+    // Configuration for VuFind\Auth\PluginManager
     'auth' => [
         'abstract_factories' => [
             \VuFind\Auth\PluginFactory::class,
@@ -434,6 +441,8 @@ return [
             'sip' => \VuFind\Auth\SIP2::class,
         ],
     ],
+
+    // Configuration for VuFind\Autocomplete\PluginManager
     'autocomplete' => [
         'abstract_factories' => [
             \VuFind\Autocomplete\PluginFactory::class,
@@ -463,6 +472,8 @@ return [
             'tagautocomplete' => \VuFind\Autocomplete\Tag::class,
         ],
     ],
+
+    // Configuration for VuFind\Captcha\PluginManager
     'captcha' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -478,6 +489,8 @@ return [
             'recaptcha' => \VuFind\Captcha\ReCaptcha::class,
         ],
     ],
+
+    // Configuration for VuFind\ChannelProvider\PluginManager
     'channelprovider' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -498,6 +511,8 @@ return [
             'trendingilsitems' => \VuFind\ChannelProvider\TrendingILSItems::class,
         ],
     ],
+
+    // Configuration for VuFind\Condition\Handler\PluginManager
     'condition_handler' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\Factory\AbstractAutowiringFactory::class,
@@ -517,6 +532,8 @@ return [
             'user_ip' => \VuFind\Condition\Handler\UserIp::class,
         ],
     ],
+
+    // Configuration for VuFind\Config\Handler\PluginManager
     'config_handler' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -531,13 +548,24 @@ return [
             'yaml' => \VuFind\Config\Handler\Yaml::class,
         ],
     ],
+
+    // Configuration for VuFind\Content\PluginManager
     'content' => [
         'abstract_factories' => [
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
+        'factories' => [
+            'authornotes' => \VuFind\Content\Factory::class,
+            'excerpts' => \VuFind\Content\Factory::class,
+            'reviews' => \VuFind\Content\Factory::class,
+            'summaries' => \VuFind\Content\Factory::class,
+            'toc' => \VuFind\Content\Factory::class,
+        ],
     ],
+
+    // Configuration for VuFind\Content\AuthorNotes\PluginManager
     'content_authornotes' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -552,6 +580,8 @@ return [
             'syndeticsplus' => \VuFind\Content\AuthorNotes\Syndetics::class,
         ],
     ],
+
+    // Configuration for VuFind\Content\Covers\PluginManager
     'content_covers' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -584,6 +614,8 @@ return [
             \VuFind\Content\Covers\ObalkyKnih::class => \VuFind\Content\ObalkyKnihContentFactory::class,
         ],
     ],
+
+    // Configuration for VuFind\Content\Excerpts\PluginManager
     'content_excerpts' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -598,6 +630,8 @@ return [
             'syndeticsplus' => \VuFind\Content\Excerpts\Syndetics::class,
         ],
     ],
+
+    // Configuration for VuFind\Content\Reviews\PluginManager
     'content_reviews' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -619,6 +653,8 @@ return [
             'syndeticsplus' => \VuFind\Content\Reviews\Syndetics::class,
         ],
     ],
+
+    // Configuration for VuFind\Content\Summaries\PluginManager
     'content_summaries' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -633,6 +669,8 @@ return [
             'syndeticsplus' => \VuFind\Content\Summaries\Syndetics::class,
         ],
     ],
+
+    // Configuration for VuFind\Content\TOC\PluginManager
     'content_toc' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -651,6 +689,8 @@ return [
             \VuFind\Content\TOC\ObalkyKnih::class => \VuFind\Content\ObalkyKnihContentFactory::class,
         ],
     ],
+
+    // Configuration for VuFind\ContentBlock\PluginManager
     'contentblock' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -658,6 +698,8 @@ return [
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
+        // These objects are not meant to be shared; build a new one every time!
+        'shared_by_default' => false,
         'aliases' => [
             'channels' => \VuFind\ContentBlock\Channels::class,
             'facetlist' => \VuFind\ContentBlock\FacetList::class,
@@ -666,6 +708,8 @@ return [
             'templatebased' => \VuFind\ContentBlock\TemplateBased::class,
         ],
     ],
+
+    // Configuration for VuFind\Cover\Layer\PluginManager
     'cover_layer' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -680,6 +724,8 @@ return [
             'solidbackground' => \VuFind\Cover\Layer\SolidBackground::class,
         ],
     ],
+
+    // Configuration for VuFind\Db\Entity\PluginManager
     'db_entity' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -687,7 +733,7 @@ return [
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
-        // We do not want to create shared instances of database entities; build a new one every time!
+        // These objects are not meant to be shared; build a new one every time!
         'shared_by_default' => false,
         'aliases' => [
             \VuFind\Db\Entity\AccessTokenEntityInterface::class => \VuFind\Db\Entity\AccessToken::class,
@@ -718,6 +764,8 @@ return [
             \VuFind\Db\Entity\UserResourceEntityInterface::class => \VuFind\Db\Entity\UserResource::class,
         ],
     ],
+
+    // Configuration for VuFind\Db\Service\PluginManager
     'db_service' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -754,6 +802,8 @@ return [
             \VuFind\Auth\UserSessionPersistenceInterface::class => \VuFind\Db\Service\UserService::class,
         ],
     ],
+
+    // Configuration for VuFind\Form\Handler\PluginManager
     'form_handler' => [
         'abstract_factories' => [
             \VuFind\Form\Handler\PluginFactory::class,
@@ -766,6 +816,8 @@ return [
             'email' => \VuFind\Form\Handler\Email::class,
         ],
     ],
+
+    // Configuration for VuFind\Hierarchy\Driver\PluginManager
     'hierarchy_driver' => [
         'abstract_factories' => [
         ],
@@ -785,6 +837,8 @@ return [
                 => \VuFind\Hierarchy\Driver\ConfigurationBasedFactory::class,
         ],
     ],
+
+    // Configuration for VuFind\Hierarchy\TreeDataFormatter\PluginManager
     'hierarchy_treedataformatter' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -796,6 +850,8 @@ return [
             'json' => \VuFind\Hierarchy\TreeDataFormatter\Json::class,
         ],
     ],
+
+    // Configuration for VuFind\Hierarchy\TreeDataSource\PluginManager
     'hierarchy_treedatasource' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -808,6 +864,8 @@ return [
             'search2' => \VuFind\Hierarchy\TreeDataSource\Search2::class,
         ],
     ],
+
+    // Configuration for VuFind\Hierarchy\TreeRenderer\PluginManager
     'hierarchy_treerenderer' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -821,6 +879,8 @@ return [
             'jstree' => \VuFind\Hierarchy\TreeRenderer\HTMLTree::class,
         ],
     ],
+
+    // Configuration for VuFind\IdentifierLinker\PluginManager
     'identifierlinker' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -834,6 +894,8 @@ return [
             'unpaywall' => \VuFind\IdentifierLinker\Unpaywall::class,
         ],
     ],
+
+    // Configuration for VuFind\ILS\Driver\PluginManager
     'ils_driver' => [
         'abstract_factories' => [
             \VuFind\ILS\Driver\PluginFactory::class,
@@ -881,6 +943,8 @@ return [
             \VuFind\ILS\Driver\KohaILSDI::class => \VuFind\ILS\Driver\DriverWithDateConverterFactory::class,
         ],
     ],
+
+    // Configuration for VuFind\MetadataVocabulary\PluginManager
     'metadatavocabulary' => [
         'abstract_factories' => [
             \VuFind\MetadataVocabulary\PluginFactory::class,
@@ -891,6 +955,8 @@ return [
         'aliases' => [
         ],
     ],
+
+    // Configuration for VuFind\OnlinePayment\Handler\PluginManager
     'onlinepayment_handler' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -904,6 +970,8 @@ return [
             'test' => \VuFind\OnlinePayment\Handler\Test::class,
         ],
     ],
+
+    // Configuration for VuFind\Recommend\PluginManager
     'recommend' => [
         'abstract_factories' => [
             \VuFind\Recommend\PluginFactory::class,
@@ -911,8 +979,7 @@ return [
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
-        // These objects are not meant to be shared -- every time we retrieve one, we are building a brand new
-        // object.
+        // These objects are not meant to be shared; build a new one every time!
         'shared_by_default' => false,
         'aliases' => [
             'alphabrowselink' => \VuFind\Recommend\AlphaBrowseLink::class,
@@ -972,6 +1039,8 @@ return [
             'worldcatterms' => \VuFind\Recommend\Deprecated::class,
         ],
     ],
+
+    // Configuration for VuFind\Record\FallbackLoader\PluginManager
     'record_fallbackloader' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -984,6 +1053,8 @@ return [
             'summon' => \VuFind\Record\FallbackLoader\Summon::class,
         ],
     ],
+
+    // Configuration for VuFind\RecordDataFormatter\Specs\PluginManager
     'recorddataformatter_specs' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -994,6 +1065,8 @@ return [
         'aliases' => [
         ],
     ],
+
+    // Configuration for VuFind\RecordDriver\PluginManager
     'recorddriver' => [
         'abstract_factories' => [
             \VuFind\RecordDriver\PluginFactory::class,
@@ -1002,7 +1075,7 @@ return [
             \VuFind\RecordDriver\HierarchyDriverManagerInitializer::class,
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
-        // We do not want to create shared instances of record drivers; build a new one every time!
+        // These objects are not meant to be shared; build a new one every time!
         'shared_by_default' => false,
         'aliases' => [
             'browzine' => \VuFind\RecordDriver\BrowZine::class,
@@ -1045,6 +1118,8 @@ return [
             \VuFind\RecordDriver\WorldCat2::class => \VuFind\RecordDriver\NameBasedConfigFactory::class,
         ],
     ],
+
+    // Configuration for VuFind\RecordTab\PluginManager
     'recordtab' => [
         'abstract_factories' => [
             \VuFind\RecordTab\PluginFactory::class,
@@ -1077,6 +1152,8 @@ return [
             'similaritemscarousel' => \VuFind\RecordTab\Channels::class,
         ],
     ],
+
+    // Configuration for VuFind\Related\PluginManager
     'related' => [
         'abstract_factories' => [
             \VuFind\Related\PluginFactory::class,
@@ -1084,7 +1161,7 @@ return [
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
-        // We do not want to create shared instances of related record drivers; build a new one every time!
+        // These objects are not meant to be shared; build a new one every time!
         'shared_by_default' => false,
         'aliases' => [
             'channels' => \VuFind\Related\Channels::class,
@@ -1096,6 +1173,8 @@ return [
             'worldcat2similar' => \VuFind\Related\WorldCat2Similar::class,
         ],
     ],
+
+    // Configuration for VuFind\Resolver\Driver\PluginManager
     'resolver_driver' => [
         'abstract_factories' => [
             \VuFind\Resolver\Driver\PluginFactory::class,
@@ -1122,6 +1201,8 @@ return [
             \VuFind\Resolver\Driver\Redi::class => \VuFind\Resolver\Driver\DriverWithHttpClientFactory::class,
         ],
     ],
+
+    // Configuration for VuFind\Role\PermissionProvider\PluginManager
     'role_permissionprovider' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -1141,6 +1222,8 @@ return [
             'username' => \VuFind\Role\PermissionProvider\Username::class,
         ],
     ],
+
+    // Configuration for VuFind\Search\Backend\PluginManager
     'search_backend' => [
         'abstract_factories' => [
         ],
@@ -1178,6 +1261,8 @@ return [
             'WorldCat2' => \VuFind\Search\Factory\WorldCat2BackendFactory::class,
         ],
     ],
+
+    // Configuration for VuFind\Search\Explanation\PluginManager
     'search_explanation' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -1194,6 +1279,8 @@ return [
             \VuFind\Search\Search2\Explanation::class => \VuFind\Search\Explanation\ExplanationFactory::class,
         ],
     ],
+
+    // Configuration for VuFind\Search\FacetCache\PluginManager
     'search_facetcache' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -1207,6 +1294,8 @@ return [
             'summon' => \VuFind\Search\Summon\FacetCache::class,
         ],
     ],
+
+    // Configuration for VuFind\Search\Options\PluginManager
     'search_options' => [
         'abstract_factories' => [
             \VuFind\Search\Options\PluginFactory::class,
@@ -1244,6 +1333,8 @@ return [
             'worldcat2' => \VuFind\Search\WorldCat2\Options::class,
         ],
     ],
+
+    // Configuration for VuFind\Search\Params\PluginManager
     'search_params' => [
         'abstract_factories' => [
             \VuFind\Search\Params\PluginFactory::class,
@@ -1251,8 +1342,7 @@ return [
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
-        // These objects are not meant to be shared -- every time we retrieve one, we are building a brand new
-        // object.
+        // These objects are not meant to be shared; build a new one every time!
         'shared_by_default' => false,
         'aliases' => [
             'blender' => \VuFind\Search\Blender\Params::class,
@@ -1284,6 +1374,8 @@ return [
             'worldcat2' => \VuFind\Search\WorldCat2\Params::class,
         ],
     ],
+
+    // Configuration for VuFind\Search\Results\PluginManager
     'search_results' => [
         'abstract_factories' => [
             \VuFind\Search\Results\PluginFactory::class,
@@ -1291,8 +1383,7 @@ return [
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
-        // These objects are not meant to be shared -- every time we retrieve one, we are building a brand new
-        // object.
+        // These objects are not meant to be shared; build a new one every time!
         'shared_by_default' => false,
         'aliases' => [
             'blender' => \VuFind\Search\Blender\Results::class,
@@ -1325,6 +1416,8 @@ return [
             'worldcat2' => \VuFind\Search\WorldCat2\Results::class,
         ],
     ],
+
+    // Configuration for VuFind\Section\Plugin\PluginManager
     'section_plugin' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
@@ -1332,8 +1425,7 @@ return [
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
-        // These objects are not meant to be shared -- every time we retrieve one, we are building a brand new
-        // object.
+        // These objects are not meant to be shared; build a new one every time!
         'shared_by_default' => false,
         'aliases' => [
             'accountMenu' => \VuFind\Navigation\AccountMenu::class,
@@ -1346,6 +1438,8 @@ return [
             // 'tabs' => \VuFind\Navigation\Tabs::class,
         ],
     ],
+
+    // Configuration for VuFind\Session\PluginManager
     'session' => [
         'abstract_factories' => [
             \VuFind\Session\PluginFactory::class,
@@ -1370,6 +1464,8 @@ return [
             \VuFind\Session\Redis::class => [\VuFind\Session\SecureDelegatorFactory::class],
         ],
     ],
+
+    // Configuration for VuFind\Sitemap\PluginManager
     'sitemap' => [
         'abstract_factories' => [
             \VuFind\Sitemap\PluginFactory::class,
@@ -1383,6 +1479,8 @@ return [
             'StartPage' => \VuFind\Sitemap\Plugin\StartPage::class,
         ],
     ],
+
+    // Configuration for VuFind\UrlShortener\PluginManager
     'urlshortener' => [
         'abstract_factories' => [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
