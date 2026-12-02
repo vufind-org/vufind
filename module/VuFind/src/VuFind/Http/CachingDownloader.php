@@ -163,19 +163,22 @@ class CachingDownloader implements GuzzleServiceAwareInterface
             );
         }
 
-        $body = $response->getBody()->getContents();
-        $response->getBody()->rewind(); // later code might need to read the body again
         $this->validateResponse($url, $response);
 
-        $finalValue = $decodeCallback !== null
-            ? $decodeCallback($response, $url) : $body;
+        $body = null;
+        if ($decodeCallback !== null) {
+            $body = $decodeCallback($response, $url);
+        } else {
+            $body = $response->getBody()->getContents();
+            $response->getBody()->rewind(); // later code might need to read the body again
+        }
 
-        $this->validateResponseBody($url, $response, $finalValue);
+        $this->validateResponseBody($url, $response, $body);
 
         if ($cache) {
-            $cache->addItem($cacheItemKey, $finalValue);
+            $cache->addItem($cacheItemKey, $body);
         }
-        return $finalValue;
+        return $body;
     }
 
     /**
@@ -209,15 +212,15 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      * An example would be a API that returns status code 200 OK, but uses additional error codes
      * inside the delivered JSON.
      *
-     * @param string            $url        URL
-     * @param ResponseInterface $response   Response
-     * @param mixed             $finalValue The final version of the response body
+     * @param string            $url      URL
+     * @param ResponseInterface $response Response
+     * @param mixed             $body     The final version of the response body
      * (raw or decoded, if a decodeCallback was specified)
      *
      * @return void
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
-    protected function validateResponseBody(string $url, ResponseInterface $response, $finalValue)
+    protected function validateResponseBody(string $url, ResponseInterface $response, $body)
     {
         // default: No specific body-related validation
     }
