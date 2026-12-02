@@ -2913,6 +2913,7 @@ class VoyagerRestful extends Voyager implements
      * @return bool|array False if request not allowed, or an array of associative
      * arrays with libraries.
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getILLPickupLibraries($id, $patron, $illDetails = [])
     {
         if (!isset($this->config['ILLRequests'])) {
