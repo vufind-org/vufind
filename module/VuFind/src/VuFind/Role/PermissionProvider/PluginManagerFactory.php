@@ -58,8 +58,6 @@ class PluginManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,
@@ -70,7 +68,9 @@ class PluginManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
             throw new \Exception('Unexpected options passed to factory.');
         }
         $config = $container->get('config');
-        $providerConfig = $config['lmc_rbac']['vufind_permission_provider_manager'] ?? [];
+        // Support also lmc_rbac/vufind_permission_provider_manager for back-compatibility:
+        $providerConfig = ($config['lmc_rbac']['vufind_permission_provider_manager'] ?? [])
+            + ($config['vufind']['plugin_managers']['role_permissionprovider'] ?? []);
         return new $requestedName($container, $providerConfig);
     }
 }

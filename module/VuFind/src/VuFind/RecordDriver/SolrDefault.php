@@ -35,7 +35,6 @@ namespace VuFind\RecordDriver;
 use VuFind\ServiceManager\Factory\DefaultFactory;
 use VuFindSearch\Command\SearchCommand;
 
-use function count;
 use function in_array;
 use function is_array;
 
@@ -51,8 +50,6 @@ use function is_array;
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:record_drivers Wiki
- *
- * @SuppressWarnings(PHPMD.ExcessivePublicCount)
  */
 class SolrDefault extends DefaultRecord implements
     Feature\PreviousUniqueIdInterface,

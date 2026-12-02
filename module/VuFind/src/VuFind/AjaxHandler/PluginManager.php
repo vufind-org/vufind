@@ -29,8 +29,6 @@
 
 namespace VuFind\AjaxHandler;
 
-use VuFind\ServiceManager\AbstractPluginFactory;
-
 /**
  * AJAX handler plugin manager.
  *
@@ -42,67 +40,6 @@ use VuFind\ServiceManager\AbstractPluginFactory;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'checkRequestIsValid' => CheckRequestIsValid::class,
-        'commentRecord' => CommentRecord::class,
-        'deleteRecordComment' => DeleteRecordComment::class,
-        'identifierLinksLookup' => IdentifierLinksLookup::class,
-        'getACSuggestions' => GetACSuggestions::class,
-        'getCookieConsent' => GetCookieConsent::class,
-        'getIlsStatus' => GetIlsStatus::class,
-        'getItemStatuses' => GetItemStatuses::class,
-        'getLibraryPickupLocations' => GetLibraryPickupLocations::class,
-        'getRecordCommentsAsHTML' => GetRecordCommentsAsHTML::class,
-        'getRecordCover' => GetRecordCover::class,
-        'getRecordDetails' => GetRecordDetails::class,
-        'getRecordRating' => GetRecordRating::class,
-        'getRecordTags' => GetRecordTags::class,
-        'getRecordVersions' => GetRecordVersions::class,
-        'getRequestGroupPickupLocations' => GetRequestGroupPickupLocations::class,
-        'getResolverLinks' => GetResolverLinks::class,
-        'getResultCount' => GetResultCount::class,
-        'getSaveStatuses' => GetSaveStatuses::class,
-        'getSearchResults' => GetSearchResults::class,
-        'getSideFacets' => GetSideFacets::class,
-        'getUserFines' => GetUserFines::class,
-        'getUserHolds' => GetUserHolds::class,
-        'getUserILLRequests' => GetUserILLRequests::class,
-        'getUserStorageRetrievalRequests' => GetUserStorageRetrievalRequests::class,
-        'getUserTransactions' => GetUserTransactions::class,
-        'getVisData' => GetVisData::class,
-        'keepAlive' => KeepAlive::class,
-        'onlinePaymentNotify' => OnlinePaymentNotify::class,
-        'onlinePaymentRegister' => OnlinePaymentRegister::class,
-        'recommend' => Recommend::class,
-        'relaisAvailability' => RelaisAvailability::class,
-        'relaisInfo' => RelaisInfo::class,
-        'relaisOrder' => RelaisOrder::class,
-        'systemStatus' => SystemStatus::class,
-        'tagRecord' => TagRecord::class,
-    ];
-
-    /**
-     * Constructor.
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param mixed $configOrContainerInstance Configuration or container instance
-     * @param array $v3config                  If $configOrContainerInstance is a
-     * container, this value will be passed to the parent constructor.
-     */
-    public function __construct(
-        $configOrContainerInstance = null,
-        array $v3config = []
-    ) {
-        $this->addAbstractFactory(AbstractPluginFactory::class);
-        parent::__construct($configOrContainerInstance, $v3config);
-    }
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

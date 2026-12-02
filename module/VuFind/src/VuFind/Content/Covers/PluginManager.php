@@ -29,9 +29,6 @@
 
 namespace VuFind\Content\Covers;
 
-use VuFind\Content\ObalkyKnihContentFactory;
-use VuFind\ServiceManager\AbstractPluginFactory;
-
 /**
  * Covers content loader plugin manager.
  *
@@ -43,58 +40,6 @@ use VuFind\ServiceManager\AbstractPluginFactory;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        Amazon::class => Deprecated::class,
-        Booksite::class => Deprecated::class,
-        'amazon' => Deprecated::class,
-        'bokinfo' => Bokinfo::class,
-        'booksite' => Deprecated::class,
-        'buchhandel' => Buchhandel::class,
-        'browzine' => BrowZine::class,
-        'contentcafe' => ContentCafe::class,
-        'demo' => Demo::class,
-        'google' => Google::class,
-        'koha' => Koha::class,
-        'librarything' => LibraryThing::class,
-        'localfile' => LocalFile::class,
-        'obalkyknih' => ObalkyKnih::class,
-        'openlibrary' => OpenLibrary::class,
-        'orb' => Orb::class,
-        'summon' => Summon::class,
-        'syndetics' => Syndetics::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        ObalkyKnih::class => ObalkyKnihContentFactory::class,
-    ];
-
-    /**
-     * Constructor.
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param mixed $configOrContainerInstance Configuration or container instance
-     * @param array $v3config                  If $configOrContainerInstance is a
-     * container, this value will be passed to the parent constructor.
-     */
-    public function __construct(
-        $configOrContainerInstance = null,
-        array $v3config = []
-    ) {
-        $this->addAbstractFactory(AbstractPluginFactory::class);
-        parent::__construct($configOrContainerInstance, $v3config);
-    }
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

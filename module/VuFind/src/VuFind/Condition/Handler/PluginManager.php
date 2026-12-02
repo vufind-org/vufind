@@ -29,8 +29,6 @@
 
 namespace VuFind\Condition\Handler;
 
-use VuFind\ServiceManager\Factory\AbstractAutowiringFactory;
-
 /**
  * Condition handler plugin manager.
  *
@@ -42,40 +40,6 @@ use VuFind\ServiceManager\Factory\AbstractAutowiringFactory;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'date' => Date::class,
-        'date_time' => DateTime::class,
-        'env' => Env::class,
-        'filetype' => Filetype::class,
-        'logged_in' => LoggedIn::class,
-        'string' => StringHandler::class,
-        'time' => Time::class,
-        'url_path' => UrlPath::class,
-        'user_ip' => UserIp::class,
-    ];
-
-    /**
-     * Constructor.
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param mixed $configOrContainerInstance Configuration or container instance
-     * @param array $v3config                  If $configOrContainerInstance is a
-     * container, this value will be passed to the parent constructor.
-     */
-    public function __construct(
-        $configOrContainerInstance = null,
-        array $v3config = []
-    ) {
-        $this->addAbstractFactory(AbstractAutowiringFactory::class);
-        parent::__construct($configOrContainerInstance, $v3config);
-    }
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

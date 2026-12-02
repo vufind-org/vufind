@@ -29,8 +29,6 @@
 
 namespace VuFind\RecordDriver;
 
-use function is_callable;
-
 /**
  * Record driver plugin manager.
  *
@@ -42,104 +40,6 @@ use function is_callable;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'browzine' => BrowZine::class,
-        'eds' => EDS::class,
-        'eit' => EIT::class,
-        'epf' => EPF::class,
-        'libguides' => LibGuides::class,
-        'libguidesaz' => LibGuidesAZ::class,
-        'missing' => Missing::class,
-        'pazpar2' => Pazpar2::class,
-        'primo' => Primo::class,
-        'proquestfsg' => ProQuestFSG::class,
-        'search2default' => Search2Default::class,
-        'solrarchivesspace' => SolrArchivesSpace::class,
-        'solrauth' => SolrAuthMarc::class, // legacy name
-        'solrauthdefault' => SolrAuthDefault::class,
-        'solrauthmarc' => SolrAuthMarc::class,
-        'solrdefault' => SolrDefault::class,
-        'solrmarc' => SolrMarc::class,
-        'solrmarcremote' => SolrMarcRemote::class,
-        'solroverdrive' => SolrOverdrive::class,
-        'solrqdc' => SolrQdc::class,
-        'solrreserves' => SolrReserves::class,
-        'solrweb' => SolrWeb::class,
-        'summon' => Summon::class,
-        'worldcat2' => WorldCat2::class,
-    ];
-
-    /**
-     * Default delegator factories.
-     *
-     * @var string[][]|\Laminas\ServiceManager\Factory\DelegatorFactoryInterface[][]
-     */
-    protected $delegators = [
-        SolrMarc::class => [IlsAwareDelegatorFactory::class],
-        SolrMarcRemote::class => [IlsAwareDelegatorFactory::class],
-        EDS::class => [IlsAwareDelegatorFactory::class],
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        EDS::class => NameBasedConfigFactory::class,
-        EIT::class => NameBasedConfigFactory::class,
-        EPF::class => NameBasedConfigFactory::class,
-        Pazpar2::class => NameBasedConfigFactory::class,
-        Primo::class => NameBasedConfigFactory::class,
-        SolrAuthDefault::class => SolrDefaultWithoutSearchServiceFactory::class,
-        SolrAuthMarc::class => SolrDefaultWithoutSearchServiceFactory::class,
-        SolrReserves::class => SolrDefaultWithoutSearchServiceFactory::class,
-        WorldCat2::class => NameBasedConfigFactory::class,
-    ];
-
-    /**
-     * Constructor.
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param mixed $configOrContainerInstance Configuration or container instance
-     * @param array $v3config                  If $configOrContainerInstance is a
-     * container, this value will be passed to the parent constructor.
-     */
-    public function __construct(
-        $configOrContainerInstance = null,
-        array $v3config = []
-    ) {
-        // These objects are not meant to be shared -- every time we retrieve one,
-        // we are building a brand new object.
-        $this->sharedByDefault = false;
-
-        $this->addAbstractFactory(PluginFactory::class);
-
-        parent::__construct($configOrContainerInstance, $v3config);
-
-        // Add an initializer for setting up hierarchies
-        $initializer = function ($sm, $instance): void {
-            $hasHierarchyType = is_callable([$instance, 'getHierarchyType']);
-            if (
-                $hasHierarchyType
-                && is_callable([$instance, 'setHierarchyDriverManager'])
-            ) {
-                if ($sm && $sm->has(\VuFind\Hierarchy\Driver\PluginManager::class)) {
-                    $instance->setHierarchyDriverManager(
-                        $sm->get(\VuFind\Hierarchy\Driver\PluginManager::class)
-                    );
-                }
-            }
-        };
-        $this->addInitializer($initializer);
-    }
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

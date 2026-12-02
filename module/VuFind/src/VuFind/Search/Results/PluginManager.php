@@ -41,63 +41,6 @@ namespace VuFind\Search\Results;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'blender' => \VuFind\Search\Blender\Results::class,
-        'blender2' => \VuFind\Search\Blender2\Results::class,
-        'browzine' => \VuFind\Search\BrowZine\Results::class,
-        'combined' => \VuFind\Search\Combined\Results::class,
-        'eds' => \VuFind\Search\EDS\Results::class,
-        'eit' => \VuFind\Search\EIT\Results::class,
-        'epf' => \VuFind\Search\EPF\Results::class,
-        'emptyset' => \VuFind\Search\EmptySet\Results::class,
-        'favorites' => \VuFind\Search\Favorites\Results::class,
-        'libguides' => \VuFind\Search\LibGuides\Results::class,
-        'libguidesaz' => \VuFind\Search\LibGuidesAZ\Results::class,
-        'mixedlist' => \VuFind\Search\MixedList\Results::class,
-        'pazpar2' => \VuFind\Search\Pazpar2\Results::class,
-        'primo' => \VuFind\Search\Primo\Results::class,
-        'proquestfsg' => \VuFind\Search\ProQuestFSG\Results::class,
-        'search2' => \VuFind\Search\Search2\Results::class,
-        'search2collection' => \VuFind\Search\Search2Collection\Results::class,
-        'solr' => \VuFind\Search\Solr\Results::class,
-        'solrauth' => \VuFind\Search\SolrAuth\Results::class,
-        'solrauthor' => \VuFind\Search\SolrAuthor\Results::class,
-        'solrauthorfacets' => \VuFind\Search\SolrAuthorFacets\Results::class,
-        'solrcollection' => \VuFind\Search\SolrCollection\Results::class,
-        'solrreserves' => \VuFind\Search\SolrReserves\Results::class,
-        'solrweb' => \VuFind\Search\SolrWeb\Results::class,
-        'summon' => \VuFind\Search\Summon\Results::class,
-        'tags' => \VuFind\Search\Tags\Results::class,
-        'worldcat' => \VuFind\Search\WorldCat\Results::class,
-        'worldcat2' => \VuFind\Search\WorldCat2\Results::class,
-    ];
-
-    /**
-     * Constructor.
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param mixed $configOrContainerInstance Configuration or container instance
-     * @param array $v3config                  If $configOrContainerInstance is a
-     * container, this value will be passed to the parent constructor.
-     */
-    public function __construct(
-        $configOrContainerInstance = null,
-        array $v3config = []
-    ) {
-        // These objects are not meant to be shared -- every time we retrieve one,
-        // we are building a brand new object.
-        $this->sharedByDefault = false;
-
-        $this->addAbstractFactory(PluginFactory::class);
-        parent::__construct($configOrContainerInstance, $v3config);
-    }
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

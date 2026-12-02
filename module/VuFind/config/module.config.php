@@ -2,8 +2,6 @@
 
 namespace VuFind\Module\Config;
 
-$doctrineCacheType = PHP_SAPI == 'cli' ? 'array' : 'filesystem';
-
 $config = [
     'router' => [
         'routes' => [
@@ -167,43 +165,22 @@ $config = [
     ],
     'controllers' => [
         'factories' => [
-            'VuFind\Controller\IndexController' => 'VuFind\Controller\IndexControllerFactory',
-            'VuFind\Controller\MyResearchController' => 'VuFind\Controller\MyResearchControllerFactory',
-            'VuFind\Controller\OverdriveController' => 'VuFind\Controller\AbstractBaseFactory',
-            'VuFind\Controller\TurnstileController' => 'VuFind\Controller\TurnstileControllerFactory',
-            'VuFind\Controller\UpgradeController' => 'VuFind\Controller\UpgradeControllerFactory',
         ],
         'initializers' => [
             'VuFind\ServiceManager\ServiceInitializer',
         ],
         'aliases' => [
-            'Index' => 'VuFind\Controller\IndexController',
-            'index' => 'VuFind\Controller\IndexController',
-            'MyResearch' => 'VuFind\Controller\MyResearchController',
-            'myresearch' => 'VuFind\Controller\MyResearchController',
-            'Overdrive' => 'VuFind\Controller\OverdriveController',
-            'overdrive' => 'VuFind\Controller\OverdriveController',
-            'Turnstile' => 'VuFind\Controller\TurnstileController',
-            'turnstile' => 'VuFind\Controller\TurnstileController',
-            'Upgrade' => 'VuFind\Controller\UpgradeController',
-            'upgrade' => 'VuFind\Controller\UpgradeController',
         ],
     ],
     'controller_plugins' => [
         'factories' => [
-            'VuFind\Controller\Plugin\Holds' => 'VuFind\Controller\Plugin\AbstractRequestBaseFactory',
-            'VuFind\Controller\Plugin\ILLRequests' => 'VuFind\Controller\Plugin\AbstractRequestBaseFactory',
             'VuFind\Controller\Plugin\Permission' => 'VuFind\Controller\Plugin\PermissionFactory',
-            'VuFind\Controller\Plugin\StorageRetrievalRequests' => 'VuFind\Controller\Plugin\AbstractRequestBaseFactory',
         ],
         'initializers' => [
             'VuFind\ServiceManager\ServiceInitializer',
         ],
         'aliases' => [
-            'holds' => 'VuFind\Controller\Plugin\Holds',
-            'ILLRequests' => 'VuFind\Controller\Plugin\ILLRequests',
             'permission' => 'VuFind\Controller\Plugin\Permission',
-            'storageRetrievalRequests' => 'VuFind\Controller\Plugin\StorageRetrievalRequests',
         ],
     ],
     'service_manager' => [
@@ -212,28 +189,36 @@ $config = [
             \VuFind\ServiceManager\AbstractTopLevelServiceFactory::class,
         ],
         'factories' => [
+            \Doctrine\ORM\EntityManager::class => \VuFind\Db\EntityManagerFactory::class,
+            \Detection\MobileDetect::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
             \League\CommonMark\MarkdownConverter::class => \VuFind\Service\MarkdownFactory::class,
             \VuFind\Date\Converter::class => \VuFind\Service\DateConverterFactory::class,
             \VuFind\ILS\Logic\Holds::class => \VuFind\ILS\Logic\LogicFactory::class,
             \VuFind\ILS\Logic\TitleHolds::class => \VuFind\ILS\Logic\LogicFactory::class,
+            \VuFind\Service\AuthorizationService::class => \VuFind\Service\AuthorizationServiceFactory::class,
             \VuFind\SMS\SMSInterface::class => \VuFind\SMS\Factory::class,
             \VuFind\UrlShortener\UrlShortenerInterface::class => \VuFind\UrlShortener\ServiceFactory::class,
             \VuFindHttp\HttpService::class => \VuFind\Service\HttpServiceFactory::class,
             \VuFindSearch\Service::class => \VuFind\Service\SearchServiceFactory::class,
             \Laminas\Session\SessionManager::class => \VuFind\Session\ManagerFactory::class,
-            \Lmc\Rbac\Mvc\Service\AuthorizationService::class => \VuFind\Service\AuthorizationServiceFactory::class,
+
+            // Add a factory definition for the current interface (see also alias below):
+            \Laminas\Translator\TranslatorInterface::class => \Laminas\I18n\Translator\TranslatorServiceFactory::class,
         ],
         'delegators' => [
-            'Laminas\Mvc\I18n\Translator' => [
-                'VuFind\I18n\Translator\TranslatorFactory',
+            \Laminas\Translator\TranslatorInterface::class => [
+                \VuFind\I18n\Translator\TranslatorFactory::class,
             ],
         ],
         'initializers' => [
             'VuFind\ServiceManager\ServiceInitializer',
         ],
         'aliases' => [
+            // For legacy compatibility with Doctrine Laminas module
             'doctrine.connection.orm_vufind' => 'VuFind\Db\Connection',
+            'doctrine.entitymanager.orm_vufind' => 'Doctrine\ORM\EntityManager',
 
+            'Doctrine\ORM\EntityManagerInterface' => 'Doctrine\ORM\EntityManager',
             'VuFind\AccountCapabilities' => 'VuFind\Config\AccountCapabilities',
             'VuFind\AuthManager' => 'VuFind\Auth\Manager',
             'VuFind\AuthPluginManager' => 'VuFind\Auth\PluginManager',
@@ -283,70 +268,35 @@ $config = [
             'VuFind\SearchSpecsReader' => 'VuFind\Config\SearchSpecsReader',
             'VuFind\SearchTabsHelper' => 'VuFind\Search\SearchTabsHelper',
             'VuFind\Section\SectionServiceInterface' => 'VuFind\Section\SectionService',
+            'VuFind\Service\AuthorizationServiceInterface' => 'VuFind\Service\AuthorizationService',
             'VuFind\SessionManager' => 'Laminas\Session\SessionManager',
             'VuFind\SessionPluginManager' => 'VuFind\Session\PluginManager',
             'VuFind\SMS' => 'VuFind\SMS\SMSInterface',
             'VuFind\Tags' => 'VuFind\Tags\TagsService',
-            'VuFind\Translator' => 'Laminas\Mvc\I18n\Translator',
+            'VuFind\Translator' => 'Laminas\Translator\TranslatorInterface',
             'VuFind\YamlReader' => 'VuFind\Config\YamlReader',
             'VuFind\Validator\Csrf' => 'VuFind\Validator\SessionCsrf',
             'VuFind\Validator\CsrfInterface' => 'VuFind\Validator\SessionCsrf',
             'VuFind\View\FlashMessenger\FlashMessengerInterface' => 'VuFind\View\FlashMessenger\FlashMessenger',
             'VuFind\View\Renderer\TemplateRendererInterface' => 'VuFind\View\Renderer\LaminasTemplateRenderer',
 
+            'Laminas\Session\ManagerInterface' => 'Laminas\Session\SessionManager',
+
             // Overrides:
             'Laminas\Escaper\Escaper' => 'VuFind\Escaper\Escaper',
             'Laminas\Validator\Csrf' => 'VuFind\Validator\SessionCsrf',
             'League\CommonMark\ConverterInterface' => 'League\CommonMark\MarkdownConverter',
             'Request' => 'VuFind\Http\PhpEnvironment\Request',
+
+            // Override Laminas-i18n alias pointing to a deprecated interface:
+            // TODO: Remove after updating to laminas-servicemanager 4.5 or later.
+            \Laminas\Translator\TranslatorInterface::class => null,
         ],
         'shared' => [
             'VuFind\Crypt\BlockCipher' => false,
             'VuFind\Form\Form' => false,
             'VuFind\Http\CachingDownloader' => false,
         ],
-    ],
-    'caches' => [
-        'doctrinemodule.cache.filesystem' => [
-            'options' => [
-                'cache_dir' => LOCAL_CACHE_DIR . (PHP_SAPI == 'cli' ? '/cli' : '') . '/objects',
-            ],
-        ],
-    ],
-    'doctrine' => [
-        'configuration' => [
-            'orm_vufind' => [
-                'query_cache' => $doctrineCacheType,
-                'result_cache' => $doctrineCacheType,
-                'metadata_cache' => $doctrineCacheType,
-                'hydration_cache' => $doctrineCacheType,
-                'proxy_dir' => LOCAL_CACHE_DIR . (PHP_SAPI == 'cli' ? '/cli' : '') . '/doctrine-proxies',
-                'class_metadata_factory_name' => \VuFind\Db\Mapping\ClassMetadataFactory::class,
-            ],
-        ],
-        'driver' => [
-            'vufind_attribute_driver' => [
-                'class' => \Doctrine\ORM\Mapping\Driver\AttributeDriver::class,
-                'cache' => $doctrineCacheType,
-                'paths' => [
-                    __DIR__ . '/../src/VuFind/Db/Entity',
-                ],
-            ],
-            'orm_default' => [
-                'drivers' => [
-                    'VuFind\Db\Entity' => 'vufind_attribute_driver',
-                ],
-            ],
-        ],
-        'entitymanager' => [
-            'orm_vufind' => [
-                'connection' => 'orm_vufind',
-                'configuration' => 'orm_vufind',
-            ],
-        ],
-    ],
-    'doctrine_factories' => [
-        'entitymanager' => \VuFind\Db\EntityManagerFactory::class,
     ],
     'translator' => [],
     'translator_plugins' => [
@@ -398,6 +348,25 @@ $config = [
         //                           config)
         //   - poweredBy             Set "Powered by" displayed in page footer
         'action_config' => [
+            // Account:
+            'vufind_account' => [
+                'actionIds' => [
+                    'account/completelogin',
+                    'account/createaccount',
+                    'account/login',
+                    'account/logout',
+                    'account/recover',
+                    'account/resetpassword',
+                    'account/userlogin',
+                    'account/verify',
+                    'account/verifyotp',
+                    'account/verifyrecoveryotp',
+                ],
+                // Default to false rather than null because we don't want a default setting to override the action's
+                // accessibility and break login, account creation or account recovery:
+                'accessPermission' => false,
+            ],
+
             // Author (multiple backends!):
             'vufind_author_search_author_facets' => [
                 'actionIds' => [
@@ -792,59 +761,48 @@ $config = [
         // Redirects from legacy actions to current ones (key is action id in all lowercase, value is route name to
         // redirect to):
         'action_redirects' => [
+            'myresearch/account' => 'account-createaccount',
+            'myresearch/changeemail' => 'account-changeemail',
+            'myresearch/changepassword' => 'account-changepassword',
+            'myresearch/checkedout' => 'checkouts-list',
+            'myresearch/completelogin' => 'account-completelogin',
+            'myresearch/delete' => 'lists-deleteitems',
+            'myresearch/deleteaccount' => 'account-deleteaccount',
+            'myresearch/deletelist' => 'lists-deletelist',
+            'myresearch/deletelogintoken' => 'account-deletelogintoken',
+            'myresearch/deleteuserlogintokens' => 'account-deleteuserlogintokens',
+            'myresearch/edit' => 'lists-edititem',
+            'myresearch/editlist' => 'lists-editlist',
+            'myresearch/emailnotverified' => 'account-emailnotverified',
+            'myresearch/favorites' => 'lists-allitems',
+            'myresearch/fines' => 'fines-list',
+            'myresearch/historicloans' => 'checkouts-history',
+            'myresearch/holds' => 'holds-list',
+            'myresearch/home' => 'account-home',
+            'myresearch/illrequests' => 'illrequests-list',
+            'myresearch/login' => 'account-login',
+            'myresearch/logout' => 'account-logout',
+            'myresearch/mylist' => 'userList',
+            'myresearch/newpassword' => 'account-newpassword',
+            'myresearch/profile' => 'account-profile',
+            'myresearch/recover' => 'account-recover',
+            'myresearch/resetpassword' => 'account-resetpassword',
+            'myresearch/savesearch' => 'searchhistory-savesearch',
+            'myresearch/schedulesearch' => 'searchhistory-schedulesearch',
+            'myresearch/storageretrievalrequests' => 'storageretrievalrequests-list',
+            'myresearch/unsubscribe' => 'searchhistory-unsubscribesearch',
+            'myresearch/usercontent' => 'account-usercontent',
+            'myresearch/userlogin' => 'account-userlogin',
+            'myresearch/verify' => 'account-verify',
+            'myresearch/verifyemail' => 'account-verifyemail',
+            'myresearch/verifyotp' => 'account-verifyotp',
+            'myresearch/verifyrecoveryotp' => 'account-verifyrecoveryotp',
+            'overdrive/mycontent' => 'overdrive-content',
             'search/history' => 'searchhistory-list',
         ],
 
-        // This section contains service manager configurations for all VuFind
-        // pluggable components:
-        'plugin_managers' => [
-            'action' => [ /* see VuFind\Action\PluginManager for details */],
-            'actionhelper' => [ /* see VuFind\ActionHelper\PluginManager for details */ ],
-            'ajaxhandler' => [ /* see VuFind\AjaxHandler\PluginManager for defaults */ ],
-            'auth' => [ /* see VuFind\Auth\PluginManager for defaults */ ],
-            'autocomplete' => [ /* see VuFind\Autocomplete\PluginManager for defaults */ ],
-            'captcha' => [ /* see VuFind\Captcha\PluginManager for defaults */ ],
-            'channelprovider' => [ /* see VuFind\ChannelProvider\PluginManager for defaults */ ],
-            'condition_handler' => [ /* see VuFind\Condition\Handlers\PluginManager for defaults */ ],
-            'config_handler' => [ /* see VuFind\Config\Handler\PluginManager for defaults */ ],
-            'content' => [ /* see VuFind\Content\PluginManager for defaults */ ],
-            'content_authornotes' => [ /* see VuFind\Content\AuthorNotes\PluginManager for defaults */ ],
-            'content_covers' => [ /* see VuFind\Content\Covers\PluginManager for defaults */ ],
-            'content_excerpts' => [ /* see VuFind\Content\Excerpts\PluginManager for defaults */ ],
-            'content_reviews' => [ /* see VuFind\Content\Reviews\PluginManager for defaults */ ],
-            'content_summaries' => [ /* see VuFind\Content\Summaries\PluginManager for defaults */ ],
-            'content_toc' => [ /* see VuFind\Content\TOC\PluginManager for defaults */ ],
-            'contentblock' => [ /* see VuFind\ContentBlock\PluginManager for defaults */ ],
-            'cover_layer' => [ /* see VuFind\Cover\Layer\PluginManager for defaults */ ],
-            'db_entity' => [ /* see VuFind\Db\Entity\PluginManager for defaults */ ],
-            'db_service' => [ /* see VuFind\Db\Service\PluginManager for defaults */ ],
-            'form_handler' => [ /* see VuFind\Form\Handler\PluginManager for defaults */],
-            'hierarchy_driver' => [ /* see VuFind\Hierarchy\Driver\PluginManager for defaults */ ],
-            'hierarchy_treedataformatter' => [ /* see VuFind\Hierarchy\TreeDataFormatter\PluginManager for defaults */ ],
-            'hierarchy_treedatasource' => [ /* see VuFind\Hierarchy\TreeDataSource\PluginManager for defaults */ ],
-            'hierarchy_treerenderer' => [ /* see VuFind\Hierarchy\TreeRenderer\PluginManager for defaults */ ],
-            'identifierlinker' => [ /* see VuFind\IdentifierLinker\PluginManager for defaults */ ],
-            'ils_driver' => [ /* See VuFind\ILS\Driver\PluginManager for defaults */ ],
-            'metadatavocabulary' => [ /* See VuFind\MetadataVocabulary\PluginManager for defaults */],
-            'onlinepayment_handler' => [ /* see VuFind\OnlinePayment\Handler\PluginManager for defaults */ ],
-            'recommend' => [ /* See VuFind\Recommend\PluginManager for defaults */ ],
-            'record_fallbackloader' => [ /* See VuFind\Record\FallbackLoader\PluginManager for defaults */ ],
-            'recorddataformatter_specs' => [ /* see VuFind\RecordDataFormatter\Specs\PluginManager for defaults */ ],
-            'recorddriver' => [ /* See VuFind\RecordDriver\PluginManager for defaults */ ],
-            'recordtab' => [ /* See VuFind\RecordTab\PluginManager for defaults */ ],
-            'related' => [ /* See VuFind\Related\PluginManager for defaults */ ],
-            'resolver_driver' => [ /* See VuFind\Resolver\Driver\PluginManager for defaults */ ],
-            'search_backend' => [ /* See VuFind\Search\BackendRegistry for defaults */ ],
-            'search_explanation' => [ /* See VuFind\Search\Explanation\PluginManager for defaults */ ],
-            'search_facetcache' => [ /* See VuFind\Search\FacetCache\PluginManager for defaults */ ],
-            'search_options' => [ /* See VuFind\Search\Options\PluginManager for defaults */ ],
-            'search_params' => [ /* See VuFind\Search\Params\PluginManager for defaults */ ],
-            'search_results' => [ /* See VuFind\Search\Results\PluginManager for defaults */ ],
-            'section_plugin' => [ /* See VuFind\Section\Plugin\PluginManager for defaults */ ],
-            'session' => [ /* see VuFind\Session\PluginManager for defaults */ ],
-            'sitemap' => [ /* see VuFind\Sitemap\PluginManager for defaults */ ],
-            'urlshortener' => [ /* see VuFind\UrlShortener\PluginManager for defaults */ ],
-        ],
+        // This section contains service manager configurations for all VuFind pluggable components:
+        'plugin_managers' => include __DIR__ . '/pluginmanager.config.php',
     ],
     // Whoops configuration:
     'whoops' => [
@@ -861,7 +819,9 @@ $config = [
                 'map_legacy_settings' => true,
             ],
         ],
-        'vufind_permission_provider_manager' => [ /* see VuFind\Role\PermissionProvider\PluginManager for defaults */ ],
+        'vufind_permission_provider_manager' => [
+            /* Only for legacy support; see role_permissionprovider in pluginmanager.config.php */
+        ],
         'assertion_manager' => [
             'factories' => [
                 'VuFind\Role\Assertion\HasVerifiedEmailAssertion' => 'Laminas\ServiceManager\Factory\InvokableFactory',
@@ -920,12 +880,41 @@ $nonTabRecordActions = [
 // Define dynamic routes -- controller => [route name => action]
 $dynamicRoutes = [
     'Feedback' => ['feedback-form' => 'Form/[:id]'],
-    'MyResearch' => ['userList' => 'MyList/[:id]', 'editList' => 'EditList/[:id]'],
     'LibraryCards' => ['editLibraryCard' => 'editCard/[:id]'],
+    'Lists' => [
+        'userList' => 'List/[:id]',
+        'editList' => 'EditList/[:id]',
+    ],
+    'MyResearch' => [
+        'userListLegacy' => 'MyList/[:id]',
+        'editListLegacy' => 'EditList/[:id]',
+    ],
 ];
 
 // Define static routes -- Controller/Action strings
 $staticRoutes = [
+    'Account/CreateAccount',
+    'Account/ChangeEmail',
+    'Account/ChangePassword',
+    'Account/CompleteLogin',
+    'Account/DeleteAccount',
+    'Account/DeleteLoginToken',
+    'Account/DeleteUserLoginTokens',
+    'Account/EmailNotVerified',
+    'Account/Home',
+    'Account/Login',
+    'Account/Logout',
+    'Account/NewPassword',
+    'Account/Profile',
+    'Account/Recover',
+    'Account/ResetPassword',
+    'Account/UserContent',
+    'Account/UserLogin',
+    'Account/Verify',
+    'Account/VerifyEmail',
+    'Account/VerifyOtp',
+    'Account/VerifyRecoveryOtp',
+    'Ajax/OnlinePaymentNotify',
     'Alphabrowse/Home',
     'Author/FacetList',
     'Author/Home',
@@ -950,6 +939,7 @@ $staticRoutes = [
     'Browse/Topic',
     'BrowZine/Home',
     'BrowZine/Search',
+    'Cart/Cite',
     'Cart/doExport',
     'Cart/Email',
     'Cart/Export',
@@ -962,6 +952,7 @@ $staticRoutes = [
     'Channels/Record',
     'Channels/Search',
     'Checkouts/History',
+    'Checkouts/List',
     'Checkouts/PurgeHistory',
     'Comments/DeleteComments',
     'Comments/UserList',
@@ -988,9 +979,13 @@ $staticRoutes = [
     'Error/Unavailable',
     'Feedback/Email',
     'Feedback/Home',
+    'Fines/List',
+    'Fines/Pay',
+    'Fines/Receipt',
     'Help/Home',
     'Holds/Edit',
     'Holds/List',
+    'IllRequests/List',
     'Install/Done',
     'Install/FixBasicConfig',
     'Install/FixCache',
@@ -1013,6 +1008,10 @@ $staticRoutes = [
     'LibraryCards/ConnectCardLogin',
     'LibraryCards/DeleteCard',
     'LibraryCards/VerifyOtp',
+    'Lists/DeleteItems',
+    'Lists/DeleteList',
+    'Lists/EditItem',
+    'Lists/AllItems',
     'MyResearch/Account',
     'MyResearch/ChangeEmail',
     'MyResearch/ChangePassword',
@@ -1021,8 +1020,8 @@ $staticRoutes = [
     'MyResearch/Delete',
     'MyResearch/DeleteAccount',
     'MyResearch/DeleteList',
-    'MyResearch/DeleteUserLoginTokens',
     'MyResearch/DeleteLoginToken',
+    'MyResearch/DeleteUserLoginTokens',
     'MyResearch/Edit',
     'MyResearch/Email',
     'MyResearch/EmailNotVerified',
@@ -1041,15 +1040,17 @@ $staticRoutes = [
     'MyResearch/ScheduleSearch',
     'MyResearch/StorageRetrievalRequests',
     'MyResearch/Unsubscribe',
-    'MyResearch/UserLogin',
     'MyResearch/UserContent',
+    'MyResearch/UserLogin',
     'MyResearch/Verify',
     'MyResearch/VerifyEmail',
     'MyResearch/VerifyOtp',
     'MyResearch/VerifyRecoveryOtp',
     'OAI/Server',
-    'Overdrive/MyContent',
+    'Overdrive/Content',
+    'Overdrive/GetStatus',
     'Overdrive/Hold',
+    'Overdrive/MyContent',
     'Pazpar2/Home',
     'Pazpar2/Search',
     'Primo/Advanced',
@@ -1088,8 +1089,12 @@ $staticRoutes = [
     'Search2/Results',
     'Search2/Versions',
     'SearchHistory/List',
+    'SearchHistory/SaveSearch',
+    'SearchHistory/ScheduleSearch',
+    'SearchHistory/UnsubscribeSearch',
     'SimulatedSSO/Login',
     'SiteMap/Home',
+    'StorageRetrievalRequests/List',
     'Summon/Advanced',
     'Summon/FacetList',
     'Summon/Home',

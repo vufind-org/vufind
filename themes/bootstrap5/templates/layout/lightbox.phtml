@@ -1,7 +1,7 @@
-<?=$this->layout()->content?>
+<?=$this->content?>
 <?=$this->matomo(['context' => $this->globals()['layoutContext'] ?? 'lightbox'])?>
 <?=$this->googleanalytics($this->serverUrl(true))?>
-<?php if ($this->session()->put('reset_account_status', null) && $this->auth()->getManager()->ajaxEnabled()) {
+<?php if ($this->globals()['reset_account_status'] && $this->auth()->getManager()->ajaxEnabled()) {
   echo $this->assetManager()->outputInlineScriptString(
       script: 'VuFind.account.clearAllCaches();',
       attrs: ['data-lightbox-run' => 'always'],

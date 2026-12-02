@@ -32,6 +32,7 @@ declare(strict_types=1);
 namespace VuFind\Content\Covers;
 
 use VuFind\Content\ObalkyKnihService;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Class ObalkyKnih.
@@ -54,9 +55,9 @@ class ObalkyKnih extends \VuFind\Content\AbstractCover
     /**
      * Constructor.
      *
-     * @param ObalkyKnihService $service Service for getting metadata from
-     * obalkyknih.cz
+     * @param ObalkyKnihService $service Service for getting metadata from obalkyknih.cz
      */
+    #[Autowire]
     public function __construct(ObalkyKnihService $service)
     {
         $this->supportsIsbn = true;
@@ -83,8 +84,6 @@ class ObalkyKnih extends \VuFind\Content\AbstractCover
      * pointing to an ISBN object and 'issn' pointing to a string)
      *
      * @return string|bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getUrl($key, $size, $ids)
     {

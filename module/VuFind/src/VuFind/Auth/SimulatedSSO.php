@@ -30,7 +30,6 @@
 namespace VuFind\Auth;
 
 use Laminas\Http\PhpEnvironment\Request;
-use Laminas\Session\ManagerInterface;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\ExternalSessionServiceInterface;
 use VuFind\Exception\Auth as AuthException;
@@ -79,13 +78,13 @@ class SimulatedSSO extends AbstractBase
      * @param callable         $url              Session initiator URL callback
      * @param array            $config           Configuration settings
      * @param ILSAuthenticator $ilsAuthenticator ILS authenticator
-     * @param ManagerInterface $sessionManager   Session manager
+     * @param string           $sessionId        Session ID
      */
     public function __construct(
         $url,
         array $config,
         protected ILSAuthenticator $ilsAuthenticator,
-        protected ManagerInterface $sessionManager
+        protected string $sessionId,
     ) {
         $this->getSessionInitiatorCallback = $url;
         $this->simulatedSSOConfig = $config;
@@ -101,6 +100,12 @@ class SimulatedSSO extends AbstractBase
      */
     public function authenticate($request)
     {
+        // We expect to have gotten here using the target URL from getSessionInitiator below.
+        // If the auth_method set there is missing, we're not in a normal authentication workflow.
+        if ($request->getQuery('auth_method') !== 'SimulatedSSO') {
+            throw new AuthException('Simulated failure');
+        }
+
         // If we made it this far, we should log in the user!
         $username = $this->simulatedSSOConfig['General']['username'] ?? 'fakeuser1';
         if (!$username) {
@@ -156,8 +161,7 @@ class SimulatedSSO extends AbstractBase
      */
     protected function storeExternalSession(): void
     {
-        $localSessionId = $this->sessionManager->getId();
         $this->getDbService(ExternalSessionServiceInterface::class)
-            ->addSessionMapping($localSessionId, 'EXTERNAL_SESSION_ID');
+            ->addSessionMapping($this->sessionId, 'EXTERNAL_SESSION_ID');
     }
 }

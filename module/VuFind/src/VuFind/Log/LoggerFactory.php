@@ -32,7 +32,6 @@ namespace VuFind\Log;
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Lmc\Rbac\Mvc\Service\AuthorizationService;
 use Monolog\Handler\BufferHandler;
 use Monolog\Handler\FilterHandler;
 use Monolog\Handler\HandlerInterface;
@@ -42,7 +41,7 @@ use Monolog\Processor\PsrLogMessageProcessor;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LogLevel;
-use VuFind\Auth\Manager as AuthManager;
+use VuFind\Application\CurrentContext;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Config\Feature\EmailSettingsTrait;
 use VuFind\Db\Connection;
@@ -53,10 +52,12 @@ use VuFind\Log\Handler\SlackWebhookHandler;
 use VuFind\Log\Handler\StreamHandler;
 use VuFind\Mailer\Mailer;
 use VuFind\Net\UserIpReader;
+use VuFind\Service\AuthorizationServiceInterface;
 
 use function constant;
 use function error_log;
 use function explode;
+use function in_array;
 use function is_array;
 use function is_int;
 use function method_exists;
@@ -156,7 +157,7 @@ class LoggerFactory implements FactoryInterface
     /**
      * Configure Office365 writers.
      *
-     * @param Logger             $logger    Logger object
+     * @param MonologLogger      $logger    Logger object
      * @param array              $config    Configuration
      * @param ContainerInterface $container Service manager
      *
@@ -224,7 +225,7 @@ class LoggerFactory implements FactoryInterface
             && $container->get('Request')->getQuery()->get('debug')
         ) {
             try {
-                return $container->get(AuthorizationService::class)->isGranted('access.DebugMode');
+                return $container->get(AuthorizationServiceInterface::class)->isGranted('access.DebugMode');
             } catch (ServiceNotFoundException | ServiceNotCreatedException $e) {
                 error_log('VuFind Log: Could not get AuthorizationService for dynamic debug: ' . $e->getMessage());
                 return false;
@@ -319,21 +320,30 @@ class LoggerFactory implements FactoryInterface
     ): void {
         $monologLogger->pushProcessor(new PsrLogMessageProcessor());
         $logConfig = $config['Logging'] ?? [];
-        if ($referenceId = $logConfig['reference_id'] ?? false) {
-            if ('username' === $referenceId) {
-                try {
-                    $authManager = $container->get(AuthManager::class);
-                    if ($user = $authManager->getUserObject()) {
-                        $monologLogger->pushProcessor(function (LogRecord $record) use ($user) {
-                            $record['extra'] = array_merge($record['extra'], [
-                                'username' => $user->getUsername(),
-                            ]);
-                            return $record;
-                        });
-                    }
-                } catch (ServiceNotFoundException | ServiceNotCreatedException $e) {
-                    error_log('VuFind Log: Could not get AuthManager for ReferenceId processor: ' . $e->getMessage());
+
+        // Cast to array for backward compatibility with legacy single-string config.
+        $referenceIds = (array)($logConfig['reference_id'] ?? []);
+
+        if (in_array('username', $referenceIds)) {
+            try {
+                if ($user = $container->get(CurrentContext::class)->get('CurrentUser')) {
+                    $monologLogger->pushProcessor(function (LogRecord $record) use ($user) {
+                        $record['extra'] = array_merge($record['extra'], [
+                            'username' => $user->getUsername(),
+                        ]);
+                        return $record;
+                    });
                 }
+            } catch (ServiceNotFoundException | ServiceNotCreatedException $e) {
+                error_log('VuFind Log: Could not get current user for ReferenceId processor: ' . $e->getMessage());
+            }
+        }
+        if (in_array('ip', $referenceIds)) {
+            if ($ip = $container->get(UserIpReader::class)->getUserIp()) {
+                $monologLogger->pushProcessor(function (LogRecord $record) use ($ip) {
+                    $record['extra'] = array_merge($record['extra'], compact('ip'));
+                    return $record;
+                });
             }
         }
     }
@@ -468,9 +478,8 @@ class LoggerFactory implements FactoryInterface
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,

@@ -35,6 +35,7 @@ use Laminas\Mvc\MvcEvent;
 use Laminas\Psr7Bridge\Psr7ServerRequest;
 use Laminas\Router\Http\RouteMatch;
 use Psr\Container\ContainerInterface;
+use VuFind\Application\CurrentContext;
 use VuFind\Cookie\CookieManager;
 use VuFind\I18n\Locale\LocaleSettings;
 use VuFind\RateLimiter\RateLimiterManager;
@@ -217,9 +218,8 @@ class Bootstrapper
                 $cookies->set('language', $language);
             }
             // Store last selected language in user account, if applicable:
-            $authManager = $this->container->get(\VuFind\Auth\Manager::class);
             if (
-                ($user = $authManager->getUserObject())
+                ($user = $this->container->get(CurrentContext::class)->get('CurrentUser'))
                 && $user->getLastLanguage() != $language
             ) {
                 $user->setLastLanguage($language);
@@ -289,7 +289,7 @@ class Bootstrapper
     protected function initExceptionBasedHttpStatuses(): void
     {
         // HTTP statuses not needed in console mode:
-        if (PHP_SAPI == 'cli') {
+        if (PHP_SAPI === 'cli') {
             return;
         }
 
@@ -337,9 +337,9 @@ class Bootstrapper
                     $exception = $event->getParam('exception');
                     // Console request does not include server,
                     // so use a dummy in that case.
-                    $server = (PHP_SAPI == 'cli')
-                        ? new \Laminas\Stdlib\Parameters(['env' => 'console'])
-                        : $event->getRequest()->getServer();
+                    $server = (PHP_SAPI === 'cli')
+                        ? ['env' => 'console']
+                        : $event->getRequest()->getServer()->toArray();
                     if (!empty($exception)) {
                         $log->logException($exception, $server);
                     }
