@@ -629,7 +629,8 @@ return [
         'aliases' => [
             'demo' => \VuFind\Content\Summaries\Demo::class,
             'syndetics' => \VuFind\Content\Summaries\Syndetics::class,
-            'syndeticsplus' => 'syndetics',
+            // legacy:
+            'syndeticsplus' => \VuFind\Content\Summaries\Syndetics::class,
         ],
     ],
     'content_toc' => [
