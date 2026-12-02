@@ -818,7 +818,7 @@ return [
         'aliases' => [
             'htmltree' => \VuFind\Hierarchy\TreeRenderer\HTMLTree::class,
             // Keep jstree as an alias for legacy back-compatibility:
-            'jstree' => 'htmltree',
+            'jstree' => \VuFind\Hierarchy\TreeRenderer\HTMLTree::class,
         ],
     ],
     'identifierlinker' => [
