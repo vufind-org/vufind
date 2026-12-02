@@ -33,6 +33,7 @@ use Laminas\View\HelperPluginManager;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\ServiceManager\Factory\Autowire;
 
+use function array_key_exists;
 use function in_array;
 use function is_string;
 
@@ -78,6 +79,22 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
     ];
 
     /**
+     * List of allowed formats in OpenGraph.
+     *
+     * @var array
+     */
+    protected array $allowedFormats = ['article', 'book', 'profile', 'website',
+                           'video.movie', 'video.episode', 'video.tv_show', 'video.other',
+                           'music.song', 'music.album', 'music.playlist', 'music.radio_station'];
+
+    /**
+     * Mapping format strings from the index to legal OpenGraph formats.
+     *
+     * @var array
+     */
+    protected array $mappedFormats = [];
+
+    /**
      * Generate standardized data from available RecordDriver methods.
      *
      * @param \VuFind\RecordDriver\AbstractBase $driver Record driver
@@ -92,15 +109,15 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
 
         // Types, see https://ogp.me/#types
         // For now, we just check for allowed types instead of doing a full mapping.
-        $allowedFormats = ['article', 'book', 'profile', 'website',
-                           'video.movie', 'video.episode', 'video.tv_show', 'video.other',
-                           'music.song', 'music.album', 'music.playlist', 'music.radio_station'];
         $formats = $driver->tryMethod('getFormats');
         if (!empty($formats)) {
             $mappedFormats = [];
             foreach ($formats as $format) {
                 $formatLower = strtolower($format);
-                if (in_array($formatLower, $allowedFormats)) {
+                if (array_key_exists($this->mappedFormats, $formatLower)) {
+                    $formatLower = $this->mappedFormats[$formatLower];
+                }
+                if (in_array($formatLower, $this->allowedFormats)) {
                     $mappedFormats[] = $formatLower;
                 }
             }
