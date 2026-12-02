@@ -29,12 +29,12 @@
 
 namespace VuFind\Navigation;
 
-use Laminas\View\Renderer\RendererInterface;
 use Symfony\Component\Yaml\Yaml;
 use VuFind\Content\CustomLinkManager;
 use VuFind\Exception\BadConfig;
 use VuFind\Section\SectionServiceInterface;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function array_key_exists;
 use function count;
@@ -55,11 +55,11 @@ class SiteMap extends AbstractMenu
     /**
      * Constructor.
      *
-     * @param SectionServiceInterface $sectionService    Section service
-     * @param array                   $sectionConfig     Section configuration
-     * @param array                   $config            Main configuration
+     * @param SectionServiceInterface   $sectionService   Section service
+     * @param array                     $sectionConfig    Section configuration
+     * @param array                     $config           Main configuration
      * @param CustomLinkManager       $customLinkManager Custom link manager
-     * @param RendererInterface       $renderer          View renderer
+     * @param TemplateRendererInterface $templateRenderer Template renderer
      */
     public function __construct(
         SectionServiceInterface $sectionService,
@@ -69,7 +69,7 @@ class SiteMap extends AbstractMenu
         array $config,
         CustomLinkManager $customLinkManager,
         #[Autowire(service: 'ViewRenderer')]
-        protected RendererInterface $renderer
+        protected TemplateRendererInterface $templateRenderer,
     ) {
         $this->addRequiredSettings(
             [
@@ -252,8 +252,10 @@ class SiteMap extends AbstractMenu
                             ...$plugin->getSectionContext(),
                             ...$item,
                         ];
-                        $pluginGroup['MenuItems'][$key]['__html']
-                            = $this->renderer->render($templateToUse, $context);
+                        $pluginGroup['MenuItems'][$key]['__html'] = $this->templateRenderer->renderTemplateAsString(
+                            template: $templateToUse,
+                            params: $context
+                        );
                     }
                 }
                 $processedGroups[$pluginGroupName] = $pluginGroup;

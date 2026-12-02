@@ -12,7 +12,7 @@ $config = [
                     'defaults' => [
                         'controller' => 'Admin',
                         'action'     => 'Home',
-                        'admin_route' => true,
+                        'admin_route' => 'true',
                     ],
                 ],
                 'may_terminate' => true,
@@ -225,6 +225,11 @@ $config = [
                     'Adminpayment' => 'AdminPayment',
                     'Adminsocial' => 'AdminSocial',
                     'Admintags' => 'AdminTags',
+                ],
+            ],
+            'ajaxhandler' => [
+                'aliases' => [
+                    'editNotices' => 'VuFindAdmin\AjaxHandler\EditNotices',
                 ],
             ],
         ],

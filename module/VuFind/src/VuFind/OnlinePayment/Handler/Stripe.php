@@ -97,8 +97,6 @@ class Stripe extends AbstractBase implements
      * @return Response
      *
      * @throws PaymentException
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function startPayment(
         string $returnBaseUrl,
@@ -215,8 +213,6 @@ class Stripe extends AbstractBase implements
      * @return int One of the result codes defined in AbstractBase
      *
      * @throws PaymentException
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function processPaymentResponse(
         PaymentEntityInterface $payment,

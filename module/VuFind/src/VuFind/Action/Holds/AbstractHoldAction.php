@@ -33,12 +33,13 @@ namespace VuFind\Action\Holds;
 
 use Laminas\Cache\Storage\StorageInterface;
 use Laminas\Session\Container;
-use Laminas\Session\SessionManager;
+use Laminas\Session\ManagerInterface;
 use VuFind\Action\AbstractTemplateRenderingAction;
 use VuFind\Action\HandleIlsExceptionsTrait;
-use VuFind\Auth\Manager as AuthManager;
+use VuFind\Application\CurrentContext;
 use VuFind\Cache\CacheTrait;
 use VuFind\Cache\Manager as CacheManager;
+use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\AuditEventService;
 use VuFind\ILS\Connection;
 use VuFind\ILS\PaginationHelper;
@@ -70,17 +71,18 @@ abstract class AbstractHoldAction extends AbstractTemplateRenderingAction
     /**
      * Constructor.
      *
-     * @param Connection        $ilsConnection     ILS connection
-     * @param SessionManager    $sessionManager    Session manager
-     * @param AuthManager       $authManager       Authentication manager
-     * @param CsrfInterface     $csrf              CSRF validator
-     * @param AuditEventService $auditEventService Audit event service
-     * @param StorageInterface  $objectCache       Object cache
+     * @param Connection           $ilsConnection     ILS connection
+     * @param ManagerInterface     $sessionManager    Session manager
+     * @param ?UserEntityInterface $currentUser       Current user
+     * @param CsrfInterface        $csrf              CSRF validator
+     * @param AuditEventService    $auditEventService Audit event service
+     * @param StorageInterface     $objectCache       Object cache
      */
     public function __construct(
         protected Connection $ilsConnection,
-        protected SessionManager $sessionManager,
-        protected AuthManager $authManager,
+        protected ManagerInterface $sessionManager,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        protected ?UserEntityInterface $currentUser,
         protected CsrfInterface $csrf,
         protected AuditEventService $auditEventService,
         #[Autowire(container: CacheManager::class, service: 'object')]
@@ -137,7 +139,7 @@ abstract class AbstractHoldAction extends AbstractTemplateRenderingAction
     protected function getPageOptions(array $patron): array
     {
         // Get paging setup:
-        $pageSize = $this->config['Catalog']['holds_page_size'] ?? 50;
+        $pageSize = (int)($this->config['Catalog']['holds_page_size'] ?? 50);
         return $this->getPaginationHelper()->getOptions(
             (int)$this->getQueryParam('page', 1),
             null,

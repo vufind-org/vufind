@@ -38,11 +38,22 @@ use VuFind\ActionHelper\FlashMessagesHelper;
 use VuFind\ActionHelper\ForwardHelper;
 use VuFind\ActionHelper\LoginHelper;
 use VuFind\ActionHelper\RedirectHelper;
+use VuFind\Application\CurrentContext;
+use VuFind\Config\AccountCapabilities;
+use VuFind\Crypt\SecretCalculator;
 use VuFind\Db\Entity\UserEntityInterface;
+use VuFind\Db\Service\AuditEventServiceInterface;
+use VuFind\Db\Service\PluginManager as DbServicePluginManager;
+use VuFind\Db\Service\SearchServiceInterface;
 use VuFind\Db\Type\AuditEventSubtype;
 use VuFind\Db\Type\AuditEventType;
 use VuFind\Exception\BadRequest as BadRequestException;
 use VuFind\Exception\Forbidden as ForbiddenException;
+use VuFind\Search\History;
+use VuFind\Search\Memory;
+use VuFind\Search\Results\PluginManager as SearchResultsPluginManager;
+use VuFind\Search\SearchNormalizer;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Save/unsave search action.
@@ -56,6 +67,57 @@ use VuFind\Exception\Forbidden as ForbiddenException;
  */
 class SaveSearchAction extends AbstractSearchHistoryAction
 {
+    /**
+     * Constructor.
+     *
+     * @param array                      $config                     VuFind configuration
+     * @param ?UserEntityInterface       $currentUser                Current user
+     * @param AuditEventServiceInterface $auditEventService          Audit event service
+     * @param string                     $sessionId                  Session ID
+     * @param AccountCapabilities        $accountCapabilities        Account capabilities
+     * @param Memory                     $searchMemory               Search memory
+     * @param History                    $searchHistory              Search history
+     * @param SearchServiceInterface     $searchService              Search service
+     * @param SearchNormalizer           $searchNormalizer           Search normalizer
+     * @param SearchResultsPluginManager $searchResultsPluginManager Search results plugin manager
+     * @param SecretCalculator           $secretCalculator           Secret calculator
+     * @param string                     $absoluteBaseUrl            Absolute base URL
+     */
+    public function __construct(
+        #[Autowire(config: 'config')]
+        array $config,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        ?UserEntityInterface $currentUser,
+        #[Autowire(container: DbServicePluginManager::class)]
+        AuditEventServiceInterface $auditEventService,
+        #[Autowire(container: CurrentContext::class, service: 'SessionId')]
+        string $sessionId,
+        AccountCapabilities $accountCapabilities,
+        Memory $searchMemory,
+        History $searchHistory,
+        #[Autowire(container: DbServicePluginManager::class)]
+        SearchServiceInterface $searchService,
+        SearchNormalizer $searchNormalizer,
+        SearchResultsPluginManager $searchResultsPluginManager,
+        SecretCalculator $secretCalculator,
+        #[Autowire(container: \VuFind\Application\CurrentContext::class, service: 'AbsoluteBaseUrl')]
+        protected string $absoluteBaseUrl,
+    ) {
+        parent::__construct(
+            $config,
+            $currentUser,
+            $auditEventService,
+            $sessionId,
+            $accountCapabilities,
+            $searchMemory,
+            $searchHistory,
+            $searchService,
+            $searchNormalizer,
+            $searchResultsPluginManager,
+            $secretCalculator
+        );
+    }
+
     /**
      * Save or unsave a search.
      *
@@ -73,7 +135,7 @@ class SaveSearchAction extends AbstractSearchHistoryAction
             throw new ForbiddenException('Saved searches disabled.');
         }
         // Not logged in?  Force user to log in:
-        if (!($user = $this->authManager->getIdentity())) {
+        if (!$this->currentUser) {
             return $this->getHelper(LoginHelper::class)->forceLogin($request, $response);
         }
 
@@ -81,7 +143,7 @@ class SaveSearchAction extends AbstractSearchHistoryAction
         $schedule = $this->getQueryParam('schedule');
         $sid = $this->getQueryParam('searchid');
         if (null !== $schedule && null !== $sid) {
-            $this->scheduleSearch($user, $schedule, $sid);
+            $this->scheduleSearch($this->currentUser, $schedule, $sid);
             return $this->getHelper(RedirectHelper::class)->redirectToRoute($response, 'searchhistory-list');
         }
 
@@ -90,17 +152,16 @@ class SaveSearchAction extends AbstractSearchHistoryAction
             // If the row the user is trying to save is a duplicate of an already-saved row, we should just delete the
             // duplicate. (This can happen if the user clicks "save" before logging in, then logs in during the save
             // process, but has the same search already saved in their account).
-            $sessionId = $this->sessionManager->getId();
-            $rowToCheck = $this->searchService->getSearchByIdAndOwner($id, $sessionId, $user);
-            if ($duplicateId = $rowToCheck ? $this->isDuplicateOfSavedSearch($rowToCheck, $user) : null) {
+            $rowToCheck = $this->searchService->getSearchByIdAndOwner($id, $this->sessionId, $this->currentUser);
+            if ($duplicateId = $rowToCheck ? $this->isDuplicateOfSavedSearch($rowToCheck, $this->currentUser) : null) {
                 $this->searchService->deleteSearch($rowToCheck);
                 $id = $duplicateId;
             } else {
-                $this->setSavedFlagSecurely($id, true, $user);
+                $this->setSavedFlagSecurely($id, true, $this->currentUser);
             }
             $this->getHelper(FlashMessagesHelper::class)->addSuccessMessage('search_save_success');
         } elseif (null !== ($id = $this->getQueryParam('delete'))) {
-            $this->setSavedFlagSecurely($id, false, $user);
+            $this->setSavedFlagSecurely($id, false, $this->currentUser);
             $this->getHelper(FlashMessagesHelper::class)->addSuccessMessage('search_unsave_success');
         } else {
             throw new BadRequestException('Missing save and delete parameters.');
@@ -137,7 +198,7 @@ class SaveSearchAction extends AbstractSearchHistoryAction
         if (!isset($scheduleOptions[$schedule])) {
             throw new BadRequestException('Illegal schedule option: ' . $schedule);
         }
-        $baseurl =  rtrim($this->serverUrlHelper->getUrlForPath($this->getRouteHelper()->getUrlFromRoute('home')), '/');
+        $baseurl =  rtrim($this->absoluteBaseUrl, '/');
         $savedRow = $this->getSearchRowSecurely($sid, $user);
 
         // In case the user has just logged in, let's deduplicate...

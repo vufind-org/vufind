@@ -152,8 +152,6 @@ class AuthorityRecommend implements RecommendInterface
      * request.
      *
      * @return void
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
@@ -198,7 +196,7 @@ class AuthorityRecommend implements RecommendInterface
         $normalize = function ($str) {
             return trim(strtolower(preg_replace('/\W/', '', $str)));
         };
-        return $normalize($a) == $normalize($b);
+        return $normalize($a) === $normalize($b);
     }
 
     /**

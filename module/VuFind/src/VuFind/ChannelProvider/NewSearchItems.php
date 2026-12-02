@@ -107,8 +107,6 @@ class NewSearchItems extends AbstractChannelProvider implements TranslatorAwareI
      * Channels page, 'tab' for record tab)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getFromRecord(
         RecordDriver $driver,
@@ -128,8 +126,6 @@ class NewSearchItems extends AbstractChannelProvider implements TranslatorAwareI
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
@@ -156,11 +152,16 @@ class NewSearchItems extends AbstractChannelProvider implements TranslatorAwareI
         $params->addHiddenFilter($this->newItems->getSolrFilter($this->maxAge));
         $params->setSort($this->sort, true);
         $query = $params->getQuery();
+        if (!method_exists($params, 'getBackendParameters')) {
+            throw new \Exception($params::class . ' does not support getBackendParameters()!');
+        }
         $paramBag = $params->getBackendParameters();
+        $limit = $this->limit ?? $this->batchSize;
         $command = new SearchCommand(
             $params->getSearchClassId(),
             $query,
-            limit: $this->batchSize,
+            offset: ($this->page - 1) * $limit,
+            limit: $limit,
             params: $paramBag
         );
         $result = $this->searchService->invoke($command)->getResult()->getRecords();
