@@ -135,7 +135,6 @@ class ContentAction extends AbstractTemplateRenderingAction
      * @return ResponseInterface
      */
     #[SuppressWarnings(UnusedFormalParameter::class)]
-
     protected function getViewForPhtml(?string $page, ?string $relPath, ?string $path): ResponseInterface
     {
         // Convert relative path to a relative page name:

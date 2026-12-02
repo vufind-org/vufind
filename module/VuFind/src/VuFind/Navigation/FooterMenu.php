@@ -50,10 +50,10 @@ class FooterMenu extends AbstractMenu
     /**
      * Constructor.
      *
-     * @param SectionServiceInterface $sectionService Section service
-     * @param array                   $sectionConfig  Section configuration
-     * @param array                   $config         Main configuration
-     * @param array                   $searchConfig   Search configuration
+     * @param SectionServiceInterface $sectionService    Section service
+     * @param array                   $sectionConfig     Section configuration
+     * @param array                   $config            Main configuration
+     * @param array                   $searchConfig      Search configuration
      * @param CustomLinkManager       $customLinkManager Custom link manager
      */
     public function __construct(
@@ -63,7 +63,7 @@ class FooterMenu extends AbstractMenu
         #[Autowire(config: 'config')]
         array $config,
         #[Autowire(config: 'searches')]
-        protected array $searchConfig = [],
+        protected array $searchConfig,
         CustomLinkManager $customLinkManager
     ) {
         $this->addRequiredSettings(

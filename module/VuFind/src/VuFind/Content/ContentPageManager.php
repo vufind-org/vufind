@@ -146,7 +146,7 @@ class ContentPageManager implements LocaleSettingsAwareInterface
             $pattern,
             $this->localeSettings->getUserLocale()
         );
-        if ($this->localeSettings->getUserLocale() != $this->localeSettings->getDefaultLocale()) {
+        if ($this->localeSettings->getUserLocale() !== $this->localeSettings->getDefaultLocale()) {
             yield 'defaultLanguage' => $this->generateTemplateFromPattern(
                 $pathPrefix,
                 $pageName,

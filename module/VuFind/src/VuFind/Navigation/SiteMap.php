@@ -55,11 +55,11 @@ class SiteMap extends AbstractMenu
     /**
      * Constructor.
      *
-     * @param SectionServiceInterface   $sectionService   Section service
-     * @param array                     $sectionConfig    Section configuration
-     * @param array                     $config           Main configuration
-     * @param CustomLinkManager       $customLinkManager Custom link manager
-     * @param TemplateRendererInterface $templateRenderer Template renderer
+     * @param SectionServiceInterface   $sectionService    Section service
+     * @param array                     $sectionConfig     Section configuration
+     * @param array                     $config            Main configuration
+     * @param CustomLinkManager         $customLinkManager Custom link manager
+     * @param TemplateRendererInterface $templateRenderer  Template renderer
      */
     public function __construct(
         SectionServiceInterface $sectionService,

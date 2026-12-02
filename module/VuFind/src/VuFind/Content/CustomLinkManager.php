@@ -256,7 +256,7 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
             $customLink['url'] = $url;
         }
 
-        if ($type == 'url') {
+        if ($type === 'url') {
             $customLink['htmlAttributes']['target'] = '_blank';
         }
 

@@ -96,7 +96,7 @@ class Section
      * @param Context                   $contextHelper    Context helper
      * @param TemplateRendererInterface $templateRenderer Template renderer
      * @param ResolverInterface         $viewResolver     View resolver
-     * @param Url                     $urlHelper      URL helper
+     * @param Url                       $urlHelper        URL helper
      */
     public function __construct(
         protected SectionServiceInterface $sectionService,
@@ -104,8 +104,8 @@ class Section
         Context $contextHelper,
         TemplateRendererInterface $templateRenderer,
         ResolverInterface $viewResolver,
-           #[Autowire(container: 'ViewHelperManager')]
-           protected Url $urlHelper,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected Url $urlHelper,
     ) {
         $this->setClassBasedTemplateRendererDependencies($templateRenderer, $viewResolver, $contextHelper);
     }
