@@ -48,8 +48,6 @@ class Deprecated extends \VuFind\Content\AbstractCover
      * @param array $ids IDs that will later be sent to load() -- see below.
      *
      * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function supports($ids)
     {
@@ -66,8 +64,6 @@ class Deprecated extends \VuFind\Content\AbstractCover
      * pointing to an ISBN object and 'issn' pointing to a string)
      *
      * @return string|bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getUrl($key, $size, $ids)
     {

@@ -37,10 +37,11 @@ use VuFind\ActionHelper\ContextHelper;
 use VuFind\ActionHelper\FlashMessagesHelper;
 use VuFind\ActionHelper\LoginHelper;
 use VuFind\ActionHelper\StorageRetrievalRequestsHelper;
-use VuFind\Auth\Manager as AuthManager;
+use VuFind\Application\CurrentContext;
 use VuFind\Config\ConfigManager;
 use VuFind\Config\Feature\ExplodeSettingTrait;
 use VuFind\Date\Converter as DateConverter;
+use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\AuditEventService;
 use VuFind\Db\Type\AuditEventSubtype;
 use VuFind\Db\Type\AuditEventType;
@@ -53,7 +54,7 @@ use VuFind\RecordTab\TabManager;
 use VuFind\Search\Memory as SearchMemory;
 use VuFind\Search\ResultScroller;
 use VuFind\ServiceManager\Factory\Autowire;
-use VuFind\View\Helper\Root\Session;
+use VuFind\View\GlobalsContainer;
 
 use function in_array;
 use function is_array;
@@ -76,23 +77,24 @@ class StorageRetrievalRequestAction extends AbstractRecordAction implements Tran
     /**
      * Constructor.
      *
-     * @param SearchMemory      $searchMemory      Search memory
-     * @param TabManager        $tabManager        Tab manager
-     * @param AuthManager       $authManager       Authentication manager
-     * @param ConfigManager     $configManager     Configuration manager
-     * @param RecordLoader      $recordLoader      Record loader
-     * @param RecordRouter      $recordRouter      Record router
-     * @param ResultScroller    $resultScroller    Result scroller
-     * @param array             $config            VuFind configuration
-     * @param Connection        $ilsConnection     ILS connection
-     * @param AuditEventService $auditEventService Audit event service
-     * @param DateConverter     $dateConverter     Date converter
-     * @param Session           $sessionViewHelper Session view helper
+     * @param SearchMemory         $searchMemory      Search memory
+     * @param TabManager           $tabManager        Tab manager
+     * @param ?UserEntityInterface $currentUser       Current user
+     * @param ConfigManager        $configManager     Configuration manager
+     * @param RecordLoader         $recordLoader      Record loader
+     * @param RecordRouter         $recordRouter      Record router
+     * @param ResultScroller       $resultScroller    Result scroller
+     * @param array                $config            VuFind configuration
+     * @param Connection           $ilsConnection     ILS connection
+     * @param AuditEventService    $auditEventService Audit event service
+     * @param DateConverter        $dateConverter     Date converter
+     * @param GlobalsContainer     $globalsContainer  Global data container
      */
     public function __construct(
         SearchMemory $searchMemory,
         TabManager $tabManager,
-        AuthManager $authManager,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        ?UserEntityInterface $currentUser,
         ConfigManager $configManager,
         RecordLoader $recordLoader,
         RecordRouter $recordRouter,
@@ -102,13 +104,12 @@ class StorageRetrievalRequestAction extends AbstractRecordAction implements Tran
         protected Connection $ilsConnection,
         protected AuditEventService $auditEventService,
         protected DateConverter $dateConverter,
-        #[Autowire(container: 'ViewHelperManager')]
-        protected Session $sessionViewHelper,
+        protected GlobalsContainer $globalsContainer,
     ) {
         parent::__construct(
             $searchMemory,
             $tabManager,
-            $authManager,
+            $currentUser,
             $configManager,
             $recordLoader,
             $recordRouter,
@@ -212,16 +213,16 @@ class StorageRetrievalRequestAction extends AbstractRecordAction implements Tran
                         'html' => true,
                         'msg' => 'storage_retrieval_request_place_success_html',
                         'tokens' => [
-                            '%%url%%' => $this->routeHelper->getUrlFromRoute('myresearch-storageretrievalrequests'),
+                            '%%url%%' => $this->routeHelper->getUrlFromRoute('storageretrievalrequests-list'),
                         ],
                     ];
                     $flashMessagesHelper->addSuccessMessage($msg);
-                    $this->sessionViewHelper->put('reset_account_status', true);
+                    $this->globalsContainer['reset_account_status'] = true;
 
                     $this->auditEventService->addEvent(
                         AuditEventType::ILS,
                         AuditEventSubtype::PlaceStorageRetrievalRequest,
-                        $this->getUser(),
+                        $this->currentUser,
                         data: [
                             'username' => $patron['cat_username'],
                             'details' => $details,
@@ -252,7 +253,9 @@ class StorageRetrievalRequestAction extends AbstractRecordAction implements Tran
             $defaultPickup = false;
         }
 
-        $homeLibrary = ($this->config['Account']['set_home_library'] ?? true) ? $this->getUser()->getHomeLibrary() : '';
+        $homeLibrary = ($this->config['Account']['set_home_library'] ?? true)
+            ? $this->currentUser->getHomeLibrary()
+            : '';
         // helpText is only for backward compatibility with legacy code:
         $helpText = $helpTextHtml = $checkRequests['helpText'];
 

@@ -31,18 +31,16 @@
 
 namespace VuFind\Action\Search;
 
-use Laminas\Session\SessionManager;
 use Psr\Http\Message\ServerRequestInterface;
-use VuFind\Auth\Manager as AuthManager;
+use VuFind\Application\CurrentContext;
 use VuFind\Config\ConfigManager;
 use VuFind\ContentBlock\BlockLoader;
+use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\PluginManager as DbServicePluginManager;
 use VuFind\Db\Service\SearchServiceInterface;
 use VuFind\Recommend\PluginManager as RecommendPluginManager;
 use VuFind\Record\Router as RecordRouter;
-use VuFind\Search\Base\Results;
 use VuFind\Search\FacetCache\PluginManager as FacetCachePluginManager;
-use VuFind\Search\History;
 use VuFind\Search\History as SearchHistory;
 use VuFind\Search\Memory as SearchMemory;
 use VuFind\Search\NewItemsHelper;
@@ -80,9 +78,9 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
      * @param BlockLoader                $blockLoader                Content block loader
      * @param ConfigManager              $configManager              Configuration manager
      * @param RecordRouter               $recordRouter               Record router
-     * @param SessionManager             $sessionManager             Session manager
+     * @param string                     $sessionId                  Session ID
      * @param SearchServiceInterface     $searchService              Search service
-     * @param AuthManager                $authManager                Authentication manager
+     * @param ?UserEntityInterface       $currentUser                Current user
      * @param SearchNormalizer           $searchNormalizer           Search normalize
      * @param ResultFeed                 $resultFeedHelper           Result feed view helper
      * @param ThemeInfo                  $themeInfo                  Theme info
@@ -102,10 +100,12 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
         BlockLoader $blockLoader,
         ConfigManager $configManager,
         RecordRouter $recordRouter,
-        SessionManager $sessionManager,
+        #[Autowire(container: CurrentContext::class, service: 'SessionId')]
+        string $sessionId,
         #[Autowire(container: DbServicePluginManager::class)]
         SearchServiceInterface $searchService,
-        AuthManager $authManager,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        ?UserEntityInterface $currentUser,
         SearchNormalizer $searchNormalizer,
         #[Autowire(container: 'ViewHelperManager')]
         ResultFeed $resultFeedHelper,
@@ -127,9 +127,9 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
             $blockLoader,
             $configManager,
             $recordRouter,
-            $sessionManager,
+            $sessionId,
             $searchService,
-            $authManager,
+            $currentUser,
             $searchNormalizer,
             $resultFeedHelper,
             $themeInfo,

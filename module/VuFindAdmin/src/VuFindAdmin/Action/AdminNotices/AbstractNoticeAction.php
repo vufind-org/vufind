@@ -74,8 +74,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
         protected NoticeManager $noticeManager,
     ) {
         parent::__construct($globalsContainer, $config);
-        // Notice management may be enabled even without the full admin module:
-        $this->checkAdminEnabled = false;
     }
 
     /**
@@ -119,6 +117,8 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
         $noticeConfig = $this->noticeManager->getNoticeConfig();
         $noticeFormConfig = $noticeConfig['adminForm'] ?? [];
         $formData = [];
+
+        $formData['enabled'] = $notice['enabled'] ?? true;
 
         $contexts = $noticeFormConfig['contexts'] ?? [];
         $formData['contexts'] = array_keys($contexts);
@@ -286,6 +286,9 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
     {
         $notice = $this->noticeManager->getDefaults();
         $noticeFormConfig = $this->noticeManager->getNoticeConfig()['adminForm'] ?? [];
+
+        $notice['enabled'] = $this->getPostParam('enabled') !== null;
+
         $useDateTimeInput = true;
         if ($context = $this->getPostParam('context_fieldset')['context'] ?? null) {
             if (in_array($context, $this->getDateTimeContexts())) {

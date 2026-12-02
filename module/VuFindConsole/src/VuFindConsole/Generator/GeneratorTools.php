@@ -595,7 +595,7 @@ class GeneratorTools
         // string; anything else will cause a problem.
         $parts = is_string($factory) ? explode('::', $factory) : $factory;
         if (
-            !is_array($parts) || count($parts) != 2 || !class_exists($parts[0])
+            !is_array($parts) || count($parts) !== 2 || !class_exists($parts[0])
             || !is_callable($parts)
         ) {
             throw new \Exception('Unexpected factory configuration format.');
@@ -670,7 +670,7 @@ class GeneratorTools
         preg_match_all($regex, $body, $matches);
         $classNames = $matches[1];
         $count = count($classNames);
-        if ($count != 1) {
+        if ($count !== 1) {
             throw new \Exception("Found $count class names; expected 1.");
         }
         $className = $classNames[0];
@@ -759,7 +759,8 @@ class GeneratorTools
         $this->createTree($parts);
 
         // Generate the new class:
-        $generator = FileGenerator::fromArray(['classes' => [$classGenerator]]);
+        $generator = new FileGenerator();
+        $generator->setClass($classGenerator);
         $filename = $classGenerator->getName() . '.php';
         $fullPath = APPLICATION_PATH . '/' . implode('/', $parts) . '/' . $filename;
         if (file_exists($fullPath)) {
@@ -876,11 +877,8 @@ class GeneratorTools
      */
     public function writeModuleConfig($configPath, $config)
     {
-        $generator = FileGenerator::fromArray(
-            [
-                'body' => 'return ' . var_export($config, true) . ';',
-            ]
-        );
+        $generator = new FileGenerator();
+        $generator->setBody('return ' . var_export($config, true) . ';');
         if (!file_put_contents($configPath, $generator->generate())) {
             throw new \Exception("Cannot write to $configPath");
         }
