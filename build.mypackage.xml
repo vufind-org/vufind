@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  This file is used to generate composer packages and contains similar settings
+  like build.xml.
+  TODO: Remove unneccessary entries
+-->
+<project name="vufind" basedir="." default="main">
+  <property name="sh" value="/bin/sh" />
+  <property name="tmp" value="/tmp" />
+  <property name="package"  value="${phing.project.name}" override="true" />
+  <property name="builddir" value="${tmp}/build/${phing.project.name}" override="true" />
+  <property name="srcdir"   value="${project.basedir}" override="true" />
+  <property name="downloadsdir" value="${srcdir}/downloads" />
+  <!--
+    Use builddir/local-symlink that points to builddir/local as the local directory
+    if defaultconfigs=true. This allows the tests to be run without any custom
+    configuration possibly interfering in the normal local directory. It also
+    ensures that a local directory containing symlinks works properly.
+  -->
+  <if>
+    <equals arg1="${defaultconfigs}" arg2="true" />
+    <then>
+      <property name="localdir" value="${builddir}/local-symlink" override="true" />
+      <mkdir dir="${builddir}/local"/>
+      <!-- Create the local directory symlink if it doesn't already exist: -->
+      <if>
+        <not><available file="${builddir}/local-symlink"/></not>
+        <then>
+          <symlink target="${builddir}/local" link="${builddir}/local-symlink" overwrite="true"/>
+        </then>
+      </if>
+    </then>
+    <else>
+      <property name="localdir" value="${srcdir}/local" override="false" />
+    </else>
+  </if>
+  <property name="phpmd_cache_params" value="--cache" />
+  <property name="composer_version" value="2.7.7" />
+  <property name="composer_extra_params" value="" />
+  <property name="default_test_timeout" value="5000" /><!-- default timeout (in ms) for Mink tests; increase when tests fail on slow systems -->
+  <property name="default_test_retry_delay" value="1000" /><!-- default retry delay (in ms) for Mink tests; increase when tests fail on slow systems -->
+  <property name="default_test_retry_count" value="5" /><!-- default retry count for Mink tests; increase when tests fail on slow systems -->
+  <property name="skip_phpdoc" value="false" />
+  <property name="phpdoc_version" value="3.10.0" />
+
+  <property name="version" value="11.1.1" />
+
+  <!-- Main Target -->
+  <target name="main" description="main target">
+    <phingcall target="startup" />
+    <phingcall target="ci-tasks-with-shutdown" />
+  </target>
+
+  <!-- Continuous Integration Tasks with guaranteed shutdown -->
+  <target name="ci-tasks-with-shutdown" description="continuous integration tasks (with shutdown on success or failure)">
+    <trycatch property="exceptionmsg">
+      <try>
+        <phingcall target="ci-tasks" />
+      </try>
+      <catch>
+        <phingcall target="shutdown" />
+        <fail>Unexpected error during continuous integration tasks -- ${exceptionmsg}</fail>
+      </catch>
+    </trycatch>
+    <phingcall target="shutdown" />
+  </target>
+
+
+  <!-- Continuous Integration Tasks -->
+  <target name="ci-tasks" description="continuous integration tasks">
+
+    <!-- Create dirs -->
+    <mkdir dir="${builddir}/reports"/>
+    <mkdir dir="${builddir}/reports/coverage"/>
+
+    <!-- Call standard tasks -->
+    <phingcall target="phpcs"/>
+    <phingcall target="php-cs-fixer-dryrun"/>
+    <phingcall target="phpunit"/>
+    <phingcall target="phpdoc"/>
+    <phingcall target="phpmd"/>
+    <phingcall target="pdepend"/>
+    <phingcall target="eslint-report"/>
+    <phingcall target="phpstan-checkstyle"/>
+    <phingcall target="rector-console"/>
+  </target>
+
+  <!-- Quality Assurance Tasks -->
+  <target name="qa-console" description="quality assurance tasks">
+    <!-- Call standard tasks -->
+    <phingcall target="qa-js-and-scss"/>
+    <phingcall target="qa-php"/>
+  </target>
+
+  <!-- Quality Assurance Javascript Tasks -->
+  <target name="qa-js-and-scss" description="quality assurance js and scss tasks">
+    <phingcall target="eslint"/>
+    <phingcall target="checkSassBuild"/>
+    <phingcall target="jsDependencyCheck" />
+    <phingcall target="jsTranslationsCheck" />
+  </target>
+
+  <!-- Quality Assurance PHP Tasks -->
+  <target name="qa-php" description="quality assurance php tasks">
+    <phingcall target="phpcs-console"/>
+    <phingcall target="php-cs-fixer-dryrun"/>
+    <phingcall target="phpstan-console"/>
+    <phingcall target="rector-console"/>
+  </target>
+
+  <!-- Fix PHP Tasks -->
+  <target name="fix-php" description="quality assurance php tasks">
+    <!-- Rector may introduce style issues, so run it first -->
+    <phingcall target="rector"/>
+    <phingcall target="php-cs-fixer"/>
+    <phingcall target="phpcbf"/>
+  </target>
+
+  <!-- Report rule violations with PHPMD (mess detector) -->
+  <target name="phpmd">
+    <if>
+      <not>
+        <available file="${builddir}/reports" type="dir" />
+      </not>
+      <then>
+        <mkdir dir="${builddir}/reports" />
+      </then>
+    </if>
+    <exec executable="${srcdir}/vendor/bin/phpmd" passthru="true">
+      <arg line="analyze ${srcdir}/module --format=xml --ruleset ${srcdir}/tests/phpmd.yml --exclude ${srcdir}/tests --reportfile-xml ${builddir}/reports/phpmd.xml ${phpmd_cache_params}" />
+    </exec>
+  </target>
+
+  <!-- PHP_Depend code analysis -->
+  <target name="pdepend">
+    <exec executable="${srcdir}/vendor/bin/pdepend" passthru="true" checkreturn="true">
+      <arg line="--jdepend-xml=${builddir}/reports/jdepend.xml --jdepend-chart=${builddir}/reports/dependencies.svg --overview-pyramid=${builddir}/reports/pdepend-pyramid.svg ${srcdir}/module" />
+    </exec>
+  </target>
+
+  <!-- PHP CodeSniffer -->
+  <target name="phpcbf">
+    <!-- Run phpcs first to find any problems (faster than phpcbf): -->
+    <exec executable="${srcdir}/vendor/bin/phpcs" escape="false" returnProperty="phpcs_retval" outputProperty="phpcs_output">
+      <arg line="--cache=${srcdir}/tests/phpcs.cache.json --standard=${srcdir}/tests/phpcs.xml" />
+    </exec>
+    <if>
+      <not><equals arg1="${phpcs_retval}" arg2="0" /></not>
+      <then>
+        <echo msg="Trying to fix the following issues: " />
+        <echo msg="${phpcs_output}" />
+        <!-- Extract file names from phpcs output: -->
+        <property name="phpcbf_filelist" value="${phpcs_output}">
+          <filterchain>
+            <linecontainsregexp>
+              <regexp pattern="^FILE: (.*)" />
+            </linecontainsregexp>
+            <striplinebreaks />
+            <replaceregexp>
+              <regexp pattern="FILE: " replace=" " />
+            </replaceregexp>
+          </filterchain>
+        </property>
+        <!-- Finally, run phpcbf: -->
+        <exec executable="${srcdir}/vendor/bin/phpcbf" escape="false" passthru="true">
+          <arg line="--standard=${srcdir}/tests/phpcs.xml ${phpcbf_filelist}" />
+        </exec>
+      </then>
+    </if>
+  </target>
+  <target name="phpcs">
+    <exec executable="${srcdir}/vendor/bin/phpcs" escape="false" passthru="true" checkreturn="true">
+      <arg line="--cache=${srcdir}/tests/phpcs.cache.json --standard=${srcdir}/tests/phpcs.xml --report=checkstyle &gt; ${builddir}/reports/checkstyle.xml" />
+    </exec>
+  </target>
+  <target name="phpcs-console">
+    <exec executable="${srcdir}/vendor/bin/phpcs" escape="false" passthru="true" checkreturn="true">
+      <arg line="--cache=${srcdir}/tests/phpcs.cache.json --standard=${srcdir}/tests/phpcs.xml --ignore=${srcdir}/tests" />
+    </exec>
+  </target>
+
+  <!-- Phpstan -->
+  <target name="phpstan-checkstyle">
+    <exec executable="${srcdir}/vendor/bin/phpstan" escape="false" passthru="true" checkreturn="true">
+      <arg line="--configuration=${srcdir}/tests/phpstan.neon --memory-limit=2G --error-format=checkstyle analyse &gt; ${builddir}/reports/phpstan-checkstyle.xml" />
+    </exec>
+  </target>
+  <target name="phpstan-console">
+    <exec executable="${srcdir}/vendor/bin/phpstan" escape="false" passthru="true" checkreturn="true">
+      <arg line="--configuration=${srcdir}/tests/phpstan.neon --memory-limit=2G analyse" />
+    </exec>
+  </target>
+
+  <!-- php-cs-fixer (first task applies fixes, second task simply checks if they are needed) -->
+  <target name="php-cs-fixer">
+    <exec executable="${srcdir}/vendor/bin/php-cs-fixer" passthru="true" escape="false">
+      <arg line="fix --config=${srcdir}/tests/vufind.php-cs-fixer.php -vvv" />
+    </exec>
+    <exec executable="${srcdir}/vendor/bin/php-cs-fixer" passthru="true" escape="false">
+      <arg line="fix --config=${srcdir}/tests/vufind_templates.php-cs-fixer.php -vvv" />
+    </exec>
+  </target>
+  <target name="php-cs-fixer-dryrun">
+    <exec executable="${srcdir}/vendor/bin/php-cs-fixer" passthru="true" escape="false" checkreturn="true">
+      <arg line="fix --config=${srcdir}/tests/vufind.php-cs-fixer.php --dry-run -vvv --diff" />
+    </exec>
+    <exec executable="${srcdir}/vendor/bin/php-cs-fixer" passthru="true" escape="false" checkreturn="true">
+      <arg line="fix --config=${srcdir}/tests/vufind_templates.php-cs-fixer.php --dry-run -vvv --diff" />
+    </exec>
+  </target>
+
+  <!-- Rector -->
+  <target name="rector-console">
+    <exec executable="${srcdir}/vendor/bin/rector" escape="false" passthru="true" checkreturn="true">
+      <arg line="--config=${srcdir}/tests/rector.php --dry-run" />
+    </exec>
+  </target>
+  <target name="rector">
+    <exec executable="${srcdir}/vendor/bin/rector" escape="false" passthru="true" checkreturn="true">
+      <arg line="--config=${srcdir}/tests/rector.php" />
+    </exec>
+  </target>
+
+  <!-- ESLint -->
+  <target name="eslint">
+    <exec executable="npx" escape="false" checkreturn="true" passthru="true">
+      <arg line="eslint ${srcdir}/themes/**/*.js ${srcdir}/util/*.js ${srcdir}/util/**/*.js --no-error-on-unmatched-pattern" />
+    </exec>
+  </target>
+  <target name="eslint-fix">
+    <exec executable="npx" escape="false" passthru="true">
+      <arg line="eslint ${srcdir}/themes/**/*.js ${srcdir}/util/*.js ${srcdir}/util/**/*.js --fix --no-error-on-unmatched-pattern" />
+    </exec>
+  </target>
+  <target name="eslint-report">
+    <exec executable="npx" escape="false">
+      <arg line="eslint ${srcdir}/themes/**/*.js ${srcdir}/util/*.js ${srcdir}/util/**/*.js --format checkstyle -o ${builddir}/reports/eslint-checkstyle.xml --no-error-on-unmatched-pattern" />
+    </exec>
+  </target>
+
+  <!-- Run Sass build, error if it fails -->
+  <target name="checkSassBuild">
+    <exec executable="npm" checkreturn="true" passthru="true">
+      <arg line="run check:scss" />
+      <env key="VUFIND_HOME" value="${srcdir}" />
+    </exec>
+  </target>
+
+  <!-- Check for Node.js dependency synchronization errors -->
+  <target name="jsDependencyCheck">
+    <exec executable="npm" checkreturn="true" passthru="true">
+      <arg line="run check:dependencySync" />
+      <env key="VUFIND_HOME" value="${srcdir}" />
+    </exec>
+  </target>
+
+  <!-- Check for inconsistencies in the Javascript translation layer -->
+  <target name="jsTranslationsCheck">
+    <exec executable="npm" checkreturn="true" passthru="true">
+      <arg line="run check:jsTranslations" />
+    </exec>
+  </target>
+
+  <!-- PHP API Documentation -->
+  <target name="phpdoc">
+    <!-- Skip the whole phpdoc task when disabled -->
+    <if>
+      <not><equals arg1="${skip_phpdoc}" arg2="true" /></not>
+      <then>
+        <!-- GET phpDocumentor.phar -->
+        <if>
+          <not><available file="${srcdir}/vendor/bin/phpDocumentor-${phpdoc_version}.phar" /></not>
+          <then>
+            <httpget followRedirects="true" url="https://github.com/phpDocumentor/phpDocumentor2/releases/download/v${phpdoc_version}/phpDocumentor.phar" dir="${srcdir}/vendor/bin" filename="phpDocumentor-${phpdoc_version}.phar" />
+            <chmod mode="0755">
+              <fileset dir="${srcdir}/vendor/bin">
+                <include name="phpDocumentor-${phpdoc_version}.phar" />
+              </fileset>
+            </chmod>
+          </then>
+        </if>
+        <!-- Run phpdoc -->
+        <mkdir dir="${builddir}/apidocs" />
+        <mkdir dir="${builddir}/docs_cache" />
+        <!-- Old embedded version; no longer works correctly...
+        <phpdoc2 title="VuFind API Documentation"
+          pharlocation="${srcdir}/vendor/bin/phpDocumentor-${phpdoc_version}.phar"
+          destdir="${builddir}/apidocs">
+          <fileset dir=".">
+            <include name="module/*/src/**/*.php" />
+          </fileset>
+        </phpdoc2>
+        -->
+        <exec executable="php" passthru="true">
+          <arg line="${srcdir}/vendor/bin/phpDocumentor-${phpdoc_version}.phar --cache-folder=${builddir}/docs_cache --title=&quot;VuFind API Documentation&quot; -t ${builddir}/apidocs -d ${srcdir}/module" />
+        </exec>
+      </then>
+    </if>
+  </target>
+
+</project>
