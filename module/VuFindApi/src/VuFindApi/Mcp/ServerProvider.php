@@ -29,8 +29,8 @@
 
 namespace VuFindApi\Mcp;
 
-use Mcp\Server\Server;
 use Mcp\Server\Builder;
+use Mcp\Server\Server;
 use Mcp\Server\Session\FileSessionStore;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
