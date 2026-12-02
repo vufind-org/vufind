@@ -644,7 +644,8 @@ return [
             'demo' => \VuFind\Content\TOC\Demo::class,
             'obalkyknih' => \VuFind\Content\TOC\ObalkyKnih::class,
             'syndetics' => \VuFind\Content\TOC\Syndetics::class,
-            'syndeticsplus' => 'syndetics',
+            // legacy:
+            'syndeticsplus' => \VuFind\Content\TOC\Syndetics::class,
         ],
         'factories' => [
             \VuFind\Content\TOC\ObalkyKnih::class => \VuFind\Content\ObalkyKnihContentFactory::class,
