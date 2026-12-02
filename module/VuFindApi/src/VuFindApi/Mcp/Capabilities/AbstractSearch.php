@@ -30,10 +30,10 @@
 namespace VuFindApi\Mcp\Capabilities;
 
 use Exception;
-use Mcp\Exception\InvalidArgumentException;
-use Mcp\Exception\ResourceNotFoundException;
-use Mcp\Exception\ResourceReadException;
-use Mcp\Exception\ToolCallException;
+use Mcp\Server\Exception\InvalidArgumentException;
+use Mcp\Server\Exception\ResourceNotFoundException;
+use Mcp\Server\Exception\ResourceReadException;
+use Mcp\Server\Exception\ToolCallException;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Exception\RecordMissing;
 use VuFind\Http\RouteHelper;

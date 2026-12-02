@@ -32,7 +32,8 @@ namespace VuFindTest\Mcp;
 use Generator;
 use Laminas\Diactoros\ServerRequest;
 use Laminas\Diactoros\Stream;
-use Mcp\Server;
+use Mcp\Server\Server;
+use Mcp\Server\Session\InMemorySessionStore;
 use Mcp\Server\Transport\StreamableHttpTransport;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -93,16 +94,16 @@ class ServerProviderTest extends TestCase
             new NullLogger(),
             $this->createMock(CacheManager::class),
         );
-        $this->assertNotInstanceOf(\Mcp\Server::class, $provider->getServer());
+        $this->assertNotInstanceOf(\Mcp\Server\Server::class, $provider->getServer());
     }
 
     /**
      * Test that buildContainer() returns a container from which the MCP SDK can auto-wire an
      * actual capability class's constructor -- not just look up the allowed services
      * individually. This is how tool/resource execution builds each capability instance
-     * (Mcp\Capability\Registry\ReferenceHandler::getClassInstance()), and previously threw an
-     * ArgumentCountError because the container's has() did not recognize capability classes as
-     * buildable, only the allowed services themselves.
+     * (Mcp\Server\Capability\Registry\ReferenceHandler::getClassInstance()), and previously
+     * threw an ArgumentCountError because the container's has() did not recognize capability
+     * classes as buildable, only the allowed services themselves.
      *
      * @return void
      */
@@ -244,7 +245,9 @@ class ServerProviderTest extends TestCase
             ],
         ];
         $provider = $this->getProviderWithoutConstructor($mcpConfig, []);
-        $builder = Server::builder()->setServerInfo(name: 'Test', version: '1.0');
+        $builder = Server::builder()
+            ->setServerInfo(name: 'Test', version: '1.0')
+            ->setSession(new InMemorySessionStore());
         $this->callMethod($provider, 'addResourceTemplates', [$builder]);
         $server = $builder->build();
 
@@ -332,7 +335,9 @@ class ServerProviderTest extends TestCase
             ],
         ];
         $provider = $this->getProviderWithoutConstructor($mcpConfig, []);
-        $builder = Server::builder()->setServerInfo(name: 'Test', version: '1.0');
+        $builder = Server::builder()
+            ->setServerInfo(name: 'Test', version: '1.0')
+            ->setSession(new InMemorySessionStore());
         $this->callMethod($provider, 'addTools', [$builder]);
         $server = $builder->build();
 
@@ -444,7 +449,9 @@ class ServerProviderTest extends TestCase
     public function testAddAutoDiscoveryRegistersNoToolsWhenNotConfigured(): void
     {
         $provider = $this->getProviderWithoutConstructor([], []);
-        $builder = Server::builder()->setServerInfo(name: 'Test', version: '1.0');
+        $builder = Server::builder()
+            ->setServerInfo(name: 'Test', version: '1.0')
+            ->setSession(new InMemorySessionStore());
         $this->callMethod($provider, 'addAutoDiscovery', [$builder]);
         $server = $builder->build();
 
@@ -471,7 +478,9 @@ class ServerProviderTest extends TestCase
             ],
         ];
         $provider = $this->getProviderWithoutConstructor($mcpConfig, []);
-        $builder = Server::builder()->setServerInfo(name: 'Test', version: '1.0');
+        $builder = Server::builder()
+            ->setServerInfo(name: 'Test', version: '1.0')
+            ->setSession(new InMemorySessionStore());
         $this->callMethod($provider, 'addAutoDiscovery', [$builder]);
         $server = $builder->build();
 

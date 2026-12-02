@@ -31,10 +31,10 @@ namespace VuFindTest\Mcp\Capabilities;
 
 use Exception;
 use Generator;
-use Mcp\Exception\InvalidArgumentException;
-use Mcp\Exception\ResourceNotFoundException;
-use Mcp\Exception\ResourceReadException;
-use Mcp\Exception\ToolCallException;
+use Mcp\Server\Exception\InvalidArgumentException;
+use Mcp\Server\Exception\ResourceNotFoundException;
+use Mcp\Server\Exception\ResourceReadException;
+use Mcp\Server\Exception\ToolCallException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use VuFind\Config\ConfigManagerInterface;

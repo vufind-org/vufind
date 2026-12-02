@@ -29,8 +29,8 @@
 
 namespace VuFindApi\Action\Mcp;
 
-use Mcp\Exception\ServiceNotFoundException;
-use Mcp\Server;
+use Mcp\Server\Exception\ServiceNotFoundException;
+use Mcp\Server\Server;
 use Mcp\Server\Transport\StreamableHttpTransport;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;

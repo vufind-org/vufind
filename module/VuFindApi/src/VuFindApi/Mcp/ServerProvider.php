@@ -29,7 +29,7 @@
 
 namespace VuFindApi\Mcp;
 
-use Mcp\Server;
+use Mcp\Server\Server;
 use Mcp\Server\Builder;
 use Mcp\Server\Session\FileSessionStore;
 use Psr\Container\ContainerInterface;

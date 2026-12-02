@@ -31,7 +31,7 @@
 
 namespace VuFindApi\Mcp\Capabilities\AutoDiscovery;
 
-use Mcp\Capability\Attribute\McpTool;
+use Mcp\Server\Capability\Attribute\McpTool;
 
 /**
  * Example capabilities provider for Model Context Protocol (MCP).

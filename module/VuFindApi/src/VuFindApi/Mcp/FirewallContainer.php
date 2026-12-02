@@ -29,8 +29,8 @@
 
 namespace VuFindApi\Mcp;
 
-use Mcp\Exception\ContainerException;
-use Mcp\Exception\ServiceNotFoundException;
+use Mcp\Server\Exception\ContainerException;
+use Mcp\Server\Exception\ServiceNotFoundException;
 use Psr\Container\ContainerInterface;
 use ReflectionClass;
 use ReflectionNamedType;

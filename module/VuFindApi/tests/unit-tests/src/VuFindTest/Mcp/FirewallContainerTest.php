@@ -30,8 +30,8 @@
 namespace VuFindTest\Mcp;
 
 use Generator;
-use Mcp\Exception\ContainerException;
-use Mcp\Exception\ServiceNotFoundException;
+use Mcp\Server\Exception\ContainerException;
+use Mcp\Server\Exception\ServiceNotFoundException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
