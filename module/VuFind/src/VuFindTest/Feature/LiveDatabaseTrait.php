@@ -112,7 +112,7 @@ trait LiveDatabaseTrait
         );
         $container->set(
             \VuFind\Db\Service\PluginManager::class,
-            new \VuFind\Db\Service\PluginManager($container, $pluginManagerConfig['db_service'])
+            new ServiceManager($container, $pluginManagerConfig['db_service'])
         );
         $entityManagerFactory = new \VuFind\Db\EntityManagerFactory();
         $container->set(
