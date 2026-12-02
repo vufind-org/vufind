@@ -41,62 +41,6 @@ namespace VuFind\Search\Params;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected array $aliases = [
-        'blender' => \VuFind\Search\Blender\Params::class,
-        'blender2' => \VuFind\Search\Blender2\Params::class,
-        'browzine' => \VuFind\Search\BrowZine\Params::class,
-        'combined' => \VuFind\Search\Combined\Params::class,
-        'eds' => \VuFind\Search\EDS\Params::class,
-        'eit' => \VuFind\Search\EIT\Params::class,
-        'epf' => \VuFind\Search\EPF\Params::class,
-        'emptyset' => \VuFind\Search\EmptySet\Params::class,
-        'favorites' => \VuFind\Search\Favorites\Params::class,
-        'libguides' => \VuFind\Search\LibGuides\Params::class,
-        'libguidesaz' => \VuFind\Search\LibGuidesAZ\Params::class,
-        'mixedlist' => \VuFind\Search\MixedList\Params::class,
-        'pazpar2' => \VuFind\Search\Pazpar2\Params::class,
-        'primo' => \VuFind\Search\Primo\Params::class,
-        'proquestfsg' => \VuFind\Search\ProQuestFSG\Params::class,
-        'search2' => \VuFind\Search\Search2\Params::class,
-        'solr' => \VuFind\Search\Solr\Params::class,
-        'solrauth' => \VuFind\Search\SolrAuth\Params::class,
-        'solrauthor' => \VuFind\Search\SolrAuthor\Params::class,
-        'solrauthorfacets' => \VuFind\Search\SolrAuthorFacets\Params::class,
-        'solrcollection' => \VuFind\Search\SolrCollection\Params::class,
-        'solrreserves' => \VuFind\Search\SolrReserves\Params::class,
-        'solrweb' => \VuFind\Search\SolrWeb\Params::class,
-        'summon' => \VuFind\Search\Summon\Params::class,
-        'tags' => \VuFind\Search\Tags\Params::class,
-        'worldcat' => \VuFind\Search\WorldCat\Params::class,
-        'worldcat2' => \VuFind\Search\WorldCat2\Params::class,
-    ];
-
-    /**
-     * Constructor.
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param mixed $configOrContainerInstance Configuration or container instance
-     * @param array $v3config                  If $configOrContainerInstance is a
-     * container, this value will be passed to the parent constructor.
-     */
-    public function __construct(
-        $configOrContainerInstance = null,
-        array $v3config = []
-    ) {
-        // These objects are not meant to be shared -- every time we retrieve one,
-        // we are building a brand new object.
-        $this->sharedByDefault = false;
-
-        parent::__construct($configOrContainerInstance, $v3config);
-        $this->addAbstractFactory(PluginFactory::class);
-    }
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

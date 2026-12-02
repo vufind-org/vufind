@@ -608,7 +608,23 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
      */
     protected function getMockPluginManager(): PluginManager
     {
-        $pm = new PluginManager(new \VuFindTest\Container\MockContainer($this));
+        $pm = new PluginManager(
+            new \VuFindTest\Container\MockContainer($this),
+            [
+                'abstract_factories' => [
+                    \VuFind\Auth\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+                'aliases' => [
+                    'ChoiceAuth' => \VuFind\Auth\ChoiceAuth::class,
+                    'Database' => \VuFind\Auth\Database::class,
+                    'MultiILS' => \VuFind\Auth\MultiILS::class,
+                    'Shibboleth' => \VuFind\Auth\Shibboleth::class,
+                ],
+            ]
+        );
         $mockChoice = $this->createMock(\VuFind\Auth\ChoiceAuth::class);
         $mockChoice
             ->method('getSelectableAuthOptions')->willReturn(['Database', 'Shibboleth']);

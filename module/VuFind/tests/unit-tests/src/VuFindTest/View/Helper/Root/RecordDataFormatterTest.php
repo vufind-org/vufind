@@ -122,7 +122,17 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
         $memory = $this->createMock(\VuFind\Search\Memory::class);
         $memory->method('getLastSearchId')->willReturn(-123);
 
-        $pluginManager = new \VuFind\Search\Options\PluginManager($container);
+        $pluginManager = new \VuFind\Search\Options\PluginManager(
+            $container,
+            [
+                'abstract_factories' => [
+                    \VuFind\Search\Options\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+            ]
+        );
         $searchOptions = new \VuFind\View\Helper\Root\SearchOptions($pluginManager);
         $recordLinker = new \VuFind\View\Helper\Root\RecordLinker(
             $this->getMockRecordRouter(),

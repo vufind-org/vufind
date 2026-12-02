@@ -29,8 +29,6 @@
 
 namespace VuFind\Db\Entity;
 
-use VuFind\ServiceManager\AbstractPluginFactory;
-
 /**
  * Database entity plugin manager.
  *
@@ -42,65 +40,6 @@ use VuFind\ServiceManager\AbstractPluginFactory;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected array $aliases = [
-        AccessTokenEntityInterface::class => AccessToken::class,
-        ApiKeyEntityInterface::class => ApiKey::class,
-        AuthHashEntityInterface::class => AuthHash::class,
-        ChangeTrackerEntityInterface::class => ChangeTracker::class,
-        CommentsEntityInterface::class => Comments::class,
-        AuditEventEntityInterface::class => AuditEvent::class,
-        ExternalSessionEntityInterface::class => ExternalSession::class,
-        FeedbackEntityInterface::class => Feedback::class,
-        LoginTokenEntityInterface::class => LoginToken::class,
-        NoticeEntityInterface::class => Notice::class,
-        NoticeTranslationEntityInterface::class => NoticeTranslation::class,
-        OaiResumptionEntityInterface::class => OaiResumption::class,
-        PaymentEntityInterface::class => Payment::class,
-        PaymentFeeEntityInterface::class => PaymentFee::class,
-        RatingsEntityInterface::class => Ratings::class,
-        RecordEntityInterface::class => Record::class,
-        ResourceEntityInterface::class => Resource::class,
-        ResourceTagsEntityInterface::class => ResourceTags::class,
-        SearchEntityInterface::class => Search::class,
-        SessionEntityInterface::class => Session::class,
-        ShortlinksEntityInterface::class => Shortlinks::class,
-        TagsEntityInterface::class => Tags::class,
-        UserEntityInterface::class => User::class,
-        UserCardEntityInterface::class => UserCard::class,
-        UserListEntityInterface::class => UserList::class,
-        UserResourceEntityInterface::class => UserResource::class,
-    ];
-
-    /**
-     * We do not want to create shared instances of database entities; build a new
-     * one every time!
-     *
-     * @var bool
-     */
-    protected bool $sharedByDefault = false;
-
-    /**
-     * Constructor.
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param mixed $configOrContainerInstance Configuration or container instance
-     * @param array $v3config                  If $configOrContainerInstance is a
-     * container, this value will be passed to the parent constructor.
-     */
-    public function __construct(
-        $configOrContainerInstance = null,
-        array $v3config = []
-    ) {
-        parent::__construct($configOrContainerInstance, $v3config);
-        $this->addAbstractFactory(AbstractPluginFactory::class);
-    }
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

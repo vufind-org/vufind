@@ -41,48 +41,6 @@ namespace VuFind\Search;
 class BackendRegistry extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected array $aliases = [
-        // Allow Solr core names to be used as aliases for services:
-        'authority' => 'SolrAuth',
-        'biblio' => 'Solr',
-        'reserves' => 'SolrReserves',
-        // Legacy:
-        'VuFind' => 'Solr',
-        'WorldCat' => 'WorldCat2',
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected array $factories = [
-        'Blender' => Factory\BlenderBackendFactory::class,
-        'Blender2' => Factory\Blender2BackendFactory::class,
-        'BrowZine' => Factory\BrowZineBackendFactory::class,
-        'EDS' => Factory\EdsBackendFactory::class,
-        'EIT' => Factory\EITBackendFactory::class,
-        'EPF' => Factory\EPFBackendFactory::class,
-        'LibGuides' => Factory\LibGuidesBackendFactory::class,
-        'LibGuidesAZ' => Factory\LibGuidesAZBackendFactory::class,
-        'Pazpar2' => Factory\Pazpar2BackendFactory::class,
-        'Primo' => Factory\PrimoBackendFactory::class,
-        'ProQuestFSG' => Factory\ProQuestFSGBackendFactory::class,
-        'Search2' => Factory\Search2BackendFactory::class,
-        'Search2Collection' => Factory\Search2BackendFactory::class,
-        'Solr' => Factory\SolrDefaultBackendFactory::class,
-        'SolrAuth' => Factory\SolrAuthBackendFactory::class,
-        'SolrReserves' => Factory\SolrReservesBackendFactory::class,
-        'SolrWeb' => Factory\SolrWebBackendFactory::class,
-        'Summon' => Factory\SummonBackendFactory::class,
-        'WorldCat2' => Factory\WorldCat2BackendFactory::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

@@ -41,19 +41,6 @@ namespace VuFind\Content;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected array $factories = [
-        'authornotes' => Factory::class,
-        'excerpts' => Factory::class,
-        'reviews' => Factory::class,
-        'summaries' => Factory::class,
-        'toc' => Factory::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *
