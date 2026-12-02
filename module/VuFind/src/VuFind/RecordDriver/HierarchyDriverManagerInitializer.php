@@ -55,10 +55,12 @@ class HierarchyDriverManagerInitializer implements InitializerInterface
      */
     public function __invoke(ContainerInterface $container, $instance)
     {
-        if (is_callable([$instance, 'getHierarchyType']) && is_callable([$instance, 'setHierarchyDriverManager'])) {
-            if ($container->has(\VuFind\Hierarchy\Driver\PluginManager::class)) {
-                $instance->setHierarchyDriverManager($container->get(\VuFind\Hierarchy\Driver\PluginManager::class));
-            }
+        if (
+            is_callable([$instance, 'getHierarchyType'])
+            && is_callable([$instance, 'setHierarchyDriverManager'])
+            && $container->has(\VuFind\Hierarchy\Driver\PluginManager::class)
+        ) {
+            $instance->setHierarchyDriverManager($container->get(\VuFind\Hierarchy\Driver\PluginManager::class));
         }
         return $instance;
     }
