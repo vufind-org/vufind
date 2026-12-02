@@ -610,9 +610,6 @@ return [
             'summon' => \VuFind\Content\Covers\Summon::class,
             'syndetics' => \VuFind\Content\Covers\Syndetics::class,
         ],
-        'factories' => [
-            \VuFind\Content\Covers\ObalkyKnih::class => \VuFind\Content\ObalkyKnihContentFactory::class,
-        ],
     ],
 
     // Configuration for VuFind\Content\Excerpts\PluginManager
@@ -684,9 +681,6 @@ return [
             'syndetics' => \VuFind\Content\TOC\Syndetics::class,
             // legacy:
             'syndeticsplus' => \VuFind\Content\TOC\Syndetics::class,
-        ],
-        'factories' => [
-            \VuFind\Content\TOC\ObalkyKnih::class => \VuFind\Content\ObalkyKnihContentFactory::class,
         ],
     ],
 
