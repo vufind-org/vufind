@@ -53,6 +53,7 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
         'description' => Description::class,
         'excerpt' => Excerpt::class,
         'formats' => Formats::class,
+        'gviinterlibraryloan' => GVIInterlibraryLoan::class,
         'hierarchytree' => HierarchyTree::class,
         'holdingsils' => HoldingsILS::class,
         'holdingsworldcat2' => HoldingsWorldCat2::class,

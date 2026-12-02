@@ -520,6 +520,29 @@ $config = [
                 'backendId' => 'EPF',
             ],
 
+            // GVI:
+            'vufind_gvi_record' => [
+                'actionIds' => [
+                    'gvirecord',
+                    [
+                        'type' => 'prefix',
+                        'prefix' => 'gvirecord/',
+                    ],
+                ],
+                'backendId' => 'GVI',
+                'fallbackDefaultTab' => 'Description',
+            ],
+            'vufind_gvi_search' => [
+                'actionIds' => [
+                    'gvi/advanced',
+                    'gvi/facetlist',
+                    'gvi/home',
+                    'gvi/results',
+                    'gvi/versions',
+                ],
+                'backendId' => 'GVI',
+            ],
+
             // LibGuides:
             'vufind_libguides_search' => [
                 'actionIds' => [
@@ -886,6 +909,7 @@ $recordRoutes = [
     'edsrecord' => 'EdsRecord',
     'eitrecord' => 'EITRecord',
     'epfrecord' => 'EPFRecord',
+    'gvirecord' => 'GVIRecord',
     'missingrecord' => 'MissingRecord',
     'primorecord' => 'PrimoRecord',
     'proquestfsgrecord' => 'ProQuestFSGRecord',
@@ -1028,6 +1052,11 @@ $staticRoutes = [
     'Fines/List',
     'Fines/Pay',
     'Fines/Receipt',
+    'GVI/Advanced',
+    'GVI/FacetList',
+    'GVI/Home',
+    'GVI/Results',
+    'GVI/Versions',
     'Help/Home',
     'Holds/Edit',
     'Holds/List',

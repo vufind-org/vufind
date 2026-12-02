@@ -173,6 +173,26 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 
         'externalauth/ezproxylogin' => ExternalAuth\EzproxyLoginAction::class,
 
+        'gvi/advanced' => Search\AdvancedAction::class,
+        'gvi/facetlist' => Search\FacetListAction::class,
+        'gvi/home' => Search\HomeAction::class,
+        'gvi/results' => Search\ResultsAction::class,
+        'gvi/versions' => Search\VersionsAction::class,
+
+        'gvirecord/addtag' => Record\AddTagAction::class,
+        'gvirecord/deletetag' => Record\DeleteTagAction::class,
+        'gvirecord/ajaxtab' => Record\AjaxTabAction::class,
+        'gvirecord/cite' => Record\CiteAction::class,
+        'gvirecord/email' => Record\EmailAction::class,
+        'gvirecord/explain' => Record\ExplainAction::class,
+        'gvirecord/export' => Record\ExportAction::class,
+        'gvirecord/home' => Record\HomeAction::class,
+        'gvirecord/permalink' => Record\PermalinkAction::class,
+        'gvirecord/rating' => Record\RatingAction::class,
+        'gvirecord/rdf' => Record\RdfAction::class,
+        'gvirecord/save' => Record\SaveAction::class,
+        'gvirecord/sms' => Record\SmsAction::class,
+
         'hierarchy/getrecord' => Hierarchy\GetRecordAction::class,
         'hierarchy/gettree' => Hierarchy\GetTreeAction::class,
         'hierarchy/searchtree' => Hierarchy\SearchTreeAction::class,
