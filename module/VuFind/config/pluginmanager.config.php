@@ -1114,7 +1114,7 @@ return [
             'redi' => \VuFind\Resolver\Driver\Redi::class,
             'threesixtylink' => \VuFind\Resolver\Driver\Threesixtylink::class,
             'generic' => \VuFind\Resolver\Driver\Generic::class,
-            'other' => 'generic',
+            'other' => \VuFind\Resolver\Driver\Generic::class,
         ],
         'factories' => [
             \VuFind\Resolver\Driver\Threesixtylink::class => \VuFind\Resolver\Driver\DriverWithHttpClientFactory::class,
