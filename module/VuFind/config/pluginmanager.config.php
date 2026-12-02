@@ -615,7 +615,8 @@ return [
             'demo' => \VuFind\Content\Reviews\Demo::class,
             'guardian' => \VuFind\Content\Reviews\Guardian::class,
             'syndetics' => \VuFind\Content\Reviews\Syndetics::class,
-            'syndeticsplus' => 'syndetics',
+            // legacy:
+            'syndeticsplus' => \VuFind\Content\Reviews\Syndetics::class,
         ],
     ],
     'content_summaries' => [
