@@ -49,13 +49,6 @@ use function strlen;
 class GuzzleService implements HttpServiceInterface
 {
     /**
-     * VuFind configuration.
-     *
-     * @var array
-     */
-    protected $config;
-
-    /**
      * Regular expression matching a request to localhost or hosts
      * that are not proxied.
      *
@@ -84,9 +77,8 @@ class GuzzleService implements HttpServiceInterface
      */
     public function __construct(
         #[Autowire(config: 'config')]
-        array $config
+        protected array $config
     ) {
-        $this->config = $config;
         if (isset($config['Proxy']['localAddressesRegEx'])) {
             $this->localAddressesRegEx = $config['Proxy']['localAddressesRegEx'];
         }
