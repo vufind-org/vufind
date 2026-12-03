@@ -59,7 +59,6 @@ class GoogleAnalytics
      */
     public function __construct(
         protected ?string $key,
-        #[Autowire(container: 'ViewHelperManager')]
         protected AssetManager $assetManager,
         array $options = []
     ) {
