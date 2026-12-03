@@ -74,9 +74,9 @@ class CspHeaderGenerator implements
      */
     public function __construct(
         #[Autowire(config: 'contentsecuritypolicy')]
-        protected array $config, 
-        NonceGenerator $nonceGenerator)
-    {
+        protected array $config,
+        NonceGenerator $nonceGenerator
+    ) {
         $this->nonce = $nonceGenerator->getNonce();
     }
 
