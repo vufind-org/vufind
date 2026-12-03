@@ -205,8 +205,7 @@ class CachingDownloader implements GuzzleServiceAwareInterface
     }
 
     /**
-     * Validate the decoded body of the response.
-     * Throw HttpDownloadException if something is wrong.
+     * Validate the decoded body of the response. Throw HttpDownloadException if something is wrong.
      *
      * This has been modularized to allow easy overriding depending on the behaviour of certain APIs.
      * An example would be a API that returns status code 200 OK, but uses additional error codes
