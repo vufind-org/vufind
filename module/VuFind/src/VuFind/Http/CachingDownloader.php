@@ -128,11 +128,12 @@ class CachingDownloader implements GuzzleServiceAwareInterface
     /**
      * Download a resource using the cache in the background.
      *
-     * @param string    $url            URL
-     * @param array     $params         Request parameters (query string)
+     * @param string                                      $url            URL
+     * @param array                                       $params         Request parameters (query string)
      * (either an associative key=>value array, or a regular array of preformatted key=value strings)
-     * @param array     $headers        Additional request headers (e.g. User-Agent)
-     * @param ?callable $decodeCallback Callback for decoding
+     * @param array                                       $headers        Additional request headers (e.g. User-Agent)
+     * @param ?callable(ResponseInterface, string): mixed $decodeCallback Callback for decoding
+     * (first parameter equals the response, second parameter the URL for error messages)
      *
      * @return mixed
      */
