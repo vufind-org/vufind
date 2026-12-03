@@ -41,7 +41,6 @@ use VuFind\Http\GuzzleServiceAwareTrait;
 use VuFindHttp\HttpServiceAwareInterface;
 
 use function in_array;
-use function intval;
 use function is_string;
 
 /**
@@ -98,7 +97,7 @@ abstract class AbstractAPI extends AbstractBase implements
      */
     protected function getPool(): GuzzleLivePool
     {
-        $concurrency = intval($this->config['Catalog']['concurrency'] ?? null);
+        $concurrency = (int)($this->config['Catalog']['concurrency'] ?? 1);
         return $this->pool ??= new GuzzleLivePool($this->getClient(), $concurrency);
     }
 
