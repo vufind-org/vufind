@@ -53,7 +53,7 @@ class PluginManagerTest extends \PHPUnit\Framework\TestCase
     public function testSharedByDefault(): void
     {
         $pm = $this->getServiceManager()->get(PluginManager::class);
-        $this->assertFalse($this->getProperty($pm, 'sharedByDefault'));
+        $this->assertFalse($this->getProperty($this->findClosestProperty($pm, 'plugins'), 'sharedByDefault'));
     }
 
     /**

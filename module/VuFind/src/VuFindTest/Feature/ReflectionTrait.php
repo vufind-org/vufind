@@ -29,6 +29,10 @@
 
 namespace VuFindTest\Feature;
 
+use ReflectionClass;
+
+use function is_object;
+
 /**
  * Reflection helper methods for unit tests.
  *
@@ -75,6 +79,36 @@ trait ReflectionTrait
     {
         $reflectionProperty = new \ReflectionProperty($object, $property);
         return $reflectionProperty->getValue($object);
+    }
+
+    /**
+     * Return protected or private property in the given class or any ancestor class.
+     *
+     * Uses PHP's reflection API in order to modify property accessibility.
+     *
+     * Private properties are not inherited, so this method can be used to find a private property declared in the given
+     * class or any of the ancestor classes.
+     *
+     * @param object|string $object   Object or class name
+     * @param string        $property Property name
+     *
+     * @throws \ReflectionException Property does not exist
+     *
+     * @return mixed
+     */
+    protected function findClosestProperty(object|string $object, string $property): mixed
+    {
+        $reflectionClass = new ReflectionClass($object);
+        while ($reflectionClass) {
+            foreach ($reflectionClass->getProperties() as $current) {
+                if ($current->getName() === $property) {
+                    return $current->getValue(is_object($object) ? $object : null);
+                }
+            }
+            $reflectionClass = $reflectionClass->getParentClass();
+        }
+        $className = is_object($object) ? $object::class : $object;
+        throw new \ReflectionException("Property $className::$property does not exist");
     }
 
     /**
