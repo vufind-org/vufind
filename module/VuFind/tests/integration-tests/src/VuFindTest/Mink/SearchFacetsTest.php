@@ -1568,9 +1568,9 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Data provider for testRangeFacets.
+     * Data provider for testRangeFacetsWithStats.
      *
-     * @return array
+     * @return \Iterator
      */
     public static function rangeFacetsWithStatsTestProvider(): \Iterator
     {
@@ -1615,10 +1615,12 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
         $page = $this->performSearch('test');
 
         $this->assertEquals(
-            $setAllowedRange ? '2000' : '1992', $this->findCssAndGetValue($page, '.date-from input')
+            $setAllowedRange ? '2000' : '1992',
+            $this->findCssAndGetValue($page, '.date-from input')
         );
         $this->assertEquals(
-            $setAllowedRange ? '2005' : '2016', $this->findCssAndGetValue($page, '.date-to input')
+            $setAllowedRange ? '2005' : '2016',
+            $this->findCssAndGetValue($page, '.date-to input')
         );
     }
 
