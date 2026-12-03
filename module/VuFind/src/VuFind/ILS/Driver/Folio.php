@@ -571,7 +571,7 @@ class Folio extends AbstractAPI implements
             ];
         };
         $idChunks = array_chunk($idsToLookFor, static::QUERY_BY_IDS_BATCH_SIZE);
-        if (count($idChunks) == 0) {
+        if (count($idChunks) === 0) {
             $gen = function () use ($cachedItems) {
                 yield from $cachedItems;
             };
@@ -607,7 +607,7 @@ class Folio extends AbstractAPI implements
                     }
                     yield $item;
                 }
-                if (count($idChunks) == 0) {
+                if (count($idChunks) === 0) {
                     break;
                 }
                 $pagedResults = $this->getPagedResults(
