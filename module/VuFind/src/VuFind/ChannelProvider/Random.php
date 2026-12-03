@@ -34,6 +34,7 @@ use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Params;
 use VuFind\Search\Base\Results;
 use VuFindSearch\Command\RandomCommand;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 
@@ -59,33 +60,17 @@ class Random extends AbstractChannelProvider implements TranslatorAwareInterface
     protected $mode;
 
     /**
-     * Search service.
-     *
-     * @var \VuFindSearch\Service
-     */
-    protected $searchService;
-
-    /**
-     * Params manager.
-     *
-     * @var \VuFind\Search\Params\PluginManager
-     */
-    protected $paramManager;
-
-    /**
      * Constructor.
      *
-     * @param \VuFindSearch\Service               $search       Search service
-     * @param \VuFind\Search\Params\PluginManager $paramManager Params manager
-     * @param array                               $options      Settings (optional)
+     * @param \VuFindSearch\Service               $searchService Search service
+     * @param \VuFind\Search\Params\PluginManager $paramManager  Params manager
+     * @param array                               $options       Settings (optional)
      */
     public function __construct(
-        \VuFindSearch\Service $search,
-        \VuFind\Search\Params\PluginManager $paramManager,
+        protected \VuFindSearch\Service $searchService,
+        protected \VuFind\Search\Params\PluginManager $paramManager,
         array $options = []
     ) {
-        $this->searchService = $search;
-        $this->paramManager = $paramManager;
         $this->setOptions($options);
     }
 

@@ -37,6 +37,7 @@ use VuFindSearch\Command\AlphabeticBrowseCommand;
 use VuFindSearch\Command\RetrieveBatchCommand;
 use VuFindSearch\Command\RetrieveCommand;
 use VuFindSearch\ParamBag;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 use function is_object;
@@ -97,6 +98,7 @@ class AlphaBrowse extends AbstractChannelProvider implements TranslatorAwareInte
      * @param RouteHelper           $routeHelper   Route helper
      * @param array                 $options       Settings (optional)
      */
+    #[Autowire]
     public function __construct(
         protected \VuFindSearch\Service $searchService,
         protected RouteHelper $routeHelper,
