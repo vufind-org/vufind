@@ -93,26 +93,30 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
      */
     public static function loginTestProvider(): \Iterator
     {
-        yield 'defaults' => [];
+        yield 'default behavior' => [];
         yield 'send to account' => [true];
+        yield 'do not send to account' => [false];
     }
 
     /**
      * Test login.
      *
-     * @param bool $sendUserToAccount Send user to account after login
+     * @param ?bool $sendUserToAccount Send user to account after login (null for default behavior)
      *
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testCreateAccount')]
     #[\PHPUnit\Framework\Attributes\DataProvider('loginTestProvider')]
-    public function testLogin(bool $sendUserToAccount = false): void
+    public function testLogin(?bool $sendUserToAccount = null): void
     {
-        if ($sendUserToAccount) {
+        // If $sendUserToAccount is null, we won't change any configurations, but since the default
+        // expected behavior is "do not send," subsequent checks will work equivalently whether the
+        // variable is set to false or null.
+        if ($sendUserToAccount !== null) {
             $this->changeConfigs(
                 [
                     'config' => [
-                        'Site' => ['logInToAccount' => true],
+                        'Site' => ['logInToAccount' => $sendUserToAccount],
                     ],
                 ]
             );
@@ -151,7 +155,7 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @return void
      */
-    #[\PHPUnit\Framework\Attributes\Depends('testLogin')]
+    #[\PHPUnit\Framework\Attributes\Depends('testCreateAccount')]
     public function testChangePassword(): void
     {
         // Go to profile page:
