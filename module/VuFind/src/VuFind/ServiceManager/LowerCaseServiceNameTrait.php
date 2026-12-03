@@ -45,13 +45,13 @@ trait LowerCaseServiceNameTrait
     /**
      * Retrieve a plugin.
      *
-     * @param string $name Name of plugin
+     * @param string $id Name of plugin
      *
      * @return mixed
      */
-    public function get(string $name): mixed
+    public function get(string $id): mixed
     {
-        return parent::get($this->getNormalizedServiceName($name));
+        return parent::get($this->getNormalizedServiceName($id));
     }
 
     /**
