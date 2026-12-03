@@ -1205,7 +1205,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         // and using it in another session will not see values of a previous search.
         $tempSearchId = Uuid::uuid4()->toString();
         // Before adding a new temporary search id, truncate the array if it is too large
-        if (count($tempSearchIds) > self::MAX_TEMP_SEARCH_IDS) {
+        if (count($tempSearchIds) >= self::MAX_TEMP_SEARCH_IDS) {
             array_splice($tempSearchIds, 0, (int)(count($tempSearchIds) / 2));
         }
         // If the search id is not given, the value will be changed when it is created.
