@@ -34,8 +34,8 @@ use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Params;
 use VuFind\Search\Base\Results;
 use VuFind\Search\NewItemsHelper;
-use VuFindSearch\Command\SearchCommand;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFindSearch\Command\SearchCommand;
 
 use function count;
 

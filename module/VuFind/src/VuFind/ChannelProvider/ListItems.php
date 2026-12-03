@@ -34,8 +34,8 @@ use VuFind\Db\Service\UserListServiceInterface;
 use VuFind\Http\RouteHelper;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Results;
-use VuFind\Tags\TagsService;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Tags\TagsService;
 
 use function count;
 
