@@ -31,6 +31,7 @@ namespace VuFind\Http;
 
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\ResponseInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function array_is_list;
 use function strlen;
@@ -81,8 +82,10 @@ class GuzzleService implements HttpServiceInterface
      *
      * @return void
      */
-    public function __construct(array $config)
-    {
+    public function __construct(
+        #[Autowire(config: 'config')]
+        array $config
+    ) {
         $this->config = $config;
         if (isset($config['Proxy']['localAddressesRegEx'])) {
             $this->localAddressesRegEx = $config['Proxy']['localAddressesRegEx'];
