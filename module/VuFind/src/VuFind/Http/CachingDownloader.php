@@ -165,7 +165,6 @@ class CachingDownloader implements GuzzleServiceAwareInterface
 
         $this->validateResponse($url, $response);
 
-        $body = null;
         if ($decodeCallback !== null) {
             $body = $decodeCallback($response, $url);
         } else {
@@ -192,7 +191,7 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      * @return void
      * @throws HttpDownloadException
      */
-    protected function validateResponse(string $url, ResponseInterface $response)
+    protected function validateResponse(string $url, ResponseInterface $response): void
     {
         if ($response->getStatusCode() !== 200) {
             throw new HttpDownloadException(
@@ -207,6 +206,7 @@ class CachingDownloader implements GuzzleServiceAwareInterface
 
     /**
      * Validate the decoded body of the response.
+     * Throw HttpDownloadException if something is wrong.
      *
      * This has been modularized to allow easy overriding depending on the behaviour of certain APIs.
      * An example would be a API that returns status code 200 OK, but uses additional error codes
@@ -218,9 +218,10 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      * (raw or decoded, if a decodeCallback was specified)
      *
      * @return void
+     * @throws HttpDownloadException
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
-    protected function validateResponseBody(string $url, ResponseInterface $response, $body)
+    protected function validateResponseBody(string $url, ResponseInterface $response, $body): void
     {
         // default: No specific body-related validation
     }
@@ -235,7 +236,7 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      * @param bool|null $associative Sent to json_decode
      * @param int       $flags       Sent to json_decode
      *
-     * @return \stdClass|array
+     * @return mixed
      */
     public function downloadJson(
         string $url,
@@ -244,7 +245,7 @@ class CachingDownloader implements GuzzleServiceAwareInterface
         ?bool $associative = null,
         int $flags = 0
     ) {
-        $decodeJson = function (ResponseInterface $response, string $url) use ($associative, $flags) {
+        $decodeJson = function (ResponseInterface $response, string $url) use ($associative, $flags): mixed {
             $body = $response->getBody()->getContents();
             $decodedJson = json_decode($body, $associative, flags: $flags);
             if ($decodedJson === null) {
