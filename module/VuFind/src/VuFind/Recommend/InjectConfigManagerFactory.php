@@ -60,7 +60,7 @@ class InjectConfigManagerFactory implements \Laminas\ServiceManager\Factory\Fact
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
      */
-    #[\PHPMD\Override]
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
