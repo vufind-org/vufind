@@ -41,47 +41,6 @@ namespace VuFind\Auth;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'almadatabase' => AlmaDatabase::class,
-        'choiceauth' => ChoiceAuth::class,
-        'database' => Database::class,
-        'email' => Email::class,
-        'facebook' => Facebook::class,
-        'ils' => ILS::class,
-        'ldap' => LDAP::class,
-        'multiauth' => MultiAuth::class,
-        'multiils' => MultiILS::class,
-        'openidconnect' => OpenIDConnect::class,
-        'shibboleth' => Shibboleth::class,
-        'simulatedsso' => SimulatedSSO::class,
-        'sip2' => SIP2::class,
-        // for legacy 1.x compatibility
-        'db' => Database::class,
-        'sip' => SIP2::class,
-    ];
-
-    /**
-     * Constructor.
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param mixed $configOrContainerInstance Configuration or container instance
-     * @param array $v3config                  If $configOrContainerInstance is a
-     * container, this value will be passed to the parent constructor.
-     */
-    public function __construct(
-        $configOrContainerInstance = null,
-        array $v3config = []
-    ) {
-        parent::__construct($configOrContainerInstance, $v3config);
-        $this->addAbstractFactory(PluginFactory::class);
-    }
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

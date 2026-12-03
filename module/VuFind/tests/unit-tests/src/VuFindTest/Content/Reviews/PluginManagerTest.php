@@ -43,15 +43,16 @@ use VuFind\Content\Reviews\PluginManager;
 class PluginManagerTest extends \PHPUnit\Framework\TestCase
 {
     use \VuFindTest\Feature\ReflectionTrait;
+    use \VuFindTest\Feature\ServiceManagerTrait;
 
     /**
-     * Test results.
+     * Test that the "shared by default" setting is correctly configured.
      *
      * @return void
      */
-    public function testShareByDefault()
+    public function testSharedByDefault(): void
     {
-        $pm = new PluginManager(new \VuFindTest\Container\MockContainer($this));
+        $pm = $this->getServiceManager()->get(PluginManager::class);
         $this->assertTrue($this->getProperty($pm, 'sharedByDefault'));
     }
 
