@@ -45,6 +45,7 @@ use VuFind\I18n\Translator\TranslatorAwareTrait;
 use VuFind\Mailer\Mailer;
 use VuFind\Service\CurrencyFormatter;
 use VuFind\View\Renderer\TemplateRendererInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 
@@ -100,7 +101,9 @@ class Receipt implements TranslatorAwareInterface
      * @param PaymentFeeServiceInterface $paymentFeeService Payment fee database service
      * @param string                     $cacheDir          Cache directory for temporary files
      */
+    #[Autowire]
     public function __construct(
+        #[Autowire(config: 'config')]
         protected array $config,
         protected DateConverter $dateConverter,
         protected LocaleSettings $localeSettings,
@@ -108,6 +111,7 @@ class Receipt implements TranslatorAwareInterface
         protected Mailer $mailer,
         protected TemplateRendererInterface $templateRenderer,
         protected PaymentFeeServiceInterface $paymentFeeService,
+        #[Autowire(config: 'object')]
         protected string $cacheDir
     ) {
     }
