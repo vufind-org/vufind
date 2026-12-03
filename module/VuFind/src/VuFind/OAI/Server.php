@@ -37,6 +37,7 @@ use VuFind\Db\Service\ChangeTrackerServiceInterface;
 use VuFind\Db\Service\OaiResumptionServiceInterface;
 use VuFind\Exception\RecordMissing as RecordMissingException;
 use VuFind\RecordDriver\AbstractBase as AbstractRecordDriver;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\SimpleXML;
 use VuFindApi\Formatter\RecordFormatter;
 
@@ -236,10 +237,13 @@ class Server
      * @param ChangeTrackerServiceInterface        $trackerService    ChangeTracker Service
      * @param OaiResumptionServiceInterface        $resumptionService Database service for resumption tokens
      */
+    #[Autowire]
     public function __construct(
         protected \VuFind\Search\Results\PluginManager $resultsManager,
         protected \VuFind\Record\Loader $recordLoader,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ChangeTrackerServiceInterface $trackerService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         OaiResumptionServiceInterface $resumptionService
     ) {
         $this->setResumptionService($resumptionService);
