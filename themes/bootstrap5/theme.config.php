@@ -143,6 +143,9 @@ return [
             'Collapse' => [
                 'template' => 'collapse',
             ],
+            'SidebarCollapse' => [
+                'template' => 'sidebar-collapse',
+            ],
             // Unicode symbol characters. Icons are defined as hex code points.
             'Unicode' => [
                 'template' => 'unicode',
@@ -188,6 +191,7 @@ return [
             'collapse' => 'Collapse:_', // uses the icons below
             'collapse-close' => 'FontAwesome:chevron-up',
             'collapse-open' => 'FontAwesome:chevron-down',
+            'config' => 'FontAwesome:file-text',
             'content-delete' => 'FontAwesome:trash',
             'content-disabled' => 'FontAwesome:eye-slash',
             'content-edit' => 'FontAwesome:edit',
@@ -279,6 +283,7 @@ return [
             'keyboard' => 'FontAwesome:keyboard fa-regular',
             'lightbox-close' => 'FontAwesome:times',
             'link' => 'FontAwesome:link',
+            'maintenance' => 'FontAwesome:wrench',
             'more' => 'FontAwesome:chevron-circle-right',
             'more-rtl' => 'FontAwesome:chevron-circle-left',
             'my-account' => 'FontAwesome:circle-user fa-regular',
@@ -314,6 +319,7 @@ return [
             'page-prev-rtl' => 'FontAwesome:angle-right',
             'password-hidden' => 'FontAwesome:eye-slash',
             'password-shown' => 'FontAwesome:eye',
+            'payment' => 'FontAwesome:credit-card',
             'place-hold' => 'FontAwesome:flag',
             'place-ill-request' => 'FontAwesome:right-left',
             'place-recall' => 'FontAwesome:flag',
@@ -338,9 +344,13 @@ return [
             'search-schedule-alert' => 'FontAwesome:exclamation-circle',
             'send-email' => 'FontAwesome:envelope',
             'send-sms' => 'FontAwesome:mobile-screen-button',
+            'sidebar-collapse' => 'SidebarCollapse:_', // uses the icons below
+            'sidebar-collapse-close' => 'FontAwesome:chevron-left',
+            'sidebar-collapse-open' => 'FontAwesome:chevron-right',
             'sign-in' => 'FontAwesome:right-to-bracket',
             'sign-out' => 'FontAwesome:right-from-bracket',
             'spinner' => 'FontAwesome:spinner:icon--spin',
+            'statistics' => 'FontAwesome:line-chart',
             'status-available' => 'FontAwesome:check',
             'status-pending' => 'FontAwesome:clock fa-regular',
             'status-ready' => 'FontAwesome:bell',
