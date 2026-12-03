@@ -94,7 +94,18 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
      *
      * @var array
      */
-    protected array $mappedFormats = [];
+    protected array $mappedFormats = [
+        'eBook'         => 'book',
+
+        'Blu-ray Disc'  => 'video.other',
+        'DVD'           => 'video.other',
+        'Video'         => 'video.other',
+        'VHS'           => 'video.other',
+        'Videodisc'     => 'video.other',
+
+        'Cassette'      => 'music.album',
+        'CD'            => 'music.album',
+    ];
 
     /**
      * Generate standardized data from available RecordDriver methods.
@@ -112,10 +123,11 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
         $formats = $driver->tryMethod('getFormats');
         if (!empty($formats)) {
             $mappedFormats = [];
+            $mappedFormatsLower = array_change_key_case($this->mappedFormats);
             foreach ($formats as $format) {
                 $formatLower = strtolower($format);
-                if (array_key_exists($this->mappedFormats, $formatLower)) {
-                    $formatLower = $this->mappedFormats[$formatLower];
+                if (array_key_exists($mappedFormatsLower, $formatLower)) {
+                    $formatLower = $mappedFormatsLower[$formatLower];
                 }
                 if (in_array($formatLower, $this->allowedFormats)) {
                     $mappedFormats[] = $formatLower;
