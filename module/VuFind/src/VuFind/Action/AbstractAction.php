@@ -234,7 +234,11 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
             return $preprocessResponse;
         }
 
-        return $this->action($request, $response);
+        try {
+            return $this->action($request, $response);
+        } catch (Throwable $exception) {
+            return $this->handleException($exception);
+        }
     }
 
     /**
