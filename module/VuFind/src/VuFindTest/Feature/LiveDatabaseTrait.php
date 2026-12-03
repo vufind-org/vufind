@@ -45,7 +45,6 @@ use VuFind\Db\Service\TagServiceInterface;
 use VuFind\Db\Service\UserListServiceInterface;
 use VuFind\Db\Service\UserService;
 use VuFind\DeveloperSettings\DeveloperSettingsService;
-use VuFind\DeveloperSettings\DeveloperSettingsServiceFactory;
 use VuFind\Favorites\FavoritesService;
 use VuFind\Record\ResourcePopulator;
 use VuFind\Session\SessionContainerRegistry;
@@ -173,11 +172,10 @@ trait LiveDatabaseTrait
             $apiKeyService = $dbServiceFactory($container, ApiKeyService::class);
             $container->set(ApiKeyServiceInterface::class, $apiKeyService);
 
-            $developerSettingsServiceFactory = new DeveloperSettingsServiceFactory();
-            $developerSettingsService = $developerSettingsServiceFactory($container, DeveloperSettingsService::class);
+            $factory = new \VuFind\ServiceManager\Factory\AutowiringFactory();
+            $developerSettingsService = $factory($container, DeveloperSettingsService::class);
             $container->set(DeveloperSettingsService::class, $developerSettingsService);
 
-            $factory = new \VuFind\ServiceManager\Factory\AutowiringFactory();
             $favoritesService = $factory($container, FavoritesService::class);
             $container->set(FavoritesService::class, $favoritesService);
             $this->liveDatabaseContainer = $container;
