@@ -94,11 +94,11 @@ abstract class Results
     protected ?array $results = null;
 
     /**
-     * Array of range facet stats.
+     * Array of field stats.
      *
      * @var array
      */
-    protected array $rangeFacetStats = [];
+    protected array $fieldStats = [];
 
     /**
      * Any errors reported by the search backend.
@@ -456,13 +456,13 @@ abstract class Results
     }
 
     /**
-     * Get range facet stats.
+     * Get field stats.
      *
      * @return array
      */
-    public function getRangeFacetStats()
+    public function getFieldStats(): array
     {
-        return $this->rangeFacetStats;
+        return $this->fieldStats;
     }
 
     /**

@@ -235,29 +235,29 @@ class RecordCollection extends AbstractRecordCollection
     }
 
     /**
-     * Get range facet stats.
+     * Get field stats.
      *
-     * Returns an associative array with the facet name as key. The
+     * Returns an associative array with the field name as key. The
      * value is an associative array of the minimal and maximal value
-     * of the facet.
+     * of the field.
      *
      * @return array
      */
-    public function getRangeFacetStats()
+    public function getFieldStats(): array
     {
-        $result = [];
+        $fieldStats = [];
         foreach (
             $this->response['stats']['stats_fields'] ?? [] as $field => $stats
         ) {
-            $result[$field] = [];
-            if (isset($stats['min'])) {
-                $result[$field]['min'] = $stats['min'];
+            $fieldStats[$field] = [];
+            if ($min = $stats['min'] ?? null) {
+                $fieldStats[$field]['min'] = $min;
             }
-            if (isset($stats['max'])) {
-                $result[$field]['max'] = $stats['max'];
+            if ($max = $stats['max'] ?? null) {
+                $fieldStats[$field]['max'] = $max;
             }
         }
-        return $result;
+        return $fieldStats;
     }
 
     /**

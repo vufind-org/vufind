@@ -174,11 +174,11 @@ class Params
     protected array $checkboxFacets = [];
 
     /**
-     * Range facet configuration
+     * Fields that the stats are acquired from.
      *
      * @var array
      */
-    protected $rangeFacets = [];
+    protected array $statsFields = [];
 
     /**
      * Whether to fetch result counts for checkbox facets.
@@ -1103,15 +1103,15 @@ class Params
     }
 
     /**
-     * Add a range facet which stats will be queried in the search.
+     * Add a field that the stats are acquired from.
      *
-     * @param string $facet Facet name
+     * @param string $field Field name
      *
      * @return void
      */
-    public function addRangeFacet($facet)
+    public function addStatsField(string $field): void
     {
-        $this->rangeFacets[] = $facet;
+        $this->statsFields[] = $field;
     }
 
     /**
@@ -1420,13 +1420,13 @@ class Params
     }
 
     /**
-     * Get the range facets that the minimal and maximal value shall be queried of.
+     * Get the fields that the stats are acquired from.
      *
      * @return array
      */
-    public function getRangeFacets()
+    public function getStatsFields(): array
     {
-        return $this->rangeFacets;
+        return $this->statsFields;
     }
 
     /**
