@@ -29,7 +29,6 @@
 
 namespace VuFind\View\Helper\Root;
 
-use VuFind\ServiceManager\Factory\Autowire;
 use VuFindTheme\View\Helper\AssetManager;
 
 /**

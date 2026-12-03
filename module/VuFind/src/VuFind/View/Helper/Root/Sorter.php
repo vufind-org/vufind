@@ -48,7 +48,7 @@ class Sorter implements \VuFind\I18n\HasSorterInterface
     use \VuFind\I18n\HasSorterTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param ?I18nSorter $sorter Optional sorter
      */
