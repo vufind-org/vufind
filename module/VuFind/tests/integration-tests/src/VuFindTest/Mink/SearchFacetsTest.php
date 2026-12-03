@@ -1574,20 +1574,23 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      */
     public static function rangeFacetsWithStatsTestProvider(): \Iterator
     {
-        yield 'facet publishDate with own stats' => ['publishDate'];
-        yield 'facet publishDateRange with stats from publishDate' => ['publishDateRange', 'publishDate'];
+        yield 'facet publishDate with own stats' => ['publishDate', null, false];
+        yield 'facet publishDateRange with stats from publishDate' => ['publishDateRange', 'publishDate', false];
+        yield 'facet publishDate with own stats and allowed range' => ['publishDate', null, true];
+        yield 'facet publishDateRange with stats from publishDate and allowed range' => ['publishDateRange', 'publishDate', true];
     }
 
     /**
      * Test range facets with stats.
      *
-     * @param string $rangeFacet Range facet
-     * @param ?string $statsField Stats field
+     * @param string  $rangeFacet Range facet
+     * @param ?string $statsField Stats field (default is range facet)
+     * @param bool $setAllowedRange If the slider should be restricted
      *
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('rangeFacetsWithStatsTestProvider')]
-    public function testRangeFacetsWithStats(string $rangeFacet, ?string $statsField = null): void
+    public function testRangeFacetsWithStats(string $rangeFacet, ?string $statsField, bool $setAllowedRange): void
     {
         $this->changeConfigs(
             [
@@ -1600,6 +1603,10 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
                         'dateRangeFieldType' => ['publishDateRange' => 'DateRangeField'],
                         'includeStats' => [$rangeFacet . ($statsField ? ':' . $statsField : '')],
                     ],
+                    'Facet_' . $rangeFacet => $setAllowedRange ? [
+                        'slider_min_value' => '2000',
+                        'slider_max_value' => '2005',
+                    ] : [],
                 ],
             ],
             ['facets']
@@ -1607,8 +1614,8 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
         $page = $this->performSearch('test');
 
-        $this->assertEquals('1992', $this->findCssAndGetValue($page, '.date-from input'));
-        $this->assertEquals('2016', $this->findCssAndGetValue($page, '.date-to input'));
+        $this->assertEquals($setAllowedRange ? '2000' : '1992', $this->findCssAndGetValue($page, '.date-from input'));
+        $this->assertEquals($setAllowedRange ? '2005' : '2016', $this->findCssAndGetValue($page, '.date-to input'));
     }
 
     /**

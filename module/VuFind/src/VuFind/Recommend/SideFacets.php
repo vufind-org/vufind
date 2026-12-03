@@ -507,8 +507,19 @@ class SideFacets extends AbstractFacets
                     ($statField = $this->rangeStatFacets[$current] ?? null)
                     && ($facetStats = $statFields[$statField] ?? null)
                 ) {
-                    $from = $facetStats['min'] ?? '';
-                    $to = $facetStats['max'] ?? '';
+                    $options =  $this->results->getParams()->getOptions();
+                    if ($min = $facetStats['min'] ?? null) {
+                        if ($minAllowedValue = $options->getDateRangeSliderMinValue($current)) {
+                            $min = max($minAllowedValue, $min);
+                        }
+                        $from = $min;
+                    }
+                    if ($max = $facetStats['max'] ?? null) {
+                        if ($maxAllowedValue = $options->getDateRangeSliderMaxValue($current)) {
+                            $max = min($maxAllowedValue, $max);
+                        }
+                        $to = $max;
+                    }
                 }
                 $result[$current] = [$from, $to];
             }
