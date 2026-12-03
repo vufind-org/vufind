@@ -1568,6 +1568,50 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Data provider for testRangeFacets.
+     *
+     * @return array
+     */
+    public static function rangeFacetsWithStatsTestProvider(): \Iterator
+    {
+        yield 'facet publishDate with own stats' => ['publishDate'];
+        yield 'facet publishDateRange with stats from publishDate' => ['publishDateRange', 'publishDate'];
+    }
+
+    /**
+     * Test range facets with stats.
+     *
+     * @param string $rangeFacet Range facet
+     * @param ?string $statsField Stats field
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('rangeFacetsWithStatsTestProvider')]
+    public function testRangeFacetsWithStats(string $rangeFacet, ?string $statsField = null): void
+    {
+        $this->changeConfigs(
+            [
+                'facets' => [
+                    'Results' => [
+                        $rangeFacet => 'adv_search_year',
+                    ],
+                    'SpecialFacets' => [
+                        'dateRange' => [$rangeFacet],
+                        'dateRangeFieldType' => ['publishDateRange' => 'DateRangeField'],
+                        'includeStats' => [$rangeFacet . ($statsField ? ':' . $statsField : '')],
+                    ],
+                ],
+            ],
+            ['facets']
+        );
+
+        $page = $this->performSearch('test');
+
+        $this->assertEquals('1992', $this->findCssAndGetValue($page, '.date-from input'));
+        $this->assertEquals('2016', $this->findCssAndGetValue($page, '.date-to input'));
+    }
+
+    /**
      * Assert that the filter used by these tests is still applied.
      *
      * @param Element $page Mink page object
