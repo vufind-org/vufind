@@ -30,7 +30,6 @@
 namespace VuFind\MetadataVocabulary;
 
 use Laminas\View\HelperPluginManager;
-use VuFind\Config\ConfigManagerInterface;
 use VuFind\ServiceManager\Factory\Autowire;
 
 use function array_key_exists;
@@ -53,14 +52,17 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
      *
      * Make sure plugins are properly initialized.
      *
-     * @param ConfigManagerInterface $configManager     Config Manager
-     * @param HelperPluginManager    $viewHelperManager View Helper Manager
+     * @param array               $config            Config
+     * @param HelperPluginManager $viewHelperManager View Helper Manager
+     * @param string              $absoluteBaseUrl   Absolute Base Url
      */
     public function __construct(
-        #[Autowire(container: ConfigManagerInterface::class)]
-        protected ConfigManagerInterface $configManager,
+        #[Autowire(config: 'config')]
+        protected array $config,
         #[Autowire(container: HelperPluginManager::class)]
-        protected HelperPluginManager $viewHelperManager
+        protected HelperPluginManager $viewHelperManager,
+        #[Autowire(container: \VuFind\Application\CurrentContext::class, service: 'AbsoluteBaseUrl')]
+        protected string $absoluteBaseUrl
     ) {
     }
 
@@ -105,8 +107,6 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
     {
         $genericData = parent::getGenericData($driver);
 
-        $config = $this->configManager->getConfigObject('config');
-
         // Types, see https://ogp.me/#types
         // For now, we just check for allowed types instead of doing a full mapping.
         $formats = $driver->tryMethod('getFormats');
@@ -134,10 +134,11 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
 
         // Return the current canonical URL via View helper.
         $recordLinker = $this->viewHelperManager->get('recordLinker');
-        $genericData['canonicalUrl'] = $config->Site->url . $recordLinker->getUrl($driver, ['excludeSearchId' => true]);
+        $genericData['canonicalUrl'] =
+            $this->absoluteBaseUrl . $recordLinker->getUrl($driver, ['excludeSearchId' => true]);
 
         // Add site_name from config
-        $genericData['site_name'] = $config->Site->title;
+        $genericData['site_name'] = $this->config['Site']['title'];
 
         // Add summary (don't shorten it, platforms might do it themself based on their length limitations)
         $genericData['summary'] = $driver->tryMethod('getSummary');
