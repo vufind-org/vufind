@@ -256,7 +256,21 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
     protected function getMockPluginManager(): PluginManager
     {
         $container = new \VuFindTest\Container\MockContainer($this);
-        $pm = new PluginManager($container);
+        $pm = new PluginManager(
+            $container,
+            [
+                'abstract_factories' => [
+                    \VuFind\Auth\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+                'aliases' => [
+                    'Database' => \VuFind\Auth\Database::class,
+                    'Shibboleth' => \VuFind\Auth\Shibboleth::class,
+                ],
+            ]
+        );
         $mockDb = $container->get(\VuFind\Auth\Database::class);
         $mockShib = $container->get(\VuFind\Auth\Shibboleth::class);
         $pm->setService(\VuFind\Auth\Database::class, $mockDb);
