@@ -1583,9 +1583,9 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test range facets with stats.
      *
-     * @param string  $rangeFacet Range facet
-     * @param ?string $statsField Stats field (default is range facet)
-     * @param bool $setAllowedRange If the slider should be restricted
+     * @param string  $rangeFacet      Range facet
+     * @param ?string $statsField      Stats field (default is range facet)
+     * @param bool    $setAllowedRange If the slider should be restricted
      *
      * @return void
      */
@@ -1614,8 +1614,12 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
         $page = $this->performSearch('test');
 
-        $this->assertEquals($setAllowedRange ? '2000' : '1992', $this->findCssAndGetValue($page, '.date-from input'));
-        $this->assertEquals($setAllowedRange ? '2005' : '2016', $this->findCssAndGetValue($page, '.date-to input'));
+        $this->assertEquals(
+            $setAllowedRange ? '2000' : '1992', $this->findCssAndGetValue($page, '.date-from input')
+        );
+        $this->assertEquals(
+            $setAllowedRange ? '2005' : '2016', $this->findCssAndGetValue($page, '.date-to input')
+        );
     }
 
     /**
