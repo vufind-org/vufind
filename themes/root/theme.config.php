@@ -120,6 +120,7 @@ return [
             'searchTabs' => 'VuFind\View\Helper\Root\SearchTabs',
             'searchbox' => 'VuFind\View\Helper\Root\SearchBox',
             'section' => 'VuFind\View\Helper\Root\Section',
+            'serverUrl' => 'VuFind\View\Helper\Root\ServerUrl',
             'shortenUrl' => 'VuFind\View\Helper\Root\ShortenUrl',
             'sorter' => 'VuFind\View\Helper\Root\Sorter',
             'sortFacetList' => 'VuFind\View\Helper\Root\SortFacetList',
