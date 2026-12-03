@@ -93,6 +93,13 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
     SearchClassIdInterface
 {
     /**
+     * Maximum length for the array saving temporary search ids in the session.
+     *
+     * @var int
+     */
+    public const MAX_TEMP_SEARCH_IDS = 100;
+
+    /**
      * Search backend to use.
      *
      * @var ?string
@@ -1197,6 +1204,10 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         // Use a UUID as opposed to an incremented counter so that a user bookmarking the Advanced search home page
         // and using it in another session will not see values of a previous search.
         $tempSearchId = Uuid::uuid4()->toString();
+        // Before adding a new temporary search id, truncate the array if it is too large
+        if (count($tempSearchIds) > self::MAX_TEMP_SEARCH_IDS) {
+            array_splice($tempSearchIds, 0, (int)(count($tempSearchIds) / 2));
+        }
         // If the search id is not given, the value will be changed when it is created.
         $tempSearchIds[$tempSearchId] = $searchId === 0 ? null : $searchId;
         $this->session->tempSearchIds = $tempSearchIds;
