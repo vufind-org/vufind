@@ -35,6 +35,7 @@ use VuFind\Db\Service\AccessTokenServiceInterface;
 use VuFind\Db\Service\UserServiceInterface;
 use VuFind\ILS\Connection;
 use VuFind\OAuth2\Entity\UserEntity;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * OpenID Connect repository implementation.
@@ -57,9 +58,12 @@ class IdentityRepository implements IdentityProviderInterface
      * @param ILSAuthenticator            $ilsAuthenticator   ILS authenticator
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected UserServiceInterface $userService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected AccessTokenServiceInterface $accessTokenService,
         protected ?Connection $ils,
+        #[Autowire(config: 'OAuth2Server')]
         protected array $oauth2Config,
         protected ILSAuthenticator $ilsAuthenticator
     ) {
