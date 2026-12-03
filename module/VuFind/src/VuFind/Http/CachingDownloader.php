@@ -142,7 +142,7 @@ class CachingDownloader implements GuzzleServiceAwareInterface
         array $params = [],
         array $headers = [],
         ?callable $decodeCallback = null
-    ) {
+    ): mixed {
         $cache = $this->getDownloaderCache();
         $cacheItemKey = md5($url . http_build_query($params) . http_build_query($headers));
 
@@ -244,7 +244,7 @@ class CachingDownloader implements GuzzleServiceAwareInterface
         array $headers = [],
         ?bool $associative = null,
         int $flags = 0
-    ) {
+    ): mixed {
         $decodeJson = function (ResponseInterface $response, string $url) use ($associative, $flags): mixed {
             $body = $response->getBody()->getContents();
             $decodedJson = json_decode($body, $associative, flags: $flags);
