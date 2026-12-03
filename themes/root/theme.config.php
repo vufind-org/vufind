@@ -8,7 +8,6 @@ return [
         'factories' => [
             'Laminas\View\Helper\EscapeHtmlAttr' => 'VuFind\View\Helper\Root\EscapeHtmlAttrFactory',
             'Laminas\View\Helper\HeadTitle' => 'VuFind\View\Helper\Root\HeadTitleFactory',
-            'Laminas\View\Helper\ServerUrl' => 'VuFind\View\Helper\Root\ServerUrlFactory',
             'VuFind\View\Helper\Root\AuthorNotes' => 'VuFind\View\Helper\Root\ContentLoaderFactory',
             'VuFind\View\Helper\Root\Summaries' => 'VuFind\View\Helper\Root\ContentLoaderFactory',
         ],
@@ -100,6 +99,7 @@ return [
             'searchTabs' => 'VuFind\View\Helper\Root\SearchTabs',
             'searchbox' => 'VuFind\View\Helper\Root\SearchBox',
             'section' => 'VuFind\View\Helper\Root\Section',
+            'serverUrl' => 'VuFind\View\Helper\Root\ServerUrl',
             'shortenUrl' => 'VuFind\View\Helper\Root\ShortenUrl',
             'sorter' => 'VuFind\View\Helper\Root\Sorter',
             'sortFacetList' => 'VuFind\View\Helper\Root\SortFacetList',
