@@ -30,7 +30,6 @@ return [
             'VuFind\View\Helper\Root\UserList' => 'VuFind\View\Helper\Root\UserListFactory',
 
             'Laminas\View\Helper\EscapeHtmlAttr' => 'VuFind\View\Helper\Root\EscapeHtmlAttrFactory',
-            'Laminas\View\Helper\ServerUrl' => 'VuFind\View\Helper\Root\ServerUrlFactory',
         ],
         'initializers' => [
             \VuFind\View\Helper\Root\HelperInitializer::class,
@@ -120,6 +119,7 @@ return [
             'searchTabs' => 'VuFind\View\Helper\Root\SearchTabs',
             'searchbox' => 'VuFind\View\Helper\Root\SearchBox',
             'section' => 'VuFind\View\Helper\Root\Section',
+            'serverUrl' => 'VuFind\View\Helper\Root\ServerUrl',
             'shortenUrl' => 'VuFind\View\Helper\Root\ShortenUrl',
             'sorter' => 'VuFind\View\Helper\Root\Sorter',
             'sortFacetList' => 'VuFind\View\Helper\Root\SortFacetList',
