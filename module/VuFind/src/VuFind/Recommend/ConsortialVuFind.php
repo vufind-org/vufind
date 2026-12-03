@@ -30,8 +30,8 @@
 namespace VuFind\Recommend;
 
 use VuFind\Connection\ExternalVuFind as Connection;
+use VuFind\ServiceManager\Factory\Autowire;
 
-use function intval;
 use function is_callable;
 
 /**
@@ -108,6 +108,7 @@ class ConsortialVuFind implements RecommendInterface, \Psr\Log\LoggerAwareInterf
      * @param Connection $connection Connection to consortial VuFind API
      */
     public function __construct(
+        #[Autowire(config: 'ExternalVuFind')]
         protected array $config,
         protected Connection $connection
     ) {
@@ -124,7 +125,7 @@ class ConsortialVuFind implements RecommendInterface, \Psr\Log\LoggerAwareInterf
     {
         $settings = explode(':', $settings);
         $this->requestParam = !empty($settings[0]) ? $settings[0] : $this->requestParam;
-        $limitSetting = intval($settings[1] ?? 0);
+        $limitSetting = (int)$settings[1] ?? 0;
         $this->limit = $limitSetting > 0 ? $limitSetting : $this->limit;
         $configSectionName = $settings[2] ?? 'ReShare';
 
