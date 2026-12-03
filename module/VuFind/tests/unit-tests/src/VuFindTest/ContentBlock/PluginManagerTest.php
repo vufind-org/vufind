@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Session view helper Test Class.
+ * ContentBlock Plugin Manager Test Class.
  *
  * PHP version 8
  *
- * Copyright (C) Villanova University 2023.
+ * Copyright (C) Villanova University 2010.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -27,13 +27,12 @@
  * @link     https://vufind.org/wiki/development:testing:unit_tests Wiki
  */
 
-namespace VuFindTest\View\Helper\Root;
+namespace VuFindTest\ContentBlock;
 
-use Laminas\Session\Container;
-use VuFind\View\Helper\Root\Session;
+use VuFind\ContentBlock\PluginManager;
 
 /**
- * Session view helper Test Class.
+ * ContentBlock Plugin Manager Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -41,24 +40,35 @@ use VuFind\View\Helper\Root\Session;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:testing:unit_tests Wiki
  */
-class SessionTest extends \PHPUnit\Framework\TestCase
+class PluginManagerTest extends \PHPUnit\Framework\TestCase
 {
+    use \VuFindTest\Feature\ReflectionTrait;
+    use \VuFindTest\Feature\ServiceManagerTrait;
+
     /**
-     * Test the helper.
+     * Test that the "shared by default" setting is correctly configured.
      *
      * @return void
      */
-    public function testSession()
+    public function testSharedByDefault(): void
     {
-        $session = new Session(new Container('SessionTest'));
-        // Values default to null
-        $this->assertNull($session->get('foo'));
-        // Put returns last assigned value
-        $this->assertNull($session->put('foo', 'bar'));
-        $this->assertEquals('bar', $session->put('foo', 'baz'));
-        // Getter works after setter
-        $this->assertEquals('baz', $session->get('foo'));
-        // Invoke works
-        $this->assertEquals($session, $session());
+        $pm = $this->getServiceManager()->get(PluginManager::class);
+        $this->assertFalse($this->getProperty($pm, 'sharedByDefault'));
+    }
+
+    /**
+     * Test expected interface.
+     *
+     * @return void
+     */
+    public function testExpectedInterface()
+    {
+        $this->expectException(\Laminas\ServiceManager\Exception\InvalidServiceException::class);
+        $this->expectExceptionMessage(
+            'Plugin ArrayObject does not belong to VuFind\\ContentBlock\\ContentBlockInterface'
+        );
+
+        $pm = new PluginManager(new \VuFindTest\Container\MockContainer($this));
+        $pm->validate(new \ArrayObject());
     }
 }

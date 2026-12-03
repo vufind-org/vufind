@@ -39,7 +39,7 @@ use VuFind\Db\Service\AbstractDbServiceFactory;
 use VuFind\Db\Service\ApiKeyService;
 use VuFind\Db\Service\ApiKeyServiceInterface;
 use VuFind\Db\Service\DbServiceInterface;
-use VuFind\Db\Service\PluginManager as ServiceManager;
+use VuFind\Db\Service\PluginManager as DbServiceManager;
 use VuFind\Db\Service\ResourceTagsServiceInterface;
 use VuFind\Db\Service\TagServiceInterface;
 use VuFind\Db\Service\UserListServiceInterface;
@@ -75,9 +75,9 @@ trait LiveDatabaseTrait
     /**
      * Plugin manager for database services.
      *
-     * @var ?ServiceManager
+     * @var ?DbServiceManager
      */
-    protected ?ServiceManager $liveDatabaseServiceManager = null;
+    protected ?DbServiceManager $liveDatabaseServiceManager = null;
 
     /**
      * Container with database-related services configured.
@@ -95,6 +95,8 @@ trait LiveDatabaseTrait
      */
     protected function addDoctrineDependenciesToContainer($container): void
     {
+        $pluginManagerConfig = include __DIR__ . '/../../../config/pluginmanager.config.php';
+
         $container->setAlias(
             \Doctrine\ORM\EntityManagerInterface::class,
             \Doctrine\ORM\EntityManager::class
@@ -106,11 +108,11 @@ trait LiveDatabaseTrait
         );
         $container->set(
             \VuFind\Db\Entity\PluginManager::class,
-            new \VuFind\Db\Entity\PluginManager($container, [])
+            new \VuFind\Db\Entity\PluginManager($container, $pluginManagerConfig['db_entity'])
         );
         $container->set(
             \VuFind\Db\Service\PluginManager::class,
-            new \VuFind\Db\Service\PluginManager($container, [])
+            new DbServiceManager($container, $pluginManagerConfig['db_service'])
         );
         $entityManagerFactory = new \VuFind\Db\EntityManagerFactory();
         $container->set(
@@ -156,8 +158,8 @@ trait LiveDatabaseTrait
         if (!$this->liveDatabaseContainer) {
             $container = $this->getMockContainerWithDoctrineDependencies();
             $container->set(\VuFind\Log\Logger::class, $this->createMock(\Psr\Log\LoggerInterface::class));
-            $liveServiceManager = new ServiceManager($container, []);
-            $container->set(ServiceManager::class, $liveServiceManager);
+
+            $liveServiceManager = $container->get(DbServiceManager::class);
             $container->set(
                 \VuFind\Tags\TagsService::class,
                 new \VuFind\Tags\TagsService(
@@ -186,11 +188,11 @@ trait LiveDatabaseTrait
     /**
      * Get a real, working database service manager.
      *
-     * @return ServiceManager
+     * @return DbServiceManager
      */
-    public function getLiveDbServiceManager(): ServiceManager
+    public function getLiveDbServiceManager(): DbServiceManager
     {
-        return $this->getLiveDatabaseContainer()->get(ServiceManager::class);
+        return $this->getLiveDatabaseContainer()->get(DbServiceManager::class);
     }
 
     /**

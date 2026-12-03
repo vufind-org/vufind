@@ -102,7 +102,7 @@
         "spomky-labs/otphp": "11.5.1",
         "steverhoades/oauth2-openid-connect-server": "3.0.1",
         "stripe/stripe-php": "v21.3.1",
-        "swagger-api/swagger-ui": "5.34.0",
+        "swagger-api/swagger-ui": "5.36.0",
         "symfony/console": "6.4.25",
         "symfony/mailer": "^7.4",
         "symfony/rate-limiter": "^7.4",
@@ -126,12 +126,12 @@
         "dmore/chrome-mink-driver": "2.11.2",
         "friendsofphp/php-cs-fixer": "3.95.27",
         "phpmd/phpmd": "3.0.0",
-        "phpstan/phpstan": "2.3.5",
+        "phpstan/phpstan": "2.3.7",
         "phpunit/php-code-coverage": "^11",
         "phpunit/phpcov": "^10",
         "phpunit/phpunit": "11.5.56",
         "pietercolpaert/hardf": "0.6.3",
-        "rector/rector": "2.8.5",
+        "rector/rector": "2.9.2",
         "squizlabs/php_codesniffer": "4.0.4"
     },
     "extra": {
