@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -31,7 +31,7 @@ namespace VuFind\Search\Solr;
 
 use Laminas\EventManager\EventInterface;
 use Laminas\EventManager\SharedEventManagerInterface;
-use LmcRbacMvc\Service\AuthorizationServiceAwareTrait;
+use VuFind\Service\AuthorizationServiceAwareTrait;
 use VuFindSearch\Backend\BackendInterface;
 use VuFindSearch\Service;
 
@@ -55,27 +55,18 @@ class InjectConditionalFilterListener
      *
      * @var array
      */
-    protected $filterList;
-
-    /**
-     * Filters from configuration.
-     *
-     * @var array
-     */
-    protected $filters;
+    protected array $filterList = [];
 
     /**
      * Constructor.
      *
-     * @param BackendInterface $backend    Backend
-     * @param array            $searchConf Search configuration parameters
+     * @param BackendInterface $backend Backend
+     * @param array            $filters Filters from configuration
      *
      * @return void
      */
-    public function __construct(protected BackendInterface $backend, $searchConf)
+    public function __construct(protected BackendInterface $backend, protected array $filters)
     {
-        $this->filters = $searchConf;
-        $this->filterList = [];
     }
 
     /**
@@ -85,7 +76,7 @@ class InjectConditionalFilterListener
      *
      * @return void
      */
-    public function attach(SharedEventManagerInterface $manager)
+    public function attach(SharedEventManagerInterface $manager): void
     {
         $manager->attach(
             Service::class,
@@ -101,7 +92,7 @@ class InjectConditionalFilterListener
      *
      * @return void
      */
-    protected function addConditionalFilter($configOption)
+    protected function addConditionalFilter(string $configOption): void
     {
         $filterArr = explode('|', $configOption);
         $filterCondition = $filterArr[0];
@@ -134,7 +125,7 @@ class InjectConditionalFilterListener
      *
      * @return EventInterface
      */
-    public function onSearchPre(EventInterface $event)
+    public function onSearchPre(EventInterface $event): EventInterface
     {
         $command = $event->getParam('command');
         if ($command->getTargetIdentifier() !== $this->backend->getIdentifier()) {

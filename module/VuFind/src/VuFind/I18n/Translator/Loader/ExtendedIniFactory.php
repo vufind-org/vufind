@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ExtendedIni Loader Factory
+ * ExtendedIni Loader Factory.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Translator
@@ -37,7 +37,7 @@ use VuFind\Config\PathResolver;
 use VuFind\I18n\Locale\LocaleSettings;
 
 /**
- * ExtendedIni Loader Factory
+ * ExtendedIni Loader Factory.
  *
  * @category VuFind
  * @package  Translator
@@ -48,7 +48,7 @@ use VuFind\I18n\Locale\LocaleSettings;
 class ExtendedIniFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
 {
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -60,8 +60,6 @@ class ExtendedIniFactory implements \Laminas\ServiceManager\Factory\FactoryInter
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,

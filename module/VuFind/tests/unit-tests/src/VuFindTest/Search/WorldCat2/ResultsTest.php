@@ -1,7 +1,7 @@
 <?php
 
 /**
- * WorldCat2 Search Object Results Test
+ * WorldCat2 Search Object Results Test.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,7 +29,7 @@
 
 namespace VuFindTest\Search\WorldCat2;
 
-use VuFind\Config\PluginManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\Record\Loader;
 use VuFind\Search\WorldCat2\Options;
 use VuFind\Search\WorldCat2\Params;
@@ -41,7 +41,7 @@ use VuFindSearch\Query\Query;
 use VuFindSearch\Service;
 
 /**
- * WorldCat2 Search Object Results Test
+ * WorldCat2 Search Object Results Test.
  *
  * @category VuFind
  * @package  Tests
@@ -51,7 +51,7 @@ use VuFindSearch\Service;
  */
 class ResultsTest extends \PHPUnit\Framework\TestCase
 {
-    use \VuFindTest\Feature\ConfigPluginManagerTrait;
+    use \VuFindTest\Feature\ConfigRelatedServicesTrait;
 
     /**
      * Test that empty searches are blocked.
@@ -65,9 +65,9 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
         $params->setQuery($query);
         $results = $this->getResults($params);
         // Test getting facets first, see testOverlongSearch for a different approach
-        $this->assertEquals([], $results->getFacetList());
-        $this->assertEquals([], $results->getResults());
-        $this->assertEquals(['empty_search_disallowed'], $results->getErrors());
+        $this->assertSame([], $results->getFacetList());
+        $this->assertSame([], $results->getResults());
+        $this->assertSame(['empty_search_disallowed'], $results->getErrors());
     }
 
     /**
@@ -82,9 +82,9 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
         $params->setQuery($query);
         $results = $this->getResults($params);
         // Test getting results first, as a variation of testEmptySearch()
-        $this->assertEquals([], $results->getResults());
-        $this->assertEquals([], $results->getFacetList());
-        $this->assertEquals(
+        $this->assertSame([], $results->getResults());
+        $this->assertSame([], $results->getFacetList());
+        $this->assertSame(
             [
                 [
                     'msg' => 'too_many_query_terms',
@@ -118,30 +118,30 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
         $mockCommand->method('getResult')->willReturn($records);
         $searchService->expects($this->once())->method('invoke')->with($expectedCommand)->willReturn($mockCommand);
         $results = $this->getResults($params, $searchService);
-        $this->assertEquals(5, $results->getResultTotal());
+        $this->assertSame(5, $results->getResultTotal());
     }
 
     /**
-     * Get Params object
+     * Get Params object.
      *
-     * @param ?Options       $options    Options object (null to create)
-     * @param ?PluginManager $mockConfig Mock config plugin manager (null to create)
+     * @param ?Options                $options           Options object (null to create)
+     * @param ?ConfigManagerInterface $mockConfigManager Mock ConfigManager (null to create)
      *
      * @return Params
      */
     protected function getParams(
         ?Options $options = null,
-        ?PluginManager $mockConfig = null
+        ?ConfigManagerInterface $mockConfigManager = null
     ): Params {
-        $mockConfig ??= $this->createMock(PluginManager::class);
+        $mockConfigManager ??= $this->createMock(ConfigManagerInterface::class);
         return new Params(
-            $options ?? new Options($mockConfig),
-            $mockConfig
+            $options ?? new Options($mockConfigManager),
+            $mockConfigManager
         );
     }
 
     /**
-     * Get Results object
+     * Get Results object.
      *
      * @param ?Params                $params Params object (null to create)
      * @param ?\VuFindSearch\Service $search Search service (null to create)
@@ -156,8 +156,8 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
     ): Results {
         return new Results(
             $params ?? $this->getParams(),
-            $search ?? $this->createMock(\VuFindSearch\Service::class),
-            $loader ?? $this->createMock(Loader::class)
+            $search ?? $this->createStub(\VuFindSearch\Service::class),
+            $loader ?? $this->createStub(Loader::class)
         );
     }
 }

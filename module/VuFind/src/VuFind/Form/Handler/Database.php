@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class Database
+ * Class Database.
  *
  * PHP version 8
  *
@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Form
@@ -32,13 +32,18 @@ declare(strict_types=1);
 
 namespace VuFind\Form\Handler;
 
-use Laminas\Log\LoggerAwareInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Log\LoggerAwareInterface;
+use VuFind\Application\CurrentContext;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\FeedbackServiceInterface;
+use VuFind\Db\Service\PluginManager as DbServicePluginManager;
+use VuFind\Db\Service\UserService;
 use VuFind\Log\LoggerAwareTrait;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
- * Class Database
+ * Class Database.
  *
  * @category VuFind
  * @package  Form
@@ -51,32 +56,37 @@ class Database implements HandlerInterface, LoggerAwareInterface
     use LoggerAwareTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param FeedbackServiceInterface $feedbackService Feedback database service
+     * @param UserService              $userService     User database service
      * @param string                   $baseUrl         Site base url
      */
     public function __construct(
+        #[Autowire(container: DbServicePluginManager::class)]
         protected FeedbackServiceInterface $feedbackService,
-        protected string $baseUrl
+        protected UserService $userService,
+        #[Autowire(container: CurrentContext::class, service: 'AbsoluteBaseUrl')]
+        protected string $baseUrl,
     ) {
     }
 
     /**
      * Get data from submitted form and process them.
      *
-     * @param \VuFind\Form\Form                     $form   Submitted form
-     * @param \Laminas\Mvc\Controller\Plugin\Params $params Request params
-     * @param ?UserEntityInterface                  $user   Authenticated user
+     * @param \VuFind\Form\Form      $form    Submitted form
+     * @param ServerRequestInterface $request Request
+     * @param ?UserEntityInterface   $user    Authenticated user
      *
      * @return bool
      */
     public function handle(
         \VuFind\Form\Form $form,
-        \Laminas\Mvc\Controller\Plugin\Params $params,
+        ServerRequestInterface $request,
         ?UserEntityInterface $user = null
     ): bool {
-        $fields = $form->mapRequestParamsToFieldValues($params->fromPost());
+        $postParams = $request->getParsedBody();
+        $fields = $form->mapRequestParamsToFieldValues($postParams);
         $fields = array_column($fields, 'value', 'name');
         $formData = $fields;
         unset($formData['message']);

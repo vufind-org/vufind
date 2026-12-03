@@ -4,9 +4,9 @@
   $this->headTitle($this->translate($pageTitle));
 
   // Set up breadcrumbs:
-  $this->breadcrumbs()->set($this->translate('Your Account'), $this->url('myresearch-home'))
+  $this->breadcrumbs()->set($this->translate('Your Account'), $this->url('account-home'))
     ->add($this->translate('Library Cards'), $this->url('librarycards-home'))
-    ->add($this->translate($pageTitle));
+    ->add($this->translate($pageTitle), active: true);
 ?>
 
 <?=$this->flashmessages()?>

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * EDS API Query Adapter: search query parameters to AbstractQuery object
+ * EDS API Query Adapter: search query parameters to AbstractQuery object.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  EBSCO
@@ -37,7 +37,7 @@ use function call_user_func;
 use function count;
 
 /**
- * EDS API Query Adapter: search query parameters to AbstractQuery object
+ * EDS API Query Adapter: search query parameters to AbstractQuery object.
  *
  * @category VuFind
  * @package  EBSCO
@@ -60,7 +60,7 @@ class QueryAdapter extends \VuFind\Search\QueryAdapter
         QueryGroup $query,
         callable $translate,
         callable $showName
-    ) {
+    ): string {
         // There should only ever be 1 group with EDS queries.
         $all = [];
         foreach ($query->getQueries() as $search) {
@@ -72,7 +72,7 @@ class QueryAdapter extends \VuFind\Search\QueryAdapter
                     if ($group instanceof Query) {
                         // Build this group individually as a basic search
                         $queryOperator = $group->getOperator();
-                        $op = (null != $queryOperator && 0 != $i) ?
+                        $op = (null != $queryOperator && 0 !== $i) ?
                             call_user_func($translate, $queryOperator) . ' ' : '';
                         $all[] = $op
                             . call_user_func($showName, $group->getHandler()) . ':'

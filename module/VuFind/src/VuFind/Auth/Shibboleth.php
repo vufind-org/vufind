@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Authentication
@@ -40,8 +40,6 @@ use VuFind\Auth\Shibboleth\ConfigurationLoaderInterface;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\ExternalSessionServiceInterface;
 use VuFind\Db\Service\UserCardServiceInterface;
-use VuFind\Db\Table\DbTableAwareInterface;
-use VuFind\Db\Table\DbTableAwareTrait;
 use VuFind\Exception\Auth as AuthException;
 
 /**
@@ -58,10 +56,8 @@ use VuFind\Exception\Auth as AuthException;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
  */
-class Shibboleth extends AbstractBase implements DbTableAwareInterface
+class Shibboleth extends AbstractBase
 {
-    use DbTableAwareTrait;
-
     /**
      * Header name for entityID of the IdP that authenticated the user.
      */
@@ -81,36 +77,36 @@ class Shibboleth extends AbstractBase implements DbTableAwareInterface
     ];
 
     /**
-     * Read attributes from headers instead of environment variables
+     * Read attributes from headers instead of environment variables.
      *
-     * @var boolean
+     * @var bool
      */
     protected $useHeaders = false;
 
     /**
-     * Name of attribute with shibboleth identity provider
+     * Name of attribute with shibboleth identity provider.
      *
      * @var string
      */
     protected $shibIdentityProvider = self::DEFAULT_IDPSERVERPARAM;
 
     /**
-     * Name of attribute with shibboleth session ID
+     * Name of attribute with shibboleth session ID.
      *
      * @var string
      */
     protected $shibSessionId = null;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param \Laminas\Session\ManagerInterface $sessionManager      Session manager
-     * @param ConfigurationLoaderInterface      $configurationLoader Configuration loader
-     * @param Request                           $request             Http request object
-     * @param ILSAuthenticator                  $ilsAuthenticator    ILS authenticator
+     * @param string                       $sessionId           Session ID
+     * @param ConfigurationLoaderInterface $configurationLoader Configuration loader
+     * @param Request                      $request             Http request object
+     * @param ILSAuthenticator             $ilsAuthenticator    ILS authenticator
      */
     public function __construct(
-        protected \Laminas\Session\ManagerInterface $sessionManager,
+        protected string $sessionId,
         protected ConfigurationLoaderInterface $configurationLoader,
         protected Request $request,
         protected ILSAuthenticator $ilsAuthenticator
@@ -120,17 +116,17 @@ class Shibboleth extends AbstractBase implements DbTableAwareInterface
     /**
      * Set configuration.
      *
-     * @param \VuFind\Config\Config $config Configuration to set
+     * @param ?array $config Configuration to set
      *
      * @return void
      */
-    public function setConfig($config)
+    public function setConfig(?array $config): void
     {
         parent::setConfig($config);
-        $this->useHeaders = $this->config->Shibboleth->use_headers ?? false;
-        $this->shibIdentityProvider = $this->config->Shibboleth->idpserverparam
+        $this->useHeaders = $this->config['Shibboleth']['use_headers'] ?? false;
+        $this->shibIdentityProvider = $this->config['Shibboleth']['idpserverparam']
             ?? self::DEFAULT_IDPSERVERPARAM;
-        $this->shibSessionId = $this->config->Shibboleth->session_id ?? null;
+        $this->shibSessionId = $this->config['Shibboleth']['session_id'] ?? null;
     }
 
     /**
@@ -144,15 +140,15 @@ class Shibboleth extends AbstractBase implements DbTableAwareInterface
     protected function validateConfig()
     {
         // Throw an exception if the required username setting is missing.
-        $shib = $this->config->Shibboleth;
-        if (!isset($shib->username) || empty($shib->username)) {
+        $shib = $this->config['Shibboleth'] ?? [];
+        if (empty($shib['username'])) {
             throw new AuthException(
                 'Shibboleth username is missing in your configuration file.'
             );
         }
 
         // Throw an exception if no login endpoint is available.
-        if (!isset($shib->login)) {
+        if (!isset($shib['login'])) {
             throw new AuthException(
                 'Shibboleth login configuration parameter is not set.'
             );
@@ -174,6 +170,10 @@ class Shibboleth extends AbstractBase implements DbTableAwareInterface
         // Check if username is set.
         $entityId = $this->getCurrentEntityId($request);
         $shib = $this->getConfigurationLoader()->getConfiguration($entityId);
+        if (!isset($shib['username'])) {
+            $this->debug('Username attribute configuration missing.');
+            throw new AuthException('authentication_error_admin');
+        }
         $username = $this->getAttribute($request, $shib['username']);
         if (empty($username)) {
             $details = ($this->useHeaders) ? $request->getHeaders()->toArray()
@@ -238,22 +238,22 @@ class Shibboleth extends AbstractBase implements DbTableAwareInterface
      * @param string $target Full URL where external authentication method should
      * send user after login (some drivers may override this).
      *
-     * @return bool|string
+     * @return ?string
      */
-    public function getSessionInitiator($target)
+    public function getSessionInitiator(string $target): ?string
     {
         $config = $this->getConfig();
-        $shibTarget = $config->Shibboleth->target ?? $target;
+        $shibTarget = $config['Shibboleth']['target'] ?? $target;
         $append = (str_contains($shibTarget, '?')) ? '&' : '?';
         // Adding the auth_method parameter makes it possible to handle logins when
         // using an auth method that proxies others.
-        $sessionInitiator = $config->Shibboleth->login
+        $sessionInitiator = $config['Shibboleth']['login']
             . '?target=' . urlencode($shibTarget)
             . urlencode($append . 'auth_method=Shibboleth');
 
-        if (isset($config->Shibboleth->provider_id)) {
+        if (isset($config['Shibboleth']['provider_id'])) {
             $sessionInitiator = $sessionInitiator . '&entityID=' .
-                urlencode($config->Shibboleth->provider_id);
+                urlencode($config['Shibboleth']['provider_id']);
         }
 
         return $sessionInitiator;
@@ -269,7 +269,7 @@ class Shibboleth extends AbstractBase implements DbTableAwareInterface
         $config = $this->getConfig();
         if (
             !isset($this->shibSessionId)
-            || !($config->Shibboleth->checkExpiredSession ?? true)
+            || !($config['Shibboleth']['checkExpiredSession'] ?? true)
         ) {
             return false;
         }
@@ -288,9 +288,9 @@ class Shibboleth extends AbstractBase implements DbTableAwareInterface
     {
         // If single log-out is enabled, use a special URL:
         $config = $this->getConfig();
-        if (!empty($config->Shibboleth->logout)) {
-            $append = (str_contains($config->Shibboleth->logout, '?')) ? '&' : '?';
-            $url = $config->Shibboleth->logout . $append . 'return=' . urlencode($url);
+        if (!empty($config['Shibboleth']['logout'])) {
+            $append = (str_contains($config['Shibboleth']['logout'], '?')) ? '&' : '?';
+            $url = $config['Shibboleth']['logout'] . $append . 'return=' . urlencode($url);
         }
 
         // Send back the redirect URL (possibly modified):
@@ -328,7 +328,7 @@ class Shibboleth extends AbstractBase implements DbTableAwareInterface
     }
 
     /**
-     * Return configuration loader
+     * Return configuration loader.
      *
      * @return ConfigurationLoaderInterface configuration loader
      */
@@ -369,7 +369,7 @@ class Shibboleth extends AbstractBase implements DbTableAwareInterface
     }
 
     /**
-     * Add session id mapping to external_session table for single logout support
+     * Add session id mapping to external_session table for single logout support.
      *
      * @param Request $request Request object containing account credentials.
      *
@@ -384,17 +384,16 @@ class Shibboleth extends AbstractBase implements DbTableAwareInterface
         if (null === $shibSessionId) {
             return;
         }
-        $localSessionId = $this->sessionManager->getId();
         $this->getDbService(ExternalSessionServiceInterface::class)
-            ->addSessionMapping($localSessionId, $shibSessionId);
+            ->addSessionMapping($this->sessionId, $shibSessionId);
         $this->debug(
             "Cached Shibboleth session id '$shibSessionId' for local session"
-            . " '$localSessionId'"
+            . " '{$this->sessionId}'"
         );
     }
 
     /**
-     * Fetch entityId used for authentication
+     * Fetch entityId used for authentication.
      *
      * @param Request $request Request object
      *

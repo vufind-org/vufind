@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Authorization
@@ -30,6 +30,7 @@
 namespace VuFind\Role\PermissionProvider;
 
 use VuFind\Cookie\CookieManager;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Insecure cookie permission provider for VuFind.
@@ -46,10 +47,11 @@ class InsecureCookie implements PermissionProviderInterface
     use \VuFind\Log\LoggerAwareTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param CookieManager $cookieManager Cookie manager
      */
+    #[Autowire]
     public function __construct(
         protected CookieManager $cookieManager
     ) {

@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Theme
@@ -34,6 +34,7 @@ use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
+use VuFind\Application\CurrentContext;
 
 use function count;
 
@@ -67,7 +68,7 @@ class AssetPipelineFactory implements FactoryInterface
                 $parts = array_map('trim', explode(':', $setting));
                 if (APPLICATION_ENV === $parts[0]) {
                     return $parts[1];
-                } elseif (count($parts) == 1) {
+                } elseif (count($parts) === 1) {
                     $default = $parts[0];
                 } elseif ($parts[0] === '*') {
                     $default = $parts[1];
@@ -78,7 +79,7 @@ class AssetPipelineFactory implements FactoryInterface
     }
 
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -97,13 +98,12 @@ class AssetPipelineFactory implements FactoryInterface
         ?array $options = null
     ) {
         if (!empty($options)) {
-            throw new \Exception('Unexpected options sent to factory.');
+            throw new \Exception('Unexpected options passed to factory.');
         }
-        $configManager = $container->get(\VuFind\Config\PluginManager::class);
-        $config = $configManager->get('config')?->toArray() ?? [];
+        $config = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('config');
         return new $requestedName(
             $container->get(\VuFindTheme\ThemeInfo::class),
-            $container->get('ViewHelperManager')->get('url'),
+            $container->get(CurrentContext::class)->get('BaseUrlPath'),
             $this->getPipelineConfig($config),
             $config['Site']['asset_pipeline_max_css_import_size'] ?? null
         );

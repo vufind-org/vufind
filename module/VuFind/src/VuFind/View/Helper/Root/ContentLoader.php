@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Content loader view helper
+ * Content loader view helper.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -30,7 +30,7 @@
 namespace VuFind\View\Helper\Root;
 
 /**
- * Content loader view helper
+ * Content loader view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -38,23 +38,15 @@ namespace VuFind\View\Helper\Root;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class ContentLoader extends \Laminas\View\Helper\AbstractHelper
+class ContentLoader
 {
     /**
-     * Content loader
-     *
-     * @var \VuFind\Content\Loader
-     */
-    protected $loader;
-
-    /**
-     * Constructor
+     * Constructor.
      *
      * @param \VuFind\Content\Loader $loader Content loader
      */
-    public function __construct(\VuFind\Content\Loader $loader)
+    public function __construct(protected \VuFind\Content\Loader $loader)
     {
-        $this->loader = $loader;
     }
 
     /**

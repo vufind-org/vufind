@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Console
@@ -36,8 +36,6 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
-use VuFind\Config\Config;
-use VuFind\Config\Locator as ConfigLocator;
 use VuFind\Config\PathResolver;
 use VuFind\Config\Writer as ConfigWriter;
 use VuFind\Crypt\BlockCipher;
@@ -65,24 +63,24 @@ use function count;
 class SwitchDbHashCommand extends Command
 {
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param Config                   $config          VuFind configuration
+     * @param array                    $config          VuFind configuration
      * @param UserServiceInterface     $userService     User database service
      * @param UserCardServiceInterface $userCardService UserCard database service
      * @param Closure                  $cipherFactory   Callback to generate a BlockCipher object (must
      * take two arguments: algorithm and key)
+     * @param PathResolver             $pathResolver    Config file path resolver
      * @param ?string                  $name            The name of the command; passing null means
      * it must be set in configure()
-     * @param ?PathResolver            $pathResolver    Config file path resolver
      */
     public function __construct(
-        protected Config $config,
+        protected array $config,
         protected UserServiceInterface $userService,
         protected UserCardServiceInterface $userCardService,
         protected Closure $cipherFactory,
+        protected PathResolver $pathResolver,
         ?string $name = null,
-        protected ?PathResolver $pathResolver = null
     ) {
         parent::__construct($name);
     }
@@ -104,7 +102,7 @@ class SwitchDbHashCommand extends Command
     }
 
     /**
-     * Get a config writer
+     * Get a config writer.
      *
      * @param string $path Path of file to write
      *
@@ -149,22 +147,22 @@ class SwitchDbHashCommand extends Command
      *
      * @return int 0 for success
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         // Validate command line arguments:
         $newhash = $input->getArgument('newmethod');
 
         // Pull existing encryption settings from the configuration:
         if (
-            !isset($this->config->Authentication->ils_encryption_key)
-            || !($this->config->Authentication->encrypt_ils_password ?? false)
+            !isset($this->config['Authentication']['ils_encryption_key'])
+            || !($this->config['Authentication']['encrypt_ils_password'] ?? false)
         ) {
             $oldhash = 'none';
             $oldkey = null;
         } else {
-            $oldhash = $this->config->Authentication->ils_encryption_algo
+            $oldhash = $this->config['Authentication']['ils_encryption_algo']
                 ?? 'blowfish';
-            $oldkey = $this->config->Authentication->ils_encryption_key;
+            $oldkey = $this->config['Authentication']['ils_encryption_key'];
         }
 
         // Pull new encryption settings from argument or config:
@@ -173,13 +171,13 @@ class SwitchDbHashCommand extends Command
         // No key specified AND no key on file = fatal error:
         if ($newkey === null) {
             $output->writeln('Please specify a key as the second parameter.');
-            return 1;
+            return self::FAILURE;
         }
 
         // If no changes were requested, abort early:
         if ($oldkey == $newkey && $oldhash == $newhash) {
             $output->writeln('No changes requested -- no action needed.');
-            return 0;
+            return self::SUCCESS;
         }
 
         // Initialize ciphers first, so we can catch any illegal algorithms before making any changes:
@@ -188,14 +186,12 @@ class SwitchDbHashCommand extends Command
             $newcipher = ($this->cipherFactory)($newhash, $newkey);
         } catch (\Exception $e) {
             $output->writeln($e->getMessage());
-            return 1;
+            return self::FAILURE;
         }
 
         // Next update the config file, so if we are unable to write the file,
         // we don't go ahead and make unwanted changes to the database:
-        $configPath = $this->pathResolver
-            ? $this->pathResolver->getLocalConfigPath('config.ini', null, true)
-            : ConfigLocator::getLocalConfigPath('config.ini', null, true);
+        $configPath = $this->pathResolver->getLocalConfigPath('config.ini', null, true);
         $output->writeln("\tUpdating $configPath...");
         $writer = $this->getConfigWriter($configPath);
         $writer->set('Authentication', 'encrypt_ils_password', true);
@@ -203,7 +199,7 @@ class SwitchDbHashCommand extends Command
         $writer->set('Authentication', 'ils_encryption_key', $newkey);
         if (!$writer->save()) {
             $output->writeln("\tWrite failed!");
-            return 1;
+            return self::FAILURE;
         }
 
         // Now do the database rewrite:
@@ -230,6 +226,6 @@ class SwitchDbHashCommand extends Command
 
         // If we got this far, all went well!
         $output->writeln("\tFinished.");
-        return 0;
+        return self::SUCCESS;
     }
 }

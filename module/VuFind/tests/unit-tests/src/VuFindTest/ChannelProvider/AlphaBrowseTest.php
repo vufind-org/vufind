@@ -1,7 +1,7 @@
 <?php
 
 /**
- * AlphaBrowse Test Class
+ * AlphaBrowse Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,11 +30,12 @@
 namespace VuFindTest\ChannelProvider;
 
 use VuFind\ChannelProvider\AlphaBrowse;
+use VuFind\Http\RouteHelper;
 use VuFindSearch\ParamBag;
 use VuFindTest\RecordDriver\TestHarness;
 
 /**
- * AlphaBrowse Test Class
+ * AlphaBrowse Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -78,10 +79,7 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
      */
     public function testGetFromSearch(): void
     {
-        $results = $this->getMockBuilder(\VuFind\Search\Base\Results::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-
+        $results = $this->createMock(\VuFind\Search\Base\Results::class);
         $recordDriver = $this->getDriver(['solrField' => 'foo']);
         $results->expects($this->once())->method('getResults')
             ->willReturn([$recordDriver]);
@@ -100,9 +98,7 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
         $objects = $this->getAlphaBrowse(['maxRecordsToExamine' => 0]);
         $alpha = $objects['alpha'];
         $alpha->setProviderId('foo_ProviderId');
-        $results = $this->getMockBuilder(\VuFind\Search\Base\Results::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $results = $this->createMock(\VuFind\Search\Base\Results::class);
         $recordDriver = $this->getDriver(['solrField' => 'foo']);
         $results->expects($this->once())->method('getResults')
             ->willReturn([$recordDriver]);
@@ -110,6 +106,7 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
                 'title' => 'nearby_items',
                 'providerId' => 'foo_ProviderId',
                 'links' => [],
+                'limit' => 24,
                 'token' => 'foo_Id',
             ]];
         $this->assertSame($expectedResult, $alpha->getFromSearch($results));
@@ -123,9 +120,7 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
      */
     public function testGetFromSearchWhenChannelsIsEmpty(): void
     {
-        $results = $this->getMockBuilder(\VuFind\Search\Base\Results::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $results = $this->createMock(\VuFind\Search\Base\Results::class);
         $recordDriver = $this->getDriver();
         $results->expects($this->once())->method('getResults')
             ->willReturn([$recordDriver]);
@@ -156,37 +151,31 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
         $objects = $this->getAlphaBrowse($options);
         $alpha = $objects['alpha'];
         $search = $objects['search'];
-        $url = $objects['url'];
+        $routeHelper = $objects['routeHelper'];
         $router = $objects['router'];
         $alpha->setProviderId('foo_ProviderId');
         $driver = $this->getDriver(['solrField' => 'foo']);
 
-        $commandObj = $this->getMockBuilder(\VuFindSearch\Command\AbstractBase::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $details = ['Browse' =>
-                        ['items' =>
-                           [
-                            ['extras' =>
-                                ['title' => [['foo_title']],
-                                 'id' => [['foo_id']],
-                                ],
-                            ],
-                           ],
+        $commandObj = $this->createMock(\VuFindSearch\Command\AbstractBase::class);
+        $details = [
+            'Browse' => [
+                'items' => [
+                    ['extras' =>
+                        ['title' => [['foo_title']],
+                            'id' => [['foo_id']],
                         ],
-                    ];
+                    ],
+                ],
+            ],
+        ];
 
         $params = new ParamBag(['extras' => 'title:author:isbn:id']);
-        $alphabeticArgs = ['lcc', 'foo', 0, 20, $params, -10];
+        $alphabeticArgs = ['lcc', 'foo', 0, 24, $params, -10];
         $retrieveBatchArgs = [['foo_id'], new ParamBag()];
         $retrieveArgs = ['channel_token', new ParamBag()];
         $class = \VuFindSearch\Command\RetrieveCommand::class;
         $retrieveBatchClass = \VuFindSearch\Command\RetrieveBatchCommand::class;
-        $collection = $this->getMockBuilder(
-            \VuFindSearch\Response\RecordCollectionInterface::class
-        )
-            ->disableOriginalConstructor()
-            ->getMock();
+        $collection = $this->createMock(\VuFindSearch\Response\RecordCollectionInterface::class);
         if ($fetchFromSearchService) {
             $collection->expects($this->once())->method('first')
                 ->willReturn($driver);
@@ -233,26 +222,28 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
             );
         }
 
-        $coverRouter = $this->getMockBuilder(\VuFind\Cover\Router::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $coverRouter = $this->createMock(\VuFind\Cover\Router::class);
         $coverRouter->expects($this->once())->method('getUrl')
-            ->with($this->equalTo($driver), $this->equalTo('medium'))
+            ->with($driver, 'medium')
             ->willReturn('foo_Thumbnail');
         $alpha->setCoverRouter($coverRouter);
         $routeDetails = ['route' => 'test_route', 'params' => ['id' => 'route_id']];
         $router->expects($this->once())->method('getRouteDetails')
-            ->with($this->equalTo($driver))
+            ->with($driver)
             ->willReturn($routeDetails);
         $this->expectConsecutiveCalls(
-            $url,
-            'fromRoute',
+            $routeHelper,
+            'getUrlFromRoute',
             [
                 [$routeDetails['route'], $routeDetails['params']],
-                ['channels-record'],
-                ['alphabrowse-home'],
+                ['channels-record', [], ['id' => 'foo_Id', 'source' => 'foo_Identifier']],
+                ['alphabrowse-home', [], ['source' => 'lcc', 'from' => 'foo']],
             ],
-            ['url_test', 'channels-record', 'alphabrowse-home']
+            [
+                'url_test',
+                'channels-record?id=foo_Id&source=foo_Identifier',
+                'alphabrowse-home?source=lcc&from=foo',
+            ]
         );
         $expectedResult = [[
             'title' => 'nearby_items',
@@ -260,20 +251,21 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
             'links' => [
                 [
                     'label' => 'View Record',
-                    'icon' => 'fa-file-text-o',
+                    'icon' => 'format-default',
                     'url' => 'url_test',
                 ],
                 [
                     'label' => 'channel_expand',
-                    'icon' => 'fa-search-plus',
+                    'icon' => 'ui-add',
                     'url' => 'channels-record?id=foo_Id&source=foo_Identifier',
                 ],
                 [
                     'label' => 'channel_browse',
-                    'icon' => 'fa-list',
+                    'icon' => 'list',
                     'url' => 'alphabrowse-home?source=lcc&from=foo',
                 ],
             ],
+            'limit' => 24,
             'contents' => [[
                 'title' => 'foo_title',
                 'source' => 'Solr',
@@ -281,7 +273,10 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
                 'id' => 'foo_id'],
             ],
         ]];
-        return [$alpha, $expectedResult];
+        return [
+            $alpha,
+            $expectedResult,
+        ];
     }
 
     /**
@@ -299,14 +294,15 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
         $target = 'Solr'
     ) {
         return function ($command) use ($class, $args, $target) {
-            return $command::class === $class
-                && $command->getArguments() == $args
-                && $command->getTargetIdentifier() === $target;
+            $this->assertSame($command::class, $class);
+            $this->assertEquals($args, $command->getArguments());
+            $this->assertSame($target, $command->getTargetIdentifier());
+            return true;
         };
     }
 
     /**
-     * Get a fake record driver
+     * Get a fake record driver.
      *
      * @param array $data Test data (solrField is only supported field)
      *
@@ -327,7 +323,7 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get AlphaBrowse object
+     * Get AlphaBrowse object.
      *
      * @param array $options options for the provider
      *
@@ -335,17 +331,12 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
      */
     protected function getAlphaBrowse($options = [])
     {
-        $search = $this->getMockBuilder(\VuFindSearch\Service::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $url = $this->getMockBuilder(\Laminas\Mvc\Controller\Plugin\Url::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $router = $this->getMockBuilder(\VuFind\Record\Router::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $alpha = new AlphaBrowse($search, $url, $router, $options);
+        $search = $this->createMock(\VuFindSearch\Service::class);
+        $routeHelper = $this->createMock(RouteHelper::class);
+        $router = $this->createMock(\VuFind\Record\Router::class);
+        $alpha = new AlphaBrowse($search, $routeHelper, $options);
+        $alpha->setRecordRouter($router);
 
-        return compact('search', 'url', 'router', 'alpha');
+        return compact('search', 'routeHelper', 'router', 'alpha');
     }
 }

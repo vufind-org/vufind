@@ -19,8 +19,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -31,21 +31,25 @@
 
 namespace VuFindTest\Feature;
 
+use Laminas\Session\ManagerInterface;
 use Throwable;
 use VuFind\Account\UserAccountService;
+use VuFind\Db\PersistenceManager;
+use VuFind\Db\Service\AbstractDbServiceFactory;
+use VuFind\Db\Service\ApiKeyService;
+use VuFind\Db\Service\ApiKeyServiceInterface;
 use VuFind\Db\Service\DbServiceInterface;
-use VuFind\Db\Service\PluginManager as ServiceManager;
+use VuFind\Db\Service\PluginManager as DbServiceManager;
 use VuFind\Db\Service\ResourceTagsServiceInterface;
 use VuFind\Db\Service\TagServiceInterface;
 use VuFind\Db\Service\UserListServiceInterface;
-use VuFind\Db\Table\Gateway;
-use VuFind\Db\Table\PluginManager as TableManager;
+use VuFind\Db\Service\UserService;
+use VuFind\DeveloperSettings\DeveloperSettingsService;
+use VuFind\DeveloperSettings\DeveloperSettingsServiceFactory;
 use VuFind\Favorites\FavoritesService;
-use VuFind\Favorites\FavoritesServiceFactory;
 use VuFind\Record\ResourcePopulator;
+use VuFind\Session\SessionContainerRegistry;
 use VuFindTest\Container\MockContainer;
-
-use function count;
 
 /**
  * Mix-in for accessing a real database during testing.
@@ -58,7 +62,7 @@ use function count;
  */
 trait LiveDatabaseTrait
 {
-    use PathResolverTrait;
+    use ConfigRelatedServicesTrait;
 
     /**
      * Flag to allow other traits to test for the presence of this one (to enforce
@@ -69,46 +73,93 @@ trait LiveDatabaseTrait
     public bool $hasLiveDatabaseTrait = true;
 
     /**
-     * Container connected to live database.
+     * Plugin manager for database services.
+     *
+     * @var ?DbServiceManager
+     */
+    protected ?DbServiceManager $liveDatabaseServiceManager = null;
+
+    /**
+     * Container with database-related services configured.
      *
      * @var ?MockContainer
      */
     protected ?MockContainer $liveDatabaseContainer = null;
 
     /**
-     * Get a real, working table manager.
+     * Set up minimum Doctrine dependencies in the provided container.
+     *
+     * @param object $container Container to populate
+     *
+     * @return void
+     */
+    protected function addDoctrineDependenciesToContainer($container): void
+    {
+        $pluginManagerConfig = include __DIR__ . '/../../../config/pluginmanager.config.php';
+
+        $container->setAlias(
+            \Doctrine\ORM\EntityManagerInterface::class,
+            \Doctrine\ORM\EntityManager::class
+        );
+        $connectionFactory = new \VuFind\Db\ConnectionFactory();
+        $container->set(
+            \VuFind\Db\Connection::class,
+            $connectionFactory($container, \VuFind\Db\Connection::class)
+        );
+        $container->set(
+            \VuFind\Db\Entity\PluginManager::class,
+            new \VuFind\Db\Entity\PluginManager($container, $pluginManagerConfig['db_entity'])
+        );
+        $container->set(
+            \VuFind\Db\Service\PluginManager::class,
+            new DbServiceManager($container, $pluginManagerConfig['db_service'])
+        );
+        $entityManagerFactory = new \VuFind\Db\EntityManagerFactory();
+        $container->set(
+            \Doctrine\ORM\EntityManager::class,
+            $entityManagerFactory($container, 'orm_vufind')
+        );
+        $container->set(
+            PersistenceManager::class,
+            new PersistenceManager($container->get(\Doctrine\ORM\EntityManager::class))
+        );
+        $container->set(
+            SessionContainerRegistry::class,
+            new SessionContainerRegistry($container->get(ManagerInterface::class))
+        );
+    }
+
+    /**
+     * Get a container with Doctrine dependencies included.
+     *
+     * @return \VuFindTest\Container\MockContainer
+     */
+    public function getMockContainerWithDoctrineDependencies()
+    {
+        // Set up the bare minimum services to actually load real configs:
+        $config = include APPLICATION_PATH . '/module/VuFind/config/module.config.php';
+        $container = new \VuFindTest\Container\MockContainer($this);
+        $container->set(\VuFind\Log\Logger::class, $this->createMock(\Psr\Log\LoggerInterface::class));
+        $container->set('config', $config);
+        $this->addConfigRelatedServicesToContainer($container, moduleConfig: $config);
+        $this->addDoctrineDependenciesToContainer($container);
+        return $container;
+    }
+
+    /**
+     * Get a container with database-related services configured.
+     *
+     * NOTE: Make sure to call tearDownLiveDatabaseContainer when done to avoid dangling database connections.
      *
      * @return MockContainer
      */
     public function getLiveDatabaseContainer(): MockContainer
     {
         if (!$this->liveDatabaseContainer) {
-            // Set up the bare minimum services to actually load real configs:
-            $config = include APPLICATION_PATH . '/module/VuFind/config/module.config.php';
-            $container = new MockContainer($this);
-            $configManager = new \VuFind\Config\PluginManager(
-                $container,
-                $config['vufind']['config_reader']
-            );
-            $container->set(\VuFind\Config\PluginManager::class, $configManager);
-            $this->addPathResolverToContainer($container);
-            $adapterFactory = new \VuFind\Db\AdapterFactory(
-                $configManager->get('config')
-            );
-            $container->set(
-                \Laminas\Db\Adapter\Adapter::class,
-                $adapterFactory->getAdapter()
-            );
-            $container->set('config', $config);
-            $container->set(\VuFind\Log\Logger::class, $this->createMock(\Laminas\Log\LoggerInterface::class));
-            $container->set(
-                \VuFind\Db\Row\PluginManager::class,
-                new \VuFind\Db\Row\PluginManager($container, [])
-            );
-            $liveTableManager = new TableManager($container, []);
-            $container->set(TableManager::class, $liveTableManager);
-            $liveServiceManager = new ServiceManager($container, []);
-            $container->set(ServiceManager::class, $liveServiceManager);
+            $container = $this->getMockContainerWithDoctrineDependencies();
+            $container->set(\VuFind\Log\Logger::class, $this->createMock(\Psr\Log\LoggerInterface::class));
+
+            $liveServiceManager = $container->get(DbServiceManager::class);
             $container->set(
                 \VuFind\Tags\TagsService::class,
                 new \VuFind\Tags\TagsService(
@@ -118,8 +169,16 @@ trait LiveDatabaseTrait
                     $container->get(ResourcePopulator::class)
                 )
             );
-            $favoritesFactory = new FavoritesServiceFactory();
-            $favoritesService = $favoritesFactory($container, FavoritesService::class);
+            $dbServiceFactory = new AbstractDbServiceFactory();
+            $apiKeyService = $dbServiceFactory($container, ApiKeyService::class);
+            $container->set(ApiKeyServiceInterface::class, $apiKeyService);
+
+            $developerSettingsServiceFactory = new DeveloperSettingsServiceFactory();
+            $developerSettingsService = $developerSettingsServiceFactory($container, DeveloperSettingsService::class);
+            $container->set(DeveloperSettingsService::class, $developerSettingsService);
+
+            $factory = new \VuFind\ServiceManager\Factory\AutowiringFactory();
+            $favoritesService = $factory($container, FavoritesService::class);
             $container->set(FavoritesService::class, $favoritesService);
             $this->liveDatabaseContainer = $container;
         }
@@ -129,21 +188,11 @@ trait LiveDatabaseTrait
     /**
      * Get a real, working database service manager.
      *
-     * @return ServiceManager
+     * @return DbServiceManager
      */
-    public function getLiveDbServiceManager(): ServiceManager
+    public function getLiveDbServiceManager(): DbServiceManager
     {
-        return $this->getLiveDatabaseContainer()->get(ServiceManager::class);
-    }
-
-    /**
-     * Get a real, working table manager.
-     *
-     * @return TableManager
-     */
-    public function getLiveTableManager(): TableManager
-    {
-        return $this->getLiveDatabaseContainer()->get(TableManager::class);
+        return $this->getLiveDatabaseContainer()->get(DbServiceManager::class);
     }
 
     /**
@@ -166,18 +215,6 @@ trait LiveDatabaseTrait
     public function getFavoritesService(): FavoritesService
     {
         return $this->getLiveDatabaseContainer()->get(FavoritesService::class);
-    }
-
-    /**
-     * Get a table object.
-     *
-     * @param string $table Name of table to load
-     *
-     * @return Gateway
-     */
-    public function getTable(string $table): Gateway
-    {
-        return $this->getLiveTableManager()->get($table);
     }
 
     /**
@@ -206,23 +243,26 @@ trait LiveDatabaseTrait
         // server)
         $checks = [
             [
-                'table' => \VuFind\Db\Table\User::class,
+                'service' => \VuFind\Db\Service\UserService::class,
+                'entity' => \VuFind\Db\Entity\User::class,
                 'name' => 'users',
             ],
             [
-                'table' => \VuFind\Db\Table\Tags::class,
+                'service' => \VuFind\Db\Service\TagService::class,
+                'entity' => \VuFind\Db\Entity\Tags::class,
                 'name' => 'tags',
             ],
         ];
         foreach ($checks as $check) {
-            $table = $test->getTable($check['table']);
-            if (count($table->select()) > 0) {
+            $dbService = $test->getDbService($check['service']);
+            if ($dbService->getRowCountForTable($check['entity']) > 0) {
                 self::fail(
                     $failMessage ?? "Test cannot run with pre-existing {$check['name']} in database!"
                 );
                 return;
             }
         }
+        $test->tearDownLiveDatabaseContainer();
     }
 
     /**
@@ -250,17 +290,32 @@ trait LiveDatabaseTrait
                 return;
             }
             // Delete test user
-            $userTable = $test->getTable(\VuFind\Db\Table\User::class);
+            $userService = $test->getDbService(UserService::class);
             foreach ((array)$users as $username) {
-                $user = $userTable->getByUsername($username, false);
+                $user = $userService->getUserByUsername($username);
                 if (!empty($user)) {
                     $purgeService = new UserAccountService($test->getFavoritesService());
                     $purgeService->setDbServiceManager($test->getLiveDbServiceManager());
                     $purgeService->purgeUserData($user);
                 }
             }
+            $test->tearDownLiveDatabaseContainer();
         } catch (Throwable $t) {
             echo "\n\nError in removeUsers(): " . (string)$t . "\n";
         }
+    }
+
+    /**
+     * Tear down the live database container and database connection to avoid dangling connections.
+     *
+     * @return void
+     */
+    protected function tearDownLiveDatabaseContainer(): void
+    {
+        if (null === $this->liveDatabaseContainer) {
+            return;
+        }
+        $this->liveDatabaseContainer->get(\VuFind\Db\Connection::class)->close();
+        $this->liveDatabaseContainer->clear();
     }
 }

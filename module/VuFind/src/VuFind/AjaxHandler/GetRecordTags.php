@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  AJAX
@@ -29,10 +29,12 @@
 
 namespace VuFind\AjaxHandler;
 
-use Laminas\Mvc\Controller\Plugin\Params;
-use Laminas\View\Renderer\RendererInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use VuFind\Application\CurrentContext;
 use VuFind\Db\Entity\UserEntityInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Tags\TagsService;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
  * AJAX handler to get all tags for a record as HTML.
@@ -46,34 +48,38 @@ use VuFind\Tags\TagsService;
 class GetRecordTags extends AbstractBase
 {
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param TagsService          $tagsService Tags service
-     * @param ?UserEntityInterface $user        Logged in user (or null)
-     * @param RendererInterface    $renderer    View renderer
+     * @param TagsService               $tagsService Tags service
+     * @param ?UserEntityInterface      $user        Logged in user (or null)
+     * @param TemplateRendererInterface $renderer    Template renderer
      */
     public function __construct(
         protected TagsService $tagsService,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
         protected ?UserEntityInterface $user,
-        protected RendererInterface $renderer
+        protected TemplateRendererInterface $renderer,
     ) {
+        parent::__construct(null);
     }
 
     /**
      * Handle a request.
      *
-     * @param Params $params Parameter helper from controller
+     * @param ServerRequestInterface $request Request
      *
      * @return array [response data, HTTP status code]
      */
-    public function handleRequest(Params $params)
+    public function handleRequest(ServerRequestInterface $request): array
     {
         $is_me_id = $this->user?->getId();
 
         // Retrieve from database:
+        $id = $this->getQueryParam($request, 'id');
+        $source = $this->getQueryParam($request, 'source', DEFAULT_SEARCH_BACKEND);
         $tags = $this->tagsService->getRecordTags(
-            $params->fromQuery('id'),
-            $params->fromQuery('source', DEFAULT_SEARCH_BACKEND),
+            $id,
+            $source,
             0,
             null,
             null,
@@ -91,8 +97,8 @@ class GetRecordTags extends AbstractBase
             ];
         }
 
-        $viewParams = ['tagList' => $tagList, 'loggedin' => (bool)$this->user];
-        $html = $this->renderer->render('record/taglist', $viewParams);
+        $viewParams = ['tagList' => $tagList, 'loggedin' => (bool)$this->user, 'driver' => "$source|$id"];
+        $html = $this->renderer->renderTemplateAsString($request, 'record/taglist', $viewParams);
         return $this->formatResponse(compact('html'));
     }
 }

@@ -20,8 +20,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -49,51 +49,26 @@ use VuFindSearch\Service;
 class CustomFilterListener
 {
     /**
-     * Backend.
-     *
-     * @var BackendInterface
-     */
-    protected $backend;
-
-    /**
-     * Normal filters
-     *
-     * @var array
-     */
-    protected $normalFilters;
-
-    /**
-     * Inverted filters
-     *
-     * @var array
-     */
-    protected $invertedFilters;
-
-    /**
-     * Name of parameter used to store filters
+     * Name of parameter used to store filters.
      *
      * @var string
      */
-    protected $filterParam = 'fq';
+    protected string $filterParam = 'fq';
 
     /**
      * Constructor.
      *
-     * @param BackendInterface $backend  Backend
-     * @param array            $normal   Normal custom filters (placeholder => full
-     * filter)
-     * @param array            $inverted Inverted custom filters (applied unless set)
+     * @param BackendInterface $backend         Backend
+     * @param array            $normalFilters   Normal custom filters (placeholder => full filter)
+     * @param array            $invertedFilters Inverted custom filters (applied unless set)
      *
      * @return void
      */
     public function __construct(
-        BackendInterface $backend,
-        array $normal,
-        array $inverted
+        protected BackendInterface $backend,
+        protected array $normalFilters,
+        protected array $invertedFilters
     ) {
-        $this->backend = $backend;
-        $this->normalFilters = $normal;
-        $this->invertedFilters = $inverted;
     }
 
     /**
@@ -103,7 +78,7 @@ class CustomFilterListener
      *
      * @return void
      */
-    public function attach(SharedEventManagerInterface $manager)
+    public function attach(SharedEventManagerInterface $manager): void
     {
         $manager->attach(
             Service::class,
@@ -119,7 +94,7 @@ class CustomFilterListener
      *
      * @return EventInterface
      */
-    public function onSearchPre(EventInterface $event)
+    public function onSearchPre(EventInterface $event): EventInterface
     {
         $command = $event->getParam('command');
         if (

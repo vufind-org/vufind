@@ -1,12 +1,28 @@
 /* global VuFind */
 
-function waitForItemStatuses(fn) {
+/**
+ * Call a function after AJAX routines have completed.
+ * @param {Function} fn Function to call when AJAX is done loading.
+ */
+function waitForAjaxContentToLoad(fn) {
   var itemDone = typeof VuFind.itemStatuses === "undefined";
   var saveDone = typeof VuFind.saveStatuses === "undefined";
+  var activeTabPane = document.querySelector(".record-tabs .tab-pane.active");
+  var tabDone = false;
+  if (!activeTabPane) {
+    // No initially active tab? Then not on record page, so treat tab loading as done:
+    tabDone = true;
+  } else {
+    tabDone = activeTabPane.dataset.init === 'true';
+  }
 
   var fnCalled = false;
-  function checkBoth() {
-    if (!fnCalled && itemDone && saveDone) {
+  /**
+   * Check whether all AJAX loading conditions have been met.
+   * @returns {boolean} True when conditions are met
+   */
+  function checkAllConditions() {
+    if (!fnCalled && itemDone && saveDone && tabDone) {
       fn();
       fnCalled = true;
       return true;
@@ -14,18 +30,25 @@ function waitForItemStatuses(fn) {
     return false;
   }
 
-  if (checkBoth()) {
+  if (checkAllConditions()) {
     return;
   }
 
   VuFind.listen("item-status-done", function listenForItemStatusDone() {
     itemDone = true;
-    checkBoth();
+    checkAllConditions();
   });
 
   VuFind.listen("save-status-done", function listenForSaveStatusDone() {
     saveDone = true;
-    checkBoth();
+    checkAllConditions();
+  });
+
+  VuFind.listen("record-tab-loaded", function listenForTabLoaded(eventData) {
+    if (eventData.container && eventData.container.classList && eventData.container.classList.contains("active")) {
+      tabDone = true;
+    }
+    checkAllConditions();
   });
 }
 
@@ -34,16 +57,23 @@ VuFind.listen("ready", function triggerPrint() {
     return;
   }
 
+  /**
+   * Call the provided function after 10ms.
+   * @param {Function} fn Callback
+   */
   function defer(fn) {
     setTimeout(fn, 10);
   }
 
-  waitForItemStatuses(function waitForAjax() {
+  waitForAjaxContentToLoad(function waitForAjax() {
     // Print dialogs cause problems during testing, so disable them
     // when the "test mode" cookie is set. This should never happen
     // under normal usage outside of the Phing startup process.
     if (document.cookie.indexOf('VuFindTestSuiteRunning=') > -1) {
-      console.log("Printing disabled due to test mode."); // eslint-disable-line no-console
+      const message = document.createElement("p");
+      message.classList.add("print-test-disabled-message");
+      message.textContent = "Printing disabled due to test mode.";
+      document.body.insertBefore(message, document.body.firstChild);
       return;
     }
 

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ProQuest Federated Search Gateway Search Parameters
+ * ProQuest Federated Search Gateway Search Parameters.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search_ProQuestFSG
@@ -33,7 +33,7 @@ namespace VuFind\Search\ProQuestFSG;
 use VuFindSearch\ParamBag;
 
 /**
- * ProQuest Federated Search Gateway Search Parameters
+ * ProQuest Federated Search Gateway Search Parameters.
  *
  * @category VuFind
  * @package  Search_ProQuestFSG
@@ -49,7 +49,7 @@ class Params extends \VuFind\Search\Base\Params
      *
      * @return ParamBag
      */
-    public function getBackendParameters()
+    public function getBackendParameters(): ParamBag
     {
         $backendParams = new ParamBag();
 
@@ -61,13 +61,11 @@ class Params extends \VuFind\Search\Base\Params
         $backendParams->set('x-navigators', 'database');
 
         $filterList = $this->getFilterList();
-        if (!empty($filterList)) {
-            // Loop through all filters and add appropriate values to request:
-            foreach ($filterList as $filterArray) {
-                foreach ($filterArray as $filt) {
-                    $value = explode('|', $filt['value'])[0];
-                    $backendParams->add('filters', $filt['field'] . ':' . $value);
-                }
+        // Loop through all filters and add appropriate values to request:
+        foreach ($filterList as $filterArray) {
+            foreach ($filterArray as $filt) {
+                $value = explode('|', $filt['value'])[0];
+                $backendParams->add('filters', $filt['field'] . ':' . $value);
             }
         }
 

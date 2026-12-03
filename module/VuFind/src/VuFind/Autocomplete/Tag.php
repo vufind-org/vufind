@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Tag Autocomplete Module
+ * Tag Autocomplete Module.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Autocomplete
@@ -29,10 +29,11 @@
 
 namespace VuFind\Autocomplete;
 
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Tags\TagsService;
 
 /**
- * Tag Autocomplete Module
+ * Tag Autocomplete Module.
  *
  * This class provides suggestions by using the local tag database.
  *
@@ -45,10 +46,11 @@ use VuFind\Tags\TagsService;
 class Tag implements AutocompleteInterface
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param TagsService $tagsService Tag database service
      */
+    #[Autowire]
     public function __construct(protected TagsService $tagsService)
     {
     }
@@ -65,10 +67,8 @@ class Tag implements AutocompleteInterface
     {
         $tagList = [];
         $tags = $this->tagsService->getNonListTagsFuzzilyMatchingString($query);
-        if ($tags) {
-            foreach ($tags as $tag) {
-                $tagList[] = $tag['tag'];
-            }
+        foreach ($tags as $tag) {
+            $tagList[] = $tag['tag'];
         }
         return $tagList;
     }

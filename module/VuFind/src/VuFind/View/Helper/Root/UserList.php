@@ -1,7 +1,7 @@
 <?php
 
 /**
- * List view helper
+ * List view helper.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -29,14 +29,13 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Helper\AbstractHelper;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Entity\UserListEntityInterface;
 use VuFind\Db\Service\UserListServiceInterface;
 use VuFind\Favorites\FavoritesService;
 
 /**
- * List view helper
+ * List view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -44,10 +43,10 @@ use VuFind\Favorites\FavoritesService;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class UserList extends AbstractHelper
+class UserList
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param FavoritesService         $favoritesService Favorites service
      * @param UserListServiceInterface $userListService  List database service
@@ -73,7 +72,7 @@ class UserList extends AbstractHelper
     }
 
     /**
-     * Get mode
+     * Get mode.
      *
      * @return string
      */
@@ -103,5 +102,15 @@ class UserList extends AbstractHelper
     public function userCanEditList(?UserEntityInterface $user, UserListEntityInterface $list): bool
     {
         return $this->favoritesService->userCanEditList($user, $list);
+    }
+
+    /**
+     * Make helper invokable.
+     *
+     * @return static
+     */
+    public function __invoke(): static
+    {
+        return $this;
     }
 }

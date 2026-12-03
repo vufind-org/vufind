@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,6 +30,7 @@
 namespace VuFindTest\AjaxHandler;
 
 use VuFind\AjaxHandler\RelaisInfo;
+use VuFindTest\Unit\AjaxHandlerTestCase;
 
 /**
  * RelaisInfo test class.
@@ -40,7 +41,7 @@ use VuFind\AjaxHandler\RelaisInfo;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
  */
-class RelaisInfoTest extends \PHPUnit\Framework\TestCase
+class RelaisInfoTest extends AjaxHandlerTestCase
 {
     /**
      * Test authorization failure.
@@ -54,27 +55,24 @@ class RelaisInfoTest extends \PHPUnit\Framework\TestCase
             $this->createMock(\VuFind\Connection\Relais::class),
             null
         );
-        $params = $this->createMock(\Laminas\Mvc\Controller\Plugin\Params::class);
-        $this->assertEquals(['Failed', 403], $handler->handleRequest($params));
+        $this->assertSame(['Failed', 403], $handler->handleRequest($this->getRequest()));
     }
 
     /**
-     * Data provider for testSearchResponse()
+     * Data provider for testSearchResponse().
      *
-     * @return array[]
+     * @return \Iterator
      */
-    public static function authenticatedBehaviorProvider(): array
+    public static function authenticatedBehaviorProvider(): \Iterator
     {
-        return [
-            'failure' => [null, ['Failed', 403]],
-            'forbidden' => [
-                (object)['AuthorizationId' => 1234, 'AllowLoanAddRequest' => false],
-                ['AllowLoan was false', 500],
-            ],
-            'success' => [
-                (object)['AuthorizationId' => 1234, 'AllowLoanAddRequest' => true],
-                [['result' => 'search-result']],
-            ],
+        yield 'failure' => [null, ['Failed', 403]];
+        yield 'forbidden' => [
+            (object)['AuthorizationId' => 1234, 'AllowLoanAddRequest' => false],
+            ['AllowLoan was false', 500],
+        ];
+        yield 'success' => [
+            (object)['AuthorizationId' => 1234, 'AllowLoanAddRequest' => true],
+            [['result' => 'search-result']],
         ];
     }
 
@@ -85,28 +83,23 @@ class RelaisInfoTest extends \PHPUnit\Framework\TestCase
      * @param array   $expected Expected handler response
      *
      * @return void
-     *
-     * @dataProvider authenticatedBehaviorProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('authenticatedBehaviorProvider')]
     public function testAuthenticatedBehavior(?object $response, array $expected): void
     {
         $user = $this->createMock(\VuFind\Db\Entity\UserEntityInterface::class);
         $user->expects($this->once())->method('getCatUsername')->willReturn('user');
-        $params = $this->createMock(\Laminas\Mvc\Controller\Plugin\Params::class);
-        $params->expects($this->once())->method('fromQuery')->with('oclcNumber')
-            ->willReturn('oclcnum');
+        $request = $this->getRequest(['oclcNumber' => 'oclcnum']);
         $relais = $this->createMock(\VuFind\Connection\Relais::class);
         $relais->expects($this->once())->method('authenticatePatron')
             ->with('user', true)
             ->willReturn($response);
-        $relais->expects($this->any())->method('search')
-            ->with('oclcnum', 1234)
-            ->willReturn('search-result');
+        $relais->method('search')->with('oclcnum', 1234)->willReturn('search-result');
         $handler = new RelaisInfo(
             $this->createMock(\VuFind\Session\Settings::class),
             $relais,
             $user
         );
-        $this->assertEquals($expected, $handler->handleRequest($params));
+        $this->assertEquals($expected, $handler->handleRequest($request));
     }
 }

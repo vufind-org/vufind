@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  VuFind\ContentBlock
@@ -29,7 +29,6 @@
 
 namespace VuFind\ContentBlock;
 
-use Laminas\Stdlib\Parameters;
 use VuFind\Recommend\PluginManager as RecommendPluginManager;
 use VuFind\Recommend\RecommendInterface;
 use VuFind\Search\Params\PluginManager as ParamsPluginManager;
@@ -57,12 +56,12 @@ class Recommend implements ContentBlockInterface
      *
      * @param ParamsPluginManager    $paramsManager    Search params plugin manager
      * @param RecommendPluginManager $recommendManager Recommendation plugin manager
-     * @param Parameters             $request          Query parameters from request
+     * @param array                  $request          Query parameters from request
      */
     public function __construct(
         protected ParamsPluginManager $paramsManager,
         protected RecommendPluginManager $recommendManager,
-        protected Parameters $request
+        protected array $request
     ) {
     }
 

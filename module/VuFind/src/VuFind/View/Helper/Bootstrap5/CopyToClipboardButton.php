@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Helper class for creating copy to clipboard button
+ * Helper class for creating copy to clipboard button.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -31,8 +31,11 @@ declare(strict_types=1);
 
 namespace VuFind\View\Helper\Bootstrap5;
 
+use Laminas\View\Renderer\RendererInterface;
+use VuFind\ServiceManager\Factory\Autowire;
+
 /**
- * Class CopyClipboardButton
+ * Class CopyClipboardButton.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -40,29 +43,36 @@ namespace VuFind\View\Helper\Bootstrap5;
  * @license  https://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class CopyToClipboardButton extends \Laminas\View\Helper\AbstractHelper
+class CopyToClipboardButton
 {
     /**
-     * This helper creates button for copying content of an element into clipboard
+     * Constructor.
      *
-     * @param string $elementSelector css selector for element to copy
-     * @param bool   $hideButtonText  controls whether the description of the button's purpose
+     * @param RendererInterface $view View renderer
+     */
+    #[Autowire]
+    public function __construct(
+        protected RendererInterface $view
+    ) {
+    }
+
+    /**
+     * This helper creates button for copying content of an element into clipboard.
+     *
+     * @param string  $elementSelector css selector for element to copy
+     * @param bool    $hideButtonText  controls whether the description of the button's purpose
      * is displayed as text or only with a title attribute
+     * @param ?string $buttonText      Optional alternative description of the button
      *
      * @return string HTML string
      */
-    public function __invoke(string $elementSelector, bool $hideButtonText = true)
+    public function __invoke(string $elementSelector, bool $hideButtonText = true, ?string $buttonText = null)
     {
         static $buttonNumber = 0;
         $buttonNumber++;
-        $view = $this->getView();
-        return $view->render(
+        return $this->view->render(
             'Helpers/copy-to-clipboard-button.phtml',
-            [
-                'selector' => $elementSelector,
-                'buttonNumber' => $buttonNumber,
-                'hideButtonText' => $hideButtonText,
-            ]
+            compact('elementSelector', 'buttonNumber', 'hideButtonText', 'buttonText')
         );
     }
 }

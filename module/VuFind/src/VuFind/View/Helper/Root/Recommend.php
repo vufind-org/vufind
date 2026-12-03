@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Recommendation module view helper
+ * Recommendation module view helper.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -29,10 +29,13 @@
 
 namespace VuFind\View\Helper\Root;
 
+use Laminas\View\Resolver\ResolverInterface;
 use VuFind\Recommend\RecommendInterface;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
- * Recommendation module view helper
+ * Recommendation module view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -40,9 +43,25 @@ use VuFind\Recommend\RecommendInterface;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class Recommend extends \Laminas\View\Helper\AbstractHelper
+class Recommend
 {
     use ClassBasedTemplateRendererTrait;
+
+    /**
+     * Constructor.
+     *
+     * @param TemplateRendererInterface $templateRenderer Template renderer
+     * @param ResolverInterface         $viewResolver     View resolver
+     * @param Context                   $context          Context helper
+     */
+    public function __construct(
+        TemplateRendererInterface $templateRenderer,
+        ResolverInterface $viewResolver,
+        #[Autowire(container: 'ViewHelperManager')]
+        Context $context,
+    ) {
+        $this->setClassBasedTemplateRendererDependencies($templateRenderer, $viewResolver, $context);
+    }
 
     /**
      * Render the output of a recommendation module.

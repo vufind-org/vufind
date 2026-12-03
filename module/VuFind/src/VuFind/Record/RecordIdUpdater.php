@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Record
@@ -30,10 +30,10 @@
 namespace VuFind\Record;
 
 use VuFind\Db\Service\CommentsServiceInterface;
-use VuFind\Db\Service\Feature\TransactionInterface;
 use VuFind\Db\Service\ResourceServiceInterface;
 use VuFind\Db\Service\ResourceTagsServiceInterface;
 use VuFind\Db\Service\UserResourceServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Class for updating the database when a record ID changes.
@@ -47,17 +47,21 @@ use VuFind\Db\Service\UserResourceServiceInterface;
 class RecordIdUpdater
 {
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param ResourceServiceInterface&TransactionInterface $resourceService     Resource database service
-     * @param CommentsServiceInterface                      $commentsService     Comments database service
-     * @param UserResourceServiceInterface                  $userResourceService User/Resource database service
-     * @param ResourceTagsServiceInterface                  $resourceTagsService Resource/Tags database service
+     * @param ResourceServiceInterface     $resourceService     Resource database service
+     * @param CommentsServiceInterface     $commentsService     Comments database service
+     * @param UserResourceServiceInterface $userResourceService User/Resource database service
+     * @param ResourceTagsServiceInterface $resourceTagsService Resource/Tags database service
      */
     public function __construct(
-        protected ResourceServiceInterface&TransactionInterface $resourceService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
+        protected ResourceServiceInterface $resourceService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected CommentsServiceInterface $commentsService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected UserResourceServiceInterface $userResourceService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ResourceTagsServiceInterface $resourceTagsService
     ) {
     }

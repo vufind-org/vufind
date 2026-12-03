@@ -1,11 +1,11 @@
 <?php
 
 /**
- * III Sierra REST API driver
+ * III Sierra REST API driver.
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2016-2024.
+ * Copyright (C) The National Library of Finland 2016-2025.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  ILS_Drivers
@@ -29,10 +29,11 @@
 
 namespace VuFind\ILS\Driver;
 
-use Laminas\Log\LoggerAwareInterface;
+use Psr\Log\LoggerAwareInterface;
 use VuFind\Date\DateException;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
+use VuFind\ILS\Logic\OnlinePaymentTrait;
 use VuFindHttp\HttpServiceAwareInterface;
 
 use function call_user_func_array;
@@ -46,7 +47,7 @@ use function is_string;
 use function strlen;
 
 /**
- * III Sierra REST API driver
+ * III Sierra REST API driver.
  *
  * @category VuFind
  * @package  ILS_Drivers
@@ -69,58 +70,61 @@ class SierraRest extends AbstractBase implements
     use \VuFind\I18n\HasSorterTrait;
     use \VuFind\Service\Feature\RetryTrait;
     use \VuFind\Config\Feature\ExplodeSettingTrait;
+    use OnlinePaymentTrait {
+        fineIsPayable as fineIsPayableBase;
+    }
 
     /**
-     * Fixed field number for location in holdings records
+     * Fixed field number for location in holdings records.
      *
      * @var string
      */
     public const HOLDINGS_LOCATION_FIELD = '40';
 
     /**
-     * Sierra INN-Reach Database connection
+     * Sierra INN-Reach Database connection.
      *
      * @var ?resource
      */
     protected $innReachDb = null;
 
     /**
-     * Fixed field number for item code 2 (ICODE2) in item records
+     * Fixed field number for item code 2 (ICODE2) in item records.
      *
      * @var string
      */
     public const ITEM_ICODE2_FIELD = '60';
 
     /**
-     * Fixed field number for item type (I TYPE) in item records
+     * Fixed field number for item type (I TYPE) in item records.
      *
      * @var string
      */
     public const ITEM_ITYPE_FIELD = '61';
 
     /**
-     * Fixed field number for item last checkin date (LCHKIN) in item records
+     * Fixed field number for item last checkin date (LCHKIN) in item records.
      *
      * @var string
      */
     public const ITEM_CHECKIN_DATE_FIELD = '68';
 
     /**
-     * Fixed field number for OPAC message (OPACMSG) in item records
+     * Fixed field number for OPAC message (OPACMSG) in item records.
      *
      * @var string
      */
     public const ITEM_OPAC_MESSAGE_FIELD = '108';
 
     /**
-     * Driver configuration
+     * Driver configuration.
      *
      * @var array
      */
     protected $config;
 
     /**
-     * Date converter
+     * Date converter.
      *
      * @var \VuFind\Date\Converter
      */
@@ -134,28 +138,28 @@ class SierraRest extends AbstractBase implements
     protected $sessionFactory;
 
     /**
-     * Session cache
+     * Session cache.
      *
      * @var \Laminas\Session\Container
      */
     protected $sessionCache;
 
     /**
-     * Whether item holds are enabled
+     * Whether item holds are enabled.
      *
      * @var bool
      */
     protected $itemHoldsEnabled;
 
     /**
-     * Item codes (ICODE2 in Sierra) for which item level hold is not allowed
+     * Item codes (ICODE2 in Sierra) for which item level hold is not allowed.
      *
      * @var array
      */
     protected $itemHoldExcludedItemCodes = [];
 
     /**
-     * Item types (I TYPE in Sierra) for which item level hold is not allowed
+     * Item types (I TYPE in Sierra) for which item level hold is not allowed.
      *
      * @var array
      */
@@ -170,28 +174,28 @@ class SierraRest extends AbstractBase implements
     protected $itemHoldBibLevels = null;
 
     /**
-     * Bib levels for which title level hold is allowed
+     * Bib levels for which title level hold is allowed.
      *
      * @var array
      */
     protected $titleHoldBibLevels = [];
 
     /**
-     * Default pickup location
+     * Default pickup location.
      *
      * @var string
      */
     protected $defaultPickUpLocation = '';
 
     /**
-     * Item statuses that allow placing an hold
+     * Item statuses that allow placing an hold.
      *
      * @var array
      */
     protected $validHoldStatuses = [];
 
     /**
-     * Title hold rules
+     * Title hold rules.
      *
      * @var array
      */
@@ -221,7 +225,7 @@ class SierraRest extends AbstractBase implements
     protected $titleHoldExcludedItemTypes = [];
 
     /**
-     * Mappings from item status codes to VuFind strings
+     * Mappings from item status codes to VuFind strings.
      *
      * @var array
      */
@@ -243,33 +247,54 @@ class SierraRest extends AbstractBase implements
     ];
 
     /**
-     * Mappings from patron block codes to VuFind strings
+     * Mappings from patron block codes to VuFind strings.
      */
     protected $patronBlockMappings = [];
 
     /**
-     * Mappings from fine types to VuFind strings
+     * Mappings from fine types to VuFind strings.
      *
      * @var array
      */
     protected $fineTypeMappings = [];
 
     /**
-     * Status codes indicating that a hold is available for pickup
+     * Sierra's types of fines that can be paid online.
+     *
+     * @var array
+     */
+    protected $onlinePayableFineTypes = [2, 4, 5, 6];
+
+    /**
+     * Mappings from fine types to tax percents (1/100ths of a percent).
+     *
+     * @var array
+     */
+    protected $feeTypeToTaxRateMappings = [];
+
+    /**
+     * Product code mappings for fines.
+     *
+     * @var array
+     */
+    protected $productCodeMappings = [];
+
+    /**
+     * Status codes indicating that a hold is available for pickup.
      *
      * @var array
      */
     protected $holdAvailableCodes = ['b', 'j', 'i'];
 
     /**
-     * Status codes indicating that a hold is in transit
+     * Status codes indicating that a hold is in transit.
      *
      * @var array
      */
     protected $holdInTransitCodes = ['t'];
 
     /**
-     * Available API version
+     * Available API version.
      *
      * Functionality requiring a specific minimum version:
      *
@@ -277,6 +302,10 @@ class SierraRest extends AbstractBase implements
      *   - last pickup date for holds
      * v5.1 (technically still v5 but added in a later revision):
      *   - summary holdings information (especially for serials)
+     * v6:
+     *   - patron authentication with global patron data access using a method other than "native"
+     * v6.4 (technically still v6 but added in a later revision):
+     *   - return date included in new entries of checkout history (no change in API request needed)
      *
      * Note that API version 3 is deprecated in Sierra 5.1 and will be removed later
      * on (reported March 2020).
@@ -286,7 +315,7 @@ class SierraRest extends AbstractBase implements
     protected $apiVersion = 6;
 
     /**
-     * API base path
+     * API base path.
      *
      * This should correspond to $apiVersion above
      *
@@ -295,7 +324,7 @@ class SierraRest extends AbstractBase implements
     protected $apiBase = 'v6';
 
     /**
-     * Statistic group to use e.g. when renewing loans or placing holds
+     * Statistic group to use e.g. when renewing loans or placing holds.
      *
      * @var ?int
      */
@@ -309,7 +338,7 @@ class SierraRest extends AbstractBase implements
     protected $sortItemsByEnumChron;
 
     /**
-     * Whether to allow canceling of available holds
+     * Whether to allow canceling of available holds.
      *
      * @var bool
      */
@@ -332,7 +361,7 @@ class SierraRest extends AbstractBase implements
     protected $httpRetryCount = 2;
 
     /**
-     * Exception message regexp patterns for request errors that can be retried
+     * Exception message regexp patterns for request errors that can be retried.
      *
      * @var array
      */
@@ -344,21 +373,21 @@ class SierraRest extends AbstractBase implements
     ];
 
     /**
-     * Bib cache entry life time in seconds
+     * Bib cache entry life time in seconds.
      *
      * @var int
      */
     protected $bibCacheTTL = 300;
 
     /**
-     * Item cache entry life time in seconds
+     * Item cache entry life time in seconds.
      *
      * @var int
      */
     protected $itemCacheTTL = 300;
 
     /**
-     * Life time in seconds for cached items of a bibliographic record
+     * Life time in seconds for cached items of a bibliographic record.
      *
      * It is recommended to keep this fairly short to ensure that any recent changes
      * (such as placing a hold) are reflected correctly in holdings.
@@ -390,7 +419,7 @@ class SierraRest extends AbstractBase implements
     ];
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \VuFind\Date\Converter $dateConverter  Date converter object
      * @param callable               $sessionFactory Factory function returning
@@ -482,6 +511,22 @@ class SierraRest extends AbstractBase implements
         }
         $this->patronBlockMappings = $this->config['PatronBlockMappings'] ?? [];
         $this->fineTypeMappings = (array)($this->config['FineTypeMappings'] ?? []);
+        if ($types = $this->config['OnlinePayment']['fineTypes'] ?? '') {
+            $this->onlinePayableFineTypes = $this->explodeSetting($types, 'trim', ',');
+        }
+        if ($mappings = $this->config['OnlinePayment']['driverProductCodeMappings'] ?? []) {
+            foreach ($mappings as $mapping) {
+                $parts = explode('=', $mapping, 2);
+                if (!isset($parts[1])) {
+                    continue;
+                }
+                $this->productCodeMappings[] = [
+                    'productCode' => $parts[0],
+                    'regexp' => $parts[1],
+                ];
+            }
+        }
+        $this->feeTypeToTaxRateMappings = $this->config['OnlinePayment']['feeTypeToTaxRateMappings'] ?? [];
 
         if (isset($this->config['Catalog']['api_version'])) {
             $this->apiVersion = $this->config['Catalog']['api_version'];
@@ -512,7 +557,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Establish INN-Reach database connection
+     * Establish INN-Reach database connection.
      *
      * @return ?resource
      */
@@ -532,7 +577,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get Status
+     * Get Status.
      *
      * This is responsible for retrieving the status information of a certain
      * record.
@@ -548,7 +593,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get Statuses
+     * Get Statuses.
      *
      * This is responsible for retrieving the status information for a
      * collection of records.
@@ -567,7 +612,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get Holding
+     * Get Holding.
      *
      * This is responsible for retrieving the holding information of a certain
      * record.
@@ -579,8 +624,6 @@ class SierraRest extends AbstractBase implements
      * @return mixed     On success, an associative array with the following keys:
      * id, availability (boolean), status, location, reserve, callnumber, duedate,
      * number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
@@ -588,7 +631,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get Purchase History
+     * Get Purchase History.
      *
      * This is responsible for retrieving the acquisitions history data for the
      * specific record (usually recently received issues of a serial).
@@ -596,8 +639,6 @@ class SierraRest extends AbstractBase implements
      * @param string $id The record id to retrieve the info for
      *
      * @return mixed     An array with the acquisitions data on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getPurchaseHistory($id)
     {
@@ -605,31 +646,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get New Items
-     *
-     * Retrieve the IDs of items recently added to the catalog.
-     *
-     * @param int $page    Page number of results to retrieve (counting starts at 1)
-     * @param int $limit   The size of each page of results to retrieve
-     * @param int $daysOld The maximum age of records to retrieve in days (max. 30)
-     * @param int $fundId  optional fund ID to use for limiting results (use a value
-     * returned by getFunds, or exclude for no limit); note that "fund" may be a
-     * misnomer - if funds are not an appropriate way to limit your new item
-     * results, you can return a different set of values from getFunds. The
-     * important thing is that this parameter supports an ID returned by getFunds,
-     * whatever that may mean.
-     *
-     * @return array       Associative array with 'count' and 'results' keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
-     */
-    public function getNewItems($page, $limit, $daysOld, $fundId = null)
-    {
-        return ['count' => 0, 'results' => []];
-    }
-
-    /**
-     * Find Reserves
+     * Find Reserves.
      *
      * Obtain information on course reserves.
      *
@@ -638,26 +655,23 @@ class SierraRest extends AbstractBase implements
      * @param string $dept   ID from getDepartments (empty string to match all)
      *
      * @return mixed An array of associative arrays representing reserve items.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function findReserves($course, $inst, $dept)
     {
         return [];
     }
 
     /**
-     * Patron Login
+     * Patron Login.
      *
      * This is responsible for authenticating a patron against the catalog.
      *
      * @param string $username The patron username
      * @param string $password The patron password
      *
-     * @return mixed           Associative array of patron info on successful login,
+     * @return ?array          Associative array of patron info on successful login,
      * null on unsuccessful login.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function patronLogin($username, $password)
     {
@@ -675,25 +689,16 @@ class SierraRest extends AbstractBase implements
                 return null;
             }
         }
-
-        $firstname = '';
-        $lastname = '';
-        if (!empty($patron['names'])) {
-            $name = $patron['names'][0];
-            $parts = explode(', ', $name, 2);
-            $lastname = $parts[0];
-            $firstname = $parts[1] ?? '';
-        }
-        return [
-            'id' => $patron['id'],
-            'firstname' => $firstname,
-            'lastname' => $lastname,
-            'cat_username' => $username,
-            'cat_password' => $password,
-            'email' => !empty($patron['emails']) ? $patron['emails'][0] : '',
-            'major' => null,
-            'college' => null,
-        ];
+        $name = $patron['names'][0] ?? '';
+        [$lastname, $firstname] = $this->getLastAndFirstName($name);
+        return $this->createPatronArray(
+            id: $patron['id'],
+            firstname: $firstname,
+            lastname: $lastname,
+            cat_username: $username,
+            cat_password: $password,
+            email: $patron['emails'][0] ?? null
+        );
     }
 
     /**
@@ -723,7 +728,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get Patron Profile
+     * Get Patron Profile.
      *
      * This is responsible for retrieving the profile for a specific patron.
      *
@@ -746,16 +751,11 @@ class SierraRest extends AbstractBase implements
         if (empty($result)) {
             return [];
         }
-        $firstname = '';
-        $lastname = '';
         $address = '';
         $zip = '';
         $city = '';
-        if (!empty($result['names'])) {
-            $nameParts = explode(', ', $result['names'][0], 2);
-            $lastname = $nameParts[0];
-            $firstname = $nameParts[1] ?? '';
-        }
+        [$lastname, $firstname] = $this->getLastAndFirstName($result['names'][0] ?? '');
+
         if (!empty($result['addresses'][0]['lines'][1])) {
             $address = $result['addresses'][0]['lines'][0];
             $postalParts = explode(' ', $result['addresses'][0]['lines'][1], 2);
@@ -766,27 +766,27 @@ class SierraRest extends AbstractBase implements
                 $city = $postalParts[0];
             }
         }
-        $expirationDate = !empty($result['expirationDate'])
+        return $this->createProfileArray(
+            firstname: $firstname,
+            lastname: $lastname,
+            phone: $result['phones'][0]['number'] ?? null,
+            address1: $address,
+            zip: $zip,
+            city: $city,
+            birthdate: $result['birthDate'] ?? '',
+            expiration_date: !empty($result['expirationDate'])
                 ? $this->dateConverter->convertToDisplayDate(
                     'Y-m-d',
                     $result['expirationDate']
-                ) : null;
-        return [
-            'firstname' => $firstname,
-            'lastname' => $lastname,
-            'phone' => !empty($result['phones'][0]['number'])
-                ? $result['phones'][0]['number'] : '',
-            'email' => !empty($result['emails']) ? $result['emails'][0] : '',
-            'address1' => $address,
-            'zip' => $zip,
-            'city' => $city,
-            'birthdate' => $result['birthDate'] ?? '',
-            'expiration_date' => $expirationDate,
-        ];
+                ) : null,
+            nonDefaultFields: [
+                'email' => $result['emails'][0] ?? null,
+            ]
+        );
     }
 
     /**
-     * Get Patron Transactions
+     * Get Patron Transactions.
      *
      * This is responsible for retrieving all transactions (i.e. checked out items)
      * by a specific patron.
@@ -881,7 +881,9 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get Renew Details
+     * Get Renew Details.
+     *
+     * This function returns the details required to renew items.
      *
      * @param array $checkOutDetails An array of item data
      *
@@ -893,7 +895,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Renew My Items
+     * Renew My Items.
      *
      * Function for attempting to renew a patron's items. The data in
      * $renewDetails['details'] is determined by getRenewDetails().
@@ -943,7 +945,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get Patron Transaction History
+     * Get Patron Transaction History.
      *
      * This is responsible for retrieving all historic transactions (i.e. checked
      * out items) by a specific patron.
@@ -984,6 +986,9 @@ class SierraRest extends AbstractBase implements
         $items = $this->getItemsWithBibsForTransactions($result['entries'], $patron);
         $transactions = [];
         foreach ($result['entries'] as $entry) {
+            $returnDate = ($date = $entry['returnDate'] ?? null)
+                ? $this->dateConverter->convertToDisplayDate('Y-m-d', $date)
+                : false;
             $transaction = [
                 'id' => '',
                 'row_id' => $this->extractId($entry['id']),
@@ -992,6 +997,7 @@ class SierraRest extends AbstractBase implements
                     'Y-m-d',
                     $entry['outDate']
                 ),
+                'returnDate' => $returnDate,
             ];
             $item = $items[$transaction['item_id']] ?? null;
             $transaction['volume'] = $item ? $this->extractVolume($item) : '';
@@ -1016,7 +1022,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Purge Patron Transaction History
+     * Purge Patron Transaction History.
      *
      * @param array  $patron The patron array from patronLogin
      * @param ?array $ids    IDs to purge, or null for all
@@ -1073,7 +1079,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get Patron Holds
+     * Get Patron Holds.
      *
      * This is responsible for retrieving all holds by a specific patron.
      *
@@ -1217,9 +1223,6 @@ class SierraRest extends AbstractBase implements
         if ($this->config['InnReach']['enabled'] ?? false) {
             foreach ($holds as $n => $hold) {
                 if (!empty($hold['item_id']) && strstr($hold['item_id'], $this->config['InnReach']['identifier'])) {
-                    $id = $hold['id'];
-                    $volume = $hold['volume'];
-
                     $innReach = $this->getInnReachHoldTitleInfoFromId($hold['reqnum'], $hold['id']);
                     if (!empty($innReach)) {
                         $holds[$n]['id'] = $innReach['id'];
@@ -1233,7 +1236,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Cancel Holds
+     * Cancel Holds.
      *
      * Attempts to Cancel a hold. The data in $cancelDetails['details'] is taken from
      * holds' cancel_details field.
@@ -1281,7 +1284,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Update holds
+     * Update holds.
      *
      * This is responsible for changing the status of hold requests
      *
@@ -1368,7 +1371,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get Pick Up Locations
+     * Get Pick Up Locations.
      *
      * This is responsible for getting a list of valid library locations for
      * holds / recall retrieval
@@ -1386,9 +1389,8 @@ class SierraRest extends AbstractBase implements
      * @throws ILSException
      * @return array        An array of associative arrays with locationID and
      * locationDisplay keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getPickUpLocations($patron = false, $holdDetails = null)
     {
         if (!empty($this->config['pickUpLocations'])) {
@@ -1441,7 +1443,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get Default Pick Up Location
+     * Get Default Pick Up Location.
      *
      * Returns the default pick up location
      *
@@ -1454,16 +1456,15 @@ class SierraRest extends AbstractBase implements
      *
      * @return false|string      The default pickup location for the patron or false
      * if the user has to choose.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getDefaultPickUpLocation($patron = false, $holdDetails = null)
     {
         return $this->defaultPickUpLocation;
     }
 
     /**
-     * Check if request is valid
+     * Check if request is valid.
      *
      * This is responsible for determining if an item is requestable
      *
@@ -1499,7 +1500,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Place Hold
+     * Place Hold.
      *
      * Attempts to place a hold or recall on a particular item and returns
      * an array with result details or throws an exception on failure of support
@@ -1560,7 +1561,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get Patron Fines
+     * Get Patron Fines.
      *
      * This is responsible for retrieving all fines by a specific patron.
      *
@@ -1576,6 +1577,7 @@ class SierraRest extends AbstractBase implements
             [$this->apiBase, 'patrons', $patron['id'], 'fines'],
             [
                 'limit' => 10000,
+                'fields' => 'default,invoiceNumber',
             ],
             'GET',
             $patron
@@ -1623,11 +1625,11 @@ class SierraRest extends AbstractBase implements
                 }
             }
 
-            $fines[] = [
-                'amount' => $amount * 100,
+            $fine = [
+                'amount' => (int)round($amount * 100),
                 'fine' => $this->fineTypeMappings[$type] ?? $type,
                 'description' => $entry['description'] ?? '',
-                'balance' => $balance * 100,
+                'balance' => (int)round($balance * 100),
                 'createdate' => $this->dateConverter->convertToDisplayDate(
                     'Y-m-d',
                     $entry['assessedDate']
@@ -1635,13 +1637,285 @@ class SierraRest extends AbstractBase implements
                 'checkout' => '',
                 'id' => $this->formatBibId($bibId),
                 'title' => $title,
+                'fineId' => $this->extractId($entry['id']),
+                'organization' => substr($entry['location']['code'] ?? '', 0, 1),
+                'productCode' => $this->getFineProductCode($entry),
+                '__invoice_number' => $entry['invoiceNumber'], // Internal invoice number required for payment
             ];
+            $fine['payableOnline'] = $this->fineIsPayable($fine, $entry);
+            $fine['taxPercent'] = $this->getFineTaxRate($fine, $entry);
+            $fines[] = $fine;
         }
         return $fines;
     }
 
     /**
-     * Change Password
+     * Register a payment.
+     *
+     * This is called after a successful online payment.
+     *
+     * @param array   $patron                  Patron
+     * @param int     $amount                  Amount to be registered as paid
+     * @param string  $localPaymentIdentifier  Local payment identifier
+     * @param ?string $remotePaymentIdentifier Remote payment identifier
+     * @param int     $paymentId               Internal payment id
+     * @param ?array  $fineIds                 Fine IDs to mark paid or null for bulk payment
+     *
+     * @throws ILSException
+     * @return array Associative array with keys success (bool, always) and reason (string, on error)
+     */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    public function registerPayment(
+        array $patron,
+        int $amount,
+        string $localPaymentIdentifier,
+        ?string $remotePaymentIdentifier,
+        int $paymentId,
+        ?array $fineIds = null
+    ): array {
+        if (empty($fineIds)) {
+            $this->logError('Bulk payment not supported');
+            throw new ILSException('Bulk payment not supported');
+        }
+
+        $fines = $this->getMyFines($patron);
+        if (!$fines) {
+            $this->logError('No fines to pay found');
+            return [
+                'success' => false,
+                'reason' => 'Payment::error_fines_changed',
+            ];
+        }
+
+        $amountRemaining = $amount;
+        $payments = [];
+        foreach ($fines as $fine) {
+            if (
+                in_array($fine['fineId'], $fineIds)
+                && $fine['payableOnline'] && $fine['balance'] > 0
+            ) {
+                $pay = (int)round(min($fine['balance'], $amountRemaining));
+                $payments[] = [
+                    'amount' => $pay,
+                    'paymentType' => 1,
+                    'invoiceNumber' => (string)$fine['__invoice_number'],
+                ];
+                $amountRemaining -= $pay;
+            }
+        }
+        if (!$payments) {
+            $this->logError('Fine IDs do not match any of the payable fines');
+            return [
+                'success' => false,
+                'reason' => 'Payment::error_fines_changed',
+            ];
+        }
+
+        $request = [
+            'payments' => $payments,
+        ];
+        if ($this->statGroup) {
+            $request['statgroup'] = $this->statGroup;
+        }
+
+        $result = $this->makeRequest(
+            [
+                'v6', 'patrons', $patron['id'], 'fines', 'payment',
+            ],
+            json_encode($request),
+            'PUT',
+            $patron,
+            true
+        );
+
+        if (!in_array($result['statusCode'], ['200', '204'])) {
+            $this->logError(
+                "Payment request failed with status code {$result['statusCode']}: "
+                . (var_export($result['response'] ?? '', true))
+            );
+            return [
+                'success' => false,
+                'reason' => 'Payment::error_payment_request_failed',
+            ];
+        }
+        // Sierra doesn't support storing any remaining amount, so we'll just have to
+        // live with the assumption that any fine amount didn't somehow get smaller
+        // during payment. That would be unlikely in any case.
+
+        // Clear patron's block cache
+        $patronId = $patron['id'];
+        $cacheId = "blocks|$patronId";
+        $this->removeCachedData($cacheId);
+
+        return [
+            'success' => true,
+        ];
+    }
+
+    /**
+     * Get password recovery data for a user.
+     *
+     * @param array $params Required params such as cat_username and email
+     *
+     * @return array Associative array of the results
+     */
+    public function getPasswordRecoveryData($params)
+    {
+        // We need a username and an email address to find the account:
+        if (empty($params['cat_username'])) {
+            return [
+                'success' => false,
+                'error' => 'Username cannot be blank',
+            ];
+        }
+        if (empty($params['email'])) {
+            return [
+                'success' => false,
+                'error' => 'no_email_address',
+            ];
+        }
+
+        $request = [
+            'queries' => [
+                [
+                    'target' => [
+                        'record' => [
+                            'type' => 'patron',
+                        ],
+                        'field' => [
+                            'tag' => 'b',
+                        ],
+                    ],
+                    'expr' => [
+                        'op' => 'equals',
+                        'operands' => [
+                            str_replace(' ', '', $params['cat_username']),
+                        ],
+                    ],
+                ],
+                'and',
+                [
+                    'target' => [
+                        'record' => [
+                            'type' => 'patron',
+                        ],
+                        'field' => [
+                            'tag' => 'z',
+                        ],
+                    ],
+                    'expr' => [
+                        'op' => 'equals',
+                        'operands' => [
+                            trim($params['email']),
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        $result = $this->makeRequest(
+            [
+                [
+                    'type' => 'encoded',
+                    'value' => 'v6/patrons/query?offset=0&limit=1',
+                ],
+            ],
+            json_encode($request),
+            'POST'
+        );
+
+        if (
+            $result['total'] === 1
+            && $link = $result['entries'][0]['link'] ?? null
+        ) {
+            $patronId = $this->extractId($link);
+
+            // Check that there's an existing PIN in varFields:
+            $result = $this->makeRequest(
+                [$this->apiBase, 'patrons', $patronId],
+                [
+                    'fields' => 'varFields',
+                ],
+                'GET'
+            );
+            $pinExists = false;
+            foreach ($result['varFields'] ?? [] as $field) {
+                if ('=' === $field['fieldTag']) {
+                    $pinExists = true;
+                    break;
+                }
+            }
+            if (!$pinExists) {
+                return [
+                    'success' => false,
+                    'error' => 'authentication_error_account_locked',
+                ];
+            }
+            return [
+                'success' => true,
+                'data' => [
+                    'username' => $params['cat_username'],
+                    'email' => $params['email'],
+                    'details' => [
+                        'id' => $patronId,
+                    ],
+                ],
+            ];
+        }
+        return [
+            'success' => false,
+            'error' => 'recovery_user_not_found',
+        ];
+    }
+
+    /**
+     * Reset a user's password using password recovery data.
+     *
+     * @param array $details Driver-specific account recovery details.
+     * @param array $params  User-entered form parameters.
+     *
+     * @throws ILSException
+     * @return array Status
+     */
+    public function resetPassword(array $details, array $params)
+    {
+        if (empty($details['id']) || empty($params['password'])) {
+            return [
+                'success' => false,
+                'error' => 'error_inconsistent_parameters',
+            ];
+        }
+        $request = [
+            'pin' => $params['password'],
+        ];
+        $result = $this->makeRequest(
+            [
+                'v6', 'patrons', $details['id'],
+            ],
+            json_encode($request),
+            'PUT',
+            false,
+            true
+        );
+
+        if (!in_array($result['statusCode'], ['200', '204'])) {
+            $this->logError(
+                "Patron update request failed with status code {$result['statusCode']}: "
+                . (var_export($result['response'] ?? '', true))
+            );
+            return [
+                'success' => false,
+                'error' => 'An error has occurred',
+            ];
+        }
+
+        return [
+            'success' => true,
+        ];
+    }
+
+    /**
+     * Change Password.
      *
      * Attempts to change patron password (PIN code)
      *
@@ -1652,7 +1926,8 @@ class SierraRest extends AbstractBase implements
      * 'newPassword' New password
      *
      * @return array An array of data on the request including
-     * whether or not it was successful and a system message (if available)
+     * whether it was successful or not and a system message (if available)
+     * @throws ILSException
      */
     public function changePassword($details)
     {
@@ -1667,14 +1942,7 @@ class SierraRest extends AbstractBase implements
                 'success' => false, 'status' => 'authentication_error_invalid',
             ];
         }
-
-        $newPIN = preg_replace('/[^\d]/', '', trim($details['newPassword']));
-        if (strlen($newPIN) != 4) {
-            return [
-                'success' => false, 'status' => 'password_error_invalid',
-            ];
-        }
-
+        $newPIN = trim($details['newPassword']);
         $request = ['pin' => $newPIN];
 
         $result = $this->makeRequest(
@@ -1703,10 +1971,9 @@ class SierraRest extends AbstractBase implements
      * @param array  $params   Optional feature-specific parameters (array)
      *
      * @return array An array with key-value pairs.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getConfig($function, $params = [])
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    public function getConfig(string $function, array $params = []): array
     {
         if ('getMyTransactions' === $function) {
             return [
@@ -1715,7 +1982,7 @@ class SierraRest extends AbstractBase implements
         }
         if ('getMyTransactionHistory' === $function) {
             if (empty($this->config['TransactionHistory']['enabled'])) {
-                return false;
+                return [];
             }
             return [
                 'max_results' => 100,
@@ -1728,7 +1995,18 @@ class SierraRest extends AbstractBase implements
                 'purge_selected'  => $this->config['TransactionHistory']['purgeSelected'] ?? true,
             ];
         }
-        return $this->config[$function] ?? false;
+        if ('getPasswordRecoveryData' === $function || 'resetPassword' === $function) {
+            $config = $this->config['PasswordRecovery'] ?? [];
+            return ($config['enabled'] ?? false) ? $config : [];
+        }
+        if ('OnlinePayment' === $function) {
+            $result = $this->config['OnlinePayment'] ?? [];
+            $result['exactBalanceRequired'] = false;
+            $result['selectFines'] = true;
+            return $result;
+        }
+
+        return $this->config[$function] ?? [];
     }
 
     /**
@@ -1740,9 +2018,8 @@ class SierraRest extends AbstractBase implements
      *
      * @return bool True if the method can be called with the given parameters,
      * false otherwise.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function supportsMethod($method, $params)
     {
         // Changing password is only available if properly configured.
@@ -1761,7 +2038,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Extract an ID from a URL (last number)
+     * Extract an ID from a URL (last number).
      *
      * @param string $url URL containing the ID
      *
@@ -1774,7 +2051,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Extract volume from item record's varFields
+     * Extract volume from item record's varFields.
      *
      * @param array $item Item record from Sierra
      *
@@ -1793,7 +2070,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Make Request
+     * Make Request.
      *
      * Makes a request to the Sierra REST API
      *
@@ -1868,7 +2145,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Callback used by makeRequest
+     * Callback used by makeRequest.
      *
      * @param array  $hierarchy    Array of values to embed in the URL path of the
      * request
@@ -2004,7 +2281,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Build an API URL from a hierarchy array
+     * Build an API URL from a hierarchy array.
      *
      * @param array $hierarchy Hierarchy
      *
@@ -2014,6 +2291,13 @@ class SierraRest extends AbstractBase implements
     {
         $url = $this->config['Catalog']['host'];
         foreach ($hierarchy as $value) {
+            if (is_array($value)) {
+                if ('encoded' === $value['type']) {
+                    $url .= '/' . $value['value'];
+                    continue;
+                }
+                $value = $value['value'];
+            }
             $url .= '/' . urlencode($value);
         }
         return $url;
@@ -2098,7 +2382,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Login and retrieve authorization code for the patron
+     * Login and retrieve authorization code for the patron.
      *
      * @param array $patron Patron information
      *
@@ -2218,7 +2502,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Create a HTTP client
+     * Create a HTTP client.
      *
      * @param string $url Request URL
      *
@@ -2275,7 +2559,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get due status for a checkout
+     * Get due status for a checkout.
      *
      * @param array $checkout Checkout
      *
@@ -2301,7 +2585,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get Item Statuses
+     * Get Item Statuses.
      *
      * This is responsible for retrieving the status information of a certain
      * record.
@@ -2372,7 +2656,7 @@ class SierraRest extends AbstractBase implements
             if (isset($item['fixedFields'][static::ITEM_OPAC_MESSAGE_FIELD])) {
                 $opacMsg = $item['fixedFields'][static::ITEM_OPAC_MESSAGE_FIELD];
                 $trimmedMsg = trim($opacMsg['value']);
-                if (strlen($trimmedMsg) && $trimmedMsg != '-') {
+                if (strlen($trimmedMsg) && $trimmedMsg !== '-') {
                     $notes[] = $this->translateOpacMessage(
                         trim($opacMsg['value'])
                     );
@@ -2475,7 +2759,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Extract the actual call number from item's call number field
+     * Extract the actual call number from item's call number field.
      *
      * @param string $callNumber Call number field
      *
@@ -2487,7 +2771,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get textual messages for orders
+     * Get textual messages for orders.
      *
      * @param array $orders Orders
      *
@@ -2517,7 +2801,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get holdings fields according to configuration
+     * Get holdings fields according to configuration.
      *
      * @param array $holdings Holdings records
      *
@@ -2630,7 +2914,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get name for a location code
+     * Get name for a location code.
      *
      * @param string $locationCode Location code
      *
@@ -2669,7 +2953,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Translate location name
+     * Translate location name.
      *
      * @param array $location Location
      *
@@ -2689,7 +2973,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Status item sort function
+     * Status item sort function.
      *
      * @param array $a First status record to compare
      * @param array $b Second status record to compare
@@ -2709,7 +2993,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Translate OPAC message
+     * Translate OPAC message.
      *
      * @param string $code OPAC message code
      *
@@ -2738,7 +3022,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get status for an item
+     * Get status for an item.
      *
      * @param array $item Item from Sierra
      *
@@ -2789,7 +3073,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Determine whether an item is holdable
+     * Determine whether an item is holdable.
      *
      * @param array $item Item from Sierra
      * @param array $bib  Bib record from Sierra
@@ -2846,7 +3130,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get patron's blocks, if any
+     * Get patron's blocks, if any.
      *
      * @param array $patron Patron
      *
@@ -2867,7 +3151,7 @@ class SierraRest extends AbstractBase implements
             );
             if (
                 !empty($result['blockInfo'])
-                && trim($result['blockInfo']['code']) != '-'
+                && trim($result['blockInfo']['code']) !== '-'
             ) {
                 $code = trim($result['blockInfo']['code']);
                 $blockReason = [$this->patronBlockMappings[$code] ?? $code];
@@ -2880,7 +3164,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Pickup location sort function
+     * Pickup location sort function.
      *
      * @param array $a First pickup location record to compare
      * @param array $b Second pickup location record to compare
@@ -2893,7 +3177,7 @@ class SierraRest extends AbstractBase implements
             $a['locationDisplay'],
             $b['locationDisplay']
         );
-        if ($result == 0) {
+        if ($result === 0) {
             $result = $a['locationID'] - $b['locationID'];
         }
         return $result;
@@ -2921,7 +3205,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Hold Error
+     * Hold Error.
      *
      * Returns a Hold Error Message
      *
@@ -2939,7 +3223,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Format an error message received from Sierra
+     * Format an error message received from Sierra.
      *
      * @param string $msg An error message string
      *
@@ -2966,7 +3250,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get record data from cache and check that it has the requested fields
+     * Get record data from cache and check that it has the requested fields.
      *
      * @param string $cacheId Cache entry ID
      * @param array  $fields  Requested fields
@@ -2991,7 +3275,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Insert record data and its field list into the cache
+     * Insert record data and its field list into the cache.
      *
      * @param string $cacheId Cache entry ID
      * @param array  $fields  Fields contained in the data
@@ -3006,7 +3290,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Fetch fields for a bib record from Sierra
+     * Fetch fields for a bib record from Sierra.
      *
      * Note: This method can return cached data
      *
@@ -3023,7 +3307,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Fetch fields for records from Sierra
+     * Fetch fields for records from Sierra.
      *
      * Note: This method can return cached data
      *
@@ -3087,7 +3371,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Fetch fields for bib records from Sierra
+     * Fetch fields for bib records from Sierra.
      *
      * Note: This method can return cached data
      *
@@ -3104,7 +3388,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Fetch fields for item records from Sierra
+     * Fetch fields for item records from Sierra.
      *
      * Note: This method can return cached data
      *
@@ -3121,7 +3405,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get all items for a bib record
+     * Get all items for a bib record.
      *
      * Note: This method can return cached data
      *
@@ -3223,7 +3507,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Check if we re using a patron-specific access token
+     * Check if we re using a patron-specific access token.
      *
      * @return bool
      */
@@ -3234,7 +3518,7 @@ class SierraRest extends AbstractBase implements
 
     /**
      * Get patron information via authentication token when using patron-specific
-     * access
+     * access.
      *
      * @param string $username The patron username
      * @param string $password The patron password
@@ -3275,7 +3559,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Authenticate a patron
+     * Authenticate a patron.
      *
      * Returns patron information on success and null on failure
      *
@@ -3347,7 +3631,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Authenticate a patron using the API version 5 endpoints
+     * Authenticate a patron using the API version 5 endpoints.
      *
      * Returns patron information on success and null on failure
      *
@@ -3400,7 +3684,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Authenticate a patron using the API version 6 patrons/auth endpoint
+     * Authenticate a patron using the API version 6 patrons/auth endpoint.
      *
      * Returns patron information on success and null on failure
      *
@@ -3439,7 +3723,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Get items and their bibs for an array of transactions
+     * Get items and their bibs for an array of transactions.
      *
      * @param array $transactions Transaction list
      * @param array $patron       The patron array from patronLogin
@@ -3492,7 +3776,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Check if bib matches title hold rules
+     * Check if bib matches title hold rules.
      *
      * @param array $bib    Bibliographic record fields
      * @param array $patron An array of patron data
@@ -3546,7 +3830,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Gets title information for holds placed in an INN-Reach system
+     * Gets title information for holds placed in an INN-Reach system.
      *
      * @param $holdId the id of the hold from Sierra
      * @param $bibId  the id of the bib from Sierra
@@ -3594,7 +3878,7 @@ class SierraRest extends AbstractBase implements
     }
 
     /**
-     * Gets title information for checked out items from INN-Reach systems
+     * Gets title information for checked out items from INN-Reach systems.
      *
      * @param $checkOutId the id of the checkout from Sierra
      * @param $bibId      the id of the bib from Sierra
@@ -3637,5 +3921,68 @@ WHERE
             $titleInfo['author'] = 'Unknown Author';
         }
         return $titleInfo;
+    }
+
+    /**
+     * Check if a fine is payable.
+     *
+     * @param array $fine       Fine
+     * @param array $sierraFine Sierra fine entry
+     *
+     * @return bool
+     */
+    protected function fineIsPayable(array $fine, array $sierraFine): bool
+    {
+        if (!$this->fineIsPayableBase($fine)) {
+            return false;
+        }
+        $code = $sierraFine['chargeType']['code'] ?? 0;
+        if (in_array($code, $this->onlinePayableFineTypes)) {
+            return true;
+        }
+        $desc = $fine['description'] ?? '';
+        foreach ((array)($this->config['OnlinePayment']['manualFineDescriptions'] ?? []) as $pattern) {
+            if (preg_match($pattern, $desc)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Get a product code for a fine.
+     *
+     * @param array $fine Fine
+     *
+     * @return ?string
+     */
+    protected function getFineProductCode(array $fine): ?string
+    {
+        $location = $fine['location']['code'] ?? '';
+        $type = $fine['chargeType']['code'] ?? 0;
+        $desc = $fine['description'] ?? '';
+
+        $key = "$location--$type--$desc";
+        foreach ($this->productCodeMappings as $mapping) {
+            if (preg_match($mapping['regexp'], $key)) {
+                return $mapping['productCode'];
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Get tax rate for a fine.
+     *
+     * @param array $fine       Fine
+     * @param array $sierraFine Sierra fine entry
+     *
+     * @return int 1/100ths of a percent
+     */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    protected function getFineTaxRate(array $fine, array $sierraFine): int
+    {
+        $code = $sierraFine['chargeType']['code'] ?? 0;
+        return $this->feeTypeToTaxRateMappings[$code] ?? 0;
     }
 }

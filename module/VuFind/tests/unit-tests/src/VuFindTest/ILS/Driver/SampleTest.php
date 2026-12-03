@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -32,7 +32,7 @@ namespace VuFindTest\ILS\Driver;
 use VuFind\ILS\Driver\Sample;
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * @category VuFind
  * @package  Tests
@@ -61,13 +61,12 @@ class SampleTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test that sample driver never returns new items.
+     * Test that sample driver never returns departments.
      *
      * @return void
      */
-    public function testGetNewItems()
+    public function testGetDepartments()
     {
-        $new = $this->driver->getNewItems(1, 1, 1);
-        $this->assertEquals(0, $new['count']);
+        $this->assertSame([], $this->driver->getDepartments());
     }
 }

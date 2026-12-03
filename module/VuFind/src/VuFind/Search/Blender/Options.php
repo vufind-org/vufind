@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Blender aspect of the Search Multi-class (Options)
+ * Blender aspect of the Search Multi-class (Options).
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search_Blender
@@ -30,8 +30,10 @@
 
 namespace VuFind\Search\Blender;
 
+use VuFind\Config\ConfigManagerInterface;
+
 /**
- * Blender Search Options
+ * Blender Search Options.
  *
  * @category VuFind
  * @package  Search_Blender
@@ -43,22 +45,50 @@ namespace VuFind\Search\Blender;
 class Options extends \VuFind\Search\Solr\Options
 {
     /**
-     * Maximum number of results (400 by default)
+     * Configuration file to read search settings from.
      *
-     * @var int
+     * Note that any change to this must be made before calling the constructor of this class.
+     *
+     * @var string
      */
-    protected $resultLimit = 400;
+    protected string $searchIni = 'Blender';
 
     /**
-     * Constructor
+     * Configuration file to read facet settings from.
      *
-     * @param \VuFind\Config\PluginManager $configLoader Config loader
+     * Note that any change to this must be made before calling the constructor of this class.
+     *
+     * @var string
      */
-    public function __construct(\VuFind\Config\PluginManager $configLoader)
+    protected string $facetsIni = 'Blender';
+
+    /**
+     * The route name for the search results action.
+     *
+     * @var string
+     */
+    protected string $searchAction = 'blender-results';
+
+    /**
+     * The route name for the advanced search action.
+     *
+     * @var string
+     */
+    protected string $advancedSearchAction = 'blender-advanced';
+
+    /**
+     * Constructor.
+     *
+     * @param ConfigManagerInterface $configManager Config manager
+     */
+    public function __construct(ConfigManagerInterface $configManager)
     {
-        $this->facetsIni = $this->searchIni = 'Blender';
-        parent::__construct($configLoader);
-        // Make sure first-last navigation is never enabled since we cannot support:
+        // Override the default result limit with a value that we can always support:
+        $this->defaultResultLimit = 400;
+
+        parent::__construct($configManager);
+
+        // Make sure first-last navigation is never enabled since we cannot support it:
         $this->firstLastNavigationSupported = false;
     }
 
@@ -67,30 +97,30 @@ class Options extends \VuFind\Search\Solr\Options
      *
      * @return string
      */
-    public function getSearchAction()
+    public function getSearchAction(): string
     {
-        return 'blender-results';
+        return $this->searchAction;
     }
 
     /**
      * Return the route name of the action used for performing advanced searches.
-     * Returns false if the feature is not supported.
+     * Returns null if the feature is not supported.
      *
-     * @return string|bool
+     * @return ?string
      */
-    public function getAdvancedSearchAction()
+    public function getAdvancedSearchAction(): ?string
     {
-        return $this->advancedHandlers ? 'blender-advanced' : false;
+        return $this->advancedHandlers ? $this->advancedSearchAction : null;
     }
 
     /**
-     * Return the route name for the facet list action. Returns false to cover
+     * Return the route name for the facet list action. Returns null to cover
      * unimplemented support.
      *
-     * @return string|bool
+     * @return ?string
      */
-    public function getFacetListAction()
+    public function getFacetListAction(): ?string
     {
-        return false;
+        return null;
     }
 }

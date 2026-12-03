@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Module
@@ -44,7 +44,7 @@ use Laminas\Mvc\MvcEvent;
 class Module
 {
     /**
-     * Get module configuration
+     * Get module configuration.
      *
      * @return array
      */
@@ -54,27 +54,25 @@ class Module
     }
 
     /**
-     * Initialize the module
+     * Initialize the module.
      *
      * @param ModuleManager $m Module manager
      *
      * @return void
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function init(ModuleManager $m)
     {
     }
 
     /**
-     * Bootstrap the module
+     * Bootstrap the module.
      *
      * @param MvcEvent $e Event
      *
      * @return void
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function onBootstrap(MvcEvent $e)
     {
     }

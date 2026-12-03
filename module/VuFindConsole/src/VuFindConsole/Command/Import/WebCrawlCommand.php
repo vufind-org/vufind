@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: web crawler
+ * Console command: web crawler.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Console
@@ -34,15 +34,16 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
-use VuFind\Config\Config;
 use VuFind\Solr\Writer;
 use VuFind\XSLT\Importer;
 use VuFindSearch\Backend\Solr\Document\RawXMLDocument;
 
 use function is_string;
+use function ord;
+use function strlen;
 
 /**
- * Console command: web crawler
+ * Console command: web crawler.
  *
  * @category VuFind
  * @package  Console
@@ -64,18 +65,18 @@ class WebCrawlCommand extends Command
     protected bool $bypassCacheExpiration = false;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param Importer    $importer XSLT importer
      * @param Writer      $solr     Solr writer
-     * @param Config      $config   Configuration from webcrawl.ini
+     * @param array       $config   Configuration from webcrawl.ini
      * @param string|null $name     The name of the command; passing null means it
      * must be set in configure()
      */
     public function __construct(
         protected Importer $importer,
         protected Writer $solr,
-        protected Config $config,
+        protected array $config,
         $name = null
     ) {
         parent::__construct($name);
@@ -115,12 +116,20 @@ class WebCrawlCommand extends Command
      *
      * @param string $url URL to download
      *
-     * @return string     Filename of downloaded content
+     * @return string     Filename of downloaded (and decompressed if needed) content
      */
     protected function downloadFile($url)
     {
         $file = tempnam('/tmp', 'sitemap');
-        file_put_contents($file, file_get_contents($url));
+        $content = file_get_contents($url);
+        // Check if content is gzipped (magic bytes: 0x1f 0x8b).
+        if (strlen($content) >= 2 && ord($content[0]) === 0x1f && ord($content[1]) === 0x8b) {
+            $content = gzdecode($content);
+            if ($content === false) {
+                throw new \Exception("Failed to decompress gzipped sitemap from $url");
+            }
+        }
+        file_put_contents($file, $content);
         return $file;
     }
 
@@ -146,7 +155,7 @@ class WebCrawlCommand extends Command
      */
     protected function getTransformCachePath(string $url): ?string
     {
-        if ($dir = $this->config->Cache->transform_cache_dir ?? null) {
+        if ($dir = $this->config['Cache']['transform_cache_dir'] ?? null) {
             return $dir . '/' . md5($url);
         }
         return null;
@@ -188,7 +197,7 @@ class WebCrawlCommand extends Command
         bool $verbose
     ): ?string {
         // If cache is write-only, don't retrieve data!
-        if ($this->config->Cache->transform_cache_write_only ?? false) {
+        if ($this->config['Cache']['transform_cache_write_only'] ?? false) {
             return null;
         }
         // If we can't find the data in the cache, we can't proceed.
@@ -354,7 +363,7 @@ class WebCrawlCommand extends Command
                     }
                 } catch (\Exception $e) {
                     if ($verbose) {
-                        $output->writeln($e::class . ': ' . $e->getMessage());
+                        $output->writeln((string)$e);
                     }
                     $retVal = false;
                 }
@@ -372,11 +381,11 @@ class WebCrawlCommand extends Command
      *
      * @return int 0 for success
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         // Get command line parameters:
-        $testMode = $input->getOption('test-only') ? true : false;
-        $this->bypassCacheExpiration = $input->getOption('use-expired-cache') ? true : false;
+        $testMode = (bool)$input->getOption('test-only');
+        $this->bypassCacheExpiration = (bool)$input->getOption('use-expired-cache');
         $index = $input->getOption('index');
 
         // Get the time we started indexing -- we'll delete records older than this
@@ -385,12 +394,12 @@ class WebCrawlCommand extends Command
         $startTime = date('Y-m-d\TH:i:s\Z', time() - 5);
 
         // Are we in verbose mode?
-        $verbose = ($this->config->General->verbose ?? false)
+        $verbose = ($this->config['General']['verbose'] ?? false)
             || ($input->hasOption('verbose') && $input->getOption('verbose'));
 
         // Loop through sitemap URLs in the config file.
         $error = false;
-        foreach ($this->config->Sitemaps->url as $current) {
+        foreach ($this->config['Sitemaps']['url'] as $current) {
             $error = $error || !$this->harvestSitemap(
                 $output,
                 $current,
@@ -420,6 +429,6 @@ class WebCrawlCommand extends Command
             }
             $this->solr->optimize($index);
         }
-        return $error ? 1 : 0;
+        return $error ? self::FAILURE : self::SUCCESS;
     }
 }

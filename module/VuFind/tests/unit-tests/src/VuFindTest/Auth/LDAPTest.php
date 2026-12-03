@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -31,7 +31,6 @@ namespace VuFindTest\Auth;
 
 use Laminas\Http\Request;
 use VuFind\Auth\LDAP;
-use VuFind\Config\Config;
 
 /**
  * LDAP authentication test class.
@@ -56,20 +55,19 @@ class LDAPTest extends \PHPUnit\Framework\TestCase
     public function getAuthObject(?array $config = null): LDAP
     {
         $obj = new LDAP($this->createMock(\VuFind\Auth\ILSAuthenticator::class));
-        $obj->setConfig(new Config($config ?? $this->getAuthConfig()));
+        $obj->setConfig($config ?? $this->getAuthConfig());
         return $obj;
     }
 
     /**
-     * Get a working configuration for the LDAP object
+     * Get a working configuration for the LDAP object.
      *
      * @return array
      */
     public function getAuthConfig(): array
     {
         $ldapConfig = [
-            'host' => 'localhost',
-            'port' => 1234,
+            'uri' => 'ldaps://localhost',
             'basedn' => 'basedn',
             'username' => 'username',
         ];
@@ -79,16 +77,13 @@ class LDAPTest extends \PHPUnit\Framework\TestCase
     /**
      * Data provider for testWithMissingConfiguration.
      *
-     * @return void
+     * @return \Iterator
      */
-    public static function configKeyProvider(): array
+    public static function configKeyProvider(): \Iterator
     {
-        return [
-            'missing host' => ['host'],
-            'missing port' => ['port'],
-            'missing basedn' => ['basedn'],
-            'missing username' => ['username'],
-        ];
+        yield 'missing uri' => ['uri'];
+        yield 'missing basedn' => ['basedn'];
+        yield 'missing username' => ['username'];
     }
 
     /**
@@ -97,9 +92,8 @@ class LDAPTest extends \PHPUnit\Framework\TestCase
      * @param string $key Configuration key to exclude
      *
      * @return void
-     *
-     * @dataProvider configKeyProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('configKeyProvider')]
     public function testWithMissingConfiguration(string $key): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);

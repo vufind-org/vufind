@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Channels
@@ -29,10 +29,9 @@
 
 namespace VuFind\ChannelProvider;
 
-use Laminas\Mvc\Controller\Plugin\Url;
-use Laminas\Stdlib\Parameters;
 use VuFind\Db\Entity\UserListEntityInterface;
 use VuFind\Db\Service\UserListServiceInterface;
+use VuFind\Http\RouteHelper;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Results;
 use VuFind\Tags\TagsService;
@@ -51,16 +50,17 @@ use function count;
 class ListItems extends AbstractChannelProvider
 {
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
+    use BatchTrait;
 
     /**
-     * IDs of lists to display
+     * IDs of lists to display.
      *
      * @var array
      */
     protected $ids;
 
     /**
-     * Tags of lists to display
+     * Tags of lists to display.
      *
      * @var array
      */
@@ -89,17 +89,17 @@ class ListItems extends AbstractChannelProvider
     protected $initialListsToDisplay;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param UserListServiceInterface             $userListService UserList database service
-     * @param Url                                  $url             URL helper
+     * @param RouteHelper                          $routeHelper     Route helper
      * @param \VuFind\Search\Results\PluginManager $resultsManager  Results manager
      * @param TagsService                          $tagsService     Tags service
      * @param array                                $options         Settings (optional)
      */
     public function __construct(
         protected UserListServiceInterface $userListService,
-        protected Url $url,
+        protected RouteHelper $routeHelper,
         protected \VuFind\Search\Results\PluginManager $resultsManager,
         protected TagsService $tagsService,
         array $options = []
@@ -124,21 +124,26 @@ class ListItems extends AbstractChannelProvider
         $this->displayPublicLists = isset($options['displayPublicLists'])
             ? (bool)$options['displayPublicLists'] : true;
         $this->initialListsToDisplay = $options['initialListsToDisplay'] ?? 2;
+
+        $this->setBatchSizeFromOptions($options);
     }
 
     /**
      * Return channel information derived from a record driver object.
      *
      * @param RecordDriver $driver       Record driver
-     * @param string       $channelToken Token identifying a single specific channel
-     * to load (if omitted, all channels will be loaded)
+     * @param ?string      $channelToken Token identifying a single specific channel
+     * to load (if omitted, all channels will be loaded) -- not used in this provider
+     * @param string       $context      Context of channel load ('default' for normal
+     * Channels page, 'tab' for record tab)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getFromRecord(RecordDriver $driver, $channelToken = null)
-    {
+    public function getFromRecord(
+        RecordDriver $driver,
+        ?string $channelToken = null,
+        string $context = 'default'
+    ): array {
         return $this->buildListChannels($channelToken);
     }
 
@@ -146,14 +151,12 @@ class ListItems extends AbstractChannelProvider
      * Return channel information derived from a search results object.
      *
      * @param Results $results      Search results
-     * @param string  $channelToken Token identifying a single specific channel
+     * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getFromSearch(Results $results, $channelToken = null)
+    public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         return $this->buildListChannels($channelToken);
     }
@@ -271,12 +274,13 @@ class ListItems extends AbstractChannelProvider
             return $retVal;
         }
         $results = $this->resultsManager->get('Favorites');
-        $results->getParams()->initFromRequest(new Parameters(['id' => $list->getId()]));
+        $results->getParams()->initFromRequest(['id' => $list->getId(), 'page' => $this->page]);
+        $results->getParams()->setLimit($this->limit ?? $this->batchSize);
         $retVal['contents'] = $this->summarizeRecordDrivers($results->getResults());
         $retVal['links'][] = [
             'label' => 'channel_search',
-            'icon' => 'fa-list',
-            'url' => $this->url->fromRoute('userList', ['id' => $list->getId()]),
+            'icon' => 'search',
+            'url' => $this->routeHelper->getUrlFromRoute('userList', ['id' => $list->getId()]),
         ];
         return $retVal;
     }

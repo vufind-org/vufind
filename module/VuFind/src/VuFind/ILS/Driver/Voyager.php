@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Voyager ILS Driver
+ * Voyager ILS Driver.
  *
  * PHP version 8
  *
@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  ILS_Drivers
@@ -32,13 +32,13 @@
 
 namespace VuFind\ILS\Driver;
 
-use Laminas\Validator\EmailAddress as EmailAddressValidator;
 use PDO;
 use PDOException;
 use VuFind\Date\DateException;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\Marc\MarcReader;
+use VuFind\Validator\EmailAddressValidator;
 use Yajra\Pdo\Oci8;
 
 use function chr;
@@ -48,7 +48,7 @@ use function intval;
 use function is_array;
 
 /**
- * Voyager ILS Driver
+ * Voyager ILS Driver.
  *
  * @category VuFind
  * @package  ILS_Drivers
@@ -58,7 +58,7 @@ use function is_array;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:ils_drivers Wiki
  */
-class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas\Log\LoggerAwareInterface
+class Voyager extends AbstractBase implements TranslatorAwareInterface, \Psr\Log\LoggerAwareInterface
 {
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
     use \VuFind\Log\LoggerAwareTrait {
@@ -73,7 +73,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     protected $lazyDb;
 
     /**
-     * Name of database
+     * Name of database.
      *
      * @var string
      */
@@ -88,34 +88,29 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     protected $statusRankings = false;
 
     /**
-     * Date formatting object
-     *
-     * @var \VuFind\Date\Converter
-     */
-    protected $dateFormat;
-
-    /**
-     * Whether to use holdings sort groups to sort holdings records
+     * Whether to use holdings sort groups to sort holdings records.
      *
      * @var bool
      */
     protected $useHoldingsSortGroups;
 
     /**
-     * Loan interval types for which to display the due time (empty = all)
+     * Loan interval types for which to display the due time (empty = all).
      *
      * @var array
      */
     protected $displayDueTimeIntervals;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param \VuFind\Date\Converter $dateConverter Date converter object
+     * @param \VuFind\Date\Converter $dateFormat     Date converter
+     * @param EmailAddressValidator  $emailValidator Email address validator
      */
-    public function __construct(\VuFind\Date\Converter $dateConverter)
-    {
-        $this->dateFormat = $dateConverter;
+    public function __construct(
+        protected \VuFind\Date\Converter $dateFormat,
+        protected EmailAddressValidator $emailValidator,
+    ) {
     }
 
     /**
@@ -337,13 +332,13 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
 
         // If we found other statuses or if we failed to find "Not Charged,"
         // the item is not available!
-        $available = (count($otherStatuses) == 0 && $notCharged);
+        $available = (count($otherStatuses) === 0 && $notCharged);
 
         return ['available' => $available, 'otherStatuses' => $otherStatuses];
     }
 
     /**
-     * Helper function that returns SQL for getting a sort sequence for a location
+     * Helper function that returns SQL for getting a sort sequence for a location.
      *
      * @param string $locationColumn Column in the full where clause containing
      * the column id
@@ -556,7 +551,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get Status
+     * Get Status.
      *
      * This is responsible for retrieving the status information of a certain
      * record.
@@ -601,7 +596,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get Statuses
+     * Get Statuses.
      *
      * This is responsible for retrieving the status information for a
      * collection of records.
@@ -810,7 +805,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get Purchase History Data
+     * Get Purchase History Data.
      *
      * This is responsible for retrieving the acquisitions history data for the
      * specific record (usually recently received issues of a serial). It is used
@@ -857,7 +852,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get specified fields from an MFHD MARC Record
+     * Get specified fields from an MFHD MARC Record.
      *
      * @param MarcReader   $record     Marc reader
      * @param array|string $fieldSpecs Array or colon-separated list of
@@ -1067,9 +1062,8 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
      * @throws DateException
      * @throws ILSException
      * @return array Keyed data
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function processHoldingData($data, $id, $patron = null)
     {
         $holding = [];
@@ -1146,7 +1140,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get Holding
+     * Get Holding.
      *
      * This is responsible for retrieving the holding information of a certain
      * record.
@@ -1160,8 +1154,6 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
      * @return array         On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
@@ -1199,7 +1191,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get Purchase History
+     * Get Purchase History.
      *
      * This is responsible for retrieving the acquisitions history data for the
      * specific record (usually recently received issues of a serial).
@@ -1219,7 +1211,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Sanitize patron PIN code (remove characters Voyager doesn't handle properly)
+     * Sanitize patron PIN code (remove characters Voyager doesn't handle properly).
      *
      * @param string $pin PIN code to sanitize
      *
@@ -1232,7 +1224,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Patron Login
+     * Patron Login.
      *
      * This is responsible for authenticating a patron against the catalog.
      *
@@ -1241,7 +1233,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
      * @param string $login    The patron's last name or PIN (depending on config)
      *
      * @throws ILSException
-     * @return mixed          Associative array of patron info on successful login,
+     * @return ?array          Associative array of patron info on successful login,
      * null on unsuccessful login.
      */
     public function patronLogin($username, $login)
@@ -1308,23 +1300,20 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
                     : null;
 
                 if (
-                    (null !== $primary && ($primary == $compareLogin
+                    (null !== $primary && ($primary === $compareLogin
                     || $primary == $this->sanitizePIN($compareLogin)))
                     || ($fallbackLoginField && null === $primary
                     && $fallback == $compareLogin)
                 ) {
-                    return [
-                        'id' => $this->utf8Encode($row['PATRON_ID']),
-                        'firstname' => $this->utf8Encode($row['FIRST_NAME']),
-                        'lastname' => $this->utf8Encode($row['LAST_NAME']),
-                        'cat_username' => $username,
-                        'cat_password' => $login,
-                        // There's supposed to be a getPatronEmailAddress stored
-                        // procedure in Oracle, but I couldn't get it to work here;
-                        // might be worth investigating further if needed later.
-                        'email' => null,
-                        'major' => null,
-                        'college' => null];
+                    // TODO: There's supposed to be a getPatronEmailAddress stored
+                    // procedure in Oracle, but I couldn't get it to work here
+                    return $this->createPatronArray(
+                        id: $this->utf8Encode($row['PATRON_ID']),
+                        firstname: $this->utf8Encode($row['FIRST_NAME']),
+                        lastname: $this->utf8Encode($row['LAST_NAME']),
+                        cat_username: $username,
+                        cat_password: $login
+                    );
                 }
             }
             return null;
@@ -1441,9 +1430,8 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
      *
      * @throws DateException
      * @return array Keyed data for display by template files
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function processMyTransactionsData($sqlRow, $patron = false)
     {
         // Convert Voyager Format to display format
@@ -1502,7 +1490,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get Patron Transactions
+     * Get Patron Transactions.
      *
      * This is responsible for retrieving all transactions (i.e. checked out items)
      * by a specific patron.
@@ -1628,7 +1616,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get Patron Fines
+     * Get Patron Fines.
      *
      * This is responsible for retrieving all fines by a specific patron.
      *
@@ -1735,7 +1723,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
      */
     protected function processMyHoldsData($sqlRow)
     {
-        $available = ($sqlRow['HOLD_RECALL_STATUS'] == 2) ? true : false;
+        $available = $sqlRow['HOLD_RECALL_STATUS'] == 2;
         $expireDate = $this->translate('Unknown');
         // Convert Voyager Format to display format
         if (!empty($sqlRow['EXPIRE_DATE'])) {
@@ -1773,7 +1761,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Process Holds List
+     * Process Holds List.
      *
      * This is responsible for processing holds to ensure only one record is shown
      * for each hold.
@@ -1802,7 +1790,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get Patron Holds
+     * Get Patron Holds.
      *
      * This is responsible for retrieving all holds by a specific patron.
      *
@@ -1928,7 +1916,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
      */
     protected function processMyStorageRetrievalRequestsData($sqlRow)
     {
-        $available = ($sqlRow['STATUS'] == 4) ? true : false;
+        $available = $sqlRow['STATUS'] == 4;
         $expireDate = '';
         $processedDate = '';
         $statusDate = '';
@@ -1981,7 +1969,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get Patron Storage Retrieval Requests
+     * Get Patron Storage Retrieval Requests.
      *
      * This is responsible for retrieving all call slips by a specific patron.
      *
@@ -2008,7 +1996,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get Patron Profile
+     * Get Patron Profile.
      *
      * This is responsible for retrieving the profile for a specific patron.
      *
@@ -2039,54 +2027,67 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
         $mobilePhoneType = $this->config['Profile']['mobile_phone'] ?? 'Mobile';
         try {
             $sqlStmt = $this->executeSQL($sql, [':id' => $patron['id']]);
-            $patron = [];
+            $profile = [];
             while ($row = $sqlStmt->fetch(PDO::FETCH_ASSOC)) {
                 if (!empty($row['FIRST_NAME'])) {
-                    $patron['firstname'] = $this->utf8Encode($row['FIRST_NAME']);
+                    $profile['firstname'] = $this->utf8Encode($row['FIRST_NAME']);
                 }
                 if (!empty($row['LAST_NAME'])) {
-                    $patron['lastname'] = $this->utf8Encode($row['LAST_NAME']);
+                    $profile['lastname'] = $this->utf8Encode($row['LAST_NAME']);
                 }
                 if (!empty($row['PHONE_NUMBER'])) {
                     if ($primaryPhoneType === $row['PHONE_DESC']) {
-                        $patron['phone'] = $this->utf8Encode($row['PHONE_NUMBER']);
+                        $profile['phone'] = $this->utf8Encode($row['PHONE_NUMBER']);
                     } elseif ($mobilePhoneType === $row['PHONE_DESC']) {
-                        $patron['mobile_phone'] = $this->utf8Encode($row['PHONE_NUMBER']);
+                        $profile['mobile_phone'] = $this->utf8Encode($row['PHONE_NUMBER']);
                     }
                 }
                 if (!empty($row['PATRON_GROUP_NAME'])) {
-                    $patron['group'] = $this->utf8Encode($row['PATRON_GROUP_NAME']);
+                    $profile['group'] = $this->utf8Encode($row['PATRON_GROUP_NAME']);
                 }
-                $validator = new EmailAddressValidator();
                 $addr1 = $this->utf8Encode($row['ADDRESS_LINE1']);
-                if ($validator->isValid($addr1)) {
-                    $patron['email'] = $addr1;
-                } elseif (!isset($patron['address1'])) {
+                if ($this->emailValidator->isValid($addr1)) {
+                    $profile['email'] = $addr1;
+                } elseif (!isset($profile['address1'])) {
                     if (!empty($addr1)) {
-                        $patron['address1'] = $addr1;
+                        $profile['address1'] = $addr1;
                     }
                     if (!empty($row['ADDRESS_LINE2'])) {
-                        $patron['address2'] = $this->utf8Encode($row['ADDRESS_LINE2']);
+                        $profile['address2'] = $this->utf8Encode($row['ADDRESS_LINE2']);
                     }
                     if (!empty($row['ZIP_POSTAL'])) {
-                        $patron['zip'] = $this->utf8Encode($row['ZIP_POSTAL']);
+                        $profile['zip'] = $this->utf8Encode($row['ZIP_POSTAL']);
                     }
                     if (!empty($row['CITY'])) {
-                        $patron['city'] = $this->utf8Encode($row['CITY']);
+                        $profile['city'] = $this->utf8Encode($row['CITY']);
                     }
                     if (!empty($row['COUNTRY'])) {
-                        $patron['country'] = $this->utf8Encode($row['COUNTRY']);
+                        $profile['country'] = $this->utf8Encode($row['COUNTRY']);
                     }
                 }
             }
-            return empty($patron) ? null : $patron;
+            return $profile ? $this->createProfileArray(
+                firstname: $profile['firstname'] ?? null,
+                lastname: $profile['lastname'] ?? null,
+                phone: $profile['phone'] ?? null,
+                mobile_phone: $profile['mobile_phone'] ?? null,
+                group: $profile['group'] ?? null,
+                address1: $profile['address1'] ?? null,
+                address2: $profile['address2'] ?? null,
+                zip: $profile['zip'] ?? null,
+                city: $profile['city'] ?? null,
+                country: $profile['country'] ?? null,
+                nonDefaultFields: [
+                    'email' => $profile['email'] ?? null,
+                ]
+            ) : null;
         } catch (PDOException $e) {
             $this->throwAsIlsException($e);
         }
     }
 
     /**
-     * Get Hold Link
+     * Get Hold Link.
      *
      * The goal for this method is to return a URL to a "place hold" web page on
      * the ILS OPAC. This is used for ILSs that do not support an API or method
@@ -2096,9 +2097,8 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
      * @param array  $details  Item details from getHoldings return array
      *
      * @return string          URL to ILS's OPAC's place hold screen.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getHoldLink($recordId, $details)
     {
         // There is no easy way to link directly to hold screen; let's just use
@@ -2108,169 +2108,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get New Items
-     *
-     * Retrieve the IDs of items recently added to the catalog.
-     *
-     * @param int $page    Page number of results to retrieve (counting starts at 1)
-     * @param int $limit   The size of each page of results to retrieve
-     * @param int $daysOld The maximum age of records to retrieve in days (max. 30)
-     * @param int $fundId  optional fund ID to use for limiting results (use a value
-     * returned by getFunds, or exclude for no limit); note that "fund" may be a
-     * misnomer - if funds are not an appropriate way to limit your new item
-     * results, you can return a different set of values from getFunds. The
-     * important thing is that this parameter supports an ID returned by getFunds,
-     * whatever that may mean.
-     *
-     * @throws ILSException
-     * @return array       Associative array with 'count' and 'results' keys
-     */
-    public function getNewItems($page, $limit, $daysOld, $fundId = null)
-    {
-        $items = [];
-
-        $bindParams = [
-            ':enddate' => date('d-m-Y', strtotime('now')),
-            ':startdate' => date('d-m-Y', strtotime("-$daysOld day")),
-        ];
-
-        $sql = 'select count(distinct LINE_ITEM.BIB_ID) as count ' .
-               "from $this->dbName.LINE_ITEM, " .
-               "$this->dbName.LINE_ITEM_COPY_STATUS, " .
-               "$this->dbName.LINE_ITEM_FUNDS, $this->dbName.FUND " .
-               'where LINE_ITEM.LINE_ITEM_ID = LINE_ITEM_COPY_STATUS.LINE_ITEM_ID ' .
-               'and LINE_ITEM_COPY_STATUS.COPY_ID = LINE_ITEM_FUNDS.COPY_ID ' .
-               'and LINE_ITEM_FUNDS.FUND_ID = FUND.FUND_ID ';
-        if ($fundId) {
-            // Although we're getting an ID value from getFunds() passed in here,
-            // it's not actually an ID -- we use names as IDs (see note in getFunds
-            // itself for more details).
-            $sql .= 'and lower(FUND.FUND_NAME) = :fund ';
-            $bindParams[':fund'] = strtolower($fundId);
-        }
-        $sql .= "and LINE_ITEM.CREATE_DATE >= to_date(:startdate, 'dd-mm-yyyy') " .
-               "and LINE_ITEM.CREATE_DATE < to_date(:enddate, 'dd-mm-yyyy')";
-        try {
-            $sqlStmt = $this->executeSQL($sql, $bindParams);
-            $row = $sqlStmt->fetch(PDO::FETCH_ASSOC);
-            $items['count'] = $row['COUNT'];
-        } catch (PDOException $e) {
-            $this->throwAsIlsException($e);
-        }
-
-        $page = ($page) ? $page : 1;
-        $limit = ($limit) ? $limit : 20;
-        $bindParams[':startRow'] = (($page - 1) * $limit) + 1;
-        $bindParams[':endRow'] = ($page * $limit);
-        $sql = 'select * from ' .
-               '(select a.*, rownum rnum from ' .
-               '(select LINE_ITEM.BIB_ID, LINE_ITEM.CREATE_DATE ' .
-               "from $this->dbName.LINE_ITEM, " .
-               "$this->dbName.LINE_ITEM_COPY_STATUS, " .
-               "$this->dbName.LINE_ITEM_STATUS, $this->dbName.LINE_ITEM_FUNDS, " .
-               "$this->dbName.FUND " .
-               'where LINE_ITEM.LINE_ITEM_ID = LINE_ITEM_COPY_STATUS.LINE_ITEM_ID ' .
-               'and LINE_ITEM_COPY_STATUS.COPY_ID = LINE_ITEM_FUNDS.COPY_ID ' .
-               'and LINE_ITEM_STATUS.LINE_ITEM_STATUS = ' .
-               'LINE_ITEM_COPY_STATUS.LINE_ITEM_STATUS ' .
-               'and LINE_ITEM_FUNDS.FUND_ID = FUND.FUND_ID ';
-        if ($fundId) {
-            $sql .= 'and lower(FUND.FUND_NAME) = :fund ';
-        }
-        $sql .= "and LINE_ITEM.CREATE_DATE >= to_date(:startdate, 'dd-mm-yyyy') " .
-               "and LINE_ITEM.CREATE_DATE < to_date(:enddate, 'dd-mm-yyyy') " .
-               'group by LINE_ITEM.BIB_ID, LINE_ITEM.CREATE_DATE ' .
-               'order by LINE_ITEM.CREATE_DATE desc) a ' .
-               'where rownum <= :endRow) ' .
-               'where rnum >= :startRow';
-        try {
-            $sqlStmt = $this->executeSQL($sql, $bindParams);
-            while ($row = $sqlStmt->fetch(PDO::FETCH_ASSOC)) {
-                $items['results'][]['id'] = $row['BIB_ID'];
-            }
-            return $items;
-        } catch (PDOException $e) {
-            $this->throwAsIlsException($e);
-        }
-    }
-
-    /**
-     * Get Funds
-     *
-     * Return a list of funds which may be used to limit the getNewItems list.
-     *
-     * @throws ILSException
-     * @return array An associative array with key = fund ID, value = fund name.
-     */
-    public function getFunds()
-    {
-        $list = [];
-
-        // Are funds disabled?  If so, do no work!
-        if ($this->config['Funds']['disabled'] ?? false) {
-            return $list;
-        }
-
-        // Load and normalize inclusion/exclusion lists if necessary:
-        $rawIncludeList = $this->config['Funds']['include_list']
-            ?? $this->config['Funds']['whitelist'] // deprecated terminology
-            ?? null;
-        $include = is_array($rawIncludeList)
-            ? array_map('strtolower', $rawIncludeList) : false;
-        $rawExcludeList = $this->config['Funds']['exclude_list']
-            ?? $this->config['Funds']['blacklist'] // deprecated terminology
-            ?? null;
-        $exclude = is_array($rawExcludeList)
-            ? array_map('strtolower', $rawExcludeList) : false;
-
-        // Retrieve the data from Voyager; if we're limiting to a parent fund, we
-        // need to apply a special WHERE clause and bind parameter.
-        if (isset($this->config['Funds']['parent_fund'])) {
-            $bindParams = [':parent' => $this->config['Funds']['parent_fund']];
-            $whereClause = 'WHERE FUND.PARENT_FUND = :parent';
-        } else {
-            $bindParams = [];
-            $whereClause = '';
-        }
-        $sql = 'select distinct lower(FUND.FUND_NAME) as name ' .
-            "from $this->dbName.FUND {$whereClause} order by name";
-        try {
-            $sqlStmt = $this->executeSQL($sql, $bindParams);
-            while ($row = $sqlStmt->fetch(PDO::FETCH_ASSOC)) {
-                // Process inclusion/exclusion lists to skip illegal values:
-                if (
-                    (is_array($exclude) && in_array($row['NAME'], $exclude))
-                    || (is_array($include) && !in_array($row['NAME'], $include))
-                ) {
-                    continue;
-                }
-
-                // Normalize the capitalization of the name:
-                $name = ucwords($row['NAME']);
-
-                // Set the array key to the lookup ID used by getNewItems and the
-                // array value to the on-screen display name.
-                //
-                // We actually want to use the NAME of the fund to do lookups, not
-                // its ID. This is because multiple funds may share the same name,
-                // and it is useful to collate all these results together. To
-                // achieve the effect, we just fill the same value in as the name
-                // and the ID in the return array.
-                //
-                // If you want to change this code to use numeric IDs instead,
-                // you can adjust the SQL above, change the array key used in the
-                // line below, and adjust the lookups done in getNewItems().
-                $list[$name] = $name;
-            }
-        } catch (PDOException $e) {
-            $this->throwAsIlsException($e);
-        }
-
-        return $list;
-    }
-
-    /**
-     * Get Departments
+     * Get Departments.
      *
      * Obtain a list of departments for use in limiting the reserves list.
      *
@@ -2303,7 +2141,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get Instructors
+     * Get Instructors.
      *
      * Obtain a list of instructors for use in limiting the reserves list.
      *
@@ -2336,7 +2174,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Get Courses
+     * Get Courses.
      *
      * Obtain a list of courses for use in limiting the reserves list.
      *
@@ -2369,7 +2207,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Find Reserves
+     * Find Reserves.
      *
      * Obtain information on course reserves.
      *
@@ -2493,9 +2331,8 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
      * @param array $patron Patron Data
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getRecentlyReturnedBibs(
         $limit = 30,
         $maxage = 30,
@@ -2545,9 +2382,8 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
      * @param array $patron Patron Data
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getTrendingBibs($limit = 30, $maxage = 30, $patron = null)
     {
         $recordList = [];
@@ -2615,7 +2451,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Execute an SQL query
+     * Execute an SQL query.
      *
      * @param string|array $sql  SQL statement (string or array that includes
      * bind params)
@@ -2640,7 +2476,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Laminas
     }
 
     /**
-     * Convert string from ISO 8859-1 into UTF-8
+     * Convert string from ISO 8859-1 into UTF-8.
      *
      * @param string $iso88591 String to convert
      *

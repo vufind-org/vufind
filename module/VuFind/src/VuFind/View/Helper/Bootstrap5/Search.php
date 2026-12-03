@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -53,15 +53,14 @@ class Search extends \VuFind\View\Helper\AbstractSearch
     /**
      * Render an expand link.
      *
-     * @param string                             $url  Link href
-     * @param \Laminas\View\Renderer\PhpRenderer $view View renderer object
+     * @param string $url Link href
      *
      * @return string
      */
-    protected function renderExpandLink($url, $view)
+    protected function renderExpandLink(string $url): string
     {
         return ' <a href="' . $url
-            . '" title="' . $view->transEsc('spell_expand_alt')
-            . '">(' . $view->transEsc('spell_expand_alt') . ')</a>';
+            . '" title="' . ($this->transEsc)('spell_expand_alt')
+            . '">(' . ($this->transEsc)('spell_expand_alt') . ')</a>';
     }
 }

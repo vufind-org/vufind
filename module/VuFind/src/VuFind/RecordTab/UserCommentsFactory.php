@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  RecordTabs
@@ -46,7 +46,7 @@ use Psr\Container\ContainerInterface;
 class UserCommentsFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
 {
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -58,8 +58,6 @@ class UserCommentsFactory implements \Laminas\ServiceManager\Factory\FactoryInte
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,
@@ -70,9 +68,8 @@ class UserCommentsFactory implements \Laminas\ServiceManager\Factory\FactoryInte
             throw new \Exception('Unexpected options passed to factory.');
         }
         $capabilities = $container->get(\VuFind\Config\AccountCapabilities::class);
-        $config = $container->get(\VuFind\Config\PluginManager::class)
-            ->get('config');
-        $captchaConfig = $config->Captcha->forms ?? '';
+        $captchaConfig = $container->get(\VuFind\Config\ConfigManagerInterface::class)
+            ->getConfigArray('config')['Captcha']['forms'] ?? '';
         $useCaptcha = trim($captchaConfig) === '*'
             || str_contains($captchaConfig, 'userComments');
         return new $requestedName(

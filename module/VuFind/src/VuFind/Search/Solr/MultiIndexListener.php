@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -49,34 +49,6 @@ use function is_array;
 class MultiIndexListener
 {
     /**
-     * Backend.
-     *
-     * @var BackendInterface
-     */
-    protected $backend;
-
-    /**
-     * Available shards, indexed by name.
-     *
-     * @var array
-     */
-    protected $shards;
-
-    /**
-     * Fields to strip, indexed by shard name.
-     *
-     * @var array
-     */
-    protected $stripfields;
-
-    /**
-     * Base search specs.
-     *
-     * @var array
-     */
-    protected $specs;
-
-    /**
      * Constructor.
      *
      * @param BackendInterface $backend     Backend
@@ -87,15 +59,11 @@ class MultiIndexListener
      * @return void
      */
     public function __construct(
-        BackendInterface $backend,
-        array $shards,
-        array $stripfields,
-        array $specs
+        protected BackendInterface $backend,
+        protected array $shards,
+        protected array $stripfields,
+        protected array $specs
     ) {
-        $this->specs       = $specs;
-        $this->backend     = $backend;
-        $this->shards      = $shards;
-        $this->stripfields = $stripfields;
     }
 
     /**
@@ -105,7 +73,7 @@ class MultiIndexListener
      *
      * @return void
      */
-    public function attach(SharedEventManagerInterface $manager)
+    public function attach(SharedEventManagerInterface $manager): void
     {
         $manager->attach(
             Service::class,
@@ -115,13 +83,13 @@ class MultiIndexListener
     }
 
     /**
-     * VuFindSearch.pre()
+     * VuFindSearch.pre().
      *
      * @param EventInterface $event Event
      *
      * @return EventInterface
      */
-    public function onSearchPre(EventInterface $event)
+    public function onSearchPre(EventInterface $event): EventInterface
     {
         $command = $event->getParam('command');
         if ($command->getTargetIdentifier() === $this->backend->getIdentifier()) {
@@ -162,7 +130,7 @@ class MultiIndexListener
      *
      * @return array
      */
-    protected function getFields(array $shards)
+    protected function getFields(array $shards): array
     {
         $fields = [];
         foreach ($this->stripfields as $name => $strip) {
@@ -183,7 +151,7 @@ class MultiIndexListener
      *
      * @return array
      */
-    protected function getSearchSpecs(array $fields)
+    protected function getSearchSpecs(array $fields): array
     {
         $specs  = [];
         $fields = array_merge(
@@ -220,7 +188,7 @@ class MultiIndexListener
      *
      * @return array
      */
-    protected function stripSpecsQueryFields(array $settings, array $fields)
+    protected function stripSpecsQueryFields(array $settings, array $fields): array
     {
         $stripped = [];
         foreach ($settings as $field => $rule) {

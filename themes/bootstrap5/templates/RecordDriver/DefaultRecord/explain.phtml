@@ -104,7 +104,7 @@ $link = $this->recordLinker()->getUrl($this->driver);
     aria-expanded="false"
     aria-controls="raw-explanation"
   >
-    <?=$this->transEsc('explain_show_raw')?> <?=$this->icon('dropdown-caret')?>
+    <?=$this->transEsc('explain_show_raw')?> <?=$this->icon('dropdown-open')?>
   </button>
   <div id="raw-explanation" class="collapse">
     <pre class="card card-body">
@@ -117,7 +117,7 @@ $link = $this->recordLinker()->getUrl($this->driver);
       $labels = implode(';', $shortExplainLabels);
     ?>
     <div class="charts" >
-      <?php if(!empty($values) && !empty($labels)): ?>
+      <?php if (!empty($values) && !empty($labels)): ?>
         <div class="pie-chart-container">
           <canvas id="js-explain-pie-chart"
              class="explain-chart"
@@ -127,7 +127,7 @@ $link = $this->recordLinker()->getUrl($this->driver);
           ></canvas>
         </div>
       <?php endif; ?>
-      <?php if($maxScore > 0): ?>
+      <?php if ($maxScore > 0): ?>
         <?php
           $data = [
             ['item'],

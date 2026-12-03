@@ -1,7 +1,7 @@
 <?php
 
 /**
- * "Get Visualization Data" AJAX handler
+ * "Get Visualization Data" AJAX handler.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  AJAX
@@ -31,14 +31,15 @@
 
 namespace VuFind\AjaxHandler;
 
-use Laminas\Mvc\Controller\Plugin\Params;
-use Laminas\Stdlib\Parameters;
+use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Recommend\DateFacetTrait;
+use VuFind\Search\Base\DateRangeOptionsInterface;
 use VuFind\Search\Solr\Results;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Session\Settings as SessionSettings;
 
 /**
- * "Get Visualization Data" AJAX handler
+ * "Get Visualization Data" AJAX handler.
  *
  * AJAX for timeline feature (PubDateVisAjax)
  *
@@ -55,22 +56,17 @@ class GetVisData extends AbstractBase
     use DateFacetTrait;
 
     /**
-     * Solr search results object
+     * Constructor.
      *
-     * @var Results
+     * @param SessionSettings $sessionSettings Session settings
+     * @param Results         $results         Solr search results object
      */
-    protected $results;
-
-    /**
-     * Constructor
-     *
-     * @param SessionSettings $ss      Session settings
-     * @param Results         $results Solr search results object
-     */
-    public function __construct(SessionSettings $ss, Results $results)
-    {
-        $this->sessionSettings = $ss;
-        $this->results = $results;
+    public function __construct(
+        SessionSettings $sessionSettings,
+        #[Autowire(container: \VuFind\Search\Results\PluginManager::class, service: 'Solr')]
+        protected Results $results
+    ) {
+        parent::__construct($sessionSettings);
     }
 
     /**
@@ -84,8 +80,15 @@ class GetVisData extends AbstractBase
     protected function processFacetValues($filters, $fields)
     {
         $facets = $this->results->getFullFieldFacets(array_keys($fields));
+        $options = $this->results->getOptions();
+        $dateRangeTypes = $options instanceof DateRangeOptionsInterface
+            ? $options->getDateRangeFieldTypes()
+            : [];
         $retVal = [];
         foreach ($facets as $field => $values) {
+            $dateRangeField = 'DateRangeField' === ($dateRangeTypes[$field] ?? null);
+            // Extract year from DateRangeField, or check for numeric value with other field types:
+            $pattern = $dateRangeField ? '/^(-?[0-9]+)/' : '/^(-?[0-9]+)$/';
             $filter = $filters[$field][0] ?? null;
             $newValues = [
                 'data' => [],
@@ -96,9 +99,8 @@ class GetVisData extends AbstractBase
                 $newValues['selectionMax'] = $fields[$field]['to'] ?? 0;
             }
             foreach ($values['data']['list'] as $current) {
-                // Only retain numeric values!
-                if (preg_match('/^[0-9]+$/', $current['value'])) {
-                    $newValues['data'][] = [$current['value'], $current['count']];
+                if (preg_match($pattern, $current['value'], $matches)) {
+                    $newValues['data'][] = [(int)$matches[1], $current['count']];
                 }
             }
             $retVal[$field] = $newValues;
@@ -109,22 +111,22 @@ class GetVisData extends AbstractBase
     /**
      * Handle a request.
      *
-     * @param Params $params Parameter helper from controller
+     * @param ServerRequestInterface $request Request
      *
      * @return array [response data, HTTP status code]
      */
-    public function handleRequest(Params $params)
+    public function handleRequest(ServerRequestInterface $request): array
     {
         $this->disableSessionWrites();  // avoid session write timing bug
         $paramsObj = $this->results->getParams();
-        $paramsObj->initFromRequest(new Parameters($params->fromQuery()));
-        foreach ($params->fromQuery('hf', []) as $hf) {
+        $paramsObj->initFromRequest($request->getQueryParams());
+        foreach ((array)$this->getQueryParam($request, 'hf', []) as $hf) {
             $paramsObj->addHiddenFilter($hf);
         }
         $paramsObj->getOptions()->disableHighlighting();
         $paramsObj->getOptions()->spellcheckEnabled(false);
         $filters = $paramsObj->getRawFilters();
-        $rawDateFacets = $params->fromQuery('facetFields');
+        $rawDateFacets = $this->getQueryParam($request, 'facetFields');
         $dateFacets = empty($rawDateFacets) ? [] : explode(':', $rawDateFacets);
         $fields = $this->processDateFacets($this->results, $filters, $dateFacets);
         $facets = $this->processFacetValues($filters, $fields);

@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Authorization
@@ -47,16 +47,15 @@ use function in_array;
 class DynamicRoleProviderFactory implements FactoryInterface
 {
     /**
-     * Create service
+     * Create service.
      *
      * @param ContainerInterface $container Service container
      * @param string             $name      Requested service name (unused)
      * @param array              $options   Extra options (unused)
      *
      * @return object
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function __invoke(ContainerInterface $container, $name, ?array $options = null)
     {
         $config = $container->get('config');
@@ -70,27 +69,27 @@ class DynamicRoleProviderFactory implements FactoryInterface
      * Get a configuration array.
      *
      * @param ContainerInterface $container  Service container
-     * @param array              $rbacConfig LmcRbacMvc configuration
+     * @param array              $rbacConfig Authorization configuration
      *
      * @return array
      */
     protected function getPermissionConfiguration(
         ContainerInterface $container,
         array $rbacConfig
-    ) {
-        // Get role provider settings from the LmcRbacMvc configuration:
+    ): array {
+        // Get role provider settings from the authorization configuration:
         $config = $rbacConfig['role_provider']['VuFind\Role\DynamicRoleProvider'];
 
         // Load the permissions:
-        $configLoader = $container->get(\VuFind\Config\PluginManager::class);
-        $permissions = $configLoader->get('permissions')->toArray();
+        $configManager = $container->get(\VuFind\Config\ConfigManagerInterface::class);
+        $permissions = $configManager->getConfigArray('permissions');
 
         // If we're configured to map legacy settings, do so now:
         if (
             isset($config['map_legacy_settings'])
             && $config['map_legacy_settings']
         ) {
-            $permissions = $this->addLegacySettings($configLoader, $permissions);
+            $permissions = $this->addLegacySettings($configManager, $permissions);
         }
 
         return $permissions;
@@ -99,35 +98,15 @@ class DynamicRoleProviderFactory implements FactoryInterface
     /**
      * Map legacy VuFind settings into the permissions.ini setup.
      *
-     * @param \VuFind\Config\PluginManager $loader      Config loader
-     * @param array                        $permissions Permissions to update
+     * @param \VuFind\Config\ConfigManagerInterface $configManager Config manager
+     * @param array                                 $permissions   Permissions to update
      *
      * @return array
      */
     protected function addLegacySettings(
-        \VuFind\Config\PluginManager $loader,
+        \VuFind\Config\ConfigManagerInterface $configManager,
         array $permissions
-    ) {
-        // Add admin settings if they are absent:
-        if (!$this->permissionDefined($permissions, 'access.AdminModule')) {
-            $config = $loader->get('config')->toArray();
-            $permissions['legacy.AdminModule'] = [];
-            if (isset($config['AdminAuth']['ipRegEx'])) {
-                $permissions['legacy.AdminModule']['ipRegEx']
-                    = $config['AdminAuth']['ipRegEx'];
-            }
-            if (isset($config['AdminAuth']['userWhitelist'])) {
-                $permissions['legacy.AdminModule']['username']
-                    = $config['AdminAuth']['userWhitelist'];
-            }
-            // If no settings exist in config.ini, we grant access to everyone
-            // by allowing both logged-in and logged-out roles.
-            if (empty($permissions['legacy.AdminModule'])) {
-                $permissions['legacy.AdminModule']['role'] = ['guest', 'loggedin'];
-            }
-            $permissions['legacy.AdminModule']['permission'] = 'access.AdminModule';
-        }
-
+    ): array {
         // Add staff view setting it they are absent:
         if (!$this->permissionDefined($permissions, 'access.StaffViewTab')) {
             $permissions['legacy.StaffViewTab']['role'] = ['guest', 'loggedin'];
@@ -135,12 +114,14 @@ class DynamicRoleProviderFactory implements FactoryInterface
                 = 'access.StaffViewTab';
         }
 
-        // Add EIT settings if they are absent:
-        if (!$this->permissionDefined($permissions, 'access.EITModule')) {
-            $permissions['legacy.EITModule'] = [
-                'role' => 'loggedin',
-                'permission' => 'access.EITModule',
-            ];
+        // Add EDS, EIT and EPF settings if they are absent:
+        foreach (['EDSModule', 'EITModule', 'EPFModule', 'ProQuestFSGModule'] as $module) {
+            if (!$this->permissionDefined($permissions, 'access.' . $module)) {
+                $permissions['legacy.' . $module] = [
+                    'role' => $module === 'EITModule' ? 'loggedin' : ['guest', 'loggedin'],
+                    'permission' => 'access.' . $module,
+                ];
+            }
         }
 
         // Add Summon settings if they are absent:
@@ -148,14 +129,14 @@ class DynamicRoleProviderFactory implements FactoryInterface
         $defined = $this
             ->permissionDefined($permissions, 'access.SummonExtendedResults');
         if (!$defined) {
-            $config = $loader->get('Summon');
+            $config = $configManager->getConfigArray('Summon');
             $permissions['legacy.SummonExtendedResults'] = [];
-            if (isset($config->Auth->check_login) && $config->Auth->check_login) {
+            if ($config['Auth']['check_login'] ?? false) {
                 $permissions['legacy.SummonExtendedResults']['role'] = ['loggedin'];
             }
-            if (isset($config->Auth->ip_range)) {
+            if (isset($config['Auth']['ip_range'])) {
                 $permissions['legacy.SummonExtendedResults']['ipRegEx']
-                    = $config->Auth->ip_range;
+                    = $config['Auth']['ip_range'];
             }
             if (!empty($permissions['legacy.SummonExtendedResults'])) {
                 $permissions['legacy.SummonExtendedResults']['require'] = 'ANY';
@@ -177,7 +158,7 @@ class DynamicRoleProviderFactory implements FactoryInterface
      *
      * @return bool
      */
-    protected function permissionDefined(array $config, $permission)
+    protected function permissionDefined(array $config, string $permission): bool
     {
         foreach ($config as $current) {
             if (

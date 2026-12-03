@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VF Configuration Upgrade Tool
+ * VF Configuration Upgrade Tool.
  *
  * PHP version 8
  *
@@ -17,129 +17,165 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Config
  * @author   Demian Katz <demian.katz@villanova.edu>
+ * @author   Thomas Wagener <wagener@hebis.uni-frankfurt.de>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
  */
 
 namespace VuFind\Config;
 
-use VuFind\Config\Writer as ConfigWriter;
+use Psr\Log\LoggerAwareInterface;
+use VuFind\Config\Location\ConfigDirectory;
+use VuFind\Config\Location\ConfigLocationInterface;
 use VuFind\Exception\FileAccess as FileAccessException;
+use VuFind\Log\LoggerAwareTrait;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
+use function dirname;
 use function in_array;
 use function is_array;
 
 /**
- * Class to upgrade previous VuFind configurations to the current version
+ * Class to upgrade previous VuFind configurations to the current version.
  *
  * @category VuFind
  * @package  Config
  * @author   Demian Katz <demian.katz@villanova.edu>
+ * @author   Thomas Wagener <wagener@hebis.uni-frankfurt.de>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
  */
-class Upgrade
+class Upgrade implements LoggerAwareInterface
 {
+    use LoggerAwareTrait;
+
     /**
-     * Parsed old configurations
+     * Default full sections.
      *
      * @var array
      */
-    protected $oldConfigs = [];
+    protected array $defaultFullSections = [
+        'Results', 'ResultsTop', 'Advanced', 'Author', 'CheckboxFacets',
+        'HomePage', 'Facets', 'FacetsTop', 'Basic_Searches', 'Advanced_Searches',
+        'Sort', 'Sorting', 'DefaultSortingByType',
+    ];
 
     /**
-     * Processed new configurations
+     * Parsed old configurations.
      *
      * @var array
      */
-    protected $newConfigs = [];
+    protected array $oldConfigs = [];
 
     /**
-     * Comments parsed from configuration files
+     * Processed new configurations.
      *
      * @var array
      */
-    protected $comments = [];
+    protected array $newConfigs = [];
 
     /**
-     * Warnings generated during upgrade process
+     * Warnings generated during upgrade process.
      *
      * @var array
      */
-    protected $warnings = [];
-
-    /**
-     * Are we upgrading files in place rather than creating them?
-     *
-     * @var bool
-     */
-    protected $inPlaceUpgrade;
+    protected array $warnings = [];
 
     /**
      * Have we modified permissions.ini?
      *
      * @var bool
      */
-    protected $permissionsModified = false;
+    protected bool $permissionsModified = false;
 
     /**
-     * Constructor
+     * If writing of configuration is enabled (disabled in tests).
      *
-     * @param string  $from   Version we're upgrading from.
-     * @param string  $to     Version we're upgrading to.
-     * @param string  $oldDir Directory containing old configurations.
-     * @param string  $rawDir Directory containing raw new configurations.
-     * @param ?string $newDir Directory to write updated new configurations into
-     * (leave null to disable writes -- used in test mode).
+     * @var bool
      */
+    protected bool $writeMode = true;
+
+    /**
+     * Track which configs have already been written.
+     */
+    protected array $writtenConfig = [];
+
+    /**
+     * Constructor.
+     *
+     * @param PathResolver           $pathResolver  Path Resolver
+     * @param ConfigManagerInterface $configManager Config Manager
+     */
+    #[Autowire]
     public function __construct(
-        protected string $from,
-        protected string $to,
-        protected string $oldDir,
-        protected string $rawDir,
-        protected ?string $newDir = null
+        protected PathResolver $pathResolver,
+        protected ConfigManagerInterface $configManager,
     ) {
-        $this->inPlaceUpgrade = ($this->oldDir == $this->newDir);
+    }
+
+    /**
+     * Set write mode.
+     *
+     * @param bool $writeMode Write mode (true for enabling and false for disabling writing)
+     *
+     * @return void
+     */
+    public function setWriteMode(bool $writeMode): void
+    {
+        $this->writeMode = $writeMode;
     }
 
     /**
      * Run through all of the necessary upgrading.
      *
+     * @param string $newVersion Version to upgrade to
+     *
      * @return void
      */
-    public function run()
+    public function run(string $newVersion): void
     {
+        // Reset upgrading state
+        $this->permissionsModified = false;
+        $this->writtenConfig = [];
+
+        // Move RecordDataFormatter.ini to RecordDataFormatter/DefaultRecord.ini
+        $this->moveRenamedConfig('RecordDataFormatter.ini', 'RecordDataFormatter/DefaultRecord.ini');
+
         // Load all old configurations:
         $this->loadConfigs();
 
         // Upgrade them one by one and write the results to disk; order is
         // important since in some cases, settings may migrate out of config.ini
         // and into other files.
-        $this->upgradeConfig();
-        $this->upgradeAuthority();
+        $this->applyOldSettings('searches');
+        $this->upgradeConfig($newVersion);
         $this->upgradeFacetsAndCollection();
-        $this->upgradeFulltext();
-        $this->upgradeReserves();
         $this->upgradeSearches();
-        $this->upgradeSitemap();
         $this->upgradeSms();
         $this->upgradeEDS();
+        $this->upgradeEPF();
         $this->upgradeSummon();
         $this->upgradePrimo();
-        $this->upgradeRecordDataFormatter();
+        $this->upgradePermissionBehavior();
 
         // The previous upgrade routines may have added values to permissions.ini,
         // so we should save it last. It doesn't have its own upgrade routine.
-        $this->saveModifiedConfig('permissions.ini');
+        $this->saveModifiedConfig('permissions', $this->permissionsModified);
 
-        $this->upgradeILS();
+        // Make sure to update any remaining configurations that were not explicitly updated above.
+        foreach (array_keys($this->newConfigs) as $configName) {
+            if (!in_array($configName, $this->writtenConfig)) {
+                $this->applyOldSettings($configName);
+                $this->saveModifiedConfig($configName);
+            }
+        }
     }
 
     /**
@@ -147,7 +183,7 @@ class Upgrade
      *
      * @return array
      */
-    public function getNewConfigs()
+    public function getNewConfigs(): array
     {
         return $this->newConfigs;
     }
@@ -157,7 +193,7 @@ class Upgrade
      *
      * @return array
      */
-    public function getWarnings()
+    public function getWarnings(): array
     {
         return $this->warnings;
     }
@@ -169,85 +205,39 @@ class Upgrade
      *
      * @return void
      */
-    protected function addWarning($msg)
+    protected function addWarning(string $msg): void
     {
         $this->warnings[] = $msg;
     }
 
     /**
-     * Support function -- merge the contents of two arrays parsed from ini files.
+     * Move configuration that was renamed to new location.
      *
-     * @param array $config_ini The base config array.
-     * @param array $custom_ini Overrides to apply on top of the base array.
-     *
-     * @return array             The merged results.
-     */
-    public static function iniMerge($config_ini, $custom_ini)
-    {
-        foreach ($custom_ini as $k => $v) {
-            // Make a recursive call if we need to merge array values into an
-            // existing key... otherwise just drop the value in place.
-            if (is_array($v) && isset($config_ini[$k])) {
-                $config_ini[$k] = self::iniMerge($config_ini[$k], $custom_ini[$k]);
-            } else {
-                $config_ini[$k] = $v;
-            }
-        }
-        return $config_ini;
-    }
-
-    /**
-     * Load the old config.ini settings.
+     * @param string $from Relative path of source
+     * @param string $to   Relative path of destination
      *
      * @return void
      */
-    protected function loadOldBaseConfig()
+    protected function moveRenamedConfig(string $from, string $to): void
     {
-        // Load the base settings:
-        $oldIni = $this->oldDir . '/config.ini';
-        $mainArray = file_exists($oldIni) ? parse_ini_file($oldIni, true) : [];
-
-        // Merge in local overrides as needed. VuFind 2 structures configurations
-        // differently, so people who used this mechanism will need to refactor
-        // their configurations to take advantage of the new "local directory"
-        // feature. For now, we'll just merge everything to avoid losing settings.
-        if (
-            isset($mainArray['Extra_Config'])
-            && isset($mainArray['Extra_Config']['local_overrides'])
-        ) {
-            $file = trim(
-                $this->oldDir . '/' . $mainArray['Extra_Config']['local_overrides']
-            );
-            $localOverride = @parse_ini_file($file, true);
-            if ($localOverride) {
-                $mainArray = self::iniMerge($mainArray, $localOverride);
+        $localConfigDir = $this->pathResolver->getLocalConfigDirPath();
+        $fullFrom = $localConfigDir . '/' . $from;
+        if ($this->writeMode && file_exists($fullFrom)) {
+            $fullTo = $localConfigDir . '/' . $to;
+            $toDir = dirname($fullTo);
+            if (!is_dir($toDir)) {
+                mkdir($toDir, recursive: true);
+            }
+            if (!file_exists($fullTo)) {
+                rename($fullFrom, $fullTo);
+            } else {
+                $this->logWarning(
+                    'Legacy configuration file ' . $fullFrom
+                    . ' still exists besides updated file ' . $fullTo
+                    . ' and should be removed!'
+                );
             }
         }
-
-        // Save the configuration to the appropriate place:
-        $this->oldConfigs['config.ini'] = $mainArray;
-    }
-
-    /**
-     * Find the path to the old configuration file.
-     *
-     * @param string $filename Filename of configuration file.
-     *
-     * @return string
-     */
-    protected function getOldConfigPath($filename)
-    {
-        // Check if the user has overridden the filename in the [Extra_Config]
-        // section:
-        $index = str_replace('.ini', '', $filename);
-        if (isset($this->oldConfigs['config.ini']['Extra_Config'][$index])) {
-            $path = $this->oldDir . '/'
-                . $this->oldConfigs['config.ini']['Extra_Config'][$index];
-            if (file_exists($path) && is_file($path)) {
-                return $path;
-            }
-        }
-        return $this->oldDir . '/' . $filename;
     }
 
     /**
@@ -255,143 +245,122 @@ class Upgrade
      *
      * @return void
      */
-    protected function loadConfigs()
+    protected function loadConfigs(): void
     {
-        // Configuration files to load. Note that config.ini must always be loaded
-        // first so that getOldConfigPath can work properly!
-        $configs = ['config.ini'];
-        foreach (glob($this->rawDir . '/*.ini') as $ini) {
-            $parts = explode('/', str_replace('\\', '/', $ini));
-            $filename = array_pop($parts);
-            if ($filename !== 'config.ini') {
-                $configs[] = $filename;
-            }
+        $baseConfigLocations = $this->pathResolver->getConfigLocationsInPath(
+            $this->pathResolver->getBaseConfigDirPath()
+        );
+        $localConfigDir = $this->pathResolver->getLocalConfigDirPath();
+        if (null === $localConfigDir) {
+            throw new \Exception('Cannot find local configuration directory; is VUFIND_LOCAL_DIR unset?');
         }
-        foreach ($configs as $config) {
-            // Special case for config.ini, since we may need to overlay extra
-            // settings:
-            if ($config == 'config.ini') {
-                $this->loadOldBaseConfig();
+        foreach ($baseConfigLocations as $configLocation) {
+            $configName = $configLocation->getConfigName();
+            if ($configLocation instanceof ConfigDirectory) {
+                $subDirLocations = $this->pathResolver->getConfigLocationsInPath(
+                    $configLocation->getPath()
+                );
+                foreach ($subDirLocations as $subDirLocation) {
+                    $subConfigName = $configName . '/' . $subDirLocation->getConfigName();
+                    $oldConfigLocation = $this->pathResolver->getMatchingConfigLocation(
+                        $localConfigDir . '/' . $configName,
+                        $subDirLocation->getConfigName()
+                    );
+                    $this->registerConfigToUpgrade($subConfigName, $subDirLocation, $oldConfigLocation);
+                }
             } else {
-                $path = $this->getOldConfigPath($config);
-                $this->oldConfigs[$config] = file_exists($path)
-                    ? parse_ini_file($path, true) : [];
+                $oldConfigLocation = $this->pathResolver->getMatchingConfigLocation($localConfigDir, $configName);
+                $this->registerConfigToUpgrade($configName, $configLocation, $oldConfigLocation);
             }
-            $this->newConfigs[$config]
-                = parse_ini_file($this->rawDir . '/' . $config, true);
-            $this->comments[$config]
-                = $this->extractComments($this->rawDir . '/' . $config);
         }
+    }
+
+    /**
+     * Load configuration used during upgrade.
+     *
+     * @param string                   $name        Identifier for the configuration
+     * @param ConfigLocationInterface  $newLocation Location of new configuration
+     * @param ?ConfigLocationInterface $oldLocation Optional location of old configuration
+     *
+     * @return void
+     */
+    protected function registerConfigToUpgrade(
+        string $name,
+        ConfigLocationInterface $newLocation,
+        ?ConfigLocationInterface $oldLocation
+    ): void {
+        $this->oldConfigs[$name] = ($oldLocation !== null)
+            ? $this->configManager->loadConfigFromLocation(
+                $oldLocation,
+                handleParentConfig: false
+            ) : [];
+        $this->newConfigs[$name] = $this->configManager->loadConfigFromLocation(
+            $newLocation,
+            handleParentConfig: false
+        );
     }
 
     /**
      * Apply settings from an old configuration to a new configuration.
      *
-     * @param string $filename     Name of the configuration being updated.
-     * @param array  $fullSections Array of section names that need to be fully
+     * @param string $configName   Name of the configuration being updated.
+     * @param ?array $fullSections Array of section names that need to be fully
      * overridden (as opposed to overridden on a setting-by-setting basis).
      *
      * @return void
      */
-    protected function applyOldSettings($filename, $fullSections = [])
+    protected function applyOldSettings(string $configName, ?array $fullSections = null): void
     {
-        // First override all individual settings:
-        foreach ($this->oldConfigs[$filename] as $section => $subsection) {
-            foreach ($subsection as $key => $value) {
-                $this->newConfigs[$filename][$section][$key] = $value;
+        foreach ($this->oldConfigs[$configName] as $section => $subsection) {
+            if (in_array($section, $fullSections ?? $this->defaultFullSections)) {
+                $this->newConfigs[$configName][$section] = $this->oldConfigs[$configName][$section];
+            } else {
+                foreach ($subsection as $key => $value) {
+                    $this->newConfigs[$configName][$section][$key] = $value;
+                }
             }
-        }
-
-        // Now override on a section-by-section basis where necessary:
-        foreach ($fullSections as $section) {
-            $this->newConfigs[$filename][$section]
-                = $this->oldConfigs[$filename][$section] ?? [];
         }
     }
 
     /**
-     * Save a modified configuration file.
+     * Save a modified configuration.
      *
-     * @param string $filename Name of config file to write (contents will be
+     * @param string $configName    Name of config to write (contents will be
      * pulled from current state of object properties).
+     * @param bool   $forceCreation Force the creation of the config even if it does not exist yet.
      *
      * @throws FileAccessException
      * @return void
      */
-    protected function saveModifiedConfig($filename)
+    protected function saveModifiedConfig(string $configName, bool $forceCreation = false): void
     {
-        if (null === $this->newDir) {   // skip write if no destination
+        $this->writtenConfig[] = $configName;
+
+        // don't write to files when write mode is disabled.
+        if (!$this->writeMode) {
             return;
         }
 
-        // If we're doing an in-place upgrade, and the source file is empty,
-        // there is no point in upgrading anything (the file doesn't exist).
-        if (empty($this->oldConfigs[$filename]) && $this->inPlaceUpgrade) {
-            // Special case: if we set up custom permissions, we need to
-            // write the file even if it didn't previously exist.
-            if (!$this->permissionsModified || $filename !== 'permissions.ini') {
-                return;
-            }
-        }
-
-        // If target file already exists, back it up:
-        $outfile = $this->newDir . '/' . $filename;
-        $bakfile = $outfile . '.bak.' . time();
-        if (file_exists($outfile) && !copy($outfile, $bakfile)) {
-            throw new FileAccessException(
-                "Error: Could not copy {$outfile} to {$bakfile}."
-            );
-        }
-
-        $writer = new ConfigWriter(
-            $outfile,
-            $this->newConfigs[$filename],
-            $this->comments[$filename]
-        );
-        if (!$writer->save()) {
-            throw new FileAccessException(
-                "Error: Problem writing to {$outfile}."
-            );
-        }
-    }
-
-    /**
-     * Save an unmodified configuration file -- copy the old version, unless it is
-     * the same as the new version!
-     *
-     * @param string $filename Path to the old config file
-     *
-     * @throws FileAccessException
-     * @return void
-     */
-    protected function saveUnmodifiedConfig($filename)
-    {
-        if (null === $this->newDir) {   // skip write if no destination
-            return;
-        }
-
-        if ($this->inPlaceUpgrade) {    // skip write if doing in-place upgrade
-            return;
-        }
-
-        // Figure out directories for all versions of this config file:
-        $src = $this->getOldConfigPath($filename);
-        $raw = $this->rawDir . '/' . $filename;
-        $dest = $this->newDir . '/' . $filename;
-
-        // Compare the source file against the raw file; if they happen to be the
-        // same, we don't need to copy anything!
+        // If the source config is empty, there is usually no point in upgrading anything (the config doesn't exist).
         if (
-            file_exists($src) && file_exists($raw)
-            && md5(file_get_contents($src)) === md5(file_get_contents($raw))
+            empty($this->oldConfigs[$configName])
+            && !$forceCreation
         ) {
             return;
         }
 
-        // If we got this far, we need to copy the user's file into place:
-        if (file_exists($src) && !copy($src, $dest)) {
-            throw new FileAccessException(
-                "Error: Could not copy {$src} to {$dest}."
+        $baseConfigLocation = $this->pathResolver->getBaseConfigLocation($configName);
+        $destinationLocation = $this->pathResolver->getForcedLocalConfigLocation($configName);
+        try {
+            $this->configManager->writeConfig(
+                $destinationLocation,
+                $this->newConfigs[$configName],
+                $baseConfigLocation
+            );
+        } catch (\Exception $e) {
+            $this->addWarning(
+                'Could not upgrade ' . $destinationLocation->getPath()
+                . '. Manual upgrade required. (Error: ' . $e->getMessage() . ')'
             );
         }
     }
@@ -399,15 +368,15 @@ class Upgrade
     /**
      * Check for invalid theme setting.
      *
-     * @param string $setting Name of setting in [Site] section to check.
-     * @param string $default Default value to use if invalid option was found.
+     * @param string  $setting Name of setting in [Site] section to check.
+     * @param ?string $default Default value to use if invalid option was found.
      *
      * @return void
      */
-    protected function checkTheme($setting, $default = null)
+    protected function checkTheme(string $setting, ?string $default = null): void
     {
         // If a setting is not set, there is nothing to check:
-        $theme = $this->newConfigs['config.ini']['Site'][$setting] ?? null;
+        $theme = $this->newConfigs['config']['Site'][$setting] ?? null;
         if (empty($theme)) {
             return;
         }
@@ -424,7 +393,7 @@ class Upgrade
                     "WARNING: This version of VuFind does not support the {$theme} "
                     . "theme. As such, we have disabled your {$setting} setting."
                 );
-                unset($this->newConfigs['config.ini']['Site'][$setting]);
+                unset($this->newConfigs['config']['Site'][$setting]);
             } else {
                 $this->addWarning(
                     'WARNING: This version of VuFind does not support '
@@ -432,28 +401,29 @@ class Upgrade
                     . " has been reset to the default: {$default}. You may need to "
                     . 'reimplement your custom theme.'
                 );
-                $this->newConfigs['config.ini']['Site'][$setting] = $default;
+                $this->newConfigs['config']['Site'][$setting] = $default;
             }
         }
     }
 
     /**
-     * Add warnings if Amazon problems were found.
+     * Add warnings if obsolete cover/review problems were found.
      *
-     * @param array $config Configuration to check
+     * @param array  $config Configuration to check
+     * @param string $site   Site name to check
      *
      * @return void
      */
-    protected function checkAmazonConfig($config)
+    protected function checkObsoleteCoverOrReviewConfig(array $config, string $site): void
     {
         // Warn the user if they have Amazon enabled but do not have the appropriate
         // credentials set up.
-        $hasAmazonReview = stristr($config['Content']['reviews'] ?? '', 'amazon');
-        $hasAmazonCover = stristr($config['Content']['coverimages'] ?? '', 'amazon');
-        if ($hasAmazonReview || $hasAmazonCover) {
+        $hasBadReview = stristr($config['Content']['reviews'] ?? '', $site);
+        $hasBadCover = stristr($config['Content']['coverimages'] ?? '', $site);
+        if ($hasBadReview || $hasBadCover) {
             $this->addWarning(
-                'WARNING: You have Amazon content enabled, but VuFind no longer '
-                . 'supports it. You should remove Amazon references from config.ini.'
+                'WARNING: You have ' . $site . ' content enabled, but VuFind no longer '
+                . 'supports it. You should remove ' . $site . ' references from config.ini.'
             );
         }
     }
@@ -461,16 +431,18 @@ class Upgrade
     /**
      * Upgrade config.ini.
      *
+     * @param string $newVersion Version to upgrade to
+     *
      * @throws FileAccessException
      * @return void
      */
-    protected function upgradeConfig()
+    protected function upgradeConfig(string $newVersion): void
     {
         // override new version's defaults with matching settings from old version:
-        $this->applyOldSettings('config.ini');
+        $this->applyOldSettings('config', []);
 
         // Set up reference for convenience (and shorter lines):
-        $newConfig = & $this->newConfigs['config.ini'];
+        $newConfig = & $this->newConfigs['config'];
 
         // If [Statistics] is present, warn the user about its removal.
         if (isset($newConfig['Statistics'])) {
@@ -482,7 +454,14 @@ class Upgrade
         }
 
         // Warn the user about Amazon configuration issues:
-        $this->checkAmazonConfig($newConfig);
+        $this->checkObsoleteCoverOrReviewConfig($newConfig, 'Amazon');
+
+        // Warn the user about BookSite configuration issues:
+        $this->checkObsoleteCoverOrReviewConfig($newConfig, 'Booksite');
+        if (isset($newConfig['Booksite'])) {
+            unset($newConfig['Booksite']);
+            $this->addWarning('The [Booksite] section of config.ini is no longer supported.');
+        }
 
         // Warn the user if they have enabled a deprecated Google API:
         if (isset($newConfig['GoogleSearch'])) {
@@ -494,7 +473,7 @@ class Upgrade
         }
         if (
             isset($newConfig['Content']['recordMap'])
-            && 'google' == strtolower($newConfig['Content']['recordMap'])
+            && 'google' === strtolower($newConfig['Content']['recordMap'])
         ) {
             unset($newConfig['Content']['recordMap']);
             unset($newConfig['Content']['googleMapApiKey']);
@@ -502,17 +481,6 @@ class Upgrade
                 'Google Maps is no longer a supported Content/recordMap option;'
                 . ' please review your config.ini.'
             );
-        }
-        if (isset($newConfig['GoogleAnalytics']['apiKey'])) {
-            if (
-                !isset($newConfig['GoogleAnalytics']['universal'])
-                || !$newConfig['GoogleAnalytics']['universal']
-            ) {
-                $this->addWarning(
-                    'The [GoogleAnalytics] universal setting is off. See config.ini '
-                    . 'for important information on how to upgrade your Analytics.'
-                );
-            }
         }
 
         // Upgrade CAPTCHA Options
@@ -561,6 +529,19 @@ class Upgrade
             );
         }
 
+        // Warn the user about the deprecated Piwik analytics section:
+        if (!empty($newConfig['Piwik'] ?? [])) {
+            if (!empty($newConfig['Matomo'] ?? [])) {
+                $this->addWarning(
+                    'You are using the deprecated [Piwik] section for analytics but also have [Matomo] settings.'
+                    . ' The [Piwik] settings have been removed.'
+                );
+            } else {
+                // Move Piwik settings to Matomo:
+                $newConfig['Matomo'] = $newConfig['Piwik'];
+                unset($newConfig['Piwik']);
+            }
+        }
         // Upgrade Google Options:
         if (
             isset($newConfig['Content']['GoogleOptions'])
@@ -570,18 +551,34 @@ class Upgrade
                 = ['link' => $newConfig['Content']['GoogleOptions']];
         }
 
-        // Disable unused, obsolete setting:
+        // Remove unused, obsolete settings:
         unset($newConfig['Index']['local']);
+        if (isset($newConfig['Cache']['umask'])) {
+            unset($newConfig['Cache']['umask']);
+            $this->addWarning(
+                'The Cache umask setting never worked as intended and is no longer supported; '
+                . 'if you need a custom umask, please configure it at the operating system level.'
+            );
+        }
+        unset($newConfig['Site']['loadInitialTabWithAjax']);
 
         // Warn the user if they are using an unsupported theme:
-        $this->checkTheme('theme', 'bootprint3');
+        $this->checkTheme('theme', 'sandal5');
         $this->checkTheme('mobile_theme', null);
 
+        // Warn the user if they are using a deprecated encryption algorithm:
+        if ($newConfig['Security']['legacyPbkdf2'] ?? true) {
+            $this->addWarning(
+                'Support for the "true" value of legacyPbkdf2 in config.ini is deprecated. '
+                . 'See https://vufind.org/wiki/configuration:pbkdf2 for important details.'
+            );
+        }
+
         // Translate legacy auth settings:
-        if (strtolower($newConfig['Authentication']['method']) == 'db') {
+        if (strtolower($newConfig['Authentication']['method']) === 'db') {
             $newConfig['Authentication']['method'] = 'Database';
         }
-        if (strtolower($newConfig['Authentication']['method']) == 'sip') {
+        if (strtolower($newConfig['Authentication']['method']) === 'sip') {
             $newConfig['Authentication']['method'] = 'SIP2';
         }
 
@@ -605,23 +602,26 @@ class Upgrade
             unset($newConfig['Database']['database']);
         }
 
-        // Eliminate obsolete config override settings:
-        unset($newConfig['Extra_Config']);
-
         // Update generator if it contains a version number:
         if (
             isset($newConfig['Site']['generator'])
             && preg_match('/^VuFind (\d+\.?)+$/', $newConfig['Site']['generator'])
         ) {
-            $newConfig['Site']['generator'] = 'VuFind ' . $this->to;
+            $newConfig['Site']['generator'] = 'VuFind ' . $newVersion;
         }
 
         // Update Syndetics config:
         if (isset($newConfig['Syndetics']['url'])) {
-            $newConfig['Syndetics']['use_ssl']
-                = (!str_contains($newConfig['Syndetics']['url'], 'https://'))
-                ? '' : 1;
             unset($newConfig['Syndetics']['url']);
+        }
+        if (isset($newConfig['Syndetics']['use_ssl'])) {
+            unset($newConfig['Syndetics']['use_ssl']);
+        }
+        if (isset($newConfig['Syndetics']['plus'])) {
+            unset($newConfig['Syndetics']['plus']);
+        }
+        if (isset($newConfig['Syndetics']['plus_id'])) {
+            unset($newConfig['Syndetics']['plus_id']);
         }
 
         // Convert spellchecker 'simple' option
@@ -643,14 +643,72 @@ class Upgrade
             $newConfig['Mail']['email_action'] = $require_login ? 'require_login' : 'enabled';
         }
 
+        // Update searchspecs cache config
+        if (isset($this->newConfigs['searches']['Cache'])) {
+            if (!($this->newConfigs['searches']['Cache']['type'] ?? false)) {
+                $newConfig['CacheConfigName_searchspecs']['disabled'] = true;
+            }
+            unset($this->newConfigs['searches']['Cache']);
+        }
+
+        // Update LDAP settings (replace deprecated host/port with uri):
+        $ldapHost = $newConfig['LDAP']['host'] ?? null;
+        $ldapPort = $newConfig['LDAP']['port'] ?? null;
+        if ($ldapHost || $ldapPort) {
+            if (!isset($newConfig['LDAP']['uri'])) {
+                if ($ldapHost && (str_starts_with($ldapHost, 'ldap://') || str_starts_with($ldapHost, 'ldaps://'))) {
+                    // Note that ldap_connect ignores the port setting when the first argument is a URI, so it is
+                    // intentional that we ignore the port setting this case.
+                    $newConfig['LDAP']['uri'] = $ldapHost;
+                } else {
+                    // If the host setting is not a URI, convert it into one:
+                    $newConfig['LDAP']['uri'] = 'ldap://' . ($ldapHost ?? 'localhost') . ':' . ($ldapPort ?? '389');
+                }
+            }
+            unset($newConfig['LDAP']['host']);
+            unset($newConfig['LDAP']['port']);
+        }
+
+        // If obsolete image captcha settings are present, warn the user about their removal.
+        $captcha = $newConfig['Captcha'] ?? [];
+        if (
+            isset($captcha['image_fontSize'])
+            || isset($captcha['image_dotNoiseLevel'])
+            || isset($captcha['image_lineNoiseLevel'])
+        ) {
+            $this->addWarning(
+                'The image captcha settings in the [Captcha] section of config.ini have changed. Please review and'
+                . ' adjust as required.'
+            );
+        }
+
+        // Update citation format settings
+        if ($citationFormats = $newConfig['Record']['citation_formats'] ?? null) {
+            if (!($newConfig['Citation']['formats'] ?? null)) {
+                $newConfig['Citation']['formats'] = $citationFormats;
+            }
+            unset($newConfig['Record']['citation_formats']);
+        }
+
+        $this->applyOldSettings('RecordDataFormatter/DefaultRecord');
+        if ($subjectLimit = $newConfig['Record']['subjectLimit'] ?? null) {
+            unset($newConfig['Record']['subjectLimit']);
+            $this->newConfigs['RecordDataFormatter/DefaultRecord']['Field_Subjects'] = [
+                'truncateRows' => $subjectLimit,
+                'truncateTopToggle' => 30,
+                'truncateElement' => '.subject-line',
+            ];
+            $this->saveModifiedConfig('RecordDataFormatter/DefaultRecord', true);
+        }
+
         // Translate obsolete permission settings:
         $this->upgradeAdminPermissions();
 
         // Deal with shard settings (which may have to be moved to another file):
         $this->upgradeShardSettings();
 
-        // save the file
-        $this->saveModifiedConfig('config.ini');
+        // save the configuration
+        $this->saveModifiedConfig('config');
     }
 
     /**
@@ -658,10 +716,10 @@ class Upgrade
      *
      * @return void
      */
-    protected function upgradeAdminPermissions()
+    protected function upgradeAdminPermissions(): void
     {
-        $config = & $this->newConfigs['config.ini'];
-        $permissions = & $this->newConfigs['permissions.ini'];
+        $config = & $this->newConfigs['config'];
+        $permissions = & $this->newConfigs['permissions'];
 
         if (isset($config['AdminAuth'])) {
             $permissions['access.AdminModule'] = [];
@@ -695,7 +753,7 @@ class Upgrade
      *
      * @return array
      */
-    protected function changeArrayKey($array, $old, $new)
+    protected function changeArrayKey(array $array, string $old, string $new): array
     {
         $newArr = [];
         foreach ($array as $k => $v) {
@@ -716,27 +774,27 @@ class Upgrade
      *
      * @return void
      */
-    protected function renameFacet($old, $new)
+    protected function renameFacet(string $old, string $new): void
     {
         $didWork = false;
-        if (isset($this->newConfigs['facets.ini']['Results'][$old])) {
-            $this->newConfigs['facets.ini']['Results'] = $this->changeArrayKey(
-                $this->newConfigs['facets.ini']['Results'],
+        if (isset($this->newConfigs['facets']['Results'][$old])) {
+            $this->newConfigs['facets']['Results'] = $this->changeArrayKey(
+                $this->newConfigs['facets']['Results'],
                 $old,
                 $new
             );
             $didWork = true;
         }
-        if (isset($this->newConfigs['Collection.ini']['Facets'][$old])) {
-            $this->newConfigs['Collection.ini']['Facets'] = $this->changeArrayKey(
-                $this->newConfigs['Collection.ini']['Facets'],
+        if (isset($this->newConfigs['Collection']['Facets'][$old])) {
+            $this->newConfigs['Collection']['Facets'] = $this->changeArrayKey(
+                $this->newConfigs['Collection']['Facets'],
                 $old,
                 $new
             );
             $didWork = true;
         }
         if ($didWork) {
-            $this->newConfigs['facets.ini']['LegacyFields'][$old] = $new;
+            $this->newConfigs['facets']['LegacyFields'][$old] = $new;
         }
     }
 
@@ -746,29 +804,25 @@ class Upgrade
      * @throws FileAccessException
      * @return void
      */
-    protected function upgradeFacetsAndCollection()
+    protected function upgradeFacetsAndCollection(): void
     {
         // we want to retain the old installation's various facet groups
         // exactly as-is
-        $facetGroups = [
-            'Results', 'ResultsTop', 'Advanced', 'Author', 'CheckboxFacets',
-            'HomePage',
-        ];
-        $this->applyOldSettings('facets.ini', $facetGroups);
-        $this->applyOldSettings('Collection.ini', ['Facets', 'Sort']);
+        $this->applyOldSettings('facets');
+        $this->applyOldSettings('Collection');
 
         // fill in home page facets with advanced facets if missing:
-        if (!isset($this->oldConfigs['facets.ini']['HomePage'])) {
-            $this->newConfigs['facets.ini']['HomePage']
-                = $this->newConfigs['facets.ini']['Advanced'];
+        if (!isset($this->oldConfigs['facets']['HomePage'])) {
+            $this->newConfigs['facets']['HomePage']
+                = $this->newConfigs['facets']['Advanced'];
         }
 
         // rename changed facets
         $this->renameFacet('authorStr', 'author_facet');
 
-        // save the file
-        $this->saveModifiedConfig('facets.ini');
-        $this->saveModifiedConfig('Collection.ini');
+        // save the configuration
+        $this->saveModifiedConfig('facets');
+        $this->saveModifiedConfig('Collection');
     }
 
     /**
@@ -777,17 +831,10 @@ class Upgrade
      * @throws FileAccessException
      * @return void
      */
-    protected function upgradeSearches()
+    protected function upgradeSearches(): void
     {
-        // we want to retain the old installation's Basic/Advanced search settings
-        // and sort settings exactly as-is
-        $groups = [
-            'Basic_Searches', 'Advanced_Searches', 'Sorting', 'DefaultSortingByType',
-        ];
-        $this->applyOldSettings('searches.ini', $groups);
-
         // fix call number sort settings:
-        $newConfig = & $this->newConfigs['searches.ini'];
+        $newConfig = & $this->newConfigs['searches'];
         if (isset($newConfig['Sorting']['callnumber'])) {
             $newConfig['Sorting']['callnumber-sort']
                 = $newConfig['Sorting']['callnumber'];
@@ -800,31 +847,18 @@ class Upgrade
                 }
             }
         }
+        if (($newConfig['NewItem']['method'] ?? null) === 'ils') {
+            $newConfig['NewItem']['method'] = 'disabled';
+            $this->addWarning(
+                'The searches.ini [NewItem] method setting of "ils" has been removed; '
+                . 'you should enable change tracking (if not already done) and switch to "solr". For now,'
+                . ' new item search has been disabled.'
+            );
+        }
+        unset($newConfig['NewItem']['result_pages']); // obsolete setting
 
-        // save the file
-        $this->saveModifiedConfig('searches.ini');
-    }
-
-    /**
-     * Upgrade fulltext.ini.
-     *
-     * @throws FileAccessException
-     * @return void
-     */
-    protected function upgradeFulltext()
-    {
-        $this->saveUnmodifiedConfig('fulltext.ini');
-    }
-
-    /**
-     * Upgrade sitemap.ini.
-     *
-     * @throws FileAccessException
-     * @return void
-     */
-    protected function upgradeSitemap()
-    {
-        $this->saveUnmodifiedConfig('sitemap.ini');
+        // save the configuration
+        $this->saveModifiedConfig('searches');
     }
 
     /**
@@ -833,56 +867,10 @@ class Upgrade
      * @throws FileAccessException
      * @return void
      */
-    protected function upgradeSms()
+    protected function upgradeSms(): void
     {
-        $this->applyOldSettings('sms.ini', ['Carriers']);
-        $this->saveModifiedConfig('sms.ini');
-    }
-
-    /**
-     * Upgrade authority.ini.
-     *
-     * @throws FileAccessException
-     * @return void
-     */
-    protected function upgradeAuthority()
-    {
-        // we want to retain the old installation's search and facet settings
-        // exactly as-is
-        $groups = [
-            'Facets', 'Basic_Searches', 'Advanced_Searches', 'Sorting',
-        ];
-        $this->applyOldSettings('authority.ini', $groups);
-
-        // save the file
-        $this->saveModifiedConfig('authority.ini');
-    }
-
-    /**
-     * Upgrade reserves.ini.
-     *
-     * @throws FileAccessException
-     * @return void
-     */
-    protected function upgradeReserves()
-    {
-        // If Reserves module is disabled, don't bother updating config:
-        if (
-            !isset($this->newConfigs['config.ini']['Reserves']['search_enabled'])
-            || !$this->newConfigs['config.ini']['Reserves']['search_enabled']
-        ) {
-            return;
-        }
-
-        // we want to retain the old installation's search and facet settings
-        // exactly as-is
-        $groups = [
-            'Facets', 'Basic_Searches', 'Advanced_Searches', 'Sorting',
-        ];
-        $this->applyOldSettings('reserves.ini', $groups);
-
-        // save the file
-        $this->saveModifiedConfig('reserves.ini');
+        $this->applyOldSettings('sms', ['Carriers']);
+        $this->saveModifiedConfig('sms');
     }
 
     /**
@@ -891,24 +879,126 @@ class Upgrade
      * @throws FileAccessException
      * @return void
      */
-    protected function upgradeEDS()
+    protected function upgradeEDS(): void
+    {
+        $this->upgradeEbsco('EDS');
+    }
+
+    /**
+     * Upgrade EPF.ini.
+     *
+     * @throws FileAccessException
+     * @return void
+     */
+    protected function upgradeEPF(): void
+    {
+        $this->upgradeEbsco('EPF');
+    }
+
+    /**
+     * Upgrade EDS or EPF.
+     *
+     * @param string $configName Config name
+     *
+     * @throws FileAccessException
+     * @return void
+     */
+    protected function upgradeEbsco(string $configName): void
     {
         // we want to retain the old installation's search and facet settings
         // exactly as-is
-        $groups = [
-            'Facets', 'FacetsTop', 'Basic_Searches', 'Advanced_Searches', 'Sorting',
-        ];
-        $this->applyOldSettings('EDS.ini', $groups);
+        $this->applyOldSettings($configName);
+        $this->applyOldSettings('RecordDataFormatter/' . $configName);
 
         // Fix default view settings in case they use the old style:
-        $newConfig = & $this->newConfigs['EDS.ini']['General'];
+        $newBaseConfig = & $this->newConfigs[$configName];
+        $newRecordDataFormatterConfig = & $this->newConfigs['RecordDataFormatter/' . $configName];
+        $recordDataFormatterConfigModified = false;
 
-        if (!str_contains($newConfig['default_view'], '_')) {
-            $newConfig['default_view'] = 'list_' . $newConfig['default_view'];
+        if (!str_contains($newBaseConfig['General']['default_view'], '_')) {
+            $newBaseConfig['General']['default_view'] = 'list_' . $newBaseConfig['General']['default_view'];
         }
 
-        // save the file
-        $this->saveModifiedConfig('EDS.ini');
+        if (($newBaseConfig['General']['show_restricted_view_warning'] ?? '') == '1') {
+            $newBaseConfig['General']['show_restricted_view_warning'] = 'result_list_top,record_view';
+        }
+
+        // Move several settings to RecordDataFormatter/EDS
+        foreach ($newBaseConfig['ItemCoreFilter']['excludeLabel'] ?? [] as $label) {
+            $this->setEbscoItemFilter($newRecordDataFormatterConfig, 'CoreItems', 'Label', $label);
+            $recordDataFormatterConfigModified = true;
+        }
+        foreach ($newBaseConfig['ItemCoreFilter']['excludeGroup'] ?? [] as $group) {
+            $this->setEbscoItemFilter($newRecordDataFormatterConfig, 'CoreItems', 'Group', $group);
+            $recordDataFormatterConfigModified = true;
+        }
+        unset($newBaseConfig['ItemCoreFilter']);
+
+        foreach ($newBaseConfig['ItemResultListFilter']['excludeLabel'] ?? [] as $label) {
+            $this->setEbscoItemFilter($newRecordDataFormatterConfig, 'ResultListItems', 'Label', $label);
+            $recordDataFormatterConfigModified = true;
+        }
+        foreach ($newBaseConfig['ItemResultListFilter']['excludeGroup'] ?? [] as $group) {
+            $this->setEbscoItemFilter($newRecordDataFormatterConfig, 'ResultListItems', 'Group', $group);
+            $recordDataFormatterConfigModified = true;
+        }
+        unset($newBaseConfig['ItemResultListFilter']);
+
+        if (
+            isset($newBaseConfig['AuthorDisplay']['DetailPageFormat'])
+            && $newBaseConfig['AuthorDisplay']['DetailPageFormat'] === 'Short'
+        ) {
+            $this->setEbscoItemFilter($newRecordDataFormatterConfig, 'CoreItems', 'Group', 'AuInfo');
+            $newRecordDataFormatterConfig['CoreItems']['extraLineOptions'][] = 'CoreAuthors';
+            $newRecordDataFormatterConfig['CoreAuthors']['multiAltDataMethod'] =
+                'getPrimaryAuthorsWithHighlighting';
+            $newRecordDataFormatterConfig['CoreAuthors']['limit'] =
+                $newBaseConfig['AuthorDisplay']['ShortAuthorLimit'] ?? 3;
+            $recordDataFormatterConfigModified = true;
+        }
+
+        if (
+            isset($newBaseConfig['AuthorDisplay']['ResultListFormat'])
+        ) {
+            if ($newBaseConfig['AuthorDisplay']['ResultListFormat'] === 'Short') {
+                $newRecordDataFormatterConfig['ResultListAuthors']['limit']
+                    = $newBaseConfig['AuthorDisplay']['ShortAuthorLimit'] ?? 3;
+            } else {
+                unset($newRecordDataFormatterConfig['ResultListAuthors']['limit']);
+                unset($newRecordDataFormatterConfig['ResultListAuthors']['multiAltDataMethod']);
+            }
+            $recordDataFormatterConfigModified = true;
+        }
+        unset($newBaseConfig['AuthorDisplay']);
+
+        // save the configuration
+        $this->saveModifiedConfig($configName);
+        $this->saveModifiedConfig('RecordDataFormatter/' . $configName, $recordDataFormatterConfigModified);
+    }
+
+    /**
+     * Set EBSCO item filter.
+     *
+     * @param array  $newRecordDataFormatterConfig New RecordDataFormatter config
+     * @param string $section                      Section to change
+     * @param string $lineIdentifierKey            Identifier key to filter
+     * @param string $lineIdentifierValue          Identifier value to filter
+     *
+     * @return void
+     */
+    protected function setEbscoItemFilter(
+        array &$newRecordDataFormatterConfig,
+        string $section,
+        string $lineIdentifierKey,
+        string $lineIdentifierValue
+    ): void {
+        $filterSection = "{$section}_Filter_{$lineIdentifierKey}_$lineIdentifierValue";
+        $newRecordDataFormatterConfig[$section]['extraLineOptions'][] = $filterSection;
+        $newRecordDataFormatterConfig[$filterSection] = [
+            'lineIdentifierKey' => $lineIdentifierKey,
+            'lineIdentifierValue' => $lineIdentifierValue,
+            'multiEnabled' => false,
+        ];
     }
 
     /**
@@ -917,26 +1007,23 @@ class Upgrade
      * @throws FileAccessException
      * @return void
      */
-    protected function upgradeSummon()
+    protected function upgradeSummon(): void
     {
         // If Summon is disabled in our current configuration, we don't need to
         // load any Summon-specific settings:
-        if (!isset($this->newConfigs['config.ini']['Summon']['apiKey'])) {
+        if (!isset($this->newConfigs['config']['Summon']['apiKey'])) {
             return;
         }
 
         // we want to retain the old installation's search and facet settings
         // exactly as-is
-        $groups = [
-            'Facets', 'FacetsTop', 'Basic_Searches', 'Advanced_Searches', 'Sorting',
-        ];
-        $this->applyOldSettings('Summon.ini', $groups);
+        $this->applyOldSettings('Summon');
 
         // update permission settings
         $this->upgradeSummonPermissions();
 
-        // save the file
-        $this->saveModifiedConfig('Summon.ini');
+        // save the configuration
+        $this->saveModifiedConfig('Summon');
     }
 
     /**
@@ -944,10 +1031,10 @@ class Upgrade
      *
      * @return void
      */
-    protected function upgradeSummonPermissions()
+    protected function upgradeSummonPermissions(): void
     {
-        $config = & $this->newConfigs['Summon.ini'];
-        $permissions = & $this->newConfigs['permissions.ini'];
+        $config = & $this->newConfigs['Summon'];
+        $permissions = & $this->newConfigs['permissions'];
         if (isset($config['Auth'])) {
             $permissions['access.SummonExtendedResults'] = [];
             if (
@@ -980,14 +1067,11 @@ class Upgrade
      * @throws FileAccessException
      * @return void
      */
-    protected function upgradePrimo()
+    protected function upgradePrimo(): void
     {
         // we want to retain the old installation's search and facet settings
         // exactly as-is
-        $groups = [
-            'Facets', 'FacetsTop', 'Basic_Searches', 'Advanced_Searches', 'Sorting',
-        ];
-        $this->applyOldSettings('Primo.ini', $groups);
+        $this->applyOldSettings('Primo');
 
         // update permission settings
         $this->upgradePrimoPermissions();
@@ -995,20 +1079,8 @@ class Upgrade
         // update server settings
         $this->upgradePrimoServerSettings();
 
-        // save the file
-        $this->saveModifiedConfig('Primo.ini');
-    }
-
-    /**
-     * Upgrade RecordDataFormatter.ini.
-     *
-     * @throws FileAccessException
-     * @return void
-     */
-    protected function upgradeRecordDataFormatter(): void
-    {
-        $this->applyOldSettings('RecordDataFormatter.ini');
-        $this->saveModifiedConfig('RecordDataFormatter.ini');
+        // save the configuration
+        $this->saveModifiedConfig('Primo');
     }
 
     /**
@@ -1016,17 +1088,17 @@ class Upgrade
      *
      * @return void
      */
-    protected function upgradePrimoPermissions()
+    protected function upgradePrimoPermissions(): void
     {
-        $config = & $this->newConfigs['Primo.ini'];
-        $permissions = & $this->newConfigs['permissions.ini'];
+        $config = & $this->newConfigs['Primo'];
+        $permissions = & $this->newConfigs['permissions'];
         if (
             isset($config['Institutions']['code'])
             && isset($config['Institutions']['regex'])
         ) {
             $codes = $config['Institutions']['code'];
             $regex = $config['Institutions']['regex'];
-            if (count($regex) != count($codes)) {
+            if (count($regex) !== count($codes)) {
                 $this->addWarning(
                     'Mismatched code/regex counts in Primo.ini [Institutions].'
                 );
@@ -1049,7 +1121,7 @@ class Upgrade
                 $perm = "access.PrimoInstitution.$code";
                 $config['Institutions']["onCampusRule['$code']"] = $perm;
                 $permissions[$perm] = [
-                    'ipRegEx' => count($regexes) == 1 ? $regexes[0] : $regexes,
+                    'ipRegEx' => count($regexes) === 1 ? $regexes[0] : $regexes,
                     'permission' => $perm,
                 ];
                 $this->permissionsModified = true;
@@ -1069,9 +1141,9 @@ class Upgrade
      *
      * @return void
      */
-    protected function upgradePrimoServerSettings()
+    protected function upgradePrimoServerSettings(): void
     {
-        $config = & $this->newConfigs['Primo.ini'];
+        $config = & $this->newConfigs['Primo'];
         // Convert apiId to url
         if (isset($config['General']['apiId'])) {
             $url = 'http://' . $config['General']['apiId']
@@ -1091,64 +1163,11 @@ class Upgrade
     }
 
     /**
-     * Does the specified properties file contain any meaningful
-     * (non-empty/non-comment) lines?
-     *
-     * @param string $src File to check
-     *
-     * @return bool
-     */
-    protected function fileContainsMeaningfulLines($src)
-    {
-        // Does the file contain any meaningful lines?
-        foreach (file($src) as $line) {
-            $line = trim($line);
-            if ('' !== $line && !str_starts_with($line, '#')) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Upgrade ILS driver configuration.
-     *
-     * @throws FileAccessException
-     * @return void
-     */
-    protected function upgradeILS()
-    {
-        $driver = $this->newConfigs['config.ini']['Catalog']['driver'] ?? '';
-        if (empty($driver)) {
-            $this->addWarning('WARNING: Could not find ILS driver setting.');
-        } elseif ('Sample' == $driver) {
-            // No configuration file for Sample driver
-        } elseif ('AdminScripts' == $driver) {
-            // Prevent abuse if upgrade process is hijacked
-        } elseif (!file_exists($this->oldDir . '/' . $driver . '.ini')) {
-            $this->addWarning(
-                "WARNING: Could not find {$driver}.ini file; "
-                . 'check your ILS driver configuration.'
-            );
-        } else {
-            $this->saveUnmodifiedConfig($driver . '.ini');
-        }
-
-        // If we're set to load NoILS.ini on failure, copy that over as well:
-        if ($this->newConfigs['config.ini']['Catalog']['loadNoILSOnFailure'] ?? false) {
-            // If NoILS is also the main driver, we don't need to copy it twice:
-            if ($driver != 'NoILS') {
-                $this->saveUnmodifiedConfig('NoILS.ini');
-            }
-        }
-    }
-
-    /**
      * Upgrade shard settings (they have moved to a different config file, so
      * this is handled as a separate method so that all affected settings are
      * addressed in one place.
      *
-     * This gets called from updateConfig(), which gets called before other
+     * This gets called from upgradeConfig(), which gets called before other
      * configuration upgrade routines. This means that we need to modify the
      * config.ini settings in the newConfigs property (since it is currently
      * being worked on and will be written to disk shortly), but we need to
@@ -1157,139 +1176,81 @@ class Upgrade
      *
      * @return void
      */
-    protected function upgradeShardSettings()
+    protected function upgradeShardSettings(): void
     {
-        // move settings from config.ini to searches.ini:
-        if (isset($this->newConfigs['config.ini']['IndexShards'])) {
-            $this->oldConfigs['searches.ini']['IndexShards']
-                = $this->newConfigs['config.ini']['IndexShards'];
-            unset($this->newConfigs['config.ini']['IndexShards']);
+        // move settings from config to searches:
+        if (isset($this->newConfigs['config']['IndexShards'])) {
+            $this->oldConfigs['searches']['IndexShards']
+                = $this->newConfigs['config']['IndexShards'];
+            unset($this->newConfigs['config']['IndexShards']);
         }
-        if (isset($this->newConfigs['config.ini']['ShardPreferences'])) {
-            $this->oldConfigs['searches.ini']['ShardPreferences']
-                = $this->newConfigs['config.ini']['ShardPreferences'];
-            unset($this->newConfigs['config.ini']['ShardPreferences']);
+        if (isset($this->newConfigs['config']['ShardPreferences'])) {
+            $this->oldConfigs['searches']['ShardPreferences']
+                = $this->newConfigs['config']['ShardPreferences'];
+            unset($this->newConfigs['config']['ShardPreferences']);
         }
 
         // move settings from facets.ini to searches.ini (merging StripFacets
         // setting with StripFields setting):
-        if (isset($this->oldConfigs['facets.ini']['StripFacets'])) {
-            if (!isset($this->oldConfigs['searches.ini']['StripFields'])) {
-                $this->oldConfigs['searches.ini']['StripFields'] = [];
+        if (isset($this->oldConfigs['facets']['StripFacets'])) {
+            if (!isset($this->oldConfigs['searches']['StripFields'])) {
+                $this->oldConfigs['searches']['StripFields'] = [];
             }
-            foreach ($this->oldConfigs['facets.ini']['StripFacets'] as $k => $v) {
+            foreach ($this->oldConfigs['facets']['StripFacets'] as $k => $v) {
                 // If we already have values for the current key, merge and dedupe:
-                if (isset($this->oldConfigs['searches.ini']['StripFields'][$k])) {
-                    $v .= ',' . $this->oldConfigs['searches.ini']['StripFields'][$k];
+                if (isset($this->oldConfigs['searches']['StripFields'][$k])) {
+                    $v .= ',' . $this->oldConfigs['searches']['StripFields'][$k];
                     $parts = explode(',', $v);
                     foreach ($parts as $i => $part) {
                         $parts[$i] = trim($part);
                     }
                     $v = implode(',', array_unique($parts));
                 }
-                $this->oldConfigs['searches.ini']['StripFields'][$k] = $v;
+                $this->oldConfigs['searches']['StripFields'][$k] = $v;
             }
-            unset($this->oldConfigs['facets.ini']['StripFacets']);
+            unset($this->oldConfigs['facets']['StripFacets']);
         }
     }
 
     /**
-     * Read the specified file and return an associative array of this format
-     * containing all comments extracted from the file:
+     * Upgrade permissionBehavior.ini.
      *
-     * [
-     *   'sections' => array
-     *     'section_name_1' => array
-     *       'before' => string ("Comments found at the beginning of this section")
-     *       'inline' => string ("Comments found at the end of the section's line")
-     *       'settings' => array
-     *         'setting_name_1' => array
-     *           'before' => string ("Comments found before this setting")
-     *           'inline' => string ("Comments found at the end of setting's line")
-     *           ...
-     *         'setting_name_n' => array (same keys as setting_name_1)
-     *        ...
-     *      'section_name_n' => array (same keys as section_name_1)
-     *   'after' => string ("Comments found at the very end of the file")
-     * ]
-     *
-     * @param string $filename Name of ini file to read.
-     *
-     * @return array           Associative array as described above.
+     * @throws FileAccessException
+     * @return void
      */
-    protected function extractComments($filename)
+    protected function upgradePermissionBehavior(): void
     {
-        $lines = file($filename);
+        $this->applyOldSettings('permissionBehavior');
 
-        // Initialize our return value:
-        $retVal = ['sections' => [], 'after' => ''];
-
-        // Initialize variables for tracking status during parsing:
-        $section = $comments = '';
-
-        foreach ($lines as $line) {
-            // To avoid redundant processing, create a trimmed version of the current
-            // line:
-            $trimmed = trim($line);
-
-            // Is the current line a comment?  If so, add to the currentComments
-            // string. Note that we treat blank lines as comments.
-            if ('' === $trimmed || str_starts_with($trimmed, ';')) {
-                $comments .= $line;
-            } elseif (
-                str_starts_with($trimmed, '[')
-                && ($closeBracket = strpos($trimmed, ']')) > 1
-            ) {
-                // Is the current line the start of a section?  If so, create the
-                // appropriate section of the return value:
-                $section = substr($trimmed, 1, $closeBracket - 1);
-                if ('' !== $section) {
-                    // Grab comments at the end of the line, if any:
-                    if (($semicolon = strpos($trimmed, ';')) !== false) {
-                        $inline = trim(substr($trimmed, $semicolon));
-                    } else {
-                        $inline = '';
-                    }
-                    $retVal['sections'][$section] = [
-                        'before' => $comments,
-                        'inline' => $inline,
-                        'settings' => []];
-                    $comments = '';
-                }
-            } elseif (($equals = strpos($trimmed, '=')) !== false) {
-                // Is the current line a setting?  If so, add to the return value:
-                $set = trim(substr($trimmed, 0, $equals));
-                $set = trim(str_replace('[]', '', $set));
-                if ('' !== $section && '' !== $set) {
-                    // Grab comments at the end of the line, if any:
-                    if (($semicolon = strpos($trimmed, ';')) !== false) {
-                        $inline = trim(substr($trimmed, $semicolon));
-                    } else {
-                        $inline = '';
-                    }
-                    // Currently, this data structure doesn't support arrays very
-                    // well, since it can't distinguish which line of the array
-                    // corresponds with which comments. For now, we just append all
-                    // the preceding and inline comments together for arrays.  Since
-                    // we rarely use arrays in the config.ini file, this isn't a big
-                    // concern, but we should improve it if we ever need to.
-                    if (!isset($retVal['sections'][$section]['settings'][$set])) {
-                        $retVal['sections'][$section]['settings'][$set]
-                            = ['before' => $comments, 'inline' => $inline];
-                    } else {
-                        $retVal['sections'][$section]['settings'][$set]['before']
-                            .= $comments;
-                        $retVal['sections'][$section]['settings'][$set]['inline']
-                            .= "\n" . $inline;
-                    }
-                    $comments = '';
-                }
+        // Fix controller-specific settings:
+        $newConfig = & $this->newConfigs['permissionBehavior'];
+        if (isset($newConfig['global']['defaultDeniedControllerBehavior'])) {
+            $newConfig['global']['defaultDeniedActionBehavior']
+                = $newConfig['global']['defaultDeniedControllerBehavior'];
+            unset($newConfig['global']['defaultDeniedControllerBehavior']);
+        }
+        foreach (array_keys($newConfig) as $section) {
+            if (isset($newConfig[$section]['deniedControllerBehavior'])) {
+                $newConfig[$section]['deniedActionBehavior'] = $newConfig[$section]['deniedControllerBehavior'];
+                unset($newConfig[$section]['deniedControllerBehavior']);
             }
         }
 
-        // Store any leftover comments following the last setting:
-        $retVal['after'] = $comments;
+        if (isset($newConfig['global']['controllerAccess']['*'])) {
+            $newConfig['global']['actionAccess']['*'] = $newConfig['global']['controllerAccess']['*'];
+            // TODO: enable when controllers are no longer supported:
+            //unset($newConfig['global']['controllerAccess']['*']);
+        }
 
-        return $retVal;
+        if (isset($newConfig['global']['controllerAccess'])) {
+            $this->addWarning(
+                'WARNING: You have at least one controllerAccess setting in permissionBehavior.ini that VuFind no'
+                . ' longer supports. You should replace any controllerAccess setting with a corresponding'
+                . ' actionAccess setting.'
+            );
+        }
+
+        // save the configuration
+        $this->saveModifiedConfig('permissionBehavior');
     }
 }

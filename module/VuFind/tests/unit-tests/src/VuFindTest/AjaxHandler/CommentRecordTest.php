@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,7 +30,7 @@
 namespace VuFindTest\AjaxHandler;
 
 use VuFind\AjaxHandler\CommentRecord;
-use VuFind\AjaxHandler\CommentRecordFactory;
+use VuFind\Application\CurrentContext;
 use VuFind\Config\AccountCapabilities;
 use VuFind\Db\Entity\ResourceEntityInterface;
 use VuFind\Db\Entity\UserEntityInterface;
@@ -39,6 +39,7 @@ use VuFind\Ratings\RatingsService;
 use VuFind\Record\Loader as RecordLoader;
 use VuFind\Record\ResourcePopulator;
 use VuFind\RecordDriver\DefaultRecord;
+use VuFindTest\Feature\AutowireTrait;
 
 /**
  * CommentRecord test class.
@@ -51,6 +52,8 @@ use VuFind\RecordDriver\DefaultRecord;
  */
 class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 {
+    use AutowireTrait;
+
     /**
      * Set up a CommentRecord handler for testing.
      *
@@ -63,18 +66,20 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
     {
         // For simplicity, let the top-level container stand in for the plugin
         // managers:
-        $this->container
-            ->set(\VuFind\Db\Service\PluginManager::class, $this->container);
-        $this->container->set('ControllerPluginManager', $this->container);
+        $this->container->set(\VuFind\Db\Service\PluginManager::class, $this->container);
 
         // Set up auth manager with user:
         $authManager = $this->getMockAuthManager($user);
-        $this->container->set(\VuFind\Auth\Manager::class, $authManager);
+
+        // Set up current context with user:
+        $currentContext = $this->createMock(CurrentContext::class);
+        $currentContext->method('get')
+            ->with('CurrentUser')
+            ->willReturn($user);
+        $this->container->set(CurrentContext::class, $currentContext);
 
         // Set up capability configuration:
-        $cfg = new \VuFind\Config\Config(
-            ['Social' => ['comments' => $enabled ? 'enabled' : 'disabled']]
-        );
+        $cfg = ['Social' => ['comments' => $enabled ? 'enabled' : 'disabled']];
         $capabilities = new AccountCapabilities(
             $cfg,
             function () use ($authManager) {
@@ -84,8 +89,7 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
         $this->container->set(AccountCapabilities::class, $capabilities);
 
         // Build the handler:
-        $factory = new CommentRecordFactory();
-        return $factory($this->container, CommentRecord::class);
+        return $this->getAutowiredObject(CommentRecord::class, $this->container);
     }
 
     /**
@@ -96,9 +100,9 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
     public function testDisabledResponse(): void
     {
         $handler = $this->getHandler(false);
-        $this->assertEquals(
+        $this->assertSame(
             ['Comments disabled', 400],
-            $handler->handleRequest($this->getParamsHelper())
+            $handler->handleRequest($this->getRequest())
         );
     }
 
@@ -110,9 +114,9 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
     public function testLoggedOutUser(): void
     {
         $handler = $this->getHandler(true);
-        $this->assertEquals(
+        $this->assertSame(
             ['You must be logged in first', 401],
-            $handler->handleRequest($this->getParamsHelper())
+            $handler->handleRequest($this->getRequest())
         );
     }
 
@@ -124,9 +128,9 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
     public function testEmptyQuery(): void
     {
         $handler = $this->getHandler(true, $this->getMockUser());
-        $this->assertEquals(
+        $this->assertSame(
             ['bulk_error_missing', 400],
-            $handler->handleRequest($this->getParamsHelper())
+            $handler->handleRequest($this->getRequest())
         );
     }
 
@@ -150,7 +154,7 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
             ->willReturn(1);
         $this->container->set(CommentsServiceInterface::class, $mockCommentsService);
 
-        $driver = $this->getMockBuilder(DefaultRecord::class)->getMock();
+        $driver = $this->createMock(DefaultRecord::class);
         $driver->expects($this->once())
             ->method('isRatingAllowed')
             ->willReturn(true);
@@ -175,7 +179,7 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
             [
                 ['commentId' => true],
             ],
-            $handler->handleRequest($this->getParamsHelper([], $post))
+            $handler->handleRequest($this->getRequest([], $post))
         );
     }
 }

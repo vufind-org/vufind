@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Validator
@@ -38,7 +38,7 @@ use function count;
  * Decorator for Laminas CSRF validator to add token counting/clearing functions.
  *
  * @category VuFind
- * @package  Solr
+ * @package  Validator
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
@@ -53,7 +53,7 @@ class SessionCsrf implements CsrfInterface
     protected Csrf $csrf;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param array $options Options to pass to CSRF validator
      */
@@ -93,7 +93,7 @@ class SessionCsrf implements CsrfInterface
     }
 
     /**
-     * Retrieve CSRF token
+     * Retrieve CSRF token.
      *
      * If no CSRF token currently exists, or should be regenerated,
      * generates one.

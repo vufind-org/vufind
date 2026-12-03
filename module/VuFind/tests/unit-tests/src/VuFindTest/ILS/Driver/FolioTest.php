@@ -1,7 +1,7 @@
 <?php
 
 /**
- * FOLIO ILS driver test
+ * FOLIO ILS driver test.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -31,10 +31,11 @@
 namespace VuFindTest\ILS\Driver;
 
 use Laminas\Http\Response;
+use VuFind\Connection\Webhook;
 use VuFind\ILS\Driver\Folio;
 
 /**
- * FOLIO ILS driver test
+ * FOLIO ILS driver test.
  *
  * @category VuFind
  * @package  Tests
@@ -48,7 +49,7 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\ReflectionTrait;
 
     /**
-     * Default test configuration
+     * Default test configuration.
      *
      * @var array
      */
@@ -63,35 +64,35 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     ];
 
     /**
-     * Test data for simulated HTTP responses (reset by each test)
+     * Test data for simulated HTTP responses (reset by each test).
      *
      * @var array
      */
     protected $fixtureSteps = [];
 
     /**
-     * Current fixture step
+     * Current fixture step.
      *
      * @var int
      */
     protected $currentFixtureStep = 0;
 
     /**
-     * Current fixture name
+     * Current fixture name.
      *
      * @var string
      */
     protected $currentFixture = 'none';
 
     /**
-     * Driver under test
+     * Driver under test.
      *
      * @var Folio
      */
     protected $driver = null;
 
     /**
-     * Replace makeRequest to inject test returns
+     * Replace makeRequest to inject test returns.
      *
      * @param string       $method  GET/POST/PUT/DELETE/etc
      * @param string       $path    API path (with a leading /)
@@ -149,18 +150,24 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Generate a new Folio driver to return responses set in a json fixture
+     * Generate a new Folio driver to return responses set in a json fixture.
      *
      * Overwrites $this->driver
      * Uses session cache
      *
-     * @param string $test   Name of test fixture to load
-     * @param ?array $config Driver configuration (null to use default)
+     * @param string   $test              Name of test fixture to load
+     * @param ?array   $config            Driver configuration (null to use default)
+     * @param ?Webhook $webhookConnection Webhook connection (null to use default)
+     * @param array    $extraMockMethods  Names of additional methods to allow mocking
      *
      * @return void
      */
-    protected function createConnector(string $test, ?array $config = null): void
-    {
+    protected function createConnector(
+        string $test,
+        ?array $config = null,
+        ?Webhook $webhookConnection = null,
+        array $extraMockMethods = []
+    ): void {
         // Setup test responses
         $this->fixtureSteps = $this->getJsonFixture("folio/responses/$test.json");
         $this->currentFixture = $test;
@@ -172,22 +179,20 @@ class FolioTest extends \PHPUnit\Framework\TestCase
         };
         // Create a stub for the SomeClass class
         $this->driver = $this->getMockBuilder(Folio::class)
-            ->setConstructorArgs([new \VuFind\Date\Converter(), $factory])
-            ->onlyMethods(['makeRequest'])
+            ->setConstructorArgs([new \VuFind\Date\Converter(), $factory, $webhookConnection])
+            ->onlyMethods(['makeRequest', ...$extraMockMethods])
             ->getMock();
         // Configure the stub
         $this->driver->setConfig($config ?? $this->defaultDriverConfig);
         $cache = new \Laminas\Cache\Storage\Adapter\Memory();
         $cache->setOptions(['memory_limit' => -1]);
         $this->driver->setCacheStorage($cache);
-        $this->driver->expects($this->any())
-            ->method('makeRequest')
-            ->will($this->returnCallback([$this, 'mockMakeRequest']));
+        $this->driver->method('makeRequest')->willReturnCallback([$this, 'mockMakeRequest']);
         $this->driver->init();
     }
 
     /**
-     * Request a token where one does not exist (RTR authentication)
+     * Request a token where one does not exist (RTR authentication).
      *
      * @return void
      */
@@ -198,7 +203,7 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Request a token where one does not exist (legacy authentication)
+     * Request a token where one does not exist (legacy authentication).
      *
      * @return void
      */
@@ -214,12 +219,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Check a valid token retrieved from session cache
-     *
-     * @depends testTokens
+     * Check a valid token retrieved from session cache.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testCheckValidToken(): void
     {
         $this->createConnector('check-valid-token');
@@ -227,12 +231,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Check and renew an invalid token retrieved from session cache (RTR authentication)
-     *
-     * @depends testTokens
+     * Check and renew an invalid token retrieved from session cache (RTR authentication).
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testCheckInvalidToken(): void
     {
         $this->createConnector('check-invalid-token');
@@ -242,12 +245,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Check and renew an invalid token retrieved from session cache (legacy authentication)
-     *
-     * @depends testTokensWithLegacyAuth
+     * Check and renew an invalid token retrieved from session cache (legacy authentication).
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokensWithLegacyAuth')]
     public function testCheckInvalidTokenLegacyAuth(): void
     {
         // Take default configuration, but use a different tenant (to avoid
@@ -262,10 +264,9 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Confirm that cancel holds validates the current patron.
      *
-     * @depends testTokens
-     *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testCancelHoldsPatronValidation(): void
     {
         $this->createConnector('cancel-holds-bad-patron');
@@ -279,10 +280,9 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Confirm that cancel holds processes various statuses appropriately.
      *
-     * @depends testTokens
-     *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testCancelHoldsMixedStatuses(): void
     {
         $this->createConnector('cancel-holds-mixed-statuses');
@@ -300,12 +300,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test an unsuccessful patron login with default settings
-     *
-     * @depends testTokens
+     * Test an unsuccessful patron login with default settings.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testUnsuccessfulPatronLogin(): void
     {
         $this->createConnector('unsuccessful-patron-login');
@@ -313,12 +312,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test patron login with Okapi (RTR authentication)
-     *
-     * @depends testTokens
+     * Test patron login with Okapi (RTR authentication).
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSuccessfulPatronLoginWithOkapi(): void
     {
         $this->createConnector(
@@ -335,17 +333,19 @@ class FolioTest extends \PHPUnit\Framework\TestCase
             'lastname' => 'last',
             'email' => 'fake@fake.com',
             'addressTypeIds' => [],
+            'major' => null,
+            'college' => null,
+            'addresses' => [],
         ];
         $this->assertEquals($expected, $result);
     }
 
     /**
-     * Test patron login with Okapi (Legacy authentication)
-     *
-     * @depends testTokensWithLegacyAuth
+     * Test patron login with Okapi (Legacy authentication).
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokensWithLegacyAuth')]
     public function testSuccessfulPatronLoginWithOkapiLegacyAuth(): void
     {
         $config = $this->defaultDriverConfig;
@@ -365,20 +365,45 @@ class FolioTest extends \PHPUnit\Framework\TestCase
             'lastname' => 'last',
             'email' => 'fake@fake.com',
             'addressTypeIds' => [],
+            'major' => null,
+            'college' => null,
+            'addresses' => [],
         ];
         $this->assertEquals($expected, $result);
     }
 
     /**
-     * Test successful place hold
+     * Successful place hold test provider.
      *
-     * @depends testTokens
+     * @return \Iterator
+     */
+    public static function successfulPlaceHoldTestProvider(): \Iterator
+    {
+        yield 'normal' => [
+            false,
+        ];
+        yield 'using webhook' => [
+            true,
+        ];
+    }
+
+    /**
+     * Test successful place hold.
+     *
+     * @param bool $useWebhook Set a webhook url
      *
      * @return void
      */
-    public function testSuccessfulPlaceHold(): void
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('successfulPlaceHoldTestProvider')]
+    public function testSuccessfulPlaceHold(bool $useWebhook): void
     {
-        $this->createConnector('successful-place-hold');
+        $config = $this->defaultDriverConfig;
+        if ($useWebhook) {
+            $config['Holds']['webhook'] = 'http://foo.bar';
+        }
+        $webhookConnection = $this->createMock(Webhook::class);
+        $this->createConnector('successful-place-hold', $config, $webhookConnection);
         $details = [
             'requiredBy' => '2022-01-01',
             'requiredByTS' => 1641049790,
@@ -388,6 +413,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
             'status' => 'Available',
             'pickUpLocation' => 'desk1',
         ];
+        if ($useWebhook) {
+            $webhookConnection->expects($this->once())->method('post')->with('http://foo.bar');
+        } else {
+            $webhookConnection->expects($this->never())->method('post');
+        }
         $result = $this->driver->placeHold($details);
         $expected = [
             'success' => true,
@@ -397,12 +427,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test successful place hold (using an old version of mod-circulation)
-     *
-     * @depends testTokens
+     * Test successful place hold (using an old version of mod-circulation).
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSuccessfulPlaceHoldLegacy(): void
     {
         $this->createConnector('successful-place-hold-legacy');
@@ -424,12 +453,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test successful place hold with no expiration date
-     *
-     * @depends testTokens
+     * Test successful place hold with no expiration date.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSuccessfulPlaceHoldNoExpirationDate(): void
     {
         $this->createConnector('successful-place-hold-no-expiration-date');
@@ -449,12 +477,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test unsuccessful place hold with invalid expiration date
-     *
-     * @depends testTokens
+     * Test unsuccessful place hold with invalid expiration date.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testUnsuccessfulPlaceHoldInvalidExpirationDate(): void
     {
         // Validates that the requiredByTS is an of type ?int, or throws an exception
@@ -475,12 +502,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test successful place hold using request type fallback
-     *
-     * @depends testTokens
+     * Test successful place hold using request type fallback.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSuccessfulPlaceTitleLevelHoldAfterRequestTypeFallback(): void
     {
         $config = [
@@ -508,12 +534,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test unsuccessful place hold
-     *
-     * @depends testTokens
+     * Test unsuccessful place hold.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testUnsuccessfulPlaceHold(): void
     {
         $this->createConnector('unsuccessful-place-hold');
@@ -535,12 +560,66 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test successful renewal
-     *
-     * @depends testTokens
+     * Test successful place hold when the first method
+     * of getting the mod-circulation version fails with an error.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
+    public function testSuccessfulPlaceHoldFallbackModuleVersion(): void
+    {
+        $this->createConnector('successful-place-hold-fallback-module-version');
+        $details = [
+            'requiredBy' => '2022-01-01',
+            'requiredByTS' => 1641049790,
+            'patron' => ['id' => 'foo'],
+            'item_id' => 'record1',
+            'id' => 'instanceid',
+            'status' => 'Available',
+            'pickUpLocation' => 'desk1',
+        ];
+        $result = $this->driver->placeHold($details);
+        $expected = [
+            'success' => true,
+            'status' => 'success',
+        ];
+        $this->assertEquals($expected, $result);
+    }
+
+    /**
+     * Test successful place hold when the first method
+     * of getting the mod-circulation version returns
+     * invalid JSON.
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
+    public function testSuccessfulPlaceHoldInvalidModuleVersion(): void
+    {
+        $this->createConnector('successful-place-hold-invalid-module-version');
+        $details = [
+            'requiredBy' => '2022-01-01',
+            'requiredByTS' => 1641049790,
+            'patron' => ['id' => 'foo'],
+            'item_id' => 'record1',
+            'id' => 'instanceid',
+            'status' => 'Available',
+            'pickUpLocation' => 'desk1',
+        ];
+        $result = $this->driver->placeHold($details);
+        $expected = [
+            'success' => true,
+            'status' => 'success',
+        ];
+        $this->assertEquals($expected, $result);
+    }
+
+    /**
+     * Test successful renewal.
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSuccessfulRenewMyItems(): void
     {
         $this->createConnector('successful-renew-my-items');
@@ -564,12 +643,78 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test successful call to holds, no items
+     * Data provider for testGetMyTransactions.
      *
-     * @depends testTokens
+     * @return \Iterator<(int | string), array<mixed>>
+     */
+    public static function getMyTransactionsProvider(): \Iterator
+    {
+        yield 'borrowing locations disabled' => [[], [null, null]];
+        yield 'all borrowing locations' => [['/.*/'], ['Pride Center', 'Linderman Library']];
+        yield 'one matching borrowing location' => [['/^Pride/'], ['Pride Center', null]];
+        yield 'multiple patterns' => [['/^Pride/', '/Linderman/'], ['Pride Center', 'Linderman Library']];
+        yield 'no matching borrowing location' => [['/Fairchild/'], [null, null]];
+    }
+
+    /**
+     * Test successful call to get transactions.
+     *
+     * @param string[]  $locationPatterns  Value of the display_borrowing_location_pattern setting
+     * @param ?string[] $expectedLocations Expected borrowing location of each transaction (null for none)
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('getMyTransactionsProvider')]
+    public function testGetMyTransactions(array $locationPatterns, array $expectedLocations): void
+    {
+        $config = $this->defaultDriverConfig;
+        if (!empty($locationPatterns)) {
+            $config['Loans']['display_borrowing_location_pattern'] = $locationPatterns;
+        }
+        $this->createConnector('get-my-transactions', $config);
+        $expected = [
+            'count' => 2,
+            'records' => [
+                [
+                    'duedate' => '10-11-2023',
+                    'dueTime' => '23:59',
+                    'dueStatus' => 'overdue',
+                    'id' => '9a8b7c6d-5e4f-4321-a098-76543210fedc',
+                    'item_id' => '7f8b9e10-3c2a-4f51-87b6-9d0123456789',
+                    'barcode' => '39151010417158',
+                    'renew' => 0,
+                    'renewable' => true,
+                    'title' => 'Stranger at the gate : to be gay and Christian in America / Mel White.',
+                ],
+                [
+                    'duedate' => '10-14-2099',
+                    'dueTime' => '23:59',
+                    'dueStatus' => false,
+                    'id' => 'f0e9d8c7-b6a5-4432-910f-e8d7c6b5a432',
+                    'item_id' => '4a5b6c7d-8e9f-4012-a345-6789abcdef01',
+                    'barcode' => '39151010416952',
+                    'renew' => 2,
+                    'renewable' => true,
+                    'title' => 'God and difference : the trinity, sexuality, and the transformation of finitude '
+                        . '/ Linn Marie Tonstad.',
+                ],
+            ],
+        ];
+        foreach ($expectedLocations as $i => $expectedLocation) {
+            if (null !== $expectedLocation) {
+                $expected['records'][$i]['borrowingLocation'] = $expectedLocation;
+            }
+        }
+        $this->assertEquals($expected, $this->driver->getMyTransactions(['id' => 'foo']));
+    }
+
+    /**
+     * Test successful call to holds, no items.
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testNoItemsGetMyHolds(): void
     {
         $this->createConnector('get-my-holds-none');
@@ -577,17 +722,16 @@ class FolioTest extends \PHPUnit\Framework\TestCase
             'id' => 'foo',
         ];
         $result = $this->driver->getMyHolds($patron);
-        $expected = [];
+        $expected = ['records' => [], 'count' => 0];
         $this->assertEquals($expected, $result);
     }
 
     /**
-     * Test successful call to holds, one available item
-     *
-     * @depends testTokens
+     * Test successful call to holds, one available item.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testAvailableItemGetMyHolds(): void
     {
         $this->createConnector('get-my-holds-available');
@@ -595,29 +739,33 @@ class FolioTest extends \PHPUnit\Framework\TestCase
             'id' => 'foo',
         ];
         $result = $this->driver->getMyHolds($patron);
-        $expected[0] = [
-            'type' => 'Page',
-            'create' => '12-20-2022',
-            'expire' => '',
-            'id' => 'fake-instance-id',
-            'item_id' => 'fake-item-id',
-            'reqnum' => 'fake-request-num',
-            'title' => 'Presentation secrets : do what you never thought possible with your presentations ',
-            'available' => true,
-            'in_transit' => false,
-            'last_pickup_date' => '12-29-2022',
-            'position' => 1,
+        $expected = [
+            'records' => [
+                [
+                    'type' => 'Page',
+                    'create' => '12-20-2022',
+                    'expire' => '',
+                    'id' => 'fake-instance-id',
+                    'item_id' => 'fake-item-id',
+                    'reqnum' => 'fake-request-num',
+                    'title' => 'Presentation secrets : do what you never thought possible with your presentations ',
+                    'available' => true,
+                    'in_transit' => false,
+                    'last_pickup_date' => '12-29-2022',
+                    'position' => 1,
+                ],
+            ],
+            'count' => 1,
         ];
         $this->assertEquals($expected, $result);
     }
 
     /**
-     * Test successful call to holds, one available item placed for a proxy
-     *
-     * @depends testTokens
+     * Test successful call to holds, one available item placed for a proxy.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testAvailableProxyItemGetMyHolds(): void
     {
         $this->createConnector('get-my-holds-available-proxy');
@@ -625,30 +773,34 @@ class FolioTest extends \PHPUnit\Framework\TestCase
             'id' => 'bar',
         ];
         $result = $this->driver->getMyHolds($patron);
-        $expected[0] = [
-            'type' => 'Page',
-            'create' => '12-20-2022',
-            'expire' => '',
-            'id' => 'fake-instance-id',
-            'item_id' => 'fake-item-id',
-            'reqnum' => 'fake-request-num',
-            'title' => 'Presentation secrets : do what you never thought possible with your presentations ',
-            'available' => true,
-            'in_transit' => false,
-            'last_pickup_date' => '12-29-2022',
-            'position' => 1,
-            'proxiedFor' => 'TestuserJohn, John',
+        $expected = [
+            'records' => [
+                [
+                    'type' => 'Page',
+                    'create' => '12-20-2022',
+                    'expire' => '',
+                    'id' => 'fake-instance-id',
+                    'item_id' => 'fake-item-id',
+                    'reqnum' => 'fake-request-num',
+                    'title' => 'Presentation secrets : do what you never thought possible with your presentations ',
+                    'available' => true,
+                    'in_transit' => false,
+                    'last_pickup_date' => '12-29-2022',
+                    'position' => 1,
+                    'proxiedFor' => 'TestuserJohn, John',
+                ],
+            ],
+            'count' => 1,
         ];
         $this->assertEquals($expected, $result);
     }
 
     /**
-     * Test successful call to holds, one in_transit item
-     *
-     * @depends testTokens
+     * Test successful call to holds, one in_transit item.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testInTransitItemGetMyHolds(): void
     {
         $this->createConnector('get-my-holds-in_transit');
@@ -656,29 +808,33 @@ class FolioTest extends \PHPUnit\Framework\TestCase
             'id' => 'foo',
         ];
         $result = $this->driver->getMyHolds($patron);
-        $expected[0] = [
-            'type' => 'Page',
-            'create' => '11-07-2022',
-            'expire' => '',
-            'id' => 'fake-instance-id',
-            'item_id' => 'fake-item-id',
-            'reqnum' => 'fake-request-num',
-            'title' => 'Basic economics : a common sense guide to the economy ',
-            'available' => false,
-            'in_transit' => true,
-            'last_pickup_date' => null,
-            'position' => 1,
+        $expected = [
+            'records' => [
+                [
+                    'type' => 'Page',
+                    'create' => '11-07-2022',
+                    'expire' => '',
+                    'id' => 'fake-instance-id',
+                    'item_id' => 'fake-item-id',
+                    'reqnum' => 'fake-request-num',
+                    'title' => 'Basic economics : a common sense guide to the economy ',
+                    'available' => false,
+                    'in_transit' => true,
+                    'last_pickup_date' => null,
+                    'position' => 1,
+                ],
+            ],
+            'count' => 1,
         ];
         $this->assertEquals($expected, $result);
     }
 
     /**
-     * Test successful call to holds, item in queue, position x
-     *
-     * @depends testTokens
+     * Test successful call to holds, item in queue, position x.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSingleItemGetMyHolds(): void
     {
         $this->createConnector('get-my-holds-single');
@@ -686,30 +842,34 @@ class FolioTest extends \PHPUnit\Framework\TestCase
             'id' => 'foo',
         ];
         $result = $this->driver->getMyHolds($patron);
-        $expected[0] = [
-            'type' => 'Hold',
-            'create' => '12-20-2022',
-            'expire' => '12-28-2022',
-            'id' => 'fake-instance-id',
-            'item_id' => 'fake-item-id',
-            'reqnum' => 'fake-request-num',
-            'title' => 'Organic farming : everything you need to know ',
-            'available' => false,
-            'in_transit' => false,
-            'last_pickup_date' => null,
-            'position' => 3,
+        $expected = [
+            'records' => [
+                [
+                    'type' => 'Hold',
+                    'create' => '12-20-2022',
+                    'expire' => '12-28-2022',
+                    'id' => 'fake-instance-id',
+                    'item_id' => 'fake-item-id',
+                    'reqnum' => 'fake-request-num',
+                    'title' => 'Organic farming : everything you need to know ',
+                    'available' => false,
+                    'in_transit' => false,
+                    'last_pickup_date' => null,
+                    'position' => 3,
+                ],
+            ],
+            'count' => 1,
         ];
         $this->assertEquals($expected, $result);
     }
 
     /**
      * Test calls to isHoldable when no excludeHoldLocationsCompareMode
-     * config value is set
-     *
-     * @depends testTokens
+     * config value is set.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testIsHoldableDefaultConfig(): void
     {
         $driverConfig = $this->defaultDriverConfig;
@@ -721,12 +881,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test calls to isHoldable with the exact compare mode
-     *
-     * @depends testTokens
+     * Test calls to isHoldable with the exact compare mode.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testIsHoldableExactMode(): void
     {
         $driverConfig = $this->defaultDriverConfig;
@@ -742,12 +901,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test calls to isHoldable when using regex mode
-     *
-     * @depends testTokens
+     * Test calls to isHoldable when using regex mode.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testIsHoldableRegexMode(): void
     {
         $driverConfig = $this->defaultDriverConfig;
@@ -764,12 +922,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test calls to isHoldable to verify handling of invalid regex
-     * when in regex compare mode
-     *
-     * @depends testTokens
+     * when in regex compare mode.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testIsHoldableInvalidRegex(): void
     {
         $driverConfig = $this->defaultDriverConfig;
@@ -790,12 +947,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test calls to isHoldable that verify that the excludeHoldLocationsCompareMode
-     * config is case insensitive
-     *
-     * @depends testTokens
+     * config is case insensitive.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testIsHoldableCaseSensitivityConfig(): void
     {
         $driverConfig = $this->defaultDriverConfig;
@@ -816,12 +972,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test calls to isHoldable using exact mode with invalid
-     * location values and parameter values to isHoldable
-     *
-     * @depends testTokens
+     * location values and parameter values to isHoldable.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testIsHoldableExactModeInvalidInput(): void
     {
         $driverConfig = $this->defaultDriverConfig;
@@ -838,10 +993,9 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the getMyProfile method.
      *
-     * @depends testTokens
-     *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetMyProfile(): void
     {
         $this->createConnector('get-my-profile');
@@ -853,13 +1007,17 @@ class FolioTest extends \PHPUnit\Framework\TestCase
             'id' => 'foo',
             'firstname' => 'Test',
             'lastname' => 'User',
+            'birthdate' => null,
             'address1' => 'street',
+            'address2' => null,
             'city' => 'city',
             'country' => 'country',
             'zip' => '12345',
             'phone' => '0123456789',
             'mobile_phone' => '1234567890',
             'expiration_date' => '05-29-2030',
+            'group' => null,
+            'home_library' => null,
         ];
         $this->assertEquals($expected, $result);
     }
@@ -867,10 +1025,9 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the getProxiedUsers method.
      *
-     * @depends testTokens
-     *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetProxiedUsers(): void
     {
         $this->createConnector('get-proxied-users');
@@ -885,10 +1042,9 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the getProxyingUsers method.
      *
-     * @depends testTokens
-     *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetProxyingUsers(): void
     {
         $this->createConnector('get-proxying-users');
@@ -943,12 +1099,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getHolding with HRID-based lookup
-     *
-     * @depends testTokens
+     * Test getHolding with HRID-based lookup.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetHoldingWithHridLookup(): void
     {
         $driverConfig = $this->defaultDriverConfig;
@@ -958,12 +1113,132 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getStatuses.
+     * Get expected result of getHoldings(), used by testGetHoldingsWithMultipleIds().
      *
-     * @depends testTokens
+     * @return array
+     */
+    protected function getExpectedGetHoldingsWithMultipleIdsResult(): array
+    {
+        return [
+            [
+                'total' => 1,
+                'holdings' => [
+                    0 => [
+                        'callnumber_prefix' => '',
+                        'callnumber' => 'PS2394 .M643 1883',
+                        'id' => 'foo',
+                        'item_id' => 'itemid',
+                        'holdings_id' => 'abbd2c2b-b2a1-4324-bd24-10f990cfc594',
+                        'number' => 1,
+                        'enumchron' => '',
+                        'barcode' => 'barcode-test',
+                        'status' => 'Available',
+                        'duedate' => '',
+                        'availability' => true,
+                        'is_holdable' => true,
+                        'holdings_notes' => null,
+                        'item_notes' => null,
+                        'summary' => ['foo', 'bar baz'],
+                        'supplements' => [],
+                        'indexes' => [],
+                        'location' => 'Special Collections',
+                        'location_code' => 'DCOC',
+                        'reserve' => 'TODO',
+                        'addLink' => true,
+                        'bound_with_records' => [],
+                        'folio_location_is_active' => true,
+                        'loan_type_id' => '',
+                        'loan_type_name' => '',
+                    ],
+                ],
+                'electronic_holdings' => [],
+            ],
+            [
+                'total' => 2,
+                'holdings' => [
+                    0 => [
+                        'callnumber_prefix' => '',
+                        'callnumber' => 'PS3551.S5 R6 1983',
+                        'id' => 'bar',
+                        'item_id' => '3258389f-ed1a-406f-8627-97a78d832003',
+                        'holdings_id' => '2216df84-b841-490c-8bde-b83076c5c4f4',
+                        'number' => 1,
+                        'enumchron' => '',
+                        'barcode' => '12345678901234',
+                        'status' => 'Available',
+                        'duedate' => '',
+                        'availability' => true,
+                        'is_holdable' => true,
+                        'holdings_notes' => null,
+                        'item_notes' => null,
+                        'summary' => [],
+                        'supplements' => [],
+                        'indexes' => [],
+                        'location' => 'Main Library',
+                        'location_code' => 'mnmn',
+                        'reserve' => 'TODO',
+                        'addLink' => 'check',
+                        'bound_with_records' => [],
+                        'folio_location_is_active' => true,
+                        'loan_type_id' => 'd012791f-4e26-4dc2-a279-b6a42b1df315',
+                        'loan_type_name' => 'Can Circulate',
+                    ],
+                    1 => [
+                        'callnumber_prefix' => '',
+                        'callnumber' => 'PS3551.S5 R6 1983b',
+                        'id' => 'bar',
+                        'item_id' => '393c1119-d9b8-4f69-bb44-4a44dbe16c3e',
+                        'holdings_id' => '2216df84-b841-490c-8bde-b83076c5c4f4',
+                        'number' => 2,
+                        'enumchron' => '',
+                        'barcode' => '',
+                        'status' => 'Available',
+                        'duedate' => '',
+                        'availability' => true,
+                        'is_holdable' => true,
+                        'holdings_notes' => null,
+                        'item_notes' => null,
+                        'summary' => [],
+                        'supplements' => [],
+                        'indexes' => [],
+                        'location' => 'Main Library',
+                        'location_code' => 'mnmn',
+                        'reserve' => 'TODO',
+                        'addLink' => 'check',
+                        'bound_with_records' => [],
+                        'folio_location_is_active' => true,
+                        'loan_type_id' => 'd012791f-4e26-4dc2-a279-b6a42b1df315',
+                        'loan_type_name' => 'Can Circulate',
+                    ],
+                ],
+                'electronic_holdings' => [],
+            ],
+        ];
+    }
+
+    /**
+     * Test getHoldings with multiple ids.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
+    public function testGetHoldingsWithMultipleIds(): void
+    {
+        $driverConfig = $this->defaultDriverConfig;
+        $driverConfig['IDs']['type'] = 'hrid';
+        $this->createConnector('get-holdings', $driverConfig);
+        $this->assertEquals(
+            $this->getExpectedGetHoldingsWithMultipleIdsResult(),
+            $this->driver->getHoldings(['foo', 'bar'])
+        );
+    }
+
+    /**
+     * Test getStatuses.
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetStatuses(): void
     {
         // getStatuses is just a wrapper around getHolding, so we can test it with
@@ -980,10 +1255,9 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Test getHolding with FOLIO-based sorting.
      *
-     * @depends testTokens
-     *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetHoldingWithFolioSorting(): void
     {
         $driverConfig = $this->defaultDriverConfig;
@@ -1028,10 +1302,9 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Test getHolding filters empty holding statements appropriately.
      *
-     * @depends testTokens
-     *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetHoldingFilteringOfEmptyHoldingStatements(): void
     {
         $driverConfig = $this->defaultDriverConfig;
@@ -1076,10 +1349,9 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Test getHolding with checked out item.
      *
-     * @depends testTokens
-     *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetHoldingWithDueDate(): void
     {
         $this->createConnector('get-holding-checkedout');
@@ -1122,10 +1394,9 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Test getHolding with VuFind-based sorting.
      *
-     * @depends testTokens
-     *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetHoldingMultiVolumeWithVuFindSorting(): void
     {
         $driverConfig = $this->defaultDriverConfig;
@@ -1195,12 +1466,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getPagedResults with less than the limit value returned
-     *
-     * @depends testTokens
+     * Test getPagedResults with less than the limit value returned.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetPagedResultsLessThanLimit(): void
     {
         $this->createConnector('get-my-holds-in_transit-limit');
@@ -1224,12 +1494,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getPagedResults with greater than the limit value returned
-     *
-     * @depends testTokens
+     * Test getPagedResults with greater than the limit value returned.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetPagedResultsGreaterThanLimit(): void
     {
         $this->createConnector('get-my-holds-in_transit-multiple');
@@ -1253,12 +1522,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getPagedResults with results equal to the limit value returned
-     *
-     * @depends testTokens
+     * Test getPagedResults with results equal to the limit value returned.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetPagedResultsEqualToLimit(): void
     {
         $this->createConnector('get-my-holds-in_transit-two');
@@ -1288,10 +1556,9 @@ class FolioTest extends \PHPUnit\Framework\TestCase
      * response from the API is inaccurate for the first response
      * (i.e. just an estimate).
      *
-     * @depends testTokens
-     *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetPagedResultsEstimatedTotal(): void
     {
         $this->createConnector('get-my-holds-in_transit-paginate-estimate');
@@ -1315,12 +1582,114 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getBoundWithRecords with an item with six boundWithTitles.
+     * Campus addresss type id.
      *
-     * @depends testTokens
+     * @var string
+     */
+    protected static string $campusTypeId = 'e4b2d831-2c9e-4a67-b841-5dfa031e8c92';
+
+    /**
+     * Home addresss type id.
+     *
+     * @var string
+     */
+    protected static string $homeTypeId = 'f5de8b20-1492-498c-be82-cd2831bb2d60';
+
+    /**
+     * Data provider for testGetPickupLocationsForDelivery.
+     *
+     * @return \Iterator
+     */
+    public static function getPickupLocationsProvider(): \Iterator
+    {
+        yield 'undefined' => [
+            null,
+            [
+                [
+                    'locationID' => FolioTest::$campusTypeId,
+                    'locationDisplay' => 'Campus',
+                ],
+                [
+                    'locationID' => FolioTest::$homeTypeId,
+                    'locationDisplay' => 'Home',
+                ],
+            ],
+        ];
+        yield 'no formatting' => [
+            false,
+            [
+                [
+                    'locationID' => FolioTest::$campusTypeId,
+                    'locationDisplay' => 'Campus',
+                ],
+                [
+                    'locationID' => FolioTest::$homeTypeId,
+                    'locationDisplay' => 'Home',
+                ],
+            ],
+        ];
+        yield 'with formatting' => [
+            true,
+            [
+                [
+                    'locationID' => FolioTest::$campusTypeId,
+                    'locationDisplay' => 'pick_up_location_delivery_address_format',
+                ],
+                [
+                    'locationID' => FolioTest::$homeTypeId,
+                    'locationDisplay' => 'pick_up_location_delivery_address_format',
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * Test getPickupLocations for delivery.
+     *
+     * @param ?bool $formatAddresses Configuration of whether to format addresses
+     * @param array $expected        Expected list of delivery locations
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('getPickupLocationsProvider')]
+    public function testGetPickupLocationsForDelivery(?bool $formatAddresses, array $expected): void
+    {
+        $config = $this->defaultDriverConfig;
+        $config['Holds'] = [
+            ...($formatAddresses ? ['formatDeliveryAddressTypes' => $formatAddresses] : []),
+        ];
+        $this->createConnector('get-address-types', $config);
+
+        $patron = [
+            'addressTypeIds' => [
+                FolioTest::$campusTypeId,
+                FolioTest::$homeTypeId,
+            ],
+            'addresses' => [
+                (object)[
+                    'addressTypeId' => FolioTest::$campusTypeId,
+                    'addressLine1' => '987 University Ave.',
+                    'city' => 'Big City',
+                ],
+                (object)[
+                    'addressTypeId' => FolioTest::$homeTypeId,
+                    'addressLine1' => '123 Chestnut St.',
+                    'city' => 'Small Town',
+                ],
+            ],
+        ];
+        $holdInfo = ['requestGroupId' => 'Delivery'];
+        $addresses = $this->driver->getPickupLocations($patron, $holdInfo);
+        $this->assertEquals($expected, $addresses);
+    }
+
+    /**
+     * Test getBoundWithRecords with an item with six boundWithTitles.
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetBoundWithRecords(): void
     {
         $this->createConnector('get-bound-with-records');
@@ -1364,5 +1733,143 @@ class FolioTest extends \PHPUnit\Framework\TestCase
             ],
         ];
         $this->assertEquals($expected, $result);
+    }
+
+    /**
+     * Test getDefaultRequestGroup with a user UUID-based lookup.
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
+    public function testGetDefaultRequestGroup(): void
+    {
+        $driverConfig = $this->defaultDriverConfig;
+        $this->createConnector('get-request-preference', $driverConfig);
+
+        // Confirm the FOLIO call is made only once per user, due to caching
+        $this->driver->expects($this->exactly(2))->method('makeRequest');
+        $requestGroup = $this->driver->getDefaultRequestGroup(['id' => 'whatever']);
+        $this->assertEquals('Delivery', $requestGroup);
+        for ($i = 0; $i < 2; $i++) {
+            $requestGroup = $this->driver->getDefaultRequestGroup(['id' => 'user2']);
+        }
+        $this->assertEquals('Hold Shelf', $requestGroup);
+    }
+
+    /**
+     * Example campus pickup location.
+     *
+     * @var array
+     */
+    protected static array $campusPickupLocation = [
+        'locationID' => 'e4b2d831-2c9e-4a67-b841-5dfa031e8c92',
+        'locationDisplay' => 'Campus',
+    ];
+
+    /**
+     * Example home pickup location.
+     *
+     * @var array
+     */
+    protected static array $homePickupLocation = [
+        'locationID' => 'f5de8b20-1492-498c-be82-cd2831bb2d60',
+        'locationDisplay' => 'Home',
+    ];
+
+    /**
+     * Data provider for testGetPickupLocationsForDelivery.
+     *
+     * @return \Iterator
+     */
+    public static function getPickupLocationsLimitAddressTypesProvider(): \Iterator
+    {
+        yield 'no config, no default' => [
+            null,
+            [],
+            [static::$campusPickupLocation, static::$homePickupLocation],
+        ];
+        yield 'no config, default is campus' => [
+            null,
+            ['defaultDeliveryAddressTypeId' => static::$campusPickupLocation['locationID'],],
+            [static::$campusPickupLocation, static::$homePickupLocation],
+        ];
+        yield 'campus only, no default' => [
+            ['Campus'],
+            [],
+            [static::$campusPickupLocation],
+        ];
+        yield 'campus only, default is campus' => [
+            ['Campus'],
+            ['defaultDeliveryAddressTypeId' => static::$campusPickupLocation['locationID'],],
+            [static::$campusPickupLocation],
+        ];
+        yield 'campus only, default is home' => [
+            ['Campus'],
+            ['defaultDeliveryAddressTypeId' => static::$homePickupLocation['locationID'],],
+            [static::$campusPickupLocation],
+        ];
+        yield 'campus or default only, no default' => [
+            ['Campus', 'FOLIO_DEFAULT'],
+            [],
+            [static::$campusPickupLocation],
+        ];
+        yield 'campus or default only, default is campus' => [
+            ['Campus', 'FOLIO_DEFAULT'],
+            ['defaultDeliveryAddressTypeId' => static::$campusPickupLocation['locationID'],],
+            [static::$campusPickupLocation],
+        ];
+        yield 'campus or default only, default is home' => [
+            ['Campus', 'FOLIO_DEFAULT'],
+            ['defaultDeliveryAddressTypeId' => static::$homePickupLocation['locationID'],],
+            [static::$campusPickupLocation, static::$homePickupLocation],
+        ];
+    }
+
+    /**
+     * Test that getPickupLocations for delivery can limit by address type.
+     *
+     * @param ?array $limitDeliveryAddressTypes Configuration of limitDeliveryAddressTypes
+     * @param array  $requestPreference         Mock requestPreference object containing a defaultDeliveryAddressTypeId
+     * @param array  $expected                  Expected list of delivery locations
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('getPickupLocationsLimitAddressTypesProvider')]
+    public function testGetPickupLocationsLimitAddressTypes(
+        ?array $limitDeliveryAddressTypes,
+        array $requestPreference,
+        array $expected
+    ): void {
+        $config = $this->defaultDriverConfig;
+        $config['Holds'] = [
+            ...($limitDeliveryAddressTypes ? ['limitDeliveryAddressTypes' => $limitDeliveryAddressTypes] : []),
+        ];
+        $this->createConnector('get-address-types', $config, null, ['getRequestPreference']);
+        $this->driver->method('getRequestPreference')->willReturn($requestPreference);
+
+        $patron = [
+            'id' => 'foo',
+            'addressTypeIds' => [
+                static::$campusPickupLocation['locationID'],
+                static::$homePickupLocation['locationID'],
+            ],
+            'addresses' => [
+                (object)[
+                    'addressTypeId' => static::$campusPickupLocation['locationID'],
+                    'addressLine1' => '987 University Ave.',
+                    'city' => 'Big City',
+                ],
+                (object)[
+                    'addressTypeId' => static::$homePickupLocation['locationID'],
+                    'addressLine1' => '123 Chestnut St.',
+                    'city' => 'Small Town',
+                ],
+            ],
+        ];
+
+        $holdInfo = ['requestGroupId' => 'Delivery'];
+        $addresses = $this->driver->getPickupLocations($patron, $holdInfo);
+        $this->assertEquals($expected, $addresses);
     }
 }

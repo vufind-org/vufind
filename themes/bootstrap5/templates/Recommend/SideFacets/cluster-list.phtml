@@ -15,10 +15,17 @@
     'wrapper-class' => false,
     'wrapper-tagname' => 'li',
   ];
+  $facetop = 'AND';
+  foreach ($this->cluster['list'] as $f) {
+    if ($f['operator'] != 'NOT') {
+      $facetop = $f['operator'];
+      break;
+    }
+  }
   $facetLightboxParams = http_build_query(
       [
           'facet' => $this->title,
-          'facetop' => $this->cluster['list'][0]['operator'] ?? 'AND',
+          'facetop' => $facetop,
           'facetexclude' => $this->allowExclude ? 1 : 0,
       ],
       '',
@@ -26,7 +33,7 @@
   );
   $moreUrl = '#';
   if ($facetLightbox) {
-    $moreUrl = $this->url($facetLightbox) . $results->getUrlQuery()->getParams() . "&amp;$facetLightboxParams";
+    $moreUrl = $this->url($facetLightbox) . $this->results->getUrlQuery()->getParams() . "&amp;$facetLightboxParams";
     if (!empty($this->baseUriExtra)) {
       $moreUrl .= '&amp;baseUriExtra=' . urlencode($this->baseUriExtra);
     }
@@ -49,7 +56,7 @@
         <?php endif; ?>
       <?php endif; ?>
 
-      <?=$this->render('Recommend/SideFacets/single-facet.phtml', [
+      <?=$this->context($this)->renderInContext('Recommend/SideFacets/single-facet.phtml', [
         'exclude' => $this->allowExclude,
         'facet' => $thisFacet,
         'group' => $this->title,

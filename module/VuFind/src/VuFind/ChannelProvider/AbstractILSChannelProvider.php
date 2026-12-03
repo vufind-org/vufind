@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Channels
@@ -34,6 +34,7 @@ use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Results;
 use VuFindSearch\Command\RetrieveBatchCommand;
 
+use function array_slice;
 use function count;
 
 /**
@@ -48,13 +49,7 @@ use function count;
 abstract class AbstractILSChannelProvider extends AbstractChannelProvider implements TranslatorAwareInterface
 {
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
-
-    /**
-     * Number of results to include in each channel.
-     *
-     * @var int
-     */
-    protected $channelSize;
+    use BatchTrait;
 
     /**
      * Channel title (will be run through translator).
@@ -71,21 +66,21 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
     protected $maxAge;
 
     /**
-     * ILS connection
+     * ILS connection.
      *
      * @var \VuFind\ILS\Connection
      */
     protected $ils;
 
     /**
-     * Search service
+     * Search service.
      *
      * @var \VuFindSearch\Service
      */
     protected $searchService;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \VuFindSearch\Service  $search  Search service
      * @param \VuFind\ILS\Connection $ils     ILS connection
@@ -110,23 +105,26 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
      */
     public function setOptions(array $options)
     {
-        $this->channelSize = $options['channelSize'] ?? 20;
         $this->maxAge = $options['maxAge'] ?? 30;
+        $this->setBatchSizeFromOptions($options);
     }
 
     /**
      * Return channel information derived from a record driver object.
      *
      * @param RecordDriver $driver       Record driver
-     * @param string       $channelToken Token identifying a single specific channel
+     * @param ?string      $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded) -- not used in this provider
+     * @param string       $context      Context of channel load ('default' for normal
+     * Channels page, 'tab' for record tab)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getFromRecord(RecordDriver $driver, $channelToken = null)
-    {
+    public function getFromRecord(
+        RecordDriver $driver,
+        ?string $channelToken = null,
+        string $context = 'default'
+    ): array {
         return $this->getChannel();
     }
 
@@ -134,14 +132,12 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
      * Return channel information derived from a search results object.
      *
      * @param Results $results      Search results
-     * @param string  $channelToken Token identifying a single specific channel
+     * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getFromSearch(Results $results, $channelToken = null)
+    public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         return $this->getChannel();
     }
@@ -178,8 +174,15 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
             return [];
         }
         // Look up the record drivers for the recently returned IDs:
-        $command = new RetrieveBatchCommand('Solr', $ids);
-        $records = $this->searchService->invoke($command)->getResult()->getRecords();
+        $limit = $this->limit ?? $this->batchSize;
+        $start = ($this->page - 1) * $limit;
+        $idSlice = array_slice($ids, $start, $limit);
+        if ($idSlice) {
+            $command = new RetrieveBatchCommand('Solr', $idSlice);
+            $records = $this->searchService->invoke($command)->getResult()->getRecords();
+        } else {
+            $records = [];
+        }
         // Build the return value:
         $retVal = [
             'title' => $this->translate($this->channelTitle),

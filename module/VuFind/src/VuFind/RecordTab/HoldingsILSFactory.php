@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  RecordTabs
@@ -33,6 +33,7 @@ use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
+use VuFind\GetThis\GetThisLoader;
 
 /**
  * Factory for building the HoldingsILS tab.
@@ -46,7 +47,7 @@ use Psr\Container\ContainerInterface;
 class HoldingsILSFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
 {
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -58,8 +59,6 @@ class HoldingsILSFactory implements \Laminas\ServiceManager\Factory\FactoryInter
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,
@@ -72,13 +71,15 @@ class HoldingsILSFactory implements \Laminas\ServiceManager\Factory\FactoryInter
         // If VuFind is configured to suppress the holdings tab when the
         // ILS driver specifies no holdings, we need to pass in a connection
         // object:
-        $config = $container->get(\VuFind\Config\PluginManager::class)
-            ->get('config');
+        $config = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('config');
         $catalog = $container->get(\VuFind\ILS\Connection::class);
+        $getThisEnabled = (bool)($config['Record']['getThisEnabled'] ?? false);
+        $getThisLoaderFactoryCallback = $getThisEnabled ? (fn () => $container->get(GetThisLoader::class))(...) : null;
         return new $requestedName(
             $catalog,
-            (string)($config->Site->holdingsTemplate ?? 'standard'),
-            (string)($config->Site->hideHoldingsTabWhenEmpty ?? false)
+            (string)($config['Site']['holdingsTemplate'] ?? 'standard'),
+            (bool)($config['Site']['hideHoldingsTabWhenEmpty'] ?? false),
+            $getThisLoaderFactoryCallback
         );
     }
 }

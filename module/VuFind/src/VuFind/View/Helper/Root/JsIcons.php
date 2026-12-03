@@ -1,7 +1,7 @@
 <?php
 
 /**
- * JsIcons helper for passing icon HTML to Javascript
+ * JsIcons helper for passing icon HTML to Javascript.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -30,7 +30,7 @@
 namespace VuFind\View\Helper\Root;
 
 /**
- * JsIcons helper for passing icon HTML to Javascript
+ * JsIcons helper for passing icon HTML to Javascript.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -42,35 +42,25 @@ namespace VuFind\View\Helper\Root;
 class JsIcons extends AbstractJsStrings
 {
     /**
-     * Icon helper
-     *
-     * @var Icon
-     */
-    protected $iconHelper;
-
-    /**
-     * Constructor
+     * Constructor.
      *
      * @param Icon   $iconHelper Icon helper
      * @param string $varName    Variable name to store icons
      */
     public function __construct(
-        Icon $iconHelper,
-        $varName = 'vufindIconString'
+        protected Icon $iconHelper,
+        string $varName = 'vufindIconString'
     ) {
         parent::__construct($varName);
-        $this->iconHelper = $iconHelper;
     }
 
     /**
-     * Generate Icon from string
+     * Generate Icon from string.
      *
      * @param string $icon String to transform
      * @param string $key  JSON object key
      *
      * @return string
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function mapValue($icon, string $key): string
     {

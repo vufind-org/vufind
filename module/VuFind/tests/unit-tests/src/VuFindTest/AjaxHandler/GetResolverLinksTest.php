@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,10 +30,10 @@
 namespace VuFindTest\AjaxHandler;
 
 use VuFind\AjaxHandler\GetResolverLinks;
-use VuFind\AjaxHandler\GetResolverLinksFactory;
 use VuFind\Resolver\Driver\DriverInterface;
 use VuFind\Resolver\Driver\PluginManager;
 use VuFind\Session\Settings;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
  * GetResolverLinks test class.
@@ -46,7 +46,8 @@ use VuFind\Session\Settings;
  */
 class GetResolverLinksTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 {
-    use \VuFindTest\Feature\ConfigPluginManagerTrait;
+    use \VuFindTest\Feature\ConfigRelatedServicesTrait;
+    use \VuFindTest\Feature\AutowireTrait;
 
     /**
      * Set up configuration for a test.
@@ -55,11 +56,11 @@ class GetResolverLinksTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      *
      * @return void
      */
-    protected function setupConfig($config = [])
+    protected function setupConfig($config = []): void
     {
         $this->container->set(
-            \VuFind\Config\PluginManager::class,
-            $this->getMockConfigPluginManager(compact('config'))
+            \VuFind\Config\ConfigManagerInterface::class,
+            $this->getMockConfigManager(compact('config'))
         );
     }
 
@@ -68,7 +69,7 @@ class GetResolverLinksTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      *
      * @return void
      */
-    public function testResponse()
+    public function testResponse(): void
     {
         // Set up session settings:
         $ss = $this->container->createMock(Settings::class, ['disableWrite']);
@@ -87,22 +88,29 @@ class GetResolverLinksTest extends \VuFindTest\Unit\AjaxHandlerTestCase
         // Set up resolver plugin manager:
         $mockPlugin = $this->container->createMock(DriverInterface::class);
         $mockPlugin->expects($this->once())
-            ->method('fetchLinks')->with($this->equalTo('foo'))
-            ->will($this->returnValue('bar'));
+            ->method('fetchLinks')->with('foo')
+            ->willReturn('bar');
         $mockPlugin->expects($this->once())
-            ->method('parseLinks')->with($this->equalTo('bar'))
-            ->will($this->returnValue($fixtureData));
+            ->method('parseLinks')->with('bar')
+            ->willReturn($fixtureData);
         $mockPlugin->expects($this->once())
             ->method('supportsMoreOptionsLink')
-            ->will($this->returnValue(false));
-        $rm = $this->container->createMock(PluginManager::class, ['get']);
-        $rm->expects($this->once())->method('get')->with($this->equalTo('generic'))
-            ->will($this->returnValue($mockPlugin));
+            ->willReturn(false);
+        $rm = $this->container->createMock(PluginManager::class);
+        $rm->expects($this->once())->method('has')->with('generic')->willReturn(true);
+        $rm->expects($this->once())->method('get')->with('generic')->willReturn($mockPlugin);
         $this->container->set(PluginManager::class, $rm);
 
+        $request = $this->getRequest(
+            [
+                'openurl' => 'foo',
+                'searchClassId' => 'scl',
+            ]
+        );
+
         // Set up view helper and renderer:
-        $view = $this->container->createMock(\Laminas\View\Renderer\PhpRenderer::class);
-        $expectedViewParams = [
+        $renderer = $this->container->createMock(TemplateRendererInterface::class);
+        $expectedTemplateParams = [
             'openUrlBase' => false,
             'openUrl' => 'foo',
             'print' => [
@@ -131,32 +139,26 @@ class GetResolverLinksTest extends \VuFindTest\Unit\AjaxHandlerTestCase
             'searchClassId' => 'scl',
             'moreOptionsLink' => '',
         ];
-        $view->expects($this->once())->method('render')
+        $renderer->expects($this->once())->method('renderTemplateAsString')
             ->with(
-                $this->equalTo('ajax/resolverLinks.phtml'),
-                $this->equalTo($expectedViewParams)
-            )->will($this->returnValue('html'));
-        $this->container->set('ViewRenderer', $view);
+                $request,
+                'ajax/resolverLinks.phtml',
+                $expectedTemplateParams
+            )->willReturn('html');
+        $this->container->set(TemplateRendererInterface::class, $renderer);
 
         // Set up configuration:
         $this->setupConfig();
 
         // Build and test the ajax handler:
-        $factory = new GetResolverLinksFactory();
-        $handler = $factory($this->container, GetResolverLinks::class);
-        $params = $this->getParamsHelper(
-            [
-                'openurl' => 'foo',
-                'searchClassId' => 'scl',
-            ]
-        );
+        $handler = $this->getAutowiredObject(GetResolverLinks::class, $this->container);
         $this->assertEquals(
             [
                 [
                     'html' => 'html',
                 ],
             ],
-            $handler->handleRequest($params)
+            $handler->handleRequest($request)
         );
     }
 }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Favorites service
+ * Favorites service.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Favorites
@@ -31,11 +31,9 @@ namespace VuFind\Favorites;
 
 use DateTime;
 use Laminas\Session\Container;
-use Laminas\Stdlib\Parameters;
 use VuFind\Db\Entity\ResourceEntityInterface;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Entity\UserListEntityInterface;
-use VuFind\Db\Service\Feature\TransactionInterface;
 use VuFind\Db\Service\ResourceServiceInterface;
 use VuFind\Db\Service\ResourceTagsServiceInterface;
 use VuFind\Db\Service\UserListServiceInterface;
@@ -50,14 +48,15 @@ use VuFind\Record\Cache as RecordCache;
 use VuFind\Record\Loader as RecordLoader;
 use VuFind\Record\ResourcePopulator;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Session\SessionContainerRegistry;
 use VuFind\Tags\TagsService;
 
 use function count;
 use function func_get_args;
-use function intval;
 
 /**
- * Favorites service
+ * Favorites service.
  *
  * @category VuFind
  * @package  Favorites
@@ -70,30 +69,36 @@ class FavoritesService implements TranslatorAwareInterface
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param ResourceServiceInterface                          $resourceService     Resource database service
-     * @param ResourceTagsServiceInterface&TransactionInterface $resourceTagsService Resource tags database service
-     * @param UserListServiceInterface                          $userListService     UserList database service
-     * @param UserResourceServiceInterface                      $userResourceService UserResource database service
-     * @param UserServiceInterface                              $userService         User database service
-     * @param ResourcePopulator                                 $resourcePopulator   Resource populator service
-     * @param TagsService                                       $tagsService         Tags service
-     * @param RecordLoader                                      $recordLoader        Record loader
-     * @param ?RecordCache                                      $recordCache         Record cache (optional)
-     * @param ?Container                                        $session             Session container for remembering
-     * state (optional)
+     * @param ResourceServiceInterface     $resourceService     Resource database service
+     * @param ResourceTagsServiceInterface $resourceTagsService Resource tags database service
+     * @param UserListServiceInterface     $userListService     UserList database service
+     * @param UserResourceServiceInterface $userResourceService UserResource database service
+     * @param UserServiceInterface         $userService         User database service
+     * @param ResourcePopulator            $resourcePopulator   Resource populator service
+     * @param TagsService                  $tagsService         Tags service
+     * @param RecordLoader                 $recordLoader        Record loader
+     * @param ?RecordCache                 $recordCache         Record cache (optional)
+     * @param ?Container                   $session             Session container for remembering
+     *                                                          state (optional)
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ResourceServiceInterface $resourceService,
-        protected ResourceTagsServiceInterface&TransactionInterface $resourceTagsService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
+        protected ResourceTagsServiceInterface $resourceTagsService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected UserListServiceInterface $userListService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected UserResourceServiceInterface $userResourceService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected UserServiceInterface $userService,
         protected ResourcePopulator $resourcePopulator,
         protected TagsService $tagsService,
         protected RecordLoader $recordLoader,
         protected ?RecordCache $recordCache = null,
+        #[Autowire(container: SessionContainerRegistry::class, service: 'List')]
         protected ?Container $session = null
     ) {
     }
@@ -204,7 +209,8 @@ class FavoritesService implements TranslatorAwareInterface
      */
     public function getListIdFromParams(array $params): ?int
     {
-        return intval($params['list'] ?? 'NEW') ?: null;
+        $list = $params['list'] ?? null;
+        return ($list === 'NEW' || !$list) ? null : (int)$list;
     }
 
     /**
@@ -275,7 +281,7 @@ class FavoritesService implements TranslatorAwareInterface
     }
 
     /**
-     * Given an array of item ids, remove them from all of the specified user's lists
+     * Given an array of item ids, remove them from all of the specified user's lists.
      *
      * @param UserEntityInterface $user   User owning lists
      * @param string[]            $ids    IDs to remove from the list
@@ -303,7 +309,7 @@ class FavoritesService implements TranslatorAwareInterface
     }
 
     /**
-     * Legacy name for saveRecordToFavorites()
+     * Legacy name for saveRecordToFavorites().
      *
      * @return array
      *
@@ -455,7 +461,7 @@ class FavoritesService implements TranslatorAwareInterface
      *
      * @param UserListEntityInterface $list    List to update
      * @param ?UserEntityInterface    $user    Logged-in user (false if none)
-     * @param Parameters              $request Request to process
+     * @param array                   $request Request to process
      *
      * @return int ID of newly created row
      * @throws ListPermissionException
@@ -464,14 +470,14 @@ class FavoritesService implements TranslatorAwareInterface
     public function updateListFromRequest(
         UserListEntityInterface $list,
         ?UserEntityInterface $user,
-        Parameters $request
+        array $request
     ): int {
-        $list->setTitle($request->get('title'))
-            ->setDescription($request->get('desc'))
-            ->setPublic((bool)$request->get('public'));
+        $list->setTitle($request['title'] ?? '')
+            ->setDescription($request['desc'] ?? '')
+            ->setPublic((bool)($request['public'] ?? false));
         $this->saveListForUser($list, $user);
 
-        if (null !== ($tags = $request->get('tags'))) {
+        if (null !== ($tags = $request['tags'] ?? null)) {
             $this->resourceTagsService->destroyUserListLinks($list, $user);
             foreach ($this->tagsService->parse($tags) as $tag) {
                 $this->addListTag($tag, $list, $user);
@@ -630,7 +636,7 @@ class FavoritesService implements TranslatorAwareInterface
     }
 
     /**
-     * Convert an array representing tags into a string for an edit form
+     * Convert an array representing tags into a string for an edit form.
      *
      * @param array $tags Tags
      *

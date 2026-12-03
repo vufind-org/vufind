@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -34,8 +34,6 @@ use VuFindSearch\ParamBag;
 use VuFindSearch\Query\AbstractQuery;
 use VuFindSearch\Response\RecordCollectionFactoryInterface;
 use VuFindSearch\Response\RecordCollectionInterface;
-
-use function intval;
 
 /**
  * Pazpar2 backend.
@@ -169,7 +167,7 @@ class Backend extends AbstractBackend
         $hits = $response->hit ?? [];
         $collection = $this->createRecordCollection(
             $hits,
-            intval($response->merged),
+            (int)$response->merged,
             $offset
         );
         $this->injectSourceIdentifier($collection);
@@ -254,8 +252,6 @@ class Backend extends AbstractBackend
      * @param int   $offset  Search offset
      *
      * @return RecordCollectionInterface
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function createRecordCollection($records, $total = 0, $offset = 0)
     {

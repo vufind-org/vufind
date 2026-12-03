@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Escaper
@@ -28,6 +28,8 @@
  */
 
 namespace VuFind\Escaper;
+
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Escaper with configurable HTML attribute handling.
@@ -41,12 +43,14 @@ namespace VuFind\Escaper;
 class Escaper extends \Laminas\Escaper\Escaper
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param bool $extendedHtmlAttrEscaping Use Laminas' extended HTML attribute escaping?
      */
-    public function __construct(protected bool $extendedHtmlAttrEscaping = false)
-    {
+    public function __construct(
+        #[Autowire(config: 'config', path: 'Site/extendedHtmlAttributeEscaping', default: false)]
+        protected bool $extendedHtmlAttrEscaping = false
+    ) {
         parent::__construct();
     }
 

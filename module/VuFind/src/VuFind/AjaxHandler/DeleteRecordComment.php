@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  AJAX
@@ -29,10 +29,15 @@
 
 namespace VuFind\AjaxHandler;
 
-use Laminas\Mvc\Controller\Plugin\Params;
+use Psr\Http\Message\ServerRequestInterface;
+use VuFind\Application\CurrentContext;
+use VuFind\Config\AccountCapabilities;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\CommentsServiceInterface;
+use VuFind\Db\Service\PluginManager as DbServicePluginManager;
+use VuFind\Http\HttpStatus;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * AJAX handler to delete a comment on a record.
@@ -48,55 +53,58 @@ class DeleteRecordComment extends AbstractBase implements TranslatorAwareInterfa
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param CommentsServiceInterface $commentsService Comments database service
-     * @param ?UserEntityInterface     $user            Logged in user (or null)
-     * @param bool                     $enabled         Are comments enabled?
+     * @param CommentsServiceInterface $commentsService     Comments database service
+     * @param ?UserEntityInterface     $user                Logged in user (or null)
+     * @param AccountCapabilities      $accountCapabilities Account capabilities helper
      */
     public function __construct(
+        #[Autowire(container: DbServicePluginManager::class)]
         protected CommentsServiceInterface $commentsService,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
         protected ?UserEntityInterface $user,
-        protected bool $enabled = true
+        protected AccountCapabilities $accountCapabilities,
     ) {
+        parent::__construct(null);
     }
 
     /**
      * Handle a request.
      *
-     * @param Params $params Parameter helper from controller
+     * @param ServerRequestInterface $request Request
      *
      * @return array [response data, HTTP status code]
      */
-    public function handleRequest(Params $params)
+    public function handleRequest(ServerRequestInterface $request): array
     {
         // Make sure comments are enabled:
-        if (!$this->enabled) {
+        if ($this->accountCapabilities->getCommentSetting() === 'disabled') {
             return $this->formatResponse(
                 $this->translate('Comments disabled'),
-                self::STATUS_HTTP_FORBIDDEN
+                HttpStatus::FORBIDDEN
             );
         }
 
         if (!$this->user) {
             return $this->formatResponse(
                 $this->translate('You must be logged in first'),
-                self::STATUS_HTTP_NEED_AUTH
+                HttpStatus::NEED_AUTH
             );
         }
 
-        $id = $params->fromQuery('id');
+        $id = $this->getQueryParam($request, 'id');
         if (empty($id)) {
             return $this->formatResponse(
                 $this->translate('bulk_error_missing'),
-                self::STATUS_HTTP_BAD_REQUEST
+                HttpStatus::BAD_REQUEST
             );
         }
 
         if (!$this->commentsService->deleteIfOwnedByUser($id, $this->user)) {
             return $this->formatResponse(
                 $this->translate('edit_list_fail'),
-                self::STATUS_HTTP_FORBIDDEN
+                HttpStatus::FORBIDDEN
             );
         }
 

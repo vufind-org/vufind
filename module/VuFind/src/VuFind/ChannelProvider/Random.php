@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Channels
@@ -49,37 +49,31 @@ use function count;
 class Random extends AbstractChannelProvider implements TranslatorAwareInterface
 {
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
+    use BatchTrait;
 
     /**
-     * Number of results to include in each channel.
-     *
-     * @var int
-     */
-    protected $channelSize;
-
-    /**
-     * Mode
+     * Mode.
      *
      * @var string
      */
     protected $mode;
 
     /**
-     * Search service
+     * Search service.
      *
      * @var \VuFindSearch\Service
      */
     protected $searchService;
 
     /**
-     * Params manager
+     * Params manager.
      *
      * @var \VuFind\Search\Params\PluginManager
      */
     protected $paramManager;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \VuFindSearch\Service               $search       Search service
      * @param \VuFind\Search\Params\PluginManager $paramManager Params manager
@@ -104,23 +98,26 @@ class Random extends AbstractChannelProvider implements TranslatorAwareInterface
      */
     public function setOptions(array $options)
     {
-        $this->channelSize = $options['channelSize'] ?? 20;
         $this->mode = $options['mode'] ?? 'retain';
+        $this->setBatchSizeFromOptions($options);
     }
 
     /**
      * Return channel information derived from a record driver object.
      *
      * @param RecordDriver $driver       Record driver
-     * @param string       $channelToken Token identifying a single specific channel
+     * @param ?string      $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded) -- not used in this provider
+     * @param string       $context      Context of channel load ('default' for normal
+     * Channels page, 'tab' for record tab)
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getFromRecord(RecordDriver $driver, $channelToken = null)
-    {
+    public function getFromRecord(
+        RecordDriver $driver,
+        ?string $channelToken = null,
+        string $context = 'default'
+    ): array {
         $randomParams = $this->paramManager->get($driver->getSourceIdentifier());
         $channel = $this->buildChannelFromParams($randomParams);
         return (count($channel['contents']) > 0) ? [$channel] : [];
@@ -130,21 +127,17 @@ class Random extends AbstractChannelProvider implements TranslatorAwareInterface
      * Return channel information derived from a search results object.
      *
      * @param Results $results      Search results
-     * @param string  $channelToken Token identifying a single specific channel
+     * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getFromSearch(Results $results, $channelToken = null)
+    public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         $params = $results->getParams();
-        if ('retain' !== $this->mode) {
-            $randomParams = $this->paramManager->get($params->getSearchClassId());
-        } else {
-            $randomParams = clone $params;
-        }
+        $randomParams = 'retain' !== $this->mode
+            ? $this->paramManager->get($params->getSearchClassId())
+            : clone $params;
         $channel = $this->buildChannelFromParams($randomParams);
         return (count($channel['contents']) > 0) ? [$channel] : [];
     }
@@ -162,13 +155,21 @@ class Random extends AbstractChannelProvider implements TranslatorAwareInterface
         $retVal = [
             'title' => $this->translate('random_recommendation_title'),
             'providerId' => $this->providerId,
+            'limit' => $this->batchSize,
         ];
         $query = $params->getQuery();
+        if (!method_exists($params, 'getBackendParameters')) {
+            throw new \Exception($params::class . ' does not support getBackendParameters()!');
+        }
         $paramBag = $params->getBackendParameters();
+        if ($this->page > 1) {
+            // Random method does not support pagination:
+            return ['contents' => []];
+        }
         $command = new RandomCommand(
             $params->getSearchClassId(),
             $query,
-            $this->channelSize,
+            $this->limit ?? $this->batchSize,
             $paramBag
         );
         $random = $this->searchService->invoke($command)->getResult()->getRecords();

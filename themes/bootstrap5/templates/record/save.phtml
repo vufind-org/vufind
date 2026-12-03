@@ -1,7 +1,4 @@
 <?php
-  // Set page title.
-  $this->headTitle($this->translate('Save'));
-
   // Set up breadcrumbs:
   $this->breadcrumbs()->reset();
   if ($url = $this->searchMemory()->getLastSearchUrl()) {
@@ -10,7 +7,15 @@
   $this->breadcrumbs()->add(...$this->recordLinker()->getBreadcrumbParams($this->driver))
     ->add($this->translate('Save'), active: true);
 ?>
-<h2><?=$this->translate('add_to_favorites_html', ['%%title%%' => $this->escapeHtml($this->driver->getBreadcrumb())]) ?></h2>
+<?=
+// Set page title and heading.
+  $this->component('page-title', [
+    'title' => $this->translate('add_to_favorites_html', ['%%title%%' => $this->escapeHtml($this->driver->getBreadcrumb())]),
+    'level' => 1,
+    'escape' => false,
+    'headTitle' => $this->translate('Save'),
+  ])
+?>
 <form class="form-record-save" method="post" action="<?=$this->escapeHtmlAttr($this->recordLinker()->getActionUrl($this->driver, 'Save')) ?>" name="saveRecord" data-lightbox-onclose="VuFind.saveStatuses.refresh">
   <input type="hidden" name="submitButton" value="1">
   <?=$this->context($this)->renderInContext('cart/form-record-hidden-inputs.phtml', []); ?>
@@ -43,7 +48,14 @@
       <?php endif; ?>
       </select>
     <?php endif; ?>
-    <button type="submit" name="newList" value="1" class="btn btn-link" id="make-list"><?=$showLists ? $this->transEsc('or create a new list') : $this->transEsc('Create a List'); ?></button>
+
+    <?php
+      $recordId = $this->driver?->getUniqueId() ?? $this->recordId ?? false;
+      $recordSource = $this->driver?->getSourceIdentifier() ?? $this->recordSource ?? DEFAULT_SEARCH_BACKEND;
+    ?>
+    <a id="make-list" class="btn btn-link" href="<?=$this->url('editList', ['id' => 'NEW'], ['query' => compact('recordId', 'recordSource')]) ?>">
+      <?=$showLists ? $this->transEsc('or create a new list') : $this->transEsc('Create a List') ?>
+    </a>
   </div>
 
   <?php if ($showLists): ?>

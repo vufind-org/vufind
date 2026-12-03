@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,14 +29,16 @@
 
 namespace VuFindTest\Captcha;
 
+use Gregwar\Captcha\CaptchaBuilder;
+use Laminas\Session\Container;
+use VuFind\Config\ConfigManagerInterface;
+use VuFind\Session\SessionContainerRegistry;
+use VuFindTest\Feature\ConfigRelatedServicesTrait;
+
 use function func_get_args;
 
 /**
  * Unit tests for Image CAPTCHA handler factory.
- *
- * @requires extension gd
- * @requires function imagepng
- * @requires function imageftbbox
  *
  * @category VuFind
  * @package  Tests
@@ -44,51 +46,44 @@ use function func_get_args;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
  */
+#[\PHPUnit\Framework\Attributes\RequiresPhpExtension('gd')]
+#[\PHPUnit\Framework\Attributes\RequiresFunction('imagepng')]
+#[\PHPUnit\Framework\Attributes\RequiresFunction('imageftbbox')]
 class ImageFactoryTest extends \PHPUnit\Framework\TestCase
 {
+    use ConfigRelatedServicesTrait;
+
     /**
      * Test that the factory behaves correctly.
      *
-     * @param string $homeUrl       Home URL (returned by url helper)
-     * @param string $expectedCache Expected cache path
+     * @param array $captchaConfig Captcha config
      *
      * @return void
-     *
-     * @dataProvider factoryDataProvider
      */
-    public function testFactory($homeUrl = null, $expectedCache = '/cache/'): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('factoryDataProvider')]
+    public function testFactory(array $captchaConfig): void
     {
         // Set up mock services expected by factory:
-        $options = new \Laminas\Cache\Storage\Adapter\FilesystemOptions();
         $container = new \VuFindTest\Container\MockContainer($this);
-        $storage = $container->get(\Laminas\Cache\Storage\StorageInterface::class);
-        $storage->expects($this->once())->method('getOptions')
-            ->will($this->returnValue($options));
-        $cacheManager = $container->get(\VuFind\Cache\Manager::class);
-        $cacheManager->expects($this->once())->method('getCache')
-            ->with($this->equalTo('public'))
-            ->will($this->returnValue($storage));
-
-        $url = $container->get(\VuFind\View\Helper\Root\Url::class);
-        $url->expects($this->once())->method('__invoke')
-            ->with($this->equalTo('home'))
-            ->will($this->returnValue($homeUrl));
-
-        $manager = $container->get('ViewHelperManager');
-        $manager->expects($this->once())->method('get')
-            ->with($this->equalTo('url'))->will($this->returnValue($url));
+        $config = [
+            'Captcha' => $captchaConfig,
+        ];
+        $container->set(ConfigManagerInterface::class, $this->getMockConfigManager(compact('config')));
+        $mockRegistry = $this->createMock(SessionContainerRegistry::class);
+        $mockRegistry->method('get')->willReturn(new Container('test'));
+        $container->set(SessionContainerRegistry::class, $mockRegistry);
 
         $factory = new \VuFind\Captcha\ImageFactory();
         $fakeImage = new class () {
             /**
-             * Constructor arguments
+             * Constructor arguments.
              *
              * @var array
              */
             public $constructorArgs;
 
             /**
-             * Constructor
+             * Constructor.
              */
             public function __construct()
             {
@@ -96,29 +91,23 @@ class ImageFactoryTest extends \PHPUnit\Framework\TestCase
             }
         };
         $result = $factory($container, $fakeImage::class);
-        $expectedFont = APPLICATION_PATH
-        . '/vendor/webfontkit/open-sans/fonts/opensans-regular.ttf';
-        $this->assertFileExists($expectedFont);
-        $expected = [
-            'font' => $expectedFont,
-            'imgDir' => $options->getCacheDir(),
-        ];
-        $this->assertEquals($expected, $result->constructorArgs[0]->getOptions());
-        $this->assertEquals($expectedCache, $result->constructorArgs[1]);
+        $this->assertInstanceOf(CaptchaBuilder::class, $result->constructorArgs[0]);
+        $this->assertInstanceOf(Container::class, $result->constructorArgs[1]);
+        $this->assertSame($captchaConfig['image_width'] ?? 200, $result->constructorArgs[2]);
+        $this->assertSame($captchaConfig['image_height'] ?? 50, $result->constructorArgs[3]);
     }
 
     /**
-     * Provide data for testFactory()
+     * Provide data for testFactory().
      *
-     * @return array
+     * @return \Iterator
      */
-    public static function factoryDataProvider(): array
+    public static function factoryDataProvider(): \Iterator
     {
-        return [
-            'Empty base path' => [],
-            'Slash as base path' => ['/'],
-            'Directory with trailing slash' => ['/foo/', '/foo/cache/'],
-            'Directory without trailing slash' => ['/foo', '/foo/cache/'],
-        ];
+        yield 'defaults' => [[]];
+        yield 'width & height' => [[
+            'image_width' => 250,
+            'image_height' => 60,
+        ]];
     }
 }

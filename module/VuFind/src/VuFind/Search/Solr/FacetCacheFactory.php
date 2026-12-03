@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search_Solr
@@ -51,7 +51,7 @@ class FacetCacheFactory extends \VuFind\Search\Base\FacetCacheFactory
      *
      * @return \VuFind\Search\Base\Results
      */
-    protected function getResults(ContainerInterface $container, $name)
+    protected function getResults(ContainerInterface $container, string $name): \VuFind\Search\Base\Results
     {
         $filters = $container->get(\VuFind\Search\SearchTabsHelper::class)
             ->getHiddenFilters($name);

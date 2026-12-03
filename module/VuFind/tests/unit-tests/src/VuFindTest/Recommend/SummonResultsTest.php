@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SummonResults Test Class
+ * SummonResults Test Class.
  *
  * PHP version 8
  *
@@ -17,12 +17,13 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
  * @author   Sudharma Kellampalli <skellamp@villanova.edu>
+ * @author   Emmanuel Afuadajo <afuadajoe@gmail.com>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:testing:unit_tests Wiki
  */
@@ -32,33 +33,44 @@ namespace VuFindTest\Recommend;
 use VuFind\Recommend\SummonResults;
 
 /**
- * SummonResults Test Class
+ * SummonResults Test Class.
  *
  * @category VuFind
  * @package  Tests
  * @author   Sudharma Kellampalli <skellamp@villanova.edu>
+ * @author   Emmanuel Afuadajo <afuadajoe@gmail.com>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:testing:unit_tests Wiki
  */
-class SummonResultsTest extends \PHPUnit\Framework\TestCase
+class SummonResultsTest extends AbstractSearchObjectTestCase
 {
     /**
-     * Test getting search class id.
+     * Get the class name of the module.
      *
-     * @return void
+     * @return string
      */
-    public function testGetSearchClassId(): void
+    protected function getTestClass(): string
     {
-        $class = new \ReflectionClass(SummonResults::class);
-        $method = $class->getMethod('getSearchClassId');
-        $method->setAccessible(true);
-        $runner = $this->getMockBuilder(\VuFind\Search\SearchRunner::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $configManager = $this->getMockBuilder(\VuFind\Config\PluginManager::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $obj = new SummonResults($runner, $configManager);
-        $this->assertSame('Summon', $method->invoke($obj));
+        return SummonResults::class;
+    }
+
+    /**
+     * Get search class id for the module.
+     *
+     * @return string
+     */
+    protected function getExpectedSearchClassId(): string
+    {
+        return 'Summon';
+    }
+
+    /**
+     * Get the default heading for the module.
+     *
+     * @return string
+     */
+    protected function getExpectedDefaultHeading(): string
+    {
+        return 'Summon Results';
     }
 }

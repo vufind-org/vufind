@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Search query adapter interface
+ * Search query adapter interface.
  *
  * PHP version 8
  *
@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search_Solr
@@ -31,14 +31,14 @@
 
 namespace VuFind\Search;
 
-use Laminas\Stdlib\Parameters;
 use VuFindSearch\Query\AbstractQuery;
 use VuFindSearch\Query\Query;
 use VuFindSearch\Query\QueryGroup;
+use VuFindSearch\Query\QueryInterface;
 use VuFindSearch\Query\WorkKeysQuery;
 
 /**
- * Search query adapter interface
+ * Search query adapter interface.
  *
  * @category VuFind
  * @package  Search_Solr
@@ -73,12 +73,12 @@ interface QueryAdapterInterface
      * Convert user request parameters into a query (currently for advanced searches
      * and work keys searches only).
      *
-     * @param Parameters $request        User-submitted parameters
-     * @param string     $defaultHandler Default search handler
+     * @param array  $request        User-submitted parameters
+     * @param string $defaultHandler Default search handler
      *
      * @return Query|QueryGroup|WorkKeysQuery
      */
-    public function fromRequest(Parameters $request, $defaultHandler);
+    public function fromRequest(array $request, string $defaultHandler): QueryInterface;
 
     /**
      * Convert a Query or QueryGroup into minified search arguments.

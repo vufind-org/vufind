@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Authentication
@@ -33,6 +33,9 @@ use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
+use VuFind\Application\CurrentContext;
+use VuFind\Http\RouteHelper;
+use VuFind\Http\ServerUrlHelper;
 
 /**
  * Factory for SimulatedSSO authentication module.
@@ -46,7 +49,7 @@ use Psr\Container\ContainerInterface;
 class SimulatedSSOFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
 {
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -65,25 +68,23 @@ class SimulatedSSOFactory implements \Laminas\ServiceManager\Factory\FactoryInte
         ?array $options = null
     ) {
         if (!empty($options)) {
-            throw new \Exception('Unexpected options sent to factory.');
+            throw new \Exception('Unexpected options passed to factory.');
         }
-        $helpers = $container->get('ViewHelperManager');
-        // The view helpers aren't set up yet when this factory runs, so we need to
-        // wrap the view helper functionality in a callback function to ensure
-        // everything is ready when it is called.
-        $getUrl = function ($target) use ($helpers) {
-            $serverUrl = $helpers->get('serverUrl');
-            $url = $helpers->get('url');
-            return $serverUrl(
-                $url('simulatedsso-login', [], ['query' => ['return' => $target]])
+        // The services aren't set up yet when this factory runs, so we need to wrap the functionality in a callback
+        // function to ensure everything is ready when it is called.
+        $getUrl = function ($target) use ($container) {
+            $serverUrlHelper = $container->get(ServerUrlHelper::class);
+            $routeHelper = $container->get(RouteHelper::class);
+            return $serverUrlHelper->getUrlForPath(
+                $routeHelper->getUrlFromRoute('simulatedsso-login', queryParams: ['return' => $target])
             );
         };
-        $config = $container->get(\VuFind\Config\PluginManager::class)->get('SimulatedSSO')->toArray();
+        $config = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('SimulatedSSO');
         return new $requestedName(
             $getUrl,
             $config,
             $container->get(\VuFind\Auth\ILSAuthenticator::class),
-            $container->get(\Laminas\Session\SessionManager::class)
+            $container->get(CurrentContext::class)->get('SessionId')
         );
     }
 }

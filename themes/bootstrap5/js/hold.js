@@ -1,10 +1,18 @@
 /*global VuFind */
 /*exported setUpHoldRequestForm, setupHoldEditForm */
+
+/**
+ * Set up the hold request form by dynamically populating the pickup location
+ * dropdown based on the selected request group.
+ * @param {string} recordId The ID of the record for the hold request.
+ */
 function setUpHoldRequestForm(recordId) {
   var $select = $('#pickUpLocation');
   var $icon = $('#pickUpLocationLabel .loading-icon');
   var $emptyOption = $("#pickUpLocation option[value='']");
-  var $noResults = $('<span/>').text(VuFind.translate('No pickup locations available'));
+  var $noResults = $('<span/>').text(
+    document.querySelector('#requestGroupId option[selected]').dataset.noLocationsLabel
+  );
   $select.parent().append($noResults);
   $noResults.hide();
 
@@ -46,14 +54,16 @@ function setUpHoldRequestForm(recordId) {
             $emptyOption.removeAttr('selected');
           }
           else {
+            $emptyOption.text($self.find(':selected').data('select-location-text'));
             $emptyOption.removeAttr('hidden');
           }
           $select.show();
-          $('#pickUpLocationLabel').text($self.find(':selected').data('locations-label'));
         } else {
           $select.hide();
+          $noResults.text($self.find(':selected').data('no-locations-label'));
           $noResults.show();
         }
+        $('#pickUpLocationLabel .pick-up-location-label-text').text($self.find(':selected').data('locations-label'));
         $icon.addClass('hidden');
         $select.removeAttr('disabled');
       })
@@ -64,6 +74,10 @@ function setUpHoldRequestForm(recordId) {
   }).trigger('change');
 }
 
+/**
+ * Sets up the hold edit form by enabling or disabling the 'frozen_through'
+ * date input based on the 'frozen' checkbox's state.
+ */
 function setupHoldEditForm() {
   $('#frozen').on('change', function updateFrozen() {
     var $frozenThrough = $('#frozen_through');

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VuFind Logger Proxy
+ * VuFind Logger Proxy.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Error_Logging
@@ -29,11 +29,18 @@
 
 namespace VuFind\Log;
 
+use Psr\Log\LoggerInterface;
+use Stringable;
+
 use function call_user_func_array;
 use function func_get_args;
 
 /**
- * This class provides a lazy-initializing proxy for the actual logger class
+ * Lazy-loading proxy for the VuFind logger.
+ *
+ * This class delays the instantiation of the actual VuFind\Log\Logger
+ * until a logging method is first called, improving performance
+ * by only initializing the full logging stack when truly necessary.
  *
  * @category VuFind
  * @package  Error_Logging
@@ -41,26 +48,28 @@ use function func_get_args;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
  */
-class LoggerProxy implements \Laminas\Log\LoggerInterface, ExtendedLoggerInterface
+class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
 {
     /**
-     * Callback for creating the actual class
+     * Callback for creating the actual class.
      *
      * @var callable
      */
     protected $callback;
 
     /**
-     * Logger implementation
+     * Logger implementation.
      *
      * @var Logger
      */
     protected $logger = null;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param callable $callback Callback for creating the actual class
+     * @param callable $callback Callback for creating the actual class. The first argument is passed by
+     * reference and should be set to a PSR-3 logger by the callback (in order to populate $this->logger).
+     * This proxy class will be passed as the second argument in case it is needed by the callback.
      */
     public function __construct(callable $callback)
     {
@@ -68,124 +77,140 @@ class LoggerProxy implements \Laminas\Log\LoggerInterface, ExtendedLoggerInterfa
     }
 
     /**
-     * Log an emergency
+     * Log an emergency.
      *
-     * @param string            $message Message
-     * @param array|Traversable $extra   Extra params
+     * @param Stringable|string $message Message
+     * @param array             $context Extra params (context from PSR-3)
      *
-     * @return LoggerInterface
+     * @return void
      */
-    public function emerg($message, $extra = [])
+    public function emergency(Stringable|string $message, array $context = []): void
     {
-        return $this->__call(__FUNCTION__, func_get_args());
+        $this->__call(__FUNCTION__, func_get_args());
     }
 
     /**
-     * Log an alert
+     * Log an alert.
      *
-     * @param string            $message Message
-     * @param array|Traversable $extra   Extra params
+     * @param Stringable|string $message Message
+     * @param array             $context Extra params (context from PSR-3)
      *
-     * @return LoggerInterface
+     * @return void
      */
-    public function alert($message, $extra = [])
+    public function alert(Stringable|string $message, array $context = []): void
     {
-        return $this->__call(__FUNCTION__, func_get_args());
+        $this->__call(__FUNCTION__, func_get_args());
     }
 
     /**
-     * Log a critical error
+     * Log a critical error.
      *
-     * @param string            $message Message
-     * @param array|Traversable $extra   Extra params
+     * @param Stringable|string $message Message
+     * @param array             $context Extra params (context from PSR-3)
      *
-     * @return LoggerInterface
+     * @return void
      */
-    public function crit($message, $extra = [])
+    public function critical(Stringable|string $message, array $context = []): void
     {
-        return $this->__call(__FUNCTION__, func_get_args());
+        $this->__call(__FUNCTION__, func_get_args());
     }
 
     /**
-     * Log an error
+     * Log an error.
      *
-     * @param string            $message Message
-     * @param array|Traversable $extra   Extra params
+     * @param Stringable|string $message Message
+     * @param array             $context Extra params (context from PSR-3)
      *
-     * @return LoggerInterface
+     * @return void
      */
-    public function err($message, $extra = [])
+    public function error(Stringable|string $message, array $context = []): void
     {
-        return $this->__call(__FUNCTION__, func_get_args());
+        $this->__call(__FUNCTION__, func_get_args());
     }
 
     /**
-     * Log a warning
+     * Log a warning.
      *
-     * @param string            $message Message
-     * @param array|Traversable $extra   Extra params
+     * @param Stringable|string $message Message
+     * @param array             $context Extra params (context from PSR-3)
      *
-     * @return LoggerInterface
+     * @return void
      */
-    public function warn($message, $extra = [])
+    public function warning(Stringable|string $message, array $context = []): void
     {
-        return $this->__call(__FUNCTION__, func_get_args());
+        $this->__call(__FUNCTION__, func_get_args());
     }
 
     /**
-     * Log a notice
+     * Log a notice.
      *
-     * @param string            $message Message
-     * @param array|Traversable $extra   Extra params
+     * @param Stringable|string $message Message
+     * @param array             $context Extra params (context from PSR-3)
      *
-     * @return LoggerInterface
+     * @return void
      */
-    public function notice($message, $extra = [])
+    public function notice(Stringable|string $message, array $context = []): void
     {
-        return $this->__call(__FUNCTION__, func_get_args());
+        $this->__call(__FUNCTION__, func_get_args());
     }
 
     /**
-     * Log an info message
+     * Log an info message.
      *
-     * @param string            $message Message
-     * @param array|Traversable $extra   Extra params
+     * @param Stringable|string $message Message
+     * @param array             $context Extra params (context from PSR-3)
      *
-     * @return LoggerInterface
+     * @return void
      */
-    public function info($message, $extra = [])
+    public function info(Stringable|string $message, array $context = []): void
     {
-        return $this->__call(__FUNCTION__, func_get_args());
+        $this->__call(__FUNCTION__, func_get_args());
     }
 
     /**
-     * Log a debug message
+     * Log a debug message.
      *
-     * @param string            $message Message
-     * @param array|Traversable $extra   Extra params
+     * @param Stringable|string $message Message
+     * @param array             $context Extra params (context from PSR-3)
      *
-     * @return LoggerInterface
+     * @return void
      */
-    public function debug($message, $extra = [])
+    public function debug(Stringable|string $message, array $context = []): void
     {
-        return $this->__call(__FUNCTION__, func_get_args());
+        $this->__call(__FUNCTION__, func_get_args());
+    }
+
+    /**
+     * Logs with an arbitrary level.
+     *
+     * @param mixed             $level   PSR-3 log level (LogLevel constant or string)
+     * @param Stringable|string $message Message
+     * @param array             $context Extra params (context from PSR-3)
+     *
+     * @return void
+     */
+    public function log($level, Stringable|string $message, array $context = []): void
+    {
+        $this->__call(__FUNCTION__, func_get_args());
     }
 
     /**
      * Log an exception triggered by the framework for administrative purposes.
+     * (Part of ExtendedLoggerInterface).
      *
-     * @param \Exception                 $error  Exception to log
-     * @param \Laminas\Stdlib\Parameters $server Server metadata
+     * @param \Throwable $error  Exception to log
+     * @param array      $server Server metadata
+     * @param ?string    $level  Optional log level
      *
      * @return void
      */
-    public function logException($error, $server)
+    public function logException(\Throwable $error, array $server = [], ?string $level = null): void
     {
-        return $this->__call(__FUNCTION__, func_get_args());
+        $this->__call(__FUNCTION__, func_get_args());
     }
 
     /**
-     * Proxy any other Logger method
+     * Proxy any other Logger method.
      *
      * @param string $methodName The name of the called method
      * @param array  $params     Array of passed parameters
@@ -198,13 +223,14 @@ class LoggerProxy implements \Laminas\Log\LoggerInterface, ExtendedLoggerInterfa
     }
 
     /**
-     * Get logger
+     * Get logger.
      *
      * @return Logger
      */
     protected function getLogger(): Logger
     {
         if (null === $this->logger) {
+            // The callback is responsible for setting $this->logger to an instance of VuFind\Log\Logger
             ($this->callback)($this->logger, $this);
         }
         return $this->logger;

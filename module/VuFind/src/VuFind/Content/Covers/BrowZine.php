@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Content
@@ -29,6 +29,7 @@
 
 namespace VuFind\Content\Covers;
 
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Backend\BrowZine\Command\LookupIssnsCommand;
 use VuFindSearch\Service;
 
@@ -46,13 +47,20 @@ use function in_array;
 class BrowZine extends \VuFind\Content\AbstractCover
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param Service  $searchService Search service
      * @param string[] $ignoreList    Cover image URLs to ignore (we don't want to display third-party generic images)
      */
-    public function __construct(protected Service $searchService, protected array $ignoreList)
-    {
+    public function __construct(
+        protected Service $searchService,
+        #[Autowire(
+            config: 'BrowZine',
+            path: 'Covers/ignored_images',
+            default: ['https://assets.thirdiron.com/default-journal-cover.png']
+        )]
+        protected array $ignoreList
+    ) {
         $this->supportsIssn = true;
     }
 
@@ -65,8 +73,6 @@ class BrowZine extends \VuFind\Content\AbstractCover
      * pointing to an ISBN object and 'issn' pointing to a string)
      *
      * @return string|bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getUrl($key, $size, $ids)
     {

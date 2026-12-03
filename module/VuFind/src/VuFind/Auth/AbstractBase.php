@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Abstract authentication base class
+ * Abstract authentication base class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Authentication
@@ -37,12 +37,11 @@ use VuFind\Db\Service\UserCardServiceInterface;
 use VuFind\Db\Service\UserServiceInterface;
 use VuFind\Exception\Auth as AuthException;
 
-use function get_class;
 use function in_array;
 use function is_callable;
 
 /**
- * Abstract authentication base class
+ * Abstract authentication base class.
  *
  * @category VuFind
  * @package  Authentication
@@ -55,7 +54,7 @@ abstract class AbstractBase implements
     AuthInterface,
     \VuFind\Db\Service\DbServiceAwareInterface,
     \VuFind\I18n\Translator\TranslatorAwareInterface,
-    \Laminas\Log\LoggerAwareInterface
+    \Psr\Log\LoggerAwareInterface
 {
     use \VuFind\Db\Service\DbServiceAwareTrait;
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
@@ -69,11 +68,18 @@ abstract class AbstractBase implements
     protected $configValidated = false;
 
     /**
-     * Configuration settings
+     * Configuration settings.
      *
-     * @var \VuFind\Config\Config
+     * @var ?array
      */
     protected $config = null;
+
+    /**
+     * Pre-authentication data, if any.
+     *
+     * @var ?array
+     */
+    protected ?array $preAuthenticationData = null;
 
     /**
      * Map of database column name to setter method for UserEntityInterface objects.
@@ -95,7 +101,7 @@ abstract class AbstractBase implements
      * exception if the configuration is invalid.
      *
      * @throws AuthException
-     * @return \VuFind\Config\Config
+     * @return ?array
      */
     public function getConfig()
     {
@@ -117,8 +123,6 @@ abstract class AbstractBase implements
      *
      * @throws AuthException
      * @return void
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function preLoginCheck($request)
     {
@@ -139,11 +143,11 @@ abstract class AbstractBase implements
     /**
      * Set configuration.
      *
-     * @param \VuFind\Config\Config $config Configuration to set
+     * @param ?array $config Configuration to set
      *
      * @return void
      */
-    public function setConfig($config)
+    public function setConfig(?array $config): void
     {
         $this->config = $config;
         $this->configValidated = false;
@@ -155,8 +159,6 @@ abstract class AbstractBase implements
      * @param Request $request Request object.
      *
      * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function needsCsrfCheck($request)
     {
@@ -170,8 +172,6 @@ abstract class AbstractBase implements
      * @param Request $request Request object.
      *
      * @return string|bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getDelegateAuthMethod(Request $request)
     {
@@ -190,6 +190,32 @@ abstract class AbstractBase implements
     protected function validateConfig()
     {
         // By default, do no checking.
+    }
+
+    /**
+     * Attempt to pre-authenticate the current user. Throws exception if pre-authentication fails.
+     *
+     * @param Request $request Request object containing account credentials.
+     *
+     * @throws AuthException
+     * @return ?array Pre-authentication data if pre-authentication was performed.
+     */
+    public function preAuthenticate(Request $request): ?array
+    {
+        // By default, do not perform pre-authentication.
+        return null;
+    }
+
+    /**
+     * Set pre-authentication data.
+     *
+     * @param ?array $data Pre-authentication data
+     *
+     * @return void
+     */
+    public function setPreAuthenticationData(?array $data): void
+    {
+        $this->preAuthenticationData = $data;
     }
 
     /**
@@ -240,13 +266,11 @@ abstract class AbstractBase implements
      *
      * @throws AuthException
      * @return UserEntityInterface New user entity.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function create($request)
     {
         throw new AuthException(
-            'Account creation not supported by ' . get_class($this)
+            'Account creation not supported by ' . static::class
         );
     }
 
@@ -257,14 +281,37 @@ abstract class AbstractBase implements
      *
      * @throws AuthException
      * @return UserEntityInterface Updated user entity.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function updatePassword($request)
     {
         throw new AuthException(
-            'Account password updating not supported by ' . get_class($this)
+            'Account password updating not supported by ' . static::class
         );
+    }
+
+    /**
+     * Reset a user's password.
+     *
+     * @param array $recoveryData Account recovery data from getPasswordRecoveryData.
+     * @param array $params       User-entered form parameters.
+     *
+     * @throws AuthException
+     * @return void
+     */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    public function resetPassword(array $recoveryData, array $params)
+    {
+        throw new AuthException('Account password reset not supported by ' . static::class);
+    }
+
+    /**
+     * Check if session initiator is used.
+     *
+     * @return bool
+     */
+    public function hasSessionInitiator(): bool
+    {
+        return $this->getSessionInitiator('') !== null;
     }
 
     /**
@@ -274,13 +321,11 @@ abstract class AbstractBase implements
      * @param string $target Full URL where external authentication method should
      * send user after login (some drivers may override this).
      *
-     * @return bool|string
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     * @return ?string
      */
-    public function getSessionInitiator($target)
+    public function getSessionInitiator(string $target): ?string
     {
-        return false;
+        return null;
     }
 
     /**
@@ -308,25 +353,43 @@ abstract class AbstractBase implements
     }
 
     /**
-     * Does this authentication method support password changing
+     * Does this authentication method support password changing.
      *
      * @return bool
      */
-    public function supportsPasswordChange()
+    public function supportsPasswordChange(): bool
     {
         // By default, password changing is not supported.
         return false;
     }
 
     /**
-     * Does this authentication method support password recovery
+     * Does this authentication method support password recovery.
+     *
+     * @param ?string $target Authentication target for methods that support target selection
      *
      * @return bool
      */
-    public function supportsPasswordRecovery()
+    public function supportsPasswordRecovery(?string $target = null): bool
     {
         // By default, password recovery is not supported.
         return false;
+    }
+
+    /**
+     * Get password recovery data (such as a user id or recovery token) based on form data submitted by the user.
+     *
+     * @param array $params Request params (form data)
+     *
+     * @return ?array Null if user not found, or associative array with following keys:
+     *   string email    User's email address
+     *   string username Username (optional, for display)
+     *   array  details  Array of user details required for resetPassword request
+     */
+    public function getPasswordRecoveryData(array $params): ?array
+    {
+        // By default, don't return password recovery data
+        return null;
     }
 
     /**
@@ -341,7 +404,7 @@ abstract class AbstractBase implements
     }
 
     /**
-     * Return a canned username or password policy hint when available
+     * Return a canned username or password policy hint when available.
      *
      * @param string  $type    Policy type (password or username)
      * @param ?string $pattern Current policy pattern
@@ -362,7 +425,7 @@ abstract class AbstractBase implements
     }
 
     /**
-     * Get a policy configuration
+     * Get a policy configuration.
      *
      * @param string $type Policy type (password or username)
      *
@@ -372,9 +435,7 @@ abstract class AbstractBase implements
     {
         $policy = [];
         $config = $this->getConfig();
-        $authConfig = isset($config->Authentication)
-            ? $config->Authentication->toArray()
-            : [];
+        $authConfig = $config['Authentication'] ?? [];
         /* Map settings to the policy array, e.g.:
          *
          * password_minimum_length or username_minimum_length => minLength
@@ -403,7 +464,7 @@ abstract class AbstractBase implements
     }
 
     /**
-     * Get username policy for a new account (e.g. minLength, maxLength)
+     * Get username policy for a new account (e.g. minLength, maxLength).
      *
      * @return array
      */
@@ -413,11 +474,13 @@ abstract class AbstractBase implements
     }
 
     /**
-     * Get password policy for a new password (e.g. minLength, maxLength)
+     * Get password policy for a new password (e.g. minLength, maxLength).
+     *
+     * @param ?string $target Authentication target for methods that support target selection
      *
      * @return array
      */
-    public function getPasswordPolicy()
+    public function getPasswordPolicy(?string $target = null): array
     {
         return $this->getPolicyConfig('password');
     }
@@ -454,16 +517,17 @@ abstract class AbstractBase implements
      * Verify that a password fulfills the password policy. Throws exception if
      * the password is invalid.
      *
-     * @param string $password Password to verify
+     * @param string  $password Password to verify
+     * @param ?string $target   Authentication target for methods that support target selection
      *
      * @return void
      * @throws AuthException
      */
-    protected function validatePasswordAgainstPolicy(string $password): void
+    protected function validatePasswordAgainstPolicy(string $password, ?string $target = null): void
     {
         $this->validateStringAgainstPolicy(
             'password',
-            $this->getPasswordPolicy(),
+            $this->getPasswordPolicy($target),
             $password
         );
     }

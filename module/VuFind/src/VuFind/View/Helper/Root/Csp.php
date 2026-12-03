@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Content Security Policy view helper
+ * Content Security Policy view helper.
  *
  * PHP version 8
  *
@@ -17,43 +17,56 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     http://vufind.org/wiki/vufind2:developer_manual Wiki
+ * @link     https://vufind.org/wiki/development Wiki
  */
 
 namespace VuFind\View\Helper\Root;
 
 use Laminas\Http\Response;
+use VuFind\Security\NonceGenerator;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
- * Content Security Policy view helper
+ * Content Security Policy view helper.
  *
  * @category VuFind
  * @package  View_Helpers
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     http://vufind.org/wiki/vufind2:developer_manual Wiki
+ * @link     https://vufind.org/wiki/development Wiki
  */
-class Csp extends \Laminas\View\Helper\AbstractHelper
+class Csp
 {
     /**
-     * Constructor
+     * CSP nonce.
      *
-     * @param ?Response $response HTTP Response, if any
-     * @param string    $nonce    CSP nonce
+     * @var string
      */
-    public function __construct(protected ?Response $response, protected string $nonce)
-    {
+    protected string $nonce;
+
+    /**
+     * Constructor.
+     *
+     * @param ?Response      $response  HTTP Response, if any
+     * @param NonceGenerator $generator Nonce generator
+     */
+    public function __construct(
+        #[Autowire(service: 'Response')]
+        protected ?Response $response,
+        NonceGenerator $generator
+    ) {
+        $this->nonce = $generator->getNonce();
     }
 
     /**
-     * Disable Content Security Policy by removing the headers
+     * Disable Content Security Policy by removing the headers.
      *
      * @return void
      */
@@ -81,7 +94,7 @@ class Csp extends \Laminas\View\Helper\AbstractHelper
     }
 
     /**
-     * Return the current nonce
+     * Return the current nonce.
      *
      * Result is a base64 encoded string that does not need escaping.
      *
@@ -90,5 +103,15 @@ class Csp extends \Laminas\View\Helper\AbstractHelper
     public function getNonce(): string
     {
         return $this->nonce;
+    }
+
+    /**
+     * Make helper invokable.
+     *
+     * @return static
+     */
+    public function __invoke(): static
+    {
+        return $this;
     }
 }

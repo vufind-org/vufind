@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Solr Auth Connection Test Class
+ * Solr Auth Connection Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -32,7 +32,7 @@ namespace VuFindTest\Integration\Connection;
 use VuFindSearch\Query\Query;
 
 /**
- * Solr Auth Test Class
+ * Solr Auth Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -55,7 +55,6 @@ class SolrAuthTest extends \PHPUnit\Framework\TestCase
         // Give up if we're not running in CI:
         if (!$this->continuousIntegrationRunning()) {
             $this->markTestSkipped('Continuous integration not running.');
-            return;
         }
     }
 

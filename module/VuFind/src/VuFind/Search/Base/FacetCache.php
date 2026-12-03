@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search_Base
@@ -30,7 +30,7 @@
 namespace VuFind\Search\Base;
 
 use VuFind\Cache\Manager as CacheManager;
-use VuFind\Config\PluginManager as ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\Search\Solr\HierarchicalFacetHelper;
 
 use function in_array;
@@ -49,20 +49,20 @@ abstract class FacetCache
     use \VuFind\Log\VarDumperTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param Results                  $results                 Search results object
      * @param CacheManager             $cacheManager            Cache manager
      * @param string                   $language                Active UI language
      * @param ?HierarchicalFacetHelper $hierarchicalFacetHelper Hierarchical facet helper
-     * @param ?ConfigManager           $configManager           Configuration manager
+     * @param ?ConfigManagerInterface  $configManager           Config manager
      */
     public function __construct(
         protected Results $results,
         protected CacheManager $cacheManager,
-        protected $language = 'en',
+        protected string $language = 'en',
         protected ?HierarchicalFacetHelper $hierarchicalFacetHelper = null,
-        protected ?ConfigManager $configManager = null
+        protected ?ConfigManagerInterface $configManager = null
     ) {
     }
 
@@ -71,14 +71,14 @@ abstract class FacetCache
      *
      * @return string
      */
-    abstract protected function getCacheNamespace();
+    abstract protected function getCacheNamespace(): string;
 
     /**
      * Get the cache key for the provided method.
      *
      * @return string
      */
-    protected function getCacheKey()
+    protected function getCacheKey(): string
     {
         $params = $this->results->getParams();
         $facetConfig = $params->getFacetConfig();
@@ -98,7 +98,7 @@ abstract class FacetCache
      *
      * @return array
      */
-    protected function getFacetResults($initMethod)
+    protected function getFacetResults(string $initMethod): array
     {
         // Check if we have facet results cached, and build them if we don't.
         $cache = $this->cacheManager->getCache('object', $this->getCacheNamespace());
@@ -132,7 +132,7 @@ abstract class FacetCache
      *
      * @return array
      */
-    public function getList($context = 'Advanced')
+    public function getList(string $context = 'Advanced'): array
     {
         if (!in_array($context, ['Advanced', 'HomePage', 'NewItems'])) {
             throw new \Exception('Invalid context: ' . $context);
@@ -143,7 +143,7 @@ abstract class FacetCache
         // Temporary context-specific sort fix for Advanced and HomePage:
         if (in_array($context, ['Advanced', 'HomePage']) && $this->hierarchicalFacetHelper && $this->configManager) {
             $options = $this->results->getOptions();
-            $facetConfig = $this->configManager->get($this->results->getOptions()->getFacetsIni())->toArray();
+            $facetConfig = $this->configManager->getConfigArray($options->getFacetsIni());
             $sortOptions = array_merge(
                 $options->getHierarchicalFacetSortSettings(),
                 $facetConfig[$context . '_Settings']['hierarchicalFacetSortOptions'] ?? []
@@ -166,7 +166,7 @@ abstract class FacetCache
      *
      * @return Results
      */
-    public function getResults()
+    public function getResults(): Results
     {
         return $this->results;
     }

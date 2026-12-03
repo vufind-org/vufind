@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Form Test Class
+ * Form Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,14 +30,14 @@
 
 namespace VuFindTest\Form;
 
-use Symfony\Component\Yaml\Yaml;
-use VuFind\Config\YamlReader;
+use VuFind\Config\ConfigManagerInterface;
+use VuFind\Date\Converter;
 use VuFind\Form\Form;
-
-use function get_class;
+use VuFind\Validator\EmailAddressValidator;
+use VuFindTest\Feature\ConfigRelatedServicesTrait;
 
 /**
- * Form Test Class
+ * Form Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -49,43 +49,78 @@ use function get_class;
 class FormTest extends \PHPUnit\Framework\TestCase
 {
     use \VuFindTest\Feature\FixtureTrait;
+    use ConfigRelatedServicesTrait;
 
-    protected $mockTestFormYamlReader = null;
+    /**
+     * Get a mock Form object.
+     *
+     * @param ?string $formId               Form identifier
+     * @param array   $params               Parameters to pass to setFormId
+     * @param array   $prefill              Prefill data to pass to setFormId
+     * @param array   $config               VuFind config
+     * @param bool    $useFormConfigFixture If the test feedback form config fixtrue should be used
+     *
+     * @return Form
+     * @throws \Exception
+     */
+    protected function getMockTestForm(
+        ?string $formId = null,
+        array $params = [],
+        array $prefill = [],
+        array $config = [],
+        bool $useFormConfigFixture = true
+    ): Form {
+        $feedBackFormConfig = $useFormConfigFixture
+            ? $this->getContainerWithConfigRelatedServices(
+                baseDir: $this->getFixtureDir() . 'configs/feedbackforms',
+                baseSubDir: ''
+            )->get(ConfigManagerInterface::class)
+                ->getConfigArray('test')
+            : $this->getContainerWithConfigRelatedServices()
+                ->get(ConfigManagerInterface::class)
+                ->getConfigArray('FeedbackForms');
+        $form = new Form(
+            $this->createMock(\Laminas\View\HelperPluginManager::class),
+            $this->createMock(\VuFind\Form\Handler\PluginManager::class),
+            new Converter(),
+            new EmailAddressValidator(),
+            $config,
+            $feedBackFormConfig
+        );
+        if ($formId !== null) {
+            $form->setFormId($formId, $params, $prefill);
+        }
+        return $form;
+    }
 
     /**
      * Test defaults with no configuration.
      *
      * @return void
      */
-    public function testDefaultsWithoutConfiguration()
+    public function testDefaultsWithoutConfiguration(): void
     {
-        $form = new Form(
-            new YamlReader(),
-            $this->createMock(\Laminas\View\HelperPluginManager::class),
-            $this->createMock(\VuFind\Form\Handler\PluginManager::class)
+        $form = $this->getMockTestForm(
+            useFormConfigFixture: false
         );
         $this->assertTrue($form->isEnabled());
         $this->assertTrue($form->useCaptcha());
         $this->assertFalse($form->showOnlyForLoggedUsers());
-        $this->assertEquals([], $form->getFormElementConfig());
+        $this->assertSame([], $form->getFormElementConfig());
         $this->assertEquals(
             [['email' => null, 'name' => null]],
             $form->getRecipient()
         );
         $this->assertNull($form->getTitle());
         $this->assertNull($form->getHelp());
-        $this->assertEquals('VuFind Feedback', $form->getEmailSubject([]));
-        $this->assertEquals(
+        $this->assertSame('VuFind Feedback', $form->getEmailSubject([]));
+        $this->assertSame(
             'feedback_response',
             $form->getSubmitResponse()
         );
-        $this->assertEquals([[], 'Email/form.phtml'], $form->formatEmailMessage([]));
-        $this->assertEquals([], $form->mapRequestParamsToFieldValues([]));
+        $this->assertSame([[], 'Email/form.phtml'], $form->formatEmailMessage([]));
+        $this->assertSame([], $form->mapRequestParamsToFieldValues([]));
 
-        $this->assertEquals(
-            'Laminas\InputFilter\InputFilter',
-            get_class($form->getInputFilter())
-        );
         $this->assertCount(0, $form->getSecondaryHandlers());
     }
 
@@ -94,24 +129,22 @@ class FormTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testDefaultsWithConfiguration()
+    public function testDefaultsWithConfiguration(): void
     {
         $defaults = [
             'recipient_email' => 'me@example.com',
             'recipient_name' => 'me',
             'email_subject' => 'subject',
         ];
-        $form = new Form(
-            new YamlReader(),
-            $this->createMock(\Laminas\View\HelperPluginManager::class),
-            $this->createMock(\VuFind\Form\Handler\PluginManager::class),
-            ['Feedback' => $defaults]
+        $form = $this->getMockTestForm(
+            config: ['Feedback' => $defaults],
+            useFormConfigFixture: false
         );
-        $this->assertEquals(
-            [['name' => 'me', 'email' => 'me@example.com']],
+        $this->assertSame(
+            [['email' => 'me@example.com', 'name' => 'me']],
             $form->getRecipient()
         );
-        $this->assertEquals('subject', $form->getEmailSubject([]));
+        $this->assertSame('subject', $form->getEmailSubject([]));
     }
 
     /**
@@ -119,17 +152,15 @@ class FormTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testUndefinedFormId()
+    public function testUndefinedFormId(): void
     {
         $this->expectException(\VuFind\Exception\RecordMissing::class);
         $this->expectExceptionMessage('Form \'foo\' not found');
 
-        $form = new Form(
-            new YamlReader(),
-            $this->createMock(\Laminas\View\HelperPluginManager::class),
-            $this->createMock(\VuFind\Form\Handler\PluginManager::class)
+        $this->getMockTestForm(
+            'foo',
+            useFormConfigFixture: false
         );
-        $form->setFormId('foo');
     }
 
     /**
@@ -137,14 +168,12 @@ class FormTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testDefaultsWithFormSet()
+    public function testDefaultsWithFormSet(): void
     {
-        $form = new Form(
-            new YamlReader(),
-            $this->createMock(\Laminas\View\HelperPluginManager::class),
-            $this->createMock(\VuFind\Form\Handler\PluginManager::class)
+        $form = $this->getMockTestForm(
+            'FeedbackSite',
+            useFormConfigFixture: false
         );
-        $form->setFormId('FeedbackSite');
 
         $this->assertTrue($form->isEnabled());
         $this->assertTrue($form->useCaptcha());
@@ -169,6 +198,7 @@ class FormTest extends \PHPUnit\Framework\TestCase
                     'name' => 'email',
                     'group' => '__sender__',
                     'label' => 'feedback_email',
+                    'autocomplete' => 'email',
                 ],
                 [
                     'type' => 'submit',
@@ -184,10 +214,10 @@ class FormTest extends \PHPUnit\Framework\TestCase
             $form->getRecipient()
         );
 
-        $this->assertEquals('feedback_title', $form->getTitle());
+        $this->assertSame('feedback_title', $form->getTitle());
         $this->assertNull($form->getHelp());
-        $this->assertEquals('VuFind Feedback', $form->getEmailSubject([]));
-        $this->assertEquals(
+        $this->assertSame('VuFind Feedback', $form->getEmailSubject([]));
+        $this->assertSame(
             'feedback_response',
             $form->getSubmitResponse()
         );
@@ -216,6 +246,7 @@ class FormTest extends \PHPUnit\Framework\TestCase
                 'name' => 'email',
                 'group' => '__sender__',
                 'label' => 'feedback_email',
+                'autocomplete' => 'email',
             ],
         ];
         $postParams = [
@@ -234,10 +265,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals(
             $expectedFields,
             $form->mapRequestParamsToFieldValues($postParams)
-        );
-        $this->assertEquals(
-            'Laminas\InputFilter\InputFilter',
-            get_class($form->getInputFilter())
         );
 
         // Validators: Required field problems
@@ -266,14 +293,12 @@ class FormTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testSenderFieldMerging()
+    public function testSenderFieldMerging(): void
     {
-        $form = new Form(
-            new YamlReader(),
-            $this->createMock(\Laminas\View\HelperPluginManager::class),
-            $this->createMock(\VuFind\Form\Handler\PluginManager::class)
+        $form = $this->getMockTestForm(
+            'FeedbackSite',
+            useFormConfigFixture: false
         );
-        $form->setFormId('FeedbackSite');
 
         $this->assertEquals(
             [
@@ -295,6 +320,7 @@ class FormTest extends \PHPUnit\Framework\TestCase
                     'name' => 'email',
                     'group' => '__sender__',
                     'label' => 'feedback_email',
+                    'autocomplete' => 'email',
                 ],
                 [
                     'type' => 'submit',
@@ -327,6 +353,7 @@ class FormTest extends \PHPUnit\Framework\TestCase
                     'name' => 'email',
                     'group' => '__sender__',
                     'label' => 'feedback_email',
+                    'autocomplete' => 'email',
                     'settings' => [],
                 ],
                 [
@@ -351,7 +378,7 @@ class FormTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testSenderFieldMergingWithSettings()
+    public function testSenderFieldMergingWithSettings(): void
     {
         $form = $this->getMockTestForm('TestSenderFieldsWithSettings');
         $this->assertEquals(
@@ -377,6 +404,7 @@ class FormTest extends \PHPUnit\Framework\TestCase
                     'name' => 'email',
                     'group' => '__sender__',
                     'label' => 'feedback_email',
+                    'autocomplete' => 'email',
                     'settings' => [
                         'aria-label' => 'Test label',
                     ],
@@ -399,53 +427,11 @@ class FormTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock YamlReader object.
-     *
-     * @return YamlReader
-     */
-    protected function getMockTestFormYamlReader()
-    {
-        if (!isset($this->mockTestFormYamlReader)) {
-            $config = Yaml::parse($this->getFixture('configs/feedbackforms/test.yaml'));
-            $mock = $this->getMockBuilder(\VuFind\Config\YamlReader::class)
-                ->disableOriginalConstructor()
-                ->onlyMethods(['get'])
-                ->getMock();
-            $mock->expects($this->any())->method('get')
-                ->with($this->equalTo('FeedbackForms.yaml'))
-                ->will($this->returnValue($config));
-            $this->mockTestFormYamlReader = $mock;
-        }
-        return $this->mockTestFormYamlReader;
-    }
-
-    /**
-     * Get a mock Form object.
-     *
-     * @param string $formId  Form identifier
-     * @param array  $params  Parameters to pass to setFormId
-     * @param array  $prefill Prefill data to pass to setFormId
-     *
-     * @return Form
-     * @throws \Exception
-     */
-    protected function getMockTestForm($formId, $params = [], $prefill = [])
-    {
-        $form = new Form(
-            $this->getMockTestFormYamlReader(),
-            $this->createMock(\Laminas\View\HelperPluginManager::class),
-            $this->createMock(\VuFind\Form\Handler\PluginManager::class)
-        );
-        $form->setFormId($formId, $params, $prefill);
-        return $form;
-    }
-
-    /**
      * Test element options (select, radio, checkbox).
      *
      * @return void
      */
-    public function testElementOptions()
+    public function testElementOptions(): void
     {
         $form = $this->getMockTestForm('TestElementOptions');
 
@@ -464,43 +450,43 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $el = $getElement('select', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'value' => 'value-1',
                     'label' => 'label-1',
                 ],
-                'o2' => [
+                [
                     'value' => 'value-2',
                     'label' => 'label-2',
                 ],
             ],
-            $el['optionGroups']['group-1']['options']
+            $el['optionGroups'][0]['options']
         );
 
         // Select element optionGroup: options with values
         $el = $getElement('select2', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'value' => 'option-1',
                     'label' => 'option-1',
                 ],
-                'o2' => [
+                [
                     'value' => 'option-2',
                     'label' => 'option-2',
                 ],
             ],
-            $el['optionGroups']['group-1']['options']
+            $el['optionGroups'][0]['options']
         );
 
         // Select element options with labels and values
         $el = $getElement('select3', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'label' => 'label-1',
                     'value' => 'value-1',
                 ],
-                'o2' => [
+                [
                     'label' => 'label-2',
                     'value' => 'value-2',
                 ],
@@ -512,11 +498,11 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $el = $getElement('select4', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'label' => 'option-1',
                     'value' => 'option-1',
                 ],
-                'o2' => [
+                [
                     'label' => 'option-2',
                     'value' => 'option-2',
                 ],
@@ -528,11 +514,11 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $el = $getElement('radio', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'label' => 'label-1',
                     'value' => 'value-1',
                 ],
-                'o2' => [
+                [
                     'label' => 'label-2',
                     'value' => 'value-2',
                 ],
@@ -544,11 +530,11 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $el = $getElement('radio2', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'label' => 'option-1',
                     'value' => 'option-1',
                 ],
-                'o2' => [
+                [
                     'label' => 'option-2',
                     'value' => 'option-2',
                 ],
@@ -560,11 +546,11 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $el = $getElement('checkbox', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'label' => 'label-1',
                     'value' => 'value-1',
                 ],
-                'o2' => [
+                [
                     'label' => 'label-2',
                     'value' => 'value-2',
                 ],
@@ -576,11 +562,11 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $el = $getElement('checkbox2', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'label' => 'option-1',
                     'value' => 'option-1',
                 ],
-                'o2' => [
+                [
                     'label' => 'option-2',
                     'value' => 'option-2',
                 ],
@@ -594,7 +580,7 @@ class FormTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testElementOptionValueValidators()
+    public function testElementOptionValueValidators(): void
     {
         $form = $this->getMockTestForm('TestElementOptions');
 
@@ -672,7 +658,7 @@ class FormTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testCheckboxRequiredValidators()
+    public function testCheckboxRequiredValidators(): void
     {
         // Test checkbox with all options required
         $ids = [
@@ -797,21 +783,43 @@ class FormTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
+     * Test date validation.
+     *
+     * @return void
+     */
+    public function testDateValidators(): void
+    {
+        $form = $this->getMockTestForm('TestDate');
+        $form->setData(['date' => '']);
+        $this->assertFalse($form->isValid());
+        $form->setData(['date' => '2131-']);
+        $this->assertFalse($form->isValid());
+        $form->setData(['date' => '2026-01-01']);
+        $this->assertTrue($form->isValid());
+
+        $form = $this->getMockTestForm('TestDateWithLimits');
+        $form->setData(['date' => '2026-01-01']);
+        $this->assertTrue($form->isValid());
+        $form->setData(['date' => '2025-31-12']);
+        $this->assertFalse($form->isValid());
+        $form->setData(['date' => '2027-01-01']);
+        $this->assertFalse($form->isValid());
+    }
+
+    /**
      * Function to get testEmailSubjects data.
      *
-     * @return array
+     * @return \Iterator
      */
-    public static function getEmailSubjectsData(): array
+    public static function getEmailSubjectsData(): \Iterator
     {
-        return [
-            'with placeholders' => [
-                'TestSubjectEmailWithPlaceholders',
-                'Subject One Two option-1',
-            ],
-            'without placeholders' => [
-                'TestSubjectEmailWithoutPlaceholders',
-                'Subject without placeholders',
-            ],
+        yield 'with placeholders' => [
+            'TestSubjectEmailWithPlaceholders',
+            'Subject One Two option-1, option-2 select-2 radio-3',
+        ];
+        yield 'without placeholders' => [
+            'TestSubjectEmailWithoutPlaceholders',
+            'Subject without placeholders',
         ];
     }
 
@@ -822,9 +830,8 @@ class FormTest extends \PHPUnit\Framework\TestCase
      * @param string $expectedSubject String to be expected.
      *
      * @return void
-     *
-     * @dataProvider getEmailSubjectsData
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getEmailSubjectsData')]
     public function testEmailSubjects(
         string $formToTest,
         string $expectedSubject
@@ -834,53 +841,52 @@ class FormTest extends \PHPUnit\Framework\TestCase
             [
                 'text1' => 'One',
                 'text2' => 'Two',
-                'checkbox' => ['o1'],
+                'checkbox' => ['o1', 'o2'],
+                'select' => 'o2',
+                'radio' => 'o3',
             ]
         );
         $this->assertTrue($form->isValid());
-        $this->assertEquals(
+        $this->assertSame(
             $expectedSubject,
             $form->getEmailSubject($form->getData())
         );
     }
 
     /**
-     * Function to get form action route test data
+     * Function to get form action route test data.
      *
-     * @return array
+     * @return \Iterator
      */
-    public static function getFormActionRouteData(): array
+    public static function getFormActionRouteData(): \Iterator
     {
-        return [
-            'with no route set' => [
-                'TestWithNoFormActionRouteSet',
-                'feedback-form',
-            ],
-            'with route set' => [
-                'TestWithFormActionRouteSet',
-                'test-action',
-            ],
+        yield 'with no route set' => [
+            'TestWithNoFormActionRouteSet',
+            'feedback-form',
+        ];
+        yield 'with route set' => [
+            'TestWithFormActionRouteSet',
+            'test-action',
         ];
     }
 
     /**
-     * Test formActionRoute setting
+     * Test formActionRoute setting.
      *
      * @param string $id       Form id
      * @param string $expected Expected value
      *
      * @return void
-     *
-     * @dataProvider getFormActionRouteData
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getFormActionRouteData')]
     public function testFormActionRoute(string $id, string $expected): void
     {
         $form = $this->getMockTestForm($id);
-        $this->assertEquals($expected, $form->getFormActionRoute());
+        $this->assertSame($expected, $form->getFormActionRoute());
     }
 
     /**
-     * Test prefilling values for inputs from form configuration
+     * Test prefilling values for inputs from form configuration.
      *
      * @return void
      */
@@ -895,20 +901,21 @@ class FormTest extends \PHPUnit\Framework\TestCase
                 'phone' => '123456789', //Should not be prefilled
             ]
         );
-        $this->assertEquals(
+        $this->assertSame(
             [
                 [
-                    'type' => 'text',
                     'name' => 'name',
-                    'group' => '__sender__',
+                    'type' => 'text',
                     'label' => 'Sender Name',
+                    'group' => '__sender__',
                     'settings' => [],
                 ],
                 [
-                    'type' => 'email',
                     'name' => 'email',
-                    'group' => '__sender__',
+                    'type' => 'email',
                     'label' => 'feedback_email',
+                    'group' => '__sender__',
+                    'autocomplete' => 'email',
                     'settings' => [],
                 ],
                 [
@@ -945,7 +952,7 @@ class FormTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test protecting fields from being prefilled
+     * Test protecting fields from being prefilled.
      *
      * @return void
      */
@@ -959,20 +966,21 @@ class FormTest extends \PHPUnit\Framework\TestCase
                 'submit'    => 'Bad submit value',
             ]
         );
-        $this->assertEquals(
+        $this->assertSame(
             [
                 [
-                    'type' => 'text',
                     'name' => 'name',
-                    'group' => '__sender__',
+                    'type' => 'text',
                     'label' => 'Sender Name',
+                    'group' => '__sender__',
                     'settings' => [],
                 ],
                 [
-                    'type' => 'email',
                     'name' => 'email',
-                    'group' => '__sender__',
+                    'type' => 'email',
                     'label' => 'feedback_email',
+                    'group' => '__sender__',
+                    'autocomplete' => 'email',
                     'settings' => [],
                 ],
                 [
@@ -986,8 +994,8 @@ class FormTest extends \PHPUnit\Framework\TestCase
                 [
                     'type' => 'hidden',
                     'name' => 'useragent',
-                    'label' => 'User Agent',
                     'settings' => ['value' => 'VuFind Browser 1.0'],
+                    'label' => 'User Agent',
                 ],
                 [
                     'type' => 'submit',

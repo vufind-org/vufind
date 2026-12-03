@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -29,6 +29,7 @@
 
 namespace VuFind\Search\Factory;
 
+use Closure;
 use VuFind\Search\Base\Params;
 use VuFind\Search\UrlQueryHelper;
 
@@ -48,7 +49,7 @@ class UrlQueryHelperFactory
      *
      * @var string
      */
-    protected $helperClass = UrlQueryHelper::class;
+    protected string $helperClass = UrlQueryHelper::class;
 
     /**
      * Extract default settings from the search parameters.
@@ -57,15 +58,15 @@ class UrlQueryHelperFactory
      *
      * @return array
      */
-    protected function getDefaults(Params $params)
+    protected function getDefaults(Params $params): array
     {
         $options = $params->getOptions();
         return [
-            'handler' => $options->getDefaultHandler(),
-            'limit' => $options->getDefaultLimit(),
-            'selectedShards' => $options->getDefaultSelectedShards(),
-            'sort' => $params->getDefaultSort(),
-            'view' => $options->getDefaultView(),
+            'handler' => fn () => $options->getDefaultHandler(),
+            'limit' => fn () => $options->getDefaultLimit(),
+            'selectedShards' => fn () => $options->getDefaultSelectedShards(),
+            'sort' => fn () => $params->getDefaultSort(),
+            'view' => fn () => $options->getDefaultView(),
         ];
     }
 
@@ -77,7 +78,7 @@ class UrlQueryHelperFactory
      *
      * @return array
      */
-    protected function addDefaultsToConfig(Params $params, array $config)
+    protected function addDefaultsToConfig(Params $params, array $config): array
     {
         // Load defaults unless they have been overridden in existing config
         // array.
@@ -106,22 +107,22 @@ class UrlQueryHelperFactory
      *
      * @return array
      */
-    protected function getUrlParams(Params $params, array $config)
+    protected function getUrlParams(Params $params, array $config): array
     {
         $urlParams = [];
         $sort = $params->getSort();
-        if (null !== $sort && $sort != $config['defaults']['sort']) {
+        if (null !== $sort && $sort != $this->extractCallableValue($config['defaults']['sort'])) {
             $urlParams['sort'] = $sort;
         }
-        $limit = $params->getLimit();
-        if (null !== $limit && $limit != $config['defaults']['limit']) {
+        $limit = $params->getActiveLimitSetting();
+        if (null !== $limit && $limit != $this->extractCallableValue($config['defaults']['limit'])) {
             $urlParams['limit'] = $limit;
         }
         $view = $params->getView();
-        if (null !== $view && $view != $config['defaults']['view']) {
+        if ($view && $view != $this->extractCallableValue($config['defaults']['view'])) {
             $urlParams['view'] = $view;
         }
-        if ($params->getPage() != 1) {
+        if ($params->getPage() !== 1) {
             $urlParams['page'] = $params->getPage();
         }
         if ($filters = $params->getFiltersAsQueryParams()) {
@@ -133,9 +134,9 @@ class UrlQueryHelperFactory
         $shards = $params->getSelectedShards();
         if (!empty($shards)) {
             sort($shards);
-            $defaultShards = $config['defaults']['selectedShards'];
+            $defaultShards = $this->extractCallableValue($config['defaults']['selectedShards']);
             sort($defaultShards);
-            if (implode(':::', $shards) != implode(':::', $defaultShards)) {
+            if (implode(':::', $shards) !== implode(':::', $defaultShards)) {
                 $urlParams['shard'] = $shards;
             }
         }
@@ -146,14 +147,14 @@ class UrlQueryHelperFactory
     }
 
     /**
-     * Construct the UrlQueryHelper
+     * Construct the UrlQueryHelper.
      *
      * @param Params $params VuFind search parameters
      * @param array  $config Config options
      *
      * @return UrlQueryHelper
      */
-    public function fromParams(Params $params, array $config = [])
+    public function fromParams(Params $params, array $config = []): UrlQueryHelper
     {
         $finalConfig = $this->addDefaultsToConfig($params, $config);
         return new $this->helperClass(
@@ -161,5 +162,17 @@ class UrlQueryHelperFactory
             $params->getQuery(),
             $finalConfig
         );
+    }
+
+    /**
+     * If value is closure, call it and otherwise just return it.
+     *
+     * @param mixed $value Value
+     *
+     * @return mixed
+     */
+    protected function extractCallableValue(mixed $value): mixed
+    {
+        return $value instanceof Closure ? $value() : $value;
     }
 }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VuFind Logger Extended Interface
+ * VuFind Logger Extended Interface.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Error_Logging
@@ -30,7 +30,7 @@
 namespace VuFind\Log;
 
 /**
- * VuFind Logger Extended Interface
+ * VuFind Logger Extended Interface.
  *
  * @category VuFind
  * @package  Error_Logging
@@ -43,10 +43,11 @@ interface ExtendedLoggerInterface
     /**
      * Log an exception triggered by the framework for administrative purposes.
      *
-     * @param \Exception                 $error  Exception to log
-     * @param \Laminas\Stdlib\Parameters $server Server metadata
+     * @param \Throwable $error  Exception to log
+     * @param array      $server Server metadata
+     * @param ?string    $level  Optional log level
      *
      * @return void
      */
-    public function logException($error, $server);
+    public function logException(\Throwable $error, array $server = [], ?string $level = null): void;
 }

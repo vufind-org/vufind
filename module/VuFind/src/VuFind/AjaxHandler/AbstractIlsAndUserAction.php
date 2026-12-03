@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  AJAX
@@ -29,10 +29,12 @@
 
 namespace VuFind\AjaxHandler;
 
+use VuFind\Application\CurrentContext;
 use VuFind\Auth\ILSAuthenticator;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\ILS\Connection;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Session\Settings as SessionSettings;
 
 /**
@@ -49,19 +51,21 @@ abstract class AbstractIlsAndUserAction extends AbstractBase implements Translat
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param SessionSettings      $ss               Session settings
      * @param Connection           $ils              ILS connection
      * @param ILSAuthenticator     $ilsAuthenticator ILS authenticator
      * @param ?UserEntityInterface $user             Logged in user (or null)
      */
+    #[Autowire]
     public function __construct(
         SessionSettings $ss,
         protected Connection $ils,
         protected ILSAuthenticator $ilsAuthenticator,
-        protected ?UserEntityInterface $user
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        protected ?UserEntityInterface $user,
     ) {
-        $this->sessionSettings = $ss;
+        parent::__construct($ss);
     }
 }

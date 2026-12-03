@@ -2,7 +2,7 @@
 
 /**
  * VuFind Action Feature Trait - Bulk action helper methods
- * Depends on access to the config loader and export support class.
+ * Depends on access to the config manager and export support class.
  *
  * PHP version 8
  *
@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Feature
@@ -32,7 +32,7 @@
 namespace VuFind\Feature;
 
 /**
- * VuFind Action Feature Trait - Bulk action helper methods
+ * VuFind Action Feature Trait - Bulk action helper methods.
  *
  * @category VuFind
  * @package  Feature
@@ -44,28 +44,28 @@ namespace VuFind\Feature;
 trait BulkActionTrait
 {
     /**
-     * Config
+     * Config.
      *
-     * @var \VuFind\Config\Config
+     * @var array
      */
     protected $bulkActionConfig;
 
     /**
-     * Export Config
+     * Export Config.
      *
-     * @var \VuFind\Config\Config
+     * @var array
      */
     protected $bulkActionExportConfig;
 
     /**
      * Get Config.
      *
-     * @return \VuFind\Config\Config
+     * @return array
      */
     protected function getBulkActionConfig()
     {
         if ($this->bulkActionConfig === null) {
-            $this->bulkActionConfig = $this->configLoader->get('config');
+            $this->bulkActionConfig = $this->configManager->getConfigArray('config');
         }
         return $this->bulkActionConfig;
     }
@@ -73,12 +73,12 @@ trait BulkActionTrait
     /**
      * Get Export Config.
      *
-     * @return \VuFind\Config\Config
+     * @return array
      */
     protected function getBulkActionExportConfig()
     {
         if ($this->bulkActionExportConfig === null) {
-            $this->bulkActionExportConfig = $this->configLoader->get('export');
+            $this->bulkActionExportConfig = $this->configManager->getConfigArray('export');
         }
         return $this->bulkActionExportConfig;
     }
@@ -96,9 +96,9 @@ trait BulkActionTrait
             $formats = $this->export->getActiveFormats('bulk');
             return max(array_map([$this, 'getExportActionLimit'], $formats));
         }
-        $bulkActionConfig = $this->getBulkActionConfig()?->BulkActions;
-        return $bulkActionConfig?->limits?->$action
-            ?? $bulkActionConfig?->limits?->default
+        $bulkActionConfig = $this->getBulkActionConfig()['BulkActions'] ?? [];
+        return $bulkActionConfig['limits'][$action]
+            ?? $bulkActionConfig['limits']['default']
             ?? 100;
     }
 
@@ -111,10 +111,10 @@ trait BulkActionTrait
      */
     public function getExportActionLimit($format)
     {
-        $bulkActionConfig = $this->getBulkActionConfig()?->BulkActions;
-        return $this->getBulkActionExportConfig()?->$format?->limit
-            ?? $bulkActionConfig?->limits?->export
-            ?? $bulkActionConfig?->limits?->default
+        $bulkActionConfig = $this->getBulkActionConfig()['BulkActions'] ?? [];
+        return $this->getBulkActionExportConfig()[$format]['limit']
+            ?? $bulkActionConfig['limits']['export']
+            ?? $bulkActionConfig['limits']['default']
             ?? 100;
     }
 }

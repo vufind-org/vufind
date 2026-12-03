@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class ComponentTest
+ * Class ComponentTest.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,11 +29,12 @@
 
 namespace VuFindTest\View\Helper\Root;
 
-use Laminas\View\Renderer\PhpRenderer;
+use VuFind\View\GlobalsContainer;
 use VuFind\View\Helper\Root\Component;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
- * Component Test Class
+ * Component Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -50,18 +51,16 @@ class ComponentTest extends \PHPUnit\Framework\TestCase
      */
     protected function getHelper()
     {
-        $helper = new Component();
+        $renderer = $this->createMock(TemplateRendererInterface::class);
+        $renderer->method('renderTemplateAsString')->willReturnArgument(1);
 
-        $view = $this->getMockBuilder(PhpRenderer::class)->getMock();
-        $helper->setView($view);
-
-        $helper->getView()->method('render')->will($this->returnArgument(0));
+        $helper = new Component($renderer, $this->createMock(GlobalsContainer::class));
 
         return $helper;
     }
 
     /**
-     * Test basic Component conversion
+     * Test basic Component conversion.
      *
      * @return void
      */

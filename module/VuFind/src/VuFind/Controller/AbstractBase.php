@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Controller
@@ -30,21 +30,33 @@
 
 namespace VuFind\Controller;
 
+use Laminas\Http\Response;
 use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Mvc\MvcEvent;
-use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
+use Laminas\Router\RouteMatch;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use Laminas\Uri\Http;
 use Laminas\View\Model\ViewModel;
+use VuFind\Action\ActionDispatchListener;
+use VuFind\Auth\UserSessionPersistenceInterface;
+use VuFind\Captcha\Service\CaptchaService;
 use VuFind\Config\Feature\EmailSettingsTrait;
 use VuFind\Controller\Feature\AccessPermissionInterface;
+use VuFind\Controller\Feature\RequestHelperTrait;
 use VuFind\Db\Entity\UserEntityInterface;
+use VuFind\Db\Service\AuditEventServiceInterface;
+use VuFind\Db\Service\PluginManager as DatabaseServiceManager;
+use VuFind\Db\Type\AuditEventSubtype;
+use VuFind\Db\Type\AuditEventType;
 use VuFind\Exception\Auth as AuthException;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\Http\PhpEnvironment\Request as HttpRequest;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\I18n\Translator\TranslatorAwareTrait;
 use VuFind\Service\GetServiceTrait;
+use VuFind\Session\Helper\FollowupHelper;
+use VuFind\View\FlashMessenger\FlashMessengerInterface;
+use VuFind\View\GlobalsContainer;
 
 use function intval;
 use function is_object;
@@ -59,28 +71,18 @@ use function is_object;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:controllers Wiki
  *
- * @method Plugin\Captcha captcha() Captcha plugin
- * @method Plugin\DbUpgrade dbUpgrade() DbUpgrade plugin
- * @method FlashMessenger flashMessenger() FlashMessenger plugin
- * @method Plugin\Followup followup() Followup plugin
  * @method Plugin\Holds holds() Holds plugin
  * @method Plugin\ILLRequests ILLRequests() ILLRequests plugin
- * @method Plugin\IlsRecords ilsRecords() IlsRecords plugin
- * @method Plugin\NewItems newItems() NewItems plugin
  * @method Plugin\Permission permission() Permission plugin
- * @method Plugin\Renewals renewals() Renewals plugin
- * @method Plugin\Reserves reserves() Reserves plugin
- * @method Plugin\ResultScroller resultScroller() ResultScroller plugin
  * @method Plugin\StorageRetrievalRequests storageRetrievalRequests()
  * StorageRetrievalRequests plugin
- *
- * @SuppressWarnings(PHPMD.NumberOfChildren)
  */
 class AbstractBase extends AbstractActionController implements AccessPermissionInterface, TranslatorAwareInterface
 {
     use EmailSettingsTrait;
     use GetServiceTrait;
     use TranslatorAwareTrait;
+    use RequestHelperTrait;
 
     /**
      * Permission that must be granted to access this module (false for no
@@ -94,7 +96,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     /**
      * Behavior when access is denied (used unless overridden through
      * permissionBehavior.ini). Valid values are 'promptLogin' and 'exception'.
-     * Leave at null to use the defaultDeniedControllerBehavior set in
+     * Leave at null to use the defaultDeniedActionBehavior set in
      * permissionBehavior.ini (normally 'promptLogin' unless changed).
      *
      * @var string
@@ -102,7 +104,14 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     protected $accessDeniedBehavior = null;
 
     /**
-     * Constructor
+     * Audit event service.
+     *
+     * @var ?AuditEventServiceInterface
+     */
+    protected ?AuditEventServiceInterface $auditEventService = null;
+
+    /**
+     * Constructor.
      *
      * @param ServiceLocatorInterface $sm Service locator
      */
@@ -128,6 +137,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
                 ->check($this->accessPermission, $this->accessDeniedBehavior);
             if (is_object($response)) {
                 $e->setResponse($response);
+                $e->stopPropagation(true);
             }
         }
     }
@@ -157,7 +167,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     }
 
     /**
-     * Get request object
+     * Get request object.
      *
      * @return HttpRequest
      */
@@ -171,7 +181,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     }
 
     /**
-     * Register the default events for this controller
+     * Register the default events for this controller.
      *
      * @return void
      */
@@ -207,9 +217,10 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
         $query = $lightboxParentUrl->getQueryAsArray();
         unset($query['lightboxChild']);
         $lightboxParentUrl->setQuery($query);
-        $this->layout()->lightboxParent = $lightboxParentUrl->toString();
+        $globals = $this->getService(GlobalsContainer::class);
+        $globals['lightboxParent'] = $lightboxParentUrl->toString();
         if ($lightboxChild = $this->getRequest()->getQuery('lightboxChild')) {
-            $this->layout()->lightboxChild = $lightboxChild;
+            $globals['lightboxChild'] = $lightboxChild;
         }
         return new ViewModel($params);
     }
@@ -228,13 +239,10 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
         $view = $this->createViewModel($params);
 
         // Load configuration and current user for convenience:
-        $config = $this->getConfig();
-        $view->disableFrom
-            = (isset($config->Mail->disable_from) && $config->Mail->disable_from);
-        $view->editableSubject = isset($config->Mail->user_editable_subjects)
-            && $config->Mail->user_editable_subjects;
-        $view->maxRecipients = isset($config->Mail->maximum_recipients)
-            ? intval($config->Mail->maximum_recipients) : 1;
+        $config = $this->getConfigArray();
+        $view->disableFrom = (bool)($config['Mail']['disable_from'] ?? false);
+        $view->editableSubject = (bool)($config['Mail']['user_editable_subjects'] ?? false);
+        $view->maxRecipients = intval($config['Mail']['maximum_recipients'] ?? 1);
         $user = $this->getUser();
 
         // Send parameters back to view so form can be re-populated:
@@ -250,15 +258,15 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
         }
 
         // Set default values if applicable:
-        if (empty($view->to) && $user && ($config->Mail->user_email_in_to ?? false)) {
+        if (empty($view->to) && $user && ($config['Mail']['user_email_in_to'] ?? false)) {
             $view->to = $user->getEmail();
         }
         if (empty($view->from)) {
-            if ($user && ($config->Mail->user_email_in_from ?? false)) {
+            if ($user && ($config['Mail']['user_email_in_from'] ?? false)) {
                 $view->userEmailInFrom = true;
                 $view->from = $user->getEmail();
-            } elseif ($config->Mail->default_from ?? false) {
-                $view->from = $config->Mail->default_from;
+            } elseif ($config['Mail']['default_from'] ?? false) {
+                $view->from = $config['Mail']['default_from'];
             }
         }
         if (empty($view->subject)) {
@@ -289,15 +297,13 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     }
 
     /**
-     * Get the authorization service (note that we're doing this on-demand
-     * rather than through injection with the AuthorizationServiceAwareInterface
-     * to minimize expensive initialization when authorization is not needed.
+     * Get the authorization service.
      *
-     * @return \LmcRbacMvc\Service\AuthorizationService
+     * @return \VuFind\Service\AuthorizationServiceInterface
      */
     protected function getAuthorizationService()
     {
-        return $this->getService(\LmcRbacMvc\Service\AuthorizationService::class);
+        return $this->getService(\VuFind\Service\AuthorizationService::class);
     }
 
     /**
@@ -321,7 +327,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     }
 
     /**
-     * Get the view renderer
+     * Get the view renderer.
      *
      * @return \Laminas\View\Renderer\RendererInterface
      */
@@ -350,33 +356,34 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
         $extras['lightboxParent'] = $this->getRequest()->getQuery('lightboxParent');
 
         // Store the current URL as a login followup action
-        $this->followup()->store($extras);
+        $this->getService(FollowupHelper::class)->store($extras);
         if (!empty($msg)) {
-            $this->flashMessenger()->addMessage($msg, 'error');
+            $this->getFlashMessenger()->addErrorMessage($msg);
         }
 
         // Set a flag indicating that we are forcing login:
         $this->getRequest()->getPost()->set('forcingLogin', true);
 
         if ($forward) {
-            return $this->forwardTo('MyResearch', 'Login');
+            return $this->forwardTo('Account', 'Login');
         }
-        return $this->redirect()->toRoute('myresearch-home');
+        return $this->redirect()->toRoute('account-home');
     }
 
     /**
-     * Does the user have catalog credentials available?  Returns associative array
-     * of patron data if so, otherwise forwards to appropriate login prompt and
-     * returns false. If there is an ILS exception, a flash message is added and
-     * a newly created ViewModel is returned.
+     * Does the user have catalog credentials available? Returns associative array of patron data if so, or a response
+     * if redirect is needed. Otherwise returns null (only when forwardToCatalogLogin is false).
+     * If there is an ILS exception, a flash message is added.
      *
-     * @return bool|array|ViewModel
+     * @param bool $forwardToCatalogLogin Forward to catalog login if not logged in?
+     *
+     * @return null|array|Response
      */
-    protected function catalogLogin()
+    protected function catalogLogin(bool $forwardToCatalogLogin = true): null|array|Response
     {
         // First make sure user is logged in to VuFind:
         $account = $this->getAuthManager();
-        if (!$account->getIdentity()) {
+        if (!($user = $account->getUserObject())) {
             return $this->forceLogin();
         }
 
@@ -384,14 +391,15 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
         $ilsAuth = $this->getILSAuthenticator();
         $patron = null;
         if (
-            ($username = $this->params()->fromPost('cat_username', false))
-            && ($password = $this->params()->fromPost('cat_password', false))
+            ($username = $this->params()->fromPost('cat_username'))
+            && ($password = $this->params()->fromPost('cat_password'))
         ) {
             // If somebody is POSTing credentials but that logic is disabled, we
             // should throw an exception!
             if (!$account->allowsUserIlsLogin()) {
                 throw new \Exception('Unexpected ILS credential submission.');
             }
+            $rawUsername = $username;
             // Check for multiple ILS target selection
             $target = $this->params()->fromPost('target', false);
             if ($target) {
@@ -399,24 +407,39 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
             }
             try {
                 if ('email' === $this->getILSLoginMethod($target)) {
-                    $routeMatch = $this->getEvent()->getRouteMatch();
-                    $routeName = $routeMatch ? $routeMatch->getMatchedRouteName()
-                        : 'myresearch-profile';
-                    $routeParams = $routeMatch ? $routeMatch->getParams() : [];
-                    $ilsAuth->sendEmailLoginLink($username, $routeName, $routeParams, ['catalogLogin' => 'true']);
-                    $this->flashMessenger()
-                        ->addSuccessMessage('email_login_link_sent');
+                    // Use raw (non-prefixed) username as email to display so that we don't accidentally reveal if a
+                    // patron was found:
+                    $authData = [
+                        'email' => $rawUsername,
+                        'authId' => null,
+                    ];
+                    // Since we're using the email login method, no password is required here.
+                    if ($patron = $this->getILS()->patronLogin($username, '')) {
+                        $data = compact('username', 'patron');
+                        $emailAuthenticator = $this->getService(\VuFind\Auth\EmailAuthenticator::class);
+                        $authData['authId'] = $emailAuthenticator->sendAuthenticationCode($patron['email'], $data);
+                        $this->getAuditEventService()->addEvent(
+                            AuditEventType::User,
+                            AuditEventSubtype::SendCardAuthEmail,
+                            $user,
+                            data: $data
+                        );
+                    }
+                    // Don't reveal the result
+                    $this->getDbService(UserSessionPersistenceInterface::class)
+                        ->setLibraryCardAuthenticationData($authData);
+                    $this->setFollowupUrlToReferer();
+                    return $this->redirect()->toRoute('account-verifyotp');
                 } else {
-                    $patron = $ilsAuth->newCatalogLogin($username, $password);
+                    $patron = $ilsAuth->newCatalogLogin($username, $password, $user);
 
                     // If login failed, store a warning message:
                     if (!$patron) {
-                        $this->flashMessenger()
-                            ->addErrorMessage('Invalid Patron Login');
+                        $this->getFlashMessenger()->addErrorMessage('Invalid Patron Login');
                     }
                 }
             } catch (ILSException $e) {
-                $this->flashMessenger()->addErrorMessage('ils_connection_failed');
+                $this->getFlashMessenger()->addErrorMessage('ils_connection_failed');
             }
         } elseif (
             'ILS' === $this->params()->fromQuery('auth_method', false)
@@ -425,25 +448,24 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
             try {
                 $patron = $ilsAuth->processEmailLoginHash($hash);
             } catch (AuthException $e) {
-                $this->flashMessenger()->addErrorMessage($e->getMessage());
+                $this->getFlashMessenger()->addErrorMessage($e->getMessage());
             }
         } else {
             try {
                 // If no credentials were provided, try the stored values:
                 $patron = $ilsAuth->storedCatalogLogin();
             } catch (ILSException $e) {
-                $this->flashMessenger()->addErrorMessage('ils_connection_failed');
-                return $this->createViewModel();
+                $this->getFlashMessenger()->addErrorMessage('ils_connection_failed');
             }
         }
 
         // If catalog login failed, send the user to the right page:
-        if (!$patron) {
-            return $this->forwardTo('MyResearch', 'CatalogLogin');
+        if (!$patron && $forwardToCatalogLogin) {
+            return $this->forwardTo('Account', 'CatalogLogin');
         }
 
-        // Send value (either false or patron array) back to caller:
-        return $patron;
+        // Send either null or patron array back to caller:
+        return $patron ?: null;
     }
 
     /**
@@ -452,10 +474,24 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
      * @param string $id Configuration identifier (default = main VuFind config)
      *
      * @return \VuFind\Config\Config
+     *
+     * @deprecated Use AbstractBase::getConfigArray
      */
     public function getConfig($id = 'config')
     {
-        return $this->getService(\VuFind\Config\PluginManager::class)->get($id);
+        return $this->getService(\VuFind\Config\ConfigManagerInterface::class)->getConfigObject($id);
+    }
+
+    /**
+     * Get a VuFind configuration as an associative array.
+     *
+     * @param string $id Configuration identifier (default = config)
+     *
+     * @return array
+     */
+    public function getConfigArray(string $id = 'config'): array
+    {
+        return $this->getService(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray($id);
     }
 
     /**
@@ -469,7 +505,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     }
 
     /**
-     * Get the record loader
+     * Get the record loader.
      *
      * @return \VuFind\Record\Loader
      */
@@ -479,7 +515,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     }
 
     /**
-     * Get the record cache
+     * Get the record cache.
      *
      * @return \VuFind\Record\Cache
      */
@@ -496,18 +532,6 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     public function getRecordRouter()
     {
         return $this->getService(\VuFind\Record\Router::class);
-    }
-
-    /**
-     * Get a database table object.
-     *
-     * @param string $table Name of table to retrieve
-     *
-     * @return \VuFind\Db\Table\Gateway
-     */
-    public function getTable($table)
-    {
-        return $this->getService(\VuFind\Db\Table\PluginManager::class)->get($table);
     }
 
     /**
@@ -552,6 +576,22 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
      */
     public function forwardTo($controller, $action, $params = [])
     {
+        // Check for action first before forwarding to a controller:
+        $event = clone $this->getEvent();
+        $routeMatch = new RouteMatch($params);
+        $routeMatch->setParam('controller', $controller);
+        $routeMatch->setParam('action', $action);
+        // Keep original matched route:
+        $routeMatch->setMatchedRouteName($event->getRouteMatch()->getMatchedRouteName());
+        $event->setRouteMatch($routeMatch);
+
+        $actionDispatchListener = $this->getService(ActionDispatchListener::class);
+        if ($result = $actionDispatchListener->onDispatch($event)) {
+            return $result;
+        }
+
+        // No action found, forward to controller:
+
         // Inject action into the RouteMatch parameters
         $params['action'] = $action;
 
@@ -561,7 +601,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
 
     /**
      * Check to see if a form was submitted from its post value
-     * Also validate the Captcha, if it's activated
+     * Also validate the Captcha, if it's activated.
      *
      * @param string|string[]|null $submitElements Name of the post field(s) to check
      * to indicate a form submission (or null for default)
@@ -585,7 +625,27 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
         }
         // Fail if all expected submission elements were missing from the POST or
         // if the form was submitted but expected CAPTCHA does not validate.
-        return $buttonFound && (!$useCaptcha || $this->captcha()->verify());
+        return $buttonFound && (!$useCaptcha || $this->verifyCaptcha());
+    }
+
+    /**
+     * Get the captcha service.
+     *
+     * @return CaptchaService
+     */
+    protected function getCaptcha(): CaptchaService
+    {
+        return $this->getService(CaptchaService::class);
+    }
+
+    /**
+     * Verify submitted captcha.
+     *
+     * @return bool
+     */
+    protected function verifyCaptcha(): bool
+    {
+        return $this->getCaptcha()->verify($this->params()->fromPost(), $this->params()->fromQuery());
     }
 
     /**
@@ -635,7 +695,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     }
 
     /**
-     * Get the search memory
+     * Get the search memory.
      *
      * @return \VuFind\Search\Memory
      */
@@ -653,6 +713,17 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     {
         $check = $this->getService(\VuFind\Config\AccountCapabilities::class);
         return $check->getCommentSetting() !== 'disabled';
+    }
+
+    /**
+     * Are ratings enabled?
+     *
+     * @return bool
+     */
+    protected function ratingsEnabled(): bool
+    {
+        $check = $this->getService(\VuFind\Config\AccountCapabilities::class);
+        return $check->getRatingSetting() !== 'disabled';
     }
 
     /**
@@ -703,21 +774,20 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
         if (empty($referer) || !$this->isLocalUrl($referer)) {
             return;
         }
-        // If the referer is the MyResearch/Home action, it probably means
+        // If the referer is the Account/Home action, it probably means
         // that the user is repeatedly mistyping their password. We should
         // ignore this and instead rely on any previously stored referer.
         $refererNorm = $this->normalizeUrlForComparison($referer);
-        $myResearchHomeUrl = $this->getServerUrl('myresearch-home');
-        $mrhuNorm = $this->normalizeUrlForComparison($myResearchHomeUrl);
+        $accountHomeUrl = $this->getServerUrl('account-home');
+        $mrhuNorm = $this->normalizeUrlForComparison($accountHomeUrl);
         if ($mrhuNorm === $refererNorm) {
             return;
         }
 
-        // If the referer is the MyResearch/UserLogin action, it probably means
+        // If the referer is the Account/UserLogin action, it probably means
         // that the user is repeatedly mistyping their password. We should
         // ignore this and instead rely on any previously stored referer.
-        $myUserLogin = $this->getServerUrl('myresearch-userlogin');
-        $mulNorm = $this->normalizeUrlForComparison($myUserLogin);
+        $mulNorm = $this->normalizeUrlForComparison($this->getServerUrl('account-userlogin'));
         if (str_starts_with($refererNorm, $mulNorm)) {
             return;
         }
@@ -728,10 +798,11 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
         }
 
         // Clear previously stored lightboxParent.
-        $this->followup()->clear('lightboxParent');
+        $followupHelper = $this->getService(FollowupHelper::class);
+        $followupHelper->clear('lightboxParent');
 
         // If we got this far, we want to store the referer:
-        $this->followup()->store($extras, $referer);
+        $followupHelper->store($extras, $referer);
     }
 
     /**
@@ -749,13 +820,13 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     }
 
     /**
-     * Checks if a followup url is set
+     * Checks if a followup url is set.
      *
      * @return bool
      */
     protected function hasFollowupUrl()
     {
-        return null !== $this->followup()->retrieve('url');
+        return null !== $this->getService(FollowupHelper::class)->retrieve('url');
     }
 
     /**
@@ -769,8 +840,8 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
      */
     protected function getAndClearFollowupUrl($checkRedirect = false)
     {
-        if ($url = $this->followup()->retrieveAndClear('url')) {
-            $lightboxParent = $this->followup()->retrieveAndClear('lightboxParent');
+        if ($url = $this->getService(FollowupHelper::class)->retrieveAndClear('url')) {
+            $lightboxParent = $this->getService(FollowupHelper::class)->retrieveAndClear('lightboxParent');
             // If a user clicks on the "Your Account" link, we want to be sure
             // they get to their account rather than being redirected to an old
             // followup URL. We'll use a redirect=0 GET flag to indicate this:
@@ -789,15 +860,16 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     }
 
     /**
-     * Sometimes we need to unset the followup to trigger default behaviors
+     * Sometimes we need to unset the followup to trigger default behaviors.
      *
      * @return void
      */
     protected function clearFollowupUrl()
     {
-        $this->followup()->clear('isReferrer');
-        $this->followup()->clear('lightboxParent');
-        $this->followup()->clear('url');
+        $followupHelper = $this->getService(FollowupHelper::class);
+        $followupHelper->clear('isReferrer');
+        $followupHelper->clear('lightboxParent');
+        $followupHelper->clear('url');
     }
 
     /**
@@ -826,7 +898,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     }
 
     /**
-     * What login method does the ILS use (password, email, vufind)
+     * What login method does the ILS use (password, email, vufind).
      *
      * @param string $target Login target (MultiILS only)
      *
@@ -842,7 +914,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     }
 
     /**
-     * Get settings required for displaying the catalog login form
+     * Get settings required for displaying the catalog login form.
      *
      * @return array
      */
@@ -897,5 +969,29 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
     {
         $baseUrlNorm = $this->normalizeUrlForComparison($this->getServerUrl('home'));
         return str_starts_with($this->normalizeUrlForComparison($url), $baseUrlNorm);
+    }
+
+    /**
+     * Get audit event service.
+     *
+     * @return AuditEventServiceInterface
+     */
+    protected function getAuditEventService(): AuditEventServiceInterface
+    {
+        if (null === $this->auditEventService) {
+            $dbServiceManager = $this->serviceLocator->get(DatabaseServiceManager::class);
+            $this->auditEventService = $dbServiceManager->get(AuditEventServiceInterface::class);
+        }
+        return $this->auditEventService;
+    }
+
+    /**
+     * Get flash messenger.
+     *
+     * @return FlashMessengerInterface
+     */
+    public function getFlashMessenger(): FlashMessengerInterface
+    {
+        return $this->serviceLocator->get(FlashMessengerInterface::class);
     }
 }

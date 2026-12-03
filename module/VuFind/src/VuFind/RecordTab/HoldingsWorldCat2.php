@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Holdings (WorldCat2) tab
+ * Holdings (WorldCat2) tab.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  RecordTabs
@@ -29,12 +29,13 @@
 
 namespace VuFind\RecordTab;
 
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Backend\WorldCat2\Command\GetHoldingsCommand;
 use VuFindSearch\ParamBag;
 use VuFindSearch\Service;
 
 /**
- * Holdings (WorldCat2) tab
+ * Holdings (WorldCat2) tab.
  *
  * @category VuFind
  * @package  RecordTabs
@@ -45,13 +46,16 @@ use VuFindSearch\Service;
 class HoldingsWorldCat2 extends AbstractBase
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param Service $searchService Search service
      * @param array   $defaults      Default parameters to include in API requests
      */
-    public function __construct(protected Service $searchService, protected array $defaults = [])
-    {
+    public function __construct(
+        protected Service $searchService,
+        #[Autowire(config: 'WorldCat2', path: 'Holdings', default: [])]
+        protected array $defaults = []
+    ) {
     }
 
     /**

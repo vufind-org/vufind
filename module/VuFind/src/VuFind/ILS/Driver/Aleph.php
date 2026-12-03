@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Aleph ILS driver
+ * Aleph ILS driver.
  *
  * PHP version 8
  *
@@ -10,8 +10,7 @@
  * last update: 7.11.2007
  * tested with X-Server Aleph 18.1.
  *
- * TODO: login, course information, getNewItems, duedate in holdings,
- * https connection to x-server, ...
+ * TODO: login, course information, https connection to x-server, ...
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -23,8 +22,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  ILS_Drivers
@@ -39,9 +38,10 @@
 
 namespace VuFind\ILS\Driver;
 
-use Laminas\Mvc\I18n\Translator;
+use Laminas\I18n\Translator\Translator;
 use VuFind\Date\DateException;
 use VuFind\Exception\ILS as ILSException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function array_key_exists;
 use function count;
@@ -50,7 +50,7 @@ use function is_callable;
 use function strlen;
 
 /**
- * Aleph ILS driver
+ * Aleph ILS driver.
  *
  * @category VuFind
  * @package  ILS_Drivers
@@ -63,7 +63,7 @@ use function strlen;
  * @link     https://vufind.org/wiki/development:plugins:ils_drivers Wiki
  */
 class Aleph extends AbstractBase implements
-    \Laminas\Log\LoggerAwareInterface,
+    \Psr\Log\LoggerAwareInterface,
     \VuFindHttp\HttpServiceAwareInterface
 {
     use \VuFind\Log\LoggerAwareTrait;
@@ -72,56 +72,56 @@ class Aleph extends AbstractBase implements
     public const RECORD_ID_BASE_SEPARATOR = '-';
 
     /**
-     * Translator object
+     * Translator object.
      *
      * @var Aleph\Translator
      */
     protected $alephTranslator = false;
 
     /**
-     * The base URL, where the REST DLF API is running
+     * The base URL, where the REST DLF API is running.
      *
      * @var string
      */
     protected $dlfbaseurl = null;
 
     /**
-     * Aleph server
+     * Aleph server.
      *
      * @var string
      */
     protected $host;
 
     /**
-     * Bibliographic bases
+     * Bibliographic bases.
      *
      * @var array
      */
     protected $bib;
 
     /**
-     * User library
+     * User library.
      *
      * @var string
      */
     protected $useradm;
 
     /**
-     * Item library
+     * Item library.
      *
      * @var string
      */
     protected $admlib;
 
     /**
-     * X server user name
+     * X server user name.
      *
      * @var string
      */
     protected $wwwuser;
 
     /**
-     * X server user password
+     * X server user password.
      *
      * @var string
      */
@@ -135,28 +135,28 @@ class Aleph extends AbstractBase implements
     protected $xserver_enabled;
 
     /**
-     * X server port (defaults to 80)
+     * X server port (defaults to 80).
      *
      * @var int
      */
     protected $xport;
 
     /**
-     * DLF REST API port
+     * DLF REST API port.
      *
      * @var int
      */
     protected $dlfport;
 
     /**
-     * Statuses considered as available
+     * Statuses considered as available.
      *
      * @var array
      */
     protected $available_statuses;
 
     /**
-     * List of patron hoe libraries
+     * List of patron hoe libraries.
      *
      * @var array
      */
@@ -178,21 +178,21 @@ class Aleph extends AbstractBase implements
     protected $debug_enabled;
 
     /**
-     * Preferred pickup locations
+     * Preferred pickup locations.
      *
      * @var array
      */
     protected $preferredPickUpLocations;
 
     /**
-     * Patron id used when no specific patron defined
+     * Patron id used when no specific patron defined.
      *
      * @var string
      */
     protected $defaultPatronId;
 
     /**
-     * Mapping of z304 address elements in Aleph to getMyProfile attributes
+     * Mapping of z304 address elements in Aleph to getMyProfile attributes.
      *
      * @var array
      */
@@ -215,12 +215,13 @@ class Aleph extends AbstractBase implements
         . '(?<position>[0-9]+) in queue;/';
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \VuFind\Date\Converter $dateConverter Date converter
      * @param ?\VuFind\Cache\Manager $cacheManager  Cache manager (optional)
      * @param ?Translator            $translator    Translator (optional)
      */
+    #[Autowire]
     public function __construct(
         protected \VuFind\Date\Converter $dateConverter,
         protected ?\VuFind\Cache\Manager $cacheManager = null,
@@ -421,7 +422,7 @@ class Aleph extends AbstractBase implements
         $url = $this->appendQueryString($url, $params);
         $result = $this->doHTTPRequest($url, $method, $body);
         $replyCode = (string)$result->{'reply-code'};
-        if ($replyCode != '0000') {
+        if ($replyCode !== '0000') {
             $replyText = (string)$result->{'reply-text'};
             $this->logError(
                 'DLF request failed',
@@ -520,7 +521,7 @@ class Aleph extends AbstractBase implements
             if (!in_array($base, $this->bib)) {
                 throw new \Exception("Unknown library base '$base'");
             }
-        } elseif (count($this->bib) == 1) {
+        } elseif (count($this->bib) === 1) {
             $result = [$this->bib[0], $id];
         } else {
             throw new \Exception(
@@ -532,7 +533,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Status
+     * Get Status.
      *
      * This is responsible for retrieving the status information of a certain
      * record.
@@ -621,7 +622,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Statuses
+     * Get Statuses.
      *
      * This is responsible for retrieving the status information for a
      * collection of records.
@@ -660,7 +661,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Holding
+     * Get Holding.
      *
      * This is responsible for retrieving the holding information of a certain
      * record.
@@ -674,8 +675,6 @@ class Aleph extends AbstractBase implements
      * @return array         On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
@@ -689,11 +688,7 @@ class Aleph extends AbstractBase implements
             $params['patron'] = $this->defaultPatronId;
         }
         $xml = $this->doRestDLFRequest(['record', $resource, 'items'], $params);
-        if (!empty($xml->{'items'})) {
-            $items = $xml->{'items'}->{'item'};
-        } else {
-            $items = [];
-        }
+        $items = !empty($xml->{'items'}) ? $xml->{'items'}->{'item'} : [];
         foreach ($items as $item) {
             $item_status         = (string)$item->{'z30-item-status-code'}; // $isc
             // $ipsc:
@@ -735,7 +730,7 @@ class Aleph extends AbstractBase implements
             if (in_array($status, $this->available_statuses)) {
                 $availability = true;
             }
-            if ($item_status['request'] == 'Y' && $availability == false) {
+            if ($item_status['request'] == 'Y' && $availability === false) {
                 $addLink = true;
             }
             if (!empty($patron)) {
@@ -748,7 +743,7 @@ class Aleph extends AbstractBase implements
             $dueDateRegEx = '/([0-9]*\\/[a-zA-Z0-9]*\\/[0-9]*)/';
             if (preg_match($dueDateWithStatusRegEx, $status, $matches)) {
                 $duedate = $this->parseDate($matches[1]);
-                $requested = (trim($matches[2]) == 'Requested');
+                $requested = (trim($matches[2]) === 'Requested');
             } elseif (preg_match($dueDateRegEx, $status, $matches)) {
                 $duedate = $this->parseDate($matches[1]);
             } else {
@@ -774,7 +769,7 @@ class Aleph extends AbstractBase implements
                 'addLink'           => $addLink,
                 'holdtype'          => 'hold',
                 /* below are optional attributes*/
-                'collection'        => (string)$collection,
+                'collection'        => $collection,
                 'collection_desc'   => (string)$collection_desc['desc'],
                 'callnumber_second' => (string)$z30->{'z30-call-no-2'},
                 'sub_lib_desc'      => (string)$item_status['sub_lib_desc'],
@@ -786,7 +781,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Patron Loan History
+     * Get Patron Loan History.
      *
      * @param array $user   The patron array from patronLogin
      * @param array $params Parameters
@@ -801,14 +796,14 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Patron Transactions
+     * Get Patron Transactions.
      *
      * This is responsible for retrieving all transactions (i.e. checked out items)
      * by a specific patron.
      *
-     * @param array   $user    The patron array from patronLogin
-     * @param array   $params  Parameters
-     * @param boolean $history History
+     * @param array $user    The patron array from patronLogin
+     * @param array $params  Parameters
+     * @param bool  $history History
      *
      * @throws DateException
      * @throws ILSException
@@ -901,12 +896,9 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Renew Details
+     * Get Renew Details.
      *
-     * In order to renew an item, Voyager requires the patron details and an item
-     * id. This function returns the item id as a string which is then used
-     * as submitted form data in checkedOut.php. This value is then extracted by
-     * the RenewMyItems function.
+     * This function returns the details required to renew items.
      *
      * @param array $details An array of item data
      *
@@ -918,7 +910,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Renew My Items
+     * Renew My Items.
      *
      * Function for attempting to renew a patron's items. The data in
      * $details['details'] is determined by getRenewDetails().
@@ -956,7 +948,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Patron Holds
+     * Get Patron Holds.
      *
      * This is responsible for retrieving all holds by a specific patron.
      *
@@ -1000,11 +992,7 @@ class Aleph extends AbstractBase implements
             if (preg_match($this->queuePositionRegex, $status, $matches)) {
                 $position = $matches['position'];
             }
-            if ($holddate == '00000000') {
-                $holddate = null;
-            } else {
-                $holddate = $this->parseDate($holddate);
-            }
+            $holddate = $holddate === '00000000' ? null : $this->parseDate($holddate);
             $delete = ($delete[0] == 'Y');
             // Secondary, Aleph-specific identifier that may be useful for
             // local customizations
@@ -1033,15 +1021,14 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Cancel Hold Details
+     * Get Cancel Hold Details.
      *
      * @param array $holdDetails A single hold array from getMyHolds
      * @param array $patron      Patron information from patronLogin
      *
      * @return string Data for use in a form field
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getCancelHoldDetails($holdDetails, $patron = [])
     {
         if ($holdDetails['delete']) {
@@ -1052,7 +1039,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Cancel Holds
+     * Cancel Holds.
      *
      * Attempts to Cancel a hold or recall on a particular item. The
      * data in $cancelDetails['details'] is determined by getCancelHoldDetails().
@@ -1070,7 +1057,7 @@ class Aleph extends AbstractBase implements
         $items = [];
         foreach ($details['details'] as $id) {
             try {
-                $result = $this->doRestDLFRequest(
+                $this->doRestDLFRequest(
                     [
                         'patron', $patronId, 'circulationActions', 'requests',
                         'holds', $id,
@@ -1092,7 +1079,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Patron Fines
+     * Get Patron Fines.
      *
      * This is responsible for retrieving all fines by a specific patron.
      *
@@ -1124,7 +1111,7 @@ class Aleph extends AbstractBase implements
             $checkout = (string)$z31->{'z31-date'};
             $id = $this->barcodeToID($barcode);
             $cachetype = strtolower((string)($item->attributes()->type ?? ''));
-            $mult = $cachetype == 'debit' ? -100 : 100;
+            $mult = $cachetype === 'debit' ? -100 : 100;
             $amount
                 = (float)(preg_replace("/[\(\)]/", '', (string)$z31->{'z31-sum'}))
                 * $mult;
@@ -1148,7 +1135,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Patron Profile
+     * Get Patron Profile.
      *
      * This is responsible for retrieving the profile for a specific patron.
      *
@@ -1159,11 +1146,7 @@ class Aleph extends AbstractBase implements
      */
     public function getMyProfile($user)
     {
-        if ($this->xserver_enabled) {
-            $profile = $this->getMyProfileX($user);
-        } else {
-            $profile = $this->getMyProfileDLF($user);
-        }
+        $profile = $this->xserver_enabled ? $this->getMyProfileX($user) : $this->getMyProfileDLF($user);
         $profile['cat_username'] ??= $user['id'];
         return $profile;
     }
@@ -1189,42 +1172,27 @@ class Aleph extends AbstractBase implements
             ],
             true
         );
-        $id = (string)$xml->z303->{'z303-id'};
-        $address1 = (string)$xml->z304->{'z304-address-2'};
-        $address2 = (string)$xml->z304->{'z304-address-3'};
-        $zip = (string)$xml->z304->{'z304-zip'};
-        $phone = (string)$xml->z304->{'z304-telephone'};
-        $barcode = (string)$xml->z304->{'z304-address-0'};
-        $group = (string)$xml->z305->{'z305-bor-status'};
+        [$lastname, $firstname] = $this->getLastAndFirstName((string)$xml->z303->{'z303-name'});
+
         $expiry = (string)$xml->z305->{'z305-expiry-date'};
-        $credit_sum = (string)$xml->z305->{'z305-sum'};
-        $credit_sign = (string)$xml->z305->{'z305-credit-debit'};
-        $name = (string)$xml->z303->{'z303-name'};
-        if (strstr($name, ',')) {
-            [$lastname, $firstname] = explode(',', $name);
-        } else {
-            $lastname = $name;
-            $firstname = '';
-        }
-        if ($credit_sign == null) {
-            $credit_sign = 'C';
-        }
-        $recordList = compact('firstname', 'lastname');
-        if (isset($user['email'])) {
-            $recordList['email'] = $user['email'];
-        }
-        $recordList['address1'] = $address1;
-        $recordList['address2'] = $address2;
-        $recordList['zip'] = $zip;
-        $recordList['phone'] = $phone;
-        $recordList['group'] = $group;
-        $recordList['barcode'] = $barcode;
-        $recordList['expire'] = $this->parseDate($expiry);
-        $recordList['credit'] = $expiry;
-        $recordList['credit_sum'] = $credit_sum;
-        $recordList['credit_sign'] = $credit_sign;
-        $recordList['id'] = $id;
-        return $recordList;
+        return $this->createProfileArray(
+            firstname: $firstname,
+            lastname: $lastname,
+            address1: (string)$xml->z304->{'z304-address-2'},
+            address2: (string)$xml->z304->{'z304-address-3'},
+            zip: (string)$xml->z304->{'z304-zip'},
+            phone: (string)$xml->z304->{'z304-telephone'},
+            group: (string)$xml->z304->{'z304-bor-status'},
+            nonDefaultFields: [
+                'id' => (string)$xml->z303->{'z303-id'},
+                'barcode' => (string)$xml->z304->{'z304-address-0'},
+                'expire' => $this->parseDate($expiry),
+                'credit' => $expiry,
+                'credit_sum' => (string)$xml->z305->{'z305-sum'},
+                'credit_sign' => (string)$xml->z305->{'z305-credit-debit'} ?? 'C',
+                'email' => $user['email'] ?? null,
+            ]
+        );
     }
 
     /**
@@ -1237,39 +1205,50 @@ class Aleph extends AbstractBase implements
      */
     public function getMyProfileDLF($user)
     {
-        $recordList = [];
         $xml = $this->doRestDLFRequest(
             ['patron', $user['id'], 'patronInformation', 'address']
         );
-        $profile = [];
-        $profile['id'] = $user['id'];
-        $profile['cat_username'] = $user['id'];
         $address = $xml->xpath('//address-information')[0];
+        $mappedValues = [];
         foreach ($this->addressMappings as $key => $value) {
             if (!empty($value)) {
-                $profile[$key] = (string)$address->{$value};
+                $mappedValues[$key] = (string)$address->{$value};
             }
         }
-        $fullName = $profile['fullname'];
-        if (!str_contains($fullName, ',')) {
-            $profile['lastname'] = $fullName;
-            $profile['firstname'] = '';
-        } else {
-            [$profile['lastname'], $profile['firstname']]
-                = explode(',', $fullName);
-        }
+        [$lastname, $firstname] = $this->getLastAndFirstName($mappedValues['fullname'] ?? '');
+
         $xml = $this->doRestDLFRequest(
             ['patron', $user['id'], 'patronStatus', 'registration']
         );
-        $status = $xml->xpath('//institution/z305-bor-status');
         $expiry = $xml->xpath('//institution/z305-expiry-date');
-        $profile['expiration_date'] = $this->parseDate($expiry[0]);
-        $profile['group'] = $status[0];
-        return $profile;
+        return $this->createProfileArray(
+            firstname: $firstname,
+            lastname: $lastname,
+            group: (string)$xml->xpath('//institution/z305-bor-status')[0],
+            city: $mappedValues['city'] ?? null,
+            country: $mappedValues['country'] ?? null,
+            phone: $mappedValues['phone'] ?? null,
+            mobile_phone: $mappedValues['mobile_phone'] ?? null,
+            address1: $mappedValues['address1'] ?? null,
+            address2: $mappedValues['address2'] ?? null,
+            zip: $mappedValues['zip'] ?? null,
+            birthdate: $mappedValues['birthdate'] ?? '',
+            expiration_date: $this->parseDate((string)$expiry[0]),
+            // Merge all mapped values here even if all the default values are checked
+            // independently. This ensures that all the possible values are being set correctly
+            // and clarification what is being output remains.
+            nonDefaultFields: array_merge(
+                $mappedValues,
+                [
+                    'cat_username' => $user['id'],
+                    'id' => $user['id'],
+                ]
+            )
+        );
     }
 
     /**
-     * Patron Login
+     * Patron Login.
      *
      * This is responsible for authenticating a patron against the catalog.
      *
@@ -1277,7 +1256,7 @@ class Aleph extends AbstractBase implements
      * @param string $password The patron's password
      *
      * @throws ILSException
-     * @return mixed          Associative array of patron info on successful login,
+     * @return ?array          Associative array of patron info on successful login,
      * null on unsuccessful login.
      */
     public function patronLogin($user, $password)
@@ -1321,15 +1300,14 @@ class Aleph extends AbstractBase implements
                 $patron['college'] = $this->sublibadm["$home_lib"];
             }
         }
-        $patron['id'] = (string)$id;
-        $patron['barcode'] = (string)$user;
-        $patron['firstname'] = (string)$firstName;
-        $patron['lastname'] = (string)$lastName;
-        $patron['cat_username'] = (string)$user;
-        $patron['cat_password'] = $password;
-        $patron['email'] = (string)$email_addr;
-        $patron['major'] = null;
-        return $patron;
+        return $this->createPatronArray(
+            id: (string)$id,
+            cat_username: (string)$user,
+            cat_password: $password,
+            firstname: $firstName,
+            lastname: (string)$lastName,
+            email: (string)$email_addr,
+        );
     }
 
     /**
@@ -1376,7 +1354,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Default "Hold Required By" Date (as Unix timestamp) or null if unsupported
+     * Get Default "Hold Required By" Date (as Unix timestamp) or null if unsupported.
      *
      * @param array $patron   Patron information returned by the patronLogin method.
      * @param array $holdInfo Contains most of the same values passed to
@@ -1409,7 +1387,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Place Hold
+     * Place Hold.
      *
      * Attempts to place a hold or recall on a particular item and returns
      * an array with result details or throws an exception on failure of support
@@ -1503,7 +1481,7 @@ class Aleph extends AbstractBase implements
                     false
                 );
                 $docs = (int)$xml->{'no_records'};
-                if ($docs == 1) {
+                if ($docs === 1) {
                     $set = (string)$xml->{'set_number'};
                     $result = $this->doXRequest(
                         'present',
@@ -1512,13 +1490,14 @@ class Aleph extends AbstractBase implements
                     );
                     $id = $result->xpath('//doc_number/text()');
                     $idString = (string)$id[0];
-                    if (count($this->bib) == 1) {
+                    if (count($this->bib) === 1) {
                         return $idString;
                     } else {
                         return $base . '-' . $idString;
                     }
                 }
             } catch (\Exception $ex) {
+                // Fall through to throw the exception below
             }
         }
         throw new ILSException('barcode not found');
@@ -1560,9 +1539,8 @@ class Aleph extends AbstractBase implements
      *
      * @return bool True if the method can be called with the given parameters,
      * false otherwise.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function supportsMethod($method, $params)
     {
         // Loan history is only available if properly configured
@@ -1576,16 +1554,15 @@ class Aleph extends AbstractBase implements
      * Public Function which retrieves historic loan, renew, hold and cancel
      * settings from the driver ini file.
      *
-     * @param string $func   The name of the feature to be checked
-     * @param array  $params Optional feature-specific parameters (array)
+     * @param string $function The name of the feature to be checked
+     * @param array  $params   Optional feature-specific parameters (array)
      *
      * @return array An array with key-value pairs.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getConfig($func, $params = [])
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    public function getConfig(string $function, array $params = []): array
     {
-        if ($func == 'Holds') {
+        if ($function === 'Holds') {
             $holdsConfig = $this->config['Holds'] ?? [];
             $defaults = [
                 'HMACKeys' => 'id:item_id',
@@ -1593,9 +1570,9 @@ class Aleph extends AbstractBase implements
                 'defaultRequiredDate' => '0:1:0',
             ];
             return $holdsConfig + $defaults;
-        } elseif ('getMyTransactionHistory' === $func) {
+        } elseif ('getMyTransactionHistory' === $function) {
             if (empty($this->config['TransactionHistory']['enabled'])) {
-                return false;
+                return [];
             }
             return [
                 'max_results' => 10000,
@@ -1606,7 +1583,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Pick Up Locations
+     * Get Pick Up Locations.
      *
      * This is responsible for getting a list of valid library locations for
      * holds / recall retrieval
@@ -1652,7 +1629,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Default Pick Up Location
+     * Get Default Pick Up Location.
      *
      * Returns the default pick up location set in VoyagerRestful.ini
      *
@@ -1693,7 +1670,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Purchase History
+     * Get Purchase History.
      *
      * This is responsible for retrieving the acquisitions history data for the
      * specific record (usually recently received issues of a serial).
@@ -1702,8 +1679,6 @@ class Aleph extends AbstractBase implements
      *
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getPurchaseHistory($id)
     {
@@ -1712,34 +1687,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get New Items
-     *
-     * Retrieve the IDs of items recently added to the catalog.
-     *
-     * @param int $page    Page number of results to retrieve (counting starts at 1)
-     * @param int $limit   The size of each page of results to retrieve
-     * @param int $daysOld The maximum age of records to retrieve in days (max. 30)
-     * @param int $fundId  optional fund ID to use for limiting results (use a value
-     * returned by getFunds, or exclude for no limit); note that "fund" may be a
-     * misnomer - if funds are not an appropriate way to limit your new item
-     * results, you can return a different set of values from getFunds. The
-     * important thing is that this parameter supports an ID returned by getFunds,
-     * whatever that may mean.
-     *
-     * @throws ILSException
-     * @return array       Associative array with 'count' and 'results' keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
-     */
-    public function getNewItems($page, $limit, $daysOld, $fundId = null)
-    {
-        // TODO
-        $items = [];
-        return $items;
-    }
-
-    /**
-     * Get Departments
+     * Get Departments.
      *
      * Obtain a list of departments for use in limiting the reserves list.
      *
@@ -1753,7 +1701,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Instructors
+     * Get Instructors.
      *
      * Obtain a list of instructors for use in limiting the reserves list.
      *
@@ -1767,7 +1715,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Get Courses
+     * Get Courses.
      *
      * Obtain a list of courses for use in limiting the reserves list.
      *
@@ -1781,7 +1729,7 @@ class Aleph extends AbstractBase implements
     }
 
     /**
-     * Find Reserves
+     * Find Reserves.
      *
      * Obtain information on course reserves.
      *
@@ -1791,9 +1739,8 @@ class Aleph extends AbstractBase implements
      *
      * @throws ILSException
      * @return array An array of associative arrays representing reserve items.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function findReserves($course, $inst, $dept)
     {
         // TODO

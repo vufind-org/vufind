@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SimilarItems Test Class
+ * SimilarItems Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,11 +30,12 @@
 namespace VuFindTest\ChannelProvider;
 
 use VuFind\ChannelProvider\SimilarItems;
+use VuFind\Http\RouteHelper;
 use VuFindSearch\ParamBag;
 use VuFindTest\RecordDriver\TestHarness;
 
 /**
- * SimilarItems Test Class
+ * SimilarItems Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -53,7 +54,7 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
      */
     public function testGetFromRecord(): void
     {
-        [$similar, $expectedResult] = $this->configureTestTargetAndExpectations();
+        [$similar, $expectedResult] = $this->configureTestTargetAndExpectations(['rows' => 24]);
         $recordDriver = $this->getDriver();
         $this->assertSame($expectedResult, $similar->getFromRecord($recordDriver));
     }
@@ -78,13 +79,11 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
      */
     public function testGetFromSearch(): void
     {
-        $results = $this->getMockBuilder(\VuFind\Search\Base\Results::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $results = $this->createMock(\VuFind\Search\Base\Results::class);
         $recordDriver = $this->getDriver();
         $results->expects($this->once())->method('getResults')
             ->willReturn([$recordDriver]);
-        [$similar, $expectedResult] = $this->configureTestTargetAndExpectations();
+        [$similar, $expectedResult] = $this->configureTestTargetAndExpectations(['rows' => 24]);
         $this->assertSame($expectedResult, $similar->getFromSearch($results));
     }
 
@@ -96,9 +95,7 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
      */
     public function testGetFromSearchWhenMaxRecordsIsLessthanChannels(): void
     {
-        $results = $this->getMockBuilder(\VuFind\Search\Base\Results::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $results = $this->createMock(\VuFind\Search\Base\Results::class);
         $recordDriver = $this->getDriver();
         $results->expects($this->once())->method('getResults')
             ->willReturn([$recordDriver]);
@@ -121,14 +118,12 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
      */
     public function testGetFromSearchWhenChannelsIsEmpty(): void
     {
-        $results = $this->getMockBuilder(\VuFind\Search\Base\Results::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $results = $this->createMock(\VuFind\Search\Base\Results::class);
         $recordDriver = $this->getDriver();
         $results->expects($this->once())->method('getResults')
             ->willReturn([$recordDriver]);
         [$similar, $expectedResult]  = $this->configureTestTargetAndExpectations(
-            ['maxRecordsToExamine' => 0],
+            ['maxRecordsToExamine' => 0, 'rows' => 24],
             true
         );
         $this->assertSame(
@@ -148,26 +143,23 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
      * @return array
      */
     public function configureTestTargetAndExpectations(
-        $options = ['maxRecordsToExamine' => 1],
+        $options = [],
         $fetchFromSearchService = false
     ) {
+        $options = array_merge(['maxRecordsToExamine' => 1, 'rows' => 20, 'start' => 0], $options);
         $mockObjects = $this->getSimilarItems($options);
         $similar = $mockObjects['similar'];
         $search = $mockObjects['search'];
-        $url = $mockObjects['url'];
+        $routeHelper = $mockObjects['routeHelper'];
         $router = $mockObjects['router'];
         $similar->setProviderId('foo_ProviderId');
-        $params = new ParamBag(['rows' => 20]);
+        $params = new ParamBag(['rows' => $options['rows'], 'start' => $options['start']]);
         $retrieveParams = new ParamBag();
-        $commandObj = $this->getMockBuilder(\VuFindSearch\Command\AbstractBase::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $collection = $this->getMockBuilder(\VuFindSearch\Response\RecordCollectionInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $commandObj = $this->createMock(\VuFindSearch\Command\AbstractBase::class);
+        $collection = $this->createMock(\VuFindSearch\Response\RecordCollectionInterface::class);
         $recordDriver = $this->getDriver();
         $router->expects($this->once())->method('getTabRouteDetails')
-            ->with($this->equalTo($recordDriver))
+            ->with($recordDriver)
             ->willReturn('foo_Route');
 
         $arguments = ['foo_Id', $params];
@@ -208,15 +200,16 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
             'links' => [
                 [
                     'label' => 'View Record',
-                    'icon' => 'fa-file-text-o',
+                    'icon' => 'format-default',
                     'url' => 'url_test',
                 ],
                 [
                     'label' => 'channel_expand',
-                    'icon' => 'fa-search-plus',
+                    'icon' => 'ui-add',
                     'url' => 'channels-record?id=foo_Id&source=Solr',
                 ],
             ],
+            'limit' => 24,
             'contents' => [[
                 'title' => 'foo_Title',
                 'source' => 'Solr',
@@ -228,25 +221,28 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
         ]];
         $routeDetails = ['route' => 'test_route', 'params' => ['id' => 'route_id']];
         $router->expects($this->once())->method('getRouteDetails')
-            ->with($this->equalTo($recordDriver))
+            ->with($recordDriver)
             ->willReturn($routeDetails);
         $this->expectConsecutiveCalls(
-            $url,
-            'fromRoute',
+            $routeHelper,
+            'getUrlFromRoute',
             [
-                [$this->equalTo($routeDetails['route']), $this->equalTo($routeDetails['params'])],
-                [$this->equalTo('channels-record')],
+                [$routeDetails['route'], $routeDetails['params']],
+                ['channels-record', [], ['id' => 'foo_Id', 'source' => 'Solr']],
             ],
             [
                 'url_test',
-                'channels-record',
+                'channels-record?id=foo_Id&source=Solr',
             ]
         );
-        return [$similar, $expectedResult];
+        return [
+            $similar,
+            $expectedResult,
+        ];
     }
 
     /**
-     * Get SimilarItems mock object
+     * Get SimilarItems mock object.
      *
      * @param array $options options for the provider
      *
@@ -254,18 +250,13 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
      */
     protected function getSimilarItems($options = [])
     {
-        $search = $this->getMockBuilder(\VuFindSearch\Service::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $url = $this->getMockBuilder(\Laminas\Mvc\Controller\Plugin\Url::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $router = $this->getMockBuilder(\VuFind\Record\Router::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $similar = new SimilarItems($search, $url, $router, $options);
+        $search = $this->createMock(\VuFindSearch\Service::class);
+        $routeHelper = $this->createMock(RouteHelper::class);
+        $router = $this->createMock(\VuFind\Record\Router::class);
+        $similar = new SimilarItems($search, $routeHelper, $options);
+        $similar->setRecordRouter($router);
 
-        return compact('search', 'url', 'router', 'similar');
+        return compact('search', 'routeHelper', 'router', 'similar');
     }
 
     /**
@@ -283,14 +274,15 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
         $target = 'Solr'
     ) {
         return function ($command) use ($class, $args, $target) {
-            return $command::class === $class
-                && $command->getArguments() == $args
-                && $command->getTargetIdentifier() === $target;
+            $this->assertSame($command::class, $class);
+            $this->assertEquals($args, $command->getArguments());
+            $this->assertSame($target, $command->getTargetIdentifier());
+            return true;
         };
     }
 
     /**
-     * Get a fake record driver
+     * Get a fake record driver.
      *
      * @return TestHarness
      */

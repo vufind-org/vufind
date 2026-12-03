@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VuFind Cache Manager
+ * VuFind Cache Manager.
  *
  * PHP version 8
  *
@@ -19,8 +19,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Cache
@@ -36,9 +36,11 @@ namespace VuFind\Cache;
 use Laminas\Cache\Service\StorageAdapterFactory;
 use Laminas\Cache\Storage\Capabilities;
 use Laminas\Cache\Storage\StorageInterface;
-use Laminas\Log\LoggerAwareInterface;
+use Psr\Container\ContainerExceptionInterface;
+use Psr\Container\ContainerInterface;
+use Psr\Container\NotFoundExceptionInterface;
+use Psr\Log\LoggerAwareInterface;
 use stdClass;
-use VuFind\Config\Config;
 use VuFind\Log\LoggerAwareTrait;
 
 use function dirname;
@@ -46,7 +48,7 @@ use function is_array;
 use function strlen;
 
 /**
- * VuFind Cache Manager
+ * VuFind Cache Manager.
  *
  * Creates caches based on configuration
  *
@@ -58,9 +60,16 @@ use function strlen;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
  */
-class Manager implements LoggerAwareInterface
+class Manager implements ContainerInterface, LoggerAwareInterface
 {
     use LoggerAwareTrait;
+
+    /**
+     * Uncached config that contains cache settings.
+     *
+     * @var array
+     */
+    protected $config = [];
 
     /**
      * Default configuration settings.
@@ -145,36 +154,54 @@ class Manager implements LoggerAwareInterface
     ];
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param Config                $config       Main VuFind configuration
-     * @param Config                $searchConfig Search configuration
-     * @param StorageAdapterFactory $factory      Cache storage adapter factory
+     * @param array                 $config  Main VuFind configuration
+     * @param StorageAdapterFactory $factory Cache storage adapter factory
      */
     public function __construct(
-        Config $config,
-        Config $searchConfig,
+        array $config,
         StorageAdapterFactory $factory
     ) {
         $this->factory = $factory;
+        $this->config = $config;
+        $this->defaults = $config['Cache'] ?? [];
 
-        // $config and $config->Cache are VuFind\Config\Config objects
-        // $cache is created immutable, so get the array, it will be modified
-        // downstream.
-        $this->defaults = $config->Cache?->toArray() ?? [];
-
-        // Configure search specs cache based on config settings:
-        $searchCacheType = $searchConfig->Cache->type ?? false;
-        switch ($searchCacheType) {
-            case 'File':
-                // Default
-                break;
-            case false:
-                $this->cacheSpecs['searchspecs']['options']['disabled'] = true;
-                break;
-            default:
-                throw new \Exception("Unsupported cache setting: $searchCacheType");
+        // Configure search specs cache:
+        if ($config['CacheConfigName_searchspecs']['disabled'] ?? true) {
+            $this->cacheSpecs['searchspecs']['options']['disabled'] = true;
         }
+    }
+
+    /**
+     * Finds an entry of the container by its identifier and returns it.
+     *
+     * @param string $id Identifier of the entry to look for.
+     *
+     * @throws NotFoundExceptionInterface  No entry was found for **this** identifier.
+     * @throws ContainerExceptionInterface Error while retrieving the entry.
+     *
+     * @return mixed Entry.
+     */
+    public function get(string $id)
+    {
+        return $this->getCache($id);
+    }
+
+    /**
+     * Returns true if the container can return an entry for the given identifier.
+     * Returns false otherwise.
+     *
+     * `has($id)` returning true does not mean that `get($id)` will not throw an exception.
+     * It does however mean that `get($id)` will not throw a `NotFoundExceptionInterface`.
+     *
+     * @param string $id Identifier of the entry to look for.
+     *
+     * @return bool
+     */
+    public function has(string $id): bool
+    {
+        return isset($this->cacheSettings[$id]);
     }
 
     /**
@@ -185,7 +212,7 @@ class Manager implements LoggerAwareInterface
      * value of $name.
      *
      * @return StorageInterface
-     * @throws \Exception
+     * @throws NotFoundException
      */
     public function getCache($name, $namespace = null)
     {
@@ -195,7 +222,7 @@ class Manager implements LoggerAwareInterface
 
         if (!isset($this->caches[$key])) {
             if (!isset($this->cacheSettings[$name])) {
-                throw new \Exception('Requested unknown cache: ' . $name);
+                throw new NotFoundException('Requested unknown cache: ' . $name);
             }
             $settings = $this->cacheSettings[$name];
             $settings['options']['namespace'] = $namespace;
@@ -234,11 +261,28 @@ class Manager implements LoggerAwareInterface
         }
 
         // Use separate cache dir in CLI mode to avoid permission issues:
-        if ($allowCliOverride && PHP_SAPI == 'cli') {
+        if ($allowCliOverride && PHP_SAPI === 'cli') {
             $dir .= 'cli/';
         }
 
         return $dir;
+    }
+
+    /**
+     * Get the path to a specific cache.
+     *
+     * @param string $name Name of the cache
+     *
+     * @return string
+     */
+    public function getNamedCacheDir(string $name): string
+    {
+        $config = $this->cacheSpecs[$name] ?? null;
+        $directory = $config['directory'] ?? null;
+        if ($directory === null) {
+            throw new \Exception('Directory not specified for cache ' . $name);
+        }
+        return $this->getCacheDir($config['cliOverride'] ?? true) . $directory;
     }
 
     /**
@@ -320,7 +364,17 @@ class Manager implements LoggerAwareInterface
     }
 
     /**
-     * Ensure that a file cache is properly set up
+     * Get uncached config.
+     *
+     * @return array
+     */
+    public function getConfig(): array
+    {
+        return $this->config;
+    }
+
+    /**
+     * Ensure that a file cache is properly set up.
      *
      * @param string $name Cache name
      *
@@ -330,8 +384,8 @@ class Manager implements LoggerAwareInterface
     {
         // Use $this->cacheSettings to determine if $this->createFileCache() has been called yet:
         if (!isset($this->cacheSettings[$name]) && $config = $this->cacheSpecs[$name] ?? null) {
-            $base = $this->getCacheDir($config['cliOverride'] ?? true);
-            $this->createFileCache($name, $base . $config['directory'], $config['options'] ?? []);
+            $cacheDir = $this->getNamedCacheDir($name);
+            $this->createFileCache($name, $cacheDir, $config['options'] ?? []);
         }
     }
 
@@ -348,6 +402,36 @@ class Manager implements LoggerAwareInterface
             'adapter' => \Laminas\Cache\Storage\Adapter\BlackHole::class,
             'options' => [],
         ];
+    }
+
+    /**
+     * Ensure that a cache directory exists.
+     *
+     * @param string $dirName      Directory to use for storage
+     * @param array  $overrideOpts Options to override default values.
+     *
+     * @return void
+     */
+    public function ensureCacheDirectoryExists($dirName, $overrideOpts = [])
+    {
+        $opts = array_merge($this->defaults, $overrideOpts);
+
+        if (!is_dir($dirName)) {
+            if (isset($opts['dir_permission'])) {
+                $dir_perm = octdec($opts['dir_permission']);
+            } else {
+                // 0777 is chmod default, use if dir_permission is not explicitly set
+                $dir_perm = 0o777;
+            }
+            // Make sure cache parent directory and directory itself exist:
+            $parentDir = dirname($dirName);
+            if (!is_dir($parentDir) && !@mkdir($parentDir, $dir_perm)) {
+                $this->directoryCreationError = true;
+            }
+            if (!@mkdir($dirName, $dir_perm)) {
+                $this->directoryCreationError = true;
+            }
+        }
     }
 
     /**
@@ -370,34 +454,8 @@ class Manager implements LoggerAwareInterface
             unset($opts['disabled']);
         }
 
-        if (!is_dir($dirName)) {
-            if (isset($opts['umask'])) {
-                // convert umask from string
-                $umask = octdec($opts['umask']);
-                // validate
-                if ($umask & 0o700) {
-                    throw new \Exception(
-                        'Invalid umask: ' . $opts['umask']
-                        . '; need permission to execute, read and write by owner'
-                    );
-                }
-                umask($umask);
-            }
-            if (isset($opts['dir_permission'])) {
-                $dir_perm = octdec($opts['dir_permission']);
-            } else {
-                // 0777 is chmod default, use if dir_permission is not explicitly set
-                $dir_perm = 0o777;
-            }
-            // Make sure cache parent directory and directory itself exist:
-            $parentDir = dirname($dirName);
-            if (!is_dir($parentDir) && !@mkdir($parentDir, $dir_perm)) {
-                $this->directoryCreationError = true;
-            }
-            if (!@mkdir($dirName, $dir_perm)) {
-                $this->directoryCreationError = true;
-            }
-        }
+        $this->ensureCacheDirectoryExists($dirName, $opts);
+
         if (empty($opts)) {
             $opts = ['cache_dir' => $dirName];
         } elseif (is_array($opts)) {
@@ -418,7 +476,7 @@ class Manager implements LoggerAwareInterface
     }
 
     /**
-     * Create an in-memory cache
+     * Create an in-memory cache.
      *
      * @param array $storageConfig See Storage in RateLimiter.yaml
      *
@@ -438,7 +496,7 @@ class Manager implements LoggerAwareInterface
             $eventManager = $laminasCache->getEventManager();
             $eventManager->attach(
                 'getCapabilities.post',
-                function ($event) use ($laminasCache) {
+                function ($event) use ($laminasCache): void {
                     $oldCapacities = $event->getResult();
                     $newCapacities = new Capabilities(
                         $laminasCache,

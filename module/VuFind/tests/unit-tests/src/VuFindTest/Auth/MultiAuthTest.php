@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -32,7 +32,6 @@ namespace VuFindTest\Auth;
 use Laminas\ServiceManager\Exception\InvalidServiceException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use VuFind\Auth\MultiAuth;
-use VuFind\Config\Config;
 
 /**
  * LDAP authentication test class.
@@ -55,16 +54,26 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
     public function getAuthObject(?array $config = null): MultiAuth
     {
         $container = new \VuFindTest\Container\MockContainer($this);
-        $container->set(\VuFind\Log\Logger::class, $this->createMock(\Laminas\Log\LoggerInterface::class));
-        $manager = new \VuFind\Auth\PluginManager($container);
+        $container->set(\VuFind\Log\Logger::class, $this->createMock(\Psr\Log\LoggerInterface::class));
+        $manager = new \VuFind\Auth\PluginManager(
+            $container,
+            [
+                'abstract_factories' => [
+                    \VuFind\Auth\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+            ]
+        );
         $obj = $manager->get('MultiAuth');
         $obj->setPluginManager($manager);
-        $obj->setConfig(new Config($config ?? $this->getAuthConfig()));
+        $obj->setConfig($config ?? $this->getAuthConfig());
         return $obj;
     }
 
     /**
-     * Get a working configuration for the auth object
+     * Get a working configuration for the auth object.
      *
      * @return array
      */

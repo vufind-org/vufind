@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -52,9 +52,10 @@ interface SimilarBuilderInterface
     /**
      * Build SOLR query based on VuFind query object.
      *
-     * @param string $id Record id
+     * @param string    $id     Record id
+     * @param ?ParamBag $params Existing params
      *
      * @return ParamBag
      */
-    public function build($id);
+    public function build(string $id, ?ParamBag $params = null): ParamBag;
 }

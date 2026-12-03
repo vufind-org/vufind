@@ -1,11 +1,7 @@
-<?php
-  // Set page title.
-  $this->headTitle($this->translate('VuFind Administration - Tag Management'));
-?>
 <div class="<?=$this->layoutClass('mainbody')?>">
-  <h2><?=$this->translate('Tag Management')?></h2>
+  <?=$this->component('page-title', ['title' => $this->translate('Tag Management'), 'headTitle' => $this->translate('VuFind Administration - Tag Management')]);?>
 
-  <?=$this->render('admin/tags/menu.phtml')?>
+  <?=$this->context($this)->renderInContext('admin/tags/menu.phtml')?>
 
   <h3><?=$this->translate('Statistics')?></h3>
   <table class="table table-striped">
@@ -16,5 +12,5 @@
 </div>
 
 <div class="<?=$this->layoutClass('sidebar')?>">
-  <?=$this->adminMenu()->render()?>
+  <?=$this->section('AdminMenu', template: 'admin/menu.phtml')->render()?>
 </div>

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SirsiDynix Unicorn ILS Driver (VuFind side)
+ * SirsiDynix Unicorn ILS Driver (VuFind side).
  *
  * PHP version 8
  *
@@ -15,8 +15,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  ILS_Drivers
@@ -34,7 +34,6 @@ use VuFind\Marc\MarcCollection;
 use VuFind\Marc\MarcReader;
 
 use function array_key_exists;
-use function array_slice;
 use function count;
 use function floatval;
 use function in_array;
@@ -42,7 +41,7 @@ use function sprintf;
 use function strlen;
 
 /**
- * SirsiDynix Unicorn ILS Driver (VuFind side)
+ * SirsiDynix Unicorn ILS Driver (VuFind side).
  *
  * IMPORTANT: To use this driver you need to download the SirsiDynix API driver.pl
  * from http://code.google.com/p/vufind-unicorn/ and install it on your Sirsi
@@ -64,42 +63,42 @@ class Unicorn extends AbstractBase implements
     use \VuFind\I18n\HasSorterTrait;
 
     /**
-     * Host
+     * Host.
      *
      * @var string
      */
     protected $host;
 
     /**
-     * Port
+     * Port.
      *
      * @var string
      */
     protected $port;
 
     /**
-     * Name of API program
+     * Name of API program.
      *
      * @var string
      */
     protected $search_prog;
 
     /**
-     * Full URL to API (alternative to host/port/search_prog)
+     * Full URL to API (alternative to host/port/search_prog).
      *
      * @var string
      */
     protected $url;
 
     /**
-     * Date converter object
+     * Date converter object.
      *
      * @var \VuFind\Date\Converter
      */
     protected $dateConverter;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \VuFind\Date\Converter $dateConverter Date converter object
      */
@@ -146,21 +145,15 @@ class Unicorn extends AbstractBase implements
      * @param array  $params   Optional feature-specific parameters (array)
      *
      * @return array An array with key-value pairs.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getConfig($function, $params = [])
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    public function getConfig(string $function, array $params = []): array
     {
-        if (isset($this->config[$function])) {
-            $functionConfig = $this->config[$function];
-        } else {
-            $functionConfig = false;
-        }
-        return $functionConfig;
+        return $this->config[$function] ?? [];
     }
 
     /**
-     * Get Pick Up Locations
+     * Get Pick Up Locations.
      *
      * This is responsible for getting a list of valid library locations for
      * holds / recall retrieval
@@ -178,9 +171,8 @@ class Unicorn extends AbstractBase implements
      * @throws ILSException
      * @return array        An array of associative arrays with locationID and
      * locationDisplay keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getPickUpLocations($patron = false, $holdDetails = null)
     {
         $params = ['query' => 'libraries'];
@@ -200,7 +192,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Get Default Pick Up Location
+     * Get Default Pick Up Location.
      *
      * Returns the default pick up location set in VoyagerRestful.ini
      *
@@ -212,9 +204,8 @@ class Unicorn extends AbstractBase implements
      * or may be ignored.
      *
      * @return string       The default pickup location for the patron.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getDefaultPickUpLocation($patron = false, $holdDetails = null)
     {
         if ($patron && isset($patron['library'])) {
@@ -224,12 +215,9 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Get Renew Details
+     * Get Renew Details.
      *
-     * In order to renew an item, Voyager requires the patron details and an item
-     * id. This function returns the item id as a string which is then used
-     * as submitted form data in checkedOut.php. This value is then extracted by
-     * the RenewMyItems function.
+     * This function returns the details required to renew items.
      *
      * @param array $checkOutDetails An array of item data
      *
@@ -241,7 +229,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Renew My Items
+     * Renew My Items.
      *
      * Function for attempting to renew a patron's items. The data in
      * $renewDetails['details'] is determined by getRenewDetails().
@@ -278,7 +266,7 @@ class Unicorn extends AbstractBase implements
             preg_match('/\^MN([0-9][0-9][0-9])/', $result, $matches);
             if (isset($matches[1])) {
                 $status = $matches[1];
-                if ($status == '214') {
+                if ($status === '214') {
                     $results[$chargeKey]['success'] = true;
                 } else {
                     $results[$chargeKey]['success'] = false;
@@ -297,7 +285,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Get Status
+     * Get Status.
      *
      * This is responsible for retrieving the status information of a certain
      * record.
@@ -349,7 +337,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Get Statuses
+     * Get Statuses.
      *
      * This is responsible for retrieving the status information for a
      * collection of records.
@@ -386,7 +374,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Get Purchase History
+     * Get Purchase History.
      *
      * This is responsible for retrieving the acquisitions history data for the
      * specific record (usually recently received issues of a serial).
@@ -395,8 +383,6 @@ class Unicorn extends AbstractBase implements
      *
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getPurchaseHistory($id)
     {
@@ -405,7 +391,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Get Holding
+     * Get Holding.
      *
      * This is responsible for retrieving the holding information of a certain
      * record.
@@ -419,8 +405,6 @@ class Unicorn extends AbstractBase implements
      * @return array         On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
@@ -428,7 +412,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Place Hold
+     * Place Hold.
      *
      * Attempts to place a hold or recall on a particular item and returns
      * an array with result details or throws an exception on failure of support
@@ -478,7 +462,7 @@ class Unicorn extends AbstractBase implements
         preg_match('/\^MN([0-9][0-9][0-9])/', $response, $matches);
         if (isset($matches[1])) {
             $status = $matches[1];
-            if ($status == '209') {
+            if ($status === '209') {
                 return ['success' => true];
             } else {
                 return [
@@ -491,7 +475,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Patron Login
+     * Patron Login.
      *
      * This is responsible for authenticating a patron against the catalog.
      *
@@ -499,7 +483,7 @@ class Unicorn extends AbstractBase implements
      * @param string $password The patron's password
      *
      * @throws ILSException
-     * @return mixed          Associative array of patron info on successful login,
+     * @return ?array          Associative array of patron info on successful login,
      * null on unsuccessful login.
      */
     public function patronLogin($username, $password)
@@ -517,41 +501,39 @@ class Unicorn extends AbstractBase implements
         [$user_key, $alt_id, $barcode, $name, $library, $profile, $cat1, $cat2,
             $cat3, $cat4, $cat5, $expiry, $holds, $status] = explode('|', $response);
 
-        [$last, $first] = explode(',', $name);
-        $first = rtrim($first, ' ');
+        [$last, $first] = $this->getLastAndFirstName($name);
 
-        if ($expiry != '0') {
+        if ($expiry !== '0') {
             $expiry = $this->parseDateTime(trim($expiry));
         }
         $expired = ($expiry == '0') ? false : $expiry < time();
-        return [
-            'id' => $username,
-            'firstname' => $first,
-            'lastname' =>  $last,
-            'cat_username' => $username,
-            'cat_password' => $password,
-            'email' => null,
-            'major' => null,
-            'college' => null,
-            'library' => $library,
-            'barcode' => $barcode,
-            'alt_id' => $alt_id,
-            'cat1' => $cat1,
-            'cat2' => $cat2,
-            'cat3' => $cat3,
-            'cat4' => $cat4,
-            'cat5' => $cat5,
-            'profile' => $profile,
-            'expiry_date' => $this->formatDateTime($expiry),
-            'expired' => $expired,
-            'number_of_holds' => $holds,
-            'status' => $status,
-            'user_key' => $user_key,
-        ];
+        return $this->createPatronArray(
+            id: $username,
+            firstname: $first,
+            lastname: $last,
+            cat_username: $username,
+            cat_password: $password,
+            nonDefaultFields: [
+                'barcode' => $barcode,
+                'library' => $library,
+                'alt_id' => $alt_id,
+                'cat1' => $cat1,
+                'cat2' => $cat2,
+                'cat3' => $cat3,
+                'cat4' => $cat4,
+                'cat5' => $cat5,
+                'profile' => $profile,
+                'expiry_date' => $this->formatDateTime($expiry),
+                'expired' => $expired,
+                'number_of_holds' => $holds,
+                'status' => $status,
+                'user_key' => $user_key,
+            ]
+        );
     }
 
     /**
-     * Get Patron Profile
+     * Get Patron Profile.
      *
      * This is responsible for retrieving the profile for a specific patron.
      *
@@ -573,22 +555,24 @@ class Unicorn extends AbstractBase implements
 
         [, , , , $library, $profile, , , , , , , , $email, $address1, $zip, $phone,
             $address2] = explode('|', $response);
-
-        return [
-            'firstname' => $patron['firstname'],
-            'lastname' => $patron['lastname'],
-            'address1' => $address1,
-            'address2' => $address2,
-            'zip' => $zip,
-            'phone' => $phone,
-            'email' => $email,
-            'group' => $profile,
-            'library' => $library,
-        ];
+        return $this->createProfileArray(
+            firstname: $patron['firstname'],
+            lastname: $patron['lastname'],
+            address1: $address1,
+            address2: $address2,
+            zip: $zip,
+            phone: $phone,
+            group: $profile,
+            home_library: $library,
+            nonDefaultFields: [
+                'email' => $email,
+                'library' => $library, // Leave library for legacy support
+            ]
+        );
     }
 
     /**
-     * Get Patron Fines
+     * Get Patron Fines.
      *
      * This is responsible for retrieving all fines by a specific patron.
      *
@@ -646,7 +630,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Get Patron Holds
+     * Get Patron Holds.
      *
      * This is responsible for retrieving all holds by a specific patron.
      *
@@ -679,7 +663,7 @@ class Unicorn extends AbstractBase implements
             $items[] = [
                 'id' => $catkey,
                 'reqnum' => $holdkey,
-                'available' => ($available == 'Y') ? true : false,
+                'available' => $available === 'Y',
                 'expire' => $this->formatDateTime($date_expires),
                 'create' => $this->formatDateTime($date_created),
                 'type' => $type,
@@ -693,7 +677,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Get Cancel Hold Details
+     * Get Cancel Hold Details.
      *
      * In order to cancel a hold, Voyager requires the patron details an item ID
      * and a recall ID. This function returns the item id and recall id as a string
@@ -704,16 +688,15 @@ class Unicorn extends AbstractBase implements
      * @param array $patron      Patron information from patronLogin
      *
      * @return string Data for use in a form field
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getCancelHoldDetails($holdDetails, $patron = [])
     {
         return $holdDetails['item_id'];
     }
 
     /**
-     * Cancel Holds
+     * Cancel Holds.
      *
      * Attempts to Cancel a hold or recall on a particular item. The
      * data in $cancelDetails['details'] is determined by getCancelHoldDetails().
@@ -774,7 +757,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Get Patron Transactions
+     * Get Patron Transactions.
      *
      * This is responsible for retrieving all transactions (i.e. checked out items)
      * by a specific patron.
@@ -834,7 +817,7 @@ class Unicorn extends AbstractBase implements
                 'charge_key' => $charge_key,
                 'item_id' => $charge_key,
                 'callnum' => $callnum,
-                'dueStatus' => $overdue == 'Y' ? 'overdue' : '',
+                'dueStatus' => $overdue === 'Y' ? 'overdue' : '',
             ];
         }
 
@@ -851,7 +834,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Get Courses
+     * Get Courses.
      *
      * Obtain a list of courses for use in limiting the reserves list.
      *
@@ -870,7 +853,7 @@ class Unicorn extends AbstractBase implements
 
         foreach ($course_lines as $course) {
             [$id, $code, $name] = explode('|', $course);
-            $name = ($code == $name) ? $name : $code . ' - ' . $name;
+            $name = ($code === $name) ? $name : $code . ' - ' . $name;
             $courses[$id] = $name;
         }
         $this->getSorter()->asort($courses);
@@ -878,7 +861,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Get Instructors
+     * Get Instructors.
      *
      * Obtain a list of instructors for use in limiting the reserves list.
      *
@@ -904,7 +887,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Get Departments
+     * Get Departments.
      *
      * Obtain a list of departments for use in limiting the reserves list.
      *
@@ -930,7 +913,7 @@ class Unicorn extends AbstractBase implements
     }
 
     /**
-     * Find Reserves
+     * Find Reserves.
      *
      * Obtain information on course reserves.
      *
@@ -988,51 +971,6 @@ class Unicorn extends AbstractBase implements
             }
         }
         return $items;
-    }
-
-    /**
-     * Get New Items
-     *
-     * Retrieve the IDs of items recently added to the catalog.
-     *
-     * @param int $page    Page number of results to retrieve (counting starts at 1)
-     * @param int $limit   The size of each page of results to retrieve
-     * @param int $daysOld The maximum age of records to retrieve in days (max. 30)
-     * @param int $fundId  optional fund ID to use for limiting results (use a value
-     * returned by getFunds, or exclude for no limit); note that "fund" may be a
-     * misnomer - if funds are not an appropriate way to limit your new item
-     * results, you can return a different set of values from getFunds. The
-     * important thing is that this parameter supports an ID returned by getFunds,
-     * whatever that may mean.
-     *
-     * @throws ILSException
-     * @return array       Associative array with 'count' and 'results' keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
-     */
-    public function getNewItems($page, $limit, $daysOld, $fundId = null)
-    {
-        //query sirsi
-        //  isset($lib)
-        // ? $params = array('query' => 'newItems',
-        // 'lib' => array_search($lib, $config['Libraries']))
-        // : $params = array('query' => 'newItems');
-        $params = ['query' => 'newitems', 'lib' => 'PPL'];
-        $response = $this->querySirsi($params);
-
-        $item_lines = explode("\n", rtrim($response));
-
-        $rescount = 0;
-        foreach ($item_lines as $item) {
-            $item = rtrim($item, '|');
-            $items[$item] = [
-                'id' => $item,
-            ];
-            $rescount++;
-        }
-
-        $results = array_slice($items, ($page - 1) * $limit, ($page * $limit) - 1);
-        return ['count' => $rescount, 'results' => $results];
     }
 
     /**
@@ -1117,7 +1055,7 @@ class Unicorn extends AbstractBase implements
             'number' => $itemkey3, // copy number
             'duedate' => $this->formatDateTime($duedate),
             'callnumber' => $callnum,
-            'reserve' => ($reserve == '0') ? 'N' : 'Y',
+            'reserve' => ($reserve === '0') ? 'N' : 'Y',
             'location_code' => $location_code,
             'location' => $location,
             'home_location_code' => $location_code,
@@ -1272,7 +1210,7 @@ class Unicorn extends AbstractBase implements
 
     /**
      * Format the given unix time stamp to a human readable format. The format is
-     * configurable in Unicorn.ini
+     * configurable in Unicorn.ini.
      *
      * @param int $time Unix time stamp.
      *

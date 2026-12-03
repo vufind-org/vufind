@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SummonTopics Recommendations Module
+ * SummonTopics Recommendations Module.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Recommendations
@@ -30,7 +30,7 @@
 namespace VuFind\Recommend;
 
 /**
- * SummonTopics Recommendations Module
+ * SummonTopics Recommendations Module.
  *
  * This class provides database recommendations by doing a search of Summon.
  *
@@ -50,15 +50,15 @@ class SummonTopics extends AbstractSummonRecommend
      * be needed.
      *
      * @param \VuFind\Search\Base\Params $params  Search parameter object
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array                      $request Parameter array representing user
      * request.
      *
      * @return void
      */
-    public function init($params, $request)
+    public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         parent::init($params, $request);
-        if ($params->getSearchClassId() == 'Summon') {
+        if ($params->getSearchClassId() === 'Summon') {
             $params->getOptions()->setMaxTopicRecommendations(1);
         }
     }

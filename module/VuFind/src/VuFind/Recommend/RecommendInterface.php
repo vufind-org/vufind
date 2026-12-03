@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Search Recommendations Interface
+ * Search Recommendations Interface.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Recommendations
@@ -30,7 +30,7 @@
 namespace VuFind\Recommend;
 
 /**
- * Search Recommendations Interface
+ * Search Recommendations Interface.
  *
  * This interface class is the definition of the required methods for
  * generating search recommendations.
@@ -67,12 +67,12 @@ interface RecommendInterface
      * be needed.
      *
      * @param \VuFind\Search\Base\Params $params  Search parameter object
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array                      $request Parameter array representing user
      * request.
      *
      * @return void
      */
-    public function init($params, $request);
+    public function init(\VuFind\Search\Base\Params $params, array $request): void;
 
     /**
      * Called after the Search Results object has performed its main search. This

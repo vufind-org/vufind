@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Mailer Test Class
+ * Mailer Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,16 +29,19 @@
 
 namespace VuFindTest\Mailer;
 
+use Psr\Http\Message\ServerRequestInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
-use VuFind\Mailer\Factory as MailerFactory;
 use VuFind\Mailer\Mailer;
+use VuFind\Mailer\MailerFactory;
+use VuFind\View\Renderer\LaminasTemplateRenderer;
+use VuFind\View\Renderer\TemplateRendererInterface;
 use VuFindTest\Container\MockContainer;
 
 use function count;
 
 /**
- * Mailer Test Class
+ * Mailer Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,7 +51,7 @@ use function count;
  */
 class MailerTest extends \PHPUnit\Framework\TestCase
 {
-    use \VuFindTest\Feature\ConfigPluginManagerTrait;
+    use \VuFindTest\Feature\ConfigRelatedServicesTrait;
     use \VuFindTest\Feature\ReflectionTrait;
 
     /**
@@ -73,9 +76,9 @@ class MailerTest extends \PHPUnit\Framework\TestCase
                 'dsn' => 'esmtp://foo@bar/',
             ],
         ];
-        $cm = $this->getMockConfigPluginManager(compact('config'));
+        $cm = $this->getMockConfigManager(compact('config'));
         $sm = new MockContainer($this);
-        $sm->set(\VuFind\Config\PluginManager::class, $cm);
+        $sm->set(\VuFind\Config\ConfigManagerInterface::class, $cm);
         $factory = new MailerFactory();
 
         $this->assertEquals(
@@ -224,7 +227,7 @@ class MailerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test sending an email with subject in the body
+     * Test sending an email with subject in the body.
      *
      * @return void
      */
@@ -250,7 +253,7 @@ class MailerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test sending an email with subject not allowed in the body
+     * Test sending an email with subject not allowed in the body.
      *
      * @return void
      */
@@ -334,7 +337,7 @@ class MailerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test that we only accept one recipient by default
+     * Test that we only accept one recipient by default.
      *
      * @return void
      */
@@ -374,8 +377,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
         $this->expectExceptionMessage('Boom');
 
         $transport = $this->createMock(MailerInterface::class);
-        $transport->expects($this->once())->method('send')->will($this->throwException(new \Exception('Boom')));
-        $mailer = new Mailer($transport);
+        $transport->expects($this->once())->method('send')->willThrowException(new \Exception('Boom'));
+        $mailer = new Mailer($transport, $this->createMock(TemplateRendererInterface::class));
         $mailer->send('to@example.com', 'from@example.com', 'subject', 'body');
     }
 
@@ -386,85 +389,98 @@ class MailerTest extends \PHPUnit\Framework\TestCase
      */
     public function testUnknownException()
     {
+        // Behavior of getDisplayMessage() in VuFind\Exception\Mail depends on
+        // environment
+        if (APPLICATION_ENV !== 'testing') {
+            $this->markTestSkipped('Unexpected APPLICATION_ENV: ' . APPLICATION_ENV);
+        }
         $mailer = $this->createMock(Mailer::class);
-        $mailer->expects($this->once())->method('send')->will(
-            $this->throwException(
-                new \VuFind\Exception\Mail(
-                    'Technical message',
-                    \VuFind\Exception\Mail::ERROR_UNKNOWN
-                )
+        $mailer->expects($this->once())->method('send')->willThrowException(
+            new \VuFind\Exception\Mail(
+                'Technical message',
+                \VuFind\Exception\Mail::ERROR_UNKNOWN
             )
         );
         try {
             $mailer->send('to@example.com', 'from@example.com', 'subject', 'body');
         } catch (\VuFind\Exception\Mail $e) {
-            $this->assertEquals('email_failure', $e->getDisplayMessage());
+            $this->assertSame('email_failure', $e->getDisplayMessage());
         }
     }
 
     /**
-     * Test sendLink
+     * Test sendLink.
      *
      * @return void
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function testSendLink()
     {
-        $viewCallback = function ($in): bool {
-            return $in['msgUrl'] == 'http://foo'
-                && $in['to'] == 'to@example.com;to2@example.com'
-                && $in['from'] == 'from@example.com'
-                && $in['message'] == 'message';
-        };
-        $view = $this->getMockBuilder(\Laminas\View\Renderer\PhpRenderer::class)
-            ->addMethods(['partial'])->getMock();
-        $view->expects($this->once())->method('partial')
-            ->with($this->equalTo('Email/share-link.phtml'), $this->callback($viewCallback))
-            ->will($this->returnValue('body'));
+        $renderer = $this->createMock(TemplateRendererInterface::class);
+        $renderer->method('renderTemplateAsString')
+            ->willReturnCallback(
+                function (?\Psr\Http\Message\ServerRequestInterface $request, ?string $template, array $params) {
+                    $this->assertSame('Email/share-link.phtml', $template);
+                    $this->assertSame('http://foo', $params['msgUrl']);
+                    $this->assertSame('to@example.com;to2@example.com', $params['to']);
+                    $this->assertSame('from@example.com', $params['from']);
+                    $this->assertSame('message', $params['message']);
+                    return 'body';
+                }
+            );
 
         $callback = function ($message): bool {
             $to = $message->getTo();
             return 'to@example.com' === $to[0]->toString()
                 && 'to2@example.com' === $to[1]->toString()
-                && 2 == count($to)
+                && 2 === count($to)
                 && 'from@example.com' == $message->getFrom()[0]->toString()
                 && 'cc@example.com' == $message->getCc()[0]->toString()
                 && 'body' == $message->getBody()->getBody()
                 && 'Library Catalog Search Result' == $message->getSubject();
         };
-        $mailer = $this->getMailer($callback);
+        $mailer = $this->getMailer($callback, $renderer);
         $mailer->setMaxRecipients(2);
         $mailer->sendLink(
             'to@example.com;to2@example.com',
             'from@example.com',
             'message',
             'http://foo',
-            $view,
             null,
             'cc@example.com'
         );
     }
 
     /**
-     * Test sendRecord
+     * Test sendRecord.
      *
      * @return void
      */
     public function testSendRecord()
     {
         $driver = $this->createMock(\VuFind\RecordDriver\AbstractBase::class);
-        $driver->expects($this->once())->method('getBreadcrumb')->will($this->returnValue('breadcrumb'));
+        $driver->expects($this->once())->method('getBreadcrumb')->willReturn('breadcrumb');
 
-        $viewCallback = function ($in) use ($driver): bool {
-            return $in['driver'] == $driver
-                && $in['to'] == 'to@example.com'
-                && $in['from'] == 'from@example.com'
-                && $in['message'] == 'message';
-        };
-        $view = $this->getMockBuilder(\Laminas\View\Renderer\PhpRenderer::class)
-            ->addMethods(['partial'])->getMock();
-        $view->expects($this->once())->method('partial')
-            ->with($this->equalTo('Email/record.phtml'), $this->callback($viewCallback))
-            ->will($this->returnValue('body'));
+        $templateRenderer = $this->createMock(LaminasTemplateRenderer::class);
+        $templateRenderer->expects($this->once())->method('renderTemplateAsString')
+            ->willReturnCallback(
+                function (
+                    ?ServerRequestInterface $request = null,
+                    ?string $template = null,
+                    array $params = [],
+                    array $childTemplates = []
+                ) use ($driver): string {
+                    $this->assertNotInstanceOf(ServerRequestInterface::class, $request);
+                    $this->assertSame('Email/record.phtml', $template);
+                    $this->assertSame($driver, $params['driver']);
+                    $this->assertSame('to@example.com', $params['to']);
+                    $this->assertSame('from@example.com', $params['from']);
+                    $this->assertSame('message', $params['message']);
+                    $this->assertEmpty($childTemplates);
+
+                    return 'body';
+                }
+            );
 
         $callback = function ($message): bool {
             return 'to@example.com' == $message->getTo()[0]->toString()
@@ -472,8 +488,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
                 && 'body' == $message->getBody()->getBody()
                 && 'Library Catalog Record: breadcrumb' == $message->getSubject();
         };
-        $mailer = $this->getMailer($callback);
-        $mailer->sendRecord('to@example.com', 'from@example.com', 'message', $driver, $view);
+        $mailer = $this->getMailer($callback, $templateRenderer);
+        $mailer->sendRecord('to@example.com', 'from@example.com', 'message', $driver);
     }
 
     /**
@@ -500,18 +516,19 @@ class MailerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Create mailer with a mock transport
+     * Create mailer with a mock transport.
      *
-     * @param ?callable $callback Mock send method result callback
+     * @param ?callable                  $callback Mock send method result callback
+     * @param ?TemplateRendererInterface $renderer Template renderer
      *
      * @return Mailer
      */
-    protected function getMailer($callback = null)
+    protected function getMailer($callback = null, ?TemplateRendererInterface $renderer = null)
     {
         $transport = $this->createMock(MailerInterface::class);
         if ($callback) {
             $transport->expects($this->once())->method('send')->with($this->callback($callback));
         }
-        return new Mailer($transport);
+        return new Mailer($transport, $renderer ?? $this->createStub(TemplateRendererInterface::class));
     }
 }

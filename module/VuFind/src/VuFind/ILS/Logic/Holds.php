@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Hold Logic Class
+ * Hold Logic Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  ILS_Logic
@@ -37,7 +37,7 @@ use function in_array;
 use function is_array;
 
 /**
- * Hold Logic Class
+ * Hold Logic Class.
  *
  * @category VuFind
  * @package  ILS_Logic
@@ -49,65 +49,19 @@ use function is_array;
 class Holds
 {
     /**
-     * ILS authenticator
-     *
-     * @var \VuFind\Auth\ILSAuthenticator
-     */
-    protected $ilsAuth;
-
-    /**
-     * Catalog connection object
-     *
-     * @var ILSConnection
-     */
-    protected $catalog;
-
-    /**
-     * HMAC generator
-     *
-     * @var \VuFind\Crypt\HMAC
-     */
-    protected $hmac;
-
-    /**
-     * VuFind configuration
-     *
-     * @var \VuFind\Config\Config
-     */
-    protected $config;
-
-    /**
-     * Holding locations to hide from display
-     *
-     * @var array
-     */
-    protected $hideHoldings = [];
-
-    /**
-     * Constructor
+     * Constructor.
      *
      * @param \VuFind\Auth\ILSAuthenticator $ilsAuth ILS authenticator
-     * @param ILSConnection                 $ils     A catalog connection
+     * @param ILSConnection                 $catalog A catalog connection
      * @param \VuFind\Crypt\HMAC            $hmac    HMAC generator
-     * @param \VuFind\Config\Config         $config  VuFind configuration
+     * @param array                         $config  VuFind configuration
      */
     public function __construct(
-        \VuFind\Auth\ILSAuthenticator $ilsAuth,
-        ILSConnection $ils,
-        \VuFind\Crypt\HMAC $hmac,
-        \VuFind\Config\Config $config
+        protected \VuFind\Auth\ILSAuthenticator $ilsAuth,
+        protected ILSConnection $catalog,
+        protected \VuFind\Crypt\HMAC $hmac,
+        protected array $config
     ) {
-        $this->ilsAuth = $ilsAuth;
-        $this->hmac = $hmac;
-        $this->config = $config;
-
-        if (isset($this->config->Record->hide_holdings)) {
-            foreach ($this->config->Record->hide_holdings as $current) {
-                $this->hideHoldings[] = $current;
-            }
-        }
-
-        $this->catalog = $ils;
     }
 
     /**
@@ -139,13 +93,13 @@ class Holds
                         if (empty($item[$fieldName])) {
                             // begin aliasing
                             if (
-                                $fieldName == 'notes'
+                                $fieldName === 'notes'
                                 && !empty($item['holdings_notes'])
                             ) {
                                 // using notes as alias for holdings_notes
                                 $item[$fieldName] = $item['holdings_notes'];
                             } elseif (
-                                $fieldName == 'holdings_notes'
+                                $fieldName === 'holdings_notes'
                                 && !empty($item['notes'])
                             ) {
                                 // using holdings_notes as alias for notes
@@ -181,20 +135,19 @@ class Holds
 
     /**
      * Public method for getting item holdings from the catalog and selecting which
-     * holding method to call
+     * holding method to call.
      *
-     * @param string $id      A Bib ID
-     * @param array  $ids     A list of Source Records (if catalog is for a
-     * consortium)
-     * @param array  $options Optional options to pass on to getHolding()
+     * @param string $id            A Bib ID
+     * @param array  $ids           A list of Source Records (if catalog is for a consortium)
+     * @param array  $options       Optional options to pass on to getHolding()
+     * @param array  $linkOverrides Optional id and source to override standard record driver
+     * values (used for backends like EDS where the ILS bib ID differs from the record ID used
+     * to create a link).
      *
      * @return array A sorted results set
      */
-    public function getHoldings($id, $ids = null, $options = [])
+    public function getHoldings($id, $ids = null, $options = [], array $linkOverrides = [])
     {
-        if (!$this->catalog) {
-            return [];
-        }
         // Retrieve stored patron credentials; it is the responsibility of the
         // controller and view to inform the user that these credentials are
         // needed for hold data.
@@ -232,22 +185,24 @@ class Holds
         if ($mode == 'disabled') {
             $holdings = $this->standardHoldings($result);
         } elseif ($mode == 'driver') {
-            $holdings = $this->driverHoldings($result, $config, !empty($blocks));
+            $holdings = $this->driverHoldings($result, $config, !empty($blocks), $linkOverrides);
         } else {
-            $holdings = $this->generateHoldings($result, $mode, $config);
+            $holdings = $this->generateHoldings($result, $mode, $config, $linkOverrides);
         }
 
         $holdings = $this->processStorageRetrievalRequests(
             $holdings,
             $id,
             $patron,
-            !empty($blocks)
+            !empty($blocks),
+            $linkOverrides
         );
         $holdings = $this->processILLRequests(
             $holdings,
             $id,
             $patron,
-            !empty($blocks)
+            !empty($blocks),
+            $linkOverrides
         );
 
         $result['blocks'] = $blocks;
@@ -257,7 +212,7 @@ class Holds
     }
 
     /**
-     * Protected method for standard (i.e. No Holds) holdings
+     * Protected method for standard (i.e. No Holds) holdings.
      *
      * @param array $result A result set returned from a driver
      *
@@ -268,7 +223,7 @@ class Holds
         $holdings = [];
         if ($result['total']) {
             foreach ($result['holdings'] as $copy) {
-                $show = !in_array($copy['location'], $this->hideHoldings);
+                $show = !in_array($copy['location'], $this->getSuppressedLocations());
                 if ($show) {
                     $groupKey = $this->getHoldingsGroupKey($copy);
                     $holdings[$groupKey][] = $copy;
@@ -279,21 +234,24 @@ class Holds
     }
 
     /**
-     * Protected method for driver defined holdings
+     * Protected method for driver defined holdings.
      *
      * @param array $result          A result set returned from a driver
      * @param array $holdConfig      Hold configuration from driver
      * @param bool  $requestsBlocked Are user requests blocked?
+     * @param array $linkOverrides   Optional id and source to override standard record driver
+     * values (used for backends like EDS where the ILS bib ID differs from the record ID used
+     * to create a link).
      *
      * @return array A sorted results set
      */
-    protected function driverHoldings($result, $holdConfig, $requestsBlocked)
+    protected function driverHoldings($result, $holdConfig, $requestsBlocked, array $linkOverrides = [])
     {
         $holdings = [];
 
         if ($result['total']) {
             foreach ($result['holdings'] as $copy) {
-                $show = !in_array($copy['location'], $this->hideHoldings);
+                $show = !in_array($copy['location'], $this->getSuppressedLocations());
                 if ($show) {
                     if ($holdConfig) {
                         // Is this copy holdable / linkable
@@ -305,7 +263,8 @@ class Holds
                             $copy['link'] = $this->getRequestDetails(
                                 $copy,
                                 $holdConfig['HMACKeys'],
-                                'Hold'
+                                'Hold',
+                                $linkOverrides
                             );
                             $copy['linkLightbox'] = true;
                             // If we are unsure whether hold options are available,
@@ -323,25 +282,28 @@ class Holds
     }
 
     /**
-     * Protected method for vufind (i.e. User) defined holdings
+     * Protected method for vufind (i.e. User) defined holdings.
      *
-     * @param array  $result     A result set returned from a driver
-     * @param string $type       The holds mode to be applied from:
+     * @param array  $result        A result set returned from a driver
+     * @param string $type          The holds mode to be applied from:
      * (all, holds, recalls, availability)
-     * @param array  $holdConfig Hold configuration from driver
+     * @param array  $holdConfig    Hold configuration from driver
+     * @param array  $linkOverrides Optional id and source to override standard record driver
+     * values (used for backends like EDS where the ILS bib ID differs from the record ID used
+     * to create a link).
      *
      * @return array A sorted results set
      */
-    protected function generateHoldings($result, $type, $holdConfig)
+    protected function generateHoldings($result, $type, $holdConfig, array $linkOverrides = [])
     {
         $holdings = [];
         $any_available = false;
 
-        $holds_override = $this->config->Catalog->allow_holds_override ?? false;
+        $holds_override = $this->config['Catalog']['allow_holds_override'] ?? false;
 
         if ($result['total']) {
             foreach ($result['holdings'] as $copy) {
-                $show = !in_array($copy['location'], $this->hideHoldings);
+                $show = isset($copy['location']) && !in_array($copy['location'], $this->getSuppressedLocations());
                 if ($show) {
                     $groupKey = $this->getHoldingsGroupKey($copy);
                     $holdings[$groupKey][] = $copy;
@@ -375,7 +337,7 @@ class Holds
                                 break;
                             case 'availability':
                                 $addlink = !$copy['availability']->isAvailable()
-                                    && ($any_available == false);
+                                    && ($any_available === false);
                                 break;
                             default:
                                 $addlink = false;
@@ -399,7 +361,8 @@ class Holds
                                     = $this->getRequestDetails(
                                         $copy,
                                         $holdConfig['HMACKeys'],
-                                        'Hold'
+                                        'Hold',
+                                        $linkOverrides
                                     );
                                 $holdings[$location_key][$copy_key]['linkLightbox']
                                     = true;
@@ -420,6 +383,9 @@ class Holds
      * @param string $id              Record ID
      * @param array  $patron          Patron
      * @param bool   $requestsBlocked Are user requests blocked?
+     * @param array  $linkOverrides   Optional id and source to override standard record driver
+     * values (used for backends like EDS where the ILS bib ID differs from the record ID used
+     * to create a link).
      *
      * @return array Modified holdings
      */
@@ -427,7 +393,8 @@ class Holds
         $holdings,
         $id,
         $patron,
-        $requestsBlocked
+        $requestsBlocked,
+        array $linkOverrides = []
     ) {
         if (!is_array($holdings)) {
             return $holdings;
@@ -456,7 +423,8 @@ class Holds
                     $copy['storageRetrievalRequestLink'] = $this->getRequestDetails(
                         $copy,
                         $requestConfig['HMACKeys'],
-                        'StorageRetrievalRequest'
+                        'StorageRetrievalRequest',
+                        $linkOverrides
                     );
                     // If we are unsure whether request options are
                     // available, set a flag so we can check later via AJAX:
@@ -475,16 +443,19 @@ class Holds
      * @param string $id              Record ID
      * @param array  $patron          Patron
      * @param bool   $requestsBlocked Are user requests blocked?
+     * @param array  $linkOverrides   Optional id and source to override standard record driver
+     * values (used for backends like EDS where the ILS bib ID differs from the record ID used
+     * to create a link).
      *
      * @return array Modified holdings
      */
-    protected function processILLRequests($holdings, $id, $patron, $requestsBlocked)
+    protected function processILLRequests($holdings, $id, $patron, $requestsBlocked, array $linkOverrides = [])
     {
         if (!is_array($holdings)) {
             return $holdings;
         }
 
-        // Are storage retrieval requests allowed?
+        // Are ILL requests allowed?
         $requestConfig = $this->catalog->checkFunction(
             'ILLRequests',
             compact('id', 'patron')
@@ -506,7 +477,8 @@ class Holds
                     $copy['ILLRequestLink'] = $this->getRequestDetails(
                         $copy,
                         $requestConfig['HMACKeys'],
-                        'ILLRequest'
+                        'ILLRequest',
+                        $linkOverrides
                     );
                     // If we are unsure whether request options are
                     // available, set a flag so we can check later via AJAX:
@@ -519,17 +491,20 @@ class Holds
     }
 
     /**
-     * Get Hold Form
+     * Get Hold Form.
      *
      * Supplies holdLogic with the form details required to place a request
      *
-     * @param array  $details  An array of item data
-     * @param array  $HMACKeys An array of keys to hash
-     * @param string $action   The action for which the details are built
+     * @param array  $details       An array of item data
+     * @param array  $HMACKeys      An array of keys to hash
+     * @param string $action        The action for which the details are built
+     * @param array  $linkOverrides Optional id and source to override standard record driver
+     * values (used for backends like EDS where the ILS bib ID differs from the record ID used
+     * to create a link).
      *
-     * @return array             Details for generating URL
+     * @return array Details for generating URL
      */
-    protected function getRequestDetails($details, $HMACKeys, $action)
+    protected function getRequestDetails($details, $HMACKeys, $action, array $linkOverrides = [])
     {
         // Include request type in the details
         $details['requestType'] = $action;
@@ -559,14 +534,16 @@ class Holds
 
         // Build Params
         return [
-            'action' => $action, 'record' => $details['id'],
-            'source' => $details['source'] ?? DEFAULT_SEARCH_BACKEND,
-            'query' => $queryString, 'anchor' => '#tabnav',
+            'action' => $action,
+            'record' => $linkOverrides['id'] ?? $details['id'],
+            'source' => $linkOverrides['source'] ?? $details['source'] ?? DEFAULT_SEARCH_BACKEND,
+            'query' => $queryString,
+            'anchor' => '#tabnav',
         ];
     }
 
     /**
-     * Get a grouping key for a holdings item
+     * Get a grouping key for a holdings item.
      *
      * @param array $copy Item information
      *
@@ -575,7 +552,7 @@ class Holds
     protected function getHoldingsGroupKey($copy)
     {
         // Group by holdings id and location unless configured otherwise
-        $grouping = $this->config->Catalog->holdings_grouping
+        $grouping = $this->config['Catalog']['holdings_grouping']
             ?? 'holdings_id,location';
 
         $groupKey = '';
@@ -595,7 +572,7 @@ class Holds
             }
 
             if (isset($copy[$key])) {
-                if ($groupKey != '') {
+                if ($groupKey !== '') {
                     $groupKey .= '|';
                 }
                 $groupKey .= $copy[$key];
@@ -603,7 +580,7 @@ class Holds
         }
 
         // default:
-        if ($groupKey == '') {
+        if ($groupKey === '') {
             $groupKey = $copy['location'];
         }
 
@@ -617,6 +594,6 @@ class Holds
      */
     public function getSuppressedLocations()
     {
-        return $this->hideHoldings;
+        return (array)($this->config['Record']['hide_holdings'] ?? []);
     }
 }

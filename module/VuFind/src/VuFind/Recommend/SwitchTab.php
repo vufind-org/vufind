@@ -2,7 +2,7 @@
 
 /**
  * SwitchTab Recommendations Module
- * Recommends to use another SearchTab
+ * Recommends to use another SearchTab.
  *
  * PHP version 8
  *
@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Recommendations
@@ -31,7 +31,7 @@
 namespace VuFind\Recommend;
 
 /**
- * SwitchType Recommendations Module
+ * SwitchType Recommendations Module.
  *
  * This class recommends switching to a different search type.
  *
@@ -44,7 +44,7 @@ namespace VuFind\Recommend;
 class SwitchTab implements RecommendInterface
 {
     /**
-     * Current tab settings
+     * Current tab settings.
      *
      * @var array
      */
@@ -69,12 +69,12 @@ class SwitchTab implements RecommendInterface
      * be needed.
      *
      * @param \VuFind\Search\Base\Params $params  Search parameter object
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array                      $request Parameter array representing user
      * request.
      *
      * @return void
      */
-    public function init($params, $request)
+    public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
     }
 

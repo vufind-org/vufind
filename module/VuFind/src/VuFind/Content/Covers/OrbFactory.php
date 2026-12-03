@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Orb cover loader factory
+ * Orb cover loader factory.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Content
@@ -35,7 +35,7 @@ use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 
 /**
- * Orb cover loader factory
+ * Orb cover loader factory.
  *
  * @category VuFind
  * @package  Content
@@ -46,7 +46,7 @@ use Psr\Container\ContainerInterface;
 class OrbFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
 {
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -58,8 +58,6 @@ class OrbFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,
@@ -69,18 +67,14 @@ class OrbFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
         if (!empty($options)) {
             throw new \Exception('Unexpected options passed to factory.');
         }
-        $configPluginManager = $container->get(\VuFind\Config\PluginManager::class);
-        $config = $configPluginManager->get('config');
-        $url = $config->Orb->url ?? 'api.base-orb.fr/v1';
-        if (!isset($config->Orb->user)) {
+        $config = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('config');
+        $url = $config['Orb']['url'] ?? 'api.base-orb.fr/v1';
+        if (!isset($config['Orb']['user'])) {
             throw new \Exception("Orb 'user' not set in VuFind config");
         }
-        if (!isset($config->Orb->key)) {
+        if (!isset($config['Orb']['key'])) {
             throw new \Exception("Orb 'key' not set in VuFind config");
         }
-        $orb = new $requestedName($url, $config->Orb->user, $config->Orb->key);
-        $cachingDownloader = $container->get(\VuFind\Http\CachingDownloader::class);
-        $orb->setCachingDownloader($cachingDownloader);
-        return $orb;
+        return new $requestedName($url, $config['Orb']['user'], $config['Orb']['key']);
     }
 }

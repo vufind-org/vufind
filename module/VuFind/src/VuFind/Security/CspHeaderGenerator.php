@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class CspHeaderGenerator
+ * Class CspHeaderGenerator.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Security
@@ -45,30 +45,21 @@ use function in_array;
  * @author   Josef Moravec <moravec@mzk.cz>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/ Wiki
- *
- * @SuppressWarnings(PHPMD.NumberOfChildren)
  */
 class CspHeaderGenerator implements
-    \Laminas\Log\LoggerAwareInterface
+    \Psr\Log\LoggerAwareInterface
 {
     use \VuFind\Log\LoggerAwareTrait;
 
     /**
-     * Configuration for generator from contensecuritypolicy.ini
-     *
-     * @var array
-     */
-    protected $config;
-
-    /**
-     * Generated nonce used for one request
+     * Generated nonce used for one request.
      *
      * @var string
      */
     protected $nonce;
 
     /**
-     * List of directives that can work with nonce
+     * List of directives that can work with nonce.
      *
      * @var string[]
      */
@@ -77,17 +68,16 @@ class CspHeaderGenerator implements
     /**
      * CspHeaderGenerator constructor.
      *
-     * @param \VuFind\Config\Config           $config         Configuration
+     * @param array                           $config         Configuration
      * @param \VuFind\Security\NonceGenerator $nonceGenerator Nonce generator
      */
-    public function __construct($config, $nonceGenerator)
+    public function __construct(protected array $config, $nonceGenerator)
     {
         $this->nonce = $nonceGenerator->getNonce();
-        $this->config = $config->toArray();
     }
 
     /**
-     * Create all relevant CSP-related headers based on given configuration
+     * Create all relevant CSP-related headers based on given configuration.
      *
      * @return array
      */
@@ -107,19 +97,7 @@ class CspHeaderGenerator implements
     }
 
     /**
-     * Create CSP header base on given configuration
-     *
-     * @return ContentSecurityPolicy
-     *
-     * @deprecated Use getCspHeader instead
-     */
-    public function getHeader()
-    {
-        return $this->getCspHeader();
-    }
-
-    /**
-     * Create CSP header base on given configuration
+     * Create CSP header base on given configuration.
      *
      * @return ContentSecurityPolicy
      */
@@ -151,7 +129,7 @@ class CspHeaderGenerator implements
     }
 
     /**
-     * Create header object
+     * Create header object.
      *
      * @return ContentSecurityPolicy
      */
@@ -167,7 +145,7 @@ class CspHeaderGenerator implements
     }
 
     /**
-     * Create Report-To header based on given configuration
+     * Create Report-To header based on given configuration.
      *
      * @return ?GenericHeader
      */
@@ -204,7 +182,7 @@ class CspHeaderGenerator implements
     }
 
     /**
-     * Create NEL (Network Error Logging) header based on given configuration
+     * Create NEL (Network Error Logging) header based on given configuration.
      *
      * @return ?GenericHeader
      */

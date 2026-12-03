@@ -20,8 +20,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Session_Handlers
@@ -32,7 +32,7 @@
 
 namespace VuFind\Session;
 
-use Laminas\Session\SessionManager;
+use Laminas\Session\ManagerInterface;
 
 use function is_callable;
 
@@ -58,9 +58,9 @@ class Settings
     protected $disableWrite = false;
 
     /**
-     * Session manager (if instantiated)
+     * Session manager (if instantiated).
      *
-     * @var SessionManager
+     * @var ManagerInterface
      */
     protected $manager = null;
 
@@ -100,11 +100,11 @@ class Settings
     /**
      * Set a session manager instance.
      *
-     * @param SessionManager $sessionManager Session manager
+     * @param ManagerInterface $sessionManager Session manager
      *
      * @return Settings
      */
-    public function setSessionManager(SessionManager $sessionManager)
+    public function setSessionManager(ManagerInterface $sessionManager)
     {
         $this->manager = $sessionManager;
         return $this;

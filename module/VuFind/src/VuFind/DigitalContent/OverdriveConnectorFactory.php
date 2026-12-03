@@ -17,9 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301
- * USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  DigitalContent
@@ -52,7 +51,7 @@ class OverdriveConnectorFactory implements
     \Laminas\ServiceManager\Factory\FactoryInterface
 {
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -74,12 +73,12 @@ class OverdriveConnectorFactory implements
             throw new \Exception('Unexpected options sent to factory!');
         }
 
-        $configManager = $container->get(\VuFind\Config\PluginManager::class);
-        $config = $configManager->get('config');
-        $odConfig = $configManager->get('Overdrive');
+        $configManager = $container->get(\VuFind\Config\ConfigManagerInterface::class);
+        $config = $configManager->getConfigArray('config');
+        $odConfig = $configManager->getConfigArray('Overdrive');
 
         // Allow simulated connection if configured:
-        if ($odConfig->API->simulateConnection ?? false) {
+        if ($odConfig['API']['simulateConnection'] ?? false) {
             return new FakeOverdriveConnector($config, $odConfig);
         }
         $auth = $container->get(\VuFind\Auth\ILSAuthenticator::class);
@@ -88,7 +87,7 @@ class OverdriveConnectorFactory implements
         if (PHP_SAPI !== 'cli') {
             $sessionContainer = new \Laminas\Session\Container(
                 'DigitalContent\OverdriveController',
-                $container->get(\Laminas\Session\SessionManager::class)
+                $container->get(\Laminas\Session\ManagerInterface::class)
             );
         }
         $connector = new $requestedName(

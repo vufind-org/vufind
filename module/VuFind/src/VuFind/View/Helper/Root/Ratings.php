@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Ratings view helper
+ * Ratings view helper.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -30,9 +30,10 @@
 namespace VuFind\View\Helper\Root;
 
 use VuFind\Ratings\RatingsService;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
- * Ratings view helper
+ * Ratings view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -40,13 +41,14 @@ use VuFind\Ratings\RatingsService;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class Ratings extends \Laminas\View\Helper\AbstractHelper
+class Ratings
 {
     /**
      * Config constructor.
      *
      * @param RatingsService $service Ratings service
      */
+    #[Autowire]
     public function __construct(protected RatingsService $service)
     {
     }

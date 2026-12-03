@@ -1,5 +1,5 @@
 <div class="odaction">
-  <?php if($action == 'getTitle'): ?>
+  <?php if ($action == 'getTitle'): ?>
     <h2><?=$this->transEsc($actionTitleCode)?>
         <span class="odbrand float-start">
           <img class="media-left" alt="OverDrive" src="<?=$this->imageLink('OverDrive_Logo_28x28_rgb.jpg')?>">
@@ -77,18 +77,17 @@
         <?php elseif ($result->code == 'OD_CODE_ALREADY_ON_HOLD'): ?>
             <div class="alert alert-warning">
                 <div class="moreInfo">
-                    <?=$this->transEsc('od_is_on_hold');
-                    if ($hold->holdReadyForCheckout):
-                        echo $this->transEsc('od_hold_now_avail', ['%%expireDate%%' => $result->data->hold->holdExpires]);
-                    else:
-                        echo $this->transEsc(
+                    <?=$this->transEsc('od_is_on_hold')?>
+                    <?=$hold->holdReadyForCheckout
+                        ? $this->transEsc('od_hold_now_avail', ['%%expireDate%%' => $result->data->hold->holdExpires])
+                        : $this->transEsc(
                             'od_hold_queue',
                             [
                                 '%%holdPosition%%' => $result->data->hold->holdListPosition,
                                 '%%numberOfHolds%%' => $result->data->hold->numberOfHolds,
                             ]
                         );
-                    endif; ?>
+                    ?>
                 </div>
             </div>
         <?php else: ?>
@@ -118,18 +117,17 @@
         <?php elseif ($result->code == 'OD_CODE_ALREADY_ON_HOLD'): ?>
         <div class="alert alert-warning">
             <div class="moreInfo">
-                <?=$this->transEsc('od_is_on_hold');
-                if ($hold->holdReadyForCheckout):
-                    echo $this->transEsc('od_hold_now_avail', ['%%expireDate%%' => $result->data->hold->holdExpires]);
-                else:
-                    echo $this->transEsc(
+                <?=$this->transEsc('od_is_on_hold')?>
+                <?=$hold->holdReadyForCheckout
+                    ? $this->transEsc('od_hold_now_avail', ['%%expireDate%%' => $result->data->hold->holdExpires])
+                    : $this->transEsc(
                         'od_hold_queue',
                         [
                             '%%holdPosition%%' => $result->data->hold->holdListPosition,
                             '%%numberOfHolds%%' => $result->data->hold->numberOfHolds,
                         ]
                     );
-                endif; ?>
+                ?>
             </div>
         </div>
         <?php else: ?>
@@ -159,7 +157,7 @@
                 <label id="select-suspension-label"><?=$this->transEsc('od_susp_hold_confirm')?></label>
                 <select class="form-select" name="suspendValue" id="select-suspension" data-open="false">
                     <option value="0" selected=""><?=$this->transEsc('od_susp_asap')?></option>
-                    <?php $durations = $this->config()->get('Overdrive')->Overdrive->suspendDurations ?? [7, 14, 21, 28, 60, 90, 180]; ?>
+                    <?php $durations = $this->config()->getArray('Overdrive')['Overdrive']['suspendDurations'] ?? [7, 14, 21, 28, 60, 90, 180]; ?>
                     <?php foreach ($durations as $duration): ?>
                       <option value="<?=$duration?>"><?=$this->transEsc('od_susp_after', ['%%days%%' => $duration])?></option>
                     <?php endforeach; ?>
@@ -178,7 +176,7 @@
             <div class="form-group">
                 <label id="select-suspension-label"><?=$this->transEsc('od_susp_hold_confirm')?></label>
                 <select class="form-select" name="suspendValue"  id="select-suspension" data-open="false">
-                    <?php $durations = $this->config()->get('Overdrive')->Overdrive->suspendDurations ?? [7, 14, 21, 28, 60, 90, 180]; ?>
+                    <?php $durations = $this->config()->getArray('Overdrive')['Overdrive']['suspendDurations'] ?? [7, 14, 21, 28, 60, 90, 180]; ?>
                     <?php foreach ($durations as $duration): ?>
                       <option value="<?=$duration?>"><?=$this->transEsc('od_susp_after', ['%%days%%' => $duration])?></option>
                     <?php endforeach; ?>

@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  CAPTCHA
@@ -29,13 +29,14 @@
 
 namespace VuFind\Captcha;
 
+use Gregwar\Captcha\CaptchaBuilder;
+use Gregwar\Captcha\PhraseBuilder;
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
-
-use function is_callable;
+use VuFind\Session\SessionContainerRegistry;
 
 /**
  * Image CAPTCHA factory.
@@ -49,7 +50,7 @@ use function is_callable;
 class ImageFactory implements FactoryInterface
 {
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -71,46 +72,33 @@ class ImageFactory implements FactoryInterface
             throw new \Exception('Unexpected options passed to factory.');
         }
 
-        $cacheManager = $container->get(\VuFind\Cache\Manager::class);
-        $cacheOptions = $cacheManager->getCache('public')->getOptions();
-        if (!is_callable([$cacheOptions, 'getCacheDir'])) {
-            throw new \Exception('Image CAPTCHA requires access to public cache; is cache disabled?');
-        }
-        $imageOptions = [
-            'font' => APPLICATION_PATH
-                    . '/vendor/webfontkit/open-sans/fonts/opensans-regular.ttf',
-            'imgDir' => $cacheOptions->getCacheDir(),
-        ];
+        $config = $container->get(\VuFind\Config\ConfigManagerInterface::class)
+            ->getConfigArray('config')['Captcha'] ?? [];
 
-        $config = $container->get(\VuFind\Config\PluginManager::class)
-            ->get('config');
+        $phraseBuilder = new PhraseBuilder((int)($config['image_length'] ?? 8));
+        $captchaBuilder = new CaptchaBuilder(builder: $phraseBuilder);
+        $captchaBuilder->setImageType('png');
 
-        if (isset($config->Captcha->image_length)) {
-            $imageOptions['wordLen'] = $config->Captcha->image_length;
+        if (null !== ($distortion = $config['image_distortion'] ?? null)) {
+            $captchaBuilder->setDistortion((bool)$distortion);
         }
-        if (isset($config->Captcha->image_width)) {
-            $imageOptions['width'] = $config->Captcha->image_width;
+        if (null !== ($scatter = $config['image_scatter_effect'] ?? null)) {
+            $captchaBuilder->setScatterEffect((bool)$scatter);
         }
-        if (isset($config->Captcha->image_height)) {
-            $imageOptions['height'] = $config->Captcha->image_height;
+        if (null !== ($behind = $config['image_max_behind_lines'] ?? null)) {
+            $captchaBuilder->setMaxBehindLines((int)$behind);
         }
-        if (isset($config->Captcha->image_fontSize)) {
-            $imageOptions['fsize'] = $config->Captcha->image_fontSize;
+        if (null !== ($front = $config['image_max_front_lines'] ?? null)) {
+            $captchaBuilder->setMaxFrontLines((int)$front);
         }
-        if (isset($config->Captcha->image_dotNoiseLevel)) {
-            $imageOptions['dotNoiseLevel'] = $config->Captcha->image_dotNoiseLevel;
-        }
-        if (isset($config->Captcha->image_lineNoiseLevel)) {
-            $imageOptions['lineNoiseLevel'] = $config->Captcha->image_lineNoiseLevel;
-        }
+        $width = (int)($config['image_width'] ?? 200);
+        $height = (int)($config['image_height'] ?? 50);
 
-        $baseUrl = rtrim(
-            ($container->get('ViewHelperManager')->get('url'))('home') ?? '',
-            '/'
-        );
         return new $requestedName(
-            new \Laminas\Captcha\Image($imageOptions),
-            "$baseUrl/cache/"
+            $captchaBuilder,
+            $container->get(SessionContainerRegistry::class)->get('ImageCaptcha'),
+            $width,
+            $height
         );
     }
 }

@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -46,47 +46,26 @@ use VuFindSearch\Service;
 class InjectHighlightingListener
 {
     /**
-     * Backend.
-     *
-     * @var BackendInterface
-     */
-    protected $backend;
-
-    /**
      * Is highlighting active?
      *
      * @var bool
      */
-    protected $active = false;
-
-    /**
-     * Fields to highlight when active.
-     *
-     * @var string
-     */
-    protected $fieldList;
-
-    /**
-     * Extra Solr highlighting parameters.
-     *
-     * @var array
-     */
-    protected $extraHighlightingParameters;
+    protected bool $active = false;
 
     /**
      * Constructor.
      *
-     * @param BackendInterface $backend   Backend
-     * @param string           $fieldList Field(s) to highlight (hl.fl param)
-     * @param array            $extras    Extra Solr highlighting parameters
+     * @param BackendInterface $backend                     Backend
+     * @param string           $fieldList                   Field(s) to highlight when active (hl.fl param)
+     * @param array            $extraHighlightingParameters Extra Solr highlighting parameters
      *
      * @return void
      */
-    public function __construct(BackendInterface $backend, $fieldList = '*', $extras = [])
-    {
-        $this->backend = $backend;
-        $this->fieldList = $fieldList;
-        $this->extraHighlightingParameters = $extras;
+    public function __construct(
+        protected BackendInterface $backend,
+        protected string $fieldList = '*',
+        protected array $extraHighlightingParameters = []
+    ) {
     }
 
     /**
@@ -96,7 +75,7 @@ class InjectHighlightingListener
      *
      * @return void
      */
-    public function attach(SharedEventManagerInterface $manager)
+    public function attach(SharedEventManagerInterface $manager): void
     {
         $manager->attach(
             Service::class,
@@ -112,7 +91,7 @@ class InjectHighlightingListener
      *
      * @return EventInterface
      */
-    public function onSearchPre(EventInterface $event)
+    public function onSearchPre(EventInterface $event): EventInterface
     {
         $command = $event->getParam('command');
         if ($command->getContext() != 'search') {

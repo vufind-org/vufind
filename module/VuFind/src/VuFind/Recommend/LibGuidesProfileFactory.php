@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Recommendations
@@ -46,7 +46,7 @@ use Psr\Container\ContainerInterface;
 class LibGuidesProfileFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
 {
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -58,8 +58,6 @@ class LibGuidesProfileFactory implements \Laminas\ServiceManager\Factory\Factory
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,
@@ -71,8 +69,7 @@ class LibGuidesProfileFactory implements \Laminas\ServiceManager\Factory\Factory
         }
         return new $requestedName(
             $container->get(\VuFind\Connection\LibGuides::class),
-            $container->get(\VuFind\Config\PluginManager::class)
-                ->get('LibGuidesAPI'),
+            $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('LibGuidesAPI'),
             $container->get(\VuFind\Cache\Manager::class)
                 ->getCache('object'),
         );

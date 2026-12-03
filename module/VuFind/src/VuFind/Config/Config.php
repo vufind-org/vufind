@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Configuration object
+ * Configuration object.
  *
  * This is a lightweight replacement for the deprecated Laminas\Config\Config class.
  * It will eventually be deprecated and removed, but it will help ease the migration
@@ -21,8 +21,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Config
@@ -35,25 +35,26 @@ namespace VuFind\Config;
 
 use ArrayAccess;
 use Countable;
-use Exception;
 use Iterator;
+use VuFind\Exception\ConfigException;
 
 use function count;
 use function is_array;
 
 /**
- * Configuration object
+ * Configuration object.
  *
- * @category VuFind
- * @package  Config
- * @author   Demian Katz <demian.katz@villanova.edu>
- * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org Main Site
+ * @category   VuFind
+ * @package    Config
+ * @author     Demian Katz <demian.katz@villanova.edu>
+ * @license    http://opensource.org/licenses/gpl-2.0.php GNU General Public License
+ * @link       https://vufind.org Main Site
+ * @deprecated An array is now used in place of Config objects, and support will be removed in 13.0
  */
 class Config implements ArrayAccess, Countable, Iterator
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param array $data Configuration array
      */
@@ -62,7 +63,7 @@ class Config implements ArrayAccess, Countable, Iterator
     }
 
     /**
-     * Get a property of the configuration (which may be a nested Config object)
+     * Get a property of the configuration (which may be a nested Config object).
      *
      * @param string $key     Property name
      * @param mixed  $default Default value to use if $key is unset
@@ -78,7 +79,7 @@ class Config implements ArrayAccess, Countable, Iterator
     }
 
     /**
-     * Get a property of the configuration (which may be a nested Config object)
+     * Get a property of the configuration (which may be a nested Config object).
      *
      * @param string $key Property name
      *
@@ -96,11 +97,11 @@ class Config implements ArrayAccess, Countable, Iterator
      * @param mixed  $value Value being set
      *
      * @return void
-     * @throws Exception
+     * @throws ConfigException
      */
     public function __set(string $key, mixed $value): void
     {
-        throw new \Exception("Config is immutable; cannot set $key to $value");
+        throw new ConfigException("Config is immutable; cannot set $key to $value");
     }
 
     /**
@@ -121,11 +122,11 @@ class Config implements ArrayAccess, Countable, Iterator
      * @param string $key Key to unset
      *
      * @return void
-     * @throws Exception
+     * @throws ConfigException
      */
     public function __unset(string $key): void
     {
-        throw new \Exception("Config is immutable; cannot unset $key");
+        throw new ConfigException("Config is immutable; cannot unset $key");
     }
 
     /**
@@ -138,7 +139,7 @@ class Config implements ArrayAccess, Countable, Iterator
         if (empty($this->data)) {
             return '';
         }
-        throw new \Exception('Config cannot be converted to string');
+        throw new ConfigException('Config cannot be converted to string');
     }
 
     /**
@@ -182,7 +183,7 @@ class Config implements ArrayAccess, Countable, Iterator
      * @param mixed $value  New value
      *
      * @return void
-     * @throws Exception
+     * @throws ConfigException
      */
     public function offsetSet(mixed $offset, mixed $value): void
     {
@@ -195,7 +196,7 @@ class Config implements ArrayAccess, Countable, Iterator
      * @param mixed $offset Offset to unset
      *
      * @return void
-     * @throws Exception
+     * @throws ConfigException
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -259,6 +260,7 @@ class Config implements ArrayAccess, Countable, Iterator
      */
     public function valid(): bool
     {
-        return isset($this->data[$this->key()]);
+        $key = $this->key();
+        return null !== $key && isset($this->data[$key]);
     }
 }

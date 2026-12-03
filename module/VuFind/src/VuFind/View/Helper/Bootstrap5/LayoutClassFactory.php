@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -34,6 +34,7 @@ use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
+use VuFind\View\GlobalsContainer;
 
 /**
  * LayoutClass helper factory.
@@ -47,7 +48,7 @@ use Psr\Container\ContainerInterface;
 class LayoutClassFactory implements FactoryInterface
 {
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -66,20 +67,23 @@ class LayoutClassFactory implements FactoryInterface
         ?array $options = null
     ) {
         if (!empty($options)) {
-            throw new \Exception('Unexpected options sent to factory.');
+            throw new \Exception('Unexpected options passed to factory.');
         }
-        $config = $container->get(\VuFind\Config\PluginManager::class)
-            ->get('config');
-        $sidebarOnLeft = $config->Site->sidebarOnLeft ?? false;
-        $mirror = $config->Site->mirrorSidebarInRTL ?? true;
-        $offcanvas = $config->Site->offcanvas ?? false;
-        // The right-to-left setting is injected into the layout by the Bootstrapper;
-        // pull it back out here to avoid duplicate effort, then use it to apply
-        // the mirror setting appropriately.
-        $layout = $container->get('ViewManager')->getViewModel();
-        if ($layout->rtl && $mirror) {
+        $config = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('config')['Site'];
+        $sidebarOnLeft = $config['sidebarOnLeft'] ?? false;
+        $mirror = $config['mirrorSidebarInRTL'] ?? true;
+        $offcanvas = $config['offcanvas'] ?? false;
+        // The right-to-left setting is injected into the globals by the Bootstrapper; pull it back out here to avoid
+        // duplicate effort, then use it to apply the mirror setting appropriately.
+        $globals = $container->get(GlobalsContainer::class);
+        if ($globals['rtl'] && $mirror) {
             $sidebarOnLeft = !$sidebarOnLeft;
         }
-        return new $requestedName($sidebarOnLeft, $offcanvas, $layout->rtl);
+        return new $requestedName(
+            $sidebarOnLeft,
+            $offcanvas,
+            $globals['rtl'],
+            $globals
+        );
     }
 }

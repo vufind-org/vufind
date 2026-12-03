@@ -1,7 +1,7 @@
 <?php
 
 /**
- * GoogleAnalytics view helper
+ * GoogleAnalytics view helper.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -29,10 +29,11 @@
 
 namespace VuFind\View\Helper\Root;
 
-use function is_array;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFindTheme\View\Helper\AssetManager;
 
 /**
- * GoogleAnalytics view helper
+ * GoogleAnalytics view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -40,50 +41,37 @@ use function is_array;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
  */
-class GoogleAnalytics extends \Laminas\View\Helper\AbstractHelper
+class GoogleAnalytics
 {
     /**
-     * API key (false if disabled)
-     *
-     * @var string|bool
-     */
-    protected $key;
-
-    /**
-     * Options to pass to the ga() create command.
+     * Options to pass to the gtag() config command.
      *
      * @var string
      */
-    protected $createOptions;
+    protected string $createOptions;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param string|bool $key     API key (false if disabled)
-     * @param bool|array  $options Configuration options (supported options:
-     * 'universal' and 'create_options_js'). If a boolean is provided instead of
-     * an array, that value is used as the 'universal' setting and no other options
-     * are set (for backward compatibility).
+     * @param ?string      $key          API key (null if disabled)
+     * @param AssetManager $assetManager AssetManager Helper
+     * @param array        $options      Configuration options (supported option: 'create_options_js').
      */
-    public function __construct($key, $options = [])
-    {
-        // The second constructor parameter used to be a boolean representing
-        // the "universal" setting, so convert to an array for legacy compatibility:
-        if (!is_array($options)) {
-            $options = ['universal' => (bool)$options];
-        }
-        $this->key = $key;
-        $this->createOptions = $options['create_options_js'] ?? "'auto'";
+    public function __construct(
+        protected ?string $key,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected AssetManager $assetManager,
+        array $options = []
+    ) {
+        $this->createOptions = $options['create_options_js'] ?? '{}';
     }
 
     /**
      * Returns GA Javascript code.
      *
-     * @param string $customUrl override URL to send to Google Analytics
-     *
      * @return string
      */
-    protected function getRawJavascript($customUrl = false)
+    protected function getRawJavascript()
     {
         return <<<JS
             window.dataLayer = window.dataLayer || [];
@@ -96,20 +84,18 @@ class GoogleAnalytics extends \Laminas\View\Helper\AbstractHelper
     /**
      * Returns GA code (if active) or empty string if not.
      *
-     * @param string $customUrl override URL to send to Google Analytics
-     *
      * @return string
      */
-    public function __invoke($customUrl = false)
+    public function __invoke()
     {
         if (!$this->key) {
             return '';
         }
-        $assetManager = $this->getView()->plugin('assetManager');
+
         $url = 'https://www.googletagmanager.com/gtag/js?id=' . urlencode($this->key);
-        $code = $this->getRawJavascript($customUrl);
+        $code = $this->getRawJavascript();
         return
-            $assetManager->outputInlineScriptLink($url, attrs: ['async' => true]) . "\n"
-            . $assetManager->outputInlineScriptString($code);
+            $this->assetManager->outputInlineScriptLink($url, attrs: ['async' => true]) . "\n"
+            . $this->assetManager->outputInlineScriptString($code);
     }
 }

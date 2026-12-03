@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -29,6 +29,8 @@
  */
 
 namespace VuFind\View\Helper\Bootstrap5;
+
+use VuFind\View\GlobalsContainer;
 
 /**
  * Helper class for managing bootstrap theme's high-level (body vs. sidebar) page
@@ -43,6 +45,23 @@ namespace VuFind\View\Helper\Bootstrap5;
 class LayoutClass extends \VuFind\View\Helper\AbstractLayoutClass
 {
     /**
+     * Constructor.
+     *
+     * @param bool             $sidebarOnLeft    Does the sidebar go on the left?
+     * @param bool             $offcanvas        Is offcanvas menu active?
+     * @param bool             $rtl              Are we in right-to-left mode?
+     * @param GlobalsContainer $globalsContainer Global data container
+     */
+    public function __construct(
+        bool $sidebarOnLeft,
+        bool $offcanvas,
+        bool $rtl,
+        protected GlobalsContainer $globalsContainer
+    ) {
+        parent::__construct($sidebarOnLeft, $offcanvas, $rtl);
+    }
+
+    /**
      * Helper to allow easily configurable page layout -- given a broad class
      * name, return appropriate CSS classes to lay out the page according to
      * the current configuration file settings.
@@ -54,9 +73,9 @@ class LayoutClass extends \VuFind\View\Helper\AbstractLayoutClass
      */
     public function __invoke(string $class, bool $hasSidebar = true)
     {
-        $overwrittenSidebarOnLeft = $this->getView()->layout()->sidebarOnLeft;
-        if ($overwrittenSidebarOnLeft !== null) {
-            $this->sidebarOnLeft = $overwrittenSidebarOnLeft;
+        $overriddenSidebarOnLeft = $this->globalsContainer['sidebarOnLeft'] ?? null;
+        if ($overriddenSidebarOnLeft !== null) {
+            $this->sidebarOnLeft = $overriddenSidebarOnLeft;
         }
         switch ($class) {
             case 'mainbody':

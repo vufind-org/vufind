@@ -1,7 +1,7 @@
 <?php
 
 /**
- * EDS API Backend
+ * EDS API Backend.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -33,7 +33,6 @@ namespace VuFindSearch\Backend\EDS;
 use Exception;
 use Laminas\Cache\Storage\StorageInterface as CacheAdapter;
 use Laminas\Session\Container as SessionContainer;
-use VuFind\Config\Config;
 use VuFind\Config\Feature\SecretTrait;
 use VuFindSearch\Backend\AbstractBackend;
 use VuFindSearch\Backend\EDS\Response\RecordCollection;
@@ -46,7 +45,7 @@ use VuFindSearch\Response\RecordCollectionInterface;
 use function in_array;
 
 /**
- *  EDS API Backend
+ *  EDS API Backend.
  *
  * @category VuFind
  * @package  Search
@@ -59,35 +58,35 @@ class Backend extends AbstractBackend
     use SecretTrait;
 
     /**
-     * Client user to make the actually requests to the EdsApi
+     * Client user to make the actually requests to the EdsApi.
      *
      * @var Connector
      */
     protected $client;
 
     /**
-     * Query builder
+     * Query builder.
      *
      * @var QueryBuilder
      */
     protected $queryBuilder;
 
     /**
-     * User name for EBSCO EDS API account if using UID Authentication
+     * User name for EBSCO EDS API account if using UID Authentication.
      *
      * @var string
      */
     protected $userName;
 
     /**
-     * Password for EBSCO EDS API account if using UID Authentication
+     * Password for EBSCO EDS API account if using UID Authentication.
      *
      * @var string
      */
     protected $password;
 
     /**
-     * Profile for EBSCO EDS API account (may be overridden)
+     * Profile for EBSCO EDS API account (may be overridden).
      *
      * @var string
      */
@@ -95,42 +94,42 @@ class Backend extends AbstractBackend
 
     /**
      * Default profile for EBSCO EDS API account (taken from initial config and
-     * never changed)
+     * never changed).
      *
      * @var string
      */
     protected $defaultProfile;
 
     /**
-     * Whether or not to use IP Authentication for communication with the EDS API
+     * Whether or not to use IP Authentication for communication with the EDS API.
      *
      * @var bool
      */
     protected $ipAuth;
 
     /**
-     * Organization EDS API requests are being made for
+     * Organization EDS API requests are being made for.
      *
      * @var string
      */
     protected $orgId;
 
     /**
-     * VuFind Authentication manager
+     * VuFind Authentication manager.
      *
      * @var \VuFind\Auth\Manager
      */
     protected $authManager = null;
 
     /**
-     * Object cache (for storing authentication tokens)
+     * Object cache (for storing authentication tokens).
      *
      * @var CacheAdapter
      */
     protected $cache;
 
     /**
-     * Session container
+     * Session container.
      *
      * @var SessionContainer
      */
@@ -144,11 +143,18 @@ class Backend extends AbstractBackend
     protected $isGuest;
 
     /**
-     * Backend type
+     * Backend type.
      *
      * @var string
      */
     protected $backendType = null;
+
+    /**
+     * Validation config.
+     *
+     * @var array
+     */
+    protected $validationConfig = [];
 
     /**
      * Constructor.
@@ -157,7 +163,7 @@ class Backend extends AbstractBackend
      * @param RecordCollectionFactoryInterface $factory Record collection factory
      * @param CacheAdapter                     $cache   Object cache
      * @param SessionContainer                 $session Session container
-     * @param ?Config                          $config  Object representing EDS.ini
+     * @param ?array                           $config  Object representing EDS.ini
      * @param bool                             $isGuest Is the current user a guest?
      */
     public function __construct(
@@ -165,7 +171,7 @@ class Backend extends AbstractBackend
         RecordCollectionFactoryInterface $factory,
         CacheAdapter $cache,
         SessionContainer $session,
-        ?Config $config = null,
+        ?array $config = null,
         $isGuest = true
     ) {
         // Save dependencies/incoming parameters:
@@ -176,11 +182,12 @@ class Backend extends AbstractBackend
         $this->isGuest = $isGuest;
 
         // Extract key values from configuration:
-        $this->userName = $config->EBSCO_Account->user_name ?? null;
-        $this->password = $this->getSecretFromConfig($config->EBSCO_Account, 'password');
-        $this->ipAuth = $config->EBSCO_Account->ip_auth ?? false;
-        $this->profile = $config->EBSCO_Account->profile ?? null;
-        $this->orgId = $config->EBSCO_Account->organization_id ?? null;
+        $this->userName = $config['EBSCO_Account']['user_name'] ?? null;
+        $this->password = $this->getSecretFromConfig($config['EBSCO_Account'] ?? [], 'password');
+        $this->ipAuth = $config['EBSCO_Account']['ip_auth'] ?? false;
+        $this->profile = $config['EBSCO_Account']['profile'] ?? null;
+        $this->orgId = $config['EBSCO_Account']['organization_id'] ?? null;
+        $this->validationConfig = $config['Validation'] ?? [];
 
         // Save default profile value, since profile property may be overridden:
         $this->defaultProfile = $this->profile;
@@ -228,6 +235,11 @@ class Backend extends AbstractBackend
         $baseParams->set('pageNumber', $page);
 
         $searchModel = $this->paramBagToEBSCOSearchModel($baseParams);
+        if (!$searchModel->isValid()) {
+            // This may happen in the context of a blended search,
+            // when the database is valid for another backend.
+            return $this->createRecordCollection([]);
+        }
         $qs = $searchModel->convertToQueryString();
         $this->debug("Search Model query string: $qs");
         try {
@@ -294,6 +306,62 @@ class Backend extends AbstractBackend
     }
 
     /**
+     * Support method for retrieve(): do the actual EBSCO lookup.
+     *
+     * @param string    $id                  Document identifier
+     * @param string    $authenticationToken Authentication token
+     * @param string    $sessionToken        Session token
+     * @param ?ParamBag $params              Search backend parameters
+     *
+     * @return array
+     * @throws BackendException
+     * @throws ApiException
+     */
+    protected function performEbscoRetrieval(
+        string $id,
+        string $authenticationToken,
+        string $sessionToken,
+        ?ParamBag $params
+    ): array {
+        if ('EDS' === $this->backendType) {
+            $parts = explode(',', $id, 2);
+            if (!isset($parts[1])) {
+                throw new BackendException(
+                    'Retrieval id is not in the correct format.'
+                );
+            }
+            [$dbId, $an] = $parts;
+            $hlTerms = $params?->get('highlightterms') ?? null;
+            $extras = [];
+            if (
+                null !== $params
+                && ($eBookFormat = $params->get('ebookpreferredformat'))
+            ) {
+                $extras['ebookpreferredformat'] = $eBookFormat;
+            }
+            return $this->client->retrieveEdsItem(
+                $an,
+                $dbId,
+                $authenticationToken,
+                $sessionToken,
+                $hlTerms,
+                $extras
+            );
+        } elseif ('EPF' === $this->backendType) {
+            $pubId = $id;
+            return $this->client->retrieveEpfItem(
+                $pubId,
+                $authenticationToken,
+                $sessionToken
+            );
+        } else {
+            throw new BackendException(
+                'Unknown backendType: ' . $this->backendType
+            );
+        }
+    }
+
+    /**
      * Retrieve a single document.
      *
      * @param string    $id     Document identifier
@@ -312,44 +380,7 @@ class Backend extends AbstractBackend
                 $this->profile = $overrideProfile;
             }
             $sessionToken = $this->getSessionToken();
-
-            if ('EDS' === $this->backendType) {
-                $parts = explode(',', $id, 2);
-                if (!isset($parts[1])) {
-                    throw new BackendException(
-                        'Retrieval id is not in the correct format.'
-                    );
-                }
-                [$dbId, $an] = $parts;
-                $hlTerms = (null !== $params)
-                    ? $params->get('highlightterms') : null;
-                $extras = [];
-                if (
-                    null !== $params
-                    && ($eBookFormat = $params->get('ebookpreferredformat'))
-                ) {
-                    $extras['ebookpreferredformat'] = $eBookFormat;
-                }
-                $response = $this->client->retrieveEdsItem(
-                    $an,
-                    $dbId,
-                    $authenticationToken,
-                    $sessionToken,
-                    $hlTerms,
-                    $extras
-                );
-            } elseif ('EPF' === $this->backendType) {
-                $pubId = $id;
-                $response = $this->client->retrieveEpfItem(
-                    $pubId,
-                    $authenticationToken,
-                    $sessionToken
-                );
-            } else {
-                throw new BackendException(
-                    'Unknown backendType: ' . $this->backendType
-                );
-            }
+            $response = $this->performEbscoRetrieval($id, $authenticationToken, $sessionToken, $params);
         } catch (ApiException $e) {
             // Error codes can be reviewed at
             // https://connect.ebsco.com/s/article
@@ -368,13 +399,7 @@ class Backend extends AbstractBackend
                         } else {
                             $sessionToken = $this->getSessionToken(true);
                         }
-                        $response = $this->client->retrieve(
-                            $an,
-                            $dbId,
-                            $authenticationToken,
-                            $sessionToken,
-                            $hlTerms
-                        );
+                        $response = $this->performEbscoRetrieval($id, $authenticationToken, $sessionToken, $params);
                     } catch (Exception $e) {
                         throw new BackendException(
                             $e->getMessage(),
@@ -422,7 +447,11 @@ class Backend extends AbstractBackend
             $options[$key] = in_array($key, $arraySettings)
                 ? $param : $param[0];
         }
-        return new SearchRequestModel($options);
+        $model = new SearchRequestModel($options, $this->validationConfig);
+        if ($this->logger) {
+            $model->setLogger($this->logger);
+        }
+        return $model;
     }
 
     /**
@@ -493,10 +522,26 @@ class Backend extends AbstractBackend
     }
 
     /**
+     * Are the provided credentials valid for use with the API?
+     *
+     * @param string $username Username to check
+     * @param string $password Password to check
+     *
+     * @return bool
+     */
+    protected function credentialsAreValid(string $username, string $password): bool
+    {
+        if ($username === 'USERNAME' || $password === 'PASSWORD') {
+            throw new \Exception('Default EDS credentials detected; service not configured correctly.');
+        }
+        return !empty($username) && !empty($password);
+    }
+
+    /**
      * Obtain the authentication to use with the EDS API from cache if it exists. If
      * not, then generate a new one.
      *
-     * @param bool $isInvalid whether or not the the current token is invalid
+     * @param bool $isInvalid whether or not the current token is invalid
      *
      * @return string
      */
@@ -529,7 +574,7 @@ class Backend extends AbstractBackend
         $username = $this->userName;
         $password = $this->password;
         $orgId = $this->orgId;
-        if (!empty($username) && !empty($password)) {
+        if ($this->credentialsAreValid($username, $password)) {
             $this->debug(
                 'Calling Authenticate with username: '
                 . "$username, password: XXXXXXXX, orgid: $orgId "
@@ -547,7 +592,7 @@ class Backend extends AbstractBackend
      * Obtain the autocomplete authentication to use with the EDS API from cache
      * if it exists. If not, then generate a new set.
      *
-     * @param bool $isInvalid whether or not the the current autocomplete data
+     * @param bool $isInvalid whether or not the current autocomplete data
      * is invalid and should be regenerated
      *
      * @return array autocomplete data
@@ -576,7 +621,7 @@ class Backend extends AbstractBackend
 
         $username = $this->userName;
         $password = $this->password;
-        if (!empty($username) && !empty($password)) {
+        if ($this->credentialsAreValid($username, $password)) {
             $results = $this->client
                 ->authenticate($username, $password, $this->orgId, ['autocomplete']);
             $autoresult = $results['Autocomplete'] ?? [];
@@ -690,17 +735,18 @@ class Backend extends AbstractBackend
     }
 
     /**
-     * Obtain data from the INFO method
+     * Obtain data from the INFO method.
      *
      * @param string $sessionToken Session token (optional)
+     * @param string $bustCache    Bust the request cache
      *
      * @return array
      */
-    public function getInfo($sessionToken = null)
+    public function getInfo($sessionToken = null, $bustCache = false)
     {
         // Use a different cache key for guests, just in case info differs:
         $cacheKey = $this->isGuest ? 'edsGuestInfo' : 'edsLoggedInInfo';
-        if ($data = $this->cache->getItem($cacheKey)) {
+        if (!$bustCache && ($data = $this->cache->getItem($cacheKey))) {
             return $data;
         }
         $authenticationToken = $this->getAuthenticationToken();
@@ -750,7 +796,7 @@ class Backend extends AbstractBackend
     }
 
     /**
-     * Set the VuFind Authentication Manager
+     * Set the VuFind Authentication Manager.
      *
      * @param \VuFind\Auth\Manager $authManager Authentication Manager
      *

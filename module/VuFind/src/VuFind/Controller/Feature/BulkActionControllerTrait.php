@@ -2,7 +2,7 @@
 
 /**
  * VuFind Action Feature Trait - Controller bulk action helper methods
- * Depends on access to the config loader and the cart_followup session container.
+ * Depends on access to the config manager and the cart_followup session container.
  *
  * PHP version 8
  *
@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Controller_Plugins
@@ -32,7 +32,7 @@
 namespace VuFind\Controller\Feature;
 
 /**
- * VuFind Action Feature Trait - Controller bulk action helper methods
+ * VuFind Action Feature Trait - Controller bulk action helper methods.
  *
  * @category VuFind
  * @package  Controller_Plugins
@@ -49,7 +49,8 @@ trait BulkActionControllerTrait
      * Support method: redirect to the page we were on when the bulk action was
      * initiated.
      *
-     * @param string $flashNamespace     Namespace for flash message (null for none)
+     * @param string $flashNamespace     Namespace for flash message ('success', 'info', 'warning', 'error',
+     * or null for none)
      * @param string $flashMsg           Flash message to set (ignored if namespace null)
      * @param bool   $redirectInLightbox If the redirects are performed even if in lightbox
      *
@@ -59,7 +60,13 @@ trait BulkActionControllerTrait
     {
         // Set flash message if requested:
         if (null !== $flashNamespace && !empty($flashMsg)) {
-            $this->flashMessenger()->addMessage($flashMsg, $flashNamespace);
+            match ($flashNamespace) {
+                'error' => $this->getFlashMessenger()->addErrorMessage($flashMsg),
+                'info' => $this->getFlashMessenger()->addInfoMessage($flashMsg),
+                'success' => $this->getFlashMessenger()->addSuccessMessage($flashMsg),
+                'warning' => $this->getFlashMessenger()->addWarningMessage($flashMsg),
+                default => throw new \InvalidArgumentException("Unknown flash message namespace '$flashNamespace'")
+            };
         }
 
         // Do not redirect if in lightbox only if required
@@ -73,12 +80,12 @@ trait BulkActionControllerTrait
 
         // If we entered the controller in the expected way (i.e. via the
         // myresearchbulk action), we should have a source set in the followup
-        // memory. If that's missing for some reason, just forward to MyResearch.
+        // memory. If that's missing for some reason, just forward to Account.
         if (isset($this->session->url)) {
             $target = $this->session->url;
             unset($this->session->url);
         } else {
-            $target = $this->url()->fromRoute('myresearch-home');
+            $target = $this->url()->fromRoute('account-home');
         }
         return $this->redirect()->toUrl($target);
     }

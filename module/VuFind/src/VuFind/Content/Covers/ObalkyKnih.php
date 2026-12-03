@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class ObalkyKnih
+ * Class ObalkyKnih.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Content
@@ -32,9 +32,10 @@ declare(strict_types=1);
 namespace VuFind\Content\Covers;
 
 use VuFind\Content\ObalkyKnihService;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
- * Class ObalkyKnih
+ * Class ObalkyKnih.
  *
  * @category VuFind
  * @package  Content
@@ -45,18 +46,18 @@ use VuFind\Content\ObalkyKnihService;
 class ObalkyKnih extends \VuFind\Content\AbstractCover
 {
     /**
-     * Obalky knih service
+     * Obalky knih service.
      *
      * @var ObalkyKnihService
      */
     protected $service;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param ObalkyKnihService $service Service for getting metadata from
-     * obalkyknih.cz
+     * @param ObalkyKnihService $service Service for getting metadata from obalkyknih.cz
      */
+    #[Autowire]
     public function __construct(ObalkyKnihService $service)
     {
         $this->supportsIsbn = true;
@@ -83,8 +84,6 @@ class ObalkyKnih extends \VuFind\Content\AbstractCover
      * pointing to an ISBN object and 'issn' pointing to a string)
      *
      * @return string|bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getUrl($key, $size, $ids)
     {

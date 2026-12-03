@@ -56,8 +56,13 @@
     vertical-align: middle;
   }
 }
-.adv-submit { @include clearfix(); }
-.adv-submit .clear-btn { float: right; }
+
+.adv-submit {
+  @include clearfix();
+  margin-block: 1rem;
+
+  .clear-btn { float: right; }
+}
 
 @include media-breakpoint-up(sm) {
   .adv-group-terms {
@@ -90,29 +95,38 @@
 }
 
 #groupPlaceHolder {
+  @extend .btn;
+  @extend .btn-default;
+
   display: block;
-  padding: 1rem;
+  width: fit-content;
+  margin-block: 1rem;
+
+  * {
+    text-decoration: none;
+  }
 }
 
 /* --- Fieldsets --- */
-@include media-breakpoint-up(sm) {
-  fieldset,
-  .fieldset {
-    float: left;
-    width: 33%;
-    padding-right: 1rem;
-    padding-bottom: 1rem;
-  }
-  .solr-facets,
-  .summon-facets {
-    float: none;
-    width: auto;
-    margin-top: 1rem;
-  }
-  .summon-facets .facet-fieldset {
-    float: left;
-    width: 50%;
-    padding-right: 1rem;
+#advSearchForm {
+  @include media-breakpoint-up(sm) {
+    fieldset {
+      float: left;
+      width: 33%;
+      padding-right: 1rem;
+      padding-bottom: 1rem;
+    }
+    .solr-facets,
+    .summon-facets {
+      float: none;
+      width: auto;
+      margin-top: 1rem;
+    }
+    .summon-facets .facet-fieldset {
+      float: left;
+      width: 50%;
+      padding-right: 1rem;
+    }
   }
 }
 
@@ -182,8 +196,7 @@
 
 /* -- Right to left --- */
 body.rtl {
-  fieldset,
-  .fieldset,
+  #advSearchForm fieldset,
   .adv-search .adv-term-input,
   .adv-search .adv-term-type,
   .eds-adv .help-block,

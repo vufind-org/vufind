@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Database authentication class
+ * Database authentication class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Authentication
@@ -31,18 +31,22 @@
 
 namespace VuFind\Auth;
 
+use DateTime;
 use Laminas\Http\PhpEnvironment\Request;
 use VuFind\Crypt\PasswordHasher;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\UserServiceInterface;
 use VuFind\Exception\Auth as AuthException;
 use VuFind\Exception\AuthEmailNotVerified as AuthEmailNotVerifiedException;
+use VuFind\Exception\DuplicateKeyException;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Validator\EmailAddressValidator;
 
 use function in_array;
 use function is_object;
 
 /**
- * Database authentication class
+ * Database authentication class.
  *
  * @category VuFind
  * @package  Authentication
@@ -55,33 +59,37 @@ use function is_object;
 class Database extends AbstractBase
 {
     /**
-     * Password hasher
+     * Password hasher.
      *
      * @var PasswordHasher
      */
     protected $hasher;
 
     /**
-     * Username
+     * Username.
      *
      * @var string
      */
     protected $username;
 
     /**
-     * Password
+     * Password.
      *
      * @var string
      */
     protected $password;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param ?PasswordHasher $hasher Password hash service (null to create one)
+     * @param EmailAddressValidator $emailValidator Email address validator
+     * @param ?PasswordHasher       $hasher         Password hash service (null to create one)
      */
-    public function __construct(?PasswordHasher $hasher = null)
-    {
+    #[Autowire]
+    public function __construct(
+        protected EmailAddressValidator $emailValidator,
+        ?PasswordHasher $hasher = null,
+    ) {
         $this->hasher = $hasher ?? new PasswordHasher();
     }
 
@@ -98,7 +106,7 @@ class Database extends AbstractBase
         // Make sure the credentials are non-blank:
         $this->username = trim($request->getPost()->get('username', ''));
         $this->password = trim($request->getPost()->get('password', ''));
-        if ($this->username == '' || $this->password == '') {
+        if ($this->username === '' || $this->password === '') {
             throw new AuthException('authentication_error_blank');
         }
 
@@ -124,7 +132,7 @@ class Database extends AbstractBase
     protected function passwordHashingEnabled()
     {
         $config = $this->getConfig();
-        return $config->Authentication->hash_passwords ?? false;
+        return $config['Authentication']['hash_passwords'] ?? false;
     }
 
     /**
@@ -142,19 +150,6 @@ class Database extends AbstractBase
         } else {
             $user->setRawPassword($pass);
         }
-    }
-
-    /**
-     * Does the provided exception indicate that a duplicate key value has been
-     * created?
-     *
-     * @param \Exception $e Exception to check
-     *
-     * @return bool
-     */
-    protected function exceptionIndicatesDuplicateKey(\Exception $e): bool
-    {
-        return strstr($e->getMessage(), 'Duplicate entry') !== false;
     }
 
     /**
@@ -184,7 +179,7 @@ class Database extends AbstractBase
         $user = $this->createUserFromParams($params, $userService);
         try {
             $userService->persistEntity($user);
-        } catch (\Laminas\Db\Adapter\Exception\RuntimeException $e) {
+        } catch (DuplicateKeyException $e) {
             // In a scenario where the unique key of the user table is
             // shorter than the username field length, it is possible that
             // a user will pass validation but still get rejected due to
@@ -192,8 +187,7 @@ class Database extends AbstractBase
             // unlikely scenario, but if it occurs, we will treat it the
             // same as a duplicate username. Other unexpected database
             // errors will be passed through unmodified.
-            throw $this->exceptionIndicatesDuplicateKey($e)
-                ? new AuthException('That username is already taken') : $e;
+            throw new AuthException('That username is already taken');
         }
 
         // Verify email address:
@@ -245,7 +239,7 @@ class Database extends AbstractBase
     protected function validateUsername($params, $checkPolicy = true)
     {
         // Needs a username
-        if (trim($params['username']) == '') {
+        if (trim($params['username']) === '') {
             throw new AuthException('Username cannot be blank');
         }
         if ($checkPolicy) {
@@ -264,7 +258,7 @@ class Database extends AbstractBase
     protected function validatePassword($params)
     {
         // Needs a password
-        if (trim($params['password']) == '') {
+        if (trim($params['password']) === '') {
             throw new AuthException('Password cannot be blank');
         }
         // Passwords don't match
@@ -287,7 +281,7 @@ class Database extends AbstractBase
     protected function checkEmailVerified($user)
     {
         $config = $this->getConfig();
-        $verify_email = $config->Authentication->verify_email ?? false;
+        $verify_email = $config['Authentication']['verify_email'] ?? false;
         if ($verify_email && !$user->getEmailVerified()) {
             throw new AuthEmailNotVerifiedException(
                 $user,
@@ -334,8 +328,7 @@ class Database extends AbstractBase
     {
         // If no inclusion list is configured, all emails are allowed:
         $fullConfig = $this->getConfig();
-        $config = isset($fullConfig->Authentication)
-            ? $fullConfig->Authentication->toArray() : [];
+        $config = $fullConfig['Authentication'] ?? [];
         $rawIncludeList = $config['legal_domains']
             ?? $config['domain_whitelist']  // deprecated configuration
             ?? null;
@@ -368,27 +361,79 @@ class Database extends AbstractBase
     }
 
     /**
-     * Does this authentication method support password changing
+     * Does this authentication method support password changing.
      *
      * @return bool
      */
-    public function supportsPasswordChange()
+    public function supportsPasswordChange(): bool
     {
         return true;
     }
 
     /**
-     * Does this authentication method support password recovery
+     * Does this authentication method support password recovery.
+     *
+     * @param ?string $target Authentication target for methods that support target selection
      *
      * @return bool
      */
-    public function supportsPasswordRecovery()
+    public function supportsPasswordRecovery(?string $target = null): bool
     {
         return true;
     }
 
     /**
-     * Username policy for a new account (e.g. minLength, maxLength)
+     * Get password recovery data (such as a user id or recovery token) based on form data submitted by the user.
+     *
+     * @param array $params Request params (form data)
+     *
+     * @return ?array Null if user not found, or associative array with following keys:
+     *   string email    User's email address
+     *   string username Username (optional, for display)
+     *   array  details  Array of user details required for resetPassword request
+     */
+    public function getPasswordRecoveryData(array $params): ?array
+    {
+        $userService = $this->getUserService();
+        $user = null;
+        if ($email = $params['email'] ?? null) {
+            $user = $userService->getUserByEmail($email);
+        } elseif ($username = $params['username'] ?? null) {
+            $user = $userService->getUserByUsername($username);
+        }
+        if ($email = $user?->getEmail()) {
+            return [
+                'email' => $email,
+                'username' => $user->getUsername(),
+                'details' => [
+                    'id' => $user->getId(),
+                ],
+            ];
+        }
+        return null;
+    }
+
+    /**
+     * Reset a user's password.
+     *
+     * @param array $recoveryData Account recovery data from getPasswordRecoveryData.
+     * @param array $params       User-entered form parameters.
+     *
+     * @throws AuthException
+     * @return void
+     */
+    public function resetPassword(array $recoveryData, array $params)
+    {
+        $this->validatePassword($params);
+        $user = $this->getUserService()->getUserById($recoveryData['details']['id']);
+        $this->setUserPassword($user, $params['password']);
+        // Also treat email address as verified
+        $user->setEmailVerified(new DateTime());
+        $this->getUserService()->persistEntity($user);
+    }
+
+    /**
+     * Username policy for a new account (e.g. minLength, maxLength).
      *
      * @return array
      */
@@ -403,11 +448,13 @@ class Database extends AbstractBase
     }
 
     /**
-     * Password policy for a new password (e.g. minLength, maxLength)
+     * Password policy for a new password (e.g. minLength, maxLength).
+     *
+     * @param ?string $target Authentication target for methods that support target selection
      *
      * @return array
      */
-    public function getPasswordPolicy()
+    public function getPasswordPolicy(?string $target = null): array
     {
         $policy = parent::getPasswordPolicy();
         // Limit maxLength to the database limit
@@ -452,8 +499,7 @@ class Database extends AbstractBase
     protected function validateParams(array $params, UserServiceInterface $userService): void
     {
         // Invalid Email Check
-        $validator = new \Laminas\Validator\EmailAddress();
-        if (!$validator->isValid($params['email'])) {
+        if (!$this->emailValidator->isValid($params['email'])) {
             throw new AuthException('Email address is invalid');
         }
 

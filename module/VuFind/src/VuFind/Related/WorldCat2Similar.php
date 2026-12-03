@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Related Records: WorldCat v2-based similarity
+ * Related Records: WorldCat v2-based similarity.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Related_Records
@@ -30,6 +30,7 @@
 namespace VuFind\Related;
 
 use Exception;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\SearchCommand;
 use VuFindSearch\ParamBag;
 use VuFindSearch\Query\Query;
@@ -40,7 +41,7 @@ use function count;
 use function in_array;
 
 /**
- * Related Records: WorldCat v2-based similarity
+ * Related Records: WorldCat v2-based similarity.
  *
  * @category VuFind
  * @package  Related_Records
@@ -63,6 +64,23 @@ class WorldCat2Similar extends Similar
      * @var int
      */
     protected int $termLimit = 30;
+
+    /**
+     * Constructor.
+     *
+     * @param \VuFindSearch\Service             $searchService Search service
+     * @param ?\VuFind\Search\WorldCat2\Options $options       Search options (optional; used to set term limit)
+     */
+    public function __construct(
+        \VuFindSearch\Service $searchService,
+        #[Autowire(container: \VuFind\Search\Options\PluginManager::class, service: 'WorldCat2')]
+        ?\VuFind\Search\WorldCat2\Options $options = null
+    ) {
+        parent::__construct($searchService);
+        if ($options) {
+            $this->setTermLimit($options->getQueryTermsLimit());
+        }
+    }
 
     /**
      * Add a phrase to the query if it's not already too long.
@@ -125,7 +143,7 @@ class WorldCat2Similar extends Similar
             $result = $this->searchService->invoke($command)->getResult();
             foreach ($result->getRecords() as $record) {
                 if (
-                    !in_array($record->getUniqueId(), $idsToExclude)
+                    !in_array($record->getUniqueID(), $idsToExclude)
                     && count($this->results) < $this->maxRecommendations
                 ) {
                     $this->results[] = $record;

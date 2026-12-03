@@ -2,7 +2,7 @@
 
 /**
  * WorldCat Search Options (legacy -- retained only for compatibility
- * with stored searches, which will be redirected to WorldCat v2)
+ * with stored searches, which will be redirected to WorldCat v2).
  *
  * PHP version 8
  *
@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search_WorldCat
@@ -32,7 +32,7 @@ namespace VuFind\Search\WorldCat;
 
 /**
  * WorldCat Search Options (legacy -- retained only for compatibility
- * with stored searches, which will be redirected to WorldCat v2)
+ * with stored searches, which will be redirected to WorldCat v2).
  *
  * @category VuFind
  * @package  Search_WorldCat
@@ -47,18 +47,18 @@ class Options extends \VuFind\Search\Base\Options
      *
      * @return string
      */
-    public function getSearchAction()
+    public function getSearchAction(): string
     {
         return 'worldcat-search';
     }
 
     /**
      * Return the route name of the action used for performing advanced searches.
-     * Returns false if the feature is not supported.
+     * Returns null if the feature is not supported.
      *
-     * @return string|bool
+     * @return ?string
      */
-    public function getAdvancedSearchAction()
+    public function getAdvancedSearchAction(): ?string
     {
         return 'worldcat-advanced';
     }

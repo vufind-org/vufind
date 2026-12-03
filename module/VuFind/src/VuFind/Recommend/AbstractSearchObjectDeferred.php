@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Recommendations
@@ -49,28 +49,28 @@ use function is_array;
 abstract class AbstractSearchObjectDeferred implements RecommendInterface
 {
     /**
-     * Raw configuration parameters
+     * Raw configuration parameters.
      *
      * @var string
      */
     protected $rawParams;
 
     /**
-     * Current search query
+     * Current search query.
      *
      * @var string
      */
     protected $lookfor;
 
     /**
-     * Configuration parameters processed for submission via AJAX
+     * Configuration parameters processed for submission via AJAX.
      *
      * @var string
      */
     protected $processedParams;
 
     /**
-     * Number of expected module parameters (from .ini config)
+     * Number of expected module parameters (from .ini config).
      *
      * @var int
      */
@@ -103,12 +103,12 @@ abstract class AbstractSearchObjectDeferred implements RecommendInterface
      * be needed.
      *
      * @param \VuFind\Search\Base\Params $params  Search parameter object
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array                      $request Parameter array representing user
      * request.
      *
      * @return void
      */
-    public function init($params, $request)
+    public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         // Parse out parameters:
         $settings = explode(':', $this->rawParams);
@@ -129,17 +129,17 @@ abstract class AbstractSearchObjectDeferred implements RecommendInterface
      * Initialize the lookFor query parameter. Called from init().
      *
      * @param \VuFind\Search\Base\Params $params   Search parameter object
-     * @param \Laminas\Stdlib\Parameters $request  Parameter object representing user
+     * @param array                      $request  Parameter array representing user
      * request.
      * @param array                      $settings Parameter array (passed by reference)
      *
      * @return void
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function initLookFor($params, $request, &$settings)
     {
         // Map the user-specified query field to 'lookfor' for simplicity:
-        $this->lookfor
-            = $request->get(empty($settings[0]) ? 'lookfor' : $settings[0], '');
+        $this->lookfor = $request[empty($settings[0]) ? 'lookfor' : $settings[0]] ?? '';
         $settings[0] = 'lookfor';
 
         // If lookfor has somehow been set as an array, collapse it into a string:

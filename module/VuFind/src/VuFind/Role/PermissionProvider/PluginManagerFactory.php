@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Authorization
@@ -46,7 +46,7 @@ use Psr\Container\ContainerInterface;
 class PluginManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
 {
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -58,8 +58,6 @@ class PluginManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,
@@ -70,7 +68,9 @@ class PluginManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
             throw new \Exception('Unexpected options passed to factory.');
         }
         $config = $container->get('config');
-        $providerConfig = $config['lmc_rbac']['vufind_permission_provider_manager'] ?? [];
+        // Support also lmc_rbac/vufind_permission_provider_manager for back-compatibility:
+        $providerConfig = ($config['lmc_rbac']['vufind_permission_provider_manager'] ?? [])
+            + ($config['vufind']['plugin_managers']['role_permissionprovider'] ?? []);
         return new $requestedName($container, $providerConfig);
     }
 }

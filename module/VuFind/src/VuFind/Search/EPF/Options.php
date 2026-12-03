@@ -1,7 +1,7 @@
 <?php
 
 /**
- * EPF API Options
+ * EPF API Options.
  *
  * PHP version 8
  *
@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  EBSCO
@@ -32,10 +32,11 @@
 
 namespace VuFind\Search\EPF;
 
-use function count;
+use VuFind\Config\ConfigManagerInterface;
+use VuFind\Search\EDS\AbstractEDSOptions;
 
 /**
- * EPF API Options
+ * EPF API Options.
  *
  * @category VuFind
  * @package  EBSCO
@@ -45,34 +46,19 @@ use function count;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
  */
-class Options extends \VuFind\Search\Base\Options
+class Options extends AbstractEDSOptions
 {
     /**
-     * Default view option
+     * Constructor.
      *
-     * @var ?string
-     */
-    protected $defaultView = null;
-
-    /**
-     * Search configuration
-     *
-     * @var \VuFind\Config\Config
-     */
-    protected $searchSettings;
-
-    /**
-     * Constructor
-     *
-     * @param \VuFind\Config\PluginManager $configLoader Configuration loader
+     * @param ConfigManagerInterface $configManager Config manager
      */
     public function __construct(
-        \VuFind\Config\PluginManager $configLoader
+        ConfigManagerInterface $configManager
     ) {
         $this->searchIni = $this->facetsIni = 'EPF';
-        $this->searchSettings = $configLoader->get($this->searchIni);
 
-        parent::__construct($configLoader);
+        parent::__construct($configManager);
 
         $this->setOptionsFromConfig();
     }
@@ -82,31 +68,20 @@ class Options extends \VuFind\Search\Base\Options
      *
      * @return string
      */
-    public function getSearchAction()
+    public function getSearchAction(): string
     {
         return 'epf-search';
     }
 
     /**
-     * Return the view associated with this configuration
-     *
-     * @return string
-     */
-    public function getEpfView()
-    {
-        $viewArr = explode('_', $this->defaultView);
-        return (1 < count($viewArr)) ? $viewArr[1] : $this->defaultView;
-    }
-
-    /**
      * Return the route name of the action used for performing advanced searches.
-     * Returns false if the feature is not supported.
+     * Returns null if the feature is not supported.
      *
-     * @return string|bool
+     * @return ?string
      */
-    public function getAdvancedSearchAction()
+    public function getAdvancedSearchAction(): ?string
     {
-        return false;
+        return null;
     }
 
     /**
@@ -114,12 +89,9 @@ class Options extends \VuFind\Search\Base\Options
      *
      * @return void
      */
-    protected function setOptionsFromConfig()
+    protected function setOptionsFromConfig(): void
     {
         // View preferences
-        if (isset($this->searchSettings->General->default_view)) {
-            $this->defaultView
-                = 'list_' . $this->searchSettings->General->default_view;
-        }
+        $this->initViewOptions($this->searchSettings);
     }
 }

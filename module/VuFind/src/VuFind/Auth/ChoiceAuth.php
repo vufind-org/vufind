@@ -1,7 +1,7 @@
 <?php
 
 /**
- * MultiAuth Authentication plugin
+ * MultiAuth Authentication plugin.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Authentication
@@ -32,6 +32,8 @@ namespace VuFind\Auth;
 use Laminas\Http\PhpEnvironment\Request;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Exception\Auth as AuthException;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Session\SessionContainerRegistry;
 
 use function call_user_func_array;
 use function func_get_args;
@@ -40,7 +42,7 @@ use function is_callable;
 use function strlen;
 
 /**
- * ChoiceAuth Authentication plugin
+ * ChoiceAuth Authentication plugin.
  *
  * This module enables a user to choose between two authentication methods.
  * choices are presented side-by-side and one is manually selected.
@@ -56,44 +58,32 @@ use function strlen;
 class ChoiceAuth extends AbstractBase
 {
     /**
-     * Authentication strategies to present
+     * Authentication strategies to present.
      *
      * @var array
      */
     protected $strategies = [];
 
     /**
-     * Auth strategy selected by user
+     * Auth strategy selected by user.
      *
      * @var string
      */
     protected $strategy;
 
     /**
-     * Plugin manager for obtaining other authentication objects
+     * Constructor.
      *
-     * @var PluginManager
+     * @param \Laminas\Session\Container $session Session container for retaining user choices.
+     * @param PluginManager              $manager Plugin manager for obtaining other authentication objects.
      */
-    protected $manager;
-
-    /**
-     * Session container
-     *
-     * @var \Laminas\Session\Container
-     */
-    protected $session;
-
-    /**
-     * Constructor
-     *
-     * @param \Laminas\Session\Container $container Session container for retaining
-     * user choices.
-     */
-    public function __construct(\Laminas\Session\Container $container)
-    {
-        // Set up session container and load cached strategy (if found):
-        $this->session = $container;
-        $this->strategy = $this->session->auth_method ?? false;
+    public function __construct(
+        #[Autowire(container: SessionContainerRegistry::class, service: 'ChoiceAuth')]
+        protected \Laminas\Session\Container $session,
+        protected PluginManager $manager
+    ) {
+        // Load cached strategy (if found):
+        $this->strategy = $session->auth_method ?? false;
     }
 
     /**
@@ -106,10 +96,7 @@ class ChoiceAuth extends AbstractBase
      */
     protected function validateConfig()
     {
-        if (
-            !isset($this->config->ChoiceAuth->choice_order)
-            || !strlen($this->config->ChoiceAuth->choice_order)
-        ) {
+        if (!strlen($this->config['ChoiceAuth']['choice_order'] ?? '')) {
             throw new AuthException(
                 'One or more ChoiceAuth parameters are missing. ' .
                 'Check your config.ini!'
@@ -120,17 +107,17 @@ class ChoiceAuth extends AbstractBase
     /**
      * Set configuration; throw an exception if it is invalid.
      *
-     * @param \VuFind\Config\Config $config Configuration to set
+     * @param ?array $config Configuration to set
      *
      * @throws AuthException
      * @return void
      */
-    public function setConfig($config)
+    public function setConfig(?array $config): void
     {
         parent::setConfig($config);
         $this->strategies = array_map(
             'trim',
-            explode(',', $this->getConfig()->ChoiceAuth->choice_order)
+            explode(',', $this->getConfig()['ChoiceAuth']['choice_order'])
         );
     }
 
@@ -162,6 +149,40 @@ class ChoiceAuth extends AbstractBase
             unset($this->session->auth_method);
         }
         $this->strategy = false;
+    }
+
+    /**
+     * Set pre-authentication data.
+     *
+     * @param ?array $data Pre-authentication data
+     *
+     * @return void
+     */
+    public function setPreAuthenticationData(?array $data): void
+    {
+        $this->proxyAuthMethod('setPreAuthenticationData', func_get_args());
+    }
+
+    /**
+     * Attempt to pre-authenticate the current user. Throws exception if pre-authentication fails.
+     *
+     * @param Request $request Request object containing account credentials.
+     *
+     * @throws AuthException
+     * @return ?array Pre-authentication data if pre-authentication was performed.
+     */
+    public function preAuthenticate(Request $request): ?array
+    {
+        try {
+            return $this->proxyAuthMethod('preAuthenticate', func_get_args()) ?: null;
+        } catch (\Exception $e) {
+            // If an exception was thrown during login, we need to clear the
+            // stored strategy to ensure that we display the full ChoiceAuth
+            // form rather than the form for only the method that the user
+            // attempted to use.
+            $this->strategy = false;
+            throw $e;
+        }
     }
 
     /**
@@ -219,9 +240,6 @@ class ChoiceAuth extends AbstractBase
      */
     public function getPluginManager()
     {
-        if (null === $this->manager) {
-            throw new \Exception('Plugin manager missing.');
-        }
         return $this->manager;
     }
 
@@ -261,41 +279,53 @@ class ChoiceAuth extends AbstractBase
     }
 
     /**
+     * Check if session initiator is used.
+     *
+     * @return bool
+     */
+    public function hasSessionInitiator(): bool
+    {
+        return $this->proxyAuthMethod('hasSessionInitiator', func_get_args());
+    }
+
+    /**
      * Get the URL to establish a session (needed when the internal VuFind login
      * form is inadequate). Returns false when no session initiator is needed.
      *
      * @param string $target Full URL where external authentication strategy should
      * send user after login (some drivers may override this).
      *
-     * @return bool|string
+     * @return ?string
      */
-    public function getSessionInitiator($target)
+    public function getSessionInitiator(string $target): ?string
     {
-        return $this->proxyAuthMethod('getSessionInitiator', func_get_args());
+        return $this->proxyAuthMethod('getSessionInitiator', func_get_args()) ?: null;
     }
 
     /**
-     * Does this authentication method support password changing
+     * Does this authentication method support password changing.
      *
      * @return bool
      */
-    public function supportsPasswordChange()
+    public function supportsPasswordChange(): bool
     {
         return $this->proxyAuthMethod('supportsPasswordChange', func_get_args());
     }
 
     /**
-     * Does this authentication method support password recovery
+     * Does this authentication method support password recovery.
+     *
+     * @param ?string $target Authentication target for methods that support target selection
      *
      * @return bool
      */
-    public function supportsPasswordRecovery()
+    public function supportsPasswordRecovery(?string $target = null): bool
     {
         return $this->proxyAuthMethod('supportsPasswordRecovery', func_get_args());
     }
 
     /**
-     * Username policy for a new account (e.g. minLength, maxLength)
+     * Username policy for a new account (e.g. minLength, maxLength).
      *
      * @return array
      */
@@ -305,11 +335,13 @@ class ChoiceAuth extends AbstractBase
     }
 
     /**
-     * Password policy for a new password (e.g. minLength, maxLength)
+     * Password policy for a new password (e.g. minLength, maxLength).
+     *
+     * @param ?string $target Authentication target for methods that support target selection
      *
      * @return array
      */
-    public function getPasswordPolicy()
+    public function getPasswordPolicy(?string $target = null): array
     {
         return $this->proxyAuthMethod('getPasswordPolicy', func_get_args()) ?: [];
     }
@@ -337,8 +369,6 @@ class ChoiceAuth extends AbstractBase
      * @param Request $request Request object.
      *
      * @return string|bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getDelegateAuthMethod(Request $request)
     {
@@ -434,7 +464,7 @@ class ChoiceAuth extends AbstractBase
     }
 
     /**
-     * Set the active strategy
+     * Set the active strategy.
      *
      * @param string $strategy New strategy
      *
@@ -475,8 +505,6 @@ class ChoiceAuth extends AbstractBase
      * @param Request $request Request object.
      *
      * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function needsCsrfCheck($request)
     {

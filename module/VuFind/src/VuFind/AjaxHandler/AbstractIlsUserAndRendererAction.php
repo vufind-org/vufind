@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  AJAX
@@ -29,12 +29,14 @@
 
 namespace VuFind\AjaxHandler;
 
-use Laminas\View\Renderer\PhpRenderer;
+use VuFind\Application\CurrentContext;
 use VuFind\Auth\ILSAuthenticator;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\ILS\Connection;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Session\Settings as SessionSettings;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
  * Abstract base class for handlers depending on the ILS and a logged-in user.
@@ -50,21 +52,22 @@ abstract class AbstractIlsUserAndRendererAction extends AbstractBase implements 
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param SessionSettings      $ss               Session settings
-     * @param Connection           $ils              ILS connection
-     * @param ILSAuthenticator     $ilsAuthenticator ILS authenticator
-     * @param ?UserEntityInterface $user             Logged in user (or null)
-     * @param PhpRenderer          $renderer         View renderer
+     * @param SessionSettings           $ss               Session settings
+     * @param Connection                $ils              ILS connection
+     * @param ILSAuthenticator          $ilsAuthenticator ILS authenticator
+     * @param ?UserEntityInterface      $user             Logged in user (or null)
+     * @param TemplateRendererInterface $renderer         Template renderer
      */
     public function __construct(
         SessionSettings $ss,
         protected Connection $ils,
         protected ILSAuthenticator $ilsAuthenticator,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
         protected ?UserEntityInterface $user,
-        protected PhpRenderer $renderer
+        protected TemplateRendererInterface $renderer
     ) {
-        $this->sessionSettings = $ss;
+        parent::__construct($ss);
     }
 }

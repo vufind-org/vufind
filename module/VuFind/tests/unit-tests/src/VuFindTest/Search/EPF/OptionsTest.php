@@ -1,7 +1,7 @@
 <?php
 
 /**
- * EPF Options Test
+ * EPF Options Test.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,10 +30,10 @@
 namespace VuFindTest\Search\EPF;
 
 use VuFind\Search\EPF\Options;
-use VuFindTest\Feature\ConfigPluginManagerTrait;
+use VuFindTest\Feature\ConfigRelatedServicesTrait;
 
 /**
- * EPF Options Test
+ * EPF Options Test.
  *
  * @category VuFind
  * @package  Tests
@@ -43,53 +43,50 @@ use VuFindTest\Feature\ConfigPluginManagerTrait;
  */
 class OptionsTest extends \PHPUnit\Framework\TestCase
 {
-    use ConfigPluginManagerTrait;
+    use ConfigRelatedServicesTrait;
 
     /**
-     * Data provider for testOptions
+     * Data provider for testOptions.
      *
-     * @return array
+     * @return \Iterator
      */
-    public static function optionsProvider(): array
+    public static function optionsProvider(): \Iterator
     {
-        return [
+        yield [
             [
-                [
-                    'General' => [
-                        'default_view' => 'brief',
-                    ],
+                'General' => [
+                    'default_view' => 'brief',
                 ],
-                'brief',
             ],
+            'brief',
+        ];
+        yield [
             [
-                [
-                    'General' => [
-                        'default_view' => 'full',
-                    ],
+                'General' => [
+                    'default_view' => 'full',
                 ],
-                'full',
             ],
+            'full',
         ];
     }
 
     /**
      * Test that the Options object returns correct data .
      *
-     * @param array  $config  Blender configuration
-     * @param string $epfView Expected epfView
+     * @param array  $config    Blender configuration
+     * @param string $ebscoView Expected epfView
      *
      * @return void
-     *
-     * @dataProvider optionsProvider
      */
-    public function testOptions(array $config, $epfView): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('optionsProvider')]
+    public function testOptions(array $config, $ebscoView): void
     {
-        $configMgr = $this->getMockConfigPluginManager(
+        $mockConfigManager = $this->getMockConfigManager(
             [
                 'EPF' => $config,
             ]
         );
-        $options = new Options($configMgr);
-        $this->assertEquals($epfView, $options->getEpfView());
+        $options = new Options($mockConfigManager);
+        $this->assertEquals($ebscoView, $options->getEbscoView());
     }
 }

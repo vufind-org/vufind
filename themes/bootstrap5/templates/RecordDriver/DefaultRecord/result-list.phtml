@@ -19,7 +19,7 @@
 <div class="media">
   <?php if ($thumbnail && $thumbnailAlignment == 'left'): ?>
     <?=$thumbnail ?>
-  <?php endif ?>
+  <?php endif; ?>
   <div class="media-body">
     <div class="result-body">
       <h2>
@@ -127,6 +127,7 @@
             <?=$this->transEsc('loading_ellipsis')?>
           </span>
           <div class="locationDetails"></div>
+          <span class="getThis ajax-availability hidden"><a rel="nofollow" href="<?= $this->url('record-getthis', ['id' => $this->driver->getUniqueId()]) ?>" data-lightbox><?=$this->transEsc('Get This')?></a></span>
         <?php else: ?>
           <?php $summCallNo = $this->driver->getCallNumber(); ?>
           <?php if (!empty($summCallNo)): ?>
@@ -191,14 +192,21 @@
       <?=$this->record($this->driver)->renderTemplate('controls/qrcode.phtml', ['driver' => $this->driver, 'context' => 'results'])?>
 
       <?php if ($this->cart()->isActiveInSearch() && isset($this->params) && $this->params->getOptions()->supportsCart() && $this->cart()->isActive()): ?>
-        <?=$this->render('record/cart-buttons.phtml', ['id' => $this->driver->getUniqueId(), 'source' => $this->driver->getSourceIdentifier()]); ?><br>
+        <?=$this->context($this)->renderInContext('record/cart-buttons.phtml', ['id' => $this->driver->getUniqueId(), 'source' => $this->driver->getSourceIdentifier()]); ?>
       <?php endif; ?>
 
       <?php /* This link is hidden by default but is displayed in embedded record (tab/accordion) mode */ ?>
       <a class="hidden full-record-link icon-link" href="<?=$recordLinker->getUrl($this->driver)?>">
         <?=$this->icon('link', 'icon-link__icon') ?>
         <span class="icon-link__label"><?=$this->transEsc('standalone_record_link')?></span>
-      </a><br>
+      </a>
+
+      <?php if (count($this->driver->getCitationFormats('search_single')) > 0): ?>
+        <a href="<?=$this->escapeHtmlAttr($this->recordLinker()->getActionUrl($this->driver, 'Cite'))?>" data-lightbox rel="nofollow" class="cite result-link icon-link">
+          <?=$this->icon('cite', 'icon-link__icon')?>
+          <span class="icon-link__label"><?=$this->transEsc('Cite this')?></span>
+        </a>
+      <?php endif; ?>
 
       <?php if ($this->userlist()->getMode() !== 'disabled'): ?>
         <?php if ($this->permission()->allowDisplay('feature.Favorites')): ?>
@@ -206,7 +214,7 @@
           <a href="<?=$this->escapeHtmlAttr($recordLinker->getActionUrl($this->driver, 'Save'))?>" data-lightbox class="save-record result-link icon-link" data-id="<?=$this->escapeHtmlAttr($this->driver->getUniqueId()) ?>">
             <?=$this->icon('user-favorites', 'icon-link__icon') ?>
             <span class="result-link-label icon-link__label"><?=$this->transEsc('Add to favorites')?></span>
-          </a><br>
+          </a>
         <?php elseif ($block = $this->permission()->getAlternateContent('feature.Favorites')): ?>
           <?=$block?>
         <?php endif; ?>

@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,6 +30,7 @@
 namespace VuFindTest\AjaxHandler;
 
 use VuFind\AjaxHandler\RelaisAvailability;
+use VuFindTest\Unit\AjaxHandlerTestCase;
 
 /**
  * RelaisAvailability test class.
@@ -40,7 +41,7 @@ use VuFind\AjaxHandler\RelaisAvailability;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
  */
-class RelaisAvailabilityTest extends \PHPUnit\Framework\TestCase
+class RelaisAvailabilityTest extends AjaxHandlerTestCase
 {
     /**
      * Test authorization failure.
@@ -54,23 +55,20 @@ class RelaisAvailabilityTest extends \PHPUnit\Framework\TestCase
             $this->createMock(\VuFind\Connection\Relais::class),
             null
         );
-        $params = $this->createMock(\Laminas\Mvc\Controller\Plugin\Params::class);
-        $this->assertEquals(['Failed', 403], $handler->handleRequest($params));
+        $this->assertSame(['Failed', 403], $handler->handleRequest($this->getRequest()));
     }
 
     /**
-     * Data provider for testSearchResponse()
+     * Data provider for testSearchResponse().
      *
-     * @return array[]
+     * @return \Iterator
      */
-    public static function searchResponseProvider(): array
+    public static function searchResponseProvider(): \Iterator
     {
-        return [
-            'error type 1' => ['error: foo', [['result' => 'no']]],
-            'error type 2' => ['ErrorMessage: foo', [['result' => 'no']]],
-            'error type 3' => ['false', [['result' => 'no']]],
-            'success' => ['happy day!', [['result' => 'ok']]],
-        ];
+        yield 'error type 1' => ['error: foo', [['result' => 'no']]];
+        yield 'error type 2' => ['ErrorMessage: foo', [['result' => 'no']]];
+        yield 'error type 3' => ['false', [['result' => 'no']]];
+        yield 'success' => ['happy day!', [['result' => 'ok']]];
     }
 
     /**
@@ -80,14 +78,11 @@ class RelaisAvailabilityTest extends \PHPUnit\Framework\TestCase
      * @param array  $expected Expected handler response
      *
      * @return void
-     *
-     * @dataProvider searchResponseProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('searchResponseProvider')]
     public function testSearchResponse(string $response, array $expected): void
     {
-        $params = $this->createMock(\Laminas\Mvc\Controller\Plugin\Params::class);
-        $params->expects($this->once())->method('fromQuery')->with('oclcNumber')
-            ->willReturn('oclcnum');
+        $request = $this->getRequest(['oclcNumber' => 'oclcnum']);
         $relais = $this->createMock(\VuFind\Connection\Relais::class);
         $relais->expects($this->once())->method('authenticatePatron')
             ->willReturn('authorization-id');
@@ -99,6 +94,6 @@ class RelaisAvailabilityTest extends \PHPUnit\Framework\TestCase
             $relais,
             null
         );
-        $this->assertEquals($expected, $handler->handleRequest($params));
+        $this->assertEquals($expected, $handler->handleRequest($request));
     }
 }

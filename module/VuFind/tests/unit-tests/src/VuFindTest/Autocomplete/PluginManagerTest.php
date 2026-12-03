@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Autocomplete Plugin Manager Test Class
+ * Autocomplete Plugin Manager Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -32,7 +32,7 @@ namespace VuFindTest\Autocomplete;
 use VuFind\Autocomplete\PluginManager;
 
 /**
- * Autocomplete Plugin Manager Test Class
+ * Autocomplete Plugin Manager Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -43,15 +43,16 @@ use VuFind\Autocomplete\PluginManager;
 class PluginManagerTest extends \PHPUnit\Framework\TestCase
 {
     use \VuFindTest\Feature\ReflectionTrait;
+    use \VuFindTest\Feature\ServiceManagerTrait;
 
     /**
-     * Test results.
+     * Test that the "shared by default" setting is correctly configured.
      *
      * @return void
      */
-    public function testShareByDefault()
+    public function testSharedByDefault(): void
     {
-        $pm = new PluginManager(new \VuFindTest\Container\MockContainer($this));
+        $pm = $this->getServiceManager()->get(PluginManager::class);
         $this->assertTrue($this->getProperty($pm, 'sharedByDefault'));
     }
 

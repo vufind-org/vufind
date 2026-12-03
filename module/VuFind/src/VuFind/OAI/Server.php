@@ -1,7 +1,7 @@
 <?php
 
 /**
- * OAI Server class
+ * OAI Server class.
  *
  * PHP version 8
  *
@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  OAI_Server
@@ -42,11 +42,10 @@ use VuFindApi\Formatter\RecordFormatter;
 
 use function count;
 use function in_array;
-use function intval;
 use function strlen;
 
 /**
- * OAI Server class
+ * OAI Server class.
  *
  * This class provides OAI server functionality.
  *
@@ -62,7 +61,7 @@ class Server
     use \VuFind\ResumptionToken\ResumptionTokenTrait;
 
     /**
-     * Repository base URL
+     * Repository base URL.
      *
      * @var string
      */
@@ -76,14 +75,14 @@ class Server
     protected $baseHostURL;
 
     /**
-     * Incoming request parameters
+     * Incoming request parameters.
      *
      * @var array
      */
     protected $params;
 
     /**
-     * Search object class to use
+     * Search object class to use.
      *
      * @var string
      */
@@ -97,70 +96,70 @@ class Server
     protected $core = 'biblio';
 
     /**
-     * ISO-8601 date format
+     * ISO-8601 date format.
      *
      * @var string
      */
     protected $iso8601 = 'Y-m-d\TH:i:s\Z';
 
     /**
-     * Records per page in lists
+     * Records per page in lists.
      *
      * @var int
      */
     protected $pageSize = 100;
 
     /**
-     * Solr field for set membership
+     * Solr field for set membership.
      *
      * @var string
      */
     protected $setField = null;
 
     /**
-     * Supported metadata formats
+     * Supported metadata formats.
      *
      * @var array
      */
     protected $metadataFormats = [];
 
     /**
-     * Namespace used for ID prefixing (if any)
+     * Namespace used for ID prefixing (if any).
      *
      * @var string
      */
     protected $idNamespace = null;
 
     /**
-     * Repository name used in "Identify" response
+     * Repository name used in "Identify" response.
      *
      * @var string
      */
     protected $repositoryName = 'VuFind';
 
     /**
-     * Earliest datestamp used in "Identify" response
+     * Earliest datestamp used in "Identify" response.
      *
      * @var string
      */
     protected $earliestDatestamp = '2000-01-01T00:00:00Z';
 
     /**
-     * Admin email used in "Identify" response
+     * Admin email used in "Identify" response.
      *
      * @var string
      */
     protected $adminEmail;
 
     /**
-     * Record link helper (optional)
+     * Record link helper (optional).
      *
      * @var \VuFind\View\Helper\Root\RecordLinker
      */
     protected $recordLinkerHelper = null;
 
     /**
-     * Set queries
+     * Set queries.
      *
      * @var array
      */
@@ -189,7 +188,7 @@ class Server
     protected $vufindApiFields = [];
 
     /**
-     * Filter queries specific to the requested record format
+     * Filter queries specific to the requested record format.
      *
      * @var array
      */
@@ -214,7 +213,7 @@ class Server
     protected $useCursorMark = true;
 
     /**
-     * List of possible valid OAI-PMH error codes
+     * List of possible valid OAI-PMH error codes.
      *
      * @var string[]
      */
@@ -230,7 +229,7 @@ class Server
     ];
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \VuFind\Search\Results\PluginManager $resultsManager    Search manager for retrieving records
      * @param \VuFind\Record\Loader                $recordLoader      Record loader
@@ -247,15 +246,15 @@ class Server
     }
 
     /**
-     * Initialize settings
+     * Initialize settings.
      *
-     * @param \VuFind\Config\Config $config  VuFind configuration
-     * @param string                $baseURL The base URL for the OAI server
-     * @param array                 $params  The incoming OAI-PMH parameters (i.e. $_GET)
+     * @param array  $config  VuFind configuration
+     * @param string $baseURL The base URL for the OAI server
+     * @param array  $params  The incoming OAI-PMH parameters (i.e. $_GET)
      *
      * @return void
      */
-    public function init(\VuFind\Config\Config $config, $baseURL, array $params)
+    public function init(array $config, $baseURL, array $params)
     {
         $this->baseURL = $baseURL;
         $parts = parse_url($baseURL);
@@ -482,11 +481,9 @@ class Server
 
         // Check for sets:
         $fields = $record->getRawData();
-        if (null !== $this->setField && !empty($fields[$this->setField])) {
-            $sets = (array)$fields[$this->setField];
-        } else {
-            $sets = [];
-        }
+        $sets = null !== $this->setField && !empty($fields[$this->setField])
+            ? (array)$fields[$this->setField]
+            : [];
         if (!empty($set)) {
             $sets = array_unique(array_merge($sets, [$set]));
         }
@@ -517,12 +514,12 @@ class Server
     }
 
     /**
-     * Get record as a metadata presentation
+     * Get record as a metadata presentation.
      *
      * @param AbstractRecordDriver $record A record driver object
      * @param string               $format Metadata format to obtain
      *
-     * @return string|false String or false if an error occured
+     * @return string|false String or false if an error occurred
      */
     protected function getRecordAsXML(AbstractRecordDriver $record, string $format): string|false
     {
@@ -683,66 +680,66 @@ class Server
      * constructor and is only a separate method to allow easy override by child
      * classes).
      *
-     * @param \VuFind\Config\Config $config VuFind configuration
+     * @param array $config VuFind configuration
      *
      * @return void
      */
-    protected function initializeSettings(\VuFind\Config\Config $config)
+    protected function initializeSettings(array $config)
     {
         // Override default repository name if configured:
-        if (isset($config->OAI->repository_name)) {
-            $this->repositoryName = $config->OAI->repository_name;
+        if (isset($config['OAI']['repository_name'])) {
+            $this->repositoryName = $config['OAI']['repository_name'];
         }
 
         // Override default ID namespace if configured:
-        if (isset($config->OAI->identifier)) {
-            $this->idNamespace = $config->OAI->identifier;
+        if (isset($config['OAI']['identifier'])) {
+            $this->idNamespace = $config['OAI']['identifier'];
         }
 
         // Override page size if configured:
-        if (isset($config->OAI->page_size)) {
-            $this->pageSize = $config->OAI->page_size;
+        if (isset($config['OAI']['page_size'])) {
+            $this->pageSize = $config['OAI']['page_size'];
         }
 
         // Use either OAI-specific or general email address; we must have SOMETHING.
-        $this->adminEmail = $config->OAI->admin_email ?? $config->Site->email;
+        $this->adminEmail = $config['OAI']['admin_email'] ?? $config['Site']['email'];
 
         // Use a Solr field to determine sets, if configured:
-        if (isset($config->OAI->set_field)) {
-            $this->setField = $config->OAI->set_field;
+        if (isset($config['OAI']['set_field'])) {
+            $this->setField = $config['OAI']['set_field'];
         }
 
         // Initialize custom sets queries:
-        if (isset($config->OAI->set_query)) {
-            $this->setQueries = $config->OAI->set_query->toArray();
+        if (isset($config['OAI']['set_query'])) {
+            $this->setQueries = (array)$config['OAI']['set_query'];
         }
 
         // Use a default query, if configured:
-        if (isset($config->OAI->default_query)) {
-            $this->defaultQuery = $config->OAI->default_query;
+        if (isset($config['OAI']['default_query'])) {
+            $this->defaultQuery = $config['OAI']['default_query'];
         }
 
         // Initialize VuFind API format fields:
         $this->vufindApiFields = array_filter(
             explode(
                 ',',
-                $config->OAI->vufind_api_format_fields ?? ''
+                $config['OAI']['vufind_api_format_fields'] ?? ''
             )
         );
 
         // Initialize filters specific to requested metadataPrefix:
-        if (isset($config->OAI->record_format_filters)) {
+        if (isset($config['OAI']['record_format_filters'])) {
             $this->recordFormatFilters
-                = $config->OAI->record_format_filters->toArray();
+                = (array)$config['OAI']['record_format_filters'];
         }
 
         // Initialize delete lifetime, if set:
-        if (isset($config->OAI->delete_lifetime)) {
-            $this->deleteLifetime = intval($config->OAI->delete_lifetime);
+        if (isset($config['OAI']['delete_lifetime'])) {
+            $this->deleteLifetime = (int)$config['OAI']['delete_lifetime'];
         }
 
         // Change cursormark behavior if necessary:
-        $cursor = $config->OAI->use_cursor ?? true;
+        $cursor = $config['OAI']['use_cursor'] ?? true;
         if (!$cursor || strtolower($cursor) === 'false') {
             $this->useCursorMark = false;
         }
@@ -808,7 +805,7 @@ class Server
             $params = $this->listRecordsGetParams();
         } catch (\Exception $e) {
             $parts = explode(':', $e->getMessage(), 2);
-            if (count($parts) != 2 || !in_array($parts[0], $this->legalErrorCodes)) {
+            if (count($parts) !== 2 || !in_array($parts[0], $this->legalErrorCodes)) {
                 throw $e;
             }
             return $this->showError($parts[0], $parts[1]);
@@ -957,12 +954,10 @@ class Server
         }
 
         // Iterate over custom sets:
-        if (!empty($this->setQueries)) {
-            foreach ($this->setQueries as $setName => $solrQuery) {
-                $set = $xml->addChild('set');
-                $set->setName = $set->setSpec = $setName;
-                $set->setDescription = $solrQuery;
-            }
+        foreach ($this->setQueries as $setName => $solrQuery) {
+            $set = $xml->addChild('set');
+            $set->setName = $set->setSpec = $setName;
+            $set->setDescription = $solrQuery;
         }
 
         // Display the list:
@@ -1188,14 +1183,11 @@ class Server
         if ($from_time > $until_time) {
             throw new \Exception('noRecordsMatch:from vs. until');
         }
-        if ($from_time < $this->normalizeDate($this->earliestDatestamp)) {
-            return true;
-        }
-        return false;
+        return $from_time < $this->normalizeDate($this->earliestDatestamp);
     }
 
     /**
-     * Check if a DateTime was successfully created without errors or warnings
+     * Check if a DateTime was successfully created without errors or warnings.
      *
      * @param \DateTime|false $dt DateTime or false (return value of createFromFormat)
      *
@@ -1280,7 +1272,7 @@ class Server
     {
         // Remove timezone markers -- we don't want PHP to outsmart us by adjusting
         // the time zone!
-        if (strlen($date) == 10) {
+        if (strlen($date) === 10) {
             $date .= ' ' . $time;
         } else {
             $date = str_replace(['T', 'Z'], [' ', ''], $date);
@@ -1346,7 +1338,7 @@ class Server
     protected function showError($code, $message)
     {
         // Certain errors should not echo parameters:
-        $echoParams = !($code == 'badVerb' || $code == 'badArgument');
+        $echoParams = $code != 'badVerb' && $code != 'badArgument';
         $response = $this->createResponse($echoParams);
 
         $xml = $response->addChild('error', htmlspecialchars($message));
