@@ -1574,10 +1574,14 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      */
     public static function rangeFacetsWithStatsTestProvider(): \Iterator
     {
-        yield 'facet publishDate with own stats' => ['publishDate', null, false];
-        yield 'facet publishDateRange with stats from publishDate' => ['publishDateRange', 'publishDate', false];
-        yield 'facet publishDate with own stats and allowed range' => ['publishDate', null, true];
-        yield 'facet publishDateRange with stats from publishDate and allowed range' => ['publishDateRange', 'publishDate', true];
+        yield 'facet publishDate with own stats'
+            => ['publishDate', null, false];
+        yield 'facet publishDateRange with stats from publishDate'
+            => ['publishDateRange', 'publishDate', false];
+        yield 'facet publishDate with own stats and allowed range'
+            => ['publishDate', null, true];
+        yield 'facet publishDateRange with stats from publishDate and allowed range'
+            => ['publishDateRange', 'publishDate', true];
     }
 
     /**
