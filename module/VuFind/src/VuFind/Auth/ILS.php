@@ -137,6 +137,7 @@ class ILS extends AbstractBase
      *
      * @return bool
      */
+    #[\Override]
     public function supportsPasswordRecovery(?string $target = null): bool
     {
         return !empty($this->getCatalog()->checkFunction('resetPassword'));

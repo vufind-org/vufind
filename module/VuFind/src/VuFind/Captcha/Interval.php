@@ -95,6 +95,7 @@ class Interval extends AbstractBase implements TranslatorAwareInterface
      *
      * @return bool
      */
+    #[\Override]
     public function verify(array $postParams, array $queryParams): bool
     {
         if (isset($this->sessionData->lastProtectedActionTime)) {

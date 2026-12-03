@@ -65,6 +65,7 @@ class Google extends \VuFind\Content\AbstractCover implements \VuFind\Http\Cachi
      *
      * @return string|bool URL of the image, or false if no valid image is found
      */
+    #[\Override]
     public function getUrl($key, $size, $ids)
     {
         // Get an array of ISBNs; note that (array) casting won't have the desired

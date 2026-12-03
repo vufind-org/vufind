@@ -65,6 +65,7 @@ class SolrCN extends Solr
      *
      * @return string        Processed query
      */
+    #[\Override]
     protected function mungeQuery(string $query, array $options = []): string
     {
         // Modify the query so it makes a nice, truncated autocomplete query:

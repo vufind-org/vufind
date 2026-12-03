@@ -71,7 +71,7 @@ class ExampleExtension implements ConfigurableExtensionInterface
      *
      * @return void
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function register(EnvironmentBuilderInterface $environment): void
     {
     }

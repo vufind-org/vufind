@@ -74,6 +74,7 @@ class BrowZine extends \VuFind\Content\AbstractCover
      *
      * @return string|bool
      */
+    #[\Override]
     public function getUrl($key, $size, $ids)
     {
         // Don't bother trying if ISSN is missing:
