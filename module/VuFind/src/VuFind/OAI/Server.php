@@ -237,7 +237,6 @@ class Server
      * @param ChangeTrackerServiceInterface        $trackerService    ChangeTracker Service
      * @param OaiResumptionServiceInterface        $resumptionService Database service for resumption tokens
      */
-    #[Autowire]
     public function __construct(
         protected \VuFind\Search\Results\PluginManager $resultsManager,
         protected \VuFind\Record\Loader $recordLoader,
