@@ -30,6 +30,7 @@
 namespace VuFind\Solr;
 
 use VuFind\Db\Service\ChangeTrackerServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Backend\Solr\Command\WriteDocumentCommand;
 use VuFindSearch\Backend\Solr\Document\CommitDocument;
 use VuFindSearch\Backend\Solr\Document\DeleteDocument;
@@ -57,8 +58,10 @@ class Writer
      * @param Service                       $searchService Search service
      * @param ChangeTrackerServiceInterface $changeTracker Change tracker database service
      */
+    #[Autowire]
     public function __construct(
         protected Service $searchService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ChangeTrackerServiceInterface $changeTracker
     ) {
     }
