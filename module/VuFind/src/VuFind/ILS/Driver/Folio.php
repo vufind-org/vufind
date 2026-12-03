@@ -2048,7 +2048,6 @@ class Folio extends AbstractAPI implements
      * @return array An array of associative arrays with locationID and
      * locationDisplay keys
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getPickupLocations($patron, $holdInfo = null)
     {
         if ('Delivery' == ($holdInfo['requestGroupId'] ?? null)) {
@@ -2151,7 +2150,6 @@ class Folio extends AbstractAPI implements
      * @return false|string      The default pickup location for the patron or false
      * if the user has to choose.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getDefaultPickUpLocation($patron = false, $holdDetails = null)
     {
         if ('Delivery' == ($holdDetails['requestGroupId'] ?? null)) {
@@ -3182,7 +3180,6 @@ class Folio extends AbstractAPI implements
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getProxyingUsers(array $patron): array
     {
         return $this->loadProxyUserData($patron, 'userId', 'proxyUserId');

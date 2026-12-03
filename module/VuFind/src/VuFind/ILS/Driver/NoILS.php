@@ -267,7 +267,6 @@ class NoILS extends AbstractBase implements TranslatorAwareInterface
      *
      * @return bool True if holdings exist, False if they do not
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function hasHoldings($id)
     {
         // If the ILS is offline, we should if we can look up details:

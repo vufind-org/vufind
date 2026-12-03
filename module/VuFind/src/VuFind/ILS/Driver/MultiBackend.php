@@ -999,7 +999,6 @@ class MultiBackend extends AbstractMultiDriver
      * @return ?array          Associative array of patron info on successful login,
      * null on unsuccessful login.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function patronLogin($username, $password)
     {
         $source = $this->getSource($username);

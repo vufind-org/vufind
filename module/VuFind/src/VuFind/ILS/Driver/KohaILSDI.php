@@ -1044,7 +1044,6 @@ class KohaILSDI extends AbstractBase implements HttpServiceAwareInterface, Logge
      *
      * @return string         URL to ILS's OPAC's place hold screen.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
 
     /*public function getHoldLink($id, $details)
     {
