@@ -90,20 +90,21 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
         if (PHP_VERSION_ID >= 80400) {
             $config->enableNativeLazyObjects(true);
         }
-        $entityPluginManager = $container->get(\VuFind\Db\Entity\PluginManager::class);
+
+        $entityAliases = $this->getEntityAliases($container);
 
         $entityManager = new EntityManager($connection, $config);
 
         // Add entity mappings to class metadata factory:
         $metadataFactory = $entityManager->getMetadataFactory();
         if ($metadataFactory instanceof ClassMetadataMappingsInterface) {
-            $metadataFactory->setAliases($entityPluginManager->getAliases());
+            $metadataFactory->setAliases($entityAliases);
         }
 
         // Add LoadClassMetadataListener:
         $entityManager->getEventManager()->addEventListener(
             Events::loadClassMetadata,
-            new LoadClassMetadataListener($entityManager, $entityPluginManager->getAliases())
+            new LoadClassMetadataListener($entityManager, $entityAliases)
         );
 
         return $entityManager;
@@ -123,5 +124,18 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
         }
 
         return new CacheItemPoolDecorator($container->get(\VuFind\Cache\Manager::class)->getCache('object'));
+    }
+
+    /**
+     * Get list of entity aliases.
+     *
+     * @param ContainerInterface $container Service manager
+     *
+     * @return array
+     */
+    protected function getEntityAliases(ContainerInterface $container): array
+    {
+        $config = $container->get('Config');
+        return $config['vufind']['plugin_managers']['db_entity']['aliases'] ?? [];
     }
 }

@@ -29,9 +29,7 @@
 
 namespace VuFind\Action;
 
-use GuzzleHttp\Psr7\Response;
 use Laminas\EventManager\EventManagerInterface;
-use Laminas\Http\Request;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Throwable;

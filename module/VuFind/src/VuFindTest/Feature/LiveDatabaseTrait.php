@@ -140,7 +140,8 @@ trait LiveDatabaseTrait
         $config = include APPLICATION_PATH . '/module/VuFind/config/module.config.php';
         $container = new \VuFindTest\Container\MockContainer($this);
         $container->set(\VuFind\Log\Logger::class, $this->createMock(\Psr\Log\LoggerInterface::class));
-        $container->set('config', $config);
+        $container->set('Config', $config);
+        $container->setAlias('config', 'Config');
         $this->addConfigRelatedServicesToContainer($container, moduleConfig: $config);
         $this->addDoctrineDependenciesToContainer($container);
         return $container;

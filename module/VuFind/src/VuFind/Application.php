@@ -42,6 +42,7 @@ use Throwable;
 use VuFind\Action\ActionDispatcher;
 use VuFind\EventManager\Event;
 use VuFind\EventManager\EventInterface;
+use VuFind\Exception\Forbidden;
 use VuFind\Http\RequestHelper;
 use VuFind\Http\ResponseHelper;
 use VuFind\ServiceManager\Factory\Autowire;
@@ -159,7 +160,9 @@ class Application
                         ResponseInterface $response,
                         Throwable $exception
                     ) use ($whoops): ?ResponseInterface {
-                        $whoops->handleException($exception);
+                        if (!($exception instanceof Forbidden)) {
+                            $whoops->handleException($exception);
+                        }
                         return null;
                     }
                 );

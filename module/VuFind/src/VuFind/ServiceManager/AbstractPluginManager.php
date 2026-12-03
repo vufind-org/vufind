@@ -46,8 +46,6 @@ use PHPMD\Rule\Design\NumberOfChildren;
 #[SuppressWarnings(NumberOfChildren::class)]
 abstract class AbstractPluginManager extends Base
 {
-    use LowerCaseServiceNameTrait;
-
     /**
      * Constructor.
      *
