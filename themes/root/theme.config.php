@@ -11,9 +11,6 @@ return [
             'VuFind\View\Helper\Root\AuthorNotes' => 'VuFind\View\Helper\Root\ContentLoaderFactory',
             'VuFind\View\Helper\Root\Summaries' => 'VuFind\View\Helper\Root\ContentLoaderFactory',
         ],
-        'initializers' => [
-            \VuFind\View\Helper\Root\HelperInitializer::class,
-        ],
         'aliases' => [
             'accountCapabilities' => 'VuFind\View\Helper\Root\AccountCapabilities',
             'accountMenu' => 'VuFind\View\Helper\Root\AccountMenu',
@@ -51,6 +48,8 @@ return [
             'globals' => 'VuFind\View\Helper\Root\Globals',
             'googleanalytics' => 'VuFind\View\Helper\Root\GoogleAnalytics',
             'googleTagManager' => 'VuFind\View\Helper\Root\GoogleTagManager',
+            'headLink' => 'VuFind\View\Helper\Root\HeadLink',
+            'headTitle' => 'VuFind\View\Helper\Root\HeadTitle',
             'helpText' => 'VuFind\View\Helper\Root\HelpText',
             'highlight' => 'VuFind\View\Helper\Root\Highlight',
             'historylabel' => 'VuFind\View\Helper\Root\HistoryLabel',
@@ -76,7 +75,9 @@ return [
             'openUrl' => 'VuFind\View\Helper\Root\OpenUrl',
             'operatorToFieldPrefix' => 'VuFind\View\Helper\Root\OperatorToFieldPrefix',
             'overdrive' => 'VuFind\View\Helper\Root\Overdrive',
+            'paginationControl' => 'VuFind\View\Helper\Root\PaginationControl',
             'permission' => 'VuFind\View\Helper\Root\Permission',
+            'plugin' => 'VuFind\View\Helper\Root\Plugin',
             'printArrayHtml' => 'VuFind\View\Helper\Root\PrintArrayHtml',
             'printms' => 'VuFind\View\Helper\Root\Printms',
             'proxyUrl' => 'VuFind\View\Helper\Root\ProxyUrl',
@@ -88,6 +89,7 @@ return [
             'recordTabs' => 'VuFind\View\Helper\Root\RecordTabs',
             'relais' => 'VuFind\View\Helper\Root\Relais',
             'related' => 'VuFind\View\Helper\Root\Related',
+            'render' => 'VuFind\View\Helper\Root\Render',
             'renderArray' => 'VuFind\View\Helper\Root\RenderArray',
             'resultfeed' => 'VuFind\View\Helper\Root\ResultFeed',
             'safeMoneyFormat' => 'VuFind\View\Helper\Root\SafeMoneyFormat',
@@ -113,10 +115,13 @@ return [
             'translate' => 'VuFind\View\Helper\Root\Translate',
             'translationEmpty' => 'VuFind\View\Helper\Root\TranslationEmpty',
             'truncate' => 'VuFind\View\Helper\Root\Truncate',
+            'url' => 'VuFind\View\Helper\Root\Url',
             'userlist' => 'VuFind\View\Helper\Root\UserList',
             'usertags' => 'VuFind\View\Helper\Root\UserTags',
 
-            'Laminas\View\Helper\Url' => 'VuFind\View\Helper\Root\Url',
+            // Overrides:
+            'Laminas\View\Helper\HeadLink' => 'VuFind\View\Helper\Root\HeadLink',
+            'Laminas\View\Helper\HeadTitle' => 'VuFind\View\Helper\Root\HeadTitle',
         ],
     ],
 ];

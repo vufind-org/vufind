@@ -31,6 +31,7 @@
 
 namespace VuFind\Action\Search;
 
+use Laminas\View\HelperPluginManagerInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Application\CurrentContext;
 use VuFind\Config\ConfigManager;
@@ -107,7 +108,7 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
         #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
         ?UserEntityInterface $currentUser,
         SearchNormalizer $searchNormalizer,
-        #[Autowire(container: 'ViewHelperManager')]
+        #[Autowire(container: HelperPluginManagerInterface::class)]
         ResultFeed $resultFeedHelper,
         ThemeInfo $themeInfo,
         SearchHistory $searchHistory,
@@ -115,7 +116,7 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
         FacetCachePluginManager $facetCachePluginManager,
         HierarchicalFacetHelper $hierarchicalFacetHelper,
         protected NewItemsHelper $newItemsHelper,
-        #[Autowire(container: 'ViewHelperManager')]
+        #[Autowire(container: HelperPluginManagerInterface::class)]
         protected SearchTabs $searchTabsHelper,
     ) {
         parent::__construct(

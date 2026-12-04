@@ -79,11 +79,12 @@ class Settings
             // Try to disable writes so that writeClose() below doesn't actually
             // write anything:
             $saveHandler = $this->manager->getSaveHandler();
-            if (is_callable([$saveHandler, 'disableWrites'])) {
-                $saveHandler->disableWrites();
+            if (!is_callable([$saveHandler, 'disableWrites'])) {
+                throw new \Exception(
+                    'Session save handler ' . $saveHandler::class . ' does not implement the disableWrites method'
+                );
             }
-            // Close the session:
-            $this->manager->writeClose();
+            $saveHandler->disableWrites();
         }
     }
 

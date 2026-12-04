@@ -4,7 +4,6 @@
 <?php if ($this->globals()['reset_account_status'] && $this->auth()->getManager()->ajaxEnabled()) {
   echo $this->assetManager()->outputInlineScriptString(
       script: 'VuFind.account.clearAllCaches();',
-      attrs: ['data-lightbox-run' => 'always'],
-      options: ['allow_arbitrary_attributes' => true]
+      attrs: ['data-lightbox-run' => 'always']
   );
 }

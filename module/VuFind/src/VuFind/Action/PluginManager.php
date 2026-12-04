@@ -75,7 +75,7 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      *     override flag has been toggled off, and a service instance
      *     exists for a given service.
      */
-    public function configure(array $config)
+    public function configure(array $config): static
     {
         parent::configure($config);
         $this->categoryAliases = ($config['category_aliases'] ?? []) + $this->categoryAliases;
@@ -94,8 +94,7 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
     /**
      * Get an action.
      *
-     * @param class-string<InstanceType>|string $name    Service name of plugin to retrieve.
-     * @param null|array<mixed>                 $options Options to use when creating the instance.
+     * @param class-string<InstanceType>|string $name Service name of plugin to retrieve.
      *
      * @return mixed
      *
@@ -103,9 +102,9 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      * and the service is not auto-invokable.
      * @throws InvalidServiceException  If the plugin created is invalid for the plugin context.
      */
-    public function get($name, ?array $options = null)
+    public function get(string $name): mixed
     {
-        return parent::get($this->resolveAlias($name), $options);
+        return parent::get($this->resolveAlias($name));
     }
 
     /**
@@ -115,7 +114,7 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      *
      * @return bool
      */
-    public function has($name)
+    public function has(string $name): bool
     {
         return parent::has($this->resolveAlias($name));
     }
@@ -167,8 +166,9 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      */
     protected function resolveAlias(string $alias): string
     {
-        if (null !== ($result = $this->aliases[$alias] ?? null)) {
-            return $result;
+        $aliasLowercase = strtolower($alias);
+        if (parent::has($aliasLowercase)) {
+            return $aliasLowercase;
         }
 
         $nameParts = array_map(
@@ -183,7 +183,11 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
         foreach (array_keys($this->autoDiscoveryNamespaces) as $ns) {
             $className = $ns . '\\' . $actionClass;
             if (class_exists($className)) {
-                $this->aliases[$alias] = $className;
+                $this->configure([
+                    'aliases' => [
+                        $alias => $className,
+                    ],
+                ]);
                 return $className;
             }
         }
