@@ -32,6 +32,7 @@ namespace VuFindTest\RateLimiter\Turnstile;
 use Laminas\Http\Response;
 use Laminas\Mvc\MvcEvent;
 use Laminas\Router\Http\RouteMatch;
+use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\RateLimiter\Turnstile\Turnstile;
 use VuFindHttp\HttpService;
 
@@ -47,32 +48,46 @@ use VuFindHttp\HttpService;
 class TurnstileTest extends \PHPUnit\Framework\TestCase
 {
     /**
+     * Data provider for testIsChallengeAllowed.
+     *
+     * @return array
+     */
+    public static function isChallengeAllowedProvider(): array
+    {
+        return [
+            // Configured to skip the challenge in the default config
+            'AJAX' => ['AJAX', false],
+            'SearchApi' => ['SearchApi', false],
+            'Cover' => ['Cover', false],
+
+            // Controllers are dispatched case-insensitively, so skipping must be too
+            'ajax (lower case)' => ['ajax', false],
+            'Ajax (mixed case)' => ['Ajax', false],
+            'searchapi (lower case)' => ['searchapi', false],
+            'cover (lower case)' => ['cover', false],
+            
+            // Other example routes
+            'Search' => ['Search', true],
+            'search (lower case)' => ['search', true],
+            'Record' => ['Record', true],
+        ];
+    }
+
+    /**
      * Test reporting if a Turnstile challenge is allowed based
      * on the controller class.
      *
+     * @param string $controller Controller in route match
+     * @param bool   $expected   Whether a challenge is expected to be allowed
+     *
      * @return void
      */
-    public function testIsChallengeAllowed()
+    #[DataProvider('isChallengeAllowedProvider')]
+    public function testIsChallengeAllowed(string $controller, bool $expected): void
     {
         $event = new MvcEvent();
-        $turnstile = $this->buildTurnstile();
-
-        // Configured to skip the challenge in the default config
-        $event->setRouteMatch(new RouteMatch(['controller' => 'AJAX']));
-        $this->assertFalse($turnstile->isChallengeAllowed($event));
-
-        $event->setRouteMatch(new RouteMatch(['controller' => 'SearchApi']));
-        $this->assertFalse($turnstile->isChallengeAllowed($event));
-
-        $event->setRouteMatch(new RouteMatch(['controller' => 'Cover']));
-        $this->assertFalse($turnstile->isChallengeAllowed($event));
-
-        // Other example routes
-        $event->setRouteMatch(new RouteMatch(['controller' => 'Search']));
-        $this->assertTrue($turnstile->isChallengeAllowed($event));
-
-        $event->setRouteMatch(new RouteMatch(['controller' => 'Record']));
-        $this->assertTrue($turnstile->isChallengeAllowed($event));
+        $event->setRouteMatch(new RouteMatch(['controller' => $controller]));
+        $this->assertSame($expected, $this->buildTurnstile()->isChallengeAllowed($event));
     }
 
     /**
