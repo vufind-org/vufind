@@ -31,6 +31,7 @@ namespace VuFindTest\Navigation;
 
 use Generator;
 use PHPUnit\Framework\Attributes\DataProvider;
+use VuFind\Content\CustomLinkManager;
 use VuFind\Exception\BadConfig;
 use VuFind\Navigation\FooterMenu;
 use VuFind\Section\SectionServiceInterface;
@@ -170,7 +171,13 @@ class FooterMenuTest extends AbstractSectionTestCase
     #[DataProvider('checkNewItemsSettingsProvider')]
     public function testCheckNewItemsSettings(array $searchConfig, bool $expected): void
     {
-        $footerMenu = new FooterMenu($this->createMock(SectionServiceInterface::class), [], [], $searchConfig);
+        $footerMenu = new FooterMenu(
+            $this->createMock(SectionServiceInterface::class),
+            [],
+            [],
+            $searchConfig,
+            $this->createMock(CustomLinkManager::class)
+        );
         $this->assertSame($expected, $footerMenu->checkNewItemsSettings());
     }
 }
