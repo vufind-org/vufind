@@ -659,6 +659,7 @@ CREATE TABLE `custom_link` (
   `enabled` tinyint(1) NOT NULL DEFAULT '1',
   `display_order` int(11) NOT NULL DEFAULT 0,
   `position` varchar(50) DEFAULT NULL,
+  `icon` varchar(50) DEFAULT NULL,
   `type` varchar(50) NOT NULL DEFAULT 'url',
   `page` varchar(50) DEFAULT NULL,
   `conditions` JSON DEFAULT NULL,

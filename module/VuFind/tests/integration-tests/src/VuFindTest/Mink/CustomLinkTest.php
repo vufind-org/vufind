@@ -315,6 +315,7 @@ final class CustomLinkTest extends \VuFindTest\Integration\MinkTestCase
         $this->assertInstanceOf(\Behat\Mink\Element\NodeElement::class, $link1);
         $this->assertStringEndsWith('/Content/Test-Headline-2', $link1->getAttribute('href'));
         $this->assertNull($link1->getAttribute('target'));
+        $this->assertTrue($link1->has('css', '.fa-link'), 'Link does not have expected icon "fa-link"');
 
         $link2 = $this->findCss($page, '.footer-column', index: 2)->findLink('Test Page');
         $this->assertInstanceOf(\Behat\Mink\Element\NodeElement::class, $link2);

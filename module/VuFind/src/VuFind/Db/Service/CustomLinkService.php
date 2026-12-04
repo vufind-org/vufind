@@ -114,6 +114,9 @@ class CustomLinkService extends AbstractDbService implements
         if (isset($data['position'])) {
             $customLink->setPosition($data['position']);
         }
+        if (isset($data['icon'])) {
+            $customLink->setIcon($data['icon']);
+        }
         if (isset($data['type'])) {
             $customLink->setType($data['type']);
         }

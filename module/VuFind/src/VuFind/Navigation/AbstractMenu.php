@@ -237,6 +237,9 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
                 $item = [
                     'label' => $customLink['title'],
                 ];
+                if ($icon = $customLink['icon'] ?? null) {
+                    $item['icon'] = $icon;
+                }
                 switch ($customLink['type']) {
                     case 'page':
                         $item['route'] = 'content-page';

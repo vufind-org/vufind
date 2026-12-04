@@ -4,12 +4,14 @@ adminForm:
 # The links that should be included in existing menus should have a position that is referenced
 # in the menu configs like HeaderBar.yaml as "CustomLinkPosition".
 # If only one context is specified it will automatically be used.
+# To add icons to the links in a specific context set "icon" to true.
   contexts:
     header_left:
     header_right:
       position: "header_right"
     account_menu:
       position: "account_menu"
+      icon: true
     footer_left:
       position: "footer_left"
     footer_center:

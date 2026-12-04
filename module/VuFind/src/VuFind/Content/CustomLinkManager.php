@@ -235,6 +235,7 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
         $customLink = [
             'id' => $customLinkEntity->getId(),
             'position' => $customLinkEntity->getPosition(),
+            'icon' => $customLinkEntity->getIcon(),
             'type' => $type,
             'page' => $customLinkEntity->getPage(),
             'translations' => $translations,

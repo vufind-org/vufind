@@ -99,6 +99,22 @@ interface CustomLinkEntityInterface extends EntityInterface
     public function setPosition(?string $position): static;
 
     /**
+     * Get icon.
+     *
+     * @return ?string
+     */
+    public function getIcon(): ?string;
+
+    /**
+     * Set icon.
+     *
+     * @param ?string $icon Icon
+     *
+     * @return static
+     */
+    public function setIcon(?string $icon): static;
+
+    /**
      * Get type.
      *
      * @return string

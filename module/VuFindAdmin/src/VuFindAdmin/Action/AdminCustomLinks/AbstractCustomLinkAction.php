@@ -159,12 +159,20 @@ abstract class AbstractCustomLinkAction extends AbstractAdminAction implements L
         $customLink = $this->customLinkManager->getDefaults();
         $customLinkFormConfig = $this->customLinkManager->getCustomLinkConfig()['adminForm'] ?? [];
 
+        $type = $this->getPostParam('type_fieldset')['type'] ?? null;
+
         if ($context = $this->getPostParam('context_fieldset')['context'] ?? null) {
             $contextConfig = $customLinkFormConfig['contexts'][$context] ?? [];
             $customLink['position'] = $contextConfig['position'] ?? 'default';
+            if ($contextConfig['icon'] ?? false) {
+                $customLink['icon'] = match ($type) {
+                    'page' => 'link',
+                    default => 'external-link',
+                };
+            }
         }
 
-        if ($type = $this->getPostParam('type_fieldset')['type'] ?? null) {
+        if ($type) {
             $customLink['type'] = $type;
         }
 

@@ -85,6 +85,14 @@ class CustomLink implements CustomLinkEntityInterface
     protected ?string $position = null;
 
     /**
+     * Icon.
+     *
+     * @var ?string
+     */
+    #[ORM\Column(name: 'icon', type: 'string', length: 50, nullable: true, options: ['default' => null])]
+    protected ?string $icon = null;
+
+    /**
      * Type.
      *
      * @var string
@@ -209,6 +217,29 @@ class CustomLink implements CustomLinkEntityInterface
     public function setPosition(?string $position): static
     {
         $this->position = $position;
+        return $this;
+    }
+
+    /**
+     * Get icon.
+     *
+     * @return ?string
+     */
+    public function getIcon(): ?string
+    {
+        return $this->icon;
+    }
+
+    /**
+     * Set icon.
+     *
+     * @param ?string $icon Icon
+     *
+     * @return static
+     */
+    public function setIcon(?string $icon): static
+    {
+        $this->icon = $icon;
         return $this;
     }
 
