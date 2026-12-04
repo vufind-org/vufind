@@ -474,10 +474,9 @@ class Loader extends \VuFind\ImageLoader
         if ($this->uuid && strlen($this->uuid) > 0) {
             $ids['uuid'] = $this->uuid;
         }
-        if ($this->recordid && strlen($this->recordid) > 0) {
+        if ($this->recordid && strlen($this->recordid) > 0
+            && $this->source && strlen($this->source) > 0) {
             $ids['recordid'] = $this->recordid;
-        }
-        if ($this->source && strlen($this->source) > 0) {
             $ids['source'] = $this->source;
         }
         return $ids;
