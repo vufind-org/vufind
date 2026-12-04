@@ -50,6 +50,7 @@ class AbstractTopLevelServiceFactory extends AbstractPluginFactory
      *
      * @return bool
      */
+    #[\Override]
     public function canCreate(ContainerInterface $container, string $requestedName): bool
     {
         // We don't want to override abstract factories from modules outside of the

@@ -449,6 +449,7 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         return $this->getItemStatusesForBiblio($id, $patron, $options);
@@ -464,6 +465,7 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      *
      * @return mixed     An array with the acquisitions data on success.
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         return [];

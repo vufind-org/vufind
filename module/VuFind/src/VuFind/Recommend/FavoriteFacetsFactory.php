@@ -59,6 +59,7 @@ class FavoriteFacetsFactory implements \Laminas\ServiceManager\Factory\FactoryIn
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         string $requestedName,

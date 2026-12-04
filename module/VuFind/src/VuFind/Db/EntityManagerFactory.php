@@ -71,7 +71,7 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function __invoke(ContainerInterface $container, string $requestedName, ?array $options = null): mixed
     {
         $connection = $container->get(Connection::class);

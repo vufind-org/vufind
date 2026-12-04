@@ -50,6 +50,7 @@ class DateTime extends AbstractBase
      *
      * @return string
      */
+    #[\Override]
     protected function getBaseValue(array $condition): string
     {
         return (new \DateTime())->format('Y-m-d H:i:s');

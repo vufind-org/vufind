@@ -157,6 +157,7 @@ abstract class AbstractSearchObjectDeferred implements RecommendInterface
      *
      * @return void
      */
+    #[\Override]
     public function process($results)
     {
         // No action needed

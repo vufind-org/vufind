@@ -164,6 +164,7 @@ class ConsortialVuFind implements RecommendInterface, \Psr\Log\LoggerAwareInterf
      *
      * @return void
      */
+    #[\Override]
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         // No action needed.

@@ -61,6 +61,7 @@ class LoggedIn extends AbstractBase
      *
      * @return string
      */
+    #[\Override]
     protected function getBaseValue(array $condition): string
     {
         return ($this->authManager->getIdentity() === null) ? 'false' : 'true';

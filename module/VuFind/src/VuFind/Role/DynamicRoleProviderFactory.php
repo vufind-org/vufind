@@ -55,7 +55,7 @@ class DynamicRoleProviderFactory implements FactoryInterface
      *
      * @return object
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function __invoke(ContainerInterface $container, string $name, ?array $options = null): mixed
     {
         $config = $container->get('config');

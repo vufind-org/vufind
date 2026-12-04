@@ -61,6 +61,7 @@ class InjectResultsManagerFactory implements \Laminas\ServiceManager\Factory\Fac
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         string $requestedName,

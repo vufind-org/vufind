@@ -88,6 +88,7 @@ abstract class AbstractChannelProvider implements ChannelProviderInterface
      *
      * @return void
      */
+    #[\Override]
     public function configureSearchParams(Params $params, HttpRequest $request): void
     {
         $this->applyPaginationFromRequest($request);
@@ -137,6 +138,7 @@ abstract class AbstractChannelProvider implements ChannelProviderInterface
      *
      * @return void
      */
+    #[\Override]
     public function setOptions(array $options)
     {
         // No options required by default

@@ -134,7 +134,7 @@ class AbstractPluginFactory implements AbstractFactoryInterface
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function canCreate(ContainerInterface $container, string $requestedName): bool
     {
         $className = $this->getClassName($requestedName);

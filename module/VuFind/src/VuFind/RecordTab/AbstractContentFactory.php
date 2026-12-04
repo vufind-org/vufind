@@ -69,6 +69,7 @@ abstract class AbstractContentFactory implements \Laminas\ServiceManager\Factory
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         string $requestedName,
