@@ -29,7 +29,11 @@
 
 namespace VuFind\View\Helper\Root;
 
+use Laminas\Escaper\EscaperInterface;
+use Laminas\View\Helper\Doctype;
+use Laminas\View\HelperPluginManager;
 use Stringable;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function call_user_func_array;
 
@@ -45,13 +49,24 @@ use function call_user_func_array;
 class HeadLink implements Stringable
 {
     /**
+     * Wrapped helper.
+     *
+     * @var \Laminas\View\Helper\HeadLink
+     */
+    protected \Laminas\View\Helper\HeadLink $headLink;
+
+    /**
      * Constructor.
      *
-     * @param \Laminas\View\Helper\HeadLink $headLink Wrapped HeadLink helper
+     * @param EscaperInterface $escaper Escaper
+     * @param Doctype          $doctype Doctype
      */
     public function __construct(
-        protected \Laminas\View\Helper\HeadLink $headLink,
+        EscaperInterface $escaper,
+        #[Autowire(container: HelperPluginManager::class)]
+        Doctype $doctype,
     ) {
+        $this->headLink = new \Laminas\View\Helper\HeadLink($escaper, $doctype);
     }
 
     /**

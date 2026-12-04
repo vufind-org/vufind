@@ -156,7 +156,7 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
                 $themeInfo,
                 $pipeline,
                 '/',
-                new HeadLink(new \Laminas\View\Helper\HeadLink($escaper, $doctype)),
+                new HeadLink($escaper, $doctype),
                 new HeadStyle($escaper, $doctype),
                 new InlineScript($escaper, $doctype),
             ])
@@ -215,7 +215,7 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
                 $themeInfo,
                 $pipeline,
                 '/',
-                new HeadLink(new \Laminas\View\Helper\HeadLink($escaper, $doctype)),
+                new HeadLink($escaper, $doctype),
                 new HeadStyle($escaper, $doctype),
                 new InlineScript($escaper, $doctype),
             ])
@@ -263,7 +263,7 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
      */
     protected function getHeadLink(): HeadLink
     {
-        return new HeadLink(new \Laminas\View\Helper\HeadLink(new Escaper(), new Doctype()));
+        return new HeadLink(new Escaper(), new Doctype());
     }
 
     /**

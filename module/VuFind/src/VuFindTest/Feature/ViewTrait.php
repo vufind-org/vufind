@@ -85,7 +85,7 @@ trait ViewTrait
         $services = [
             \Laminas\View\Helper\Doctype::class => new \Laminas\View\Helper\Doctype(),
             \VuFind\View\Helper\Root\HeadLink::class
-                => new \VuFind\View\Helper\Root\HeadLink(new \Laminas\View\Helper\HeadLink($escaper, $doctype)),
+                => new \VuFind\View\Helper\Root\HeadLink($escaper, $doctype),
             \Laminas\View\Helper\HeadStyle::class => new \Laminas\View\Helper\HeadStyle($escaper, $doctype),
             \Laminas\View\Helper\InlineScript::class => new \Laminas\View\Helper\InlineScript($escaper, $doctype),
             \VuFind\View\Helper\Root\Url::class => new \VuFind\View\Helper\Root\Url(

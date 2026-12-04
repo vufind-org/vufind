@@ -62,7 +62,7 @@ class SetupThemeResourcesTest extends \PHPUnit\Framework\TestCase
         $escaper = new Escaper();
         $doctype = new Doctype();
         $headMeta = new HeadMeta($escaper, $doctype);
-        $headLink = new HeadLink(new \Laminas\View\Helper\HeadLink($escaper, $doctype));
+        $headLink = new HeadLink($escaper, $doctype);
         $helper = new SetupThemeResources(
             $this->getResourceContainer(),
             $headMeta,
