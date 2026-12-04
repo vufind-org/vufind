@@ -58,7 +58,6 @@ class Writer
      * @param Service                       $searchService Search service
      * @param ChangeTrackerServiceInterface $changeTracker Change tracker database service
      */
-    #[Autowire]
     public function __construct(
         protected Service $searchService,
         #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
