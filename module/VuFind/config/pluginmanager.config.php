@@ -441,7 +441,7 @@ return [
             'multiauth' => \VuFind\Auth\MultiAuth::class,
             'MultiILS' => \VuFind\Auth\MultiILS::class,
             'multiils' => \VuFind\Auth\MultiILS::class,
-            'OpeniIDConnect' => \VuFind\Auth\OpenIDConnect::class,
+            'OpenIDConnect' => \VuFind\Auth\OpenIDConnect::class,
             'openidconnect' => \VuFind\Auth\OpenIDConnect::class,
             'Shibboleth' => \VuFind\Auth\Shibboleth::class,
             'shibboleth' => \VuFind\Auth\Shibboleth::class,
