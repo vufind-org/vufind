@@ -168,14 +168,12 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
     /**
      * Data provider for testPartialRecordIdentifiers().
      *
-     * @return array
+     * @return \Iterator<(int | string), mixed>
      */
-    public static function partialRecordIdentifiersProvider(): array
+    public static function partialRecordIdentifiersProvider(): \Iterator
     {
-        return [
-            'recordid without source' => [['recordid' => 'foo']],
-            'source without recordid' => [['source' => 'Solr']],
-        ];
+        yield 'recordid without source' => [['recordid' => 'foo']];
+        yield 'source without recordid' => [['source' => 'Solr']];
     }
 
     /**
