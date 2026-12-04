@@ -80,6 +80,7 @@ class Options extends \VuFind\Search\Base\Options
      *
      * @return array associative: location (top/side/etc.) => search settings
      */
+    #[\Override]
     public function getRecommendationSettings(?string $handler = null): array
     {
         $recommend = [];

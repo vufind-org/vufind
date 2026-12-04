@@ -98,6 +98,7 @@ class Stripe extends AbstractBase implements
      *
      * @throws PaymentException
      */
+    #[\Override]
     public function startPayment(
         string $returnBaseUrl,
         string $notifyBaseUrl,
@@ -214,6 +215,7 @@ class Stripe extends AbstractBase implements
      *
      * @throws PaymentException
      */
+    #[\Override]
     public function processPaymentResponse(
         PaymentEntityInterface $payment,
         \Laminas\Http\Request $request

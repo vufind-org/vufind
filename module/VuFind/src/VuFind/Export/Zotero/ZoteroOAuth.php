@@ -134,7 +134,7 @@ class ZoteroOAuth extends \League\OAuth1\Client\Server\Server
      *
      * @return User
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function userDetails($data, TokenCredentials $tokenCredentials)
     {
         return new User();
@@ -151,7 +151,7 @@ class ZoteroOAuth extends \League\OAuth1\Client\Server\Server
      *
      * @return string|int
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function userUid($data, TokenCredentials $tokenCredentials)
     {
         return '';
@@ -168,7 +168,7 @@ class ZoteroOAuth extends \League\OAuth1\Client\Server\Server
      *
      * @return string|null
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function userEmail($data, TokenCredentials $tokenCredentials)
     {
         return null;
@@ -185,7 +185,7 @@ class ZoteroOAuth extends \League\OAuth1\Client\Server\Server
      *
      * @return string|null
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function userScreenName($data, TokenCredentials $tokenCredentials)
     {
         return null;

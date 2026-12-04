@@ -31,6 +31,7 @@ namespace VuFind\Connection;
 
 use Exception;
 use Psr\Log\LoggerAwareInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * External VuFind API connection class.
@@ -59,6 +60,7 @@ class ExternalVuFind implements
      *
      * @param \VuFind\Http\CachingDownloader $cachingDownloader The caching downloader
      */
+    #[Autowire]
     public function __construct(\VuFind\Http\CachingDownloader $cachingDownloader)
     {
         $this->cacheOptionsSection = 'ExternalVuFind_Defaults';

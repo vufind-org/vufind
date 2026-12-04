@@ -186,7 +186,7 @@ class NotifyCommand extends Command implements TranslatorAwareInterface
      *
      * @return int 0 for success
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->output = $output;

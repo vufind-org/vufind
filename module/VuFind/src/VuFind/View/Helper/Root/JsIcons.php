@@ -62,6 +62,7 @@ class JsIcons extends AbstractJsStrings
      *
      * @return string
      */
+    #[\Override]
     protected function mapValue($icon, string $key): string
     {
         return ($this->iconHelper)($icon);

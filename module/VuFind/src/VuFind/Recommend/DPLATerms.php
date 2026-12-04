@@ -139,6 +139,7 @@ class DPLATerms implements RecommendInterface
      *
      * @return void
      */
+    #[\Override]
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         // No action needed.

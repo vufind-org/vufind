@@ -35,6 +35,7 @@ use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\UserServiceInterface;
 use VuFind\Exception\Auth as AuthException;
 use VuFind\Exception\ILS as ILSException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * ILS authentication module.
@@ -62,6 +63,7 @@ class ILS extends AbstractBase
      * @param \VuFind\Auth\ILSAuthenticator $authenticator      ILS authenticator
      * @param ?EmailAuthenticator           $emailAuthenticator Email authenticator
      */
+    #[Autowire]
     public function __construct(
         \VuFind\ILS\Connection $connection,
         protected \VuFind\Auth\ILSAuthenticator $authenticator,
@@ -137,6 +139,7 @@ class ILS extends AbstractBase
      *
      * @return bool
      */
+    #[\Override]
     public function supportsPasswordRecovery(?string $target = null): bool
     {
         return !empty($this->getCatalog()->checkFunction('resetPassword'));
