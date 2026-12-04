@@ -32,6 +32,7 @@ namespace VuFindTest\Config;
 use Generator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\Config\ConfigManagerInterface;
+use VuFind\Config\ConfigSettingCaseChecker;
 use VuFind\Config\PathResolver;
 use VuFind\Config\Upgrade;
 use VuFindTest\Feature\ConfigRelatedServicesTrait;
@@ -92,6 +93,7 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
         return new Upgrade(
             $container->get(PathResolver::class),
             $container->get(ConfigManagerInterface::class),
+            new ConfigSettingCaseChecker()
         );
     }
 
@@ -872,5 +874,26 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
             ],
             $recordDataFormatterConfig['Field_Subjects']
         );
+    }
+
+    /**
+     * Test case normalizartion.
+     *
+     * @return void
+     */
+    public function testCaseNormalization(): void
+    {
+        // Test upgrading an SSL URL
+        $upgrader = $this->runAndGetConfigUpgrader('case-normalization');
+        $results = $upgrader->getNewConfigs();
+        $config = $results['config'] ?? [];
+        $this->assertSame('bar', $config['Site']['foo'] ?? null);
+        $this->assertSame('ILS', $config['Authentication']['method'] ?? null);
+        $this->assertSame('MultiBackend', $config['Catalog']['driver'] ?? null);
+        $this->assertSame(['demo', 'dumb'], $config['Captcha']['types'] ?? null);
+        $this->assertSame('Syndetics:foo', $config['Content']['summaries'] ?? null);
+        $this->assertSame('Syndetics:foo,Demo', $config['Content']['toc'] ?? null);
+        $this->assertSame('Demo,custom', $config['Content']['authorNotes'] ?? null);
+        $this->assertSame('OpenLibrary,HathiTrust', $config['Content']['previews'] ?? null);
     }
 }

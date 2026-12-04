@@ -167,8 +167,9 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      */
     protected function resolveAlias(string $alias): string
     {
-        if (null !== ($result = $this->aliases[$alias] ?? null)) {
-            return $result;
+        $aliasLowercase = strtolower($alias);
+        if (parent::has($aliasLowercase)) {
+            return $aliasLowercase;
         }
 
         $nameParts = array_map(
@@ -183,7 +184,11 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
         foreach (array_keys($this->autoDiscoveryNamespaces) as $ns) {
             $className = $ns . '\\' . $actionClass;
             if (class_exists($className)) {
-                $this->aliases[$alias] = $className;
+                $this->configure([
+                    'aliases' => [
+                        $alias => $className,
+                    ],
+                ]);
                 return $className;
             }
         }
