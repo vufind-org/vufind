@@ -190,7 +190,7 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
     public function testPartialRecordIdentifiers(array $settings): void
     {
         $manager = $this->createMock(\VuFind\Content\Covers\PluginManager::class);
-        // No identifiers should be usable, so no cover API lookups should occur:
+        // No identifiers should be usable, so no cover API lookups should occur.
         $manager->expects($this->never())->method('get');
         $loader = $this->getLoader([], $manager);
         $loader->loadImage($settings);
