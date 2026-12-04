@@ -65,7 +65,7 @@ class TurnstileTest extends \PHPUnit\Framework\TestCase
             'Ajax (mixed case)' => ['Ajax', false],
             'searchapi (lower case)' => ['searchapi', false],
             'cover (lower case)' => ['cover', false],
-            
+
             // Other example routes
             'Search' => ['Search', true],
             'search (lower case)' => ['search', true],

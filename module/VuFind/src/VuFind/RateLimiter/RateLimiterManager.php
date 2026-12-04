@@ -357,7 +357,7 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
     }
 
     /**
-     * Compare a controller or action name case-insensitively.
+     * Compare a controller or action name the way Laminas resolves it.
      *
      * @param mixed $actual   Value from the route match
      * @param mixed $expected Value from configuration
@@ -366,7 +366,25 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
      */
     protected function namesMatch($actual, $expected): bool
     {
-        return is_string($actual) && is_string($expected) && 0 === strcasecmp($actual, $expected);
+        return is_string($actual) && is_string($expected)
+            && $this->normalizeName($actual) === $this->normalizeName($expected);
+    }
+
+    /**
+     * Normalize a controller or action name for comparison.
+     *
+     * Laminas maps an action to a method by removing '.', '-' and '_' (see
+     * AbstractController::getMethodFromAction()), and PHP method names are
+     * case-insensitive, so e.g. "Results", "results" and "re-sults" all dispatch
+     * to resultsAction().
+     *
+     * @param string $name Name
+     *
+     * @return string
+     */
+    protected function normalizeName(string $name): string
+    {
+        return strtolower(str_replace(['.', '-', '_'], '', $name));
     }
 
     /**
