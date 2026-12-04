@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Cover;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\Config\Config;
 use VuFind\Cover\Loader;
 use VuFindHttp\HttpService;
@@ -161,6 +162,37 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
             . $this->testTheme . '/' . $badfile . "'";
         $loader->expects($this->once())->method('debug')->with($expected);
         $loader->loadUnavailable();
+        $this->assertSame(64, strlen($loader->getImage()));
+    }
+
+    /**
+     * Data provider for testPartialRecordIdentifiers().
+     *
+     * @return \Iterator<(int | string), mixed>
+     */
+    public static function partialRecordIdentifiersProvider(): \Iterator
+    {
+        yield 'recordid without source' => [['recordid' => 'foo']];
+        yield 'source without recordid' => [['source' => 'Solr']];
+    }
+
+    /**
+     * Test that having only one of recordid and source does not cause
+     * fetchFromAPI to throw an exception, and falls back to the fail image.
+     *
+     * @param array $settings Settings to pass to loadImage()
+     *
+     * @return void
+     */
+    #[DataProvider('partialRecordIdentifiersProvider')]
+    public function testPartialRecordIdentifiers(array $settings): void
+    {
+        $manager = $this->createMock(\VuFind\Content\Covers\PluginManager::class);
+        // No identifiers should be usable, so no cover API lookups should occur.
+        $manager->expects($this->never())->method('get');
+        $loader = $this->getLoader([], $manager);
+        $loader->loadImage($settings);
+        $this->assertTrue($loader->hasLoadedUnavailable());
         $this->assertSame(64, strlen($loader->getImage()));
     }
 
