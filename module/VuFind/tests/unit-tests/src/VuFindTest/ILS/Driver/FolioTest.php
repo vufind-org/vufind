@@ -30,7 +30,7 @@
 
 namespace VuFindTest\ILS\Driver;
 
-use Laminas\Http\Response;
+use GuzzleHttp\Psr7\Response;
 use VuFind\Connection\Webhook;
 use VuFind\ILS\Driver\Folio;
 
@@ -108,9 +108,7 @@ class FolioTest extends \PHPUnit\Framework\TestCase
         array $headers = []
     ): Response {
         // Run preRequest
-        $httpHeaders = new \Laminas\Http\Headers();
-        $httpHeaders->addHeaders($headers);
-        [$httpHeaders, $params] = $this->driver->preRequest($httpHeaders, $params);
+        [$req_headers, $params] = $this->driver->preRequest($headers, $params);
 
         // Get the next step of the test, and make assertions as necessary
         // (we'll skip making assertions if the next step is empty):
@@ -132,20 +130,20 @@ class FolioTest extends \PHPUnit\Framework\TestCase
                 $this
                     ->assertEquals($testData['expectedParams'] ?? [], $params, $msg);
             }
-            $actualHeaders = $httpHeaders->toArray();
             foreach ($testData['expectedHeaders'] ?? [] as $header => $expected) {
-                $this->assertEquals($expected, $actualHeaders[$header]);
+                $this->assertEquals($expected, $req_headers[$header]);
             }
         }
 
         // Create response
-        $response = new \Laminas\Http\Response();
-        $response->setStatusCode($testData['status'] ?? 200);
         $bodyType = $testData['bodyType'] ?? 'string';
         $rawBody = $testData['body'] ?? '';
         $body = $bodyType === 'json' ? json_encode($rawBody) : $rawBody;
-        $response->setContent($body);
-        $response->getHeaders()->addHeaders($testData['headers'] ?? []);
+        $response = new \GuzzleHttp\Psr7\Response(
+            $testData['status'] ?? 200,
+            $testData['headers'] ?? [],
+            $body
+        );
         return $response;
     }
 

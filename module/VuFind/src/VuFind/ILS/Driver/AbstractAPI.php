@@ -29,11 +29,11 @@
 
 namespace VuFind\ILS\Driver;
 
-use Laminas\Http\Response;
+use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\Response;
 use Psr\Log\LoggerAwareInterface;
 use VuFind\Exception\BadConfig;
 use VuFind\Exception\ILS as ILSException;
-use VuFindHttp\HttpServiceAwareInterface;
 
 use function in_array;
 use function is_string;
@@ -48,7 +48,6 @@ use function is_string;
  * @link     https://vufind.org/wiki/development:plugins:ils_drivers Wiki
  */
 abstract class AbstractAPI extends AbstractBase implements
-    HttpServiceAwareInterface,
     LoggerAwareInterface
 {
     use \VuFind\Log\LoggerAwareTrait {
@@ -59,12 +58,12 @@ abstract class AbstractAPI extends AbstractBase implements
     /**
      * Allow default corrections to all requests.
      *
-     * @param \Laminas\Http\Headers $headers the request headers
-     * @param array                 $params  the parameters object
+     * @param array $headers the request headers
+     * @param mixed $params  the parameters
      *
      * @return array
      */
-    protected function preRequest(\Laminas\Http\Headers $headers, $params)
+    protected function preRequest(array $headers, $params)
     {
         return [$headers, $params];
     }
@@ -72,11 +71,11 @@ abstract class AbstractAPI extends AbstractBase implements
     /**
      * Function that obscures and logs debug data.
      *
-     * @param string                $method      Request method
+     * @param string $method      Request method
      * (GET/POST/PUT/DELETE/etc.)
-     * @param string                $path        Request URL
-     * @param array                 $params      Request parameters
-     * @param \Laminas\Http\Headers $req_headers Headers object
+     * @param string $path        Request URL
+     * @param mixed  $params      Request parameters
+     * @param array  $req_headers Headers associative array
      *
      * @return void
      */
@@ -86,7 +85,7 @@ abstract class AbstractAPI extends AbstractBase implements
         $logHeaders = [];
         if ($method == 'GET') {
             $logParams = $params;
-            $logHeaders = $req_headers->toArray();
+            $logHeaders = $req_headers;
         }
         $this->debug(
             $method . ' request.' .
@@ -94,6 +93,19 @@ abstract class AbstractAPI extends AbstractBase implements
             ' Params: ' . $this->varDump($logParams) . '.' .
             ' Headers: ' . $this->varDump($logHeaders)
         );
+    }
+
+    /**
+     * Check that an response has a 2xx status code.
+     *
+     * @param Response $response HTTP response
+     *
+     * @return bool
+     */
+    protected function isSuccessResponse(Response $response): bool
+    {
+        $code = $response->getStatusCode();
+        return $code >= 200 && $code < 300;
     }
 
     /**
@@ -147,7 +159,7 @@ abstract class AbstractAPI extends AbstractBase implements
      * @param int               $attemptNumber       Counter to keep track of attempts
      * (starts at 1 for the first attempt)
      *
-     * @return \Laminas\Http\Response
+     * @return Response
      * @throws ILSException
      */
     public function makeRequest(
@@ -159,16 +171,15 @@ abstract class AbstractAPI extends AbstractBase implements
         $debugParams = null,
         $attemptNumber = 1
     ) {
-        $client = $this->httpService->createClient(
-            $this->config['API']['base_url'] . $path,
-            $method,
-            120
-        );
-
         // Add default headers and parameters
-        $req_headers = $client->getRequest()->getHeaders();
-        $req_headers->addHeaders($headers);
-        [$req_headers, $params] = $this->preRequest($req_headers, $params);
+        [$req_headers, $params] = $this->preRequest($headers, $params);
+
+        $client = new Client([
+            'base_uri' => $this->config['API']['base_url'],
+            'headers' => $req_headers,
+            'timeout' => 120,
+            'http_errors' => false,
+        ]);
 
         if ($this->logger) {
             $this->debugRequest($method, $path, $debugParams ?? $params, $req_headers);
@@ -176,17 +187,18 @@ abstract class AbstractAPI extends AbstractBase implements
 
         // Add params
         if (in_array($method, ['GET', 'DELETE'])) {
-            $client->setParameterGet($params);
+            $options['query'] = $params;
         } else {
             if (is_string($params)) {
-                $client->getRequest()->setContent($params);
+                $options['body'] = $params;
             } else {
-                $client->setParameterPost($params);
+                $options['form_params'] = $params;
             }
         }
+
         $startTime = microtime(true);
         try {
-            $response = $client->send();
+            $response = $client->request($method, $path, $options);
         } catch (\Exception $e) {
             $this->logError('Unexpected ' . $e::class . ': ' . (string)$e);
             throw new ILSException('Error during send operation.');
@@ -196,12 +208,12 @@ abstract class AbstractAPI extends AbstractBase implements
         $this->debug('Request Response Time --- ' . $responseTime . ' seconds. ' . $path);
         $code = $response->getStatusCode();
         if (
-            !$response->isSuccess()
+            !$this->isSuccessResponse($response)
             && !$this->failureCodeIsAllowed($code, $allowedFailureCodes)
         ) {
             $this->logError(
                 "Unexpected error response (attempt #$attemptNumber"
-                . "); code: {$response->getStatusCode()}, body: {$response->getBody()}"
+                . "); code: {$code}, body: {$response->getBody()}"
             );
             if ($this->shouldRetryAfterUnexpectedStatusCode($response, $attemptNumber)) {
                 return $this->makeRequest(
