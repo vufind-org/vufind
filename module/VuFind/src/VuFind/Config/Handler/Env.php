@@ -84,7 +84,7 @@ class Env extends AbstractBase
      */
     protected function getEnvVar(string $name): string
     {
-        $config = getenv($name);
+        $config = $_SERVER[$name] ?? $_ENV[$name] ?? getenv($name);
         if (!is_string($config)) {
             throw new ConfigException('Environment variable ' . $name . ' does not exist.');
         }

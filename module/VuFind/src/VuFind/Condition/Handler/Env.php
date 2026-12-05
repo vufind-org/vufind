@@ -63,7 +63,7 @@ class Env extends AbstractBase
                 'Env condition handler requires key "env" of type string specifying the environment variable to check.'
             );
         }
-        $env = @getenv($envVariableName);
+        $env = $_SERVER[$envVariableName] ?? $_ENV[$envVariableName] ?? @getenv($envVariableName);
         if ($env === false) {
             return '';
         }

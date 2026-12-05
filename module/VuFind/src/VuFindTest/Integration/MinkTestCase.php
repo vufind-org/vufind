@@ -393,7 +393,10 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
     protected function getDefaultTimeout(): int
     {
         return intval(
-            getenv('VUFIND_DEFAULT_TEST_TIMEOUT') ?: self::DEFAULT_TIMEOUT
+            $_SERVER['VUFIND_DEFAULT_TEST_TIMEOUT']
+                ?? $_ENV['VUFIND_DEFAULT_TEST_TIMEOUT']
+                ?? getenv('VUFIND_DEFAULT_TEST_TIMEOUT')
+                ?: self::DEFAULT_TIMEOUT
         );
     }
 
@@ -405,7 +408,10 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
     protected function getDefaultRetryDelay(): int
     {
         return intval(
-            getenv('VUFIND_DEFAULT_TEST_RETRY_DELAY') ?: self::DEFAULT_RETRY_DELAY
+            $_SERVER['VUFIND_DEFAULT_TEST_RETRY_DELAY']
+                ?? $_ENV['VUFIND_DEFAULT_TEST_RETRY_DELAY']
+                ?? getenv('VUFIND_DEFAULT_TEST_RETRY_DELAY')
+                ?: self::DEFAULT_RETRY_DELAY
         );
     }
 
@@ -417,7 +423,10 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
     protected function getDefaultRetryCount(): int
     {
         return intval(
-            getenv('VUFIND_DEFAULT_TEST_RETRY_COUNT') ?: self::DEFAULT_RETRY_COUNT
+            $_SERVER['VUFIND_DEFAULT_TEST_RETRY_COUNT']
+                ?? $_ENV['VUFIND_DEFAULT_TEST_RETRY_COUNT']
+                ?? getenv('VUFIND_DEFAULT_TEST_RETRY_COUNT')
+                ?: self::DEFAULT_RETRY_COUNT
         );
     }
 
@@ -440,11 +449,17 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      */
     protected function getMinkDriver(): CoreDriver
     {
-        $driver = getenv('VUFIND_MINK_DRIVER') ?? 'selenium';
+        $driver = $_SERVER['VUFIND_MINK_DRIVER']
+            ?? $_ENV['VUFIND_MINK_DRIVER']
+            ?? getenv('VUFIND_MINK_DRIVER')
+            ?? 'selenium';
         if ($driver === 'chrome') {
             return new ChromeDriver('http://localhost:9222', null, 'data:;');
         }
-        $browser = getenv('VUFIND_SELENIUM_BROWSER') ?? 'firefox';
+        $browser = $_SERVER['VUFIND_SELENIUM_BROWSER']
+            ?? $_ENV['VUFIND_SELENIUM_BROWSER']
+            ?? getenv('VUFIND_SELENIUM_BROWSER')
+            ?? 'firefox';
         return new Selenium2Driver($browser);
     }
 
@@ -536,7 +551,7 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      */
     protected function getVuFindUrl(string $path = '', bool $relative = true): string
     {
-        $base = getenv('VUFIND_URL');
+        $base = $_SERVER['VUFIND_URL'] ?? $_ENV['VUFIND_URL'] ?? getenv('VUFIND_URL');
         if (empty($base)) {
             $base = 'http://localhost/vufind';
         }
@@ -1402,10 +1417,13 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
             \VuFindTest\Attribute\HtmlValidation::class,
             true
         );
+        $nuAddress = $_SERVER['VUFIND_HTML_VALIDATOR']
+            ?? $_ENV['VUFIND_HTML_VALIDATOR']
+            ?? getenv('VUFIND_HTML_VALIDATOR');
         if (
             !$validatorEnabled
             || (!$this->session && !$page)
-            || !($nuAddress = getenv('VUFIND_HTML_VALIDATOR'))
+            || !$nuAddress
         ) {
             return;
         }
@@ -1454,8 +1472,12 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
                     $errors[] = $this->htmlValidationMsgToStr($message);
                 }
             }
-            $logFile = (string)getenv('VUFIND_HTML_VALIDATOR_LOG_FILE');
-            $quiet = (bool)getenv('VUFIND_HTML_VALIDATOR_QUIET');
+            $logFile = (string)($_SERVER['VUFIND_HTML_VALIDATOR_LOG_FILE']
+                ?? $_ENV['VUFIND_HTML_VALIDATOR_LOG_FILE']
+                ?? getenv('VUFIND_HTML_VALIDATOR_LOG_FILE'));
+            $quiet = (bool)($_SERVER['VUFIND_HTML_VALIDATOR_QUIET']
+                ?? $_ENV['VUFIND_HTML_VALIDATOR_QUIET']
+                ?? getenv('VUFIND_HTML_VALIDATOR_QUIET'));
             if ($info) {
                 $this->outputHtmlValidationMessages($info, 'info', $logFile, $quiet);
             }
@@ -1466,7 +1488,10 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
                     $logFile,
                     $quiet
                 );
-                if (getenv('VUFIND_HTML_VALIDATOR_FAIL_TESTS') !== '0') {
+                $failTests = $_SERVER['VUFIND_HTML_VALIDATOR_FAIL_TESTS']
+                    ?? $_ENV['VUFIND_HTML_VALIDATOR_FAIL_TESTS']
+                    ?? getenv('VUFIND_HTML_VALIDATOR_FAIL_TESTS');
+                if ($failTests !== '0') {
                     throw new \RuntimeException('HTML validation failed');
                 }
             }
@@ -1593,7 +1618,10 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
         $this->pathResolver = $this->getPathResolver();
 
         // Change theme if requested:
-        if ($theme = (string)getenv('VUFIND_TEST_THEME')) {
+        $theme = (string)($_SERVER['VUFIND_TEST_THEME']
+            ?? $_ENV['VUFIND_TEST_THEME']
+            ?? getenv('VUFIND_TEST_THEME'));
+        if ($theme) {
             $this->changeConfigs(
                 [
                     'config' => [
@@ -1614,9 +1642,12 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
     public function tearDown(): void
     {
         // Take screenshot of failed test, if we have a screenshot directory set:
+        $imageDir = $_SERVER['VUFIND_SCREENSHOT_DIR']
+            ?? $_ENV['VUFIND_SCREENSHOT_DIR']
+            ?? getenv('VUFIND_SCREENSHOT_DIR');
         if (
             ($this->status()->isError() || $this->status()->isFailure())
-            && ($imageDir = getenv('VUFIND_SCREENSHOT_DIR'))
+            && $imageDir
         ) {
             $filename = $this->name() . '-' . hrtime(true);
 
