@@ -1,0 +1,51 @@
+[
+  {
+    "comment": "Location lookup used to translate excluded location codes into FOLIO location names",
+    "expectedPath": "/locations",
+    "expectedParams": {
+      "offset": 0,
+      "limit": 1000
+    },
+    "body": {
+      "locations": [
+        {
+          "id": "ill-location-1-id",
+          "name": "ILL Service 1",
+          "code": "ILL_SERVICE_1_PSEUDO_LOCATION",
+          "discoveryDisplayName": "Interlibrary Loan (Service 1)",
+          "isActive": true,
+          "servicePointIds": []
+        },
+        {
+          "id": "ill-location-2-id",
+          "name": "ILL Service 2",
+          "code": "ILL_SERVICE_2_PSEUDO_LOCATION",
+          "isActive": true,
+          "servicePointIds": []
+        },
+        {
+          "id": "stacks-location-id",
+          "name": "Main Stacks",
+          "code": "STACKS",
+          "discoveryDisplayName": "Main Library Stacks",
+          "isActive": true,
+          "servicePointIds": []
+        }
+      ],
+      "totalRecords": 3
+    },
+    "bodyType": "json",
+    "status": 200
+  },
+  {
+    "comment": "Requests query excludes items in the configured locations (by FOLIO name, not discovery display name)",
+    "expectedPath": "/request-storage/requests",
+    "expectedParams": {
+      "query": "((requesterId == \"foo\" or proxyUserId == \"foo\") and status == Open* not (item.itemEffectiveLocationName == \"ILL Service 1\" or item.itemEffectiveLocationName == \"ILL Service 2\"))",
+      "offset": 0,
+      "limit": 1000
+    },
+    "status": 200,
+    "body": "{\"requests\":[{\"id\":\"fake-request-num\",\"requestLevel\":\"Item\",\"requestType\":\"Hold\",\"requestDate\":\"2022-12-20T05:55:01.000+00:00\",\"requesterId\":\"foo\",\"instanceId\":\"fake-instance-id\",\"holdingsRecordId\":\"a6630c3f-8ecd-4d2b-809b-abeeaa4ac111\",\"itemId\":\"fake-item-id\",\"status\":\"Open - Not yet filled\",\"position\":3,\"instance\":{\"title\":\"Organic farming : everything you need to know \",\"identifiers\":[{\"value\":\"9780760324691 (pbk.) :\",\"identifierTypeId\":\"id-type-id\"}]},\"item\":{\"barcode\":\"2713958827\"},\"requester\":{\"firstName\":\"John\",\"lastName\":\"Testuser\",\"barcode\":\"995324292\"},\"fulfilmentPreference\":\"Hold Shelf\",\"requestExpirationDate\":\"2022-12-28T05:59:59.000+00:00\",\"pickupServicePointId\":\"psp-id\",\"metadata\":{\"createdDate\":\"2022-12-20T05:55:02.908+00:00\",\"createdByUserId\":\"fake-user-2\",\"updatedDate\":\"2022-12-20T05:55:02.970+00:00\",\"updatedByUserId\":\"fake-user-2\"}}],\"totalRecords\":1}"
+  }
+]
