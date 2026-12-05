@@ -16,8 +16,6 @@ return [
         ],
         'aliases' => [
             'accountCapabilities' => 'VuFind\View\Helper\Root\AccountCapabilities',
-            'accountMenu' => 'VuFind\View\Helper\Root\AccountMenu',
-            'adminMenu' => 'VuFind\View\Helper\Root\AdminMenu',
             'addEllipsis' => 'VuFind\View\Helper\Root\AddEllipsis',
             'alphabrowse' => 'VuFind\View\Helper\Root\AlphaBrowse',
             'auth' => 'VuFind\View\Helper\Root\Auth',
