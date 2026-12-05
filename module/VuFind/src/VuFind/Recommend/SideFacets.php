@@ -82,6 +82,14 @@ class SideFacets extends AbstractFacets
     protected $numericRangeFacets = [];
 
     /**
+     * Associative array with range facets that should include values from stats as default range.
+     * Keys are the facets the stats should be used for. Values are the fields the stats are acquired from.
+     *
+     * @var array
+     */
+    protected array $rangeStatFacets = [];
+
+    /**
      * Main facet configuration.
      *
      * @var array
@@ -199,6 +207,12 @@ class SideFacets extends AbstractFacets
         if (isset($config['SpecialFacets']['numericRange'])) {
             $this->numericRangeFacets = $config['SpecialFacets']['numericRange'];
         }
+        foreach ($config['SpecialFacets']['includeStats'] ?? [] as $includeStatsConfig) {
+            $configParts = explode(':', $includeStatsConfig);
+            $facetName = $configParts[0];
+            $statsField = $configParts[1] ?? $facetName;
+            $this->rangeStatFacets[$facetName] = $statsField;
+        }
 
         // Checkbox facets:
         $flipCheckboxes = false;
@@ -277,6 +291,17 @@ class SideFacets extends AbstractFacets
         }
         foreach ($checkboxFacets as $name => $desc) {
             $params->addCheckboxFacet($name, $desc);
+        }
+        $allRangeFacets = array_merge(
+            $this->dateFacets,
+            $this->fullDateFacets,
+            $this->genericRangeFacets,
+            $this->numericRangeFacets
+        );
+        foreach ($allRangeFacets as $rangeFacet) {
+            if ($statsField = $this->rangeStatFacets[$rangeFacet] ?? null) {
+                $params->addStatsField($statsField);
+            }
         }
         $params->toggleCheckboxFacetCounts($this->showCheckboxFacetCounts);
     }
@@ -465,6 +490,7 @@ class SideFacets extends AbstractFacets
     protected function getRangeFacets($property)
     {
         $filters = $this->results->getParams()->getRawFilters();
+        $statFields = $this->results->getFieldStats();
         $result = [];
         if (isset($this->$property) && is_array($this->$property)) {
             foreach ($this->$property as $current) {
@@ -476,6 +502,23 @@ class SideFacets extends AbstractFacets
                             $to = $range['to'] == '*' ? '' : $range['to'];
                             break;
                         }
+                    }
+                } elseif (
+                    ($statField = $this->rangeStatFacets[$current] ?? null)
+                    && ($facetStats = $statFields[$statField] ?? null)
+                ) {
+                    $options =  $this->results->getParams()->getOptions();
+                    if ($min = $facetStats['min'] ?? null) {
+                        if ($minAllowedValue = $options->getDateRangeSliderMinValue($current)) {
+                            $min = max($minAllowedValue, $min);
+                        }
+                        $from = $min;
+                    }
+                    if ($max = $facetStats['max'] ?? null) {
+                        if ($maxAllowedValue = $options->getDateRangeSliderMaxValue($current)) {
+                            $max = min($maxAllowedValue, $max);
+                        }
+                        $to = $max;
                     }
                 }
                 $result[$current] = [$from, $to];
