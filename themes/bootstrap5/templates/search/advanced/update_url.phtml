@@ -1,0 +1,5 @@
+<?php // Replace browser history for current page so that the page URL now includes tempSearchId ?>
+let url = new URL(window.location.href);
+url.searchParams.set('tempSearchId', '<?= $this->tempSearchId ?>');
+url.searchParams.delete('sid');
+window.history.replaceState(null, '', url);

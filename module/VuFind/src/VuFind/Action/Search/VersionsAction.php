@@ -48,6 +48,7 @@ use VuFind\Search\ResultScroller;
 use VuFind\Search\SearchNormalizer;
 use VuFind\Search\SearchRunner;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Session\SessionContainerRegistry;
 use VuFind\View\Helper\Root\ResultFeed;
 use VuFindSearch\Query\WorkKeysQuery;
 use VuFindTheme\ThemeInfo;
@@ -91,6 +92,7 @@ class VersionsAction extends AbstractSearchAndResultsAction
      * @param ThemeInfo                  $themeInfo                  Theme info
      * @param SearchHistory              $searchHistory              Search history
      * @param SearchOptionsPluginManager $searchOptionsPluginManager Search options plugin manager
+     * @param SessionContainerRegistry   $registry                   Registry for session containers
      * @param RecordLoader               $recordLoader               Record loader
      */
     public function __construct(
@@ -114,6 +116,7 @@ class VersionsAction extends AbstractSearchAndResultsAction
         ThemeInfo $themeInfo,
         SearchHistory $searchHistory,
         SearchOptionsPluginManager $searchOptionsPluginManager,
+        SessionContainerRegistry $registry,
         protected RecordLoader $recordLoader,
     ) {
         parent::__construct(
@@ -133,6 +136,7 @@ class VersionsAction extends AbstractSearchAndResultsAction
             $themeInfo,
             $searchHistory,
             $searchOptionsPluginManager,
+            $registry,
         );
     }
 

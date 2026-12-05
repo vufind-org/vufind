@@ -51,6 +51,7 @@ use VuFind\Search\SearchNormalizer;
 use VuFind\Search\SearchRunner;
 use VuFind\Search\Solr\HierarchicalFacetHelper;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Session\SessionContainerRegistry;
 use VuFind\View\Helper\Root\ResultFeed;
 use VuFind\View\Helper\Root\SearchTabs;
 use VuFindTheme\ThemeInfo;
@@ -86,6 +87,7 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
      * @param ThemeInfo                  $themeInfo                  Theme info
      * @param SearchHistory              $searchHistory              Search history
      * @param SearchOptionsPluginManager $searchOptionsPluginManager Search options plugin manager
+     * @param SessionContainerRegistry   $registry                   Registry for session containers
      * @param FacetCachePluginManager    $facetCachePluginManager    Facet cache plugin manager
      * @param HierarchicalFacetHelper    $hierarchicalFacetHelper    Hierarchical facet helper
      * @param NewItemsHelper             $newItemsHelper             New items helper
@@ -112,6 +114,7 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
         ThemeInfo $themeInfo,
         SearchHistory $searchHistory,
         SearchOptionsPluginManager $searchOptionsPluginManager,
+        SessionContainerRegistry $registry,
         FacetCachePluginManager $facetCachePluginManager,
         HierarchicalFacetHelper $hierarchicalFacetHelper,
         protected NewItemsHelper $newItemsHelper,
@@ -137,6 +140,7 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
             $searchOptionsPluginManager,
             $facetCachePluginManager,
             $hierarchicalFacetHelper,
+            $registry,
         );
     }
 
