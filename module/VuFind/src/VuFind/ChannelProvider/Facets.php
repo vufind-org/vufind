@@ -36,6 +36,7 @@ use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Params;
 use VuFind\Search\Base\Results;
 use VuFind\Search\Results\PluginManager as ResultsManager;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 
@@ -81,6 +82,7 @@ class Facets extends AbstractChannelProvider implements TranslatorAwareInterface
      * @param RouteHelper    $routeHelper    Route helper
      * @param array          $options        Settings (optional)
      */
+    #[Autowire]
     public function __construct(
         protected ResultsManager $resultsManager,
         protected RouteHelper $routeHelper,

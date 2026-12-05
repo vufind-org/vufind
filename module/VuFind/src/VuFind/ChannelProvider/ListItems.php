@@ -34,6 +34,7 @@ use VuFind\Db\Service\UserListServiceInterface;
 use VuFind\Http\RouteHelper;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Results;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Tags\TagsService;
 
 use function count;
@@ -97,6 +98,7 @@ class ListItems extends AbstractChannelProvider
      * @param TagsService                          $tagsService     Tags service
      * @param array                                $options         Settings (optional)
      */
+    #[Autowire]
     public function __construct(
         protected UserListServiceInterface $userListService,
         protected RouteHelper $routeHelper,
