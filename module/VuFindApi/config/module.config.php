@@ -5,6 +5,7 @@ namespace VuFindApi\Module\Configuration;
 $config = [
     'service_manager' => [
         'factories' => [
+            'Mcp\Server\Server' => 'VuFindApi\Mcp\ServerFactory',
             'VuFindApi\Formatter\FacetFormatter' => 'Laminas\ServiceManager\Factory\InvokableFactory',
             'VuFindApi\Formatter\RecordFormatter' => 'VuFindApi\Formatter\RecordFormatterFactory',
         ],
@@ -191,6 +192,17 @@ $config = [
                     'defaults' => [
                         'controller' => 'SearchApi',
                         'action'     => 'record',
+                    ],
+                ],
+            ],
+            'mcpApiv1' => [
+                'type' => 'Laminas\Router\Http\Literal',
+                'verb' => 'get,post,options',
+                'options' => [
+                    'route'    => '/api/v1/mcp',
+                    'defaults' => [
+                        'controller' => 'Mcp',
+                        'action'     => 'mcp',
                     ],
                 ],
             ],
