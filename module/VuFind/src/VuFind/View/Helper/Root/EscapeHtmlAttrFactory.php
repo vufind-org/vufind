@@ -1,121 +1,73 @@
 <?php
 
-return [
-    'extends' => false,
-    'helpers' => [
-        'abstract_factories' => [
-            \VuFind\ServiceManager\AbstractPluginFactory::class,
-        ],
-        'factories' => [
-            'Laminas\View\Helper\EscapeHtmlAttr' => 'VuFind\View\Helper\Root\EscapeHtmlAttrFactory',
-            'Laminas\View\Helper\HeadTitle' => 'VuFind\View\Helper\Root\HeadTitleFactory',
-            'VuFind\View\Helper\Root\AuthorNotes' => 'VuFind\View\Helper\Root\ContentLoaderFactory',
-            'VuFind\View\Helper\Root\Summaries' => 'VuFind\View\Helper\Root\ContentLoaderFactory',
-        ],
-        'initializers' => [
-            \VuFind\View\Helper\Root\HelperInitializer::class,
-        ],
-        'aliases' => [
-            'accountCapabilities' => 'VuFind\View\Helper\Root\AccountCapabilities',
-            'addEllipsis' => 'VuFind\View\Helper\Root\AddEllipsis',
-            'alphabrowse' => 'VuFind\View\Helper\Root\AlphaBrowse',
-            'auth' => 'VuFind\View\Helper\Root\Auth',
-            'authorNotes' => 'VuFind\View\Helper\Root\AuthorNotes',
-            'availabilityStatus' => 'VuFind\View\Helper\Root\AvailabilityStatus',
-            'breadcrumbs' => 'VuFind\View\Helper\Root\Breadcrumbs',
-            'browse' => 'VuFind\View\Helper\Root\Browse',
-            'bulkAction' => 'VuFind\View\Helper\Root\BulkAction',
-            'captcha' => 'VuFind\View\Helper\Root\Captcha',
-            'cart' => 'VuFind\View\Helper\Root\Cart',
-            'citation' => 'VuFind\View\Helper\Root\Citation',
-            'cleanHtml' => 'VuFind\View\Helper\Root\CleanHtml',
-            'component' => 'VuFind\View\Helper\Root\Component',
-            'config' => 'VuFind\View\Helper\Root\Config',
-            'content' => 'VuFind\View\Helper\Root\Content',
-            'contentBlock' => 'VuFind\View\Helper\Root\ContentBlock',
-            'context' => 'VuFind\View\Helper\Root\Context',
-            'cookieConsent' => 'VuFind\View\Helper\Root\CookieConsent',
-            'cookieManager' => 'VuFind\View\Helper\Root\CookieManager',
-            'csp' => 'VuFind\View\Helper\Root\Csp',
-            'currentPath' => 'VuFind\View\Helper\Root\CurrentPath',
-            'dateTime' => 'VuFind\View\Helper\Root\DateTime',
-            'developerSettings' => 'VuFind\View\Helper\Root\DeveloperSettings',
-            'displayLanguageOption' => 'VuFind\View\Helper\Root\DisplayLanguageOption',
-            'escapeOrCleanHtml' => 'VuFind\View\Helper\Root\EscapeOrCleanHtml',
-            'explainElement' => 'VuFind\View\Helper\Root\ExplainElement',
-            'export' => 'VuFind\View\Helper\Root\Export',
-            'feedback' => 'VuFind\View\Helper\Root\Feedback',
-            'flashmessages' => 'VuFind\View\Helper\Root\Flashmessages',
-            'geocoords' => 'VuFind\View\Helper\Root\GeoCoords',
-            'globals' => 'VuFind\View\Helper\Root\Globals',
-            'googleanalytics' => 'VuFind\View\Helper\Root\GoogleAnalytics',
-            'googleTagManager' => 'VuFind\View\Helper\Root\GoogleTagManager',
-            'helpText' => 'VuFind\View\Helper\Root\HelpText',
-            'highlight' => 'VuFind\View\Helper\Root\Highlight',
-            'historylabel' => 'VuFind\View\Helper\Root\HistoryLabel',
-            'holdings' => 'VuFind\View\Helper\Root\Holdings',
-            'htmlSafeJsonEncode' => 'VuFind\View\Helper\Root\HtmlSafeJsonEncode',
-            'identifierLinker' => 'VuFind\View\Helper\Root\IdentifierLinker',
-            'ils' => 'VuFind\View\Helper\Root\Ils',
-            'icon' => 'VuFind\View\Helper\Root\Icon',
-            'jsConfigs' => 'VuFind\View\Helper\Root\JsConfigs',
-            'jsIcons' => 'VuFind\View\Helper\Root\JsIcons',
-            'jsTranslations' => 'VuFind\View\Helper\Root\JsTranslations',
-            'keepAlive' => 'VuFind\View\Helper\Root\KeepAlive',
-            'libraryCards' => 'VuFind\View\Helper\Root\LibraryCards',
-            'linkify' => 'VuFind\View\Helper\Root\Linkify',
-            'localizedNumber' => 'VuFind\View\Helper\Root\LocalizedNumber',
-            'makeLink' => 'VuFind\View\Helper\Root\MakeLink',
-            'makeTag' => 'VuFind\View\Helper\Root\MakeTag',
-            'markdown' => 'VuFind\View\Helper\Root\Markdown',
-            'matomo' => 'VuFind\View\Helper\Root\Matomo',
-            'metadata' => 'VuFind\View\Helper\Root\Metadata',
-            'methodTimedBlocks' => 'VuFind\View\Helper\Root\MethodTimedBlocks',
-            'notices' => VuFind\View\Helper\Root\Notices::class,
-            'openUrl' => 'VuFind\View\Helper\Root\OpenUrl',
-            'operatorToFieldPrefix' => 'VuFind\View\Helper\Root\OperatorToFieldPrefix',
-            'overdrive' => 'VuFind\View\Helper\Root\Overdrive',
-            'permission' => 'VuFind\View\Helper\Root\Permission',
-            'printArrayHtml' => 'VuFind\View\Helper\Root\PrintArrayHtml',
-            'printms' => 'VuFind\View\Helper\Root\Printms',
-            'proxyUrl' => 'VuFind\View\Helper\Root\ProxyUrl',
-            'ratings' => 'VuFind\View\Helper\Root\Ratings',
-            'recommend' => 'VuFind\View\Helper\Root\Recommend',
-            'record' => 'VuFind\View\Helper\Root\Record',
-            'recordDataFormatter' => 'VuFind\View\Helper\Root\RecordDataFormatter',
-            'recordLinker' => 'VuFind\View\Helper\Root\RecordLinker',
-            'recordTabs' => 'VuFind\View\Helper\Root\RecordTabs',
-            'relais' => 'VuFind\View\Helper\Root\Relais',
-            'related' => 'VuFind\View\Helper\Root\Related',
-            'renderArray' => 'VuFind\View\Helper\Root\RenderArray',
-            'resultfeed' => 'VuFind\View\Helper\Root\ResultFeed',
-            'safeMoneyFormat' => 'VuFind\View\Helper\Root\SafeMoneyFormat',
-            'schemaOrg' => 'VuFind\View\Helper\Root\SchemaOrg',
-            'searchMemory' => 'VuFind\View\Helper\Root\SearchMemory',
-            'searchOptions' => 'VuFind\View\Helper\Root\SearchOptions',
-            'searchParams' => 'VuFind\View\Helper\Root\SearchParams',
-            'searchSettings' => 'VuFind\View\Helper\Root\SearchSettings',
-            'searchTabs' => 'VuFind\View\Helper\Root\SearchTabs',
-            'searchbox' => 'VuFind\View\Helper\Root\SearchBox',
-            'section' => 'VuFind\View\Helper\Root\Section',
-            'serverUrl' => 'VuFind\View\Helper\Root\ServerUrl',
-            'shortenUrl' => 'VuFind\View\Helper\Root\ShortenUrl',
-            'sorter' => 'VuFind\View\Helper\Root\Sorter',
-            'sortFacetList' => 'VuFind\View\Helper\Root\SortFacetList',
-            'summaries' => 'VuFind\View\Helper\Root\Summaries',
-            'summon' => 'VuFind\View\Helper\Root\Summon',
-            'systemEmail' => 'VuFind\View\Helper\Root\SystemEmail',
-            'themeConfig' => 'VuFind\View\Helper\Root\ThemeConfig',
-            'transEsc' => 'VuFind\View\Helper\Root\TransEsc',
-            'transEscAttr' => 'VuFind\View\Helper\Root\TransEscAttr',
-            'transEscWithPrefix' => 'VuFind\View\Helper\Root\TransEscWithPrefix',
-            'translate' => 'VuFind\View\Helper\Root\Translate',
-            'translationEmpty' => 'VuFind\View\Helper\Root\TranslationEmpty',
-            'truncate' => 'VuFind\View\Helper\Root\Truncate',
-            'userlist' => 'VuFind\View\Helper\Root\UserList',
-            'usertags' => 'VuFind\View\Helper\Root\UserTags',
+/**
+ * EscapeHtmlAttr helper factory.
+ *
+ * PHP version 8
+ *
+ * Copyright (C) The National Library of Finland 2024.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2,
+ * as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
+ *
+ * @category VuFind
+ * @package  View_Helpers
+ * @author   Ere Maijala <ere.maijala@helsinki.fi>
+ * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
+ * @link     https://vufind.org/wiki/development Wiki
+ */
 
-            'Laminas\View\Helper\Url' => 'VuFind\View\Helper\Root\Url',
-        ],
-    ],
-];
+namespace VuFind\View\Helper\Root;
+
+use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
+use Laminas\ServiceManager\Exception\ServiceNotFoundException;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerExceptionInterface as ContainerException;
+use Psr\Container\ContainerInterface;
+
+/**
+ * EscapeHtmlAttr helper factory.
+ *
+ * @category VuFind
+ * @package  View_Helpers
+ * @author   Ere Maijala <ere.maijala@helsinki.fi>
+ * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
+ * @link     https://vufind.org/wiki/development Wiki
+ */
+class EscapeHtmlAttrFactory implements FactoryInterface
+{
+    /**
+     * Create an object.
+     *
+     * @param ContainerInterface $container     Service manager
+     * @param string             $requestedName Service being created
+     * @param null|array         $options       Extra options (optional)
+     *
+     * @return object
+     *
+     * @throws ServiceNotFoundException if unable to resolve the service.
+     * @throws ServiceNotCreatedException if an exception is raised when
+     * creating a service.
+     * @throws ContainerException&\Throwable if any other error occurs
+     */
+    public function __invoke(
+        ContainerInterface $container,
+        $requestedName,
+        ?array $options = null
+    ) {
+        if (!empty($options)) {
+            throw new \Exception('Unexpected options passed to factory.');
+        }
+        return new $requestedName($container->get(\VuFind\Escaper\Escaper::class));
+    }
+}
