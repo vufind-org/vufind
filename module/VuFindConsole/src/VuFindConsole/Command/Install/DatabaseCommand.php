@@ -65,7 +65,7 @@ class DatabaseCommand extends Command
     #[Autowire]
     public function __construct(
         protected DbBuilder $builder,
-        $name = null
+        ?string $name = null
     ) {
         parent::__construct($name);
     }
