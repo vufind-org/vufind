@@ -61,7 +61,7 @@ class ConfigCommand extends Command
     #[Autowire]
     public function __construct(
         protected Upgrade $upgrader,
-        $name = null
+        ?string $name = null
     ) {
         parent::__construct($name);
     }
