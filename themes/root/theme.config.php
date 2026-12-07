@@ -6,7 +6,7 @@ return [
             \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'factories' => [
-            'Laminas\View\Helper\EscapeHtmlAttr' => 'VuFind\View\Helper\Root\EscapeHtmlAttrFactory',
+            'Laminas\View\Helper\EscapeHtmlAttr' => \VuFind\ServiceManager\Factory\AutowiringFactory::class,
             'Laminas\View\Helper\HeadTitle' => 'VuFind\View\Helper\Root\HeadTitleFactory',
             'VuFind\View\Helper\Root\AuthorNotes' => 'VuFind\View\Helper\Root\ContentLoaderFactory',
             'VuFind\View\Helper\Root\Summaries' => 'VuFind\View\Helper\Root\ContentLoaderFactory',
