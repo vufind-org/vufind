@@ -30,8 +30,8 @@
 
 namespace VuFindTest\ILS\Driver;
 
-use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Promise;
+use GuzzleHttp\Psr7\Response;
 use VuFind\Connection\Webhook;
 use VuFind\ILS\Driver\Folio;
 

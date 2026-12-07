@@ -38,7 +38,6 @@ use VuFind\Exception\ILS as ILSException;
 use VuFind\Http\GuzzleLivePool;
 use VuFind\Http\GuzzleServiceAwareInterface;
 use VuFind\Http\GuzzleServiceAwareTrait;
-use VuFindHttp\HttpServiceAwareInterface;
 
 use function in_array;
 use function is_string;
@@ -351,22 +350,7 @@ abstract class AbstractAPI extends AbstractBase implements
         $baseUrl = null
     ) {
         [$req_headers, $params] = $this->preRequest($headers, $params);
-        if (!empty($headers)) {
-            foreach ($headers as $header) {
-                $matches = $req_headers->get(explode(':', $header)[0]);
 
-                if ($matches instanceof \ArrayIterator) {
-                    foreach ($req_headers as $req_header) {
-                        $req_headers->removeHeader($req_header);
-                    }
-                } elseif ($matches instanceof HeaderInterface) {
-                    $req_headers->removeHeader($matches);
-                }
-                if ($matches != false) {
-                    $req_headers->addHeaderLine($header);
-                }
-            }
-        }
         $folioBaseUrl = $this->config['API']['base_url'];
         $baseUrl ??= $folioBaseUrl;
         $logPath = ($folioBaseUrl != $baseUrl ? $baseUrl . $path : $path);
