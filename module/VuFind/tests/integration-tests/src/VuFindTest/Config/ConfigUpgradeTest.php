@@ -67,7 +67,7 @@ class ConfigUpgradeTest extends ConfigTestCase
         return new Upgrade(
             $container->get(PathResolver::class),
             $container->get(ConfigManagerInterface::class),
-            new ConfigSettingCaseChecker()
+            new ConfigSettingCaseChecker([])
         );
     }
 

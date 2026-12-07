@@ -32,6 +32,7 @@ namespace VuFindConsole\Command\Upgrade;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use VuFind\Config\Upgrade;
 use VuFind\Config\Version;
@@ -69,7 +70,13 @@ class ConfigCommand extends Command
      */
     protected function configure()
     {
-        $this->setHelp('Upgrade the configuration.');
+        $this->setHelp('Upgrade the configuration.')
+            ->addOption(
+                'dry-run',
+                null,
+                InputOption::VALUE_NONE,
+                'Check configuration and report any changes without actually changing anything'
+            );
     }
 
     /**
@@ -83,6 +90,11 @@ class ConfigCommand extends Command
     #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        $dryRun = (bool)$input->getOption('dry-run');
+        if ($dryRun) {
+            $output->writeln('Dry run -- No changes will be made');
+            $this->upgrader->setWriteMode(false);
+        }
         try {
             $this->upgrader->run(Version::getBuildVersion());
         } catch (\Exception $e) {
@@ -92,9 +104,42 @@ class ConfigCommand extends Command
         foreach ($this->upgrader->getWarnings() as $warning) {
             $output->writeln($warning);
         }
-        $output->writeln('Configuration upgrade successful! Please review your configurations.');
-        $output->writeln('The automatic update process sometimes re-enables disabled settings and removes comments.');
-        $output->writeln('Backups of your old configurations have been created for comparison purposes.');
+        if (!$dryRun) {
+            $output->writeln('Configuration upgrade successful! Please review your configurations.');
+            $output->writeln(
+                'The automatic update process sometimes re-enables disabled settings and removes comments.'
+            );
+            $output->writeln('Backups of your old configurations have been created for comparison purposes.');
+        } else {
+            $oldConfigs = $this->upgrader->getOldConfigs();
+            $newConfigs = $this->upgrader->getNewConfigs();
+            foreach ($newConfigs as $file => $newConfig) {
+                if (
+                    (null === ($oldConfig = $oldConfigs[$file] ?? null))
+                    || (!$oldConfig && $newConfig)
+                ) {
+                    $output->writeln("<info>Configuration added: $file</info>");
+                    continue;
+                }
+                $output->writeln("<info>Comparing configuration: $file</info>");
+                foreach ($newConfig as $sectionName => $settings) {
+                    foreach ($settings as $settingName => $newValue) {
+                        $oldValue = $oldConfig[$sectionName][$settingName] ?? null;
+                        if ($oldValue !== $newValue) {
+                            $output->writeln("$sectionName/$settingName:");
+                            $output->writeln('Old value:');
+                            $output->writeln(var_export($oldValue, true));
+                            $output->writeln('New value:');
+                            $output->writeln(var_export($newValue, true));
+                            $output->writeln('');
+                        }
+                    }
+                }
+            }
+            foreach (array_diff(array_keys($oldConfigs), array_keys($newConfigs)) as $deleted) {
+                $output->writeln("<info>Configuration removed: $deleted</info>");
+            }
+        }
         return self::SUCCESS;
     }
 }

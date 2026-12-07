@@ -90,10 +90,11 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
             localDir: $this->getFixtureDir() . 'configs/' . $fixture,
             localSubDir: ''
         );
+        $moduleConfig = include APPLICATION_PATH . '/module/VuFind/config/module.config.php';
         return new Upgrade(
             $container->get(PathResolver::class),
             $container->get(ConfigManagerInterface::class),
-            new ConfigSettingCaseChecker()
+            new ConfigSettingCaseChecker($moduleConfig)
         );
     }
 
@@ -877,13 +878,12 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test case normalizartion.
+     * Test character case normalization.
      *
      * @return void
      */
     public function testCaseNormalization(): void
     {
-        // Test upgrading an SSL URL
         $upgrader = $this->runAndGetConfigUpgrader('case-normalization');
         $results = $upgrader->getNewConfigs();
         $config = $results['config'] ?? [];
@@ -895,5 +895,31 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
         $this->assertSame('Syndetics:foo,Demo', $config['Content']['toc'] ?? null);
         $this->assertSame('Demo,custom', $config['Content']['authorNotes'] ?? null);
         $this->assertSame('OpenLibrary,HathiTrust', $config['Content']['previews'] ?? null);
+
+        $tabConfig = $results['RecordTabs'] ?? [];
+        $this->assertSame(
+            [
+                'Holdings' => 'HoldingsILS',
+                'TOC' => 'TOC',
+            ],
+            $tabConfig['VuFind\RecordDriver\DefaultRecord']['tabs'] ?? null
+        );
+        $this->assertArrayHasKey('defaultTab', $tabConfig['VuFind\RecordDriver\DefaultRecord']);
+        // This would be null, but we don't currently use INI_SCANNER_TYPED with parse_ini_file:
+        $this->assertSame('', $tabConfig['VuFind\RecordDriver\DefaultRecord']['defaultTab']);
+        $this->assertSame(
+            [
+                'Holdings' => 'HoldingsILS',
+                'TOC' => 'TOC',
+            ],
+            $tabConfig['VuFind\RecordDriver\DefaultRecord']['tabs'] ?? null
+        );
+        $this->assertSame('TOC', $tabConfig['VuFind\RecordDriver\Foo']['defaultTab'] ?? null);
+        $this->assertSame(
+            [
+                'UserComments',
+            ],
+            $tabConfig['VuFind\RecordDriver\Foo']['backgroundLoadedTabs'] ?? null
+        );
     }
 }

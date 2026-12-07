@@ -221,6 +221,12 @@ class AutowiringFactory implements FactoryInterface
         $containerToUse = ($containerName = $autowireArgs['container'] ?? null)
             ? $container->get($containerName)
             : $container;
+
+        // Special case for ContainerInterface; return the container itself:
+        if ((string)$name === ContainerInterface::class) {
+            return $containerToUse;
+        }
+
         return ($autowireArgs['lazyLoad'] ?? false)
             ? fn () => $containerToUse->get((string)$name)
             : $containerToUse->get((string)$name);

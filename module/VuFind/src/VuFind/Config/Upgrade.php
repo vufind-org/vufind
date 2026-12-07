@@ -170,6 +170,7 @@ class Upgrade implements LoggerAwareInterface
         $this->upgradePermissionBehavior();
         $this->upgradeSearch2();
         $this->upgradeCombined();
+        $this->upgradeRecordTabs();
 
         // The previous upgrade routines may have added values to permissions.ini,
         // so we should save it last. It doesn't have its own upgrade routine.
@@ -185,7 +186,17 @@ class Upgrade implements LoggerAwareInterface
     }
 
     /**
-     * Get processed configurations (used by test routines).
+     * Get unprocessed configurations.
+     *
+     * @return array
+     */
+    public function getOldConfigs(): array
+    {
+        return $this->oldConfigs;
+    }
+
+    /**
+     * Get processed configurations.
      *
      * @return array
      */
@@ -1307,5 +1318,23 @@ class Upgrade implements LoggerAwareInterface
 
         // save the configuration
         $this->saveModifiedConfig('combined');
+    }
+
+    /**
+     * Upgrade RecordTabs.ini.
+     *
+     * @throws FileAccessException
+     * @return void
+     */
+    protected function upgradeRecordTabs(): void
+    {
+        // Carry over old settings
+        $this->applyOldSettings('RecordTabs');
+
+        $this->newConfigs['RecordTabs']
+            = $this->configSettingCaseChecker->normalizeRecordTabsSettingCase($this->newConfigs['RecordTabs']);
+
+        // save the configuration
+        $this->saveModifiedConfig('RecordTabs');
     }
 }

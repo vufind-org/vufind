@@ -30,8 +30,10 @@
 namespace VuFind\Config;
 
 use VuFind\Log\LoggerAwareTrait;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function is_array;
+use function is_string;
 
 /**
  * A utility class for normalization of the character case in settings.
@@ -102,26 +104,26 @@ class ConfigSettingCaseChecker
     /**
      * Mappings for case normalization of config.ini.
      *
+     * Main key is configuration section to process, or * for all.
+     * Second level is the setting to process.
+     * For a setting the following rules are available:
+     *   string pluginManager         Plugin manager class
+     *   string pluginManagerSection  Plugin manager configuration section to use for getting aliases
+     *   array  valueMap              Additional mappings not included in plugin manager configuration (lowercase key
+     *                                to value in correct case)
+     *   string delimiter             Delimiter character if the setting is a multi-valued string
+     *   string split                 Character to use for splitting a setting into the plugin name and any parameters
+     *   bool   key                   Process the key of multivalued setting instead of value?
+     *
      * @var array
      */
     protected array $configSettingCaseMap = [
         'Authentication' => [
             'method' => [
+                'pluginManager' => \VuFind\Auth\PluginManager::class,
+                'pluginManagerSection' => 'auth',
                 'valueMap' => [
-                    'almadatabase' => 'AlmaDatabase',
-                    'choiceauth' => 'ChoiceAuth',
-                    'database' => 'Database',
-                    'email' => 'Email',
-                    'facebook' => 'Facebook',
-                    'ils' => 'ILS',
-                    'ldap' => 'LDAP',
-                    'multiauth' => 'MultiAuth',
-                    'multiils' => 'MultiILS',
-                    'openidconnect' => 'OpenIDConnect',
-                    'shibboleth' => 'Shibboleth',
-                    'simulatedsso' => 'SimulatedSSO',
-                    'sip2' => 'SIP2',
-                    // for legacy 1.x compatibility
+                    // Legacy 1.x mappings:
                     'db' => 'Database',
                     'sip' => 'SIP2',
                 ],
@@ -129,52 +131,20 @@ class ConfigSettingCaseChecker
         ],
         'Captcha' => [
             'types' => [
-                'valueMap' => [
-                    'demo' => 'demo',
-                    'dumb' => 'dumb',
-                    'image' => 'image',
-                    'interval' => 'interval',
-                    'recaptcha' => 'recaptcha',
-                ],
+                'pluginManager' => \VuFind\Captcha\PluginManager::class,
+                'pluginManagerSection' => 'captcha',
             ],
         ],
         'Catalog' => [
             'driver' => [
-                'valueMap' => [
-                    'aleph' => 'Aleph',
-                    'alma' => 'Alma',
-                    'amicus' => 'Amicus',
-                    'composeddriver' => 'ComposedDriver',
-                    'daia' => 'DAIA',
-                    'Demo' => 'Demo',
-                    'demo' => 'Demo',
-                    'evergreen' => 'Evergreen',
-                    'folio' => 'Folio',
-                    'genieplus' => 'GeniePlus',
-                    'horizon' => 'Horizon',
-                    'horizonxmlapi' => 'HorizonXMLAPI',
-                    'innovative' => 'Innovative',
-                    'koha' => 'Koha',
-                    'kohailsdi' => 'KohaILSDI',
-                    'koharest' => 'KohaRest',
-                    'multibackend' => 'MultiBackend',
-                    'newgenlib' => 'NewGenLib',
-                    'noils' => 'NoILS',
-                    'paia' => 'PAIA',
-                    'polaris' => 'Polaris',
-                    'sample' => 'Sample',
-                    'sierrarest' => 'SierraRest',
-                    'symphony' => 'Symphony',
-                    'unicorn' => 'Unicorn',
-                    'virtua' => 'Virtua',
-                    'voyager' => 'Voyager',
-                    'voyagerrestful' => 'VoyagerRestful',
-                    'xcncip2' => 'XCNCIP2',
-                ],
+                'pluginManager' => \VuFind\ILS\Driver\PluginManager::class,
+                'pluginManagerSection' => 'ils_driver',
             ],
         ],
         'Content' => [
             'authorNotes' => [
+                'pluginManager' => \VuFind\Content\PluginManager::class,
+                'pluginManagerSection' => 'content_authornotes',
                 'delimiter' => ',',
                 'split' => ':',
                 'valueMap' => [
@@ -186,32 +156,14 @@ class ConfigSettingCaseChecker
             'coverimages' => [
                 'delimiter' => ',',
                 'split' => ':',
-                'valueMap' => [
-                    'amazon' => 'Amazon',
-                    'bokinfo' => 'Bokinfo',
-                    'booksite' => 'Booksite',
-                    'buchhandel' => 'Buchhandel',
-                    'browzine' => 'BrowZine',
-                    'contentcafe' => 'Contentcafe',
-                    'demo' => 'Demo',
-                    'eds' =>  'EDS',
-                    'google' => 'Google',
-                    'koha' => 'Koha',
-                    'librarything' => 'LibraryThing',
-                    'localfile' =>  'LocalFile',
-                    'obalkyknih' => 'ObalkyKnih',
-                    'openlibrary' => 'OpenLibrary',
-                    'orb' =>  'Orb',
-                    'summon' => 'Summon',
-                    'syndetics' => 'Syndetics',
-                ],
+                'pluginManager' => \VuFind\Content\Covers\PluginManager::class,
+                'pluginManagerSection' => 'content_covers',
             ],
             'excerpts' => [
                 'delimiter' => ',',
                 'split' => ':',
+                'pluginManagerSection' => 'content_excerpts',
                 'valueMap' => [
-                    'demo' => 'Demo',
-                    'syndetics' => 'Syndetics',
                     'syndeticsplus' => 'Syndetics',
                 ],
             ],
@@ -227,59 +179,57 @@ class ConfigSettingCaseChecker
             'reviews' => [
                 'delimiter' => ',',
                 'split' => ':',
+                'pluginManager' => \VuFind\Content\Reviews\PluginManager::class,
+                'pluginManagerSection' => 'content_reviews',
                 'valueMap' => [
-                    'amazon' => 'Amazon',
-                    'amazoneditorial' => 'AmazonEditorial',
-                    'booksite' => 'Booksite',
-                    'demo' => 'Demo',
-                    'guardian' => 'Guardian',
-                    'syndetics' => 'Syndetics',
                     'syndeticsplus' => 'Syndetics',
                 ],
             ],
             'summaries' => [
                 'delimiter' => ',',
                 'split' => ':',
+                'pluginManager' => \VuFind\Content\Summaries\PluginManager::class,
+                'pluginManagerSection' => 'content_summaries',
                 'valueMap' => [
-                    'demo' => 'Demo',
-                    'syndetics' => 'Syndetics',
                     'syndeticsplus' => 'Syndetics',
                 ],
             ],
             'toc' => [
                 'delimiter' => ',',
                 'split' => ':',
+                'pluginManager' => \VuFind\Content\TOC\PluginManager::class,
+                'pluginManagerSection' => 'content_toc',
                 'valueMap' => [
-                    'demo' => 'Demo',
-                    'obalkyknih' => 'ObalkyKnih',
-                    'syndetics' => 'Syndetics',
                     'syndeticsplus' => 'Syndetics',
                 ],
             ],
         ],
         'IdentifierLinks' => [
             'resolver' => [
-                'valueMap' => [
-                    'browzine' => 'BrowZine',
-                    'demo' => 'Demo',
-                    'unpaywall' => 'Unpaywall',
-                ],
+                'pluginManager' => \VuFind\IdentifierLinker\PluginManager::class,
+                'pluginManagerSection' => 'identifierlinker',
             ],
         ],
         'OpenURL' => [
             'resolver' => [
+                'pluginManager' => \VuFind\Resolver\Driver\PluginManager::class,
+                'pluginManagerSection' => 'resolver_driver',
                 'valueMap' => [
-                    '360link' => '360link',
-                    'alma' => 'Alma',
-                    'demo' => 'demo',
-                    'ezb' => 'ezb',
-                    'jop' => 'JOP',
-                    'linkiq' => 'linkiq',
-                    'sfx' => 'sfx',
-                    'redi' => 'Redi',
                     'threesixtylink' => '360link',
                     'generic' => 'generic',
                     'other' => 'other',
+                ],
+            ],
+        ],
+        'Session' => [
+            'type' => [
+                'pluginManager' => \VuFind\Session\PluginManager::class,
+                'pluginManagerSection' => 'session',
+                'valueMap' => [
+                    // Legacy mappings:
+                    'filesession' => 'File',
+                    'memcachesession' => 'Memcache',
+                    'mysqlsession' => 'Database',
                 ],
             ],
         ],
@@ -288,22 +238,84 @@ class ConfigSettingCaseChecker
     /**
      * Mappings for case normalization of content block settings.
      *
+     * Structure follows $configSettingCaseMap above.
+     *
      * @var array
      */
     protected array $contentBlockSettingCaseMap = [
         'HomePage' => [
             'content' => [
                 'split' => ':',
+                'pluginManager' => \VuFind\ContentBlock\PluginManager::class,
+                'pluginManagerSection' => 'contentblock',
+            ],
+        ],
+    ];
+
+    /**
+     * Mappings for case normalization of record tabs settings.
+     *
+     * Structure follows $configSettingCaseMap above.
+     *
+     * @var array
+     */
+    protected array $recordTabsSettingCaseMap = [
+        '*' => [
+            'tabs' => [
+                'pluginManager' => \VuFind\RecordTab\PluginManager::class,
+                'pluginManagerSection' => 'recordtab',
                 'valueMap' => [
-                    'channels' => 'Channels',
-                    'facetlist' => 'FacetList',
-                    'ilsstatusmonitor' => 'IlsStatusMonitor',
-                    'recommend' => 'Recommend',
-                    'templatebased' => 'TemplateBased',
+                    // Legacy mapping:
+                    'similaritemscarousel' => 'Channels',
+                ],
+            ],
+            'defaultTab' => [
+                'pluginManager' => \VuFind\RecordTab\PluginManager::class,
+                'pluginManagerSection' => 'recordtab',
+                'valueMap' => [
+                    // Legacy mapping:
+                    'similaritemscarousel' => 'Channels',
+                ],
+            ],
+            'backgroundLoadedTabs' => [
+                'pluginManager' => \VuFind\RecordTab\PluginManager::class,
+                'pluginManagerSection' => 'recordtab',
+                'valueMap' => [
+                    // Legacy mapping:
+                    'similaritemscarousel' => 'Channels',
                 ],
             ],
         ],
     ];
+
+    /**
+     * Constructor.
+     *
+     * @param array $appConfig Application configuration
+     */
+    public function __construct(
+        #[Autowire(service: 'Config')]
+        protected array $appConfig,
+    ) {
+    }
+
+    /**
+     * Get mappings for all configuration files.
+     *
+     * @return array
+     */
+    public function getMappings(): array
+    {
+        return [
+            'EDS' => $this->contentBlockSettingCaseMap,
+            'EPF' => $this->contentBlockSettingCaseMap,
+            'combined' => $this->contentBlockSettingCaseMap,
+            'config' => $this->configSettingCaseMap,
+            'searches' => $this->contentBlockSettingCaseMap,
+            'Search2' => $this->contentBlockSettingCaseMap,
+            'Summon' => $this->contentBlockSettingCaseMap,
+        ];
+    }
 
     /**
      * Update the case of config.ini settings.
@@ -330,6 +342,18 @@ class ConfigSettingCaseChecker
     }
 
     /**
+     * Update the case of record tabs settings.
+     *
+     * @param array $config Configuration
+     *
+     * @return array Modified configuration
+     */
+    public function normalizeRecordTabsSettingCase(array $config): array
+    {
+        return $this->normalizeSettingCase($config, $this->recordTabsSettingCaseMap);
+    }
+
+    /**
      * Update the case of settings according to the provided map.
      *
      * @param array $config     Configuration
@@ -339,25 +363,45 @@ class ConfigSettingCaseChecker
      */
     public function normalizeSettingCase(array $config, array $settingMap): array
     {
-        foreach ($settingMap as $section => $entries) {
-            foreach ($entries as $key => $rules) {
-                $valueMap = $rules['valueMap'];
+        foreach ($settingMap as $sectionFilter => $entries) {
+            foreach ($entries as $settingName => $rules) {
+                $valueMap = $rules['valueMap'] ?? [];
+                if (
+                    ($pmSection = $rules['pluginManagerSection'] ?? null)
+                    && ($aliases = $this->appConfig['vufind']['plugin_managers'][$pmSection]['aliases'] ?? [])
+                ) {
+                    $valueMap += array_combine(array_map('strtolower', array_keys($aliases)), array_keys($aliases));
+                }
                 $split = $rules['split'] ?? null;
-                if (isset($config[$section][$key])) {
-                    if (is_array($config[$section][$key])) {
+                $processKeys = $rules['key'] ?? false;
+
+                foreach (array_keys($config) as $sectionName) {
+                    if (
+                        ('*' !== $sectionFilter && $sectionName !== $sectionFilter)
+                        || !isset($config[$sectionName][$settingName])
+                    ) {
+                        continue;
+                    }
+                    if (is_array($config[$sectionName][$settingName])) {
                         $newValues = [];
-                        foreach ($config[$section][$key] as $oldValue) {
-                            $newValues[] = $this->processValue($oldValue, $valueMap, $split);
+                        foreach ($config[$sectionName][$settingName] as $settingKey => $settingValue) {
+                            if ($processKeys) {
+                                $settingKey = $this->processValue($settingKey, $valueMap, $split);
+                            } else {
+                                $settingValue = $this->processValue($settingValue, $valueMap, $split);
+                            }
+                            $newValues[$settingKey] = $settingValue;
                         }
-                        $config[$section][$key] = $newValues;
+                        $config[$sectionName][$settingName] = $newValues;
                     } elseif ($delimiter = $rules['delimiter'] ?? null) {
                         $newValues = [];
-                        foreach (explode($delimiter, $config[$section][$key]) as $oldValue) {
+                        foreach (explode($delimiter, $config[$sectionName][$settingName]) as $oldValue) {
                             $newValues[] = $this->processValue($oldValue, $valueMap, $split);
                         }
-                        $config[$section][$key] = implode($delimiter, $newValues);
+                        $config[$sectionName][$settingName] = implode($delimiter, $newValues);
                     } else {
-                        $config[$section][$key] = $this->processValue($config[$section][$key], $valueMap, $split);
+                        $config[$sectionName][$settingName]
+                            = $this->processValue($config[$sectionName][$settingName], $valueMap, $split);
                     }
                 }
             }
@@ -368,14 +412,17 @@ class ConfigSettingCaseChecker
     /**
      * Process a single value.
      *
-     * @param string  $value    Value
+     * @param mixed   $value    Value
      * @param array   $valueMap Value map
      * @param ?String $split    Character to split the value on, or null for no splitting
      *
-     * @return array
+     * @return mixed
      */
-    protected function processValue(string $value, array $valueMap, ?string $split): string
+    protected function processValue(mixed $value, array $valueMap, ?string $split): mixed
     {
+        if (!is_string($value)) {
+            return $value;
+        }
         $parts = $split ? explode($split, $value) : [$value];
         $parts[0] = $valueMap[strtolower(trim($parts[0]))] ?? $parts[0];
         return $split ? implode($split, $parts) : $parts[0];

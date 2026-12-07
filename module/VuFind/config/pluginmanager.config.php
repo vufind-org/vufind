@@ -417,7 +417,7 @@ return [
     // Configuration for VuFind\Auth\PluginManager
     'auth' => [
         'abstract_factories' => [
-            \VuFind\Auth\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
@@ -442,7 +442,7 @@ return [
     // Configuration for VuFind\Autocomplete\PluginManager
     'autocomplete' => [
         'abstract_factories' => [
-            \VuFind\Autocomplete\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
@@ -573,8 +573,6 @@ return [
         'aliases' => [
             'Demo' => \VuFind\Content\AuthorNotes\Demo::class,
             'Syndetics' => \VuFind\Content\AuthorNotes\Syndetics::class,
-            // legacy:
-            'Syndeticsplus' => \VuFind\Content\AuthorNotes\Syndetics::class,
         ],
     ],
 
@@ -789,7 +787,7 @@ return [
     // Configuration for VuFind\Form\Handler\PluginManager
     'form_handler' => [
         'abstract_factories' => [
-            \VuFind\Form\Handler\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
@@ -883,41 +881,40 @@ return [
     // Configuration for VuFind\ILS\Driver\PluginManager
     'ils_driver' => [
         'abstract_factories' => [
-            \VuFind\ILS\Driver\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
         'aliases' => [
-            'aleph' => \VuFind\ILS\Driver\Aleph::class,
-            'alma' => \VuFind\ILS\Driver\Alma::class,
-            'amicus' => \VuFind\ILS\Driver\Amicus::class,
-            'composeddriver' => \VuFind\ILS\Driver\ComposedDriver::class,
-            'daia' => \VuFind\ILS\Driver\DAIA::class,
+            'Aleph' => \VuFind\ILS\Driver\Aleph::class,
+            'Alma' => \VuFind\ILS\Driver\Alma::class,
+            'Amicus' => \VuFind\ILS\Driver\Amicus::class,
+            'ComposedDriver' => \VuFind\ILS\Driver\ComposedDriver::class,
+            'DAIA' => \VuFind\ILS\Driver\DAIA::class,
             'Demo' => \VuFind\ILS\Driver\Demo::class,
-            'demo' => \VuFind\ILS\Driver\Demo::class,
-            'evergreen' => \VuFind\ILS\Driver\Evergreen::class,
-            'folio' => \VuFind\ILS\Driver\Folio::class,
-            'genieplus' => \VuFind\ILS\Driver\GeniePlus::class,
-            'horizon' => \VuFind\ILS\Driver\Horizon::class,
-            'horizonxmlapi' => \VuFind\ILS\Driver\HorizonXMLAPI::class,
-            'innovative' => \VuFind\ILS\Driver\Innovative::class,
-            'koha' => \VuFind\ILS\Driver\Koha::class,
-            'kohailsdi' => \VuFind\ILS\Driver\KohaILSDI::class,
-            'koharest' => \VuFind\ILS\Driver\KohaRest::class,
-            'multibackend' => \VuFind\ILS\Driver\MultiBackend::class,
-            'newgenlib' => \VuFind\ILS\Driver\NewGenLib::class,
-            'noils' => \VuFind\ILS\Driver\NoILS::class,
-            'paia' => \VuFind\ILS\Driver\PAIA::class,
-            'polaris' => \VuFind\ILS\Driver\Polaris::class,
-            'sample' => \VuFind\ILS\Driver\Sample::class,
-            'sierrarest' => \VuFind\ILS\Driver\SierraRest::class,
-            'symphony' => \VuFind\ILS\Driver\Symphony::class,
-            'unicorn' => \VuFind\ILS\Driver\Unicorn::class,
-            'virtua' => \VuFind\ILS\Driver\Virtua::class,
-            'voyager' => \VuFind\ILS\Driver\Voyager::class,
-            'voyagerrestful' => \VuFind\ILS\Driver\VoyagerRestful::class,
-            'xcncip2' => \VuFind\ILS\Driver\XCNCIP2::class,
+            'Evergreen' => \VuFind\ILS\Driver\Evergreen::class,
+            'Folio' => \VuFind\ILS\Driver\Folio::class,
+            'GeniePlus' => \VuFind\ILS\Driver\GeniePlus::class,
+            'Horizon' => \VuFind\ILS\Driver\Horizon::class,
+            'HorizonXMLAPI' => \VuFind\ILS\Driver\HorizonXMLAPI::class,
+            'Innovative' => \VuFind\ILS\Driver\Innovative::class,
+            'Koha' => \VuFind\ILS\Driver\Koha::class,
+            'KohaILSDI' => \VuFind\ILS\Driver\KohaILSDI::class,
+            'KohaRest' => \VuFind\ILS\Driver\KohaRest::class,
+            'MultiBackend' => \VuFind\ILS\Driver\MultiBackend::class,
+            'NewGenLib' => \VuFind\ILS\Driver\NewGenLib::class,
+            'NoILS' => \VuFind\ILS\Driver\NoILS::class,
+            'PAIA' => \VuFind\ILS\Driver\PAIA::class,
+            'Polaris' => \VuFind\ILS\Driver\Polaris::class,
+            'Sample' => \VuFind\ILS\Driver\Sample::class,
+            'SierraRest' => \VuFind\ILS\Driver\SierraRest::class,
+            'Symphony' => \VuFind\ILS\Driver\Symphony::class,
+            'Unicorn' => \VuFind\ILS\Driver\Unicorn::class,
+            'Virtua' => \VuFind\ILS\Driver\Virtua::class,
+            'Voyager' => \VuFind\ILS\Driver\Voyager::class,
+            'VoyagerRestful' => \VuFind\ILS\Driver\VoyagerRestful::class,
+            'XCNCIP2' => \VuFind\ILS\Driver\XCNCIP2::class,
         ],
         'factories' => [
             \VuFind\ILS\Driver\Alma::class => \VuFind\ILS\Driver\DriverWithDateConverterFactory::class,
@@ -933,7 +930,7 @@ return [
     // Configuration for VuFind\MetadataVocabulary\PluginManager
     'metadatavocabulary' => [
         'abstract_factories' => [
-            \VuFind\MetadataVocabulary\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
@@ -960,7 +957,7 @@ return [
     // Configuration for VuFind\Recommend\PluginManager
     'recommend' => [
         'abstract_factories' => [
-            \VuFind\Recommend\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
@@ -1055,7 +1052,7 @@ return [
     // Configuration for VuFind\RecordDriver\PluginManager
     'recorddriver' => [
         'abstract_factories' => [
-            \VuFind\RecordDriver\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\RecordDriver\HierarchyDriverManagerInitializer::class,
@@ -1064,7 +1061,7 @@ return [
         // These objects are not meant to be shared; build a new one every time!
         'shared_by_default' => false,
         'aliases' => [
-            'Browzine' => \VuFind\RecordDriver\BrowZine::class,
+            'BrowZine' => \VuFind\RecordDriver\BrowZine::class,
             'EDS' => \VuFind\RecordDriver\EDS::class,
             'EIT' => \VuFind\RecordDriver\EIT::class,
             'EPF' => \VuFind\RecordDriver\EPF::class,
@@ -1075,13 +1072,13 @@ return [
             'Primo' => \VuFind\RecordDriver\Primo::class,
             'ProquestFSG' => \VuFind\RecordDriver\ProQuestFSG::class,
             'Search2Default' => \VuFind\RecordDriver\Search2Default::class,
-            'SolrArchivesspace' => \VuFind\RecordDriver\SolrArchivesSpace::class,
+            'SolrArchivesSpace' => \VuFind\RecordDriver\SolrArchivesSpace::class,
             'SolrAuth' => \VuFind\RecordDriver\SolrAuthMarc::class, // legacy name
-            'SolrAuthdefault' => \VuFind\RecordDriver\SolrAuthDefault::class,
-            'SolrAuthmarc' => \VuFind\RecordDriver\SolrAuthMarc::class,
+            'SolrAuthDefault' => \VuFind\RecordDriver\SolrAuthDefault::class,
+            'SolrAuthMarc' => \VuFind\RecordDriver\SolrAuthMarc::class,
             'SolrDefault' => \VuFind\RecordDriver\SolrDefault::class,
             'SolrMarc' => \VuFind\RecordDriver\SolrMarc::class,
-            'SolrMarcremote' => \VuFind\RecordDriver\SolrMarcRemote::class,
+            'SolrMarcRemote' => \VuFind\RecordDriver\SolrMarcRemote::class,
             'SolrOverdrive' => \VuFind\RecordDriver\SolrOverdrive::class,
             'SolrQdc' => \VuFind\RecordDriver\SolrQdc::class,
             'SolrReserves' => \VuFind\RecordDriver\SolrReserves::class,
@@ -1108,7 +1105,7 @@ return [
     // Configuration for VuFind\RecordTab\PluginManager
     'recordtab' => [
         'abstract_factories' => [
-            \VuFind\RecordTab\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
@@ -1134,15 +1131,13 @@ return [
             'TOC' => \VuFind\RecordTab\TOC::class,
             'UserComments' => \VuFind\RecordTab\UserComments::class,
             'Versions' => \VuFind\RecordTab\Versions::class,
-            // Legacy backward compatibility:
-            'SimilarItemsCarousel' => \VuFind\RecordTab\Channels::class,
         ],
     ],
 
     // Configuration for VuFind\Related\PluginManager
     'related' => [
         'abstract_factories' => [
-            \VuFind\Related\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
@@ -1150,20 +1145,20 @@ return [
         // These objects are not meant to be shared; build a new one every time!
         'shared_by_default' => false,
         'aliases' => [
-            'channels' => \VuFind\Related\Channels::class,
-            'bookplate' => \VuFind\Related\Bookplate::class,
-            'editions' => \VuFind\Related\Deprecated::class,
-            'morebyauthorsolr' => \VuFind\Related\MoreByAuthorSolr::class,
-            'similar' => \VuFind\Related\Similar::class,
-            'worldcateditions' => \VuFind\Related\Deprecated::class,
-            'worldcat2similar' => \VuFind\Related\WorldCat2Similar::class,
+            'Channels' => \VuFind\Related\Channels::class,
+            'Bookplate' => \VuFind\Related\Bookplate::class,
+            'Editions' => \VuFind\Related\Deprecated::class,
+            'MoreByAuthorSolr' => \VuFind\Related\MoreByAuthorSolr::class,
+            'Similar' => \VuFind\Related\Similar::class,
+            'WorldCatEditions' => \VuFind\Related\Deprecated::class,
+            'WorldCat2Similar' => \VuFind\Related\WorldCat2Similar::class,
         ],
     ],
 
     // Configuration for VuFind\Resolver\Driver\PluginManager
     'resolver_driver' => [
         'abstract_factories' => [
-            \VuFind\Resolver\Driver\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
@@ -1287,46 +1282,47 @@ return [
     // Configuration for VuFind\Search\Options\PluginManager
     'search_options' => [
         'abstract_factories' => [
-            \VuFind\Search\Options\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
         'aliases' => [
-            'blender' => \VuFind\Search\Blender\Options::class,
-            'browzine' => \VuFind\Search\BrowZine\Options::class,
-            'combined' => \VuFind\Search\Combined\Options::class,
-            'eds' => \VuFind\Search\EDS\Options::class,
-            'eit' => \VuFind\Search\EIT\Options::class,
-            'epf' => \VuFind\Search\EPF\Options::class,
-            'emptyset' => \VuFind\Search\EmptySet\Options::class,
-            'favorites' => \VuFind\Search\Favorites\Options::class,
-            'libguides' => \VuFind\Search\LibGuides\Options::class,
-            'libguidesaz' => \VuFind\Search\LibGuidesAZ\Options::class,
-            'mixedlist' => \VuFind\Search\MixedList\Options::class,
-            'pazpar2' => \VuFind\Search\Pazpar2\Options::class,
-            'primo' => \VuFind\Search\Primo\Options::class,
-            'proquestfsg' => \VuFind\Search\ProQuestFSG\Options::class,
-            'search2' => \VuFind\Search\Search2\Options::class,
-            'search2collection' => \VuFind\Search\Search2\Options::class,
-            'solr' => \VuFind\Search\Solr\Options::class,
-            'solrauth' => \VuFind\Search\SolrAuth\Options::class,
-            'solrauthor' => \VuFind\Search\SolrAuthor\Options::class,
-            'solrauthorfacets' => \VuFind\Search\SolrAuthorFacets\Options::class,
-            'solrcollection' => \VuFind\Search\SolrCollection\Options::class,
-            'solrreserves' => \VuFind\Search\SolrReserves\Options::class,
-            'solrweb' => \VuFind\Search\SolrWeb\Options::class,
-            'summon' => \VuFind\Search\Summon\Options::class,
-            'tags' => \VuFind\Search\Tags\Options::class,
-            'worldcat' => \VuFind\Search\WorldCat\Options::class,
-            'worldcat2' => \VuFind\Search\WorldCat2\Options::class,
+            'Blender' => \VuFind\Search\Blender\Options::class,
+            'Blender2' => \VuFind\Search\Blender2\Options::class,
+            'BrowZine' => \VuFind\Search\BrowZine\Options::class,
+            'Combined' => \VuFind\Search\Combined\Options::class,
+            'EDS' => \VuFind\Search\EDS\Options::class,
+            'EIT' => \VuFind\Search\EIT\Options::class,
+            'EPF' => \VuFind\Search\EPF\Options::class,
+            'EmptySet' => \VuFind\Search\EmptySet\Options::class,
+            'Favorites' => \VuFind\Search\Favorites\Options::class,
+            'LibGuides' => \VuFind\Search\LibGuides\Options::class,
+            'LibGuidesAZ' => \VuFind\Search\LibGuidesAZ\Options::class,
+            'MixedList' => \VuFind\Search\MixedList\Options::class,
+            'Pazpar2' => \VuFind\Search\Pazpar2\Options::class,
+            'Primo' => \VuFind\Search\Primo\Options::class,
+            'ProQuestFSG' => \VuFind\Search\ProQuestFSG\Options::class,
+            'Search2' => \VuFind\Search\Search2\Options::class,
+            'Search2Collection' => \VuFind\Search\Search2\Options::class,
+            'Solr' => \VuFind\Search\Solr\Options::class,
+            'SolrAuth' => \VuFind\Search\SolrAuth\Options::class,
+            'SolrAuthor' => \VuFind\Search\SolrAuthor\Options::class,
+            'SolrAuthorFacets' => \VuFind\Search\SolrAuthorFacets\Options::class,
+            'SolrCollection' => \VuFind\Search\SolrCollection\Options::class,
+            'SolrReserves' => \VuFind\Search\SolrReserves\Options::class,
+            'SolrWeb' => \VuFind\Search\SolrWeb\Options::class,
+            'Summon' => \VuFind\Search\Summon\Options::class,
+            'Tags' => \VuFind\Search\Tags\Options::class,
+            'WorldCat' => \VuFind\Search\WorldCat\Options::class,
+            'WorldCat2' => \VuFind\Search\WorldCat2\Options::class,
         ],
     ],
 
     // Configuration for VuFind\Search\Params\PluginManager
     'search_params' => [
         'abstract_factories' => [
-            \VuFind\Search\Params\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
@@ -1334,40 +1330,40 @@ return [
         // These objects are not meant to be shared; build a new one every time!
         'shared_by_default' => false,
         'aliases' => [
-            'blender' => \VuFind\Search\Blender\Params::class,
-            'blender2' => \VuFind\Search\Blender2\Params::class,
-            'browzine' => \VuFind\Search\BrowZine\Params::class,
-            'combined' => \VuFind\Search\Combined\Params::class,
-            'eds' => \VuFind\Search\EDS\Params::class,
-            'eit' => \VuFind\Search\EIT\Params::class,
-            'epf' => \VuFind\Search\EPF\Params::class,
-            'emptyset' => \VuFind\Search\EmptySet\Params::class,
-            'favorites' => \VuFind\Search\Favorites\Params::class,
-            'libguides' => \VuFind\Search\LibGuides\Params::class,
-            'libguidesaz' => \VuFind\Search\LibGuidesAZ\Params::class,
-            'mixedlist' => \VuFind\Search\MixedList\Params::class,
-            'pazpar2' => \VuFind\Search\Pazpar2\Params::class,
-            'primo' => \VuFind\Search\Primo\Params::class,
-            'proquestfsg' => \VuFind\Search\ProQuestFSG\Params::class,
-            'search2' => \VuFind\Search\Search2\Params::class,
-            'solr' => \VuFind\Search\Solr\Params::class,
-            'solrauth' => \VuFind\Search\SolrAuth\Params::class,
-            'solrauthor' => \VuFind\Search\SolrAuthor\Params::class,
-            'solrauthorfacets' => \VuFind\Search\SolrAuthorFacets\Params::class,
-            'solrcollection' => \VuFind\Search\SolrCollection\Params::class,
-            'solrreserves' => \VuFind\Search\SolrReserves\Params::class,
-            'solrweb' => \VuFind\Search\SolrWeb\Params::class,
-            'summon' => \VuFind\Search\Summon\Params::class,
-            'tags' => \VuFind\Search\Tags\Params::class,
-            'worldcat' => \VuFind\Search\WorldCat\Params::class,
-            'worldcat2' => \VuFind\Search\WorldCat2\Params::class,
+            'Blender' => \VuFind\Search\Blender\Params::class,
+            'Blender2' => \VuFind\Search\Blender2\Params::class,
+            'BrowZine' => \VuFind\Search\BrowZine\Params::class,
+            'Combined' => \VuFind\Search\Combined\Params::class,
+            'EDS' => \VuFind\Search\EDS\Params::class,
+            'EIT' => \VuFind\Search\EIT\Params::class,
+            'EPF' => \VuFind\Search\EPF\Params::class,
+            'EmptySet' => \VuFind\Search\EmptySet\Params::class,
+            'Favorites' => \VuFind\Search\Favorites\Params::class,
+            'LibGuides' => \VuFind\Search\LibGuides\Params::class,
+            'LibGuidesAZ' => \VuFind\Search\LibGuidesAZ\Params::class,
+            'MixedList' => \VuFind\Search\MixedList\Params::class,
+            'Pazpar2' => \VuFind\Search\Pazpar2\Params::class,
+            'Primo' => \VuFind\Search\Primo\Params::class,
+            'ProQuestFSG' => \VuFind\Search\ProQuestFSG\Params::class,
+            'Search2' => \VuFind\Search\Search2\Params::class,
+            'Solr' => \VuFind\Search\Solr\Params::class,
+            'SolrAuth' => \VuFind\Search\SolrAuth\Params::class,
+            'SolrAuthor' => \VuFind\Search\SolrAuthor\Params::class,
+            'SolrAuthorFacets' => \VuFind\Search\SolrAuthorFacets\Params::class,
+            'SolrCollection' => \VuFind\Search\SolrCollection\Params::class,
+            'SolrReserves' => \VuFind\Search\SolrReserves\Params::class,
+            'SolrWeb' => \VuFind\Search\SolrWeb\Params::class,
+            'Summon' => \VuFind\Search\Summon\Params::class,
+            'Tags' => \VuFind\Search\Tags\Params::class,
+            'WorldCat' => \VuFind\Search\WorldCat\Params::class,
+            'WorldCat2' => \VuFind\Search\WorldCat2\Params::class,
         ],
     ],
 
     // Configuration for VuFind\Search\Results\PluginManager
     'search_results' => [
         'abstract_factories' => [
-            \VuFind\Search\Results\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
@@ -1375,34 +1371,34 @@ return [
         // These objects are not meant to be shared; build a new one every time!
         'shared_by_default' => false,
         'aliases' => [
-            'blender' => \VuFind\Search\Blender\Results::class,
-            'blender2' => \VuFind\Search\Blender2\Results::class,
-            'browzine' => \VuFind\Search\BrowZine\Results::class,
-            'combined' => \VuFind\Search\Combined\Results::class,
-            'eds' => \VuFind\Search\EDS\Results::class,
-            'eit' => \VuFind\Search\EIT\Results::class,
-            'epf' => \VuFind\Search\EPF\Results::class,
-            'emptyset' => \VuFind\Search\EmptySet\Results::class,
-            'favorites' => \VuFind\Search\Favorites\Results::class,
-            'libguides' => \VuFind\Search\LibGuides\Results::class,
-            'libguidesaz' => \VuFind\Search\LibGuidesAZ\Results::class,
-            'mixedlist' => \VuFind\Search\MixedList\Results::class,
-            'pazpar2' => \VuFind\Search\Pazpar2\Results::class,
-            'primo' => \VuFind\Search\Primo\Results::class,
-            'proquestfsg' => \VuFind\Search\ProQuestFSG\Results::class,
-            'search2' => \VuFind\Search\Search2\Results::class,
-            'search2collection' => \VuFind\Search\Search2Collection\Results::class,
-            'solr' => \VuFind\Search\Solr\Results::class,
-            'solrauth' => \VuFind\Search\SolrAuth\Results::class,
-            'solrauthor' => \VuFind\Search\SolrAuthor\Results::class,
-            'solrauthorfacets' => \VuFind\Search\SolrAuthorFacets\Results::class,
-            'solrcollection' => \VuFind\Search\SolrCollection\Results::class,
-            'solrreserves' => \VuFind\Search\SolrReserves\Results::class,
-            'solrweb' => \VuFind\Search\SolrWeb\Results::class,
-            'summon' => \VuFind\Search\Summon\Results::class,
-            'tags' => \VuFind\Search\Tags\Results::class,
-            'worldcat' => \VuFind\Search\WorldCat\Results::class,
-            'worldcat2' => \VuFind\Search\WorldCat2\Results::class,
+            'Blender' => \VuFind\Search\Blender\Results::class,
+            'Blender2' => \VuFind\Search\Blender2\Results::class,
+            'BrowZine' => \VuFind\Search\BrowZine\Results::class,
+            'Combined' => \VuFind\Search\Combined\Results::class,
+            'EDS' => \VuFind\Search\EDS\Results::class,
+            'EIT' => \VuFind\Search\EIT\Results::class,
+            'EPF' => \VuFind\Search\EPF\Results::class,
+            'EmptySet' => \VuFind\Search\EmptySet\Results::class,
+            'Favorites' => \VuFind\Search\Favorites\Results::class,
+            'LibGuides' => \VuFind\Search\LibGuides\Results::class,
+            'LibGuidesAZ' => \VuFind\Search\LibGuidesAZ\Results::class,
+            'MixedList' => \VuFind\Search\MixedList\Results::class,
+            'Pazpar2' => \VuFind\Search\Pazpar2\Results::class,
+            'Primo' => \VuFind\Search\Primo\Results::class,
+            'ProQuestFSG' => \VuFind\Search\ProQuestFSG\Results::class,
+            'Search2' => \VuFind\Search\Search2\Results::class,
+            'Search2Collection' => \VuFind\Search\Search2Collection\Results::class,
+            'Solr' => \VuFind\Search\Solr\Results::class,
+            'SolrAuth' => \VuFind\Search\SolrAuth\Results::class,
+            'SolrAuthor' => \VuFind\Search\SolrAuthor\Results::class,
+            'SolrAuthorFacets' => \VuFind\Search\SolrAuthorFacets\Results::class,
+            'SolrCollection' => \VuFind\Search\SolrCollection\Results::class,
+            'SolrReserves' => \VuFind\Search\SolrReserves\Results::class,
+            'SolrWeb' => \VuFind\Search\SolrWeb\Results::class,
+            'Summon' => \VuFind\Search\Summon\Results::class,
+            'Tags' => \VuFind\Search\Tags\Results::class,
+            'WorldCat' => \VuFind\Search\WorldCat\Results::class,
+            'WorldCat2' => \VuFind\Search\WorldCat2\Results::class,
         ],
     ],
 
@@ -1431,20 +1427,16 @@ return [
     // Configuration for VuFind\Session\PluginManager
     'session' => [
         'abstract_factories' => [
-            \VuFind\Session\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
         'aliases' => [
-            'database' => \VuFind\Session\Database::class,
-            'file' => \VuFind\Session\File::class,
-            'memcache' => \VuFind\Session\Memcache::class,
-            'redis' => \VuFind\Session\Redis::class,
-            // for legacy 1.x compatibility
-            'filesession' => \VuFind\Session\File::class,
-            'memcachesession' => \VuFind\Session\Memcache::class,
-            'mysqlsession' => \VuFind\Session\Database::class,
+            'Database' => \VuFind\Session\Database::class,
+            'File' => \VuFind\Session\File::class,
+            'Memcache' => \VuFind\Session\Memcache::class,
+            'Redis' => \VuFind\Session\Redis::class,
         ],
         'delegators' => [
             \VuFind\Session\Database::class => [\VuFind\Session\SecureDelegatorFactory::class],
@@ -1457,7 +1449,7 @@ return [
     // Configuration for VuFind\Sitemap\PluginManager
     'sitemap' => [
         'abstract_factories' => [
-            \VuFind\Sitemap\PluginFactory::class,
+            \VuFind\ServiceManager\AbstractPluginFactory::class,
         ],
         'initializers' => [
             \VuFind\ServiceManager\ServiceInitializer::class,
