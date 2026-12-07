@@ -1422,7 +1422,7 @@ class Params
     /**
      * Get the fields that the stats are acquired from.
      *
-     * @return array
+     * @return string[]
      */
     public function getStatsFields(): array
     {
