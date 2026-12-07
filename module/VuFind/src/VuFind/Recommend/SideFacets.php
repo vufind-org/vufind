@@ -292,16 +292,8 @@ class SideFacets extends AbstractFacets
         foreach ($checkboxFacets as $name => $desc) {
             $params->addCheckboxFacet($name, $desc);
         }
-        $allRangeFacets = array_merge(
-            $this->dateFacets,
-            $this->fullDateFacets,
-            $this->genericRangeFacets,
-            $this->numericRangeFacets
-        );
-        foreach ($allRangeFacets as $rangeFacet) {
-            if ($statsField = $this->rangeStatFacets[$rangeFacet] ?? null) {
-                $params->addStatsField($statsField);
-            }
+        foreach ($this->rangeStatFacets as $statsField) {
+            $params->addStatsField($statsField);
         }
         $params->toggleCheckboxFacetCounts($this->showCheckboxFacetCounts);
     }
