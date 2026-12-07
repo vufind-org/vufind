@@ -2930,6 +2930,19 @@ class Folio extends AbstractAPI implements
     }
 
     /**
+     * Look up the patron's FOLIO barcode, which may differ from the cat_username they logged in with.
+     *
+     * @param array $patron Patron login information from $this->patronLogin
+     *
+     * @return ?string The barcode, or null if the patron has none
+     */
+    protected function getPatronBarcode(array $patron): ?string
+    {
+        $barcode = $this->getUserById($patron['id'])?->barcode ?? null;
+        return empty($barcode) ? null : (string)$barcode;
+    }
+
+    /**
      * Check if checkout is valid.
      *
      * This is responsible for determining if an item can be self-checked out
@@ -2984,6 +2997,12 @@ class Folio extends AbstractAPI implements
         $allowedServicePointIds = $this->getAllowedCheckoutServicePointsForItem($item);
         if (!$allowedServicePointIds) {
             $this->logWarning('Checkout not allowed for this item at this service point.');
+            return ['valid' => false, 'status' => 'checkout_error_blocked'];
+        }
+
+        // FOLIO checks out by user barcode, so the patron must have one
+        if (!$this->getPatronBarcode($patron)) {
+            $this->logWarning('Patron ' . $patron['id'] . ' has no barcode, which FOLIO requires for checkout.');
             return ['valid' => false, 'status' => 'checkout_error_blocked'];
         }
 
@@ -3067,10 +3086,15 @@ class Folio extends AbstractAPI implements
         }
         $servicePointId = $allowedServicePointsForItem[0];
 
+        $patronBarcode = $this->getPatronBarcode($patron);
+        if (!$patronBarcode) {
+            $this->logError('No barcode for patron ' . $patron['id']);
+            throw new ILSException('checkout_failure');
+        }
+
         $requestBody = [
             'itemBarcode' => $barcode,
-            // TODO: the barcode is not always the username
-            'userBarcode' => $patron['username'],
+            'userBarcode' => $patronBarcode,
             'servicePointId' => $servicePointId,
         ];
         $result = $this->performCheckoutRequest($requestBody);
