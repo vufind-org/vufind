@@ -99,7 +99,7 @@ class Receipt implements TranslatorAwareInterface
      * @param Mailer                     $mailer            Mailer
      * @param TemplateRendererInterface  $templateRenderer  Template renderer
      * @param PaymentFeeServiceInterface $paymentFeeService Payment fee database service
-     * @param string                     $cacheDir          Cache directory for temporary files
+     * @param \VuFind\Cache\Manager      $cacheManager      Cache manager
      */
     #[Autowire]
     public function __construct(
@@ -112,8 +112,7 @@ class Receipt implements TranslatorAwareInterface
         protected TemplateRendererInterface $templateRenderer,
         #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected PaymentFeeServiceInterface $paymentFeeService,
-        #[Autowire(container: \VuFind\Cache\Manager::class, name: 'object')]
-        protected string $cacheDir
+        protected \VuFind\Cache\Manager $cacheManager
     ) {
     }
 
@@ -179,7 +178,7 @@ class Receipt implements TranslatorAwareInterface
         $mpdf = new Mpdf([
             'mode' => 'utf-8',
             'format' => $this->paymentConfig['receiptFormat'] ?? 'A4',
-            'tempDir' => $this->cacheDir,
+            'tempDir' => $this->cacheManager->getNamedCacheDir('object'),
         ]);
         $mpdf->setCreator($creator);
         $mpdf->WriteHTML($pdfHtml);
