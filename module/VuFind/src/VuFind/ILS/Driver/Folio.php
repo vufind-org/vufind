@@ -185,10 +185,8 @@ class Folio extends AbstractAPI implements
      *
      * @return bool
      */
-    protected function shouldRetryAfterUnexpectedStatusCode(
-        Response $response,
-        int $attemptNumber
-    ): bool {
+    protected function shouldRetryAfterUnexpectedStatusCode(Response $response, int $attemptNumber): bool
+    {
         // If the unexpected status is 401, and the token renews successfully, and we have not yet
         // retried, we should try again:
         if ($response->getStatusCode() === 401 && !$this->checkTenantToken() && $attemptNumber < 2) {
@@ -1479,10 +1477,8 @@ class Folio extends AbstractAPI implements
      *
      * @return Response
      */
-    protected function performOkapiUsernamePasswordAuthentication(
-        string $username,
-        string $password
-    ): Response {
+    protected function performOkapiUsernamePasswordAuthentication(string $username, string $password): Response
+    {
         $tenant = $this->config['API']['tenant'];
         $credentials = compact('tenant', 'username', 'password');
         // Get token
@@ -1503,10 +1499,8 @@ class Folio extends AbstractAPI implements
      *
      * @return SetCookie
      */
-    protected function getCookieByName(
-        Response $response,
-        string $cookieName
-    ): SetCookie {
+    protected function getCookieByName(Response $response, string $cookieName): SetCookie
+    {
         foreach ($response->getHeader('Set-Cookie') as $cookieHeader) {
             $cookie = SetCookie::fromString($cookieHeader);
             if ($cookie->getName() === $cookieName) {
