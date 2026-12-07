@@ -99,7 +99,7 @@ class ServerFactoryTest extends TestCase
     {
         $this->tempCacheDir = sys_get_temp_dir() . '/vufind_mcp_test_' . uniqid();
         $configManager = $this->createMock(ConfigManagerInterface::class);
-        $configManager->method('getConfigArray')->willReturnMap([
+        $configManager->expects($this->atLeast(2))->method('getConfigArray')->willReturnMap([
             ['ModelContextProtocol', false, true, ['General' => ['enabled' => true]]],
             ['config', false, true, ['Site' => ['title' => 'My Library']]],
         ]);
