@@ -79,7 +79,7 @@ class ResultsAction extends AbstractCombinedSearchAndResultsAction implements Lo
 
         // Gather combined results:
         $combinedResults = [];
-        $combinedOptions = $this->searchOptionsPluginManager->get('combined');
+        $combinedOptions = $this->searchOptionsPluginManager->get('Combined');
         // Save the initial type value, since it may get manipulated below:
         $initialType = $this->getQueryParam('type');
         foreach ($combinedOptions->getTabConfig() as $current => $currentSearch) {
