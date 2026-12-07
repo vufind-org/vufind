@@ -54,6 +54,7 @@ class GenericFile extends AbstractBase
      *
      * @return array
      */
+    #[\Override]
     public function parseConfig(ConfigLocationInterface $configLocation, bool $handleParentConfig = true): array
     {
         $content = file_get_contents($configLocation->getPath());

@@ -95,6 +95,7 @@ class PurgeCachedRecordCommand extends Command
      *
      * @return int 0 for success
      */
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $source = $input->getArgument('source');

@@ -907,6 +907,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $this->checkIntermittentFailure();
@@ -1000,6 +1001,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return array     An array with the acquisitions data on success.
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         $this->checkIntermittentFailure();

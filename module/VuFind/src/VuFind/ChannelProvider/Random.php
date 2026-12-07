@@ -113,6 +113,7 @@ class Random extends AbstractChannelProvider implements TranslatorAwareInterface
      *
      * @return array
      */
+    #[\Override]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -132,6 +133,7 @@ class Random extends AbstractChannelProvider implements TranslatorAwareInterface
      *
      * @return array
      */
+    #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         $params = $results->getParams();

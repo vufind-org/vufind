@@ -139,6 +139,7 @@ class ListItems extends AbstractChannelProvider
      *
      * @return array
      */
+    #[\Override]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -156,6 +157,7 @@ class ListItems extends AbstractChannelProvider
      *
      * @return array
      */
+    #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         return $this->buildListChannels($channelToken);

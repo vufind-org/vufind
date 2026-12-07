@@ -79,6 +79,7 @@ class Koha extends \VuFind\Content\AbstractCover
      *
      * @return string|bool
      */
+    #[\Override]
     public function getUrl($key, $size, $ids)
     {
         // We can only do Koha lookups by bib ID:
