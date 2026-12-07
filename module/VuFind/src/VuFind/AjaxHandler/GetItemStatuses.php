@@ -593,8 +593,8 @@ class GetItemStatuses extends AbstractBase implements
      *
      * @param array  $ids               Ids from the request
      * @param array  $records           Records from the ILS
-     * @param mixed  $locationSetting   Setting for location
      * @param string $callnumberSetting Setting for callnumber
+     * @param mixed  $locationSetting   Setting for location
      * @param bool   $attachRecord      Whether to attach the record in the array
      *
      * @return array
@@ -602,8 +602,8 @@ class GetItemStatuses extends AbstractBase implements
     public function parseRecordsStatusesFromIlsData(
         array $ids,
         array $records,
-        string $locationSetting,
         string $callnumberSetting,
+        string $locationSetting,
         bool $attachRecord = false
     ): array {
         // In order to detect IDs missing from the status response, create an
@@ -694,9 +694,9 @@ class GetItemStatuses extends AbstractBase implements
         }
 
         // Load callnumber and location settings:
-        $callnumberSetting = $this->config->Item_Status->multiple_call_nos ?? 'msg';
-        $locationSetting = $this->config->Item_Status->multiple_locations ?? 'msg';
-        $showFullStatus = $this->config->Item_Status->show_full_status ?? false;
+        $callnumberSetting = $this->config['Item_Status']['multiple_call_nos'] ?? 'msg';
+        $locationSetting = $this->config['Item_Status']['multiple_locations'] ?? 'msg';
+        $showFullStatus = $this->config['Item_Status']['show_full_status'] ?? false;
 
         $statuses = $this->parseRecordsStatusesFromIlsData(
             $ids,
