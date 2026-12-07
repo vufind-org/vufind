@@ -52,7 +52,6 @@ class JsIcons extends AbstractJsStrings
     public function __construct(
         #[Autowire(container: 'ViewHelperManager')]
         protected Icon $iconHelper,
-        #[Autowire(config: 'icon')]
         string $varName = 'vufindIconString'
     ) {
         parent::__construct($varName);
