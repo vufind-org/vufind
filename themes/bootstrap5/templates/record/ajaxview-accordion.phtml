@@ -10,7 +10,11 @@
   <?php $coreMetadata = $this->record($this->driver)->getCoreMetadata(); ?>
   <?php if (!empty($coreMetadata)): ?>
     <div class="panel panel-default">
-      <div id="information_<?=$idSuffixEsc?>" class="list-tab-toggle panel-heading loaded" data-bs-toggle="collapse" data-bs-target="#information_<?=$idSuffixEsc?>-content" role="tab">
+      <div role="tab"
+        id="information_<?=$idSuffixEsc?>" class="list-tab-toggle panel-heading loaded"
+        data-bs-toggle="collapse" data-bs-target="#information_<?=$idSuffixEsc?>-content"
+        aria-expanded="<?= ($defaultTab === 'information') ? 'true' : 'false' ?>" aria-controls="information_<?=$idSuffixEsc?>-content"
+      >
         <h4 class="panel-title">
           <a class="accordion-toggle">
             <?=$this->translate('ajaxview_label_information') ?>
@@ -30,7 +34,11 @@
   <?php $toolbar = $this->record($this->driver)->getToolbar(); ?>
   <?php if (!empty($toolbar)): ?>
     <div class="panel panel-default">
-      <div id="tools_<?=$idSuffixEsc?>" class="list-tab-toggle panel-heading loaded" data-bs-toggle="collapse" data-bs-target="#tools_<?=$idSuffixEsc?>-content" role="tab">
+      <div role="tab"
+        id="tools_<?=$idSuffixEsc?>" class="list-tab-toggle panel-heading loaded"
+        data-bs-toggle="collapse" data-bs-target="#tools_<?=$idSuffixEsc?>-content"
+        aria-expanded="<?= ($defaultTab === 'tools') ? 'true' : 'false' ?>" aria-controls="tools_<?=$idSuffixEsc?>-content"
+      >
         <h4 class="panel-title">
           <a class="accordion-toggle">
             <?=$this->translate('ajaxview_label_tools') ?>
@@ -48,7 +56,11 @@
   <?php $relatedList = $this->related()->getList($this->driver); ?>
   <?php if ($relatedList != null): ?>
     <div class="panel panel-default">
-      <div id="related_<?=$idSuffixEsc?>" class="list-tab-toggle panel-heading loaded" data-bs-toggle="collapse" data-bs-target="#related_<?=$idSuffixEsc?>-content" role="tab">
+      <div role="tab"
+        id="related_<?=$idSuffixEsc?>" class="list-tab-toggle panel-heading loaded"
+        data-bs-toggle="collapse" data-bs-target="#related_<?=$idSuffixEsc?>-content"
+        aria-expanded="<?= ($defaultTab === 'related') ? 'true' : 'false' ?>" aria-controls="related_<?=$idSuffixEsc?>-content"
+      >
         <h4 class="panel-title">
           <a class="accordion-toggle">
             <?=$this->transEsc('Related Items')?>
@@ -80,7 +92,12 @@
       }
     ?>
     <div class="panel panel-default <?=implode(' ', $tab_classes) ?>">
-      <div id="<?=$this->escapeHtmlAttr(strtolower($tab))?>_<?=$idSuffixEsc?>" class="list-tab-toggle panel-heading" data-bs-toggle="collapse" data-bs-target="#<?=strtolower($tab)?>_<?=$idSuffixEsc?>-content"<?php if ($obj->supportsAjax() && in_array($tab, $this->backgroundTabs)):?> data-background<?php endif ?> role="tab">
+      <div role="tab"
+        id="<?=$this->escapeHtmlAttr(strtolower($tab))?>_<?=$idSuffixEsc?>" class="list-tab-toggle panel-heading"
+        data-bs-toggle="collapse" data-bs-target="#<?=strtolower($tab)?>_<?=$idSuffixEsc?>-content"
+        aria-expanded="<?= ($defaultTab === strtolower($tab)) ? 'true' : 'false' ?>" aria-controls="<?=strtolower($tab)?>_<?=$idSuffixEsc?>-content"
+        <?php if ($obj->supportsAjax() && in_array($tab, $this->backgroundTabs)):?>data-background<?php endif ?>
+      >
         <h4 class="panel-title">
           <a class="accordion-toggle" data-href="<?=$this->escapeHtmlAttr($this->recordLinker()->getTabUrl($this->driver, $tab))?>#tabnav"><?=$this->transEsc($desc) ?></a>
         </h4>

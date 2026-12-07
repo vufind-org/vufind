@@ -5,7 +5,12 @@
   <div class="container">
     <a class="navbar-brand lang-<?=$globals['userLang'] ?>" href="<?=$this->url('home')?>">VuFind</a>
     <?=$this->notices()->renderNoticesForPosition('header')?>
-    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#header-collapse" aria-label="<?=$this->transEscAttr('mobile_toggle_navigation_text')?>">
+    <button type="button"
+      class="navbar-toggler"
+      data-bs-toggle="collapse" data-bs-target="#header-collapse"
+      aria-label="<?=$this->transEscAttr('mobile_toggle_navigation_text')?>"
+      aria-expanded="false" aria-controls="header-collapse"
+    >
       <?=$this->icon('ui-menu') ?>
     </button>
     <?php if (!isset($globals['renderingError'])): ?>

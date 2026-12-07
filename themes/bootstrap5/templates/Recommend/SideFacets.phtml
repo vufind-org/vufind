@@ -55,7 +55,7 @@
       <h3 class="facet-title">
         <button class="title<?php if ($collapsed): ?> collapsed<?php endif ?>"
           data-bs-toggle="collapse" data-bs-target="#side-collapse-<?=$this->escapeHtmlAttr($title) ?>"
-          aria-expanded="<?= $collapsed ? 'false' : 'true' ?>"
+          aria-expanded="<?= $collapsed ? 'false' : 'true' ?>" aria-controls="side-collapse-<?=$this->escapeHtmlAttr($title) ?>"
         >
           <span class="facet-title"><?=$this->transEsc($cluster['label'])?></span>
           <?=$this->icon('collapse', 'facet-title-icon') ?>

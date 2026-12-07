@@ -19,7 +19,11 @@
     <div class="form-group">
       <label class="form-label"><?=$this->transEsc('Title')?>:</label>
       <?php if (count($this->records) > 1): ?>
-        <button type="button" class="btn btn-default hidden js-item-button" data-bs-toggle="collapse" data-bs-target="#itemhide">
+        <button type="button"
+          class="btn btn-default hidden js-item-button"
+          data-bs-toggle="collapse" data-bs-target="#itemhide"
+          aria-expanded="true" aria-controls="itemhide"
+        >
           <?=count($this->records) . ' ' . $this->transEsc('items') ?>
         </button>
         <div id="itemhide" class="collapse show">

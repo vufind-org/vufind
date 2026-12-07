@@ -156,7 +156,11 @@
       <?php if ($resetLink && $options->shouldDisplayResetFilters()): ?>
         <a class="reset-filters-btn" href="<?=$resetLink?>"><?=$this->transEsc('reset_filters_button')?></a>
       <?php endif; ?>
-      <div class="filters-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#active-filters-mobile">
+      <div
+        class="filters-toggle collapsed"
+        data-bs-toggle="collapse" data-bs-target="#active-filters-mobile"
+        aria-expanded="false" aria-controls="active-filters-mobile"
+      >
         <?=$this->transEsc('show_filters_html', ['%%count%%' => $filterCount])?>
       </div>
       <div class="clearfix"></div>
