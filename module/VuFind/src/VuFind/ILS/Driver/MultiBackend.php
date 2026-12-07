@@ -118,7 +118,6 @@ class MultiBackend extends AbstractMultiDriver
     public function __construct(
         \VuFind\Config\ConfigManagerInterface $configManager,
         protected \VuFind\Auth\ILSAuthenticator $ilsAuth,
-        #[Autowire(container: PluginManager::class)]
         PluginManager $driverManager
     ) {
         parent::__construct($configManager, $driverManager);
