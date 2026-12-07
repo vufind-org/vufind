@@ -50,27 +50,23 @@ class TurnstileTest extends \PHPUnit\Framework\TestCase
     /**
      * Data provider for testIsChallengeAllowed.
      *
-     * @return array
+     * @return \Iterator<(int | string), mixed>
      */
-    public static function isChallengeAllowedProvider(): array
+    public static function isChallengeAllowedProvider(): \Iterator
     {
-        return [
-            // Configured to skip the challenge in the default config
-            'AJAX' => ['AJAX', false],
-            'SearchApi' => ['SearchApi', false],
-            'Cover' => ['Cover', false],
-
-            // Controllers are dispatched case-insensitively, so skipping must be too
-            'ajax (lower case)' => ['ajax', false],
-            'Ajax (mixed case)' => ['Ajax', false],
-            'searchapi (lower case)' => ['searchapi', false],
-            'cover (lower case)' => ['cover', false],
-
-            // Other example routes
-            'Search' => ['Search', true],
-            'search (lower case)' => ['search', true],
-            'Record' => ['Record', true],
-        ];
+        // Configured to skip the challenge in the default config
+        yield 'AJAX' => ['AJAX', false];
+        yield 'SearchApi' => ['SearchApi', false];
+        yield 'Cover' => ['Cover', false];
+        // Controllers are dispatched case-insensitively, so skipping must be too
+        yield 'ajax (lower case)' => ['ajax', false];
+        yield 'Ajax (mixed case)' => ['Ajax', false];
+        yield 'searchapi (lower case)' => ['searchapi', false];
+        yield 'cover (lower case)' => ['cover', false];
+        // Other example routes
+        yield 'Search' => ['Search', true];
+        yield 'search (lower case)' => ['search', true];
+        yield 'Record' => ['Record', true];
     }
 
     /**

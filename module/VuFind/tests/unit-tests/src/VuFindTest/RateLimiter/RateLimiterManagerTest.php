@@ -86,22 +86,20 @@ class RateLimiterManagerTest extends \PHPUnit\Framework\TestCase
     /**
      * Data provider for testGetPolicyIdForEventIgnoresControllerAndActionCase.
      *
-     * @return array
+     * @return \Iterator<(int | string), mixed>
      */
-    public static function controllerActionCaseProvider(): array
+    public static function controllerActionCaseProvider(): \Iterator
     {
-        return [
-            'exact case' => ['Search', 'Results', 'search'],
-            'lower case' => ['search', 'results', 'search'],
-            'upper case' => ['SEARCH', 'RESULTS', 'search'],
-            'mixed case' => ['sEaRcH', 'ReSuLtS', 'search'],
-            'hyphen in action' => ['Search', 'Re-Sults', 'search'],
-            'underscore in action' => ['search', 're_sults', 'search'],
-            'separators in AJAX action' => ['ajax', 'j-s_on', 'search', ['method' => 'getSearchResults']],
-            'lower case AJAX' => ['ajax', 'json', 'search', ['method' => 'getSearchResults']],
-            'different action' => ['search', 'home', 'general'],
-            'different method' => ['ajax', 'json', 'general', ['method' => 'getItemStatuses']],
-        ];
+        yield 'exact case' => ['Search', 'Results', 'search'];
+        yield 'lower case' => ['search', 'results', 'search'];
+        yield 'upper case' => ['SEARCH', 'RESULTS', 'search'];
+        yield 'mixed case' => ['sEaRcH', 'ReSuLtS', 'search'];
+        yield 'hyphen in action' => ['Search', 'Re-Sults', 'search'];
+        yield 'underscore in action' => ['search', 're_sults', 'search'];
+        yield 'separators in AJAX action' => ['ajax', 'j-s_on', 'search', ['method' => 'getSearchResults']];
+        yield 'lower case AJAX' => ['ajax', 'json', 'search', ['method' => 'getSearchResults']];
+        yield 'different action' => ['search', 'home', 'general'];
+        yield 'different method' => ['ajax', 'json', 'general', ['method' => 'getItemStatuses']];
     }
 
     /**
@@ -138,20 +136,18 @@ class RateLimiterManagerTest extends \PHPUnit\Framework\TestCase
             ]
         );
         $event = $this->getEvent(compact('controller', 'action'), $query);
-        $this->assertEquals($expected, $manager->getPolicyIdForEvent($event));
+        $this->assertSame($expected, $manager->getPolicyIdForEvent($event));
     }
 
     /**
      * Data provider for testGetPolicyIdForEventExemptsTurnstileIgnoringCase.
      *
-     * @return array
+     * @return \Iterator<(int | string), mixed>
      */
-    public static function turnstileCaseProvider(): array
+    public static function turnstileCaseProvider(): \Iterator
     {
-        return [
-            'exact case' => ['Turnstile'],
-            'lower case' => ['turnstile'],
-        ];
+        yield 'exact case' => ['Turnstile'];
+        yield 'lower case' => ['turnstile'];
     }
 
     /**
