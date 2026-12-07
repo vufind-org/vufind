@@ -51,12 +51,12 @@ class ExpireSessionsCommand extends AbstractExpireCommand
     /**
      * Constructor.
      *
-     * @param DeleteExpiredInterface $service Service on which to expire rows
-     * @param ?string                $name    The name of the command
+     * @param SessionServiceInterface&DeleteExpiredInterface $service Service on which to expire rows
+     * @param ?string                                        $name    The name of the command
      */
     public function __construct(
         #[Autowire(container: \VuFind\Db\Service\PluginManager::class, service: SessionServiceInterface::class)]
-        DeleteExpiredInterface $service,
+        SessionServiceInterface $service,
         ?string $name = null
     ) {
         parent::__construct($service, $name);

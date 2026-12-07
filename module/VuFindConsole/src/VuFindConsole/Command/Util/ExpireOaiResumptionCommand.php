@@ -56,15 +56,14 @@ class ExpireOaiResumptionCommand extends AbstractExpireCommand
     /**
      * Constructor.
      *
-     * @param DeleteExpiredInterface $service Service on which to expire rows
-     * @param ?string                $name    The name of the command
+     * @param OaiResumptionServiceInterface&DeleteExpiredInterface $service Service on which to expire rows
+     * @param ?string                                              $name    The name of the command
      */
     public function __construct(
         #[Autowire(
-            container: \VuFind\Db\Service\PluginManager::class,
-            service: OaiResumptionServiceInterface::class
+            container: \VuFind\Db\Service\PluginManager::class
         )]
-        DeleteExpiredInterface $service,
+        OaiResumptionServiceInterface $service,
         ?string $name = null
     ) {
         parent::__construct($service, $name);

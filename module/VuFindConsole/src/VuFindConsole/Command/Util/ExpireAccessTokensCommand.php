@@ -54,12 +54,12 @@ class ExpireAccessTokensCommand extends AbstractExpireCommand
     /**
      * Constructor.
      *
-     * @param DeleteExpiredInterface $service Service on which to expire rows
-     * @param ?string                $name    The name of the command
+     * @param AccessTokenServiceInterface&DeleteExpiredInterface $service Service on which to expire rows
+     * @param ?string                                            $name    The name of the command
      */
     public function __construct(
-        #[Autowire(container: \VuFind\Db\Service\PluginManager::class, service: AccessTokenServiceInterface::class)]
-        DeleteExpiredInterface $service,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
+        AccessTokenServiceInterface $service,
         ?string $name = null
     ) {
         parent::__construct($service, $name);

@@ -78,7 +78,7 @@ class CreateHierarchyTreesCommand extends Command
      * must be set in configure()
      */
     #[Autowire]
-    public function __construct(Loader $loader, PluginManager $results, $name = null)
+    public function __construct(Loader $loader, PluginManager $results, ?string $name = null)
     {
         $this->recordLoader = $loader;
         $this->resultsManager = $results;

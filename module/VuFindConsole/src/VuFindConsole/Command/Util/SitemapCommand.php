@@ -67,7 +67,7 @@ class SitemapCommand extends Command
      * must be set in configure()
      */
     #[Autowire]
-    public function __construct(Generator $generator, $name = null)
+    public function __construct(Generator $generator, ?string $name = null)
     {
         $this->generator = $generator;
         parent::__construct($name);
