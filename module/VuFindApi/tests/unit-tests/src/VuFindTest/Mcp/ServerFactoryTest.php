@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Unit tests for the MCP server provider.
+ * Unit tests for the MCP server factory.
  *
  * PHP version 8
  *
@@ -38,22 +38,22 @@ use Mcp\Server\Transport\StreamableHttpTransport;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
-use Psr\Log\NullLogger;
 use VuFind\Cache\Manager as CacheManager;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Config\Version;
 use VuFind\Exception\ConfigException;
 use VuFind\Http\RouteHelper;
 use VuFind\Http\ServerUrlHelper;
+use VuFind\Log\Logger;
 use VuFind\Record\Loader;
 use VuFind\Search\SearchRunner;
 use VuFindApi\Formatter\RecordFormatter;
 use VuFindApi\Mcp\Capabilities\SearchSolr;
-use VuFindApi\Mcp\ServerProvider;
+use VuFindApi\Mcp\ServerFactory;
 use VuFindTest\Feature\ReflectionTrait;
 
 /**
- * Unit tests for the MCP server provider.
+ * Unit tests for the MCP server factory.
  *
  * @category VuFind
  * @package  Tests
@@ -61,40 +61,97 @@ use VuFindTest\Feature\ReflectionTrait;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
  */
-class ServerProviderTest extends TestCase
+class ServerFactoryTest extends TestCase
 {
     use ReflectionTrait;
 
     /**
-     * Data provider for testGetServerReturnsNullWhenDisabled().
+     * Temporary cache directory created by a test, if any (removed in tearDown()).
      *
-     * @return Generator
+     * @var ?string
      */
-    public static function getDisabledConfigData(): Generator
-    {
-        yield 'no General section at all' => [[]];
-        yield 'enabled explicitly false' => [['General' => ['enabled' => false]]];
-    }
+    protected ?string $tempCacheDir = null;
 
     /**
-     * Test that the real constructor never touches the MCP SDK (and, in particular, never tries to
-     * create the session directory) when the server is disabled -- the default configuration.
-     *
-     * @param array $mcpConfig MCP configuration
+     * Remove the (empty) session directory tree testInvokeBuildsServer() creates.
      *
      * @return void
      */
-    #[DataProvider('getDisabledConfigData')]
-    public function testGetServerReturnsNullWhenDisabled(array $mcpConfig): void
+    protected function tearDown(): void
     {
-        $provider = new ServerProvider(
-            $mcpConfig,
-            [],
-            $this->createMock(ContainerInterface::class),
-            new NullLogger(),
-            $this->createMock(CacheManager::class),
+        if ($this->tempCacheDir) {
+            foreach (['/mcp/session', '/mcp', ''] as $subdir) {
+                if (is_dir($this->tempCacheDir . $subdir)) {
+                    rmdir($this->tempCacheDir . $subdir);
+                }
+            }
+        }
+    }
+
+    /**
+     * Test that __invoke() wires its dependencies together into a server, with its session store
+     * under the cache directory. What gets registered on the server is covered by the tests of the
+     * individual protected methods below.
+     *
+     * @return void
+     */
+    public function testInvokeBuildsServer(): void
+    {
+        $this->tempCacheDir = sys_get_temp_dir() . '/vufind_mcp_test_' . uniqid();
+        $configManager = $this->createMock(ConfigManagerInterface::class);
+        $configManager->method('getConfigArray')->willReturnMap([
+            ['ModelContextProtocol', false, true, ['General' => ['enabled' => true]]],
+            ['config', false, true, ['Site' => ['title' => 'My Library']]],
+        ]);
+        $cacheManager = $this->createConfiguredMock(
+            CacheManager::class,
+            ['getCacheDir' => $this->tempCacheDir . '/']
         );
-        $this->assertNotInstanceOf(\Mcp\Server\Server::class, $provider->getServer());
+        $services = [
+            ConfigManagerInterface::class => $configManager,
+            Logger::class => $this->createMock(Logger::class),
+            CacheManager::class => $cacheManager,
+        ];
+        $container = $this->createMock(ContainerInterface::class);
+        $container->method('get')->willReturnCallback(fn (string $id) => $services[$id]);
+
+        $server = (new ServerFactory())($container, Server::class);
+
+        $this->assertInstanceOf(Server::class, $server);
+        $this->assertDirectoryExists($this->tempCacheDir . '/mcp/session');
+    }
+
+    /**
+     * Data provider for testInvokeRejectsUnexpectedArguments().
+     *
+     * @return Generator
+     */
+    public static function getUnexpectedInvokeArgumentsData(): Generator
+    {
+        yield 'wrong requested name' => ['Some\Other\Service', null, 'Unexpected $requestedName'];
+        yield 'options passed' => [Server::class, ['foo' => 'bar'], 'Unexpected options'];
+    }
+
+    /**
+     * Test that __invoke() refuses to build anything for an unexpected service name or options.
+     *
+     * @param string $requestedName   Requested service name
+     * @param ?array $options         Factory options
+     * @param string $expectedMessage Start of the expected exception message
+     *
+     * @return void
+     */
+    #[DataProvider('getUnexpectedInvokeArgumentsData')]
+    public function testInvokeRejectsUnexpectedArguments(
+        string $requestedName,
+        ?array $options,
+        string $expectedMessage
+    ): void {
+        $container = $this->createMock(ContainerInterface::class);
+        $container->expects($this->never())->method('get');
+
+        $this->expectExceptionMessage($expectedMessage);
+        (new ServerFactory())($container, $requestedName, $options);
     }
 
     /**
@@ -124,8 +181,8 @@ class ServerProviderTest extends TestCase
         $serviceManager->method('has')->willReturn(true);
         $serviceManager->method('get')->willReturnCallback(fn (string $id) => $services[$id]);
 
-        $provider = $this->getProviderWithoutConstructor([], []);
-        $container = $this->callMethod($provider, 'buildContainer', [$serviceManager]);
+        $factory = new ServerFactory();
+        $container = $this->callMethod($factory, 'buildContainer', [$serviceManager, []]);
 
         $this->assertInstanceOf(SearchSolr::class, $container->get(SearchSolr::class));
     }
@@ -143,8 +200,9 @@ class ServerProviderTest extends TestCase
         $serviceManager = $this->createMock(ContainerInterface::class);
         $serviceManager->method('has')->willReturn(true);
 
-        $provider = $this->getProviderWithoutConstructor(['AllowedServices' => ['Extra\Service']], []);
-        $container = $this->callMethod($provider, 'buildContainer', [$serviceManager]);
+        $factory = new ServerFactory();
+        $mcpConfig = ['AllowedServices' => ['Extra\Service']];
+        $container = $this->callMethod($factory, 'buildContainer', [$serviceManager, $mcpConfig]);
 
         $this->assertTrue($container->has('Extra\Service'));
         $this->assertTrue($container->has(SearchRunner::class));
@@ -163,11 +221,9 @@ class ServerProviderTest extends TestCase
         $serviceManager = $this->createMock(ContainerInterface::class);
         $serviceManager->method('has')->willReturn(true);
 
-        $provider = $this->getProviderWithoutConstructor(
-            ['CapabilityNamespaces' => ['VuFindTest\Mcp\\']],
-            []
-        );
-        $container = $this->callMethod($provider, 'buildContainer', [$serviceManager]);
+        $factory = new ServerFactory();
+        $mcpConfig = ['CapabilityNamespaces' => ['VuFindTest\Mcp\\']];
+        $container = $this->callMethod($factory, 'buildContainer', [$serviceManager, $mcpConfig]);
 
         // self::class stands in for a real capability class from a site's own package: any real
         // class under the configured namespace works, and this test needs no fixture for one.
@@ -199,7 +255,7 @@ class ServerProviderTest extends TestCase
      * the description when none is configured.
      *
      * @param array $general      ModelContextProtocol.yaml's General section
-     * @param array $siteConfig   config.ini's Site section
+     * @param array $siteConfig   config.ini settings
      * @param array $expectedInfo Expected serverInfo returned by a real initialize call, apart from
      * the version (always the build version)
      *
@@ -211,9 +267,9 @@ class ServerProviderTest extends TestCase
         array $siteConfig,
         array $expectedInfo
     ): void {
-        $provider = $this->getProviderWithoutConstructor(['General' => $general], $siteConfig);
+        $factory = new ServerFactory();
         $builder = Server::builder();
-        $this->callMethod($provider, 'setServerInfo', [$builder]);
+        $this->callMethod($factory, 'setServerInfo', [$builder, ['General' => $general], $siteConfig]);
         $server = $builder->build();
 
         [$result] = $this->sendMcpRequest($server, $this->getInitializeRequest(), null);
@@ -244,11 +300,11 @@ class ServerProviderTest extends TestCase
                 ],
             ],
         ];
-        $provider = $this->getProviderWithoutConstructor($mcpConfig, []);
+        $factory = new ServerFactory();
         $builder = Server::builder()
             ->setServerInfo(name: 'Test', version: '1.0')
             ->setSession(new InMemorySessionStore());
-        $this->callMethod($provider, 'addResourceTemplates', [$builder]);
+        $this->callMethod($factory, 'addResourceTemplates', [$builder, $mcpConfig]);
         $server = $builder->build();
 
         $sessionId = $this->initializeSession($server);
@@ -300,13 +356,11 @@ class ServerProviderTest extends TestCase
             'uriTemplate' => 'catalog://record/{recordId}',
         ];
         unset($resourceTemplate[$missingKey]);
-        $provider = $this->getProviderWithoutConstructor(
-            ['ResourceTemplates' => ['getRecord' => $resourceTemplate]],
-            []
-        );
+        $factory = new ServerFactory();
+        $mcpConfig = ['ResourceTemplates' => ['getRecord' => $resourceTemplate]];
 
         $this->expectException(ConfigException::class);
-        $this->callMethod($provider, 'addResourceTemplates', [Server::builder()]);
+        $this->callMethod($factory, 'addResourceTemplates', [Server::builder(), $mcpConfig]);
     }
 
     /**
@@ -334,11 +388,11 @@ class ServerProviderTest extends TestCase
                 ],
             ],
         ];
-        $provider = $this->getProviderWithoutConstructor($mcpConfig, []);
+        $factory = new ServerFactory();
         $builder = Server::builder()
             ->setServerInfo(name: 'Test', version: '1.0')
             ->setSession(new InMemorySessionStore());
-        $this->callMethod($provider, 'addTools', [$builder]);
+        $this->callMethod($factory, 'addTools', [$builder, $mcpConfig]);
         $server = $builder->build();
 
         $sessionId = $this->initializeSession($server);
@@ -388,10 +442,11 @@ class ServerProviderTest extends TestCase
             'function' => 'searchRecords',
         ];
         unset($tool[$missingKey]);
-        $provider = $this->getProviderWithoutConstructor(['Tools' => ['searchRecordsAnyType' => $tool]], []);
+        $factory = new ServerFactory();
+        $mcpConfig = ['Tools' => ['searchRecordsAnyType' => $tool]];
 
         $this->expectException(ConfigException::class);
-        $this->callMethod($provider, 'addTools', [Server::builder()]);
+        $this->callMethod($factory, 'addTools', [Server::builder(), $mcpConfig]);
     }
 
     /**
@@ -417,13 +472,13 @@ class ServerProviderTest extends TestCase
     #[DataProvider('getMissingSettingData')]
     public function testGetRequiredSettingThrowsForMissingValue(array $entry): void
     {
-        $provider = $this->getProviderWithoutConstructor([], []);
+        $factory = new ServerFactory();
 
         $this->expectException(ConfigException::class);
         $this->expectExceptionMessage(
             "ModelContextProtocol.yaml: 'someTool' is missing required setting 'function'."
         );
-        $this->callMethod($provider, 'getRequiredSetting', [$entry, 'function', 'someTool']);
+        $this->callMethod($factory, 'getRequiredSetting', [$entry, 'function', 'someTool']);
     }
 
     /**
@@ -433,10 +488,10 @@ class ServerProviderTest extends TestCase
      */
     public function testGetRequiredSettingReturnsValueWhenPresent(): void
     {
-        $provider = $this->getProviderWithoutConstructor([], []);
+        $factory = new ServerFactory();
         $this->assertSame(
             'bar',
-            $this->callMethod($provider, 'getRequiredSetting', [['foo' => 'bar'], 'foo', 'someTool'])
+            $this->callMethod($factory, 'getRequiredSetting', [['foo' => 'bar'], 'foo', 'someTool'])
         );
     }
 
@@ -448,11 +503,11 @@ class ServerProviderTest extends TestCase
      */
     public function testAddAutoDiscoveryRegistersNoToolsWhenNotConfigured(): void
     {
-        $provider = $this->getProviderWithoutConstructor([], []);
+        $factory = new ServerFactory();
         $builder = Server::builder()
             ->setServerInfo(name: 'Test', version: '1.0')
             ->setSession(new InMemorySessionStore());
-        $this->callMethod($provider, 'addAutoDiscovery', [$builder]);
+        $this->callMethod($factory, 'addAutoDiscovery', [$builder, []]);
         $server = $builder->build();
 
         $sessionId = $this->initializeSession($server);
@@ -477,11 +532,11 @@ class ServerProviderTest extends TestCase
                 'scanDirs' => ['Capabilities/AutoDiscovery'],
             ],
         ];
-        $provider = $this->getProviderWithoutConstructor($mcpConfig, []);
+        $factory = new ServerFactory();
         $builder = Server::builder()
             ->setServerInfo(name: 'Test', version: '1.0')
             ->setSession(new InMemorySessionStore());
-        $this->callMethod($provider, 'addAutoDiscovery', [$builder]);
+        $this->callMethod($factory, 'addAutoDiscovery', [$builder, $mcpConfig]);
         $server = $builder->build();
 
         $sessionId = $this->initializeSession($server);
@@ -492,24 +547,6 @@ class ServerProviderTest extends TestCase
         );
         $toolNames = array_column($result['result']['tools'] ?? [], 'name');
         $this->assertContains('add', $toolNames);
-    }
-
-    /**
-     * Build a ServerProvider without running its constructor (which would otherwise try to create a
-     * FileSessionStore under the cache directory -- a real, shared directory this test should not depend
-     * on being writable). Used by every test that exercises an individual protected method directly.
-     *
-     * @param array $mcpConfig  MCP configuration (ModelContextProtocol.yaml)
-     * @param array $siteConfig config.ini's Site section
-     *
-     * @return ServerProvider
-     */
-    protected function getProviderWithoutConstructor(array $mcpConfig, array $siteConfig): ServerProvider
-    {
-        $provider = $this->getInstanceWithoutConstructor(ServerProvider::class);
-        $this->setProperty($provider, 'mcpConfig', $mcpConfig);
-        $this->setProperty($provider, 'topConfig', ['Site' => $siteConfig['Site'] ?? []]);
-        return $provider;
     }
 
     /**

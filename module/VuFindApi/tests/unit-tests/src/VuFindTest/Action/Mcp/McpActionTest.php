@@ -29,14 +29,15 @@
 
 namespace VuFindTest\Action\Mcp;
 
+use Generator;
 use Laminas\Diactoros\Response;
 use Laminas\Diactoros\ServerRequest;
 use Laminas\Diactoros\Stream;
 use Mcp\Server\Exception\ServiceNotFoundException;
 use Mcp\Server\Server;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use VuFindApi\Action\Mcp\McpAction;
-use VuFindApi\Mcp\ServerProvider;
 use VuFindTest\Feature\ReflectionTrait;
 
 use function strlen;
@@ -55,17 +56,20 @@ class McpActionTest extends TestCase
     use ReflectionTrait;
 
     /**
-     * Build an action wired to a stubbed ServerProvider.
+     * Build an action wired to the given configuration and a server-building closure.
      *
-     * @param ?Server $server Server for the provider to return (null simulates a disabled MCP server)
+     * @param array   $mcpConfig MCP configuration (ModelContextProtocol.yaml)
+     * @param ?Server $server    Server for the closure to return, or null for a closure that fails the
+     * test if it is ever called
      *
      * @return McpAction
      */
-    protected function getAction(?Server $server): McpAction
+    protected function getAction(array $mcpConfig, ?Server $server = null): McpAction
     {
-        $serverProvider = $this->createMock(ServerProvider::class);
-        $serverProvider->method('getServer')->willReturn($server);
-        return new McpAction($serverProvider);
+        $serverFactory = $server
+            ? fn () => $server
+            : fn () => $this->fail('The MCP server should not have been built.');
+        return new McpAction($mcpConfig, $serverFactory);
     }
 
     /**
@@ -76,7 +80,7 @@ class McpActionTest extends TestCase
      */
     public function testConstructorSetsAccessControlProperties(): void
     {
-        $action = $this->getAction(null);
+        $action = $this->getAction([]);
 
         $this->assertSame('access.mcp', $this->getProperty($action, 'accessPermission'));
 
@@ -86,14 +90,29 @@ class McpActionTest extends TestCase
     }
 
     /**
-     * Test that action() refuses to run when the MCP server is disabled (ServerProvider::getServer()
-     * returns null).
+     * Data provider for testActionThrowsWithoutBuildingServerWhenNotEnabled().
+     *
+     * @return Generator
+     */
+    public static function getDisabledConfigData(): Generator
+    {
+        yield 'no General section at all' => [[]];
+        yield 'enabled explicitly false' => [['General' => ['enabled' => false]]];
+    }
+
+    /**
+     * Test that action() refuses to run when the MCP server is disabled -- the default
+     * configuration -- and never builds the server (which would otherwise touch the MCP SDK and try
+     * to create the session directory).
+     *
+     * @param array $mcpConfig MCP configuration
      *
      * @return void
      */
-    public function testActionThrowsWhenServerIsNotEnabled(): void
+    #[DataProvider('getDisabledConfigData')]
+    public function testActionThrowsWithoutBuildingServerWhenNotEnabled(array $mcpConfig): void
     {
-        $action = $this->getAction(null);
+        $action = $this->getAction($mcpConfig);
 
         $this->expectException(ServiceNotFoundException::class);
         $action->action(new ServerRequest(), new Response());
@@ -110,7 +129,7 @@ class McpActionTest extends TestCase
     public function testActionRewindsConsumedRequestBodyAndReturnsServerResult(): void
     {
         $server = Server::builder()->setServerInfo(name: 'Test Server', version: '1.2.3')->build();
-        $action = $this->getAction($server);
+        $action = $this->getAction(['General' => ['enabled' => true]], $server);
 
         $payload = json_encode([
             'jsonrpc' => '2.0',

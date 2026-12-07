@@ -5,6 +5,7 @@ namespace VuFindApi\Module\Configuration;
 $config = [
     'service_manager' => [
         'factories' => [
+            'Mcp\Server\Server' => 'VuFindApi\Mcp\ServerFactory',
             'VuFindApi\Formatter\FacetFormatter' => 'Laminas\ServiceManager\Factory\InvokableFactory',
             'VuFindApi\Formatter\RecordFormatter' => 'VuFindApi\Formatter\RecordFormatterFactory',
         ],

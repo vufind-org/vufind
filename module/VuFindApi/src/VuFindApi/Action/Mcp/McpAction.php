@@ -29,6 +29,7 @@
 
 namespace VuFindApi\Action\Mcp;
 
+use Closure;
 use Mcp\Server\Exception\ServiceNotFoundException;
 use Mcp\Server\Server;
 use Mcp\Server\Transport\StreamableHttpTransport;
@@ -36,7 +37,6 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Action\AbstractAction;
 use VuFind\ServiceManager\Factory\Autowire;
-use VuFindApi\Mcp\ServerProvider;
 
 /**
  * Action for Model Context Protocol (MCP).
@@ -50,27 +50,23 @@ use VuFindApi\Mcp\ServerProvider;
 class McpAction extends AbstractAction
 {
     /**
-     * MCP server object (null if disabled).
-     *
-     * @var ?Server
-     */
-    protected ?Server $server;
-
-    /**
      * Constructor.
      *
-     * @param ServerProvider $serverProvider MCP server provider
+     * @param array   $mcpConfig     MCP server configuration
+     * @param Closure $serverFactory Delayed constructor for MCP server
      */
     #[Autowire]
     public function __construct(
-        ServerProvider $serverProvider
+        #[Autowire(config: 'ModelContextProtocol')]
+        protected array $mcpConfig,
+        #[Autowire(service: Server::class, lazyLoad: true)]
+        protected Closure $serverFactory,
     ) {
         parent::__construct();
         $this->accessPermission = 'access.mcp';
         // permissionBehavior.ini's default of 'promptLogin' would redirect an MCP client to an HTML login
         // form; MCP clients need an HTTP-level denial instead.
         $this->accessDeniedBehavior = 'exception';
-        $this->server = $serverProvider->getServer();
     }
 
     /**
@@ -85,15 +81,16 @@ class McpAction extends AbstractAction
         ServerRequestInterface $request,
         ResponseInterface $response,
     ): ResponseInterface {
-        if (!$this->server) {
+        if (!($this->mcpConfig['General']['enabled'] ?? false)) {
             throw new ServiceNotFoundException('This MCP server is not enabled.');
         }
+        $server = ($this->serverFactory)();
 
         // laminas-psr7bridge's Psr7ServerRequest::fromLaminas() writes the body into the stream without
         // rewinding it afterward, leaving the pointer at EOF; rewind so the transport can read it.
         $request->getBody()->rewind();
         $transport = new StreamableHttpTransport($request);
-        $response = $this->server->run($transport);
+        $response = $server->run($transport);
         return $response;
     }
 }
