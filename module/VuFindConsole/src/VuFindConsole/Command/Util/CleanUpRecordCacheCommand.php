@@ -60,7 +60,7 @@ class CleanUpRecordCacheCommand extends Command
      */
     public function __construct(
         #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
-        protected RecordServiceInterface $recordService, 
+        protected RecordServiceInterface $recordService,
         ?string $name = null
     ) {
         parent::__construct($name);

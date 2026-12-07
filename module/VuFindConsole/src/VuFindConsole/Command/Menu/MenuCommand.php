@@ -36,8 +36,8 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\ChoiceQuestion;
 use Symfony\Component\Console\Question\Question;
-use VuFindConsole\Command\PluginManager;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFindConsole\Command\PluginManager;
 
 use function count;
 use function in_array;
@@ -81,8 +81,8 @@ class MenuCommand extends Command
      */
     public function __construct(
         #[Autowire(config: 'ConsoleMenu')]
-        protected array $config, 
-        protected PluginManager $commandManager, 
+        protected array $config,
+        protected PluginManager $commandManager,
         ?string $name = null
     ) {
         parent::__construct($name);
