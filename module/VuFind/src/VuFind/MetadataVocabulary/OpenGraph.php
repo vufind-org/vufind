@@ -34,6 +34,7 @@ use VuFind\ServiceManager\Factory\Autowire;
 
 use function array_key_exists;
 use function in_array;
+use function is_array;
 use function is_string;
 
 /**
@@ -47,25 +48,6 @@ use function is_string;
  */
 class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
 {
-    /**
-     * Constructor.
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param array               $config            Config
-     * @param HelperPluginManager $viewHelperManager View Helper Manager
-     * @param string              $absoluteBaseUrl   Absolute Base Url
-     */
-    public function __construct(
-        #[Autowire(config: 'config')]
-        protected array $config,
-        #[Autowire(container: HelperPluginManager::class)]
-        protected HelperPluginManager $viewHelperManager,
-        #[Autowire(container: \VuFind\Application\CurrentContext::class, service: 'AbsoluteBaseUrl')]
-        protected string $absoluteBaseUrl
-    ) {
-    }
-
     /**
      * Mapping from OpenGraph to VuFind fields.
      *
@@ -94,18 +76,33 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
      *
      * @var array
      */
-    protected array $mappedFormats = [
-        'eBook'         => 'book',
+    protected array $mappedFormats;
 
-        'Blu-ray Disc'  => 'video.other',
-        'DVD'           => 'video.other',
-        'Video'         => 'video.other',
-        'VHS'           => 'video.other',
-        'Videodisc'     => 'video.other',
-
-        'Cassette'      => 'music.album',
-        'CD'            => 'music.album',
-    ];
+    /**
+     * Constructor.
+     *
+     * Make sure plugins are properly initialized.
+     *
+     * @param array               $config            Config
+     * @param array               $openGraphConfig   OpenGraph-specific config
+     * @param HelperPluginManager $viewHelperManager View Helper Manager
+     * @param string              $absoluteBaseUrl   Absolute Base Url
+     */
+    public function __construct(
+        #[Autowire(config: 'config')]
+        protected array $config,
+        #[Autowire(config: 'OpenGraph')]
+        array $openGraphConfig,
+        #[Autowire(container: HelperPluginManager::class)]
+        protected HelperPluginManager $viewHelperManager,
+        #[Autowire(container: \VuFind\Application\CurrentContext::class, service: 'AbsoluteBaseUrl')]
+        protected string $absoluteBaseUrl
+    ) {
+        $this->mappedFormats = [];
+        foreach ($openGraphConfig['MappedFormats'] as $key => $value) {
+            $this->mappedFormats[strtolower($key)] = is_array($value) ? $value : [$value];
+        }
+    }
 
     /**
      * Generate standardized data from available RecordDriver methods.
@@ -123,11 +120,10 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
         $formats = $driver->tryMethod('getFormats');
         if (!empty($formats)) {
             $mappedFormats = [];
-            $mappedFormatsLower = array_change_key_case($this->mappedFormats);
             foreach ($formats as $format) {
                 $formatLower = strtolower($format);
-                if (array_key_exists($mappedFormatsLower, $formatLower)) {
-                    $formatLower = $mappedFormatsLower[$formatLower];
+                if (array_key_exists($this->mappedFormats, $formatLower)) {
+                    $formatLower = $this->mappedFormats[$formatLower];
                 }
                 if (in_array($formatLower, $this->allowedFormats)) {
                     $mappedFormats[] = $formatLower;
