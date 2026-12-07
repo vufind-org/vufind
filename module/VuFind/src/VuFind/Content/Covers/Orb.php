@@ -89,6 +89,7 @@ class Orb extends \VuFind\Content\AbstractCover implements \VuFind\Http\CachingD
      *
      * @return string|bool
      */
+    #[\Override]
     public function getUrl($key, $size, $ids)
     {
         if (!isset($ids['isbn'])) {
