@@ -176,7 +176,7 @@ class Params
     /**
      * Fields that the stats are acquired from.
      *
-     * @var array
+     * @var string[]
      */
     protected array $statsFields = [];
 
