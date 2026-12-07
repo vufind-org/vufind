@@ -110,6 +110,7 @@ class Receipt implements TranslatorAwareInterface
         protected CurrencyFormatter $currencyFormatter,
         protected Mailer $mailer,
         protected TemplateRendererInterface $templateRenderer,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected PaymentFeeServiceInterface $paymentFeeService,
         #[Autowire(container: \VuFind\Cache\Manager::class, name: 'object')]
         protected string $cacheDir
