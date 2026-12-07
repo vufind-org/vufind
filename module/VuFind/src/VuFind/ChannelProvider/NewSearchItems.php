@@ -34,6 +34,7 @@ use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Params;
 use VuFind\Search\Base\Results;
 use VuFind\Search\NewItemsHelper;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\SearchCommand;
 
 use function count;
@@ -74,6 +75,7 @@ class NewSearchItems extends AbstractChannelProvider implements TranslatorAwareI
      * @param NewItemsHelper                      $newItems      New items helper
      * @param array                               $options       Settings (optional)
      */
+    #[Autowire]
     public function __construct(
         protected \VuFindSearch\Service $searchService,
         protected \VuFind\Search\Params\PluginManager $paramManager,
