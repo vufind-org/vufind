@@ -167,7 +167,6 @@ class CheckoutAction extends AbstractRecordAction
                 return $this->redirectToRecord();
             }
         } else {
-            // TODO Actually do something with the source identifier
             $gatheredDetails = ['id' => $id, 'source' => $driver->getSourceIdentifier()];
         }
 
