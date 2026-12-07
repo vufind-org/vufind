@@ -32,6 +32,7 @@
 namespace VuFind\Search\Combined;
 
 use VuFind\Config\ConfigManagerInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Combined search model.
@@ -51,6 +52,7 @@ class Options extends \VuFind\Search\Base\Options
      * @param ConfigManagerInterface               $configManager  Config loader
      * @param \VuFind\Search\Options\PluginManager $optionsManager Options plugin manager
      */
+    #[Autowire]
     public function __construct(
         ConfigManagerInterface $configManager,
         protected \VuFind\Search\Options\PluginManager $optionsManager

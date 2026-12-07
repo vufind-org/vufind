@@ -33,6 +33,7 @@ use DateTime;
 use VuFind\Db\Entity\ApiKeyEntityInterface;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\ApiKeyServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 use function strlen;
@@ -69,7 +70,9 @@ class DeveloperSettingsService
      * @param array                  $apiKeySettings Section API_Keys from main configuration.
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ApiKeyServiceInterface $apiKeyService,
+        #[Autowire(config: 'config', path: 'API_Keys', default: [])]
         protected array $apiKeySettings
     ) {
         $this->keyLimitPerUser = $apiKeySettings['key_limit'] ?? 5;

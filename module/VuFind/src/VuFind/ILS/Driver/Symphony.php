@@ -37,6 +37,7 @@ use SoapHeader;
 use VuFind\Cache\Manager as CacheManager;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\Record\Loader;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 use function in_array;
@@ -71,29 +72,16 @@ class Symphony extends AbstractBase implements LoggerAwareInterface
     protected $policies;
 
     /**
-     * Cache manager.
-     *
-     * @var CacheManager
-     */
-    protected $cacheManager;
-
-    /**
-     * Record loader.
-     *
-     * @var Loader
-     */
-    protected $recordLoader;
-
-    /**
      * Constructor.
      *
-     * @param Loader        $loader       Record loader
+     * @param Loader        $recordLoader Record loader
      * @param ?CacheManager $cacheManager Cache manager (optional)
      */
-    public function __construct(Loader $loader, ?CacheManager $cacheManager = null)
-    {
-        $this->recordLoader = $loader;
-        $this->cacheManager = $cacheManager;
+    #[Autowire]
+    public function __construct(
+        protected Loader $recordLoader,
+        protected ?CacheManager $cacheManager = null
+    ) {
     }
 
     /**
