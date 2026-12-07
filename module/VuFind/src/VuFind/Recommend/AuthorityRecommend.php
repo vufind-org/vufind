@@ -153,6 +153,7 @@ class AuthorityRecommend implements RecommendInterface
      *
      * @return void
      */
+    #[\Override]
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         // Save user search query:

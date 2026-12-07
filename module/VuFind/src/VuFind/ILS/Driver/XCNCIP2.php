@@ -1025,6 +1025,7 @@ class XCNCIP2 extends AbstractBase implements
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $ids = null;
@@ -1053,6 +1054,7 @@ class XCNCIP2 extends AbstractBase implements
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         // NCIP is not able to send acquisition data

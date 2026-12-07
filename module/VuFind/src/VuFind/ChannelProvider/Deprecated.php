@@ -55,6 +55,7 @@ class Deprecated extends AbstractChannelProvider
      *
      * @return array
      */
+    #[\Override]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -72,6 +73,7 @@ class Deprecated extends AbstractChannelProvider
      *
      * @return array
      */
+    #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         return [];

@@ -377,6 +377,7 @@ class Database extends AbstractBase
      *
      * @return bool
      */
+    #[\Override]
     public function supportsPasswordRecovery(?string $target = null): bool
     {
         return true;
@@ -454,6 +455,7 @@ class Database extends AbstractBase
      *
      * @return array
      */
+    #[\Override]
     public function getPasswordPolicy(?string $target = null): array
     {
         $policy = parent::getPasswordPolicy();

@@ -64,6 +64,7 @@ class UserIp extends AbstractBase
      *
      * @return string
      */
+    #[\Override]
     protected function getBaseValue(array $condition): string
     {
         return $this->userIpReader->getUserIp();

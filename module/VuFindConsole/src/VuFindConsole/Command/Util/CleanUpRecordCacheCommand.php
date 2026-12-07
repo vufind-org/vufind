@@ -82,7 +82,7 @@ class CleanUpRecordCacheCommand extends Command
      *
      * @return int 0 for success
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $count = $this->recordService->cleanup();

@@ -98,6 +98,7 @@ class ReCaptcha extends AbstractBase
      *
      * @return bool
      */
+    #[\Override]
     public function verify(array $postParams, array $queryParams): bool
     {
         $responseField = $postParams['g-recaptcha-response'] ?? null;
