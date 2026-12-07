@@ -57,7 +57,7 @@ class HoldSettings
      * section of config.ini
      */
     public function __construct(
-        #[Autowire(config: 'config', path: 'Catalog')]
+        #[Autowire(config: 'config', path: 'Catalog', default: [])]
         protected array $config
     ) {
     }
