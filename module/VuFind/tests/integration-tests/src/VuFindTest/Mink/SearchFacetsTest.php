@@ -1608,22 +1608,22 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
                         'includeStats' => [$rangeFacet . ($statsField ? ':' . $statsField : '')],
                     ],
                     'Facet_' . $rangeFacet => $setAllowedRange ? [
-                        'slider_min_value' => '2000',
-                        'slider_max_value' => '2005',
+                        'slider_min_value' => '1950',
+                        'slider_max_value' => '2000',
                     ] : [],
                 ],
             ],
             ['facets']
         );
 
-        $page = $this->performSearch('test');
+        $page = $this->performSearch('building:weird_ids.mrc');
 
         $this->assertEquals(
-            $setAllowedRange ? '2000' : '1992',
+            $setAllowedRange ? '1950' : '1783',
             $this->findCssAndGetValue($page, '.date-from input')
         );
         $this->assertEquals(
-            $setAllowedRange ? '2005' : '2016',
+            $setAllowedRange ? '2000' : '2007',
             $this->findCssAndGetValue($page, '.date-to input')
         );
     }
