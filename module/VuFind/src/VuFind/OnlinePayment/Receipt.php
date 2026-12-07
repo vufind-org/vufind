@@ -111,7 +111,7 @@ class Receipt implements TranslatorAwareInterface
         protected Mailer $mailer,
         protected TemplateRendererInterface $templateRenderer,
         protected PaymentFeeServiceInterface $paymentFeeService,
-        #[Autowire(config: 'object')]
+        #[Autowire(container: \VuFind\Cache\Manager::class, name: 'object')]
         protected string $cacheDir
     ) {
     }
