@@ -221,7 +221,7 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      * @throws HttpDownloadException
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
-    protected function validateResponseBody(string $url, ResponseInterface $response, $body): void
+    protected function validateResponseBody(string $url, ResponseInterface $response, mixed $body): void
     {
         // default: No specific body-related validation
     }
