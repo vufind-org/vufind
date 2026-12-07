@@ -42,7 +42,7 @@ mark { background-color: $highlighter-color; }
   border: 0;
   color: $black;
 
-  .btn {
+  .btn:not(:hover, :focus) {
     color: $mid-gray;
     background-color: $white;
     border-color: $gray;

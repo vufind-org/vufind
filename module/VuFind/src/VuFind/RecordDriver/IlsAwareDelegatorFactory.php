@@ -56,7 +56,7 @@ class IlsAwareDelegatorFactory implements DelegatorFactoryInterface
      *
      * @return AbstractBase
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $name,

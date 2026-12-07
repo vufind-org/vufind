@@ -398,6 +398,7 @@ class ComposedDriver extends AbstractMultiDriver
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         return $this->combineArraysOfAssociativeArrays(

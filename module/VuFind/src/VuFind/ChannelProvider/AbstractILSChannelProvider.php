@@ -120,6 +120,7 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
      *
      * @return array
      */
+    #[\Override]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -137,6 +138,7 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
      *
      * @return array
      */
+    #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         return $this->getChannel();

@@ -113,6 +113,7 @@ class Backend extends AbstractBackend
      *
      * @return RecordCollectionInterface
      */
+    #[\Override]
     public function retrieve($id, ?ParamBag $params = null)
     {
         $response   = $this->connector->getRecord($id);

@@ -625,6 +625,7 @@ class SierraRest extends AbstractBase implements
      * id, availability (boolean), status, location, reserve, callnumber, duedate,
      * number, barcode.
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         return $this->getItemStatusesForBib($id, true, $patron);
@@ -640,6 +641,7 @@ class SierraRest extends AbstractBase implements
      *
      * @return mixed     An array with the acquisitions data on success.
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         return [];

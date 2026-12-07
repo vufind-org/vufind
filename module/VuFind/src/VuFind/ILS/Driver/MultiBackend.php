@@ -31,6 +31,7 @@
 namespace VuFind\ILS\Driver;
 
 use VuFind\Exception\ILS as ILSException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function call_user_func_array;
 use function func_get_args;
@@ -114,6 +115,7 @@ class MultiBackend extends AbstractMultiDriver
      * @param \VuFind\Auth\ILSAuthenticator         $ilsAuth       ILS authenticator
      * @param PluginManager                         $driverManager ILS driver manager
      */
+    #[Autowire]
     public function __construct(
         \VuFind\Config\ConfigManagerInterface $configManager,
         protected \VuFind\Auth\ILSAuthenticator $ilsAuth,
@@ -237,6 +239,7 @@ class MultiBackend extends AbstractMultiDriver
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $source = $this->getSource($id);
@@ -273,6 +276,7 @@ class MultiBackend extends AbstractMultiDriver
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         $source = $this->getSource($id);
