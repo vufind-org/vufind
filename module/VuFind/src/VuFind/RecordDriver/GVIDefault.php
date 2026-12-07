@@ -30,6 +30,8 @@
 
 namespace VuFind\RecordDriver;
 
+use PHPMD\Attribute\SuppressWarnings;
+use PHPMD\Rule\ExcessivePublicCount;
 use VuFindSearch\Command\SearchCommand;
 use VuFindSearch\ParamBag;
 use VuFindSearch\Query\Query;
@@ -52,9 +54,8 @@ use function trim;
  * @author   Stefan Weil <sw@weilnetz.de>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:record_drivers Wiki
- *
- * @SuppressWarnings(PHPMD.ExcessivePublicCount)
  */
+#[SuppressWarnings(ExcessivePublicCount::class)]
 class GVIDefault extends SolrMarc
 {
     use Feature\MarcBasicTrait {

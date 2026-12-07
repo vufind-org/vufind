@@ -21,7 +21,7 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
- * @package  Search_Solr
+ * @package  Search_GVI
  * @author   Stefan Weil <sw@weilnetz.de>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
@@ -33,7 +33,7 @@ namespace VuFind\Search\GVI;
  * Solr Explanation for second Solr index.
  *
  * @category VuFind
- * @package  Search_Solr
+ * @package  Search_GVI
  * @author   Stefan Weil <sw@weilnetz.de>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
