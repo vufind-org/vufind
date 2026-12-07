@@ -11,7 +11,8 @@
    * @property ?string     $value        Value (text|date|email|url|submit|textarea) element (if defined, overrides any
    * value defined in attributes)
    * @property bool        $required     Is a value required?
-   * @property bool|string $autocomplete Enable autocomplete (optionally with string defining the type)
+   * @property bool|string $autocomplete Enable autocomplete (optionally with string containing ordered list of
+   * space-separated tokens)
    * @property array       $options      Options for a checkbox, radio or select field
    * @property array       $optionGroups Option groups for a select field (if defined, overrides options)
    * @property array       $attributes   Any predefined HTML attributes (above settings will override some attributes)
@@ -33,6 +34,9 @@
     $attrs['required'] = null;
   }
   $placeholder = $this->placeholder ?? null;
+  if (is_bool($autocomplete = $this->autocomplete ?? null)) {
+    $autocomplete = $autocomplete ? 'on' : 'off';
+  }
   switch ($this->type) {
     case 'text':
     case 'date':
@@ -45,6 +49,9 @@
       if (null !== $placeholder) {
         $attrs['placeholder'] = $this->translate($placeholder);
       }
+      if (null !== $autocomplete) {
+        $attrs['autocomplete'] = $autocomplete;
+      }
       $attrs->add('class', 'form-control');
       echo "<input$attrs>";
       echo $invalidElemHtml;
@@ -53,11 +60,17 @@
       if (null !== $placeholder) {
         $attrs['placeholder'] = $placeholder;
       }
+      if (null !== $autocomplete) {
+        $attrs['autocomplete'] = $autocomplete;
+      }
       $attrs->add('class', 'form-control');
       echo "<textarea$attrs>" . $this->escapeHtml($this->value ?? '') . '</textarea>';
       echo $invalidElemHtml;
       break;
     case 'select':
+      if (null !== $autocomplete) {
+        $attrs['autocomplete'] = $autocomplete;
+      }
       $attrs->add('class', 'form-select');
       echo "<select$attrs>";
       if ($optionGroups = $this->optionGroups ?? null) {
