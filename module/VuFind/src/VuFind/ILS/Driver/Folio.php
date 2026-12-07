@@ -3047,7 +3047,7 @@ class Folio extends AbstractAPI implements
 
         $item = $this->getItemByBarcode($barcode);
         if (!$item) {
-            $this->logError('No item found for barcoee ' . $barcode);
+            $this->logError('No item found for barcode ' . $barcode);
             throw new ILSException('checkout_failure');
         }
 
