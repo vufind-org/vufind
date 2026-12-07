@@ -125,7 +125,7 @@ class ConsortialVuFind implements RecommendInterface, \Psr\Log\LoggerAwareInterf
     {
         $settings = explode(':', $settings);
         $this->requestParam = !empty($settings[0]) ? $settings[0] : $this->requestParam;
-        $limitSetting = (int)$settings[1] ?? 0;
+        $limitSetting = (int)($settings[1] ?? 0);
         $this->limit = $limitSetting > 0 ? $limitSetting : $this->limit;
         $configSectionName = $settings[2] ?? 'ReShare';
 
