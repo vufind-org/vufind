@@ -31,7 +31,6 @@
 namespace VuFind\ILS\Driver;
 
 use VuFind\Exception\ILS as ILSException;
-use VuFind\ServiceManager\Factory\Autowire;
 
 use function call_user_func_array;
 use function func_get_args;
