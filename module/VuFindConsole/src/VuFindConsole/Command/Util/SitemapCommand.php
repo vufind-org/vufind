@@ -35,6 +35,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use VuFind\Sitemap\Generator;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Console command: generate sitemaps.
@@ -65,6 +66,7 @@ class SitemapCommand extends Command
      * @param string|null $name      The name of the command; passing null means it
      * must be set in configure()
      */
+    #[Autowire]
     public function __construct(Generator $generator, $name = null)
     {
         $this->generator = $generator;

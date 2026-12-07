@@ -36,6 +36,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use VuFind\Record\Loader;
 use VuFind\Search\Results\PluginManager;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 
@@ -76,6 +77,7 @@ class CreateHierarchyTreesCommand extends Command
      * @param string|null   $name    The name of the command; passing null means it
      * must be set in configure()
      */
+    #[Autowire]
     public function __construct(Loader $loader, PluginManager $results, $name = null)
     {
         $this->recordLoader = $loader;

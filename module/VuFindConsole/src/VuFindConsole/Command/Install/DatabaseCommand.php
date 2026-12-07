@@ -36,6 +36,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use VuFind\Db\DbBuilder;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function is_callable;
 
@@ -61,8 +62,11 @@ class DatabaseCommand extends Command
      * @param string|null $name    The name of the command; passing null means it
      * must be set in configure()
      */
-    public function __construct(protected DbBuilder $builder, $name = null)
-    {
+    #[Autowire]
+    public function __construct(
+        protected DbBuilder $builder, 
+        $name = null
+    ) {
         parent::__construct($name);
     }
 
