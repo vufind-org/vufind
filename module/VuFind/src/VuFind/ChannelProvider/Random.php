@@ -33,6 +33,7 @@ use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Params;
 use VuFind\Search\Base\Results;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\RandomCommand;
 
 use function count;
@@ -65,6 +66,7 @@ class Random extends AbstractChannelProvider implements TranslatorAwareInterface
      * @param \VuFind\Search\Params\PluginManager $paramManager  Params manager
      * @param array                               $options       Settings (optional)
      */
+    #[Autowire]
     public function __construct(
         protected \VuFindSearch\Service $searchService,
         protected \VuFind\Search\Params\PluginManager $paramManager,
