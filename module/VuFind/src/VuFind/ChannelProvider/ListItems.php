@@ -98,8 +98,8 @@ class ListItems extends AbstractChannelProvider
      * @param TagsService                          $tagsService     Tags service
      * @param array                                $options         Settings (optional)
      */
-    #[Autowire]
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected UserListServiceInterface $userListService,
         protected RouteHelper $routeHelper,
         protected \VuFind\Search\Results\PluginManager $resultsManager,
