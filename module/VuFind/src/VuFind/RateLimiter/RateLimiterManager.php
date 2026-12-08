@@ -41,6 +41,7 @@ use VuFind\RateLimiter\Turnstile\Turnstile;
 
 use function in_array;
 use function is_bool;
+use function is_string;
 
 /**
  * Rate limiter manager.
@@ -152,7 +153,7 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
         $controller = $routeMatch?->getParam('controller') ?? '??';
         $action = ($routeMatch?->getParam('action') ?? '??');
         $this->eventDesc = "$controller/$action";
-        if ('AJAX' === $controller && 'JSON' === $action) {
+        if ($this->isAjaxJsonEvent($event)) {
             $req = $event->getRequest();
             $method = $req->getPost('method') ?? $req->getQuery('method');
             $this->eventDesc .= " $method";
@@ -274,7 +275,7 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
      */
     public function getPolicyIdForEvent(MvcEvent $event): ?string
     {
-        if ($event->getRouteMatch()->getParams()['controller'] == 'Turnstile') {
+        if ($this->namesMatch($event->getRouteMatch()?->getParam('controller'), 'Turnstile')) {
             return null;
         }
         $isCrawler = null;
@@ -341,11 +342,63 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
                         return false;
                     }
                 }
+            } elseif (in_array($param, ['controller', 'action'])) {
+                // Controllers and actions are resolved case-insensitively, so they must
+                // be compared that way too; otherwise e.g. /search/results would bypass
+                // a filter for Search/Results.
+                if (!$this->namesMatch($routeMatch?->getParam($param), $value)) {
+                    return false;
+                }
             } elseif ($routeMatch?->getParam($param) !== $value) {
                 return false;
             }
         }
         return true;
+    }
+
+    /**
+     * Compare a controller or action name the way Laminas resolves it.
+     *
+     * @param mixed $actual   Value from the route match
+     * @param mixed $expected Value from configuration
+     *
+     * @return bool
+     */
+    protected function namesMatch($actual, $expected): bool
+    {
+        return is_string($actual) && is_string($expected)
+            && $this->normalizeName($actual) === $this->normalizeName($expected);
+    }
+
+    /**
+     * Normalize a controller or action name for comparison.
+     *
+     * Laminas maps an action to a method by removing '.', '-' and '_' (see
+     * AbstractController::getMethodFromAction()), and PHP method names are
+     * case-insensitive, so e.g. "Results", "results" and "re-sults" all dispatch
+     * to resultsAction().
+     *
+     * @param string $name Name
+     *
+     * @return string
+     */
+    protected function normalizeName(string $name): string
+    {
+        return strtolower(str_replace(['.', '-', '_'], '', $name));
+    }
+
+    /**
+     * Check if the event is for the AJAX JSON action.
+     *
+     * @param MvcEvent $event Event
+     *
+     * @return bool
+     */
+    protected function isAjaxJsonEvent(MvcEvent $event): bool
+    {
+        $routeMatch = $event->getRouteMatch();
+        return $this->namesMatch($routeMatch?->getParam('controller'), 'AJAX')
+            && $this->namesMatch($routeMatch?->getParam('action'), 'JSON');
     }
 
     /**
@@ -377,8 +430,7 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
         } else {
             $msg = $this->translate('error_too_many_requests');
         }
-        $routeMatch = $event->getRouteMatch();
-        if ($routeMatch?->getParam('controller') === 'AJAX' && $routeMatch?->getParam('action') === 'JSON') {
+        if ($this->isAjaxJsonEvent($event)) {
             return json_encode(['error' => $msg]);
         }
         return $msg;
