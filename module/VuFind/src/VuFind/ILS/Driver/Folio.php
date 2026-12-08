@@ -1437,8 +1437,7 @@ class Folio extends AbstractAPI implements
                     continue;
                 }
                 $desc = $this->getAccessLinkText($electronicAccessItem);
-                $link = compact('url', 'desc');
-                $links[] = $link;
+                $links[] = compact('url', 'desc');
             }
         }
         return $links;
