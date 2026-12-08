@@ -103,6 +103,7 @@ class CheckConfigCommandTest extends \PHPUnit\Framework\TestCase
                 Checking settings in configuration: EPF
                 Checking settings in configuration: HierarchyDefault
                 Checking settings in configuration: HierarchyFlat
+                Checking settings in configuration: permissions
                 Checking settings in configuration: RecordTabs
                 Checking settings in configuration: reserves
                 Checking settings in configuration: Search2

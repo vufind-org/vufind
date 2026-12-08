@@ -951,5 +951,16 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
             ],
             $searches['NoResultsRecommendations']['CallNumber'] ?? null
         );
+
+        // permissions.ini
+        $this->assertSame(
+            [
+                'require' => 'ANY',
+                'role' => 'loggedin',
+                'permission' => 'primoOnCampus.MYINSTITUTION',
+                'ipRange' => ['1.2.3.1-1.2.3.254'],
+            ],
+            $results['permissions']['default.primoOnCampusRule'] ?? null
+        );
     }
 }

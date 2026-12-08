@@ -165,6 +165,12 @@ class ConfigSettingCaseChecker
                 ],
             ],
         ],
+        'Record' => [
+            'related' => [
+                'pluginManager' => \VuFind\Related\PluginManager::class,
+                'pluginManagerSection' => 'related',
+            ],
+        ],
         'Session' => [
             'type' => [
                 'pluginManager' => \VuFind\Session\PluginManager::class,
@@ -343,6 +349,29 @@ class ConfigSettingCaseChecker
                 ],
             ],
         ],
+        'Record' => [
+            'related' => [
+                'pluginManager' => \VuFind\Related\PluginManager::class,
+                'pluginManagerSection' => 'related',
+            ],
+        ],
+    ];
+
+    /**
+     * Mappings for case normalization of permission settings.
+     *
+     * Structure follows $configSettingCaseMap above.
+     *
+     * @var array
+     */
+    protected array $permissionSettingCaseMap = [
+        '*' => [
+            '*' => [
+                'pluginManager' => \VuFind\Role\PermissionProvider\PluginManager::class,
+                'pluginManagerSection' => 'role_permissionprovider',
+                'key' => true,
+            ],
+        ],
     ];
 
     /**
@@ -372,6 +401,7 @@ class ConfigSettingCaseChecker
             'EPF' => $this->contentBlockSettingCaseMap + $this->searchSettingCaseMap,
             'HierarchyDefault' => $this->hierarchySettingCaseMap,
             'HierarchyFlat' => $this->hierarchySettingCaseMap,
+            'permissions' => $this->permissionSettingCaseMap,
             'RecordTabs' => $this->recordTabsSettingCaseMap,
             'reserves' => $this->searchSettingCaseMap,
             'Search2' => $this->contentBlockSettingCaseMap + $this->searchSettingCaseMap,
@@ -442,6 +472,18 @@ class ConfigSettingCaseChecker
     }
 
     /**
+     * Update the case of permission settings.
+     *
+     * @param array $config Configuration
+     *
+     * @return array Modified configuration
+     */
+    public function normalizePermissionSettingCase(array $config): array
+    {
+        return $this->normalizeSettingCase($config, $this->permissionSettingCaseMap);
+    }
+
+    /**
      * Update the case of settings according to the provided map.
      *
      * @param array $config     Configuration
@@ -474,14 +516,16 @@ class ConfigSettingCaseChecker
                             // The current setting is out of scope; skip it.
                             continue;
                         }
-                        if (is_array($config[$sectionName][$settingName])) {
+                        if ($processKeys) {
+                            $newSettingName = $this->processValue($settingName, $valueMap, $split);
+                            if ($newSettingName !== $settingName) {
+                                $config[$sectionName][$newSettingName] = $config[$sectionName][$settingName];
+                                unset($config[$sectionName][$settingName]);
+                            }
+                        } elseif (is_array($config[$sectionName][$settingName])) {
                             $newValues = [];
                             foreach ($config[$sectionName][$settingName] as $settingKey => $settingValue) {
-                                if ($processKeys) {
-                                    $settingKey = $this->processValue($settingKey, $valueMap, $split);
-                                } else {
-                                    $settingValue = $this->processValue($settingValue, $valueMap, $split);
-                                }
+                                $settingValue = $this->processValue($settingValue, $valueMap, $split);
                                 $newValues[$settingKey] = $settingValue;
                             }
                             $config[$sectionName][$settingName] = $newValues;

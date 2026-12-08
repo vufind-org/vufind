@@ -155,10 +155,11 @@ class Upgrade implements LoggerAwareInterface
         // Load all old configurations:
         $this->loadConfigs();
 
-        // Upgrade them one by one and write the results to disk; order is
-        // important since in some cases, settings may migrate out of config.ini
-        // and into other files.
+        // Upgrade them one by one and write the results to disk; order is important since in some cases, settings may
+        // migrate out of config.ini and into other files.
         $this->applyOldSettings('searches');
+        $this->applyOldSettings('permissions');
+
         $this->upgradeConfig($newVersion);
         $this->upgradeFacetsAndCollection();
         $this->upgradeSearches();
@@ -172,10 +173,8 @@ class Upgrade implements LoggerAwareInterface
         $this->upgradeCombined();
         $this->upgradeRecordTabs();
         $this->upgradeHierarchyConfigs();
-
-        // The previous upgrade routines may have added values to permissions.ini,
-        // so we should save it last. It doesn't have its own upgrade routine.
-        $this->saveModifiedConfig('permissions', $this->permissionsModified);
+        // The previous upgrade routines may have added values to permissions.ini, so we should process it last.
+        $this->upgradePermissions();
 
         // Make sure to update any remaining configurations that were not explicitly updated above.
         foreach (array_keys($this->newConfigs) as $configName) {
@@ -1365,5 +1364,18 @@ class Upgrade implements LoggerAwareInterface
         // Save the configuration
         $this->saveModifiedConfig('HierarchyDefault');
         $this->saveModifiedConfig('HierarchyFlat');
+    }
+
+    /**
+     * Upgrade permissions.ini.
+     *
+     * @throws FileAccessException
+     * @return void
+     */
+    protected function upgradePermissions(): void
+    {
+        $this->newConfigs['permissions']
+            = $this->configSettingCaseChecker->normalizePermissionSettingCase($this->newConfigs['permissions']);
+        $this->saveModifiedConfig('permissions', $this->permissionsModified);
     }
 }
