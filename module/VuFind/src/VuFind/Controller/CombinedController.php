@@ -274,8 +274,8 @@ class CombinedController extends AbstractSearch implements \Psr\Log\LoggerAwareI
         [$type, $target] = [$parts[0], $parts[1] ?? null];
         switch ($type) {
             case 'VuFind':
-                $subParts = explode('|', $target);
-                [$fullSearchClassId, $type] = count($subParts) < 2 ? [$subParts[0], ''] : $subParts;
+                $subParts = explode('|', $target, 2);
+                [$fullSearchClassId, $type] = [$subParts[0], $subParts[1] ?? ''];
                 [$searchClassId] = explode(':', $fullSearchClassId);
                 $params = $this->getRequest()->getQuery()->toArray();
                 $params['type'] = $type;
