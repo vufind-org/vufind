@@ -75,7 +75,7 @@ class SolrFactory implements FactoryInterface
             $container->get(\VuFind\Db\Service\PluginManager::class)->get(ResourceServiceInterface::class),
             $container->get(RecordIdUpdater::class),
             $container->get(\VuFindSearch\Service::class),
-            ...$finalOptions ?? []
+            ...$finalOptions
         );
     }
 }
