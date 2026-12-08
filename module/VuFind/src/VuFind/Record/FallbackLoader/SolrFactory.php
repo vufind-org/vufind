@@ -33,6 +33,9 @@ use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use VuFind\Db\Service\ResourceServiceInterface;
+use VuFind\Record\RecordIdUpdater;
 
 /**
  * Solr record fallback loader factory.
@@ -43,7 +46,7 @@ use Psr\Container\ContainerInterface;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
  */
-class SolrFactory extends AbstractFallbackLoaderFactory
+class SolrFactory implements FactoryInterface
 {
     /**
      * Create an object.
@@ -68,6 +71,11 @@ class SolrFactory extends AbstractFallbackLoaderFactory
         $legacyIdField = $config['General']['fallback_id_field'] ?? null;
         $finalOptions = $options ?? [];
         array_unshift($finalOptions, $legacyIdField);
-        return parent::__invoke($container, $requestedName, $finalOptions);
+        return new $requestedName(
+            $container->get(\VuFind\Db\Service\PluginManager::class)->get(ResourceServiceInterface::class),
+            $container->get(RecordIdUpdater::class),
+            $container->get(\VuFindSearch\Service::class),
+            ...$finalOptions ?? []
+        );
     }
 }

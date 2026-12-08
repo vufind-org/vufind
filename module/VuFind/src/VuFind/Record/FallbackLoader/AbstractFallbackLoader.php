@@ -34,6 +34,7 @@ use VuFind\Record\RecordIdUpdater;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\RecordDriver\Feature\PreviousUniqueIdInterface;
 use VuFindSearch\Service;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Abstract base class for fallback loaders.
@@ -61,6 +62,10 @@ abstract class AbstractFallbackLoader implements FallbackLoaderInterface
      * @param Service                  $searchService   Search service
      */
     public function __construct(
+        #[Autowire(
+            service: ResourceServiceInterface::class,
+            container: \VuFind\Db\Service\PluginManager::class
+        )]
         protected ResourceServiceInterface $resourceService,
         protected RecordIdUpdater $recordIdUpdater,
         protected Service $searchService
