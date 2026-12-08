@@ -49,7 +49,7 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
      *
      * @var string
      */
-    protected $fixturePath;
+    protected string $fixturePath;
 
     /**
      * Constructor.
@@ -58,8 +58,7 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
      */
     public function setUp(): void
     {
-        $this->fixturePath
-            = realpath($this->getFixtureDir('VuFindTheme') . 'themes');
+        $this->fixturePath = realpath($this->getFixtureDir('VuFindTheme') . 'themes');
     }
 
     /**
@@ -69,7 +68,7 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
      *
      * @return ParentTemplate
      */
-    protected function getHelper($stack)
+    protected function getHelper(array $stack): ParentTemplate
     {
         // Get mock TemplateStack
         $stackMock = $this->createMock(\Laminas\View\Resolver\TemplatePathStack::class);
@@ -91,10 +90,10 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testParent()
+    public function testParent(): void
     {
         $helper = $this->getHelper(['parent', 'child']);
-        $this->assertEquals(
+        $this->assertSame(
             "{$this->fixturePath}/parent/templates/everything.phtml",
             $helper('everything.phtml')
         );
@@ -105,12 +104,12 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testRepeatCalls()
+    public function testRepeatCalls(): void
     {
         $helper = $this->getHelper(['parent', 'child']);
 
         for ($i = 0; $i < 5; $i++) {
-            $this->assertEquals(
+            $this->assertSame(
                 "{$this->fixturePath}/parent/templates/foo/bar/child.phtml",
                 $helper('foo/bar/child.phtml')
             );
@@ -122,10 +121,10 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testSkip()
+    public function testSkip(): void
     {
         $helper = $this->getHelper(['parent', 'noop', 'skip', 'child']);
-        $this->assertEquals(
+        $this->assertSame(
             "{$this->fixturePath}/parent/templates/everything.phtml",
             $helper('everything.phtml')
         );
@@ -136,7 +135,7 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testException()
+    public function testException(): void
     {
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('not found in parent themes: missing.phtml');
