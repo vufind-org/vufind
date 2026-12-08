@@ -31,6 +31,7 @@ namespace VuFindConsole\Command\Util;
 
 use VuFind\ILS\Connection;
 use VuFind\Solr\Writer;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Generic base class for Solr + ILS commands.
@@ -58,6 +59,7 @@ abstract class AbstractSolrAndIlsCommand extends AbstractSolrCommand
      * @param string|null $name The name of the command; passing null means it
      * must be set in configure()
      */
+    #[Autowire]
     public function __construct(Writer $solr, Connection $ils, $name = null)
     {
         $this->catalog = $ils;
