@@ -87,7 +87,7 @@ class RecordContentTest extends \VuFindTest\Integration\MinkTestCase
     {
         // Set up configuration:
         $this->changeConfigs(
-            ['config' => ['Content' => [$contentType => 'demo']]]
+            ['config' => ['Content' => [$contentType => 'Demo']]]
         );
         // Go to a record view
         $page = $this->goToRecord();

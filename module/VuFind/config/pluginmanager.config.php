@@ -433,6 +433,7 @@ return [
             'MultiAuth' => \VuFind\Auth\MultiAuth::class,
             'MultiILS' => \VuFind\Auth\MultiILS::class,
             'OpenIDConnect' => \VuFind\Auth\OpenIDConnect::class,
+            'PasswordAccess' => \VuFind\Auth\PasswordAccess::class,
             'Shibboleth' => \VuFind\Auth\Shibboleth::class,
             'SimulatedSSO' => \VuFind\Auth\SimulatedSSO::class,
             'SIP2' => \VuFind\Auth\SIP2::class,
