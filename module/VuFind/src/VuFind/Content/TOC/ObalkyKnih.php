@@ -32,6 +32,7 @@ declare(strict_types=1);
 namespace VuFind\Content\TOC;
 
 use VuFind\Content\ObalkyKnihService;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function sprintf;
 
@@ -51,6 +52,7 @@ class ObalkyKnih extends \VuFind\Content\AbstractBase
      *
      * @param ObalkyKnihService $service Service for getting metadata from obalkyknih.cz
      */
+    #[Autowire]
     public function __construct(protected ObalkyKnihService $service)
     {
     }

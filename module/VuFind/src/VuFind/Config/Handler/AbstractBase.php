@@ -29,8 +29,6 @@
 
 namespace VuFind\Config\Handler;
 
-use PHPMD\Attribute\SuppressWarnings;
-use PHPMD\Rule\Design\NumberOfChildren;
 use VuFind\Config\Location\ConfigLocationInterface;
 use VuFind\Config\PathResolver;
 use VuFind\Exception\ConfigException;
@@ -48,7 +46,6 @@ use function get_class;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-#[SuppressWarnings(NumberOfChildren::class)]
 abstract class AbstractBase implements HandlerInterface
 {
     /**

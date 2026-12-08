@@ -124,7 +124,7 @@ abstract class AbstractBase implements
      * @throws AuthException
      * @return void
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function preLoginCheck($request)
     {
         // By default, do no checking.
@@ -161,7 +161,7 @@ abstract class AbstractBase implements
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function needsCsrfCheck($request)
     {
         // Enabled by default
@@ -175,7 +175,7 @@ abstract class AbstractBase implements
      *
      * @return string|bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getDelegateAuthMethod(Request $request)
     {
         // No delegate by default
@@ -270,7 +270,7 @@ abstract class AbstractBase implements
      * @throws AuthException
      * @return UserEntityInterface New user entity.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function create($request)
     {
         throw new AuthException(
@@ -286,7 +286,7 @@ abstract class AbstractBase implements
      * @throws AuthException
      * @return UserEntityInterface Updated user entity.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function updatePassword($request)
     {
         throw new AuthException(
@@ -328,7 +328,7 @@ abstract class AbstractBase implements
      *
      * @return ?string
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getSessionInitiator(string $target): ?string
     {
         return null;
@@ -392,7 +392,7 @@ abstract class AbstractBase implements
      *   string username Username (optional, for display)
      *   array  details  Array of user details required for resetPassword request
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getPasswordRecoveryData(array $params): ?array
     {
         // By default, don't return password recovery data

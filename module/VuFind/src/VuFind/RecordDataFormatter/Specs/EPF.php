@@ -31,6 +31,9 @@
 
 namespace VuFind\RecordDataFormatter\Specs;
 
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Helper\Root\SchemaOrg;
+
 /**
  * EPF RecordDataFormatter specs.
  *
@@ -44,4 +47,18 @@ namespace VuFind\RecordDataFormatter\Specs;
  */
 class EPF extends EDS
 {
+    /**
+     * Constructor.
+     *
+     * @param array      $config          Formatter config
+     * @param ?SchemaOrg $schemaOrgHelper Schema view helper
+     */
+    public function __construct(
+        #[Autowire(config: 'RecordDataFormatter/EPF')]
+        array $config,
+        #[Autowire(container: 'ViewHelperManager', service: 'schemaOrg')]
+        ?SchemaOrg $schemaOrgHelper = null
+    ) {
+        parent::__construct($config, $schemaOrgHelper);
+    }
 }

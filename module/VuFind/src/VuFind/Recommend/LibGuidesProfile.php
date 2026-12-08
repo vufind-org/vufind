@@ -31,6 +31,7 @@ namespace VuFind\Recommend;
 
 use Laminas\Cache\Storage\StorageInterface as CacheAdapter;
 use VuFind\Connection\LibGuides;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function is_string;
 use function strlen;
@@ -44,8 +45,7 @@ use function strlen;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:recommendation_modules Wiki
  */
-class LibGuidesProfile implements
-    RecommendInterface
+class LibGuidesProfile implements RecommendInterface
 {
     use \VuFind\Cache\CacheTrait;
     use \VuFindHttp\HttpServiceAwareTrait;
@@ -108,7 +108,9 @@ class LibGuidesProfile implements
      */
     public function __construct(
         LibGuides $libGuides,
+        #[Autowire(config: 'LibGuidesAPI')]
         array $config,
+        #[Autowire(container: \VuFind\Cache\Manager::class, service: 'object')]
         CacheAdapter $cache
     ) {
         $this->libGuides = $libGuides;
@@ -153,7 +155,7 @@ class LibGuidesProfile implements
      *
      * @return void
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         // No action needed.
