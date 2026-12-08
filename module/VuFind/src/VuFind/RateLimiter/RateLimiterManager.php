@@ -359,6 +359,10 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
     /**
      * Compare a controller or action name the way the action plugin manager resolves it.
      *
+     * Controllers and actions are resolved to action handlers case-insensitively
+     * (see \VuFind\Action\PluginManager::getActionHandlerName()), so e.g.
+     * "Search/Results" and "search/results" dispatch to the same action.
+     *
      * @param mixed $actual   Value from the route match
      * @param mixed $expected Value from configuration
      *
@@ -367,23 +371,7 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
     protected function namesMatch($actual, $expected): bool
     {
         return is_string($actual) && is_string($expected)
-            && $this->normalizeName($actual) === $this->normalizeName($expected);
-    }
-
-    /**
-     * Normalize a controller or action name for comparison.
-     *
-     * Controllers and actions are resolved to action handlers case-insensitively
-     * (see \VuFind\Action\PluginManager::getActionHandlerName()), so e.g.
-     * "Search/Results" and "search/results" dispatch to the same action.
-     *
-     * @param string $name Name
-     *
-     * @return string
-     */
-    protected function normalizeName(string $name): string
-    {
-        return strtolower($name);
+            && strcasecmp($actual, $expected) === 0;
     }
 
     /**
