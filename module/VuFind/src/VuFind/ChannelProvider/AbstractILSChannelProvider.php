@@ -32,8 +32,8 @@ namespace VuFind\ChannelProvider;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Results;
-use VuFindSearch\Command\RetrieveBatchCommand;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFindSearch\Command\RetrieveBatchCommand;
 
 use function array_slice;
 use function count;
@@ -73,11 +73,11 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
      * @param \VuFind\ILS\Connection $ils           ILS connection
      * @param array                  $options       Settings (optional)
      */
-     public function __construct(
+    public function __construct(
         #[Autowire]
-         protected \VuFindSearch\Service $searchService,
-         #[Autowire]
-         protected \VuFind\ILS\Connection $ils,
+        protected \VuFindSearch\Service $searchService,
+        #[Autowire]
+        protected \VuFind\ILS\Connection $ils,
         array $options = []
     ) {
         $this->setOptions($options);
@@ -96,7 +96,7 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
         $this->setBatchSizeFromOptions($options);
     }
 
-    /*
+    /**
      * Return channel information derived from a record driver object.
      *
      * @param RecordDriver $driver       Record driver
