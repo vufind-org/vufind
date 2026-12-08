@@ -381,6 +381,7 @@ class ConfigSettingCaseChecker
                         ('*' !== $sectionFilter && $sectionName !== $sectionFilter)
                         || !isset($config[$sectionName][$settingName])
                     ) {
+                        // The current section is out of scope; skip it.
                         continue;
                     }
                     if (is_array($config[$sectionName][$settingName])) {
