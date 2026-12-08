@@ -65,8 +65,8 @@ abstract class AbstractDbService implements DbServiceInterface
      * @param EntityPluginManager $entityPluginManager Database entity plugin manager
      * @param PersistenceManager  $persistenceManager  Entity persistence manager
      */
+    #[Autowire]
     public function __construct(
-        #[Autowire(service: EntityManagerInterface::class)]
         protected EntityManager $entityManager,
         protected EntityPluginManager $entityPluginManager,
         protected PersistenceManager $persistenceManager
