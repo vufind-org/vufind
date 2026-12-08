@@ -30,8 +30,8 @@
 namespace VuFindConsole\Command\Util;
 
 use Symfony\Component\Console\Command\Command;
-use VuFind\Solr\Writer;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Solr\Writer;
 
 /**
  * Generic base class for Solr commands.

@@ -33,8 +33,8 @@ use VuFind\Db\Service\ResourceServiceInterface;
 use VuFind\Record\RecordIdUpdater;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\RecordDriver\Feature\PreviousUniqueIdInterface;
-use VuFindSearch\Service;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFindSearch\Service;
 
 /**
  * Abstract base class for fallback loaders.
