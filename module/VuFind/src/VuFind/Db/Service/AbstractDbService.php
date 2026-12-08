@@ -34,6 +34,7 @@ use Exception;
 use VuFind\Db\Entity\EntityInterface;
 use VuFind\Db\Entity\PluginManager as EntityPluginManager;
 use VuFind\Db\PersistenceManager;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function is_callable;
 use function is_int;
@@ -65,6 +66,7 @@ abstract class AbstractDbService implements DbServiceInterface
      * @param PersistenceManager  $persistenceManager  Entity persistence manager
      */
     public function __construct(
+        #[Autowire(service: EntityManagerInterface::class)]
         protected EntityManager $entityManager,
         protected EntityPluginManager $entityPluginManager,
         protected PersistenceManager $persistenceManager

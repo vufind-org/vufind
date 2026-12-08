@@ -33,6 +33,7 @@ use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Results;
 use VuFindSearch\Command\RetrieveBatchCommand;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function array_slice;
 use function count;
@@ -66,33 +67,19 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
     protected $maxAge;
 
     /**
-     * ILS connection.
-     *
-     * @var \VuFind\ILS\Connection
-     */
-    protected $ils;
-
-    /**
-     * Search service.
-     *
-     * @var \VuFindSearch\Service
-     */
-    protected $searchService;
-
-    /**
      * Constructor.
      *
-     * @param \VuFindSearch\Service  $search  Search service
-     * @param \VuFind\ILS\Connection $ils     ILS connection
-     * @param array                  $options Settings (optional)
+     * @param \VuFindSearch\Service  $searchService Search service
+     * @param \VuFind\ILS\Connection $ils           ILS connection
+     * @param array                  $options       Settings (optional)
      */
-    public function __construct(
-        \VuFindSearch\Service $search,
-        \VuFind\ILS\Connection $ils,
+     public function __construct(
+        #[Autowire]
+         protected \VuFindSearch\Service $searchService,
+         #[Autowire]
+         protected \VuFind\ILS\Connection $ils,
         array $options = []
     ) {
-        $this->searchService = $search;
-        $this->ils = $ils;
         $this->setOptions($options);
     }
 
@@ -109,7 +96,7 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
         $this->setBatchSizeFromOptions($options);
     }
 
-    /**
+    /*
      * Return channel information derived from a record driver object.
      *
      * @param RecordDriver $driver       Record driver
