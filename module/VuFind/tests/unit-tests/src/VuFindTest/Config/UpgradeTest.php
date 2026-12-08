@@ -932,9 +932,24 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
         $this->assertSame('HTMLTree', $results['HierarchyFlat']['HierarchyTree']['treeRenderer'] ?? null);
 
         // searches.ini
-        $this->assertSame('Solr', $results['searches']['Autocomplete']['default_handler'] ?? null);
-        $this->assertSame('Solr:Title', $results['searches']['Autocomplete_Types']['Title'] ?? null);
-        $this->assertSame('None', $results['searches']['Autocomplete_Types']['Author'] ?? null);
-        $this->assertSame('SolrCN', $results['searches']['Autocomplete_Types']['CallNumber'] ?? null);
+        $searches = $results['searches'] ?? [];
+        $this->assertSame('Solr', $searches['Autocomplete']['default_handler'] ?? null);
+        $this->assertSame('Solr:Title', $searches['Autocomplete_Types']['Title'] ?? null);
+        $this->assertSame('None', $searches['Autocomplete_Types']['Author'] ?? null);
+        $this->assertSame('SolrCN', $searches['Autocomplete_Types']['CallNumber'] ?? null);
+        $this->assertSame(
+            [
+                'TopFacets:ResultsTop',
+                'SpellingSuggestions',
+            ],
+            $searches['General']['default_top_recommend'] ?? null
+        );
+        $this->assertSame(
+            [
+                'SwitchQuery::wildcard:truncatechar',
+                'RemoveFilters',
+            ],
+            $searches['NoResultsRecommendations']['CallNumber'] ?? null
+        );
     }
 }

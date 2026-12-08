@@ -94,6 +94,8 @@ class CheckConfigCommandTest extends \PHPUnit\Framework\TestCase
         $expectedResult = $success ? 'OK' : 'Exception: Simulated failure';
         $this->assertSame(
             <<<EOT
+                Checking settings in configuration: Blender
+                Checking settings in configuration: Blender2
                 Checking settings in configuration: combined
                 Checking settings in configuration: config
                   Authentication/method: $expectedResult
@@ -102,9 +104,11 @@ class CheckConfigCommandTest extends \PHPUnit\Framework\TestCase
                 Checking settings in configuration: HierarchyDefault
                 Checking settings in configuration: HierarchyFlat
                 Checking settings in configuration: RecordTabs
+                Checking settings in configuration: reserves
                 Checking settings in configuration: Search2
                 Checking settings in configuration: searches
                 Checking settings in configuration: Summon
+                Checking settings in configuration: website
 
                 EOT,
             $result

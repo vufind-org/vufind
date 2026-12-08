@@ -260,6 +260,56 @@ class ConfigSettingCaseChecker
      * @var array
      */
     protected array $searchSettingCaseMap = [
+        'General' => [
+            'default_bottom_recommend' => [
+                'pluginManager' => \VuFind\Recommend\PluginManager::class,
+                'pluginManagerSection' => 'recommend',
+                'split' => ':',
+            ],
+            'default_noresults_recommend' => [
+                'pluginManager' => \VuFind\Recommend\PluginManager::class,
+                'pluginManagerSection' => 'recommend',
+                'split' => ':',
+            ],
+            'default_side_recommend' => [
+                'pluginManager' => \VuFind\Recommend\PluginManager::class,
+                'pluginManagerSection' => 'recommend',
+                'split' => ':',
+            ],
+            'default_top_recommend' => [
+                'pluginManager' => \VuFind\Recommend\PluginManager::class,
+                'pluginManagerSection' => 'recommend',
+                'split' => ':',
+            ],
+        ],
+        'BottomRecommendations' => [
+            '*' => [
+                'pluginManager' => \VuFind\Recommend\PluginManager::class,
+                'pluginManagerSection' => 'recommend',
+                'split' => ':',
+            ],
+        ],
+        'NoResultsRecommendations' => [
+            '*' => [
+                'pluginManager' => \VuFind\Recommend\PluginManager::class,
+                'pluginManagerSection' => 'recommend',
+                'split' => ':',
+            ],
+        ],
+        'SideRecommendations' => [
+            '*' => [
+                'pluginManager' => \VuFind\Recommend\PluginManager::class,
+                'pluginManagerSection' => 'recommend',
+                'split' => ':',
+            ],
+        ],
+        'TopRecommendations' => [
+            '*' => [
+                'pluginManager' => \VuFind\Recommend\PluginManager::class,
+                'pluginManagerSection' => 'recommend',
+                'split' => ':',
+            ],
+        ],
         'Autocomplete' => [
             'default_handler' => [
                 'pluginManager' => \VuFind\Autocomplete\PluginManager::class,
@@ -292,7 +342,7 @@ class ConfigSettingCaseChecker
                     'tagautocomplete' => 'None',
                 ],
             ],
-        ]
+        ],
     ];
 
     /**
