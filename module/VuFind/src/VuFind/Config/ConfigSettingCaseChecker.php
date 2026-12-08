@@ -154,6 +154,12 @@ class ConfigSettingCaseChecker
                 'pluginManagerSection' => 'identifierlinker',
             ],
         ],
+        'Mail' => [
+            'url_shortener' => [
+                'pluginManager' => \VuFind\UrlShortener\PluginManager::class,
+                'pluginManagerSection' => 'urlshortener',
+            ],
+        ],
         'OpenURL' => [
             'resolver' => [
                 'pluginManager' => \VuFind\Resolver\Driver\PluginManager::class,
@@ -358,6 +364,22 @@ class ConfigSettingCaseChecker
     ];
 
     /**
+     * Mappings for case normalization of sitemap settings.
+     *
+     * Structure follows $configSettingCaseMap above.
+     *
+     * @var array
+     */
+    protected array $sitemapSettingCaseMap = [
+        'Sitemap' => [
+            'plugins' => [
+                'pluginManager' => \VuFind\Sitemap\PluginManager::class,
+                'pluginManagerSection' => 'sitemap',
+            ],
+        ],
+    ];
+
+    /**
      * Mappings for case normalization of permission settings.
      *
      * Structure follows $configSettingCaseMap above.
@@ -406,6 +428,7 @@ class ConfigSettingCaseChecker
             'reserves' => $this->searchSettingCaseMap,
             'Search2' => $this->contentBlockSettingCaseMap + $this->searchSettingCaseMap,
             'searches' => $this->contentBlockSettingCaseMap + $this->searchSettingCaseMap,
+            'sitemap' => $this->sitemapSettingCaseMap,
             'Summon' => $this->contentBlockSettingCaseMap + $this->searchSettingCaseMap,
             'website' => $this->searchSettingCaseMap,
         ];
@@ -481,6 +504,18 @@ class ConfigSettingCaseChecker
     public function normalizePermissionSettingCase(array $config): array
     {
         return $this->normalizeSettingCase($config, $this->permissionSettingCaseMap);
+    }
+
+    /**
+     * Update the case of sitemap settings.
+     *
+     * @param array $config Configuration
+     *
+     * @return array Modified configuration
+     */
+    public function normalizeSitemapSettingCase(array $config): array
+    {
+        return $this->normalizeSettingCase($config, $this->sitemapSettingCaseMap);
     }
 
     /**

@@ -108,6 +108,7 @@ class CheckConfigCommandTest extends \PHPUnit\Framework\TestCase
                 Checking settings in configuration: reserves
                 Checking settings in configuration: Search2
                 Checking settings in configuration: searches
+                Checking settings in configuration: sitemap
                 Checking settings in configuration: Summon
                 Checking settings in configuration: website
 

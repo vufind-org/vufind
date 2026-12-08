@@ -173,6 +173,7 @@ class Upgrade implements LoggerAwareInterface
         $this->upgradeCombined();
         $this->upgradeRecordTabs();
         $this->upgradeHierarchyConfigs();
+        $this->upgradeSitemap();
         // The previous upgrade routines may have added values to permissions.ini, so we should process it last.
         $this->upgradePermissions();
 
@@ -1377,5 +1378,23 @@ class Upgrade implements LoggerAwareInterface
         $this->newConfigs['permissions']
             = $this->configSettingCaseChecker->normalizePermissionSettingCase($this->newConfigs['permissions']);
         $this->saveModifiedConfig('permissions', $this->permissionsModified);
+    }
+
+    /**
+     * Upgrade sitemap.ini.
+     *
+     * @throws FileAccessException
+     * @return void
+     */
+    protected function upgradeSitemap(): void
+    {
+        // Carry over old settings
+        $this->applyOldSettings('sitemap');
+
+        $this->newConfigs['sitemap']
+            = $this->configSettingCaseChecker->normalizeSitemapSettingCase($this->newConfigs['sitemap']);
+
+        // Save the configuration
+        $this->saveModifiedConfig('sitemap');
     }
 }
