@@ -56,11 +56,13 @@ class SearchboxAction extends AbstractCombinedSearchAndResultsAction
         ServerRequestInterface $request,
         ResponseInterface $response,
     ): ResponseInterface {
-        [$type, $target] = explode(':', $this->getQueryParam('type'), 2);
+        $parts = explode(':', $this->getQueryParam('type'), 2);
+        [$type, $target] = [$parts[0], $parts[1] ?? ''];
         $redirectHelper = $this->getHelper(RedirectHelper::class);
         switch ($type) {
             case 'VuFind':
-                [$fullSearchClassId, $type] = explode('|', $target);
+                $subParts = explode('|', $target, 2);
+                [$fullSearchClassId, $type] = [$subParts[0], $subParts[1] ?? ''];
                 [$searchClassId] = explode(':', $fullSearchClassId);
                 $params = $request->getQueryParams();
                 $params['type'] = $type;
