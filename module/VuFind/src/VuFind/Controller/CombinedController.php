@@ -270,10 +270,12 @@ class CombinedController extends AbstractSearch implements \Psr\Log\LoggerAwareI
      */
     public function searchboxAction()
     {
-        [$type, $target] = explode(':', $this->params()->fromQuery('type'), 2);
+        $parts = explode(':', $this->params()->fromQuery('type'), 2);
+        [$type, $target] = [$parts[0], $parts[1] ?? ''];
         switch ($type) {
             case 'VuFind':
-                [$fullSearchClassId, $type] = explode('|', $target);
+                $subParts = explode('|', $target, 2);
+                [$fullSearchClassId, $type] = [$subParts[0], $subParts[1] ?? ''];
                 [$searchClassId] = explode(':', $fullSearchClassId);
                 $params = $this->getRequest()->getQuery()->toArray();
                 $params['type'] = $type;
