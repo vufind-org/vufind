@@ -171,6 +171,7 @@ class Upgrade implements LoggerAwareInterface
         $this->upgradeSearch2();
         $this->upgradeCombined();
         $this->upgradeRecordTabs();
+        $this->upgradeHierarchyConfigs();
 
         // The previous upgrade routines may have added values to permissions.ini,
         // so we should save it last. It doesn't have its own upgrade routine.
@@ -880,6 +881,7 @@ class Upgrade implements LoggerAwareInterface
 
         // Ensure that various settings use the correct case
         $newConfig = $this->configSettingCaseChecker->normalizeContentBlockSettingCase($newConfig);
+        $newConfig = $this->configSettingCaseChecker->normalizeSearchSettingCase($newConfig);
 
         // save the configuration
         $this->saveModifiedConfig('searches');
@@ -997,6 +999,7 @@ class Upgrade implements LoggerAwareInterface
 
         // Ensure that various settings use the correct case
         $newBaseConfig = $this->configSettingCaseChecker->normalizeContentBlockSettingCase($newBaseConfig);
+        $newBaseConfig = $this->configSettingCaseChecker->normalizeSearchSettingCase($newBaseConfig);
 
         // save the configuration
         $this->saveModifiedConfig($configName);
@@ -1051,6 +1054,8 @@ class Upgrade implements LoggerAwareInterface
 
         $this->newConfigs['Summon']
             = $this->configSettingCaseChecker->normalizeContentBlockSettingCase($this->newConfigs['Summon']);
+        $this->newConfigs['Summon']
+            = $this->configSettingCaseChecker->normalizeSearchSettingCase($this->newConfigs['Summon']);
 
         // save the configuration
         $this->saveModifiedConfig('Summon');
@@ -1297,8 +1302,10 @@ class Upgrade implements LoggerAwareInterface
 
         $this->newConfigs['Search2']
             = $this->configSettingCaseChecker->normalizeContentBlockSettingCase($this->newConfigs['Search2']);
+        $this->newConfigs['Search2']
+            = $this->configSettingCaseChecker->normalizeSearchSettingCase($this->newConfigs['Search2']);
 
-        // save the configuration
+        // Save the configuration
         $this->saveModifiedConfig('Search2');
     }
 
@@ -1316,7 +1323,7 @@ class Upgrade implements LoggerAwareInterface
         $this->newConfigs['combined']
             = $this->configSettingCaseChecker->normalizeContentBlockSettingCase($this->newConfigs['combined']);
 
-        // save the configuration
+        // Save the configuration
         $this->saveModifiedConfig('combined');
     }
 
@@ -1334,7 +1341,29 @@ class Upgrade implements LoggerAwareInterface
         $this->newConfigs['RecordTabs']
             = $this->configSettingCaseChecker->normalizeRecordTabsSettingCase($this->newConfigs['RecordTabs']);
 
-        // save the configuration
+        // Save the configuration
         $this->saveModifiedConfig('RecordTabs');
+    }
+
+    /**
+     * Upgrade HierarchyDefault.ini and HierarchyFlat.ini.
+     *
+     * @throws FileAccessException
+     * @return void
+     */
+    protected function upgradeHierarchyConfigs(): void
+    {
+        // Carry over old settings
+        $this->applyOldSettings('HierarchyDefault');
+        $this->applyOldSettings('HierarchyFlat');
+
+        $this->newConfigs['HierarchyDefault']
+            = $this->configSettingCaseChecker->normalizeHierarchySettingCase($this->newConfigs['HierarchyDefault']);
+        $this->newConfigs['HierarchyFlat']
+            = $this->configSettingCaseChecker->normalizeHierarchySettingCase($this->newConfigs['HierarchyFlat']);
+
+        // Save the configuration
+        $this->saveModifiedConfig('HierarchyDefault');
+        $this->saveModifiedConfig('HierarchyFlat');
     }
 }

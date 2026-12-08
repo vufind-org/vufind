@@ -30,7 +30,9 @@
 namespace VuFindTest\Command\Util;
 
 use Exception;
+use Generator;
 use Laminas\ServiceManager\PluginManagerInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFind\Auth\Database;
@@ -50,52 +52,36 @@ use VuFindConsole\Command\Util\CheckConfigCommand;
 class CheckConfigCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Test with no issues.
+     * Data provider for testChecker.
      *
-     * @return void
+     * @return Generator
      */
-    public function testSuccess(): void
+    public static function checkerProvider(): Generator
     {
-        $authPluginManager = $this->createMock(PluginManagerInterface::class);
-        $authPluginManager->method('get')
-            ->with('Database')
-            ->willReturn($this->createMock(Database::class));
-        $command = $this->getCommand($authPluginManager);
-        $commandTester = new CommandTester($command);
-        $commandTester->execute([]);
-        $this->assertSame(0, $commandTester->getStatusCode());
-        $result = $commandTester->getDisplay();
-        // Remove stack trace from the result for comparison:
-        $result = preg_replace('/(Simulated failure) in.*/', '$1', $result);
-        $result = preg_replace('/Stack trace:\n/', '', $result);
-        $result = preg_replace('/#\d.*\n/', '', $result);
-        $this->assertSame(
-            <<<EOT
-                Checking settings in configuration: EDS
-                Checking settings in configuration: EPF
-                Checking settings in configuration: combined
-                Checking settings in configuration: config
-                  Authentication/method: OK
-                Checking settings in configuration: searches
-                Checking settings in configuration: Search2
-                Checking settings in configuration: Summon
-
-                EOT,
-            $result
-        );
+        yield 'success' => [true];
+        yield 'failure' => [false];
     }
 
     /**
-     * Test with an issue.
+     * Test the checker.
+     *
+     * @param bool $success Test successful check?
      *
      * @return void
      */
-    public function testCheckFailure(): void
+    #[DataProvider('checkerProvider')]
+    public function testChecker(bool $success): void
     {
         $authPluginManager = $this->createMock(PluginManagerInterface::class);
-        $authPluginManager->method('get')
-            ->with('Database')
-            ->willThrowException(new Exception('Simulated failure'));
+        if ($success) {
+            $authPluginManager->method('get')
+                ->with('Database')
+                ->willReturn($this->createMock(Database::class));
+        } else {
+            $authPluginManager->method('get')
+                ->with('Database')
+                ->willThrowException(new Exception('Simulated failure'));
+        }
         $command = $this->getCommand($authPluginManager);
         $commandTester = new CommandTester($command);
         $commandTester->execute([]);
@@ -105,15 +91,19 @@ class CheckConfigCommandTest extends \PHPUnit\Framework\TestCase
         $result = preg_replace('/(Simulated failure) in.*/', '$1', $result);
         $result = preg_replace('/Stack trace:\n/', '', $result);
         $result = preg_replace('/#\d.*\n/', '', $result);
+        $expectedResult = $success ? 'OK' : 'Exception: Simulated failure';
         $this->assertSame(
             <<<EOT
-                Checking settings in configuration: EDS
-                Checking settings in configuration: EPF
                 Checking settings in configuration: combined
                 Checking settings in configuration: config
-                  Authentication/method: Exception: Simulated failure
-                Checking settings in configuration: searches
+                  Authentication/method: $expectedResult
+                Checking settings in configuration: EDS
+                Checking settings in configuration: EPF
+                Checking settings in configuration: HierarchyDefault
+                Checking settings in configuration: HierarchyFlat
+                Checking settings in configuration: RecordTabs
                 Checking settings in configuration: Search2
+                Checking settings in configuration: searches
                 Checking settings in configuration: Summon
 
                 EOT,

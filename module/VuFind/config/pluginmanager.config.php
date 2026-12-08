@@ -450,7 +450,7 @@ return [
         ],
         'aliases' => [
             'None' => \VuFind\Autocomplete\None::class,
-            'Eds' => \VuFind\Autocomplete\Eds::class,
+            'EDS' => \VuFind\Autocomplete\EDS::class,
             'OCLCIdentities' => \VuFind\Autocomplete\None::class,
             'Search2' => \VuFind\Autocomplete\Search2::class,
             'Search2CN' => \VuFind\Autocomplete\Search2CN::class,
@@ -460,14 +460,6 @@ return [
             'SolrReserves' => \VuFind\Autocomplete\SolrReserves::class,
             'Tag' => \VuFind\Autocomplete\Tag::class,
             'SolrPrefix' => \VuFind\Autocomplete\SolrPrefix::class,
-            // for legacy 1.x compatibility
-            'NoAutocomplete' => \VuFind\Autocomplete\None::class,
-            'OCLCIdentitiesAutocomplete' => \VuFind\Autocomplete\None::class,
-            'SolrAutocomplete' => \VuFind\Autocomplete\Solr::class,
-            'SolrAuthAutocomplete' => \VuFind\Autocomplete\SolrAuth::class,
-            'SolrCNAutocomplete' => \VuFind\Autocomplete\SolrCN::class,
-            'SolrReservesAutocomplete' => \VuFind\Autocomplete\SolrReserves::class,
-            'TagAutocomplete' => \VuFind\Autocomplete\Tag::class,
         ],
     ],
 
@@ -857,10 +849,6 @@ return [
         ],
         'aliases' => [
             'HTMLTree' => \VuFind\Hierarchy\TreeRenderer\HTMLTree::class,
-            'htmltree' => \VuFind\Hierarchy\TreeRenderer\HTMLTree::class,
-            // Keep jstree as an alias for legacy back-compatibility:
-            'JSTree' => \VuFind\Hierarchy\TreeRenderer\HTMLTree::class,
-            'jstree' => \VuFind\Hierarchy\TreeRenderer\HTMLTree::class,
         ],
     ],
 
@@ -1272,11 +1260,8 @@ return [
         ],
         'aliases' => [
             'Search2' => \VuFind\Search\Search2\FacetCache::class,
-            'search2' => \VuFind\Search\Search2\FacetCache::class,
             'Solr' => \VuFind\Search\Solr\FacetCache::class,
-            'solr' => \VuFind\Search\Solr\FacetCache::class,
             'Summon' => \VuFind\Search\Summon\FacetCache::class,
-            'summon' => \VuFind\Search\Summon\FacetCache::class,
         ],
     ],
 

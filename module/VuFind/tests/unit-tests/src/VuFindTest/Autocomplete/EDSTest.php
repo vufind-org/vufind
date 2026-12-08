@@ -30,11 +30,11 @@
 
 namespace VuFindTest\Autocomplete;
 
-use VuFind\Autocomplete\Eds;
+use VuFind\Autocomplete\EDS;
 use VuFindSearch\Backend\EDS\Backend;
 
 /**
- * Eds autocomplete test class.
+ * EDS autocomplete test class.
  *
  * @category VuFind
  * @package  Tests
@@ -43,7 +43,7 @@ use VuFindSearch\Backend\EDS\Backend;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
  */
-class EdsTest extends \PHPUnit\Framework\TestCase
+class EDSTest extends \PHPUnit\Framework\TestCase
 {
     use \VuFindTest\Feature\SearchServiceTrait;
 
@@ -82,7 +82,7 @@ class EdsTest extends \PHPUnit\Framework\TestCase
     {
         $backend = $this->getMockBackend();
         $manager = $this->getMockBackendManager($backend);
-        $eds = new Eds($this->getSearchService($manager));
+        $eds = new EDS($this->getSearchService($manager));
         $backend->expects($this->once())
             ->method('autocomplete')
             ->with('query', 'rawqueries')
@@ -99,7 +99,7 @@ class EdsTest extends \PHPUnit\Framework\TestCase
     {
         $backend = $this->getMockBackend();
         $manager = $this->getMockBackendManager($backend);
-        $eds = new Eds($this->getSearchService($manager));
+        $eds = new EDS($this->getSearchService($manager));
         $eds->setConfig('holdings');
         $backend->expects($this->once())
             ->method('autocomplete')

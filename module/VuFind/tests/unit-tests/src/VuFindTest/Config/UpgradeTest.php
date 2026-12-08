@@ -886,6 +886,8 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
     {
         $upgrader = $this->runAndGetConfigUpgrader('case-normalization');
         $results = $upgrader->getNewConfigs();
+
+        // config.ini
         $config = $results['config'] ?? [];
         $this->assertSame('bar', $config['Site']['foo'] ?? null);
         $this->assertSame('ILS', $config['Authentication']['method'] ?? null);
@@ -896,6 +898,7 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
         $this->assertSame('Demo,custom', $config['Content']['authorNotes'] ?? null);
         $this->assertSame('OpenLibrary,HathiTrust', $config['Content']['previews'] ?? null);
 
+        // RecordTabs.ini
         $tabConfig = $results['RecordTabs'] ?? [];
         $this->assertSame(
             [
@@ -921,5 +924,17 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
             ],
             $tabConfig['VuFind\RecordDriver\Foo']['backgroundLoadedTabs'] ?? null
         );
+
+        // HierarchyDefault.ini
+        $this->assertSame('HTMLTree', $results['HierarchyDefault']['HierarchyTree']['treeRenderer'] ?? null);
+
+        // HierarchyFlat.ini
+        $this->assertSame('HTMLTree', $results['HierarchyFlat']['HierarchyTree']['treeRenderer'] ?? null);
+
+        // searches.ini
+        $this->assertSame('Solr', $results['searches']['Autocomplete']['default_handler'] ?? null);
+        $this->assertSame('Solr:Title', $results['searches']['Autocomplete_Types']['Title'] ?? null);
+        $this->assertSame('None', $results['searches']['Autocomplete_Types']['Author'] ?? null);
+        $this->assertSame('SolrCN', $results['searches']['Autocomplete_Types']['CallNumber'] ?? null);
     }
 }

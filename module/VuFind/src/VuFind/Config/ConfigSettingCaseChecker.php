@@ -29,7 +29,6 @@
 
 namespace VuFind\Config;
 
-use VuFind\Log\LoggerAwareTrait;
 use VuFind\ServiceManager\Factory\Autowire;
 
 use function is_array;
@@ -46,61 +45,6 @@ use function is_string;
  */
 class ConfigSettingCaseChecker
 {
-    use LoggerAwareTrait;
-
-    /**
-     * Default full sections.
-     *
-     * @var array
-     */
-    protected array $defaultFullSections = [
-        'Results', 'ResultsTop', 'Advanced', 'Author', 'CheckboxFacets',
-        'HomePage', 'Facets', 'FacetsTop', 'Basic_Searches', 'Advanced_Searches',
-        'Sort', 'Sorting', 'DefaultSortingByType',
-    ];
-
-    /**
-     * Parsed old configurations.
-     *
-     * @var array
-     */
-    protected array $oldConfigs = [];
-
-    /**
-     * Processed new configurations.
-     *
-     * @var array
-     */
-    protected array $newConfigs = [];
-
-    /**
-     * Warnings generated during upgrade process.
-     *
-     * @var array
-     */
-    protected array $warnings = [];
-
-    /**
-     * Have we modified permissions.ini?
-     *
-     * @var bool
-     */
-    protected bool $permissionsModified = false;
-
-    /**
-     * If writing of configuration is enabled (disabled in tests).
-     *
-     * @var bool
-     */
-    protected bool $writeMode = true;
-
-    /**
-     * Track which configs have already been written.
-     *
-     * @var array
-     */
-    protected array $writtenConfig = [];
-
     /**
      * Mappings for case normalization of config.ini.
      *
@@ -289,6 +233,69 @@ class ConfigSettingCaseChecker
     ];
 
     /**
+     * Mappings for case normalization of hierarchy settings.
+     *
+     * Structure follows $configSettingCaseMap above.
+     *
+     * @var array
+     */
+    protected array $hierarchySettingCaseMap = [
+        'HierarchyTree' => [
+            'treeRenderer' => [
+                'pluginManager' => \VuFind\Hierarchy\TreeRenderer\PluginManager::class,
+                'pluginManagerSection' => 'hierarchy_treerenderer',
+                'valueMap' => [
+                    // Legacy mapping:
+                    'jstree' => 'HTMLTree',
+                ],
+            ],
+        ],
+    ];
+
+    /**
+     * Mappings for case normalization of search settings.
+     *
+     * Structure follows $configSettingCaseMap above.
+     *
+     * @var array
+     */
+    protected array $searchSettingCaseMap = [
+        'Autocomplete' => [
+            'default_handler' => [
+                'pluginManager' => \VuFind\Autocomplete\PluginManager::class,
+                'pluginManagerSection' => 'autocomplete',
+                'valueMap' => [
+                    // Legacy mappings:
+                    'noautocomplete' => 'None',
+                    'oclcidentitiesautocomplete' => 'None',
+                    'solrautocomplete' => 'None',
+                    'solrauthautocomplete' => 'None',
+                    'solrcnautocomplete' => 'None',
+                    'aolrreservesautocomplete' => 'None',
+                    'tagautocomplete' => 'None',
+                ],
+            ],
+        ],
+        'Autocomplete_Types' => [
+            '*' => [
+                'pluginManager' => \VuFind\Autocomplete\PluginManager::class,
+                'pluginManagerSection' => 'autocomplete',
+                'split' => ':',
+                'valueMap' => [
+                    // Legacy mappings:
+                    'noautocomplete' => 'None',
+                    'oclcidentitiesautocomplete' => 'None',
+                    'solrautocomplete' => 'None',
+                    'solrauthautocomplete' => 'None',
+                    'solrcnautocomplete' => 'None',
+                    'aolrreservesautocomplete' => 'None',
+                    'tagautocomplete' => 'None',
+                ],
+            ],
+        ]
+    ];
+
+    /**
      * Constructor.
      *
      * @param array $appConfig Application configuration
@@ -307,13 +314,20 @@ class ConfigSettingCaseChecker
     public function getMappings(): array
     {
         return [
-            'EDS' => $this->contentBlockSettingCaseMap,
-            'EPF' => $this->contentBlockSettingCaseMap,
+            'Blender' => $this->searchSettingCaseMap,
+            'Blender2' => $this->searchSettingCaseMap,
             'combined' => $this->contentBlockSettingCaseMap,
             'config' => $this->configSettingCaseMap,
-            'searches' => $this->contentBlockSettingCaseMap,
-            'Search2' => $this->contentBlockSettingCaseMap,
-            'Summon' => $this->contentBlockSettingCaseMap,
+            'EDS' => $this->contentBlockSettingCaseMap + $this->searchSettingCaseMap,
+            'EPF' => $this->contentBlockSettingCaseMap + $this->searchSettingCaseMap,
+            'HierarchyDefault' => $this->hierarchySettingCaseMap,
+            'HierarchyFlat' => $this->hierarchySettingCaseMap,
+            'RecordTabs' => $this->recordTabsSettingCaseMap,
+            'reserves' => $this->searchSettingCaseMap,
+            'Search2' => $this->contentBlockSettingCaseMap + $this->searchSettingCaseMap,
+            'searches' => $this->contentBlockSettingCaseMap + $this->searchSettingCaseMap,
+            'Summon' => $this->contentBlockSettingCaseMap + $this->searchSettingCaseMap,
+            'website' => $this->searchSettingCaseMap,
         ];
     }
 
@@ -327,6 +341,18 @@ class ConfigSettingCaseChecker
     public function normalizeConfigSettingCase(array $config): array
     {
         return $this->normalizeSettingCase($config, $this->configSettingCaseMap);
+    }
+
+    /**
+     * Update the case of search settings.
+     *
+     * @param array $config Configuration
+     *
+     * @return array Modified configuration
+     */
+    public function normalizeSearchSettingCase(array $config): array
+    {
+        return $this->normalizeSettingCase($config, $this->searchSettingCaseMap);
     }
 
     /**
@@ -354,6 +380,18 @@ class ConfigSettingCaseChecker
     }
 
     /**
+     * Update the case of hierarchy settings.
+     *
+     * @param array $config Configuration
+     *
+     * @return array Modified configuration
+     */
+    public function normalizeHierarchySettingCase(array $config): array
+    {
+        return $this->normalizeSettingCase($config, $this->hierarchySettingCaseMap);
+    }
+
+    /**
      * Update the case of settings according to the provided map.
      *
      * @param array $config     Configuration
@@ -364,7 +402,7 @@ class ConfigSettingCaseChecker
     public function normalizeSettingCase(array $config, array $settingMap): array
     {
         foreach ($settingMap as $sectionFilter => $entries) {
-            foreach ($entries as $settingName => $rules) {
+            foreach ($entries as $settingFilter => $rules) {
                 $valueMap = $rules['valueMap'] ?? [];
                 if (
                     ($pmSection = $rules['pluginManagerSection'] ?? null)
@@ -377,33 +415,36 @@ class ConfigSettingCaseChecker
                 $processKeys = $rules['key'] ?? false;
 
                 foreach (array_keys($config) as $sectionName) {
-                    if (
-                        ('*' !== $sectionFilter && $sectionName !== $sectionFilter)
-                        || !isset($config[$sectionName][$settingName])
-                    ) {
+                    if ('*' !== $sectionFilter && $sectionName !== $sectionFilter) {
                         // The current section is out of scope; skip it.
                         continue;
                     }
-                    if (is_array($config[$sectionName][$settingName])) {
-                        $newValues = [];
-                        foreach ($config[$sectionName][$settingName] as $settingKey => $settingValue) {
-                            if ($processKeys) {
-                                $settingKey = $this->processValue($settingKey, $valueMap, $split);
-                            } else {
-                                $settingValue = $this->processValue($settingValue, $valueMap, $split);
+                    foreach (array_keys($config[$sectionName]) as $settingName) {
+                        if ('*' !== $settingFilter && $settingName !== $settingFilter) {
+                            // The current setting is out of scope; skip it.
+                            continue;
+                        }
+                        if (is_array($config[$sectionName][$settingName])) {
+                            $newValues = [];
+                            foreach ($config[$sectionName][$settingName] as $settingKey => $settingValue) {
+                                if ($processKeys) {
+                                    $settingKey = $this->processValue($settingKey, $valueMap, $split);
+                                } else {
+                                    $settingValue = $this->processValue($settingValue, $valueMap, $split);
+                                }
+                                $newValues[$settingKey] = $settingValue;
                             }
-                            $newValues[$settingKey] = $settingValue;
+                            $config[$sectionName][$settingName] = $newValues;
+                        } elseif ($delimiter = $rules['delimiter'] ?? null) {
+                            $newValues = [];
+                            foreach (explode($delimiter, $config[$sectionName][$settingName]) as $oldValue) {
+                                $newValues[] = $this->processValue($oldValue, $valueMap, $split);
+                            }
+                            $config[$sectionName][$settingName] = implode($delimiter, $newValues);
+                        } else {
+                            $config[$sectionName][$settingName]
+                                = $this->processValue($config[$sectionName][$settingName], $valueMap, $split);
                         }
-                        $config[$sectionName][$settingName] = $newValues;
-                    } elseif ($delimiter = $rules['delimiter'] ?? null) {
-                        $newValues = [];
-                        foreach (explode($delimiter, $config[$sectionName][$settingName]) as $oldValue) {
-                            $newValues[] = $this->processValue($oldValue, $valueMap, $split);
-                        }
-                        $config[$sectionName][$settingName] = implode($delimiter, $newValues);
-                    } else {
-                        $config[$sectionName][$settingName]
-                            = $this->processValue($config[$sectionName][$settingName], $valueMap, $split);
                     }
                 }
             }
