@@ -75,7 +75,7 @@ class ParentTemplate extends \Laminas\View\Helper\AbstractHelper
     {
         // We need to know where we are running, so we don't get stuck in a loop
         // if invoked from a subtheme:
-        $context = array_column(debug_backtrace(), 'file');
+        $context = array_column(debug_backtrace(~DEBUG_BACKTRACE_PROVIDE_OBJECT | DEBUG_BACKTRACE_IGNORE_ARGS, 10), 'file');
         $paths = $this->templatePathStack->getPaths();
 
         // rewind to fix problems with multiple invokes
