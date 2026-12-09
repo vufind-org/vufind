@@ -5,9 +5,9 @@
       $this->breadcrumbs()->add($this->translate('Search'), $url);
     }
     $this->breadcrumbs()->add($this->translate('Book Bag'), $this->url('cart-home'))
-      ->add($this->translate('Export Favorites'), active: true);
+      ->add($this->translate('bulk_export_dialog_title'), active: true);
 ?>
-<?=$this->component('page-title', ['title' => $this->translate('Export Favorites')]);?>
+<?=$this->component('page-title', ['title' => $this->translate('bulk_export_dialog_title')]);?>
 
 <?=$this->flashmessages()?>
 

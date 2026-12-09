@@ -185,7 +185,7 @@ class Params extends \VuFind\Search\Base\Params
         }
         if (count($config['Results_Settings']['sorted_by_index'] ?? []) > 0) {
             $this->setIndexSortedFacets(
-                $config['Results_Settings']['-sorted_by_index']
+                $config['Results_Settings']['sorted_by_index']
             );
         }
         $this->customFilterFieldName = $config['CustomFilters']['custom_filter_field'] ?? 'vufind';

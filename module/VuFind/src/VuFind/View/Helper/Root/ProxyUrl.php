@@ -31,6 +31,7 @@ namespace VuFind\View\Helper\Root;
 
 use Exception;
 use Laminas\Cache\Storage\StorageInterface as CacheAdapter;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Proxy URL view helper.
@@ -55,8 +56,12 @@ class ProxyUrl implements
      * @param ?array        $config VuFind configuration
      * @param ?CacheAdapter $cache  Cache for web service responses
      */
-    public function __construct(protected ?array $config = null, ?CacheAdapter $cache = null)
-    {
+    public function __construct(
+        #[Autowire(config: 'config')]
+        protected ?array $config = null,
+        #[Autowire(container: \VuFind\Cache\Manager::class, service: 'object')]
+        ?CacheAdapter $cache = null
+    ) {
         $this->setCacheStorage($cache);
         $this->cacheLifetime = (int)($config['EZproxy']['prefixLinksWebServiceCacheLifetime'] ?? 600);
     }
