@@ -1352,7 +1352,7 @@ class Folio extends AbstractAPI implements
      * @return array An associative array with the keys: total, holdings, electronic_holdings
      * @throws ILSException if there is an issue with a FOLIO response or the instance is not found
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getHolding($bibId, ?array $patron = null, array $options = [])
     {
         // NOTE: getHoldings() always returns something for a bibId, unless the instance is not found.
@@ -1804,10 +1804,38 @@ class Folio extends AbstractAPI implements
                     $profile->expirationDate
                 )
                 : null,
+            group: isset($profile->patronGroup)
+                ? $this->getPatronGroups()[$profile->patronGroup] ?? null
+                : null,
             nonDefaultFields: [
                 'id' => $profile->id,
             ]
         );
+    }
+
+    /**
+     * Get list of patron groups from FOLIO. Cache as needed.
+     *
+     * @return array An array mapping a patron group UUID to its group name.
+     */
+    protected function getPatronGroups(): array
+    {
+        $cacheKey = 'patronGroups';
+        $patronGroups = $this->getCachedData($cacheKey);
+        if (null == $patronGroups) {
+            $patronGroups = [];
+            // usergroups.collection.get
+            foreach (
+                $this->getPagedResults(
+                    'usergroups',
+                    '/groups'
+                ) as $patronGroup
+            ) {
+                $patronGroups[$patronGroup->id] = $patronGroup->group;
+            }
+            $this->putCachedData($cacheKey, $patronGroups);
+        }
+        return $patronGroups;
     }
 
     /**
@@ -2048,7 +2076,6 @@ class Folio extends AbstractAPI implements
      * @return array An array of associative arrays with locationID and
      * locationDisplay keys
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getPickupLocations($patron, $holdInfo = null)
     {
         if ('Delivery' == ($holdInfo['requestGroupId'] ?? null)) {
@@ -2151,7 +2178,6 @@ class Folio extends AbstractAPI implements
      * @return false|string      The default pickup location for the patron or false
      * if the user has to choose.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getDefaultPickUpLocation($patron = false, $holdDetails = null)
     {
         if ('Delivery' == ($holdDetails['requestGroupId'] ?? null)) {
@@ -3182,7 +3208,6 @@ class Folio extends AbstractAPI implements
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getProxyingUsers(array $patron): array
     {
         return $this->loadProxyUserData($patron, 'userId', 'proxyUserId');
@@ -3217,7 +3242,7 @@ class Folio extends AbstractAPI implements
      *
      * @return array An array with the acquisitions data on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getPurchaseHistory($bibID)
     {
         return [];

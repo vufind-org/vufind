@@ -34,6 +34,7 @@ use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Params;
 use VuFind\Search\Base\Results;
 use VuFind\Search\NewItemsHelper;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\SearchCommand;
 
 use function count;
@@ -74,6 +75,7 @@ class NewSearchItems extends AbstractChannelProvider implements TranslatorAwareI
      * @param NewItemsHelper                      $newItems      New items helper
      * @param array                               $options       Settings (optional)
      */
+    #[Autowire]
     public function __construct(
         protected \VuFindSearch\Service $searchService,
         protected \VuFind\Search\Params\PluginManager $paramManager,
@@ -108,7 +110,7 @@ class NewSearchItems extends AbstractChannelProvider implements TranslatorAwareI
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -128,7 +130,7 @@ class NewSearchItems extends AbstractChannelProvider implements TranslatorAwareI
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         $params = $this->paramManager->get($results->getParams()->getSearchClassId());

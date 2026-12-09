@@ -81,7 +81,7 @@ class ClientRepository implements ClientRepositoryInterface
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function validateClient($clientIdentifier, $clientSecret, $grantType): bool
     {
         if (!($config = $this->oauth2Config['Clients'][$clientIdentifier] ?? null)) {

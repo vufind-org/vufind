@@ -34,6 +34,7 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use VuFind\Db\Service\RecordServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Console command: clean up record cache.
@@ -57,8 +58,11 @@ class CleanUpRecordCacheCommand extends Command
      * @param ?string                $name          The name of the command; passing null means it
      * must be set in configure()
      */
-    public function __construct(protected RecordServiceInterface $recordService, ?string $name = null)
-    {
+    public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
+        protected RecordServiceInterface $recordService,
+        ?string $name = null
+    ) {
         parent::__construct($name);
     }
 
@@ -82,7 +86,7 @@ class CleanUpRecordCacheCommand extends Command
      *
      * @return int 0 for success
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $count = $this->recordService->cleanup();

@@ -30,6 +30,9 @@
 namespace VuFindConsole\Command\Util;
 
 use Symfony\Component\Console\Attribute\AsCommand;
+use VuFind\Db\Service\AuditEventServiceInterface;
+use VuFind\Db\Service\Feature\DeleteExpiredInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Console command: expire audit events.
@@ -45,6 +48,20 @@ use Symfony\Component\Console\Attribute\AsCommand;
 )]
 class ExpireAuditEventsCommand extends AbstractExpireCommand
 {
+    /**
+     * Constructor.
+     *
+     * @param AuditEventServiceInterface&DeleteExpiredInterface $service Service on which to expire rows
+     * @param ?string                                           $name    The name of the command
+     */
+    public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
+        AuditEventServiceInterface $service,
+        ?string $name = null
+    ) {
+        parent::__construct($service, $name);
+    }
+
     /**
      * Minimum legal age (in days) of rows to delete or null if age isn't applicable.
      *

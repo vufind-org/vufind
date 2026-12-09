@@ -193,7 +193,7 @@ class NoILS extends AbstractBase implements TranslatorAwareInterface
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $useHoldings = $this->config['settings']['useHoldings'] ?? 'none';
@@ -267,7 +267,6 @@ class NoILS extends AbstractBase implements TranslatorAwareInterface
      *
      * @return bool True if holdings exist, False if they do not
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function hasHoldings($id)
     {
         // If the ILS is offline, we should if we can look up details:
@@ -289,6 +288,7 @@ class NoILS extends AbstractBase implements TranslatorAwareInterface
      *
      * @return array
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         return [];

@@ -33,6 +33,7 @@ namespace VuFind\RecordDriver;
 
 use Psr\Log\LoggerAwareInterface;
 use VuFind\DigitalContent\OverdriveConnector;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function in_array;
 
@@ -75,7 +76,9 @@ class SolrOverdrive extends SolrMarc implements LoggerAwareInterface
      * @param ?OverdriveConnector $connector    Overdrive Connector
      */
     public function __construct(
+        #[Autowire(config: 'config')]
         ?array $mainConfig = null,
+        #[Autowire(config: 'Overdrive')]
         ?array $recordConfig = null,
         ?OverdriveConnector $connector = null
     ) {

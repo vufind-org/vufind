@@ -53,7 +53,7 @@ class Env extends AbstractBase
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function parseConfig(ConfigLocationInterface $configLocation, bool $handleParentConfig = true): array
     {
         // This handler primarily exists to provide handleInclude functionality (see below), but if used to load a
