@@ -55,6 +55,22 @@ class ExpireSessionsCommand extends AbstractExpireCommand
     use SessionRelatedTablesTrait;
 
     /**
+     * Constructor.
+     *
+     * @param SessionServiceInterface&DeleteExpiredInterface $service        Service on which to expire rows
+     * @param ServiceManager                                 $serviceManager Service manager
+     * @param ?string                                        $name           The name of the command
+     */
+    public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class, service: SessionServiceInterface::class)]
+        SessionServiceInterface $service,
+        protected ServiceManager $serviceManager,
+        ?string $name = null
+    ) {
+        parent::__construct($service, $name);
+    }
+
+    /**
      * Minimum legal age (in days) of rows to delete or null if age isn't applicable.
      *
      * @var int|float|null
@@ -82,22 +98,6 @@ class ExpireSessionsCommand extends AbstractExpireCommand
      * @var string
      */
     protected $rowLabel = 'sessions';
-
-    /**
-     * Constructor.
-     *
-     * @param SessionServiceInterface&DeleteExpiredInterface $service        Service on which to expire rows
-     * @param ServiceManager                                 $serviceManager Service manager
-     * @param ?string                                        $name           The name of the command
-     */
-    public function __construct(
-        #[Autowire(container: \VuFind\Db\Service\PluginManager::class, service: SessionServiceInterface::class)]
-        SessionServiceInterface $service,
-        protected ServiceManager $serviceManager,
-        ?string $name = null
-    ) {
-        parent::__construct($service, $name);
-    }
 
     /**
      * Run some processes after expiring.
