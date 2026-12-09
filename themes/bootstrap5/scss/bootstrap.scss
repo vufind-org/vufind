@@ -506,15 +506,15 @@ body.rtl .dropdown-menu {
         background-color: $gray-lighter;
       }
       &.account-info {
-        color: var(--#{$prefix}success);
+        color: var(--#{$prefix}success-text-emphasis);
         background-color: var(--#{$prefix}success-bg-subtle);
       }
       &.account-warning {
-        color: var(--#{$prefix}warning);
+        color: var(--#{$prefix}warning-text-emphasis);
         background-color: var(--#{$prefix}warning-bg-subtle);
       }
       &.account-alert {
-        color: var(--#{$prefix}danger);
+        color: var(--#{$prefix}danger-text-emphasis);
         background-color: var(--#{$prefix}danger-bg-subtle);
       }
     }
