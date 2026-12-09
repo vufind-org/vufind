@@ -59,7 +59,6 @@ abstract class AbstractAPI extends AbstractBase implements
     use \VuFind\Log\LoggerAwareTrait {
         logError as error;
     }
-    use \VuFindHttp\HttpServiceAwareTrait;
     use GuzzleServiceAwareTrait;
 
     /**
@@ -98,26 +97,6 @@ abstract class AbstractAPI extends AbstractBase implements
     {
         $concurrency = (int)($this->config['Catalog']['concurrency'] ?? 1);
         return $this->pool ??= new GuzzleLivePool($this->getClient(), $concurrency);
-    }
-
-    /**
-     * Guzzle client.
-     *
-     * @var \GuzzleHttp\Client
-     */
-    protected $client;
-
-    /**
-     * Get the class' Guzzle client, instantiating it if needed.
-     *
-     * @return \GuzzleHttp\Client
-     */
-    protected function getClient(): \GuzzleHttp\Client
-    {
-        return $this->client ??= $this->getGuzzleService()->createClient(
-            $this->config['API']['base_url'],
-            120
-        );
     }
 
     /**
