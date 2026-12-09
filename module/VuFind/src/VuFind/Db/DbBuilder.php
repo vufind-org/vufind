@@ -34,6 +34,7 @@ use Doctrine\DBAL\Exception as DBALException;
 use Exception;
 use VuFind\Config\Version;
 use VuFind\Db\Migration\MigrationLoader;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function in_array;
 
@@ -56,6 +57,7 @@ class DbBuilder
      *
      * @return void
      */
+    #[Autowire]
     public function __construct(protected ConnectionFactory $dbFactory, protected MigrationLoader $migrationLoader)
     {
     }

@@ -125,7 +125,24 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
         $container->set(ConfigManagerInterface::class, $this->getMockConfigManager(
             fn () => $this->mockConfigFiles
         ));
-        $sectionManager = new SectionManager($container);
+        $sectionManager = new SectionManager(
+            $container,
+            [
+                'abstract_factories' => [
+                    \VuFind\ServiceManager\AbstractPluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+                'aliases' => [
+                    'accountMenu' => \VuFind\Navigation\AccountMenu::class,
+                    'adminMenu' => \VuFind\Navigation\AdminMenu::class,
+                    'footerMenu' => \VuFind\Navigation\FooterMenu::class,
+                    'headerBar' => \VuFind\Navigation\HeaderBar::class,
+                    'siteMap' => \VuFind\Navigation\SiteMap::class,
+                ],
+            ]
+        );
         $container->set(SectionManager::class, $sectionManager);
         $service = new SectionService(
             $container->get(ConfigManagerInterface::class),

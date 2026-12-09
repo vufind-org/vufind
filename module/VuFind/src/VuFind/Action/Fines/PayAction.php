@@ -40,7 +40,8 @@ use VuFind\ActionHelper\FlashMessagesHelper;
 use VuFind\ActionHelper\FormHelper;
 use VuFind\ActionHelper\LoginHelper;
 use VuFind\ActionHelper\RedirectHelper;
-use VuFind\Auth\Manager as AuthManager;
+use VuFind\Application\CurrentContext;
+use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\AuditEventServiceInterface;
 use VuFind\Db\Service\PaymentServiceInterface;
 use VuFind\Db\Service\PluginManager as DbServicePluginManager;
@@ -75,7 +76,6 @@ class PayAction extends AbstractFinesAction implements LoggerAwareInterface
     /**
      * Constructor.
      *
-     * @param AuthManager                $authManager          Authentication manager
      * @param Connection                 $ilsConnection        ILS connection
      * @param RecordsHelper              $ilsRecordsHelper     ILS records helper
      * @param CurrencyFormatter          $currencyFormatter    Currency formatter
@@ -85,9 +85,9 @@ class PayAction extends AbstractFinesAction implements LoggerAwareInterface
      * @param array                      $config               VuFind configuration
      * @param CsrfInterface              $csrf                 CSRF validator
      * @param ServerUrlHelper            $serverUrlHelper      Server URL helper
+     * @param ?UserEntityInterface       $currentUser          Current user
      */
     public function __construct(
-        AuthManager $authManager,
         Connection $ilsConnection,
         RecordsHelper $ilsRecordsHelper,
         CurrencyFormatter $currencyFormatter,
@@ -100,9 +100,10 @@ class PayAction extends AbstractFinesAction implements LoggerAwareInterface
         array $config,
         protected CsrfInterface $csrf,
         protected ServerUrlHelper $serverUrlHelper,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        protected ?UserEntityInterface $currentUser,
     ) {
         parent::__construct(
-            $authManager,
             $ilsConnection,
             $ilsRecordsHelper,
             $currencyFormatter,
@@ -165,8 +166,8 @@ class PayAction extends AbstractFinesAction implements LoggerAwareInterface
         array $patron,
         array $templateParams
     ): ?ResponseInterface {
-        if (!($user = $this->authManager->getUserObject())) {
-            throw new Exception('Could not get user');
+        if (!$this->currentUser) {
+            throw new Exception('Current user unavailable');
         }
 
         $flashMessages = $this->getHelper(FlashMessagesHelper::class);
@@ -212,7 +213,7 @@ class PayAction extends AbstractFinesAction implements LoggerAwareInterface
                 $response = $this->onlinePaymentManager->startPayment(
                     $returnUrl,
                     $notifyUrl,
-                    $user,
+                    $this->currentUser,
                     $patron,
                     $templateParams['selectedAmount'],
                     $templateParams['selectedFines'],

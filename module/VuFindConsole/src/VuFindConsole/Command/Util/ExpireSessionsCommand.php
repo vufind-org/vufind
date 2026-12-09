@@ -30,9 +30,11 @@
 namespace VuFindConsole\Command\Util;
 
 use Symfony\Component\Console\Attribute\AsCommand;
+use VuFind\Db\Service\Feature\DeleteExpiredInterface;
+use VuFind\Db\Service\SessionServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
-use VuFind\Db\Service\Feature\DeleteExpiredInterface;
 use VuFind\Db\Service\PluginManager as ServiceManager;
 use VuFind\Session\SessionRelatedTablesTrait;
 
@@ -84,15 +86,15 @@ class ExpireSessionsCommand extends AbstractExpireCommand
     /**
      * Constructor.
      *
-     * @param DeleteExpiredInterface $service        Service on which to expire rows
-     * @param ?string                $name           The name of the command; passing null means it
-     *                                               must be set in configure()
-     * @param ServiceManager         $serviceManager Service manager
+     * @param SessionServiceInterface&DeleteExpiredInterface $service        Service on which to expire rows
+     * @param ServiceManager                                 $serviceManager Service manager
+     * @param ?string                                        $name           The name of the command
      */
     public function __construct(
-        DeleteExpiredInterface $service,
-        ?string $name,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class, service: SessionServiceInterface::class)]
+        SessionServiceInterface $service,
         protected ServiceManager $serviceManager,
+        ?string $name = null
     ) {
         parent::__construct($service, $name);
     }

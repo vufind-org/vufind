@@ -358,7 +358,7 @@ class Virtua extends AbstractBase implements \VuFindHttp\HttpServiceAwareInterfa
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         // Strip off the prefix from vtls exports
@@ -1072,6 +1072,7 @@ class Virtua extends AbstractBase implements \VuFindHttp\HttpServiceAwareInterfa
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         // Strip off the prefix from vtls exports

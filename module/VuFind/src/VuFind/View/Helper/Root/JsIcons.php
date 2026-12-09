@@ -29,6 +29,8 @@
 
 namespace VuFind\View\Helper\Root;
 
+use VuFind\ServiceManager\Factory\Autowire;
+
 /**
  * JsIcons helper for passing icon HTML to Javascript.
  *
@@ -48,6 +50,7 @@ class JsIcons extends AbstractJsStrings
      * @param string $varName    Variable name to store icons
      */
     public function __construct(
+        #[Autowire(container: 'ViewHelperManager')]
         protected Icon $iconHelper,
         string $varName = 'vufindIconString'
     ) {
@@ -62,7 +65,7 @@ class JsIcons extends AbstractJsStrings
      *
      * @return string
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     protected function mapValue($icon, string $key): string
     {
         return ($this->iconHelper)($icon);

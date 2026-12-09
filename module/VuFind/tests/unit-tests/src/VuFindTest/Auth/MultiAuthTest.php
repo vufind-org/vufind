@@ -55,7 +55,17 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
     {
         $container = new \VuFindTest\Container\MockContainer($this);
         $container->set(\VuFind\Log\Logger::class, $this->createMock(\Psr\Log\LoggerInterface::class));
-        $manager = new \VuFind\Auth\PluginManager($container);
+        $manager = new \VuFind\Auth\PluginManager(
+            $container,
+            [
+                'abstract_factories' => [
+                    \VuFind\Auth\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+            ]
+        );
         $obj = $manager->get('MultiAuth');
         $obj->setPluginManager($manager);
         $obj->setConfig($config ?? $this->getAuthConfig());

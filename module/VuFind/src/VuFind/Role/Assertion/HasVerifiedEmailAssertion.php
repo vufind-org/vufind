@@ -52,7 +52,7 @@ class HasVerifiedEmailAssertion implements AssertionInterface
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function assert(
         string $permission,
         ?object $identity = null,

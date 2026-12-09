@@ -30,6 +30,7 @@
 namespace VuFind\Content\Covers;
 
 use DOMDocument;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Syndetics cover content loader.
@@ -56,8 +57,10 @@ class Syndetics extends \VuFind\Content\AbstractCover implements \VuFind\Http\Ca
      *
      * @param ?array $config Syndetics configuration
      */
-    public function __construct(?array $config = null)
-    {
+    public function __construct(
+        #[Autowire(config: 'config', path: 'Syndetics')]
+        ?array $config = null
+    ) {
         $this->useSyndeticsCoverImageFallback = $config['use_syndetics_cover_image_fallback'] ?? false;
         $this->supportsIsbn = $this->supportsIssn = $this->supportsOclc
             = $this->supportsUpc = $this->cacheAllowed = true;

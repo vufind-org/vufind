@@ -488,7 +488,7 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
             case 'url':
             case 'hidden':
                 $conf['value'] = $value;
-                // no break
+                break;
             case 'date':
                 $conf['value'] = $value;
                 if (isset($el['minValue'])) {

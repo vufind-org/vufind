@@ -98,7 +98,7 @@ class Stripe extends AbstractBase implements
      *
      * @throws PaymentException
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function startPayment(
         string $returnBaseUrl,
         string $notifyBaseUrl,
@@ -215,7 +215,7 @@ class Stripe extends AbstractBase implements
      *
      * @throws PaymentException
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function processPaymentResponse(
         PaymentEntityInterface $payment,
         \Laminas\Http\Request $request

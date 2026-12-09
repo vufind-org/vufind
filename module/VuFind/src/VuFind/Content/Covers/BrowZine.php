@@ -74,7 +74,7 @@ class BrowZine extends \VuFind\Content\AbstractCover
      *
      * @return string|bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getUrl($key, $size, $ids)
     {
         // Don't bother trying if ISSN is missing:

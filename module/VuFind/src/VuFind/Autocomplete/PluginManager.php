@@ -41,50 +41,6 @@ namespace VuFind\Autocomplete;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'none' => None::class,
-        'eds' => Eds::class,
-        'oclcidentities' => None::class,
-        'search2' => Search2::class,
-        'search2cn' => Search2CN::class,
-        'solr' => Solr::class,
-        'solrauth' => SolrAuth::class,
-        'solrcn' => SolrCN::class,
-        'solrreserves' => SolrReserves::class,
-        'tag' => Tag::class,
-        'solrprefix' => SolrPrefix::class,
-        // for legacy 1.x compatibility
-        'noautocomplete' => 'None',
-        'oclcidentitiesautocomplete' => 'None',
-        'solrautocomplete' => 'Solr',
-        'solrauthautocomplete' => 'SolrAuth',
-        'solrcnautocomplete' => 'SolrCN',
-        'solrreservesautocomplete' => 'SolrReserves',
-        'tagautocomplete' => 'Tag',
-    ];
-
-    /**
-     * Constructor.
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param mixed $configOrContainerInstance Configuration or container instance
-     * @param array $v3config                  If $configOrContainerInstance is a
-     * container, this value will be passed to the parent constructor.
-     */
-    public function __construct(
-        $configOrContainerInstance = null,
-        array $v3config = []
-    ) {
-        parent::__construct($configOrContainerInstance, $v3config);
-        $this->addAbstractFactory(PluginFactory::class);
-    }
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

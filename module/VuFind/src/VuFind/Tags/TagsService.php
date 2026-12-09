@@ -39,6 +39,7 @@ use VuFind\Db\Service\TagServiceInterface;
 use VuFind\Db\Service\UserListServiceInterface;
 use VuFind\Record\ResourcePopulator;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 use function is_array;
@@ -65,11 +66,16 @@ class TagsService
      * @param bool                         $caseSensitive       Are tags case sensitive?
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected TagServiceInterface $tagDbService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ResourceTagsServiceInterface $resourceTagsService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected UserListServiceInterface $userListService,
         protected ResourcePopulator $resourcePopulator,
+        #[Autowire(config: 'config', path: 'Social/max_tag_length', default: 64)]
         protected int $maxLength = 64,
+        #[Autowire(config: 'config', path: 'Social/case_sensitive_tags', default: false)]
         protected bool $caseSensitive = false
     ) {
     }

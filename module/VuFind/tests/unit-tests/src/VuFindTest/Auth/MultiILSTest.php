@@ -304,9 +304,18 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
             );
         $mockDbServiceManager = new MockDbServicePluginManager($this);
         $mockDbServiceManager->set(UserServiceInterface::class, $mockUserService);
-        $this->container
-            ->set(\VuFind\Db\Service\PluginManager::class, $mockDbServiceManager);
-        $driverManager = new \VuFind\ILS\Driver\PluginManager($this->container);
+        $this->container->set(\VuFind\Db\Service\PluginManager::class, $mockDbServiceManager);
+        $driverManager = new \VuFind\ILS\Driver\PluginManager(
+            $this->container,
+            [
+                'abstract_factories' => [
+                    \VuFind\ILS\Driver\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+            ]
+        );
         $parts = explode('\\', $driver::class);
         $driverClass = end($parts);
         $mockConfigManager = $this->getMockConfigManager(

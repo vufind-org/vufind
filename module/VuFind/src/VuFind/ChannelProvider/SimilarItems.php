@@ -33,6 +33,7 @@ use VuFind\Http\RouteHelper;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Results;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\RetrieveCommand;
 use VuFindSearch\Command\SimilarCommand;
 
@@ -67,6 +68,7 @@ class SimilarItems extends AbstractChannelProvider implements TranslatorAwareInt
      * @param RouteHelper           $routeHelper   Route helper
      * @param array                 $options       Settings (optional)
      */
+    #[Autowire]
     public function __construct(
         protected \VuFindSearch\Service $searchService,
         protected RouteHelper $routeHelper,

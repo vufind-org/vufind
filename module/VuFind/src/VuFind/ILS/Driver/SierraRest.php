@@ -625,7 +625,7 @@ class SierraRest extends AbstractBase implements
      * id, availability (boolean), status, location, reserve, callnumber, duedate,
      * number, barcode.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         return $this->getItemStatusesForBib($id, true, $patron);
@@ -641,7 +641,7 @@ class SierraRest extends AbstractBase implements
      *
      * @return mixed     An array with the acquisitions data on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         return [];
@@ -675,7 +675,6 @@ class SierraRest extends AbstractBase implements
      * @return ?array          Associative array of patron info on successful login,
      * null on unsuccessful login.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function patronLogin($username, $password)
     {
         // If we are using a patron-specific access grant, we can bypass

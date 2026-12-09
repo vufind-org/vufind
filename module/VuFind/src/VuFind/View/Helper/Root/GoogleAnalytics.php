@@ -29,7 +29,6 @@
 
 namespace VuFind\View\Helper\Root;
 
-use VuFind\ServiceManager\Factory\Autowire;
 use VuFindTheme\View\Helper\AssetManager;
 
 /**
@@ -59,7 +58,6 @@ class GoogleAnalytics
      */
     public function __construct(
         protected ?string $key,
-        #[Autowire(container: 'ViewHelperManager')]
         protected AssetManager $assetManager,
         array $options = []
     ) {
@@ -71,7 +69,6 @@ class GoogleAnalytics
      *
      * @return string
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getRawJavascript()
     {
         return <<<JS

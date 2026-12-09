@@ -89,7 +89,7 @@ class ScopeRepository implements ScopeRepositoryInterface
      *
      * @return ScopeEntityInterface[]
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function finalizeScopes(
         array $scopes,
         $grantType,

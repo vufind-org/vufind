@@ -55,7 +55,7 @@ class Deprecated extends AbstractChannelProvider
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -73,7 +73,7 @@ class Deprecated extends AbstractChannelProvider
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         return [];

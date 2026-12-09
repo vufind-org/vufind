@@ -34,6 +34,8 @@ namespace VuFind\View\FlashMessenger;
 use Closure;
 use Laminas\Session\Container;
 use Laminas\Stdlib\SplQueue;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Session\SessionContainerRegistry;
 
 /**
  * Flash messenger.
@@ -93,8 +95,10 @@ class FlashMessenger implements FlashMessengerInterface
      *
      * @param Closure $sessionContainerFactory Session container factory callback
      */
-    public function __construct(protected Closure $sessionContainerFactory)
-    {
+    public function __construct(
+        #[Autowire(container: SessionContainerRegistry::class, service: 'FlashMessenger', lazyLoad: true)]
+        protected Closure $sessionContainerFactory
+    ) {
     }
 
     /**

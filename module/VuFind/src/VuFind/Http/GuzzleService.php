@@ -31,6 +31,7 @@ namespace VuFind\Http;
 
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\ResponseInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function array_is_list;
 use function strlen;
@@ -47,13 +48,6 @@ use function strlen;
  */
 class GuzzleService implements HttpServiceInterface
 {
-    /**
-     * VuFind configuration.
-     *
-     * @var array
-     */
-    protected $config;
-
     /**
      * Regular expression matching a request to localhost or hosts
      * that are not proxied.
@@ -81,9 +75,10 @@ class GuzzleService implements HttpServiceInterface
      *
      * @return void
      */
-    public function __construct(array $config)
-    {
-        $this->config = $config;
+    public function __construct(
+        #[Autowire(config: 'config')]
+        protected array $config
+    ) {
         if (isset($config['Proxy']['localAddressesRegEx'])) {
             $this->localAddressesRegEx = $config['Proxy']['localAddressesRegEx'];
         }
@@ -165,7 +160,7 @@ class GuzzleService implements HttpServiceInterface
             'headers' => array_merge(
                 [
                     'Content-Type' => $type,
-                    'Content-Length' => strlen($body ?? ''),
+                    'Content-Length' => (string)strlen($body ?? ''),
                 ],
                 $headers
             ),

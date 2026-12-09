@@ -377,7 +377,7 @@ class Database extends AbstractBase
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function supportsPasswordRecovery(?string $target = null): bool
     {
         return true;
@@ -455,7 +455,7 @@ class Database extends AbstractBase
      *
      * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getPasswordPolicy(?string $target = null): array
     {
         $policy = parent::getPasswordPolicy();
