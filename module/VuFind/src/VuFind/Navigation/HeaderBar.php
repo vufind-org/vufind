@@ -157,11 +157,11 @@ class HeaderBar extends AbstractMenu
     /**
      * Return context variables that can be used to render the section.
      *
-     * @param PageRegion|string|null $pageRegion Page region in which the section is used (optional)
+     * @param PageRegion|string $pageRegion Page region in which the section is used (optional)
      *
      * @return ?array Context variables, or null if section should not be rendered
      */
-    public function getSectionContext(PageRegion|string|null $pageRegion = null): ?array
+    public function getSectionContext(PageRegion|string $pageRegion = PageRegion::Default): ?array
     {
         if (null === ($context = parent::getSectionContext($pageRegion))) {
             return null;
@@ -188,21 +188,21 @@ class HeaderBar extends AbstractMenu
                   attributes:
                     id: feedbackLink
                     data-lightbox: data-lightbox
-                  siteMapPageTemplate: Section/SiteMap/SiteMap-feedback.phtml
+                  siteMapPageTemplate: Section/SiteMap/item-feedback.phtml
 
-                - template: Section/HeaderBar/HeaderBar-cart.phtml
+                - template: Section/HeaderBar/item-cart.phtml
                   checkMethod: checkCart
-                  siteMapPageTemplate: Section/SiteMap/SiteMap-cart.phtml
+                  siteMapPageTemplate: Section/SiteMap/item-cart.phtml
 
-                - template: Section/HeaderBar/HeaderBar-account.phtml
+                - template: Section/HeaderBar/item-account.phtml
                   checkMethod: checkAccount
-                  siteMapPageTemplate: Section/SiteMap/SiteMap-account.phtml
+                  siteMapPageTemplate: Section/SiteMap/item-account.phtml
 
-                - template: Section/HeaderBar/HeaderBar-themeOptions.phtml
+                - template: Section/HeaderBar/item-themeOptions.phtml
                   checkMethod: checkThemeOptions
                   excludeFromSiteMapPage: true
 
-                - template: Section/HeaderBar/HeaderBar-allLangs.phtml
+                - template: Section/HeaderBar/item-allLangs.phtml
                   checkMethod: checkAllLangs
                   excludeFromSiteMapPage: true
             YAML;

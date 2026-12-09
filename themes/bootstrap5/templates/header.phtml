@@ -1,4 +1,4 @@
-<?=$this->section('HeaderBar')->render()?>
+<?=$this->section('HeaderBar')->render(pageRegion: \VuFind\Section\PageRegion::Header)?>
 <?php if ($searchbox = $this->globals()['searchbox']): ?>
   <div class="search container navbar">
     <div class="nav searchbox hidden-print" role="search">

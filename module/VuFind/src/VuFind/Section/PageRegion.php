@@ -40,6 +40,7 @@ namespace VuFind\Section;
  */
 enum PageRegion: string
 {
+    case Default = 'default'; // Used when a region has not been specified.
     case Header = 'header';
     case MenuTabs = 'menuTabs';
     case Footer = 'footer';

@@ -29,6 +29,7 @@
 
 namespace VuFind\View\Helper\Root;
 
+use Exception;
 use Laminas\View\Resolver\ResolverInterface;
 use VuFind\Section\PageRegion;
 use VuFind\Section\Plugin\SectionInterface;
@@ -158,15 +159,24 @@ class Section
     /**
      * Render a section.
      *
-     * @param array                  $context    Additional context to be merged with section context (optional)
-     * @param PageRegion|string|null $pageRegion Page region in which the section is used (optional)
-     * @param ?string                $template   File name of template used to render section (call specific, optional)
+     * The template used will be the first existing template from the following:
+     *   - render call specific template
+     *   - invoke call specific template
+     *   - key and region based template
+     *   - class and region based template
+     *   - region based template.
+     *
+     * Keys and brief class names are mapped to folder names.
+     *
+     * @param array             $context    Additional context to be merged with section context (optional)
+     * @param PageRegion|string $pageRegion Page region in which the section is used (optional)
+     * @param ?string           $template   File name of template used to render section (call specific, optional)
      *
      * @return string
      */
     public function render(
         array $context = [],
-        PageRegion|string|null $pageRegion = null,
+        PageRegion|string $pageRegion = PageRegion::Default,
         ?string $template = null
     ): string {
         if (null === ($sectionContext = $this->section->getSectionContext($pageRegion))) {
@@ -176,21 +186,32 @@ class Section
         $mergedContext[self::SECTION_PLUGIN_KEY] = $this->section;
         $mergedContext[self::SECTION_CONTEXT_KEY] = $sectionContext;
         $mergedContext[self::ADDITIONAL_CONTEXT_KEY] = $context;
-        $template ??= $this->template ?? ($this->defaultTemplateDir . '/' . $this->key . '.phtml');
+
+        // Render or invoke call specific template.
+        $template ??= $this->template;
         if ($template && $this->viewResolver->resolve($template)) {
             return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
         }
-        $className = $this->section::class;
-        // If a page region is specified, try to use a region specific template.
-        if (null !== $pageRegion) {
-            $briefClass = $this->getBriefClass($className);
-            $template = "{$this->defaultTemplateDir}/$briefClass/$briefClass-{$pageRegion->value}.phtml";
-            if ($this->viewResolver->resolve($template)) {
-                return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
-            }
+
+        // Key and region based template.
+        $template = "{$this->defaultTemplateDir}/{$this->key}/region-{$pageRegion->value}.phtml";
+        if ($this->viewResolver->resolve($template)) {
+            return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
         }
-        // Finally try regular class-based template rendering.
-        $template = $this->defaultTemplateDir . '/%s.phtml';
-        return $this->renderClassTemplate($template, $className, $mergedContext);
+
+        // Class and region based template
+        $briefClass = $this->getBriefClass($this->section::class);
+        $template = "{$this->defaultTemplateDir}/$briefClass/region-{$pageRegion->value}.phtml";
+        if ($this->viewResolver->resolve($template)) {
+            return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
+        }
+
+        // Region based template.
+        $template = "{$this->defaultTemplateDir}/region-{$pageRegion->value}.phtml";
+        if ($this->viewResolver->resolve($template)) {
+            return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
+        }
+
+        throw new Exception('No matching template found');
     }
 }

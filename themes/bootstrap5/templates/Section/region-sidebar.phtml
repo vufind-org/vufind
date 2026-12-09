@@ -1,10 +1,14 @@
-<div class="<?=$this->layoutClass('sidebar')?>" id="myresearch-sidebar" role="navigation" aria-label="<?=$this->transEsc('account_menu_label')?>">
+<?php
+  $sidebarAttributes = $this->htmlAttributes($this->sidebarAttributes ?? []);
+  $sidebarAttributes->add('class', $this->layoutClass('sidebar'));
+  $sidebarAttributes['role'] = 'navigation';
+?>
+<div<?=$sidebarAttributes?>>
   <?=$this->component('hide-offcanvas-button')?>
   <?php foreach ($this->menu as $menuGroup): ?>
     <?=$this->component('menu-group', [
       'menuGroup' => $menuGroup,
       'idPrefix' => $this->idPrefix ?? null,
-      'navAttributes' => ['class' => 'myresearch-menu'],
       'iconMethodObject' => $this->{\VuFind\View\Helper\Root\Section::SECTION_PLUGIN_KEY} ?? null,
       'active' => $this->active ?? null,
       'requestUri' => $this->requestUri ?? null,
@@ -13,4 +17,3 @@
   <?php endforeach ?>
   <?= $this->sidebarEndHtml ?? '' ?>
 </div>
-

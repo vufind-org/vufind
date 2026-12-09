@@ -6,14 +6,13 @@
    *                                           - label
    *                                           - MenuItems
    * @property ?string $idPrefix             ID prefix (optional)
-   * @property ?array  $navAttributes        Additional attributes to apply to the nav element (optional)
    * @property ?object $iconMethodObject     Object implementing possible icon methods (optional)
    * @property ?string $active               Name of the active item in the menu (optional)
    * @property ?string $requestUri           Request URI (optional)
    * @property ?array  $activeItemParentPath Parent path for the currently active item (optional)
    */
 
-  $navAttributes = $this->htmlAttributes($this->navAttributes ?? []);
+  $navAttributes = $this->htmlAttributes($menuGroup['navAttributes'] ?? []);
   if ($id = $menuGroup['id'] ?? null) {
     if ($idPrefix = $this->idPrefix ?? null) {
       $id = $idPrefix . $id;

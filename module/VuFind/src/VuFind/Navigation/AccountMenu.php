@@ -40,6 +40,8 @@ use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\DigitalContent\OverdriveConnector;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\Http\RouteHelper;
+use VuFind\I18n\Translator\TranslatorAwareInterface;
+use VuFind\I18n\Translator\TranslatorAwareTrait;
 use VuFind\ILS\Connection;
 use VuFind\Role\PermissionManager;
 use VuFind\Section\PageRegion;
@@ -59,8 +61,10 @@ use function in_array;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
  */
-class AccountMenu extends AbstractMenu
+class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 {
+    use TranslatorAwareTrait;
+
     /**
      * Constructor.
      *
@@ -167,19 +171,26 @@ class AccountMenu extends AbstractMenu
     /**
      * Return context variables that can be used to render the section.
      *
-     * @param PageRegion|string|null $pageRegion Page region in which the section is used (optional)
+     * @param PageRegion|string $pageRegion Page region in which the section is used (optional)
      *
      * @return ?array Context variables, or null if section should not be rendered
      */
-    public function getSectionContext(PageRegion|string|null $pageRegion = null): ?array
+    public function getSectionContext(PageRegion|string $pageRegion = PageRegion::Default): ?array
     {
         if (
-            null !== ($context = parent::getSectionContext($pageRegion))
-            && $pageRegion !== PageRegion::MenuTabs
+            null === ($context = parent::getSectionContext($pageRegion))
+            || $pageRegion === PageRegion::MenuTabs
         ) {
-            // set items for legacy backward compatibility, might be removed in future releases
-            $context['items'] = $this->getMenu()['Account']['MenuItems'] ?? [];
+            return $context;
         }
+        if ($pageRegion === PageRegion::Sidebar) {
+            $context['sidebarAttributes'] = [
+                'id' => 'myresearch-sidebar',
+                'aria-label' => $this->translate('account_menu_label'),
+            ];
+        }
+        // set items for legacy backward compatibility, might be removed in future releases
+        $context['items'] = $this->getMenu()['Account']['MenuItems'] ?? [];
         return $context;
     }
 
@@ -245,6 +256,8 @@ class AccountMenu extends AbstractMenu
             Account:
               label: Your Account
               id: acc-menu-acc-header
+              navAttributes:
+                class: myresearch-menu
               class: account-menu
               MenuItems:
                 - name: favorites
