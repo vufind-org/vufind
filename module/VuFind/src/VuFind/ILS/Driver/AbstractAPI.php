@@ -29,11 +29,12 @@
 
 namespace VuFind\ILS\Driver;
 
-use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Response;
 use Psr\Log\LoggerAwareInterface;
 use VuFind\Exception\BadConfig;
 use VuFind\Exception\ILS as ILSException;
+use VuFind\Http\GuzzleServiceAwareInterface;
+use VuFind\Http\GuzzleServiceAwareTrait;
 
 use function in_array;
 use function is_string;
@@ -48,12 +49,34 @@ use function is_string;
  * @link     https://vufind.org/wiki/development:plugins:ils_drivers Wiki
  */
 abstract class AbstractAPI extends AbstractBase implements
+    GuzzleServiceAwareInterface,
     LoggerAwareInterface
 {
+    use GuzzleServiceAwareTrait;
     use \VuFind\Log\LoggerAwareTrait {
         logError as error;
     }
     use \VuFindHttp\HttpServiceAwareTrait;
+
+    /**
+     * Guzzle client.
+     *
+     * @var \GuzzleHttp\Client
+     */
+    protected $client;
+
+    /**
+     * Get the class' Guzzle client, instantiating it if needed.
+     *
+     * @return \GuzzleHttp\Client
+     */
+    protected function getClient(): \GuzzleHttp\Client
+    {
+        return $this->client ??= $this->getGuzzleService()->createClient(
+            $this->config['API']['base_url'],
+            120
+        );
+    }
 
     /**
      * Allow default corrections to all requests.
@@ -174,18 +197,15 @@ abstract class AbstractAPI extends AbstractBase implements
         // Add default headers and parameters
         [$req_headers, $params] = $this->preRequest($headers, $params);
 
-        $client = new Client([
-            'base_uri' => $this->config['API']['base_url'],
-            'headers' => $req_headers,
-            'timeout' => 120,
-            'http_errors' => false,
-        ]);
-
         if ($this->logger) {
             $this->debugRequest($method, $path, $debugParams ?? $params, $req_headers);
         }
 
         // Add params
+        $options = [
+            'base_uri' => $this->config['API']['base_url'],
+            'headers' => $req_headers,
+        ];
         if (in_array($method, ['GET', 'DELETE'])) {
             $options['query'] = $params;
         } else {
@@ -198,7 +218,7 @@ abstract class AbstractAPI extends AbstractBase implements
 
         $startTime = microtime(true);
         try {
-            $response = $client->request($method, $path, $options);
+            $response = $this->getClient()->request($method, $path, $options);
         } catch (\Exception $e) {
             $this->logError('Unexpected ' . $e::class . ': ' . (string)$e);
             throw new ILSException('Error during send operation.');
