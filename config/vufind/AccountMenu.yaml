@@ -8,6 +8,7 @@
 #   - name: name of a group
 #   - label: text shown as group header, will be translated - required
 #   - id: html id for the group - required
+#   - navAttributes: attributes for the nav element enclosing the list of items
 #   - class: class for the list of items
 #   - MenuItems: items shown in the menu - required
 #   - checkMethod: the name of an AccountMenu section plugin method to perform
@@ -39,6 +40,8 @@
 Account:
   label: Your Account
   id: acc-menu-acc-header
+  navAttributes:
+    class: myresearch-menu
   class: account-menu
   MenuItems:
     - name: favorites

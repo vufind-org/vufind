@@ -1,5 +1,5 @@
 <footer class="hidden-print">
-  <?=$this->section('FooterMenu')->render()?>
+  <?=$this->section('FooterMenu')->render(pageRegion: \VuFind\Section\PageRegion::Footer)?>
   <?php if ($poweredBy = $this->globals()['poweredBy']): ?>
     <div class="poweredby">
       <?php // HTML intentionally allowed in the message! ?>

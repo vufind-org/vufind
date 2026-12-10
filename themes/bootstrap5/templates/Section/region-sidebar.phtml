@@ -1,0 +1,19 @@
+<?php
+  $sidebarAttributes = $this->htmlAttributes($this->sidebarAttributes ?? []);
+  $sidebarAttributes->add('class', $this->layoutClass('sidebar'));
+  $sidebarAttributes['role'] = 'navigation';
+?>
+<div<?=$sidebarAttributes?>>
+  <?=$this->component('hide-offcanvas-button')?>
+  <?php foreach ($this->menu as $menuGroup): ?>
+    <?=$this->component('menu-group', [
+      'menuGroup' => $menuGroup,
+      'idPrefix' => $this->idPrefix ?? null,
+      'iconMethodObject' => $this->{\VuFind\View\Helper\Root\Section::SECTION_PLUGIN_KEY} ?? null,
+      'active' => $this->active ?? null,
+      'requestUri' => $this->requestUri ?? null,
+      'activeItemParentPath' => $this->activeItemParentPath ?? null,
+    ])?>
+  <?php endforeach ?>
+  <?= $this->sidebarEndHtml ?? '' ?>
+</div>

@@ -29,7 +29,9 @@
 
 namespace VuFind\View\Helper\Root;
 
+use Exception;
 use Laminas\View\Resolver\ResolverInterface;
+use VuFind\Section\PageRegion;
 use VuFind\Section\Plugin\SectionInterface;
 use VuFind\Section\SectionServiceInterface;
 use VuFind\ServiceManager\Factory\Autowire;
@@ -75,6 +77,13 @@ class Section
     protected string $defaultTemplateDir = 'Section';
 
     /**
+     * Key.
+     *
+     * @var string
+     */
+    protected string $key;
+
+    /**
      * Section.
      *
      * @var SectionInterface
@@ -84,9 +93,16 @@ class Section
     /**
      * Template to use for the section.
      *
-     * @var string
+     * @var ?string
      */
-    protected string $template;
+    protected ?string $template;
+
+    /**
+     * Cache of resolve results.
+     *
+     * @var array
+     */
+    protected array $resolveCache = [];
 
     /**
      * Constructor.
@@ -111,7 +127,7 @@ class Section
      *
      * @param string       $key      Section key
      * @param array|string $config   Configuration or configuration path (optional)
-     * @param ?string      $template File name of template used to render section (optional)
+     * @param ?string      $template File name of template used to render section (persistent, optional)
      *
      * @return static
      */
@@ -120,17 +136,13 @@ class Section
         array|string $config = SectionServiceInterface::DEFAULT_CONFIG_NAME,
         ?string $template = null
     ): static {
+        $this->key = $key;
         // Always call section service as the configuration might be different.
         if (is_string($config)) {
             $config = $this->sectionService->getSectionConfig($key, $config);
         }
         $this->section = $this->sectionService->getSection($key, $config);
-
-        if (null === $template) {
-            $template = $this->defaultTemplateDir . '/' . $key . '.phtml';
-        }
         $this->template = $template;
-
         return $this;
     }
 
@@ -154,24 +166,66 @@ class Section
     /**
      * Render a section.
      *
-     * @param array $context Additional context to be merged with section context (optional)
+     * The template used will be the first existing template from the following:
+     *   - render call specific template
+     *   - invoke call specific template
+     *   - key and region based template
+     *   - class and region based template
+     *   - key based template
+     *   - class based template
+     *   - region based template.
+     *
+     * Keys and brief class names are mapped to folder names.
+     *
+     * @param array                  $context    Additional context to be merged with section context (optional)
+     * @param PageRegion|string|null $pageRegion Page region in which the section is used (optional)
+     * @param ?string                $template   File name of template used to render section (call specific, optional)
      *
      * @return string
      */
-    public function render(array $context = []): string
-    {
-        $sectionContext = $this->section->getSectionContext();
+    public function render(
+        array $context = [],
+        PageRegion|string|null $pageRegion = null,
+        ?string $template = null
+    ): string {
+        if (null === ($sectionContext = $this->section->getSectionContext($pageRegion))) {
+            return '';
+        }
+        $template ??= $this->template;
         $mergedContext = array_merge($sectionContext, $context);
         $mergedContext[self::SECTION_PLUGIN_KEY] = $this->section;
         $mergedContext[self::SECTION_CONTEXT_KEY] = $sectionContext;
         $mergedContext[self::ADDITIONAL_CONTEXT_KEY] = $context;
-        if ($this->viewResolver->resolve($this->template)) {
-            return $this->templateRenderer->renderTemplateAsString(template: $this->template, params: $mergedContext);
-        } else {
-            // Default to class-based template.
-            $template = $this->defaultTemplateDir . '/%s.phtml';
-            $className = $this->section::class;
-            return $this->renderClassTemplate($template, $className, $mergedContext);
+
+        // Build list of templates to look for.
+        $templates = [];
+        if (null !== $template) {
+            // Render or invoke call specific template.
+            $templates[] = $template;
         }
+        $briefClass = $this->getBriefClass($this->section::class);
+        if (null !== $pageRegion) {
+            // Key and region based template.
+            $templates[] = "{$this->defaultTemplateDir}/{$this->key}/region-{$pageRegion->value}.phtml";
+            // Class and region based template.
+            $templates[] = "{$this->defaultTemplateDir}/$briefClass/region-{$pageRegion->value}.phtml";
+        }
+        // Key based template.
+        $templates[] = "{$this->defaultTemplateDir}/{$this->key}.phtml";
+        // Class based template.
+        $templates[] = "{$this->defaultTemplateDir}/$briefClass.phtml";
+        if (null !== $pageRegion) {
+            // Region based template.
+            $templates[] = "{$this->defaultTemplateDir}/region-{$pageRegion->value}.phtml";
+        }
+        $templates = array_unique($templates);
+
+        foreach ($templates as $template) {
+            if ($this->resolveCache[$template] ??= $this->viewResolver->resolve($template)) {
+                return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
+            }
+        }
+
+        throw new Exception('No matching template found');
     }
 }
