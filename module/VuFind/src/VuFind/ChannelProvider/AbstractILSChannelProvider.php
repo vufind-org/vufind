@@ -73,10 +73,9 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
      * @param \VuFind\ILS\Connection $ils           ILS connection
      * @param array                  $options       Settings (optional)
      */
+    #[Autowire]
     public function __construct(
-        #[Autowire]
         protected \VuFindSearch\Service $searchService,
-        #[Autowire]
         protected \VuFind\ILS\Connection $ils,
         array $options = []
     ) {
