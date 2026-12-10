@@ -52,7 +52,7 @@ abstract class AbstractSolrCommand extends Command
      * must be set in configure()
      */
     #[Autowire]
-    public function __construct(protected Writer $solr, $name = null)
+    public function __construct(protected Writer $solr, ?string $name = null)
     {
         parent::__construct($name);
     }
