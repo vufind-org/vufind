@@ -306,12 +306,12 @@ class Options extends AbstractEDSOptions
         $this->filterAndReorderProperty('Sorting', 'sortOptions');
 
         // Apply overrides from configuration:
-        $defaultMode = $this->searchSettings->General->default_mode ?? null;
+        $defaultMode = $this->searchSettings['General']['default_mode'] ?? null;
         if (null !== $defaultMode && isset($this->modeOptions[$defaultMode])) {
             $this->defaultMode = $defaultMode;
         }
 
-        $defaultSort = $this->searchSettings->General->default_sort ?? null;
+        $defaultSort = $this->searchSettings['General']['default_sort'] ?? null;
         if (null !== $defaultSort && isset($this->sortOptions[$defaultSort])) {
             $this->defaultSort = $defaultSort;
         }
