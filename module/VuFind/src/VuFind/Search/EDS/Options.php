@@ -428,9 +428,6 @@ class Options extends AbstractEDSOptions
         if (null !== ($limit = $this->searchSettings['General']['default_limit'] ?? null)) {
             $this->defaultLimit = $limit;
         }
-        if (null !== ($mode = $this->searchSettings['General']['default_mode'] ?? null)) {
-            $this->defaultMode = $mode;
-        }
         if (null !== ($limitOptions = $this->searchSettings['General']['limit_options'] ?? null)) {
             $this->limitOptions = $this->explodeListSetting($limitOptions);
         }
