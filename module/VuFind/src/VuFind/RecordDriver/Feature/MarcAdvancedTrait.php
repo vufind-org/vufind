@@ -683,6 +683,14 @@ trait MarcAdvancedTrait
         foreach ($fieldsToCheck as $field => $subfields) {
             $urls = $this->getMarcReader()->getFields($field);
             foreach ($urls as $url) {
+
+                // if ($this->recordConfig['somePropertyThatSaysToDoThis'] ?? false) {
+                    // Skip links from suppressed holdings records source from FOLIO
+                    if ('856' == $field && '1' == $this->getSubfield($url, 't')) {
+                        continue;
+                    }
+                // }
+
                 // Is there an address in the current field?
                 $address = $this->getSubfield($url, 'u');
                 if ($address) {
