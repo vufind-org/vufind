@@ -46,8 +46,8 @@ class DefaultFactory
     /**
      * Constructor.
      *
-     * @param ?string| $name       Class name of factory to use by default, null if undetermined
-     * @param bool     $autodetect Should we autodetect a factory if $name is unspecified?
+     * @param ?string $name       Class name of factory to use by default, null if undetermined
+     * @param bool    $autodetect Should we autodetect a factory if $name is unspecified?
      */
     public function __construct(
         public readonly ?string $name = null,
