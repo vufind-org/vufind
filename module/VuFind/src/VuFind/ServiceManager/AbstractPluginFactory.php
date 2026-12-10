@@ -71,8 +71,6 @@ class AbstractPluginFactory implements AbstractFactoryInterface
 
     /**
      * Factory detector.
-     *
-     * @var FactoryDetector
      */
     protected ?FactoryDetector $factoryDetector = null;
 

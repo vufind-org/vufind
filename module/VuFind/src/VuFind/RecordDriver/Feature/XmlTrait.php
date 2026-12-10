@@ -58,8 +58,6 @@ trait XmlTrait
 
     /**
      * XML instance. Access only via getXmlReader() as this is initialized lazily.
-     *
-     * @var XmlDoc
      */
     protected ?XmlDoc $lazyXmlReader = null;
 

@@ -95,8 +95,6 @@ abstract class Results
 
     /**
      * Is this a user-saved search?
-     *
-     * @var bool
      */
     protected ?bool $savedSearch = null;
 
