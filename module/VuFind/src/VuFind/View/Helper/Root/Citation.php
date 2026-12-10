@@ -39,6 +39,7 @@ use VuFind\View\Renderer\TemplateRendererInterface;
 use function count;
 use function function_exists;
 use function in_array;
+use function intval;
 use function is_array;
 use function sprintf;
 use function strlen;
@@ -362,7 +363,7 @@ class Citation implements TranslatorAwareInterface
             '',
             ' (%s)',
             ':',
-            true,
+            intval($this->getYear()) < 1900, // Include publication place only for books before 1900
             'https://doi.org/',
             false,
             false
