@@ -163,12 +163,13 @@ class SearchServiceTest extends TestCase
      */
     protected function getService()
     {
+        $em = $this->createMock(\Laminas\EventManager\EventManagerInterface::class);
         $service = $this->getMockBuilder(Service::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['resolve'])
             ->getMock();
         $service->method('resolve')->willReturn($this->getBackend());
-        $service->setEventManager($this->createMock(\Laminas\EventManager\EventManagerInterface::class));
+        $service->setEventManager($em);
         return $service;
     }
 }

@@ -196,7 +196,9 @@ class FacetFormatterTest extends \PHPUnit\Framework\TestCase
         $configManager = $this->createMock(ConfigManagerInterface::class);
         $params = new Params(new Options($configManager), $configManager);
         $params->initFromRequest($request);
-        return new Results($params, $this->createMock(\VuFindSearch\Service::class), $this->createMock(\VuFind\Record\Loader::class), 100, $facetData);
+        $ss = $this->createMock(\VuFindSearch\Service::class);
+        $rl = $this->createMock(\VuFind\Record\Loader::class);
+        return new Results($params, $ss, $rl, 100, $facetData);
     }
 
     /**

@@ -121,7 +121,8 @@ class HoldingsILSTest extends \PHPUnit\Framework\TestCase
      */
     public function testIsVisibleTrue()
     {
-        $obj = new HoldingsILS($this->createMock(\VuFind\ILS\Connection::class));
+        $searchObj = $this->createMock(\VuFind\ILS\Connection::class);
+        $obj = new HoldingsILS($searchObj);
 
         // Create a mock driver that supports holdings tab
         $driver = $this->createMock(\VuFind\RecordDriver\AbstractBase::class);
@@ -141,7 +142,8 @@ class HoldingsILSTest extends \PHPUnit\Framework\TestCase
      */
     public function testIsVisibleFalse()
     {
-        $obj = new HoldingsILS($this->createMock(\VuFind\ILS\Connection::class));
+        $searchObj = $this->createMock(\VuFind\ILS\Connection::class);
+        $obj = new HoldingsILS($searchObj);
 
         // Create a mock driver that doesn't support holdings tab
         $driver = $this->createMock(\VuFind\RecordDriver\AbstractBase::class);

@@ -80,7 +80,8 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
      */
     protected function setUp(): void
     {
-        $this->backend  = new Backend($this->createMock(ConnectorInterface::class));
+        $connector      = $this->createMock(ConnectorInterface::class);
+        $this->backend  = new Backend($connector);
     }
 
     /**
@@ -107,7 +108,8 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
      */
     public function testAttachWithParameter(): void
     {
-        $listener = new InjectOnCampusListener($this->createMock(\VuFind\Search\Primo\PrimoPermissionHandler::class));
+        $mockPermController = $this->createMock(\VuFind\Search\Primo\PrimoPermissionHandler::class);
+        $listener = new InjectOnCampusListener($mockPermController);
         $mock = $this->createMock(\Laminas\EventManager\SharedEventManagerInterface::class);
         $mock->expects($this->once())->method('attach')->with(
             \VuFindSearch\Service::class,
@@ -167,8 +169,9 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
     public function testOnCampusDefaultNotSuccessfull(): void
     {
         $params   = new ParamBag([ ]);
+        $mockPermController = $this->createMock(\VuFind\Search\Primo\PrimoPermissionHandler::class);
 
-        $listener = new InjectOnCampusListener($this->createMock(\VuFind\Search\Primo\PrimoPermissionHandler::class));
+        $listener = new InjectOnCampusListener($mockPermController);
 
         $event    = $this->getMockPreEvent($params);
         $listener->onSearchPre($event);

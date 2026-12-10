@@ -51,10 +51,11 @@ class IpRegExTest extends \PHPUnit\Framework\TestCase
      */
     protected function getPermissionProvider($ipAddr)
     {
+        $mockRequest = $this->createMock(\Laminas\Http\PhpEnvironment\Request::class);
         $mockIpReader = $this->createMock(\VuFind\Net\UserIpReader::class);
         $mockIpReader->expects($this->once())->method('getUserIp')
             ->willReturn($ipAddr);
-        return new IpRegEx($this->createMock(\Laminas\Http\PhpEnvironment\Request::class), $mockIpReader);
+        return new IpRegEx($mockRequest, $mockIpReader);
     }
 
     /**

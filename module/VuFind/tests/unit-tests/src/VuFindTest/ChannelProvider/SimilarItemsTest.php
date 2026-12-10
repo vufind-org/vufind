@@ -250,8 +250,11 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
      */
     protected function getSimilarItems($options = [])
     {
-        $similar = new SimilarItems($this->createMock(\VuFindSearch\Service::class), $this->createMock(RouteHelper::class), $options);
-        $similar->setRecordRouter($this->createMock(\VuFind\Record\Router::class));
+        $search = $this->createMock(\VuFindSearch\Service::class);
+        $routeHelper = $this->createMock(RouteHelper::class);
+        $router = $this->createMock(\VuFind\Record\Router::class);
+        $similar = new SimilarItems($search, $routeHelper, $options);
+        $similar->setRecordRouter($router);
 
         return compact('search', 'routeHelper', 'router', 'similar');
     }

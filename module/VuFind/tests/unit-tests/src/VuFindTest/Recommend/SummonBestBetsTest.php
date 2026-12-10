@@ -49,7 +49,8 @@ class SummonBestBetsTest extends \PHPUnit\Framework\TestCase
      */
     public function testGetResults(): void
     {
-        $obj = new SummonBestBets($this->createMock(\VuFind\Search\Results\PluginManager::class));
+        $pm = $this->createMock(\VuFind\Search\Results\PluginManager::class);
+        $obj = new SummonBestBets($pm);
         $results = $this->createMock(\VuFind\Search\Summon\Results::class);
         $parms = $this->createMock(\VuFind\Search\Base\Params::class);
         $results->expects($this->once())->method('getParams')

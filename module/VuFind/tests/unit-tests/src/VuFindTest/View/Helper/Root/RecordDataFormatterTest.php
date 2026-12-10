@@ -155,11 +155,14 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
             $context
         );
 
+        $coverRouter = $this->createMock(\VuFind\Cover\Router::class);
+
         $highlight = new \VuFind\View\Helper\Root\Highlight();
         $addEllipsis = new \VuFind\View\Helper\Root\AddEllipsis();
+        $escapeOrCleanHtml = $this->createMock(\VuFind\View\Helper\Root\EscapeOrCleanHtml::class);
         $record = new \VuFind\View\Helper\Root\Record(
             $this->createMock(TagsService::class),
-            $this->createMock(\VuFind\Cover\Router::class),
+            $coverRouter,
             $memory,
             $context,
             $templateRenderer,
@@ -168,7 +171,7 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
             $transEsc,
             $highlight,
             $addEllipsis,
-            $this->createMock(\VuFind\View\Helper\Root\EscapeOrCleanHtml::class),
+            $escapeOrCleanHtml,
             $truncate,
             $auth,
             new RouteHelper(fn () => $url),

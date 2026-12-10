@@ -400,6 +400,7 @@ class LoginHelperTest extends TestCase
             );
 
         $response = new Response();
+        $user = $this->createMock(User::class);
 
         $emailAuthenticator = $this->createMock(EmailAuthenticator::class);
         $emailAuthenticator->expects($this->once())
@@ -423,7 +424,7 @@ class LoginHelperTest extends TestCase
         $helper = $this->getAutowiredObject(
             ActionHelperLoginHelper::class,
             [
-                AuthManager::class => $this->getAuthManager($this->createMock(User::class), true),
+                AuthManager::class => $this->getAuthManager($user, true),
                 Connection::class => $ils,
                 EmailAuthenticator::class => $emailAuthenticator,
                 RedirectHelper::class => $redirectHelper,

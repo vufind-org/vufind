@@ -81,7 +81,8 @@ class DatabaseTest extends \PHPUnit\Framework\TestCase
         $feedbackService = $this->createMock(FeedbackServiceInterface::class);
         $feedbackService->expects($this->once())->method('createEntity')->willReturn($feedback);
         $feedbackService->expects($this->once())->method('persistEntity')->with($feedback);
-        $handler = new Database($feedbackService, $this->createMock(UserService::class), 'http://foo');
+        $userService = $this->createMock(UserService::class);
+        $handler = new Database($feedbackService, $userService, 'http://foo');
         $form = $this->createMock(Form::class);
         $form->expects($this->once())->method('mapRequestParamsToFieldValues')->willReturn([]);
         $form->expects($this->once())->method('getFormId')->willReturn('formy-mcformface');
@@ -101,7 +102,8 @@ class DatabaseTest extends \PHPUnit\Framework\TestCase
         $feedbackService = $this->createMock(FeedbackServiceInterface::class);
         $feedbackService->expects($this->once())->method('createEntity')->willReturn($feedback);
         $feedbackService->expects($this->once())->method('persistEntity')->with($feedback);
-        $handler = new Database($feedbackService, $this->createMock(UserService::class), 'http://foo');
+        $userService = $this->createMock(UserService::class);
+        $handler = new Database($feedbackService, $userService, 'http://foo');
         $form = $this->createMock(Form::class);
         $form->expects($this->once())->method('mapRequestParamsToFieldValues')->willReturn([]);
         $form->expects($this->once())->method('getFormId')->willReturn('formy-mcformface');

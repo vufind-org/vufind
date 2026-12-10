@@ -434,8 +434,9 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
         // Fake services:
         $service = $this->createMock(UserServiceInterface::class);
+        $mockUser = $this->createMock(UserEntityInterface::class);
         $service->expects($this->once())->method('getUserByUsername')->with('good')->willReturn(null);
-        $service->expects($this->once())->method('getUserByEmail')->with('me@mysite.com')->willReturn($this->createMock(UserEntityInterface::class));
+        $service->expects($this->once())->method('getUserByEmail')->with('me@mysite.com')->willReturn($mockUser);
         $db = $this->getDatabase($service);
         $this->assertEquals(
             false,
@@ -455,7 +456,8 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
         // Fake services:
         $service = $this->createMock(UserServiceInterface::class);
-        $service->expects($this->once())->method('getUserByUsername')->with('good')->willReturn($this->createMock(UserEntityInterface::class));
+        $mockUser = $this->createMock(UserEntityInterface::class);
+        $service->expects($this->once())->method('getUserByUsername')->with('good')->willReturn($mockUser);
         $db = $this->getDatabase($service);
         $this->assertEquals(
             false,

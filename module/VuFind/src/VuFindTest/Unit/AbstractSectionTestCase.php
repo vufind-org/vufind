@@ -402,7 +402,9 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
         $mockLocaleSettings->method('getEnabledLocales')
             ->willReturn($checkAllLangs ? [[], []] : []);
         $container->set(LocaleSettings::class, $mockLocaleSettings);
-        $container->set('Request', $this->createMock(Request::class));
+
+        $mockRequest = $this->createMock(Request::class);
+        $container->set('Request', $mockRequest);
 
         $header = $this->getAutowiredObject(HeaderBar::class, $container);
         $this->setSectionPlugin($container, $header, 'header');

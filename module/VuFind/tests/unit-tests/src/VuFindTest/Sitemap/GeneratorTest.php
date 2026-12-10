@@ -210,9 +210,10 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
             // all non-empty configuration sets.
             $config['Sitemap']['fileLocation'] = $this->getFixturePath('sitemap');
         }
+        $pluginManager = $this->createMock(PluginManager::class);
         $mockIndex = $this->createMock(SitemapIndex::class);
         $this->$expectationMethod($mockIndex);
-        $generator = new class ($config, $this->createMock(PluginManager::class), $mockIndex) extends Generator {
+        $generator = new class ($config, $pluginManager, $mockIndex) extends Generator {
             /**
              * Constructor.
              *

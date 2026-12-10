@@ -102,7 +102,8 @@ class RestConnectorTest extends TestCase
         $client = new HttpClient();
         $client->setAdapter($adapter);
         $clientFactory = fn () => $client;
-        $conn = new RestConnector($fakeUrl, $fakeUrl, 'fakeinst', $clientFactory, $this->createMock(\Laminas\Session\Container::class));
+        $session = $this->createMock(\Laminas\Session\Container::class);
+        $conn = new RestConnector($fakeUrl, $fakeUrl, 'fakeinst', $clientFactory, $session);
         return $conn;
     }
 }

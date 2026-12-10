@@ -96,6 +96,7 @@ class RecordFormatterTest extends \PHPUnit\Framework\TestCase
     {
         $mockRecordLinker = $this->createMock(\VuFind\View\Helper\Root\RecordLinker::class);
         $mockRecordLinker->method('getUrl')->willReturn('/vufind/Record/12345');
+        $mockRecordHelper = $this->createMock(\VuFind\View\Helper\Root\Record::class);
         $mockTranslator = $this->createMock(TranslatorInterface::class);
         $mockTranslator->method('translate')
             ->willReturnCallback(
@@ -108,7 +109,7 @@ class RecordFormatterTest extends \PHPUnit\Framework\TestCase
 
         $formatter = new RecordFormatter(
             $mockRecordLinker,
-            $this->createMock(\VuFind\View\Helper\Root\Record::class),
+            $mockRecordHelper,
             $this->getServerUrlHelper()
         );
         $formatter->setTranslator($mockTranslator);

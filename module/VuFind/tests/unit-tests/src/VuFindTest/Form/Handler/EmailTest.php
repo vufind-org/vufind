@@ -167,11 +167,12 @@ class EmailTest extends \PHPUnit\Framework\TestCase
             ]);
         $form->expects($this->once())->method('getEmailSubject')
             ->willReturn('Subject');
+        $user = $this->createMock(UserEntityInterface::class);
         $request = (new ServerRequest('POST', 'http://localhost'))->withParsedBody([
             'name' => 'Sender',
             'email' => 'sender@example.com',
         ]);
-        $this->assertTrue($handler->handle($form, $request, $this->createMock(UserEntityInterface::class)));
+        $this->assertTrue($handler->handle($form, $request, $user));
     }
 
     /**

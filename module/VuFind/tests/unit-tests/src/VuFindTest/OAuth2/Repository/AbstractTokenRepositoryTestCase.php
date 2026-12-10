@@ -121,7 +121,8 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
             ->disableOriginalConstructor()
             ->onlyMethods(['createQuery','persist','flush'])
             ->getMock();
-        $entityManager->method('createQuery')->willReturn($this->createMock(\Doctrine\ORM\Query::class));
+        $query = $this->createMock(\Doctrine\ORM\Query::class);
+        $entityManager->method('createQuery')->willReturn($query);
         $entityManager->method('persist');
         $entityManager->method('flush');
         return $entityManager;

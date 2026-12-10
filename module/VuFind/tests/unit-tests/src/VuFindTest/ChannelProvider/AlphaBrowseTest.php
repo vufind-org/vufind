@@ -331,8 +331,11 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
      */
     protected function getAlphaBrowse($options = [])
     {
-        $alpha = new AlphaBrowse($this->createMock(\VuFindSearch\Service::class), $this->createMock(RouteHelper::class), $options);
-        $alpha->setRecordRouter($this->createMock(\VuFind\Record\Router::class));
+        $search = $this->createMock(\VuFindSearch\Service::class);
+        $routeHelper = $this->createMock(RouteHelper::class);
+        $router = $this->createMock(\VuFind\Record\Router::class);
+        $alpha = new AlphaBrowse($search, $routeHelper, $options);
+        $alpha->setRecordRouter($router);
 
         return compact('search', 'routeHelper', 'router', 'alpha');
     }

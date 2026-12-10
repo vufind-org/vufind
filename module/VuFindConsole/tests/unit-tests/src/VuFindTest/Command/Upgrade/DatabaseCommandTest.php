@@ -113,7 +113,9 @@ class DatabaseCommandTest extends \PHPUnit\Framework\TestCase
     public function testNothingToDo(): void
     {
         $manager = $this->createMock(MigrationManager::class);
-        $command = new DatabaseCommand(Closure::fromCallable(fn () => $manager), $this->createMock(ConnectionFactory::class), $this->createMock(CacheManager::class));
+        $factory = $this->createMock(ConnectionFactory::class);
+        $cacheManager = $this->createMock(CacheManager::class);
+        $command = new DatabaseCommand(Closure::fromCallable(fn () => $manager), $factory, $cacheManager);
         $commandTester = new CommandTester($command);
         $commandTester->execute([]);
         $this->assertSame(

@@ -131,7 +131,8 @@ class SystemStatusTest extends AjaxHandlerTestCase
         $e = new \Exception('kaboom');
         $results->expects($this->once())->method('performAndProcessSearch')->willThrowException($e);
         $resultsManager->expects($this->once())->method('get')->with('Solr')->willReturn($results);
-        $results->expects($this->once())->method('getParams')->willReturn($this->createMock(\VuFind\Search\Solr\Params::class));
+        $params = $this->createMock(\VuFind\Search\Solr\Params::class);
+        $results->expects($this->once())->method('getParams')->willReturn($params);
         $handler = $this->getHandler(resultsManager: $resultsManager);
         $response = $handler->handleRequest($this->getRequest());
         $this->assertSame(['Search index error: kaboom', 500], $response);
@@ -208,7 +209,8 @@ class SystemStatusTest extends AjaxHandlerTestCase
         $results = $this->createMock(\VuFind\Search\Solr\Results::class);
         $results->expects($this->exactly(2))->method('performAndProcessSearch');
         $resultsManager->expects($this->exactly(2))->method('get')->with('Solr')->willReturn($results);
-        $results->expects($this->exactly(2))->method('getParams')->willReturn($this->createMock(\VuFind\Search\Solr\Params::class));
+        $params = $this->createMock(\VuFind\Search\Solr\Params::class);
+        $results->expects($this->exactly(2))->method('getParams')->willReturn($params);
 
         $getInfoCommand = $this->createMock(GetInfoCommand::class);
         $getInfoCommand->expects($this->once())->method('getResult')->willReturn([]);

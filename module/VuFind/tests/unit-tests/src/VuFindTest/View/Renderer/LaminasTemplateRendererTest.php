@@ -163,7 +163,8 @@ class LaminasTemplateRendererTest extends TestCase
      */
     public function testMissingViewModelAttribute(): void
     {
-        $renderer = $this->getRenderer($this->createMock(ViewModel::class), null);
+        $layout = $this->createMock(ViewModel::class);
+        $renderer = $this->getRenderer($layout, null);
         $request = (new ServerRequest())
             ->withAttribute('action-id', 'Test/Action');
 
@@ -195,7 +196,8 @@ class LaminasTemplateRendererTest extends TestCase
      */
     public function testMissingRequest(): void
     {
-        $renderer = $this->getRenderer($this->createMock(ViewModel::class), null);
+        $layout = $this->createMock(ViewModel::class);
+        $renderer = $this->getRenderer($layout, null);
 
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Request is required for rendering with layout');

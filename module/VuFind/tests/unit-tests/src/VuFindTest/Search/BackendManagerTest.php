@@ -88,8 +88,9 @@ class BackendManagerTest extends \PHPUnit\Framework\TestCase
      */
     public function testAttachDetachShared()
     {
+        $registry = $this->createMock(\Laminas\ServiceManager\ServiceLocatorInterface::class);
         $events   = new SharedEventManager();
-        $manager  = new BackendManager($this->createMock(\Laminas\ServiceManager\ServiceLocatorInterface::class));
+        $manager  = new BackendManager($registry);
         $manager->attachShared($events);
 
         $listeners = $this->getProperty($manager, 'listeners');
