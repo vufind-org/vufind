@@ -104,7 +104,7 @@ class TurnstileTest extends \PHPUnit\Framework\TestCase
     /**
      * Build a Turnstile object.
      *
-     * @param $cacheResult The result to report for a cache lookup.
+     * @param mixed $cacheResult The result to report for a cache lookup.
      */
     protected function buildTurnstile($cacheResult = null): Turnstile
     {
@@ -132,7 +132,7 @@ class TurnstileTest extends \PHPUnit\Framework\TestCase
      * Build a mock HttpService that returns a JSON
      * representation of the given data.
      *
-     * @param $returnData The data
+     * @param mixed $returnData The data
      */
     protected function buildHttpService($returnData): HttpService
     {
