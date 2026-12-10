@@ -3804,7 +3804,6 @@ class SierraRest extends AbstractBase implements
      * @param $holdId the id of the hold from Sierra
      * @param $bibId  the id of the bib from Sierra
      *
-     *
      * @throws ILSException
      */
     protected function getInnReachHoldTitleInfoFromId($holdId, $bibId): array
@@ -3850,7 +3849,6 @@ class SierraRest extends AbstractBase implements
      *
      * @param $checkOutId the id of the checkout from Sierra
      * @param $bibId      the id of the bib from Sierra
-     *
      *
      * @throws ILSException
      */

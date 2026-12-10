@@ -85,7 +85,6 @@ class AuthCodeRepository extends AbstractTokenRepository implements AuthCodeRepo
      *
      * @param AuthCodeEntityInterface $entity Authentication code entity
      *
-     *
      * @throws InvalidArgumentException
      */
     public function persistNewAuthCode(AuthCodeEntityInterface $entity): void

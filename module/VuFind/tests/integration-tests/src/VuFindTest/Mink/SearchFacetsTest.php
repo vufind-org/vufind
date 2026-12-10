@@ -32,7 +32,6 @@
 namespace VuFindTest\Mink;
 
 use Behat\Mink\Element\Element;
-use Generator;
 use VuFindTest\Feature\RetryClickTrait;
 use VuFindTest\Feature\SearchFacetFilterTrait;
 use VuFindTest\Feature\SearchLimitTrait;

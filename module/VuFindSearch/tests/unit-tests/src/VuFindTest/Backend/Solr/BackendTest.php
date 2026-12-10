@@ -649,7 +649,6 @@ class BackendTest extends TestCase
      *
      * @param string $fixture Fixture file
      *
-     *
      * @throws InvalidArgumentException Fixture files does not exist
      */
     protected function loadResponse($fixture): Response

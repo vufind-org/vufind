@@ -117,7 +117,6 @@ class LinkIqTest extends \PHPUnit\Framework\TestCase
      * @param string  $fixture            Fixture file
      * @param ?string $moreOptionsBaseUrl More options base URL
      *
-     *
      * @throws InvalidArgumentException Fixture file does not exist
      */
     protected function createResolver(string $fixture, ?string $moreOptionsBaseUrl): LinkIq

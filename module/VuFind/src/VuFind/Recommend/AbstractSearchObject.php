@@ -198,7 +198,6 @@ abstract class AbstractSearchObject implements RecommendInterface
     /**
      * Get search results.
      *
-     *
      * @throws \Exception
      */
     public function getResults(): Results

@@ -43,7 +43,6 @@ interface AccessPermissionInterface extends ActionConfigInterface
     /**
      * Get access permission.
      *
-     *
      * @see AbstractAction::$accessPermission
      */
     public function getAccessPermission(): string|false|null;
@@ -53,14 +52,12 @@ interface AccessPermissionInterface extends ActionConfigInterface
      *
      * @param string|false|null $permission Permission to require
      *
-     *
      * @see AbstractAction::$accessPermission
      */
     public function setAccessPermission(string|false|null $permission): static;
 
     /**
      * Get access denied behavior.
-     *
      *
      * @see AbstractAction::$accessDeniedBehavior
      */
@@ -70,7 +67,6 @@ interface AccessPermissionInterface extends ActionConfigInterface
      * Set access denied behavior.
      *
      * @param ?string $behavior Access denied behavior
-     *
      *
      * @see AbstractAction::$accessDeniedBehavior
      */

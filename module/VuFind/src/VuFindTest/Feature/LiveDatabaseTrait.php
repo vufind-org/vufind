@@ -257,7 +257,6 @@ trait LiveDatabaseTrait
      *
      * @param string[]|string $users User(s) to delete
      *
-     *
      * @throws \Exception
      */
     protected static function removeUsers(array|string $users): void

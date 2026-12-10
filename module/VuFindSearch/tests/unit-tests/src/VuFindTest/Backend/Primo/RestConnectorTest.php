@@ -82,7 +82,6 @@ class RestConnectorTest extends TestCase
      *
      * @param ?string $fixture Fixture file
      *
-     *
      * @throws InvalidArgumentException Fixture file does not exist
      */
     protected function createConnector(?string $fixture = null): RestConnector

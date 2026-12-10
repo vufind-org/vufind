@@ -249,7 +249,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
      *
      * @param ServerRequestInterface $request Request
      *
-     *
      * @throws InvalidArgumentException
      */
     public function getLayout(ServerRequestInterface $request): ModelInterface

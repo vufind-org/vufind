@@ -78,7 +78,6 @@ class ClassMetadataFactory extends \Doctrine\ORM\Mapping\ClassMetadataFactory im
      *
      * @param string $className The name of the class.
      *
-     *
      * @throws ReflectionException
      * @throws MappingException
      */

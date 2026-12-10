@@ -98,7 +98,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      *
      * @param string $sourceIls Source ILS
      *
-     *
      * @throws PaymentException
      */
     public function getHandler(string $sourceIls): HandlerInterface
@@ -151,7 +150,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * @param int                 $amount        Amount (excluding service fee)
      * @param array               $fines         Fines data
      * @param string              $paymentParam  Payment status URL parameter
-     *
      *
      * @throws PaymentException
      */

@@ -85,7 +85,6 @@ class RefreshTokenRepository extends AbstractTokenRepository implements RefreshT
      *
      * @param RefreshTokenEntityInterface $entity Refresh token entity
      *
-     *
      * @throws InvalidArgumentException
      */
     public function persistNewRefreshToken(RefreshTokenEntityInterface $entity): void

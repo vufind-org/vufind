@@ -1112,7 +1112,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param string  $query   Search term(s)
      * @param string  $handler Search type (optional)
      *
-     *
      * @throws \Exception
      */
     protected function submitSearchForm(
@@ -1297,7 +1296,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param ?Element $page Page to check (optional; uses the page from session by
      * default)
-     *
      *
      * @throws \RuntimeException
      */

@@ -128,7 +128,6 @@ class RecordFormatter extends BaseFormatter implements TranslatorAwareInterface
      *
      * @param AbstractRecord $record Record driver
      *
-     *
      * @deprecated Use getRecordPageRelativeLink instead
      */
     protected function getRecordPage(AbstractRecord $record): string

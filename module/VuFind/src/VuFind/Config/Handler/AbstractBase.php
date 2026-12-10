@@ -100,7 +100,6 @@ abstract class AbstractBase implements HandlerInterface
      *
      * @param string $file Path to file
      *
-     *
      * @throws FileAccessException
      */
     protected function backupFile(string $file): void

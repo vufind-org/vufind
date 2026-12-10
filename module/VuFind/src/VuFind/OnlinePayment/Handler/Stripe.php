@@ -92,7 +92,6 @@ class Stripe extends AbstractBase implements
      * @param array               $fines         Fines data
      * @param string              $paymentParam  Payment status URL parameter
      *
-     *
      * @throws PaymentException
      */
     #[\Override]

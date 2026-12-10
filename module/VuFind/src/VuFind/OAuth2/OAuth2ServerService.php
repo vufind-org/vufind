@@ -261,7 +261,6 @@ class OAuth2ServerService
      *
      * @param ServerRequestInterface $request Request
      *
-     *
      * @see https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfigurationRequest
      */
     public function getWellKnownConfiguration(ServerRequestInterface $request): array

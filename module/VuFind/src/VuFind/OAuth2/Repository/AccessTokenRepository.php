@@ -100,7 +100,6 @@ class AccessTokenRepository extends AbstractTokenRepository implements AccessTok
      *
      * @param AccessTokenEntityInterface $entity Access token entity
      *
-     *
      * @throws InvalidArgumentException
      */
     public function persistNewAccessToken(AccessTokenEntityInterface $entity): void

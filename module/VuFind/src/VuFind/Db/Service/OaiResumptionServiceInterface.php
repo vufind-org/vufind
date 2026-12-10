@@ -71,7 +71,7 @@ interface OaiResumptionServiceInterface extends DbServiceInterface
      *
      * @param string $tokenOrId Token or id
      *
-     * @todo   In future, we should migrate data to prevent null token fields, which will make this method obsolete.
+     * @todo In future, we should migrate data to prevent null token fields, which will make this method obsolete.
      */
     public function findWithTokenOrLegacyIdToken(string $tokenOrId): ?OaiResumptionEntityInterface;
 

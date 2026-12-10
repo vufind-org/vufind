@@ -200,7 +200,6 @@ class Receipt implements TranslatorAwareInterface
      * @param PaymentEntityInterface $payment       Payment
      * @param array                  $paymentConfig Payment configuration
      *
-     *
      * @todo Add attachment support to Mailer's send method
      */
     public function sendEmail(

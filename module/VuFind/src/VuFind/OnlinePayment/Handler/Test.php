@@ -65,7 +65,6 @@ class Test extends AbstractBase
      * @param array               $fines         Fines data
      * @param string              $paymentParam  Payment status URL parameter
      *
-     *
      * @throws PaymentException
      */
     public function startPayment(

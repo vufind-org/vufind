@@ -389,7 +389,6 @@ class ILSAuthenticator implements DbServiceAwareInterface
      * @param array                $urlParams    URL parameters
      * @param ?UserEntityInterface $loggedInUser Logged-in user (optional, for auditing purposes)
      *
-     *
      * @deprecated Use code-based authentication instead
      */
     public function sendEmailLoginLink(

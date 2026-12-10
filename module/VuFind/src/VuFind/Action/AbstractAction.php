@@ -146,7 +146,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
     /**
      * Get access permission.
      *
-     *
      * @see AbstractAction::$accessPermission
      */
     public function getAccessPermission(): string|false|null
@@ -159,7 +158,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      *
      * @param string|false|null $permission Permission to require
      *
-     *
      * @see AbstractAction::$accessPermission
      */
     public function setAccessPermission(string|false|null $permission): static
@@ -170,7 +168,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
 
     /**
      * Get access denied behavior.
-     *
      *
      * @see AbstractAction::$accessDeniedBehavior
      */
@@ -183,7 +180,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      * Set access denied behavior.
      *
      * @param ?string $behavior Access denied behavior
-     *
      *
      * @see AbstractAction::$accessDeniedBehavior
      */

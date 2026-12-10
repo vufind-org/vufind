@@ -295,7 +295,6 @@ class OAuth2ServerServiceFactory implements FactoryInterface
      *
      * @param string $setting Setting name
      *
-     *
      * @throws \Exception if the setting doesn't exist or is empty.
      */
     protected function getOAuth2ServerSetting(string $setting): string
@@ -336,7 +335,6 @@ class OAuth2ServerServiceFactory implements FactoryInterface
      * Converts the path to absolute as necessary.
      *
      * @param string $key Key path to return
-     *
      *
      * @throws \Exception if the setting doesn't exist or is empty.
      */

@@ -109,7 +109,7 @@ class OaiResumptionService extends AbstractDbService implements
      *
      * @param int $id Id used for the search.
      *
-     * @todo   In future, we should migrate data to prevent null token fields, which will make this method obsolete.
+     * @todo In future, we should migrate data to prevent null token fields, which will make this method obsolete.
      */
     protected function findWithLegacyIdToken(int $id): ?OaiResumptionEntityInterface
     {
@@ -127,7 +127,7 @@ class OaiResumptionService extends AbstractDbService implements
      *
      * @param string $tokenOrId Token or id
      *
-     * @todo   In future, we should migrate data to prevent null token fields, which will make this method obsolete.
+     * @todo In future, we should migrate data to prevent null token fields, which will make this method obsolete.
      */
     final public function findWithTokenOrLegacyIdToken(string $tokenOrId): ?OaiResumptionEntityInterface
     {

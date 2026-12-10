@@ -670,7 +670,6 @@ abstract class Results
     /**
      * Return search service.
      *
-     *
      * @todo May better error handling, throw a custom exception if search service
      * not present
      */

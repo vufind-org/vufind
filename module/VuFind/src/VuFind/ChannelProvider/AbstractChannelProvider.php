@@ -72,7 +72,6 @@ abstract class AbstractChannelProvider implements ChannelProviderInterface
      *
      * @param HttpRequest $request Current HTTP request
      *
-     *
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function applyPaginationFromRequest(HttpRequest $request): void

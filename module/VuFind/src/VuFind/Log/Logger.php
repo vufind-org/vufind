@@ -187,7 +187,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
      * @param string|\Stringable $message Log message
      * @param mixed[]            $context Additional context data
      *
-     *
      * @throws \Psr\Log\InvalidArgumentException
      */
     public function log($level, string|\Stringable $message, array $context = []): void

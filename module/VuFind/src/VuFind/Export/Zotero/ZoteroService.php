@@ -181,7 +181,6 @@ class ZoteroService implements LoggerAwareInterface, TranslatorAwareInterface
     /**
      * Get temporary credentials from Zotero and return an authorization URL.
      *
-     *
      * @throws ZoteroException
      */
     protected function getZoteroAuthUrlWithTempCredentials(): string

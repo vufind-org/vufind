@@ -174,7 +174,6 @@ class FavoritesService implements TranslatorAwareInterface
      * @param ?int                $listId List ID (or null to create a new list)
      * @param UserEntityInterface $user   The user saving the record
      *
-     *
      * @throws \VuFind\Exception\ListPermission
      */
     public function getAndRememberListObject(?int $listId, UserEntityInterface $user): UserListEntityInterface

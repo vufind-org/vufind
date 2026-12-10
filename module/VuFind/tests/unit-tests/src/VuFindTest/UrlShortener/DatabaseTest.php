@@ -65,7 +65,6 @@ class DatabaseTest extends TestCase
     /**
      * Test that the shortener works correctly under "happy path.".
      *
-     *
      * @throws Exception
      */
     public function testShortener(): void
@@ -90,7 +89,6 @@ class DatabaseTest extends TestCase
     /**
      * Test that the shortener works correctly with legacy hashing.
      *
-     *
      * @throws Exception
      */
     public function testShortenerLegacy(): void
@@ -111,7 +109,6 @@ class DatabaseTest extends TestCase
     /**
      * Test that resolve is supported.
      *
-     *
      * @throws Exception
      */
     public function testResolution(): void
@@ -127,7 +124,6 @@ class DatabaseTest extends TestCase
 
     /**
      * Test that resolve errors correctly when given bad input.
-     *
      *
      * @throws Exception
      */

@@ -532,7 +532,6 @@ class BlockCipher implements LoggerAwareInterface
      *
      * @param string $data Data to decrypt
      *
-     *
      * @throws InvalidArgumentException
      */
     public function decrypt(string $data): string|bool
