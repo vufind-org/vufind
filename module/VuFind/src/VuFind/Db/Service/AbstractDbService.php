@@ -34,7 +34,6 @@ use Exception;
 use VuFind\Db\Entity\EntityInterface;
 use VuFind\Db\Entity\PluginManager as EntityPluginManager;
 use VuFind\Db\PersistenceManager;
-use VuFind\ServiceManager\Factory\Autowire;
 
 use function is_callable;
 use function is_int;
