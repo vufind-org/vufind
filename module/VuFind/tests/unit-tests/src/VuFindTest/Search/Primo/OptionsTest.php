@@ -48,8 +48,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testHighlighting().
-     *
-     * @return Generator
      */
     public static function highlightingProvider(): Generator
     {
@@ -62,8 +60,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
      * Test configuration of highlighting.
      *
      * @param ?bool $config Highlighting config setting (null for no config, to test default)
-     *
-     * @return void
      */
     #[DataProvider('highlightingProvider')]
     public function testHighlighting(?bool $config): void
