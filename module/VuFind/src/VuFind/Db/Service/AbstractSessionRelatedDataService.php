@@ -119,6 +119,7 @@ abstract class AbstractSessionRelatedDataService extends AbstractDbService imple
                     ->where('e.id > :lastCheckedId' . $this->additionalDeleteConditions)
                     ->setParameter('lastCheckedId', $lastCheckedId)
                     ->setMaxResults($limit)
+                    ->orderBy('e.id', 'ASC')
                     ->getQuery()
                     ->getResult()
             ) > 0

@@ -1,7 +1,6 @@
 <?php
 
 // This array is the contents of the plugin_managers configuration key for module.config.php.
-
 return [
     // Configuration for VuFind\Action\PluginManager
     'action' => [
