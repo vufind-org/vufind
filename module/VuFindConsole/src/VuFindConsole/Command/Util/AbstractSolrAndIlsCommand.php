@@ -60,7 +60,7 @@ abstract class AbstractSolrAndIlsCommand extends AbstractSolrCommand
      * must be set in configure()
      */
     #[Autowire]
-    public function __construct(Writer $solr, Connection $ils, ?string $name = null)
+    public function __construct(Writer $solr, protected Connection $catalog, ?string $name = null)
     {
         $this->catalog = $ils;
         parent::__construct($solr, $name);
