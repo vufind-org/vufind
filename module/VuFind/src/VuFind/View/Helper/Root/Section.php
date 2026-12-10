@@ -98,6 +98,13 @@ class Section
     protected ?string $template;
 
     /**
+     * Cache of resolve results.
+     *
+     * @var array
+     */
+    protected array $resolveCache = [];
+
+    /**
      * Constructor.
      *
      * @param SectionServiceInterface   $sectionService   Section service
@@ -164,52 +171,62 @@ class Section
      *   - invoke call specific template
      *   - key and region based template
      *   - class and region based template
+     *   - key based template
+     *   - class based template
      *   - region based template.
      *
      * Keys and brief class names are mapped to folder names.
      *
-     * @param array             $context    Additional context to be merged with section context (optional)
-     * @param PageRegion|string $pageRegion Page region in which the section is used (optional)
-     * @param ?string           $template   File name of template used to render section (call specific, optional)
+     * @param array                  $context    Additional context to be merged with section context (optional)
+     * @param PageRegion|string|null $pageRegion Page region in which the section is used (optional)
+     * @param ?string                $template   File name of template used to render section (call specific, optional)
      *
      * @return string
      */
     public function render(
         array $context = [],
-        PageRegion|string $pageRegion = PageRegion::Default,
+        PageRegion|string|null $pageRegion = null,
         ?string $template = null
     ): string {
         if (null === ($sectionContext = $this->section->getSectionContext($pageRegion))) {
             return '';
         }
+        $template ??= $this->template;
         $mergedContext = array_merge($sectionContext, $context);
         $mergedContext[self::SECTION_PLUGIN_KEY] = $this->section;
         $mergedContext[self::SECTION_CONTEXT_KEY] = $sectionContext;
         $mergedContext[self::ADDITIONAL_CONTEXT_KEY] = $context;
 
-        // Render or invoke call specific template.
-        $template ??= $this->template;
-        if ($template && $this->viewResolver->resolve($template)) {
-            return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
+        // Build list of templates to look for.
+        $templates = [];
+        if (null !== $template) {
+            // Render or invoke call specific template.
+            $templates[] = $template;
         }
-
-        // Key and region based template.
-        $template = "{$this->defaultTemplateDir}/{$this->key}/region-{$pageRegion->value}.phtml";
-        if ($this->viewResolver->resolve($template)) {
-            return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
-        }
-
-        // Class and region based template
         $briefClass = $this->getBriefClass($this->section::class);
-        $template = "{$this->defaultTemplateDir}/$briefClass/region-{$pageRegion->value}.phtml";
-        if ($this->viewResolver->resolve($template)) {
-            return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
+        if (null !== $pageRegion) {
+            // Key and region based template.
+            $templates[] = "{$this->defaultTemplateDir}/{$this->key}/region-{$pageRegion->value}.phtml";
+            // Class and region based template.
+            $templates[] = "{$this->defaultTemplateDir}/$briefClass/region-{$pageRegion->value}.phtml";
         }
+        // Key based template.
+        $templates[] = "{$this->defaultTemplateDir}/{$this->key}.phtml";
+        // Class based template.
+        $templates[] = "{$this->defaultTemplateDir}/$briefClass.phtml";
+        if (null !== $pageRegion) {
+            // Region based template.
+            $templates[] = "{$this->defaultTemplateDir}/region-{$pageRegion->value}.phtml";
+        }
+        $templates = array_unique($templates);
 
-        // Region based template.
-        $template = "{$this->defaultTemplateDir}/region-{$pageRegion->value}.phtml";
-        if ($this->viewResolver->resolve($template)) {
-            return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
+        foreach ($templates as $template) {
+            if (
+                $this->resolveCache[$template]
+                ?? ($this->resolveCache[$template] = $this->viewResolver->resolve($template))
+            ) {
+                return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
+            }
         }
 
         throw new Exception('No matching template found');
