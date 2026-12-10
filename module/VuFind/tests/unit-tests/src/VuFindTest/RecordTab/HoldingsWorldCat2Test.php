@@ -52,8 +52,7 @@ class HoldingsWorldCat2Test extends \PHPUnit\Framework\TestCase
      */
     public function testGetDescription(): void
     {
-        $searchObj = $this->createMock(\VuFindSearch\Service::class);
-        $obj = new HoldingsWorldCat2($searchObj);
+        $obj = new HoldingsWorldCat2($this->createMock(\VuFindSearch\Service::class));
         $expected = 'Holdings';
 
         $this->assertSame($expected, $obj->getDescription());
@@ -81,8 +80,7 @@ class HoldingsWorldCat2Test extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('isActiveProvider')]
     public function testIsActive(string $oclcnum, bool $expectedResult): void
     {
-        $searchObj = $this->createMock(\VuFindSearch\Service::class);
-        $obj = new HoldingsWorldCat2($searchObj);
+        $obj = new HoldingsWorldCat2($this->createMock(\VuFindSearch\Service::class));
         $recordDriver = $this->createMock(\VuFind\RecordDriver\WorldCat2::class);
         $callback = function ($method) use ($oclcnum) {
             return $method === 'getCleanOCLCNum' ? $oclcnum : null;

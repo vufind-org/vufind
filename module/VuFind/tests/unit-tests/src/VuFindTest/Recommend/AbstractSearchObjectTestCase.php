@@ -130,10 +130,8 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
 
         $recommend = $this->getRecommend($runner);
         $recommend->setConfig('');
-
-        $params = $this->createMock(Params::class);
         $request = ['lookfor' => 'test query'];
-        $recommend->init($params, $request);
+        $recommend->init($this->createMock(Params::class), $request);
 
         $this->assertSame($mockResults, $recommend->getResults());
     }
@@ -162,10 +160,8 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
 
         $recommend = $this->getRecommend($runner, $configManager);
         $recommend->setConfig('lookfor:5:Heading:MyFilterSection');
-
-        $outerParams = $this->createMock(Params::class);
         $request = ['lookfor' => 'test query'];
-        $recommend->init($outerParams, $request);
+        $recommend->init($this->createMock(Params::class), $request);
         $this->assertIsCallable($capturedCallback);
 
         $innerOptions = $this->createMock(Options::class);

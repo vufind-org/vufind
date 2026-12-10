@@ -226,12 +226,10 @@ class SearchTabsHelperTest extends \PHPUnit\Framework\TestCase
             ->willReturn(
                 new \VuFind\Search\Solr\Params($mockSolrOptions, $configManager)
             );
-
-        $mockPrimoOptions = $this->createMock(\VuFind\Search\Primo\Options::class);
         $mockPrimo = $this->createMock(\VuFind\Search\Primo\Results::class);
         $mockPrimo->method('getParams')
             ->willReturn(
-                new \VuFind\Search\Primo\Params($mockPrimoOptions, $configManager)
+                new \VuFind\Search\Primo\Params($this->createMock(\VuFind\Search\Primo\Options::class), $configManager)
             );
 
         $mockResults = $this->createMock(\VuFind\Search\Results\PluginManager::class);

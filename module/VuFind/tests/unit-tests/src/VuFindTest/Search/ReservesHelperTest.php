@@ -69,10 +69,7 @@ class ReservesHelperTest extends TestCase
      */
     public function testConstructorSucceedsWithSearchService(): void
     {
-        $searchService = $this->createMock(Service::class);
-        $catalog = $this->createMock(Connection::class);
-
-        $helper = new ReservesHelper(true, $searchService, $catalog);
+        $helper = new ReservesHelper(true, $this->createMock(Service::class), $this->createMock(Connection::class));
 
         $this->assertInstanceOf(ReservesHelper::class, $helper);
     }
@@ -84,9 +81,7 @@ class ReservesHelperTest extends TestCase
      */
     public function testConstructorSucceedsWithoutSearchService(): void
     {
-        $catalog = $this->createMock(Connection::class);
-
-        $helper = new ReservesHelper(false, null, $catalog);
+        $helper = new ReservesHelper(false, null, $this->createMock(Connection::class));
 
         $this->assertInstanceOf(ReservesHelper::class, $helper);
     }
@@ -98,10 +93,7 @@ class ReservesHelperTest extends TestCase
      */
     public function testUseIndexReturnsTrue(): void
     {
-        $searchService = $this->createMock(Service::class);
-        $catalog = $this->createMock(Connection::class);
-
-        $helper = new ReservesHelper(true, $searchService, $catalog);
+        $helper = new ReservesHelper(true, $this->createMock(Service::class), $this->createMock(Connection::class));
 
         $this->assertTrue($helper->useIndex());
     }
@@ -113,9 +105,7 @@ class ReservesHelperTest extends TestCase
      */
     public function testUseIndexReturnsFalse(): void
     {
-        $catalog = $this->createMock(Connection::class);
-
-        $helper = new ReservesHelper(false, null, $catalog);
+        $helper = new ReservesHelper(false, null, $this->createMock(Connection::class));
 
         $this->assertFalse($helper->useIndex());
     }
@@ -153,7 +143,6 @@ class ReservesHelperTest extends TestCase
     public function testFindReservesUsingSolrIndexWithResults(): void
     {
         $searchService = $this->createMock(Service::class);
-        $catalog = $this->createMock(Connection::class);
 
         $reserveRecord = $this->createMock(SolrReserves::class);
 
@@ -193,7 +182,7 @@ class ReservesHelperTest extends TestCase
                 return $commandResponse;
             });
 
-        $helper = new ReservesHelper(true, $searchService, $catalog);
+        $helper = new ReservesHelper(true, $searchService, $this->createMock(Connection::class));
         $result = $helper->findReserves('MATH201', 'johnson', 'Mathematics');
 
         $expectedResult = [
@@ -228,7 +217,6 @@ class ReservesHelperTest extends TestCase
     public function testFindReservesUsingSolrIndexWithNoResults(): void
     {
         $searchService = $this->createMock(Service::class);
-        $catalog = $this->createMock(Connection::class);
 
         $recordCollection = $this->createMock(RecordCollectionInterface::class);
 
@@ -249,7 +237,7 @@ class ReservesHelperTest extends TestCase
             ->with($this->isInstanceOf(RetrieveCommand::class))
             ->willReturn($commandResponse);
 
-        $helper = new ReservesHelper(true, $searchService, $catalog);
+        $helper = new ReservesHelper(true, $searchService, $this->createMock(Connection::class));
         $result = $helper->findReserves('PHYS301', 'doe', 'Physics');
 
         $this->assertSame([], $result);

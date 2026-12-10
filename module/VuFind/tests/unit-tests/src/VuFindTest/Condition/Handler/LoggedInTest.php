@@ -51,10 +51,9 @@ class LoggedInTest extends \PHPUnit\Framework\TestCase
      */
     public function testTrueMatching(): void
     {
-        $user = $this->createMock(User::class);
         $authManagerMock = $this->createMock(Manager::class);
         $authManagerMock->expects($this->once())->method('getIdentity')
-            ->willReturn($user);
+            ->willReturn($this->createMock(User::class));
         $loggedInHandler = new LoggedIn($authManagerMock);
         $this->assertTrue($loggedInHandler->checkCondition([
             'type' => 'logged_in',

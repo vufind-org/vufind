@@ -418,14 +418,13 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
         if ($optionsCallback) {
             $optionsCallback($options);
         }
-        $urlQuery = $this->container->createMock(\VuFind\Search\UrlQueryHelper::class);
         $params = $this->container->createMock(\VuFind\Search\Solr\Params::class);
         if ($paramsCallback) {
             $paramsCallback($params);
         }
         $results = $this->container->createMock(\VuFind\Search\Solr\Results::class);
         $results->method('getOptions')->willReturn($options);
-        $results->method('getUrlQuery')->willReturn($urlQuery);
+        $results->method('getUrlQuery')->willReturn($this->container->createMock(\VuFind\Search\UrlQueryHelper::class));
         $results->method('getParams')->willReturn($params);
         if ($resultsCallback) {
             $resultsCallback($results);

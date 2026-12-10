@@ -56,9 +56,7 @@ class SymphonyTest extends \PHPUnit\Framework\TestCase
      */
     public function setUp(): void
     {
-        $loader = $this->createMock(\VuFind\Record\Loader::class);
-
-        $this->driver = new Symphony($loader);
+        $this->driver = new Symphony($this->createMock(\VuFind\Record\Loader::class));
     }
 
     /**

@@ -146,8 +146,7 @@ class RandomRecommendTest extends \PHPUnit\Framework\TestCase
     public function testCanInitialise()
     {
         $service = $this->createMock(\VuFindSearch\Service::class);
-        $paramManager = $this->createMock(\VuFind\Search\Params\PluginManager::class);
-        $recommend = new Random($service, $paramManager);
+        $recommend = new Random($service, $this->createMock(\VuFind\Search\Params\PluginManager::class));
 
         // Use Solr since some Base components are abstract:
         $params = $this->getSolrParams();
@@ -231,8 +230,7 @@ class RandomRecommendTest extends \PHPUnit\Framework\TestCase
     protected function getConfiguredModule($recConfig): Random
     {
         $service = $this->createMock(\VuFindSearch\Service::class);
-        $paramManager = $this->createMock(\VuFind\Search\Params\PluginManager::class);
-        $recommend = new Random($service, $paramManager);
+        $recommend = new Random($service, $this->createMock(\VuFind\Search\Params\PluginManager::class));
         $records = ['1', '2', '3', '4', '5'];
 
         // Use Solr since some Base components are abstract:

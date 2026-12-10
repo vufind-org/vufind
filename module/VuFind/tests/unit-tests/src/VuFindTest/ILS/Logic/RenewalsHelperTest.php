@@ -107,12 +107,11 @@ class RenewalsHelperTest extends TestCase
      */
     public function testAddRenewDetailsRenewalsDisabled(): void
     {
-        $catalog = $this->createMock(Connection::class);
         $ilsDetails = ['id' => 'item789', 'title' => 'Disabled Item'];
         $renewStatus = false;
 
         $helper = new RenewalsHelper();
-        $result = $helper->addRenewDetails($catalog, $ilsDetails, $renewStatus);
+        $result = $helper->addRenewDetails($this->createMock(Connection::class), $ilsDetails, $renewStatus);
 
         $this->assertSame($ilsDetails, $result);
         $this->assertArrayNotHasKey('renew_link', $result);

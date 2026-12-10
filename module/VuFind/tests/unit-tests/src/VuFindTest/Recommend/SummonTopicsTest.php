@@ -49,8 +49,7 @@ class SummonTopicsTest extends \PHPUnit\Framework\TestCase
      */
     public function testGetResults(): void
     {
-        $pm = $this->createMock(\VuFind\Search\Results\PluginManager::class);
-        $obj = new SummonTopics($pm);
+        $obj = new SummonTopics($this->createMock(\VuFind\Search\Results\PluginManager::class));
         $results = $this->createMock(\VuFind\Search\Summon\Results::class);
         $parms = $this->createMock(\VuFind\Search\Base\Params::class);
         $results->expects($this->once())->method('getParams')
@@ -82,8 +81,7 @@ class SummonTopicsTest extends \PHPUnit\Framework\TestCase
             ->willReturn($options);
         $options->expects($this->once())->method('setMaxTopicRecommendations')
             ->with(1);
-        $pm = $this->createMock(\VuFind\Search\Results\PluginManager::class);
-        $obj = new SummonTopics($pm);
+        $obj = new SummonTopics($this->createMock(\VuFind\Search\Results\PluginManager::class));
         $this->assertNull($obj->init($parms, $request));
     }
 
@@ -96,9 +94,8 @@ class SummonTopicsTest extends \PHPUnit\Framework\TestCase
     {
         $class = new \ReflectionClass(SummonTopics::class);
         $method = $class->getMethod('configureSummonResults');
-        $pm = $this->createMock(\VuFind\Search\Results\PluginManager::class);
         $parms = $this->createMock(\VuFind\Search\Base\Params::class);
-        $obj = new SummonTopics($pm);
+        $obj = new SummonTopics($this->createMock(\VuFind\Search\Results\PluginManager::class));
         $results = $this->createMock(\VuFind\Search\Summon\Results::class);
         $results->expects($this->once())->method('getParams')
             ->willReturn($parms);

@@ -53,8 +53,7 @@ class LoadClassMetadataListenerTest extends \PHPUnit\Framework\TestCase
      */
     public function testBaseEntityIsUnaffected(): void
     {
-        $entityManager = $this->createMock(EntityManagerInterface::class);
-        $listener = new LoadClassMetadataListener($entityManager, []);
+        $listener = new LoadClassMetadataListener($this->createMock(EntityManagerInterface::class), []);
         $metadata = new ClassMetadata(UserEntityInterface::class);
         $serializedMetadata = serialize($metadata);
         $args = $this->createMock(LoadClassMetadataEventArgs::class);

@@ -130,8 +130,7 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
                 ],
             ]
         );
-        $mockConfig = $this->createMock(ConfigManagerInterface::class);
-        $options = new Options($mockConfig);
+        $options = new Options($this->createMock(ConfigManagerInterface::class));
         $options->setTranslator($mockTranslator);
         $options->setTranslatedFacets(
             [

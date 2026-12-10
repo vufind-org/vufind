@@ -53,11 +53,10 @@ class IpRangeTest extends \PHPUnit\Framework\TestCase
      */
     protected function getPermissionProvider($ipAddr, IpAddressUtils $utils): IpRange
     {
-        $mockRequest = $this->createMock(\Laminas\Http\PhpEnvironment\Request::class);
         $mockIpReader = $this->createMock(\VuFind\Net\UserIpReader::class);
         $mockIpReader->expects($this->once())->method('getUserIp')
             ->willReturn($ipAddr);
-        return new IpRange($mockRequest, $utils, $mockIpReader);
+        return new IpRange($this->createMock(\Laminas\Http\PhpEnvironment\Request::class), $utils, $mockIpReader);
     }
 
     /**

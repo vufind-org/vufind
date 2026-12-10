@@ -247,9 +247,7 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
         array $tabConfig = [],
         array $tabFilterConfig = [],
     ): SearchTabs {
-        $searchService = $this->createMock(SearchService::class);
-        $recordLoader = $this->createMock(Loader::class);
-        $solr = new Results($this->getSolrParams(), $searchService, $recordLoader);
+        $solr = new Results($this->getSolrParams(), $this->createMock(SearchService::class), $this->createMock(Loader::class));
 
         $resultsPM = $this->createMock(ResultsPluginManager::class);
         $resultsPM->method('get')->willReturn($solr);
@@ -262,8 +260,6 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
             }
             $request->getQuery()->hiddenFilters = $queryFilters;
         }
-
-        $url = $this->createMock(\VuFind\View\Helper\Root\Url::class);
 
         $searchTabsHelper = new SearchTabsHelper(
             $resultsPM,
@@ -278,7 +274,7 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
             ->method('getLastHiddenFilters')
             ->willReturn($lastFilters);
 
-        $helper = new SearchTabs($resultsPM, $url, $searchTabsHelper, $searchMemory);
+        $helper = new SearchTabs($resultsPM, $this->createMock(\VuFind\View\Helper\Root\Url::class), $searchTabsHelper, $searchMemory);
         return $helper;
     }
 
@@ -293,7 +289,6 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
         $solrOptions->method('getSearchIni')->willReturn('searches');
         $solrOptions->method('getSearchClassId')->willReturn('Solr');
         $solrOptions->method('getDefaultLimit')->willReturn(20);
-        $configManager = $this->createMock(ConfigManagerInterface::class);
-        return new \VuFind\Search\Solr\Params($solrOptions, $configManager);
+        return new \VuFind\Search\Solr\Params($solrOptions, $this->createMock(ConfigManagerInterface::class));
     }
 }

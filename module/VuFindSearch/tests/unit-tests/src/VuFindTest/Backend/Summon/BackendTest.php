@@ -125,13 +125,11 @@ class BackendTest extends TestCase
     public function testRetrieveWrapsSummonException()
     {
         $this->expectException(\VuFindSearch\Backend\Exception\BackendException::class);
-
-        $fact = $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
         $conn = $this->getConnectorMock(['getRecord']);
         $conn->expects($this->once())
             ->method('getRecord')
             ->willThrowException(new SummonException());
-        $back = new Backend($conn, $fact);
+        $back = new Backend($conn, $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class));
         $back->retrieve('id');
     }
 
@@ -178,13 +176,11 @@ class BackendTest extends TestCase
     public function testSearchWrapsSummonException()
     {
         $this->expectException(\VuFindSearch\Backend\Exception\BackendException::class);
-
-        $fact = $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
         $conn = $this->getConnectorMock(['query']);
         $conn->expects($this->once())
             ->method('query')
             ->willThrowException(new SummonException());
-        $back = new Backend($conn, $fact);
+        $back = new Backend($conn, $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class));
         $back->search(new Query(), 1, 1);
     }
 

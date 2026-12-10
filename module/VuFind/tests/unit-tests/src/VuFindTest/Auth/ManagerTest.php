@@ -569,7 +569,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
                 'salt' => 'csrftest',
             ]
         );
-        $loginTokenManager = $this->createMock(\VuFind\Auth\LoginTokenManager::class);
         $ils = $this->createMock(\VuFind\ILS\Connection::class);
         $ils->method('loginIsHidden')->willReturn(false);
         return new Manager(
@@ -580,7 +579,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
             $pm ?? $this->getMockPluginManager(),
             $cookies,
             $csrf,
-            $loginTokenManager,
+            $this->createMock(\VuFind\Auth\LoginTokenManager::class),
             $ils,
             Closure::fromCallable(fn () => 'http://localhost/'),
             $this->createMock(\VuFind\Db\Service\AuditEventServiceInterface::class)
@@ -627,12 +626,10 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         $mockDb = $this->createMock(\VuFind\Auth\Database::class);
         $mockDb->method('needsCsrfCheck')
             ->willReturn(true);
-        $mockMulti = $this->createMock(\VuFind\Auth\MultiILS::class);
-        $mockShib = $this->createMock(\VuFind\Auth\Shibboleth::class);
         $pm->setService(\VuFind\Auth\ChoiceAuth::class, $mockChoice);
         $pm->setService(\VuFind\Auth\Database::class, $mockDb);
-        $pm->setService(\VuFind\Auth\MultiILS::class, $mockMulti);
-        $pm->setService(\VuFind\Auth\Shibboleth::class, $mockShib);
+        $pm->setService(\VuFind\Auth\MultiILS::class, $this->createMock(\VuFind\Auth\MultiILS::class));
+        $pm->setService(\VuFind\Auth\Shibboleth::class, $this->createMock(\VuFind\Auth\Shibboleth::class));
         return $pm;
     }
 

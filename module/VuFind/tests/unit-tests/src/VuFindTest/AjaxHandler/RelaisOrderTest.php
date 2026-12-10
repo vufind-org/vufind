@@ -56,8 +56,7 @@ class RelaisOrderTest extends AjaxHandlerTestCase
             $this->createMock(\VuFind\Connection\Relais::class),
             null
         );
-        $request = $this->createMock(ServerRequestInterface::class);
-        $this->assertSame(['Failed', 403], $handler->handleRequest($request));
+        $this->assertSame(['Failed', 403], $handler->handleRequest($this->createMock(ServerRequestInterface::class)));
     }
 
     /**

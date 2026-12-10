@@ -79,8 +79,7 @@ class DefaultParametersListenerTest extends \PHPUnit\Framework\TestCase
      */
     public function testAttach()
     {
-        $backend = $this->createMock(\VuFindSearch\Backend\Solr\Backend::class);
-        $listener = new DefaultParametersListener($backend, ['foo' => 'bar']);
+        $listener = new DefaultParametersListener($this->createMock(\VuFindSearch\Backend\Solr\Backend::class), ['foo' => 'bar']);
         $mock = $this->createMock(\Laminas\EventManager\SharedEventManagerInterface::class);
         $mock->expects($this->once())->method('attach')->with(
             Service::class,

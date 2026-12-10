@@ -225,13 +225,11 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
 
         $escapeHtml = new EscapeHtml(new Escaper());
 
-        $searchOptionManager = $this->createMock(\VuFind\Search\Options\PluginManager::class);
-
         $recordLinker = new RecordLinker(
             new Router([]),
             $memory,
             new RouteHelper(fn () => $url),
-            $searchOptionManager,
+            $this->createMock(\VuFind\Search\Options\PluginManager::class),
             $translate,
             $truncate,
             $escapeHtml

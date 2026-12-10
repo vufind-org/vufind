@@ -81,12 +81,10 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
      */
     public function testDisabled()
     {
-        $mockManager = $this->createMock(\VuFind\Search\Results\PluginManager::class);
-        $mockMemory = $this->createMock(\VuFind\Search\Memory::class);
         $plugin = new ResultScroller(
             new Container('test'),
-            $mockManager,
-            $mockMemory,
+            $this->createMock(\VuFind\Search\Results\PluginManager::class),
+            $this->createMock(\VuFind\Search\Memory::class),
             $this->createMock(SearchServiceInterface::class),
             $this->createMock(RouteHelper::class),
             true
@@ -514,12 +512,10 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
         if (null !== $sort) {
             $params->setSort($sort, true);
         }
-        $ss = $this->createMock(\VuFindSearch\Service::class);
-        $rl = $this->createMock(\VuFind\Record\Loader::class);
         $results = new \VuFindTest\Search\TestHarness\Results(
             $params,
-            $ss,
-            $rl,
+            $this->createMock(\VuFindSearch\Service::class),
+            $this->createMock(\VuFind\Record\Loader::class),
             $total
         );
         return $results;

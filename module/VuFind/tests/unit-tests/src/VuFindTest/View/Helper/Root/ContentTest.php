@@ -81,13 +81,12 @@ class ContentTest extends \PHPUnit\Framework\TestCase
                 'ContentBlock/TemplateBased.phtml',
                 $context + $contentBlockContext
             )->willReturn('rendered-content');
-        $mockMarkdownHelper = $this->createMock(Markdown::class);
         $content = new Content(
             $mockTemplateBased,
             $mockContext,
             new EscapeHtml(),
             $this->createCleanHtmlHelper(),
-            $mockMarkdownHelper
+            $this->createMock(Markdown::class)
         );
         // Confirm that expected content was rendered:
         $pageDetails = [];

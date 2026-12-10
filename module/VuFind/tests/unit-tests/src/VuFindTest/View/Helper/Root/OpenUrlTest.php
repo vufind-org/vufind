@@ -276,8 +276,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
         if (null === $mockContext) {
             $mockContext = $this->getMockContext();
         }
-        $mockPm = $this->createMock(\VuFind\Resolver\Driver\PluginManager::class);
-        $openUrl = new OpenUrl($mockContext, $rules, $mockPm, $config);
+        $openUrl = new OpenUrl($mockContext, $rules, $this->createMock(\VuFind\Resolver\Driver\PluginManager::class), $config);
         return $openUrl;
     }
 }

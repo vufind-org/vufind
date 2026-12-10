@@ -107,15 +107,12 @@ class MemoryTest extends \PHPUnit\Framework\TestCase
      */
     protected function getMemory(): Memory
     {
-        $mockRequest = $this->createMock(\Laminas\Http\PhpEnvironment\Request::class);
-        $mockSearchService = $this->createMock(\VuFind\Db\Service\SearchServiceInterface::class);
-        $mockManager = $this->createMock(\VuFind\Search\Results\PluginManager::class);
         return new Memory(
             new Container('test'),
             'fake_session',
-            $mockRequest,
-            $mockSearchService,
-            $mockManager
+            $this->createMock(\Laminas\Http\PhpEnvironment\Request::class),
+            $this->createMock(\VuFind\Db\Service\SearchServiceInterface::class),
+            $this->createMock(\VuFind\Search\Results\PluginManager::class)
         );
     }
 }

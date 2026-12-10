@@ -96,12 +96,9 @@ class RecommendTest extends \VuFindTest\Unit\AjaxHandlerTestCase
         $ss = $this->container->createMock(Settings::class, ['disableWrite']);
         $ss->expects($this->once())->method('disableWrite');
         $this->container->set(Settings::class, $ss);
-
-        // Set up recommend plugin manager:
-        $mockPlugin = $this->container->createMock(RecommendInterface::class);
         $rm = $this->container->createMock(PluginManager::class, ['get']);
         $rm->expects($this->once())->method('get')->with('foo')
-            ->willReturn($mockPlugin);
+            ->willReturn($this->container->createMock(RecommendInterface::class));
         $this->container->set(PluginManager::class, $rm);
 
         // Set up results object, including expectation to confirm that

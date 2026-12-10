@@ -34,7 +34,6 @@ return RectorConfig::configure()
     ->withSkip([
         AssertArrayCastedObjectToAssertSameRector::class,
         AssertIssetToSpecificMethodRector::class,
-        BareCreateMockAssignToDirectUseRector::class, // buggy, doesn't account for compact() as of 2.4.3
         CreateStubOverCreateMockArgRector::class, // buggy, replaces method on wrong classes as of 2.4.3
         ExpressionCreateMockToCreateStubRector::class, // buggy, replaces method on wrong classes as of 2.4.3
         DeclareStrictTypesTestsRector::class,

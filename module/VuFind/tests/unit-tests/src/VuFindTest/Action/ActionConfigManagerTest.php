@@ -108,9 +108,8 @@ class ActionConfigManagerTest extends TestCase
     public function testDoesNothingWhenActionNotConfigurable(): void
     {
         $globals = new GlobalsContainer();
-        $action = $this->createMock(ActionInterface::class);
         $manager = $this->buildManager([['actionIds' => ['x'], 'poweredBy' => 'EDS']], globals: $globals);
-        $manager->applyActionConfig($action, null, 'x');
+        $manager->applyActionConfig($this->createMock(ActionInterface::class), null, 'x');
         $this->assertNull($globals['poweredBy']);
     }
 

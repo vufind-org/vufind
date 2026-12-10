@@ -183,8 +183,7 @@ class ConditionalFilterListenerTest extends \PHPUnit\Framework\TestCase
     {
         $params = new ParamBag([]);
         $listener = new InjectConditionalFilterListener($this->backend, self::$emptySearchConfig);
-        $mockAuth = $this->createMock(\VuFind\Service\AuthorizationServiceInterface::class);
-        $listener->setAuthorizationService($mockAuth);
+        $listener->setAuthorizationService($this->createMock(\VuFind\Service\AuthorizationServiceInterface::class));
 
         $event = $this->getMockPreEvent($params);
         $listener->onSearchPre($event);
@@ -207,8 +206,7 @@ class ConditionalFilterListenerTest extends \PHPUnit\Framework\TestCase
             ]
         );
         $listener = new InjectConditionalFilterListener($this->backend, self::$emptySearchConfig);
-        $mockAuth = $this->createMock(\VuFind\Service\AuthorizationServiceInterface::class);
-        $listener->setAuthorizationService($mockAuth);
+        $listener->setAuthorizationService($this->createMock(\VuFind\Service\AuthorizationServiceInterface::class));
 
         $event = $this->getMockPreEvent($params);
         $listener->onSearchPre($event);
