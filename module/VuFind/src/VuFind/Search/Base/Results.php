@@ -94,6 +94,13 @@ abstract class Results
     protected ?array $results = null;
 
     /**
+     * Array of field stats.
+     *
+     * @var array
+     */
+    protected array $fieldStats = [];
+
+    /**
      * Any errors reported by the search backend.
      *
      * @var ?array
@@ -446,6 +453,16 @@ abstract class Results
             $this->performAndProcessSearch();
         }
         return $this->results;
+    }
+
+    /**
+     * Get field stats.
+     *
+     * @return array
+     */
+    public function getFieldStats(): array
+    {
+        return $this->fieldStats;
     }
 
     /**

@@ -663,6 +663,14 @@ class Params extends \VuFind\Search\Base\Params
             $backendParams->set('facet', 'true');
         }
 
+        if ($statsFields = $this->getStatsFields()) {
+            $backendParams->add('stats', 'true');
+
+            foreach ($statsFields as $statsField) {
+                $backendParams->add('stats.field', $statsField);
+            }
+        }
+
         return $backendParams;
     }
 

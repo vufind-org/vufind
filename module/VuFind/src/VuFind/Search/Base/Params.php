@@ -174,6 +174,13 @@ class Params
     protected array $checkboxFacets = [];
 
     /**
+     * Fields that the stats are acquired from.
+     *
+     * @var string[]
+     */
+    protected array $statsFields = [];
+
+    /**
      * Whether to fetch result counts for checkbox facets.
      *
      * @var bool
@@ -1096,6 +1103,18 @@ class Params
     }
 
     /**
+     * Add a field that the stats are acquired from.
+     *
+     * @param string $field Field name
+     *
+     * @return void
+     */
+    public function addStatsField(string $field): void
+    {
+        $this->statsFields[] = $field;
+    }
+
+    /**
      * Enable or disable fetching of checkbox facet counts.
      *
      * @param bool $enable Whether to enable counts
@@ -1398,6 +1417,16 @@ class Params
     protected function getRawCheckboxFacets(): array
     {
         return $this->checkboxFacets;
+    }
+
+    /**
+     * Get the fields that the stats are acquired from.
+     *
+     * @return string[]
+     */
+    public function getStatsFields(): array
+    {
+        return $this->statsFields;
     }
 
     /**
