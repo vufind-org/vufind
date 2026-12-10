@@ -32,6 +32,7 @@ namespace VuFind\Recommend;
 
 use VuFind\Search\Base\Results;
 use VuFind\Search\SearchRunner;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function is_object;
 
@@ -95,6 +96,7 @@ abstract class AbstractSearchObject implements RecommendInterface
      * @param SearchRunner                          $runner        Search runner
      * @param \VuFind\Config\ConfigManagerInterface $configManager Config manager
      */
+    #[Autowire]
     public function __construct(
         protected SearchRunner $runner,
         protected \VuFind\Config\ConfigManagerInterface $configManager
