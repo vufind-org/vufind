@@ -47,15 +47,11 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
 
     /**
      * Facet list action route.
-     *
-     * @var string
      */
     protected string $facetListAction = 'search-facetlist';
 
     /**
      * Available sort options for facets.
-     *
-     * @var array
      */
     protected array $facetSortOptions = [
         '*' => ['count' => 'sort_count', 'index' => 'sort_alphabetic'],
@@ -63,22 +59,16 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
 
     /**
      * Relevance sort override for empty searches.
-     *
-     * @var ?string
      */
     protected ?string $emptySearchRelevanceOverride;
 
     /**
      * Whether to display record versions.
-     *
-     * @var bool
      */
     protected bool $displayRecordVersions;
 
     /**
      * Solr field to be used as a tie-breaker.
-     *
-     * @var ?string
      */
     protected ?string $sortTieBreaker;
 

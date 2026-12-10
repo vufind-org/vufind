@@ -63,8 +63,6 @@ class ExternalSearch implements RecommendInterface
 
     /**
      * Name of query parameter containing search query.
-     *
-     * @var string
      */
     protected string $lookforParam = 'lookfor';
 

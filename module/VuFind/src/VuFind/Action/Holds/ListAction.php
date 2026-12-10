@@ -70,8 +70,6 @@ class ListAction extends AbstractHoldAction
 {
     /**
      * Session data.
-     *
-     * @var ?Container
      */
     protected ?Container $session = null;
 

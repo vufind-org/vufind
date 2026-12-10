@@ -49,23 +49,17 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Settings for all the facets.
-     *
-     * @var array
      */
     protected array $fullFacetSettings = [];
 
     /**
      * Settings for the date facet only.
-     *
-     * @var array
      */
     protected array $dateFacetSettings = [];
 
     /**
      * Config sections to search for facet labels if no override configuration
      * is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelSections
         = ['Advanced_Facets', 'HomePage_Facets', 'FacetsTop', 'Facets'];
@@ -73,8 +67,6 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Config sections to search for checkbox facet labels if no override
      * configuration is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelCheckboxSections = ['CheckboxFacets'];
 

@@ -53,15 +53,11 @@ class ProQuestFSGBackendFactory extends AbstractBackendFactory
 {
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * ProQuestFSG configuration.
-     *
-     * @var array
      */
     protected array $proQuestFSGConfig;
 

@@ -48,15 +48,11 @@ trait XmlTrait
      * The XML namespace.
      *
      * Note: this is a property instead of a constant to make use of it in strings cleaner.
-     *
-     * @var string
      */
     protected string $nsXml = 'http://www.w3.org/XML/1998/namespace';
 
     /**
      * XML class to use.
-     *
-     * @var string
      */
     protected string $xmlClass = \VuFindXml\XmlDoc::class;
 

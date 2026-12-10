@@ -47,8 +47,6 @@ class IdentifierLinker
 {
     /**
      * Instance counter (used for keeping track of records).
-     *
-     * @var int
      */
     protected int $counter = 0;
 

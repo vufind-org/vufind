@@ -59,51 +59,37 @@ abstract class Results
 {
     /**
      * Search parameters.
-     *
-     * @var \VuFind\Search\Base\Params
      */
     protected \VuFind\Search\Base\Params $params;
 
     /**
      * Total number of results available.
-     *
-     * @var ?int
      */
     protected ?int $resultTotal = null;
 
     /**
      * Search backend identifier.
-     *
-     * @var ?string
      */
     protected ?string $backendId = null;
 
     /**
      * Override (only for use in very rare cases).
-     *
-     * @var ?int
      */
     protected ?int $startRecordOverride = null;
 
     /**
      * Array of results (represented as Record Driver objects) retrieved on latest
      * search.
-     *
-     * @var ?array
      */
     protected ?array $results = null;
 
     /**
      * Any errors reported by the search backend.
-     *
-     * @var ?array
      */
     protected ?array $errors = null;
 
     /**
      * An ID number for saving/retrieving search.
-     *
-     * @var ?int
      */
     protected ?int $searchId = null;
 
@@ -116,78 +102,56 @@ abstract class Results
 
     /**
      * How frequently will a user be notified about this search (0 = never)?
-     *
-     * @var ?int
      */
     protected ?int $notificationFrequency = null;
 
     /**
      * Query start time.
-     *
-     * @var ?float
      */
     protected ?float $queryStartTime = null;
 
     /**
      * Query end time.
-     *
-     * @var ?float
      */
     protected ?float $queryEndTime = null;
 
     /**
      * Query time (total).
-     *
-     * @var ?float
      */
     protected ?float $queryTime = null;
 
     /**
      * Helper objects.
-     *
-     * @var array
      */
     protected array $helpers = [];
 
     /**
      * Spelling suggestions.
-     *
-     * @var ?array
      */
     protected ?array $suggestions = null;
 
     /**
      * Recommendations.
-     *
-     * @var array
      */
     protected array $recommend = [];
 
     /**
      * URL query helper factory.
-     *
-     * @var ?UrlQueryHelperFactory
      */
     protected ?UrlQueryHelperFactory $urlQueryHelperFactory = null;
 
     /**
      * Hierarchical facet helper.
-     *
-     * @var ?HierarchicalFacetHelperInterface
      */
     protected ?HierarchicalFacetHelperInterface $hierarchicalFacetHelper = null;
 
     /**
      * If the results provide only a restricted view.
-     *
-     * @var bool
      */
     protected bool $restrictedView = false;
 
     /**
      * Extra search details.
-     *
-     * @var ?array
      */
     protected ?array $extraSearchBackendDetails = null;
 

@@ -46,8 +46,6 @@ class Office365Handler extends PostHandler
 {
     /**
      * The title for generated cards.
-     *
-     * @var string
      */
     protected string $title;
 

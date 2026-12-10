@@ -51,8 +51,6 @@ class UserList implements UserListEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Id]
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
@@ -61,40 +59,30 @@ class UserList implements UserListEntityInterface
 
     /**
      * Title of the list.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'title', type: 'string', length: 200, nullable: false)]
     protected string $title = '';
 
     /**
      * Description of the list.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'description', type: 'text', length: 65535, nullable: true)]
     protected ?string $description = null;
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $created;
 
     /**
      * Flag to indicate whether or not the list is public.
-     *
-     * @var bool
      */
     #[ORM\Column(name: 'public', type: 'boolean', nullable: false, options: ['default' => false])]
     protected bool $public = false;
 
     /**
      * User ID.
-     *
-     * @var UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -102,8 +90,6 @@ class UserList implements UserListEntityInterface
 
     /**
      * Type of the list.
-     *
-     * @var string
      */
     #[ORM\Column(
         name: 'type',

@@ -52,8 +52,6 @@ abstract class AbstractEDSOptions extends \VuFind\Search\Base\Options
 
     /**
      * Default view option.
-     *
-     * @var string
      */
     protected string $defaultView = 'list_brief';
 

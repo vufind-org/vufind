@@ -53,22 +53,16 @@ class ServerUrlHelper
 {
     /**
      * Host (including port).
-     *
-     * @var ?string
      */
     protected ?string $host = null;
 
     /**
      * Port.
-     *
-     * @var ?int
      */
     protected ?int $port = null;
 
     /**
      * Scheme.
-     *
-     * @var ?string
      */
     protected ?string $scheme = null;
 

@@ -42,8 +42,6 @@ class Results extends \VuFind\Search\Blender\Results
 {
     /**
      * Search backend identifiers.
-     *
-     * @var ?string
      */
     protected ?string $backendId = 'Blender2';
 }

@@ -51,8 +51,6 @@ class Mobile
 {
     /**
      * Mobile detection object.
-     *
-     * @var MobileDetect
      */
     protected MobileDetect $detector;
 

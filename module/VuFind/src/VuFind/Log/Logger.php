@@ -56,7 +56,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
     /**
      * Is debug logging enabled?
      *
-     * @var bool
      *
      * @deprecated Deprecated since 11.1 and will be removed without replacement in 12.0
      */
@@ -64,8 +63,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
 
     /**
      * Monolog logger instance.
-     *
-     * @var MonologLogger
      */
     protected MonologLogger $monologLogger;
 

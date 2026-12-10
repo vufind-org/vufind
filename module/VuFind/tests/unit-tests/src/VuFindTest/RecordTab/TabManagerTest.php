@@ -49,8 +49,6 @@ class TabManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Default configuration for mock plugin manager.
-     *
-     * @var array
      */
     protected array $defaultConfig = [
         'RecordTabs' => [

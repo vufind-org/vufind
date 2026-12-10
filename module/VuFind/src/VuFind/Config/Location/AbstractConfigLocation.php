@@ -44,36 +44,26 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
 {
     /**
      * Path to directory that contains the configuration.
-     *
-     * @var string
      */
     protected string $basePath;
 
     /**
      * Name of the file that contains the configuration.
-     *
-     * @var string
      */
     protected string $fileName;
 
     /**
      * Name of the configuration.
-     *
-     * @var string
      */
     protected string $configName;
 
     /**
      * Path to subsection of the configuration.
-     *
-     * @var array
      */
     protected array $subsection = [];
 
     /**
      * Location of the configuration in the parent directory that might be specified in DirLocations.ini.
-     *
-     * @var ?ConfigLocationInterface
      */
     protected ?ConfigLocationInterface $dirLocationsParent = null;
 

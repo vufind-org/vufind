@@ -66,8 +66,6 @@ class AbstractPluginFactory implements AbstractFactoryInterface
 
     /**
      * Default factory to use when autodetection fails (null for none).
-     *
-     * @var ?string
      */
     protected ?string $defaultFactory = null;
 

@@ -55,8 +55,6 @@ class CleanHtmlFactory implements FactoryInterface
 {
     /**
      * Service manager.
-     *
-     * @var ContainerInterface
      */
     protected ContainerInterface $container;
 

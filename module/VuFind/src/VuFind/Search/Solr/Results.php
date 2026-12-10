@@ -49,50 +49,36 @@ class Results extends \VuFind\Search\Base\Results
 {
     /**
      * Field facets.
-     *
-     * @var ?array
      */
     protected ?array $responseFacets = null;
 
     /**
      * Query facets.
-     *
-     * @var ?array
      */
     protected ?array $responseQueryFacets = null;
 
     /**
      * Pivot facets.
-     *
-     * @var ?array
      */
     protected ?array $responsePivotFacets = null;
 
     /**
      * Counts of filtered-out facet values, indexed by field name.
-     *
-     * @var ?array
      */
     protected ?array $filteredFacetCounts = null;
 
     /**
      * Search backend identifier.
-     *
-     * @var ?string
      */
     protected ?string $backendId = 'Solr';
 
     /**
      * Currently used spelling query, if any.
-     *
-     * @var string
      */
     protected string $spellingQuery = '';
 
     /**
      * Class to process spelling.
-     *
-     * @var ?SpellingProcessor
      */
     protected ?SpellingProcessor $spellingProcessor = null;
 
@@ -100,15 +86,11 @@ class Results extends \VuFind\Search\Base\Results
      * CursorMark used for deep paging (e.g. OAI-PMH Server).
      * Set to '*' to start paging a request and use the new value returned from the
      * search request for the next request.
-     *
-     * @var ?string
      */
     protected ?string $cursorMark = null;
 
     /**
      * Highest relevance of all the results.
-     *
-     * @var ?float
      */
     protected ?float $maxScore = null;
 
