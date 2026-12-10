@@ -221,10 +221,7 @@ class Section
         $templates = array_unique($templates);
 
         foreach ($templates as $template) {
-            if (
-                $this->resolveCache[$template]
-                ?? ($this->resolveCache[$template] = $this->viewResolver->resolve($template))
-            ) {
+            if ($this->resolveCache[$template] ??= $this->viewResolver->resolve($template)) {
                 return $this->templateRenderer->renderTemplateAsString(template: $template, params: $mergedContext);
             }
         }
