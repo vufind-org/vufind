@@ -112,10 +112,7 @@ abstract class AbstractBase implements
         protected HttpService $httpService,
         protected LocaleSettings $localeSettings,
         protected OnlinePaymentManager $onlinePaymentManager,
-        #[Autowire(
-            service: AuditEventServiceInterface::class,
-            container: \VuFind\Db\Service\PluginManager::class
-        )]
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected AuditEventServiceInterface $auditEventService
     ) {
     }
