@@ -31,9 +31,9 @@ namespace VuFind\Record\FallbackLoader;
 
 use VuFind\Db\Service\ResourceServiceInterface;
 use VuFind\Record\RecordIdUpdater;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\SearchCommand;
 use VuFindSearch\Service;
-use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Solr record fallback loader.
