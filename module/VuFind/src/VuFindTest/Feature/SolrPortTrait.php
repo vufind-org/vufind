@@ -42,8 +42,6 @@ trait SolrPortTrait
 {
     /**
      * Get Solr port number.
-     *
-     * @return int
      */
     protected function getSolrPort(): int
     {

@@ -46,8 +46,6 @@ class AuthorSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test searching for a known corporate author.
-     *
-     * @return void
      */
     public function testCorporateAuthorSearch(): void
     {
@@ -60,8 +58,6 @@ class AuthorSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test searching for a known primary author.
-     *
-     * @return void
      */
     public function testPrimaryAuthorSearch(): void
     {

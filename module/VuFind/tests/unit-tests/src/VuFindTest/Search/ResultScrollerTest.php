@@ -494,8 +494,6 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
      * @param int    $total     Total size of fake result set
      * @param bool   $firstLast Turn on first/last config?
      * @param string $sort      Sort type (null for default)
-     *
-     * @return \VuFindTest\Search\TestHarness\Results
      */
     protected function getMockResults(
         $page = 1,
@@ -529,8 +527,6 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
      * Get mock result scroller.
      *
      * @param \VuFind\Search\Base\Results $results restoreSearch results (null to ignore)
-     *
-     * @return ResultScroller
      */
     protected function getMockResultScroller($results): ResultScroller
     {
@@ -558,8 +554,6 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
              * Set results to remember for restoreSearch.
              *
              * @param \VuFind\Search\Base\Results $testResults Results
-             *
-             * @return void
              */
             public function setResults(?\VuFind\Search\Base\Results $testResults): void
             {
@@ -570,8 +564,6 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
              * Stubbed.
              *
              * @param int $searchId Search ID
-             *
-             * @return ?\VuFind\Search\Base\Results
              */
             protected function restoreSearch(int $searchId): ?\VuFind\Search\Base\Results
             {

@@ -45,8 +45,6 @@ interface ClassMetadataMappingsInterface
      *
      * @param string $alias  Name to be mapped.
      * @param string $target Target name.
-     *
-     * @return void
      */
     public function addAlias(string $alias, string $target): void;
 
@@ -54,8 +52,6 @@ interface ClassMetadataMappingsInterface
      * Set all aliases.
      *
      * @param array $aliases Aliases with names to map as keys and targets as values.
-     *
-     * @return void
      */
     public function setAliases(array $aliases): void;
 }

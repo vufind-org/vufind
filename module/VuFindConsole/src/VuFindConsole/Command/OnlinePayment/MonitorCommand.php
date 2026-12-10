@@ -240,8 +240,6 @@ class MonitorCommand extends Command
      * Try to register a payment that wasn't previously registered successfully.
      *
      * @param PaymentEntityInterface $payment Payment
-     *
-     * @return void
      */
     protected function processPayment(PaymentEntityInterface $payment): void
     {
@@ -289,8 +287,6 @@ class MonitorCommand extends Command
      * Send email reports of unresolved payments that need to be resolved manually.
      *
      * @param PaymentEntityInterface[] $payments Payments to be reported.
-     *
-     * @return void
      */
     protected function sendReports(array $payments): void
     {
@@ -338,8 +334,6 @@ class MonitorCommand extends Command
      * Get error email recipient address for a source ILS.
      *
      * @param string $sourceIls Source ILS
-     *
-     * @return string
      */
     protected function getErrorEmail(string $sourceIls): string
     {

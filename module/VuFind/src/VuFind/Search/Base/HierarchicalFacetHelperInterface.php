@@ -52,8 +52,6 @@ interface HierarchicalFacetHelperInterface
      * - true|top   sort top level alphabetically and the rest by count
      * - false|all  sort all levels alphabetically
      * - null|count sort all levels by count
-     *
-     * @return void
      */
     public function sortFacetList(array &$facetList, bool|string|null $order = null): void;
 
@@ -111,8 +109,6 @@ interface HierarchicalFacetHelperInterface
      * Format a filter string in parts suitable for displaying or translation.
      *
      * @param string $filter Filter value
-     *
-     * @return array
      */
     public function getFilterStringParts(string $filter): array;
 
@@ -123,8 +119,6 @@ interface HierarchicalFacetHelperInterface
      *
      * @param array  $facetList Facet list
      * @param string $value     Facet value
-     *
-     * @return bool
      */
     public function isDeepestFacetLevel(array $facetList, string $value): bool;
 }

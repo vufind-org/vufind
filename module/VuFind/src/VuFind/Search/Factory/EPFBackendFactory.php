@@ -52,8 +52,6 @@ class EPFBackendFactory extends EdsBackendFactory
     /**
      * Get the service name. This is used for both configuration
      * and record driver retrieval.
-     *
-     * @return string
      */
     protected function getServiceName(): string
     {

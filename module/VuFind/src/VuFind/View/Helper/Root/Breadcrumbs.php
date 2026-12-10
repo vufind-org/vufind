@@ -63,8 +63,6 @@ class Breadcrumbs
      * @param string  $text   Text of breadcrumb
      * @param ?string $href   Link of breadcrumb (null for no link)
      * @param bool    $active Is this the active breadcrumb (end of trail)?
-     *
-     * @return string
      */
     protected function formatBreadcrumb(string $text, ?string $href = null, bool $active = false): string
     {
@@ -73,8 +71,6 @@ class Breadcrumbs
 
     /**
      * Get the object containing breadcrumb variables.
-     *
-     * @return GlobalsContainer
      */
     protected function getContainer(): GlobalsContainer
     {
@@ -87,8 +83,6 @@ class Breadcrumbs
      * @param string  $text   Text of breadcrumb
      * @param ?string $href   Link of breadcrumb (null for no link)
      * @param bool    $active Is this the active breadcrumb (end of trail)?
-     *
-     * @return static
      */
     public function add(string $text, ?string $href = null, bool $active = false): static
     {
@@ -98,8 +92,6 @@ class Breadcrumbs
 
     /**
      * Disable breadcrumbs.
-     *
-     * @return static
      */
     public function disable(): static
     {
@@ -113,8 +105,6 @@ class Breadcrumbs
      * @param string  $text   Text of breadcrumb
      * @param ?string $href   Link of breadcrumb (null for no link)
      * @param bool    $active Is this the active breadcrumb (end of trail)?
-     *
-     * @return static
      */
     public function prepend(string $text, ?string $href = null, bool $active = false): static
     {
@@ -125,8 +115,6 @@ class Breadcrumbs
 
     /**
      * Render the full breadcrumb region.
-     *
-     * @return string
      */
     public function render(): string
     {
@@ -138,8 +126,6 @@ class Breadcrumbs
 
     /**
      * Reset the breadcrumb trail to an empty list.
-     *
-     * @return static
      */
     public function reset(): static
     {
@@ -153,8 +139,6 @@ class Breadcrumbs
      * @param string  $text   Text of breadcrumb
      * @param ?string $href   Link of breadcrumb (null for no link)
      * @param bool    $active Is this the active breadcrumb (end of trail)?
-     *
-     * @return static
      */
     public function set(string $text, ?string $href = null, bool $active = false): static
     {
@@ -164,8 +148,6 @@ class Breadcrumbs
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

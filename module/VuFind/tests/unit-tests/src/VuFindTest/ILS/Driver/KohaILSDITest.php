@@ -46,8 +46,6 @@ class KohaILSDITest extends \VuFindTest\Unit\ILSDriverTestCase
 {
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -57,7 +55,6 @@ class KohaILSDITest extends \VuFindTest\Unit\ILSDriverTestCase
     /**
      * Test toKohaDate method.
      *
-     * @return void
      * @throws \ReflectionException
      */
     public function testToKohaDate(): void

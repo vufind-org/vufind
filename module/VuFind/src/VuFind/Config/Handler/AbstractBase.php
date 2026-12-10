@@ -64,8 +64,6 @@ abstract class AbstractBase implements HandlerInterface
      *
      * @param string $includeSetting Settings of the include statement
      * @param string $basePath       Base path used for relative includes
-     *
-     * @return mixed
      */
     public function handleInclude(string $includeSetting, string $basePath): mixed
     {
@@ -88,8 +86,6 @@ abstract class AbstractBase implements HandlerInterface
      * @param array|string             $config              Config to write
      * @param ?ConfigLocationInterface $baseLocation        Location of a base configuration that can provide additional
      * structure (e.g. comments)
-     *
-     * @return void
      */
     public function writeConfig(
         ConfigLocationInterface $destinationLocation,
@@ -104,7 +100,6 @@ abstract class AbstractBase implements HandlerInterface
      *
      * @param string $file Path to file
      *
-     * @return void
      *
      * @throws FileAccessException
      */
@@ -124,8 +119,6 @@ abstract class AbstractBase implements HandlerInterface
      *
      * @param ConfigLocationInterface $configLocation Original config location
      * @param string                  $path           New config location path
-     *
-     * @return ?ConfigLocationInterface
      */
     protected function getParentLocationOnPath(
         ConfigLocationInterface $configLocation,

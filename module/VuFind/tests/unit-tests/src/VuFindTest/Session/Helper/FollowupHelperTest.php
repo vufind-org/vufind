@@ -46,8 +46,6 @@ class FollowupHelperTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test clear behavior.
-     *
-     * @return void
      */
     public function testClear(): void
     {
@@ -60,8 +58,6 @@ class FollowupHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieve.
-     *
-     * @return void
      */
     public function testRetrieve(): void
     {
@@ -77,8 +73,6 @@ class FollowupHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieve and clear.
-     *
-     * @return void
      */
     public function testRetrieveAndClear(): void
     {
@@ -92,8 +86,6 @@ class FollowupHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that lightboxParent query parameter is removed from stored URL.
-     *
-     * @return void
      */
     public function testLightboxParentRemoval(): void
     {
@@ -109,8 +101,6 @@ class FollowupHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test storing with override URL.
-     *
-     * @return void
      */
     public function testStoreWithOverrideUrl(): void
     {
@@ -123,8 +113,6 @@ class FollowupHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test storing extras.
-     *
-     * @return void
      */
     public function testStoreExtras(): void
     {
@@ -146,8 +134,6 @@ class FollowupHelperTest extends \PHPUnit\Framework\TestCase
      * Get a FollowupHelper instance for testing.
      *
      * @param string $url URL for ServerUrlHelper to report
-     *
-     * @return FollowupHelper
      */
     protected function getFollowupHelper(
         string $url = 'http://localhost/default-url'
@@ -161,8 +147,6 @@ class FollowupHelperTest extends \PHPUnit\Framework\TestCase
      * Get a mock ServerUrlHelper.
      *
      * @param string $url URL for helper to report
-     *
-     * @return ServerUrlHelper
      */
     protected function getMockServerUrlHelper(string $url): ServerUrlHelper
     {

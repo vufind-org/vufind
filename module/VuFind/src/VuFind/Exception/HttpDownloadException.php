@@ -73,8 +73,6 @@ class HttpDownloadException extends \Exception implements HttpStatusInterface
 
     /**
      * Get HTTP response body.
-     *
-     * @return ?string
      */
     public function getResponseBody(): ?string
     {
@@ -83,8 +81,6 @@ class HttpDownloadException extends \Exception implements HttpStatusInterface
 
     /**
      * Get HTTP response headers.
-     *
-     * @return ?array
      */
     public function getResponseHeaders(): ?array
     {
@@ -93,8 +89,6 @@ class HttpDownloadException extends \Exception implements HttpStatusInterface
 
     /**
      * Get URL we tried to download.
-     *
-     * @return string
      */
     public function getUrl(): string
     {

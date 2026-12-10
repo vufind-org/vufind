@@ -44,15 +44,11 @@ interface GuzzleServiceAwareInterface
      * Set the GuzzleService.
      *
      * @param GuzzleService $service GuzzleService
-     *
-     * @return void
      */
     public function setGuzzleService(GuzzleService $service): void;
 
     /**
      * Get the GuzzleService.
-     *
-     * @return ?GuzzleService
      */
     public function getGuzzleService(): ?GuzzleService;
 }

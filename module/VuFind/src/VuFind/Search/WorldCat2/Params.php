@@ -54,8 +54,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
     public function getBackendParameters(): ParamBag
     {
@@ -78,8 +76,6 @@ class Params extends \VuFind\Search\Base\Params
      * Given a facet field name, return the filter parameter to use to apply the filter.
      *
      * @param string $field Name of facet field.
-     *
-     * @return string
      */
     protected function mapFacetFieldToFilterParam(string $field): string
     {
@@ -90,8 +86,6 @@ class Params extends \VuFind\Search\Base\Params
      * Set up filters based on VuFind settings.
      *
      * @param ParamBag $params Parameter collection to update
-     *
-     * @return void
      */
     protected function createBackendFilterParameters(ParamBag $params): void
     {

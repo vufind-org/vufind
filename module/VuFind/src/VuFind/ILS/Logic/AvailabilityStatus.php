@@ -73,8 +73,6 @@ class AvailabilityStatus implements AvailabilityStatusInterface
 
     /**
      * Check if available.
-     *
-     * @return bool
      */
     public function isAvailable(): bool
     {
@@ -85,8 +83,6 @@ class AvailabilityStatus implements AvailabilityStatusInterface
      * Check if item has given availability status.
      *
      * @param int $availability Availability status
-     *
-     * @return bool
      */
     public function is(int $availability): bool
     {
@@ -95,8 +91,6 @@ class AvailabilityStatus implements AvailabilityStatusInterface
 
     /**
      * Check if status should be visible in the holdings tab.
-     *
-     * @return bool
      */
     public function isVisibleInHoldings(): bool
     {
@@ -107,8 +101,6 @@ class AvailabilityStatus implements AvailabilityStatusInterface
      * Set visibility in holdings tab.
      *
      * @param bool $visibilityInHoldingsTab Visibility toggle
-     *
-     * @return AvailabilityStatus
      */
     public function setVisibilityInHoldings(bool $visibilityInHoldingsTab): AvailabilityStatus
     {
@@ -118,8 +110,6 @@ class AvailabilityStatus implements AvailabilityStatusInterface
 
     /**
      * Get status description.
-     *
-     * @return string
      */
     public function getStatusDescription(): string
     {
@@ -140,8 +130,6 @@ class AvailabilityStatus implements AvailabilityStatusInterface
 
     /**
      * Get extra status information.
-     *
-     * @return array
      */
     public function getExtraStatusInformation(): array
     {
@@ -150,8 +138,6 @@ class AvailabilityStatus implements AvailabilityStatusInterface
 
     /**
      * Get status description tokens. Used when status description is being translated.
-     *
-     * @return array
      */
     public function getStatusDescriptionTokens(): array
     {
@@ -164,8 +150,6 @@ class AvailabilityStatus implements AvailabilityStatusInterface
 
     /**
      * Get schema.org availability URI.
-     *
-     * @return ?string
      */
     public function getSchemaAvailabilityUri(): ?string
     {
@@ -183,8 +167,6 @@ class AvailabilityStatus implements AvailabilityStatusInterface
 
     /**
      * Convert availability to a string.
-     *
-     * @return string
      */
     public function availabilityAsString(): string
     {
@@ -214,8 +196,6 @@ class AvailabilityStatus implements AvailabilityStatusInterface
 
     /**
      * Get status priority.
-     *
-     * @return int
      */
     public function getPriority(): int
     {

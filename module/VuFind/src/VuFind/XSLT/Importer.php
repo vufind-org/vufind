@@ -146,7 +146,6 @@ class Importer
      *
      * @param string $class Class that does not exist.
      *
-     * @return void
      * @throws \Exception
      */
     protected function throwMissingClassException(string $class): void

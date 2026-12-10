@@ -69,8 +69,6 @@ trait XmlTrait
 
     /**
      * Get access to the XML object.
-     *
-     * @return XmlDoc
      */
     public function getXmlReader(): XmlDoc
     {
@@ -86,8 +84,6 @@ trait XmlTrait
      * Get lang attribute from xml namespace with fallback to default namespace.
      *
      * @param array $node XmlDoc node
-     *
-     * @return ?string
      */
     protected function getLangAttr(array $node): ?string
     {

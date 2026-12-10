@@ -115,8 +115,6 @@ class UserResource implements UserResourceEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -125,8 +123,6 @@ class UserResource implements UserResourceEntityInterface
 
     /**
      * Get user.
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface
     {
@@ -137,8 +133,6 @@ class UserResource implements UserResourceEntityInterface
      * Set user.
      *
      * @param UserEntityInterface $user User
-     *
-     * @return static
      */
     public function setUser(UserEntityInterface $user): static
     {
@@ -148,8 +142,6 @@ class UserResource implements UserResourceEntityInterface
 
     /**
      * Get resource.
-     *
-     * @return ResourceEntityInterface
      */
     public function getResource(): ResourceEntityInterface
     {
@@ -160,8 +152,6 @@ class UserResource implements UserResourceEntityInterface
      * Set resource.
      *
      * @param ResourceEntityInterface $resource Resource
-     *
-     * @return static
      */
     public function setResource(ResourceEntityInterface $resource): static
     {
@@ -171,8 +161,6 @@ class UserResource implements UserResourceEntityInterface
 
     /**
      * Get user list.
-     *
-     * @return ?UserListEntityInterface
      */
     public function getUserList(): ?UserListEntityInterface
     {
@@ -183,8 +171,6 @@ class UserResource implements UserResourceEntityInterface
      * Set user list.
      *
      * @param ?UserListEntityInterface $list User List
-     *
-     * @return static
      */
     public function setUserList(?UserListEntityInterface $list): static
     {
@@ -194,8 +180,6 @@ class UserResource implements UserResourceEntityInterface
 
     /**
      * Get notes.
-     *
-     * @return ?string
      */
     public function getNotes(): ?string
     {
@@ -206,8 +190,6 @@ class UserResource implements UserResourceEntityInterface
      * Set notes.
      *
      * @param ?string $notes Notes associated with the resource
-     *
-     * @return static
      */
     public function setNotes(?string $notes): static
     {
@@ -217,8 +199,6 @@ class UserResource implements UserResourceEntityInterface
 
     /**
      * Get saved date.
-     *
-     * @return DateTime
      */
     public function getSaved(): DateTime
     {
@@ -230,8 +210,6 @@ class UserResource implements UserResourceEntityInterface
      * Set saved date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setSaved(DateTime $dateTime): static
     {

@@ -57,8 +57,6 @@ class DeveloperSettingsServiceTest extends \PHPUnit\Framework\TestCase
      *
      * @param array                   $config        Configuration file presenting the API_Keys section
      * @param ?ApiKeyServiceInterface $apiKeyService ApiKeyService mocked with methods
-     *
-     * @return DeveloperSettingsService
      */
     protected function getService(
         array $config,
@@ -103,8 +101,6 @@ class DeveloperSettingsServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get test generate new key data.
-     *
-     * @return Generator
      */
     public static function getTestGenerateApiKeyForUserData(): Generator
     {
@@ -206,8 +202,6 @@ class DeveloperSettingsServiceTest extends \PHPUnit\Framework\TestCase
      * @param array $tokens   Token methods and returns
      * @param array $user     User data
      * @param array $expected Expected value in result key, omit when error expected.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestGenerateApiKeyForUserData')]
     public function testGenerateApiKeyForUser(
@@ -249,8 +243,6 @@ class DeveloperSettingsServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get testIsApiKeyAllowed data.
-     *
-     * @return Generator
      */
     public static function getTestIsApiKeyAllowedData(): Generator
     {
@@ -351,8 +343,6 @@ class DeveloperSettingsServiceTest extends \PHPUnit\Framework\TestCase
      * @param array   $config   Config
      * @param ?array  $apiKey   Methods and returns for API key entity
      * @param bool    $expected Expected value
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestIsApiKeyAllowedData')]
     public function testIsApiKeyAllowed(?string $token, array $config, ?array $apiKey, bool $expected): void
@@ -365,8 +355,6 @@ class DeveloperSettingsServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test update last used.
-     *
-     * @return void
      */
     public function testUpdateLastUsed(): void
     {

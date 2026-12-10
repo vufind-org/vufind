@@ -45,8 +45,6 @@ class TruncateTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for testTruncate.
-     *
-     * @return \Iterator
      */
     public static function truncateProvider(): \Iterator
     {
@@ -69,8 +67,6 @@ class TruncateTest extends \PHPUnit\Framework\TestCase
      * @param int                   $len      Maximum result string length
      * @param ?string               $append   Truncation indicator to append or null for default
      * @param string|PropertyString $expected Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('truncateProvider')]
     public function testTruncate($input, int $len, ?string $append, $expected): void

@@ -110,8 +110,6 @@ abstract class AbstractRecordCollection implements RecordCollectionInterface
      *
      * @param int $offset Offset
      * @param int $limit  Limit
-     *
-     * @return void
      */
     public function slice(int $offset, int $limit): void
     {
@@ -255,8 +253,6 @@ abstract class AbstractRecordCollection implements RecordCollectionInterface
 
     /**
      * Return true if current collection index is valid.
-     *
-     * @return bool
      */
     public function valid(): bool
     {
@@ -275,8 +271,6 @@ abstract class AbstractRecordCollection implements RecordCollectionInterface
 
     /**
      * Rewind collection index.
-     *
-     * @return void
      */
     public function rewind(): void
     {
@@ -285,8 +279,6 @@ abstract class AbstractRecordCollection implements RecordCollectionInterface
 
     /**
      * Move to next collection index.
-     *
-     * @return void
      */
     public function next(): void
     {

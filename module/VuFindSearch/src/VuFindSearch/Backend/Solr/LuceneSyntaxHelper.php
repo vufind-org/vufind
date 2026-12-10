@@ -642,8 +642,6 @@ class LuceneSyntaxHelper
      *
      * @param string $needle   Character to look for (non-escaped)
      * @param string $haystack String to process
-     *
-     * @return int
      */
     protected function countNonQuoted(string $needle, string $haystack): int
     {
@@ -665,8 +663,6 @@ class LuceneSyntaxHelper
      *
      * @param array  $needles  Characters to remove (non-escaped)
      * @param string $haystack String to process
-     *
-     * @return string
      */
     protected function removeNonQuoted(array $needles, string $haystack): string
     {
@@ -687,8 +683,6 @@ class LuceneSyntaxHelper
      *
      * @param callable $callback Callback that gets called for each character
      * @param string   $str      String to process
-     *
-     * @return void
      */
     protected function processQueryString(callable $callback, string $str): void
     {

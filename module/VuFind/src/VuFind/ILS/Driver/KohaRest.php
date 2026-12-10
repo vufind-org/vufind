@@ -1927,8 +1927,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * driver's getURLs method) for the specified bibliographic record.
      *
      * @param string $id Bibliographic record ID
-     *
-     * @return array
      */
     public function getUrlsForRecord(string $id): array
     {
@@ -3110,8 +3108,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * Check if a fine is payable.
      *
      * @param array $fine Fine
-     *
-     * @return bool
      */
     protected function fineIsPayable(array $fine): bool
     {
@@ -3126,8 +3122,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * Check if a fine should completely block payment.
      *
      * @param array $fine Fine
-     *
-     * @return bool
      */
     protected function fineBlocksPayment(array $fine): bool
     {
@@ -3157,8 +3151,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * Add translation prefix to a given message.
      *
      * @param string $msg Message
-     *
-     * @return string
      */
     protected function getPrefixedMessage(string $msg): string
     {

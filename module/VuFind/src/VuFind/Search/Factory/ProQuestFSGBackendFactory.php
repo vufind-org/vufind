@@ -100,8 +100,6 @@ class ProQuestFSGBackendFactory extends AbstractBackendFactory
      * Create the ProQuestFSG backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
@@ -112,8 +110,6 @@ class ProQuestFSGBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the ProQuestFSG connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
@@ -127,8 +123,6 @@ class ProQuestFSGBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {

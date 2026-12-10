@@ -47,8 +47,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testOptions.
-     *
-     * @return \Iterator
      */
     public static function optionsProvider(): \Iterator
     {
@@ -71,8 +69,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
      *
      * @param array   $config    Blender configuration
      * @param ?string $advAction Expected advanced search action
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('optionsProvider')]
     public function testOptions(array $config, ?string $advAction): void

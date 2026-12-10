@@ -107,8 +107,6 @@ class LoggerFactory implements FactoryInterface
      *
      * @param MonologLogger $monologLogger The Monolog logger instance to add handlers to.
      * @param string        $configString  The file configuration string (e.g., "path/to/file.log:error-1,debug-5").
-     *
-     * @return void
      */
     protected function addFileHandler(MonologLogger $monologLogger, string $configString): void
     {
@@ -135,8 +133,6 @@ class LoggerFactory implements FactoryInterface
      * @param MonologLogger      $monologLogger The Monolog logger instance to add handlers to.
      * @param array              $config        Configuration
      * @param ContainerInterface $container     Service manager
-     *
-     * @return void
      */
     protected function addMailHandler(MonologLogger $monologLogger, array $config, ContainerInterface $container): void
     {
@@ -185,8 +181,6 @@ class LoggerFactory implements FactoryInterface
      *
      * @param MonologLogger $monologLogger The Monolog logger instance to add handlers to.
      * @param array         $config        VuFind configuration
-     *
-     * @return void
      */
     protected function addSlackHandler(MonologLogger $monologLogger, array $config): void
     {
@@ -212,8 +206,6 @@ class LoggerFactory implements FactoryInterface
      * Is dynamic debug mode enabled?
      *
      * @param ContainerInterface $container Service manager
-     *
-     * @return bool
      */
     protected function hasDynamicDebug(ContainerInterface $container): bool
     {
@@ -240,8 +232,6 @@ class LoggerFactory implements FactoryInterface
      *
      * @param ContainerInterface $container     Service manager
      * @param MonologLogger      $monologLogger The Monolog logger instance to add handlers to.
-     *
-     * @return void
      */
     protected function configureMonologLogger(ContainerInterface $container, MonologLogger $monologLogger): void
     {
@@ -287,8 +277,6 @@ class LoggerFactory implements FactoryInterface
      *
      * @param MonologLogger $monologLogger The Monolog logger instance
      * @param bool|int      $debug         Debug mode/level
-     *
-     * @return void
      */
     protected function addDebugHandler(MonologLogger $monologLogger, $debug): void
     {
@@ -310,8 +298,6 @@ class LoggerFactory implements FactoryInterface
      * @param MonologLogger      $monologLogger The Monolog logger instance
      * @param array              $config        VuFind configuration
      * @param ContainerInterface $container     Service manager
-     *
-     * @return void
      */
     protected function addCommonProcessors(
         MonologLogger $monologLogger,
@@ -360,7 +346,6 @@ class LoggerFactory implements FactoryInterface
      *                                        logging levels
      *
      * @throws \Exception If the base handler does not support verbosity when specified.
-     * @return void
      */
     protected function addHandlers(
         MonologLogger $monologLogger,
@@ -452,8 +437,6 @@ class LoggerFactory implements FactoryInterface
      * Get proxy class to instantiate from the requested class name.
      *
      * @param string $requestedName Service being created
-     *
-     * @return string
      */
     protected function getProxyClassName(string $requestedName): string
     {

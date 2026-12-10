@@ -64,8 +64,6 @@ class Tags implements TagsEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -76,8 +74,6 @@ class Tags implements TagsEntityInterface
      * Tag setter.
      *
      * @param string $tag Tag
-     *
-     * @return static
      */
     public function setTag(string $tag): static
     {
@@ -87,8 +83,6 @@ class Tags implements TagsEntityInterface
 
     /**
      * Tag getter.
-     *
-     * @return string
      */
     public function getTag(): string
     {

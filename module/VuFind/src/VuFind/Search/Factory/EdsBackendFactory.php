@@ -77,8 +77,6 @@ class EdsBackendFactory extends AbstractBackendFactory
     /**
      * Get the service name. This is used for both configuration
      * and record driver retrieval.
-     *
-     * @return string
      */
     protected function getServiceName(): string
     {
@@ -121,8 +119,6 @@ class EdsBackendFactory extends AbstractBackendFactory
      * Create the EDS backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
@@ -152,8 +148,6 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the EDS connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
@@ -178,8 +172,6 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the options array for the EDS connector.
-     *
-     * @return array
      */
     protected function createConnectorOptions(): array
     {
@@ -217,8 +209,6 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the EDS query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -227,8 +217,6 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {
@@ -245,8 +233,6 @@ class EdsBackendFactory extends AbstractBackendFactory
      * Create listeners.
      *
      * @param Backend $backend Backend
-     *
-     * @return void
      */
     protected function createListeners(Backend $backend): void
     {

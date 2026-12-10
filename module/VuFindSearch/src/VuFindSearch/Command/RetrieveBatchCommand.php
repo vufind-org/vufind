@@ -77,8 +77,6 @@ class RetrieveBatchCommand extends CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {
@@ -120,8 +118,6 @@ class RetrieveBatchCommand extends CallMethodCommand
 
     /**
      * Return record identifiers.
-     *
-     * @return array
      */
     public function getRecordIdentifiers(): array
     {

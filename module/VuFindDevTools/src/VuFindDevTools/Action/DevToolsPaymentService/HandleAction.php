@@ -50,8 +50,6 @@ class HandleAction extends AbstractPaymentServiceAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -98,8 +96,6 @@ class HandleAction extends AbstractPaymentServiceAction
      * Call client's notify handler.
      *
      * @param string $notifyUrl URL to call
-     *
-     * @return void
      */
     protected function callNotifyHandler(string $notifyUrl): void
     {

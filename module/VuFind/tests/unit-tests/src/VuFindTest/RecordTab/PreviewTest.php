@@ -44,8 +44,6 @@ class PreviewTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
@@ -56,8 +54,6 @@ class PreviewTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsActive.
-     *
-     * @return \Iterator
      */
     public static function isActiveProvider(): \Iterator
     {
@@ -70,8 +66,6 @@ class PreviewTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool $enable         Enable the Preview tab
      * @param bool $expectedResult Expected return value from isActive
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isActiveProvider')]
     public function testisActive(bool $enable, bool $expectedResult): void
@@ -82,8 +76,6 @@ class PreviewTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test if the tab is initially visible.
-     *
-     * @return void
      */
     public function testisVisible(): void
     {
@@ -93,8 +85,6 @@ class PreviewTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test if the tab can be loaded via AJAX.
-     *
-     * @return void
      */
     public function testsupportsAjax(): void
     {

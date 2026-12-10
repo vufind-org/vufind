@@ -56,8 +56,6 @@ class RandomRecommendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -225,8 +223,6 @@ class RandomRecommendTest extends \PHPUnit\Framework\TestCase
      * Get a module configured to return results.
      *
      * @param string $recConfig Recommendation module configuration
-     *
-     * @return Random
      */
     protected function getConfiguredModule($recConfig): Random
     {

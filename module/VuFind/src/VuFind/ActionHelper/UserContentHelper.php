@@ -64,8 +64,6 @@ class UserContentHelper implements HelperInterface
      *
      * @param array  $options Array of sort options
      * @param string $active  Currently active sort
-     *
-     * @return array
      */
     public function getSortList(array $options, string $active): array
     {
@@ -84,8 +82,6 @@ class UserContentHelper implements HelperInterface
      * Get record titles for user content.
      *
      * @param Paginator $contents User content
-     *
-     * @return Paginator
      */
     public function getUserContentRecordTitles(Paginator $contents): Paginator
     {
@@ -104,8 +100,6 @@ class UserContentHelper implements HelperInterface
 
     /**
      * Get enabled tabs for user content as an array with controller names as keys and tab titles as values.
-     *
-     * @return array
      */
     public function getUserContentTabs(): array
     {
@@ -117,8 +111,6 @@ class UserContentHelper implements HelperInterface
      *
      * @param ServerRequestInterface $request  Request
      * @param array                  $sortList Allowed sort options
-     *
-     * @return array
      */
     public function getPagingParams(ServerRequestInterface $request, array $sortList): array
     {
@@ -136,8 +128,6 @@ class UserContentHelper implements HelperInterface
 
     /**
      * Are comments enabled?
-     *
-     * @return bool
      */
     public function commentsEnabled(): bool
     {
@@ -146,8 +136,6 @@ class UserContentHelper implements HelperInterface
 
     /**
      * Are ratings enabled?
-     *
-     * @return bool
      */
     public function ratingsEnabled(): bool
     {
@@ -156,8 +144,6 @@ class UserContentHelper implements HelperInterface
 
     /**
      * Can ratings be removed?
-     *
-     * @return bool
      */
     public function isRatingRemovalAllowed(): bool
     {
@@ -166,8 +152,6 @@ class UserContentHelper implements HelperInterface
 
     /**
      * Are lists enabled?
-     *
-     * @return bool
      */
     public function listsEnabled(): bool
     {
@@ -176,8 +160,6 @@ class UserContentHelper implements HelperInterface
 
     /**
      * Are tags enabled?
-     *
-     * @return bool
      */
     public function tagsEnabled(): bool
     {
@@ -186,8 +168,6 @@ class UserContentHelper implements HelperInterface
 
     /**
      * Are list tags enabled?
-     *
-     * @return bool
      */
     public function listTagsEnabled(): bool
     {

@@ -93,8 +93,6 @@ class TermsCommand extends CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {
@@ -108,8 +106,6 @@ class TermsCommand extends CallMethodCommand
 
     /**
      * Return index field.
-     *
-     * @return ?string
      */
     public function getField(): ?string
     {
@@ -118,8 +114,6 @@ class TermsCommand extends CallMethodCommand
 
     /**
      * Return starting term.
-     *
-     * @return ?string
      */
     public function getStart(): ?string
     {
@@ -128,8 +122,6 @@ class TermsCommand extends CallMethodCommand
 
     /**
      * Return maximum number of terms.
-     *
-     * @return ?int
      */
     public function getLimit(): ?int
     {

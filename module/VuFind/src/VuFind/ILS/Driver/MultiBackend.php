@@ -1096,8 +1096,6 @@ class MultiBackend extends AbstractMultiDriver
      *
      * @param string $method Method
      * @param array  $params Parameters
-     *
-     * @return string
      */
     protected function getSourceForMethod(string $method, array $params): string
     {
@@ -1264,8 +1262,6 @@ class MultiBackend extends AbstractMultiDriver
      *
      * @param string $driverSource Driver's source identifier
      * @param string $id           Prefixed identifier to compare with
-     *
-     * @return bool
      */
     protected function driverSupportsSource(string $driverSource, string $id): bool
     {

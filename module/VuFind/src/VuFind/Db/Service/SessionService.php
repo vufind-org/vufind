@@ -61,8 +61,6 @@ class SessionService extends AbstractDbService implements
      *
      * @param string $sid    Session ID to retrieve
      * @param bool   $create Should we create rows that don't already exist?
-     *
-     * @return ?SessionEntityInterface
      */
     public function getSessionById(string $sid, bool $create = true): ?SessionEntityInterface
     {
@@ -123,8 +121,6 @@ class SessionService extends AbstractDbService implements
      *
      * @param string $sid  Session ID to retrieve
      * @param string $data Data to store
-     *
-     * @return bool
      */
     public function writeSession(string $sid, string $data): bool
     {
@@ -147,8 +143,6 @@ class SessionService extends AbstractDbService implements
      * Destroy data for the given session ID.
      *
      * @param string $sid Session ID to erase
-     *
-     * @return void
      */
     public function destroySession(string $sid): void
     {
@@ -164,8 +158,6 @@ class SessionService extends AbstractDbService implements
      * Garbage collect expired sessions. Returns number of deleted rows.
      *
      * @param int $maxLifetime Maximum session lifetime.
-     *
-     * @return int
      */
     public function garbageCollect(int $maxLifetime): int
     {
@@ -192,8 +184,6 @@ class SessionService extends AbstractDbService implements
 
     /**
      * Create a session entity object.
-     *
-     * @return SessionEntityInterface
      */
     public function createEntity(): SessionEntityInterface
     {

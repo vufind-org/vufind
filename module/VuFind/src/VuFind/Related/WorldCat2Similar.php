@@ -88,8 +88,6 @@ class WorldCat2Similar extends Similar
      * @param QueryGroup $queryObj Query object being updated
      * @param string     $phrase   Query phrase
      * @param string     $type     Search type
-     *
-     * @return void
      */
     protected function addPhraseToQuery(QueryGroup $queryObj, string $phrase, string $type): void
     {
@@ -158,8 +156,6 @@ class WorldCat2Similar extends Similar
      * Set the term limit.
      *
      * @param int $limit Term limit
-     *
-     * @return void
      */
     public function setTermLimit(int $limit): void
     {

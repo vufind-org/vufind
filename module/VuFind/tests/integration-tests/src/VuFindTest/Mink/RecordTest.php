@@ -45,8 +45,6 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string $id       ID to load
      * @param bool   $encodeId Should we URL encode the ID?
-     *
-     * @return void
      */
     protected function tryRecordTabsOnId(string $id, bool $encodeId = true): void
     {
@@ -74,8 +72,6 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string $id       ID to load
      * @param bool   $encodeId Should we URL encode the ID?
-     *
-     * @return void
      */
     protected function tryLoadingTabHashAndReturningToDefault(string $id, bool $encodeId = true): void
     {
@@ -102,8 +98,6 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that record tabs work with a "normal" ID.
-     *
-     * @return void
      */
     public function testRecordTabsOnNormalId(): void
     {
@@ -113,8 +107,6 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that record tabs work with an ID with a space in it.
-     *
-     * @return void
      */
     public function testRecordTabsOnSpacedId(): void
     {
@@ -126,8 +118,6 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that record tabs work with an ID with a plus in it.
-     *
-     * @return void
      */
     public function testRecordTabsOnPlusId(): void
     {
@@ -142,8 +132,6 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testPermalink().
-     *
-     * @return \Iterator
      */
     public static function permalinkProvider(): \Iterator
     {
@@ -157,8 +145,6 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param ?bool  $enabled Are permalinks enabled? (Null = use default config)
      * @param string $id      Record ID to test with
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('permalinkProvider')]
     public function testPermalink(?bool $enabled, $id = 'testbug1'): void

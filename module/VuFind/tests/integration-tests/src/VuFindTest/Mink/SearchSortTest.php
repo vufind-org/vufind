@@ -50,8 +50,6 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that an invalid sort option sends us to the default value.
-     *
-     * @return void
      */
     public function testInvalidSort(): void
     {
@@ -61,8 +59,6 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test default sort.
-     *
-     * @return void
      */
     public function testDefaultSort(): void
     {
@@ -72,8 +68,6 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test the sort control.
-     *
-     * @return void
      */
     public function testSortChange(): void
     {
@@ -108,8 +102,6 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test the sort control.
-     *
-     * @return void
      */
     public function testHiddenSort(): void
     {
@@ -147,8 +139,6 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test sort stickiness.
-     *
-     * @return void
      */
     public function testSortStickiness(): void
     {
@@ -176,8 +166,6 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test publication date sort order.
-     *
-     * @return void
      */
     public function testPublicationDateSort(): void
     {
@@ -199,8 +187,6 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $sortParam Requested sort option
      * @param string $default   default_sort setting for searches.ini
      * @param array  $buildings building filters to use
-     *
-     * @return Element
      */
     protected function setUpSearch(string $sortParam, string $default, array $buildings = ['geo.mrc']): Element
     {

@@ -313,7 +313,6 @@ class Backend extends AbstractBackend
      * @param string    $sessionToken        Session token
      * @param ?ParamBag $params              Search backend parameters
      *
-     * @return array
      * @throws BackendException
      * @throws ApiException
      */
@@ -526,8 +525,6 @@ class Backend extends AbstractBackend
      *
      * @param string $username Username to check
      * @param string $password Password to check
-     *
-     * @return bool
      */
     protected function credentialsAreValid(string $username, string $password): bool
     {

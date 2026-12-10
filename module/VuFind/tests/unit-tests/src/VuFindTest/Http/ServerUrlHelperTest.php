@@ -69,8 +69,6 @@ class ServerUrlHelperTest extends \PHPUnit\Framework\TestCase
      * @param string $https    $_SERVER['HTTPS'] value
      * @param string $host     $_SERVER['HTTP_HOST'] value
      * @param string $expected Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getBaseUrlProvider')]
     public function testGetBaseUrl(string $https, string $host, string $expected): void
@@ -100,8 +98,6 @@ class ServerUrlHelperTest extends \PHPUnit\Framework\TestCase
      * @param string $host        $_SERVER['HTTP_HOST'] value
      * @param string $currentPath Current path
      * @param string $expected    Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('urlsWithPathsProvider')]
     public function testGetCurrentUrl(string $https, string $host, string $currentPath, string $expected): void
@@ -118,8 +114,6 @@ class ServerUrlHelperTest extends \PHPUnit\Framework\TestCase
      * @param string $host     $_SERVER['HTTP_HOST'] value
      * @param string $path     Input path
      * @param string $expected Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('urlsWithPathsProvider')]
     public function testGetUrlForPath(string $https, string $host, string $path, string $expected): void
@@ -131,8 +125,6 @@ class ServerUrlHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setServerContext.
-     *
-     * @return void
      */
     public function testSetServerContext(): void
     {
@@ -146,8 +138,6 @@ class ServerUrlHelperTest extends \PHPUnit\Framework\TestCase
      * Return an instance of ServerUrlHelper.
      *
      * @param array $serverContext Server context (like the $_SERVER superglobal)
-     *
-     * @return ServerUrlHelper
      */
     protected function getServerUrlHelper(array $serverContext): ServerUrlHelper
     {

@@ -131,8 +131,6 @@ class Permission
 
     /**
      * Return this helper instance (for method chaining).
-     *
-     * @return static
      */
     public function __invoke(): static
     {

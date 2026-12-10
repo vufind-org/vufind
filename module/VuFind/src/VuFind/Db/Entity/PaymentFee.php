@@ -132,8 +132,6 @@ class PaymentFee implements PaymentFeeEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -142,8 +140,6 @@ class PaymentFee implements PaymentFeeEntityInterface
 
     /**
      * Get payment.
-     *
-     * @return PaymentEntityInterface
      */
     public function getPayment(): PaymentEntityInterface
     {
@@ -154,8 +150,6 @@ class PaymentFee implements PaymentFeeEntityInterface
      * Set payment.
      *
      * @param PaymentEntityInterface $payment Payment.
-     *
-     * @return static
      */
     public function setPayment(PaymentEntityInterface $payment): static
     {
@@ -165,8 +159,6 @@ class PaymentFee implements PaymentFeeEntityInterface
 
     /**
      * Get title.
-     *
-     * @return string
      */
     public function getTitle(): string
     {
@@ -177,8 +169,6 @@ class PaymentFee implements PaymentFeeEntityInterface
      * Set title.
      *
      * @param string $title Title
-     *
-     * @return static
      */
     public function setTitle(string $title): static
     {
@@ -188,8 +178,6 @@ class PaymentFee implements PaymentFeeEntityInterface
 
     /**
      * Get type.
-     *
-     * @return string
      */
     public function getType(): string
     {
@@ -200,8 +188,6 @@ class PaymentFee implements PaymentFeeEntityInterface
      * Set type.
      *
      * @param string $type Type
-     *
-     * @return static
      */
     public function setType(string $type): static
     {
@@ -211,8 +197,6 @@ class PaymentFee implements PaymentFeeEntityInterface
 
     /**
      * Get description.
-     *
-     * @return string
      */
     public function getDescription(): string
     {
@@ -223,8 +207,6 @@ class PaymentFee implements PaymentFeeEntityInterface
      * Set description.
      *
      * @param string $description Description
-     *
-     * @return static
      */
     public function setDescription(string $description): static
     {
@@ -234,8 +216,6 @@ class PaymentFee implements PaymentFeeEntityInterface
 
     /**
      * Get amount (in pennies, including any tax).
-     *
-     * @return int
      */
     public function getAmount(): int
     {
@@ -246,8 +226,6 @@ class PaymentFee implements PaymentFeeEntityInterface
      * Set amount (in pennies, including any tax).
      *
      * @param int $amount Amount
-     *
-     * @return static
      */
     public function setAmount(int $amount): static
     {
@@ -257,8 +235,6 @@ class PaymentFee implements PaymentFeeEntityInterface
 
     /**
      * Get tax percent (in 1/100ths of a percent).
-     *
-     * @return int
      */
     public function getTaxPercent(): int
     {
@@ -269,8 +245,6 @@ class PaymentFee implements PaymentFeeEntityInterface
      * Set tax percent (in 1/100ths of a percent).
      *
      * @param int $taxPercent Tax percent
-     *
-     * @return static
      */
     public function setTaxPercent(int $taxPercent): static
     {
@@ -280,8 +254,6 @@ class PaymentFee implements PaymentFeeEntityInterface
 
     /**
      * Get currency.
-     *
-     * @return string
      */
     public function getCurrency(): string
     {
@@ -292,8 +264,6 @@ class PaymentFee implements PaymentFeeEntityInterface
      * Set currency.
      *
      * @param string $currency Currency
-     *
-     * @return static
      */
     public function setCurrency(string $currency): static
     {
@@ -303,8 +273,6 @@ class PaymentFee implements PaymentFeeEntityInterface
 
     /**
      * Get fine identifier.
-     *
-     * @return string
      */
     public function getFineId(): string
     {
@@ -315,8 +283,6 @@ class PaymentFee implements PaymentFeeEntityInterface
      * Set fine identifier.
      *
      * @param string $fineId Fine ID (ILS)
-     *
-     * @return static
      */
     public function setFineId(string $fineId): static
     {
@@ -327,8 +293,6 @@ class PaymentFee implements PaymentFeeEntityInterface
 
     /**
      * Get organization.
-     *
-     * @return string
      */
     public function getOrganization(): string
     {
@@ -339,8 +303,6 @@ class PaymentFee implements PaymentFeeEntityInterface
      * Set organization.
      *
      * @param string $organization Organization
-     *
-     * @return static
      */
     public function setOrganization(string $organization): static
     {
@@ -350,8 +312,6 @@ class PaymentFee implements PaymentFeeEntityInterface
 
     /**
      * Get amount excluding any tax (in pennies).
-     *
-     * @return int
      */
     public function calculateAmountExcludingTax(): int
     {
@@ -360,8 +320,6 @@ class PaymentFee implements PaymentFeeEntityInterface
 
     /**
      * Get tax included in amount.
-     *
-     * @return int
      */
     public function calculateTax(): int
     {

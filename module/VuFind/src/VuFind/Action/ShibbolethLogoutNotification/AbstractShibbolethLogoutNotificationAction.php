@@ -65,8 +65,6 @@ abstract class AbstractShibbolethLogoutNotificationAction extends AbstractAction
      * Get WSDL for the service.
      *
      * @param ServerRequestInterface $request Request
-     *
-     * @return string
      */
     protected function getWsdl(ServerRequestInterface $request): string
     {

@@ -60,7 +60,6 @@ class BadStringsTest extends \PHPUnit\Framework\TestCase
     /**
      * Test for bad strings in our source files.
      *
-     * @return void
      * @throws ExpectationFailedException
      */
     public function testForBadStrings(): void

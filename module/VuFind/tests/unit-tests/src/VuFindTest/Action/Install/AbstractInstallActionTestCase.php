@@ -64,8 +64,6 @@ abstract class AbstractInstallActionTestCase extends AbstractActionTestCase
      * @param array             $config      VuFind configuration
      * @param HelperInterface[] $helpers     Extra action helpers keyed by class name
      * @param ?RouteHelper      $routeHelper Route helper (defaults to a stub)
-     *
-     * @return AbstractInstallAction
      */
     protected function buildAction(
         string $class,
@@ -84,8 +82,6 @@ abstract class AbstractInstallActionTestCase extends AbstractActionTestCase
     /**
      * Get a path resolver whose base and forced-local config location getters return empty-path locations, so config
      * path helpers resolve without touching the filesystem.
-     *
-     * @return PathResolver
      */
     protected function getDefaultPathResolver(): PathResolver
     {

@@ -47,8 +47,6 @@ final class PermissionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that a default permission can be applied to all actions and configured to display a custom error message.
-     *
-     * @return void
      */
     public function testDefaultActionPermissionWithCustomErrorMessage(): void
     {
@@ -109,8 +107,6 @@ final class PermissionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

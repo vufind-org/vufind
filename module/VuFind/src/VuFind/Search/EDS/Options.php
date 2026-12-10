@@ -172,8 +172,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Basic 'getter' for advanced search handlers.
-     *
-     * @return array
      */
     public function getAdvancedHandlers(): array
     {
@@ -182,8 +180,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Basic 'getter' for basic search handlers.
-     *
-     * @return array
      */
     public function getBasicHandlers(): array
     {
@@ -192,8 +188,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Get default search handler.
-     *
-     * @return string
      */
     public function getDefaultHandler(): string
     {
@@ -203,8 +197,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Get an array of sort options.
-     *
-     * @return array
      */
     public function getSortOptions(): array
     {
@@ -213,8 +205,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Get default limit setting.
-     *
-     * @return int
      */
     public function getDefaultLimit(): int
     {
@@ -235,8 +225,6 @@ class Options extends AbstractEDSOptions
      * Set the search mode.
      *
      * @param string $mode Mode
-     *
-     * @return void
      */
     public function setSearchMode(string $mode): void
     {
@@ -245,8 +233,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
     public function getSearchAction(): string
     {
@@ -255,8 +241,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Get an array of search mode options.
-     *
-     * @return array
      */
     public function getModeOptions(): array
     {
@@ -265,8 +249,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Get the default search mode.
-     *
-     * @return string
      */
     public function getDefaultMode(): string
     {
@@ -275,8 +257,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Return the expander ids that have the default on flag set in admin.
-     *
-     * @return array
      */
     public function getDefaultExpanders(): array
     {
@@ -286,8 +266,6 @@ class Options extends AbstractEDSOptions
     /**
      * Return the route name of the action used for performing advanced searches.
      * Returns null if the feature is not supported.
-     *
-     * @return ?string
      */
     public function getAdvancedSearchAction(): ?string
     {
@@ -296,8 +274,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Set the search options from the Eds API Info methods results.
-     *
-     * @return void
      */
     public function setOptionsFromApi(): void
     {
@@ -361,8 +337,6 @@ class Options extends AbstractEDSOptions
      *
      * @param string $section  Configuration section to read
      * @param string $property Property of this object to read and/or modify.
-     *
-     * @return void
      */
     protected function filterAndReorderProperty(
         string $section,
@@ -393,8 +367,6 @@ class Options extends AbstractEDSOptions
      * @param string $setting Name of common setting
      * @param string $list    Name of property containing valid values
      * @param string $target  Name of property to populate
-     *
-     * @return void
      */
     protected function setCommonSettings(
         string $setting,
@@ -421,8 +393,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Load options from the configuration file.
-     *
-     * @return void
      */
     protected function setOptionsFromConfig(): void
     {
@@ -453,8 +423,6 @@ class Options extends AbstractEDSOptions
      * Map EBSCO sort labels to standard VuFind text.
      *
      * @param string $label Label to transform
-     *
-     * @return string
      */
     protected function mapSortLabel(string $label): string
     {
@@ -470,8 +438,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Populate available search criteria from the EDS API Info method.
-     *
-     * @return void
      */
     protected function populateSearchCriteria(): void
     {
@@ -560,8 +526,6 @@ class Options extends AbstractEDSOptions
      * Populate limiter values from the EDS API INFO method data.
      *
      * @param array $limiterValues Limiter values from the API
-     *
-     * @return ?array
      */
     protected function populateLimiterValues(array $limiterValues): ?array
     {
@@ -583,8 +547,6 @@ class Options extends AbstractEDSOptions
      * in a member property.
      *
      * @param string $propertyName Name of the member property
-     *
-     * @return mixed
      */
     protected function getApiProperty(string $propertyName): mixed
     {
@@ -594,8 +556,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Returns the available limiters.
-     *
-     * @return array
      */
     public function getAvailableLimiters(): array
     {
@@ -604,8 +564,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Returns the enabled limiters for the advanced search.
-     *
-     * @return array
      */
     public function getAdvancedLimiters(): array
     {
@@ -638,8 +596,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Returns the available expanders.
-     *
-     * @return array
      */
     public function getAvailableExpanders(): array
     {
@@ -648,8 +604,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Sets the view settings from EDS API info method call data.
-     *
-     * @return void
      */
     protected function populateViewSettings(): void
     {
@@ -672,8 +626,6 @@ class Options extends AbstractEDSOptions
      *
      * @param string $label   Translation string to look up
      * @param string $default Default to use if no translation found
-     *
-     * @return string
      */
     protected function getLabelForCheckboxFilter(string $label, string $default): string
     {
@@ -686,8 +638,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Obtain limiters to display on the basic search screen.
-     *
-     * @return array
      */
     public function getSearchScreenLimiters(): array
     {
@@ -709,8 +659,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Obtain expanders to display on the basic search screen.
-     *
-     * @return array
      */
     public function getSearchScreenExpanders(): array
     {
@@ -731,8 +679,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Get default filters to apply to an empty search.
-     *
-     * @return array
      */
     public function getDefaultFilters(): array
     {
@@ -760,8 +706,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Get default view setting.
-     *
-     * @return string
      */
     protected function getConfiguredDefaultView(): string
     {
@@ -771,8 +715,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Get an array of view options.
-     *
-     * @return array
      */
     public function getViewOptions(): array
     {

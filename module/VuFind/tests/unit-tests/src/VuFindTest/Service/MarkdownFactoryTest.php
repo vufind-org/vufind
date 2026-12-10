@@ -49,8 +49,6 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
     /**
      * Test to ensure the markdown factory is using right config for markdown
      * service.
-     *
-     * @return void
      */
     public function testConfig(): void
     {
@@ -244,8 +242,6 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that extensions are added based on configuration.
-     *
-     * @return void
      */
     public function testExtensions(): void
     {
@@ -323,8 +319,6 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
      * Return config of created markdown service environment.
      *
      * @param array $config Configuration settings
-     *
-     * @return \League\Config\ReadOnlyConfiguration
      */
     protected function getMarkdownEnvironmentConfig(array $config): \League\Config\ReadOnlyConfiguration
     {
@@ -336,8 +330,6 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
      * Return config of created markdown service environment.
      *
      * @param array $config Configuration settings
-     *
-     * @return array
      */
     protected function getMarkdownEnvironmentExtensions(array $config): array
     {
@@ -350,7 +342,6 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $config Configuration
      *
-     * @return ConverterInterface
      * @throws \Psr\Container\ContainerExceptionInterface
      * @throws \Throwable
      */

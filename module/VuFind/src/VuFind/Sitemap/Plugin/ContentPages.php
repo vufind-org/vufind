@@ -104,8 +104,6 @@ class ContentPages extends AbstractGeneratorPlugin
      * Set plugin options.
      *
      * @param array $options Options
-     *
-     * @return void
      */
     public function setOptions(array $options): void
     {
@@ -117,8 +115,6 @@ class ContentPages extends AbstractGeneratorPlugin
      * Get the name of the sitemap used to create the sitemap file. This will be
      * appended to the configured base name, and may be blank to use the base
      * name without a suffix.
-     *
-     * @return string
      */
     public function getSitemapName(): string
     {
@@ -127,8 +123,6 @@ class ContentPages extends AbstractGeneratorPlugin
 
     /**
      * Generate urls for the sitemap.
-     *
-     * @return \Generator
      */
     public function getUrls(): \Generator
     {
@@ -175,8 +169,6 @@ class ContentPages extends AbstractGeneratorPlugin
      * Check if the given file should be excluded from sitemap.
      *
      * @param string $filename Filename
-     *
-     * @return bool
      */
     protected function isExcluded(string $filename): bool
     {

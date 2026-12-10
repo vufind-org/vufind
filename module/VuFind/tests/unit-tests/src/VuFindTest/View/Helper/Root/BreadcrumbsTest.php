@@ -52,8 +52,6 @@ class BreadcrumbsTest extends \PHPUnit\Framework\TestCase
      *
      * @param \Laminas\View\Renderer\RendererInterface $view             View renderer
      * @param GlobalsContainer                         $globalsContainer Global data container
-     *
-     * @return Breadcrumbs&MockObject
      */
     protected function getHelperWithFormatMocked(
         RendererInterface $view,
@@ -73,8 +71,6 @@ class BreadcrumbsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test building and deconstructing a chain of breadcrumbs.
-     *
-     * @return void
      */
     public function testChainBuilding(): void
     {

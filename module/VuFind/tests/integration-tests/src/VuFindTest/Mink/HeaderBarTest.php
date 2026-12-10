@@ -44,8 +44,6 @@ class HeaderBarTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Apply a non-default HeaderBar.yaml configuration that includes submenu items.
-     *
-     * @return void
      */
     protected function applyHeaderBarConfigWithSubmenuItems(): void
     {
@@ -69,8 +67,6 @@ class HeaderBarTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the page is working with default settings.
-     *
-     * @return void
      */
     public function testPageWorks(): void
     {
@@ -83,8 +79,6 @@ class HeaderBarTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test submenu items.
-     *
-     * @return void
      */
     public function testSubmenuItems(): void
     {

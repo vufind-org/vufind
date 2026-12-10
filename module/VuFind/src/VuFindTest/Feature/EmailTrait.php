@@ -44,8 +44,6 @@ trait EmailTrait
 {
     /**
      * Get the path to the email message log file.
-     *
-     * @return string
      */
     protected function getEmailLogPath(): string
     {
@@ -54,8 +52,6 @@ trait EmailTrait
 
     /**
      * Get the format to use for email message log.
-     *
-     * @return string
      */
     protected function getEmailLogFormat(): string
     {
@@ -64,8 +60,6 @@ trait EmailTrait
 
     /**
      * Clear out the email log to eliminate any past contents.
-     *
-     * @return void
      */
     protected function resetEmailLog(): void
     {
@@ -76,8 +70,6 @@ trait EmailTrait
      * Get a logged email from the log file.
      *
      * @param int $index Index of the message to get (0-based)
-     *
-     * @return Email
      */
     protected function getLoggedEmail(int $index = 0): Email
     {
@@ -113,8 +105,6 @@ trait EmailTrait
      * Extract one-time login code from logged email.
      *
      * @param string $expectedRecipient Expected recipient address
-     *
-     * @return string
      */
     protected function extractLoginCodeFromEmail(string $expectedRecipient): string
     {
@@ -137,8 +127,6 @@ trait EmailTrait
      * Extract one-time verification code from logged email.
      *
      * @param string $expectedRecipient Expected recipient address
-     *
-     * @return string
      */
     protected function extractVerificationCodeFromEmail(string $expectedRecipient): string
     {
@@ -159,8 +147,6 @@ trait EmailTrait
 
     /**
      * Extract account recovery code from logged email.
-     *
-     * @return string
      */
     protected function extractRecoveryCodeFromEmail(): string
     {

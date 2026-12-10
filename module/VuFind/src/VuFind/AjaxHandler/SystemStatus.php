@@ -146,8 +146,6 @@ class SystemStatus extends AbstractBase implements \Psr\Log\LoggerAwareInterface
 
     /**
      * Check the index connection.
-     *
-     * @return array
      */
     protected function indexCheck(): array
     {
@@ -167,8 +165,6 @@ class SystemStatus extends AbstractBase implements \Psr\Log\LoggerAwareInterface
 
     /**
      * Check the EDS connection.
-     *
-     * @return array
      */
     protected function edsCheck(): array
     {
@@ -186,8 +182,6 @@ class SystemStatus extends AbstractBase implements \Psr\Log\LoggerAwareInterface
 
     /**
      * Check the database connection.
-     *
-     * @return array
      */
     protected function databaseCheck(): array
     {
@@ -204,8 +198,6 @@ class SystemStatus extends AbstractBase implements \Psr\Log\LoggerAwareInterface
 
     /**
      * Check the ils connection.
-     *
-     * @return array
      */
     protected function ilsCheck(): array
     {

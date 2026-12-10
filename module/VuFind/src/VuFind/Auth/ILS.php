@@ -136,8 +136,6 @@ class ILS extends AbstractBase
      * Does this authentication method support password recovery.
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return bool
      */
     #[\Override]
     public function supportsPasswordRecovery(?string $target = null): bool
@@ -147,8 +145,6 @@ class ILS extends AbstractBase
 
     /**
      * Does this authentication method support password changing.
-     *
-     * @return bool
      */
     public function supportsPasswordChange(): bool
     {
@@ -166,8 +162,6 @@ class ILS extends AbstractBase
      * Password policy for a new password (e.g. minLength, maxLength).
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return array
      */
     public function getPasswordPolicy(?string $target = null): array
     {
@@ -307,8 +301,6 @@ class ILS extends AbstractBase
      * @param string $target      MultiILS login target
      * @param string $username    User name
      * @param string $loginMethod Login method
-     *
-     * @return ?array
      */
     protected function handlePreAuthentication(
         string $target,

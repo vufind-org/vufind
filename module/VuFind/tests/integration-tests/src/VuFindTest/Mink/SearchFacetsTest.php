@@ -67,8 +67,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string $building Building filter to use
      * @param string $format   Optional format filter to use
-     *
-     * @return Element
      */
     protected function getFilteredSearch(string $building = 'weird_ids.mrc', string $format = ''): Element
     {
@@ -87,8 +85,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      * @param Element $page        Mink page object
      * @param array   $facets      Facets to apply (title and expected counts)
      * @param bool    $multiselect Use multi-facet selection?
-     *
-     * @return void
      */
     protected function facetApplyProcedure(Element $page, array $facets, bool $multiselect): void
     {
@@ -158,7 +154,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool    $active  Do we expect multi-select controls?
      *
      * @throws \Exception
-     * @return void
      */
     protected function assertMultiSelectActiveInFacetList(Element $element, bool $active): void
     {
@@ -177,8 +172,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      * @param int     $limit                Configured lightbox length
      * @param bool    $exclusionActive      Is facet exclusion on?
      * @param bool    $expectMultiSelect    Do we expect multi-facet select controls to be active?
-     *
-     * @return void
      */
     protected function facetLightboxListProcedure(
         Element $page,
@@ -261,8 +254,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testApplyFacet.
-     *
-     * @return array
      */
     public static function applyFacetProvider(): array
     {
@@ -349,8 +340,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      * arrays in query parameters).
      *
      * @param Element $page Current page object
-     *
-     * @return void
      */
     protected function flipflopLanguage(Element $page): void
     {
@@ -371,8 +360,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool   $orFacets    Are OR facets enabled?
      * @param array  $facets      Facets to apply
      * @param string $multiselect Use multiselection?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('applyFacetProvider')]
     public function testApplyFacet(bool $deferred, bool $orFacets, array $facets, string $multiselect): void
@@ -420,8 +407,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test expanding facets into the lightbox.
-     *
-     * @return void
      */
     public function testFacetLightbox(): void
     {
@@ -447,8 +432,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testBypassingFacetLightbox().
-     *
-     * @return Generator
      */
     public static function bypassFacetLightboxProvider(): \Generator
     {
@@ -461,8 +444,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string $searchPath Search path to test (must be /Search or /Search2, since the test is built
      * on assumptions about the Solr index shared by these two paths in the test configuration).
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('bypassFacetLightboxProvider')]
     public function testBypassingFacetLightbox(string $searchPath): void
@@ -493,8 +474,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test filtering and unfiltering the expanded facets in the lightbox.
-     *
-     * @return void
      */
     public function testFacetLightboxFilteringAndClearing(): void
     {
@@ -553,8 +532,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test filtering and sorting the expanded facets in the lightbox.
-     *
-     * @return void
      */
     public function testFacetLightboxFilteringAndSorting(): void
     {
@@ -652,8 +629,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test expanding facets into the lightbox.
-     *
-     * @return void
      */
     public function testFacetLightboxMoreSetting(): void
     {
@@ -685,8 +660,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that exclusion works properly deep in lightbox results.
-     *
-     * @return void
      */
     public function testFacetLightboxExclusion(): void
     {
@@ -710,8 +683,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that filtering out facet values does not break lightbox pagination.
-     *
-     * @return void
      */
     public function testFilteredLightboxPagination(): void
     {
@@ -757,8 +728,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test multiselection in facet lightbox.
-     *
-     * @return void
      */
     public function testFacetLightboxMultiselect(): void
     {
@@ -805,8 +774,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      * Support method to click a hierarchical facet.
      *
      * @param Element $page Mink page object
-     *
-     * @return void
      */
     protected function clickHierarchicalFacet(Element $page): void
     {
@@ -824,8 +791,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that hierarchical facets work properly.
-     *
-     * @return void
      */
     public function testHierarchicalFacets(): void
     {
@@ -858,8 +823,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that hierarchy facet exclusion works properly.
-     *
-     * @return void
      */
     public function testHierarchicalFacetExclude(): void
     {
@@ -909,8 +872,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testHierarchicalFacetSort.
-     *
-     * @return array
      */
     public static function hierarchicalFacetSortProvider(): array
     {
@@ -939,8 +900,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param ?string $sort         Sort option
      * @param string  $expectedSort Expected sort order of facet hierarchy
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('hierarchicalFacetSortProvider')]
     public function testHierarchicalFacetSort(?string $sort, string $expectedSort): void
@@ -973,8 +932,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that we can persist uncollapsed state of collapsed facets.
-     *
-     * @return void
      */
     public function testCollapseStatePersistence(): void
     {
@@ -1012,8 +969,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test retain current filters default behavior.
-     *
-     * @return void
      */
     public function testDefaultRetainFiltersBehavior(): void
     {
@@ -1031,8 +986,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test retaining filters on home page.
-     *
-     * @return void
      */
     public function testRetainFiltersOnHomePageBehavior(): void
     {
@@ -1050,8 +1003,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test that filters carry over to selected records and are retained
      * from there.
-     *
-     * @return void
      */
     public function testFiltersOnRecord(): void
     {
@@ -1070,8 +1021,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test "never retain filters" configurable behavior.
-     *
-     * @return void
      */
     public function testNeverRetainFiltersBehavior(): void
     {
@@ -1172,8 +1121,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test resetting to a default filter state.
-     *
-     * @return void
      */
     public function testDefaultFiltersWithResetButton(): void
     {
@@ -1211,8 +1158,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that OR facets work as expected.
-     *
-     * @return void
      */
     public function testOrFacets(): void
     {
@@ -1269,8 +1214,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testCheckboxFacets.
-     *
-     * @return array
      */
     public static function checkboxFacetSelectionProvider(): array
     {
@@ -1304,7 +1247,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool  $selectMulti   Select multiple?
      * @param bool  $unselectMulti Unselect multiple?
      *
-     * @return void
      * @throws \Exception
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('checkboxFacetSelectionProvider')]
@@ -1379,8 +1321,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testCheckboxFacets.
-     *
-     * @return array
      */
     public static function checkboxFacetsProvider(): array
     {
@@ -1397,8 +1337,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool $deferred Are deferred facets enabled?
      * @param bool $counts   Are checkbox facet counts enabled?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('checkboxFacetsProvider')]
     public function testCheckboxFacets(bool $deferred, bool $counts): void
@@ -1455,8 +1393,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testRangeFacets.
-     *
-     * @return array
      */
     public static function rangeFacetsProvider(): array
     {
@@ -1473,8 +1409,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      * Test range facets.
      *
      * @param string $multiselection Use multi-facet selection?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('rangeFacetsProvider')]
     public function testRangeFacets(string $multiselection): void
@@ -1571,8 +1505,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      * Assert that the filter used by these tests is still applied.
      *
      * @param Element $page Mink page object
-     *
-     * @return void
      */
     protected function assertFilterIsStillThere(Element $page): void
     {
@@ -1583,8 +1515,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      * Assert that the "reset filters" button is present.
      *
      * @param Element $page Mink page object
-     *
-     * @return void
      */
     protected function assertResetFiltersButton(Element $page): void
     {
@@ -1597,8 +1527,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      * Assert that the "reset filters" button is not present.
      *
      * @param Element $page Mink page object
-     *
-     * @return void
      */
     protected function assertNoResetFiltersButton(Element $page): void
     {
@@ -1627,8 +1555,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool $changeLanguage  Should we change the language before applying the facets?
      * @param bool $includeCheckbox Should we apply a checkbox prior to multi-selection?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('multiSelectOnAdvancedSearchProvider')]
     public function testMultiSelectOnAdvancedSearch(bool $changeLanguage, bool $includeCheckbox): void
@@ -1699,8 +1625,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test persistence across page reload of the checkbox state for multi facet selection.
-     *
-     * @return void
      */
     public function testMultiFacetsSelectionPersistence(): void
     {
@@ -1729,8 +1653,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test setting "checked" for multi facet selection, the feature is checked by default.
-     *
-     * @return void
      */
     public function testMultiFacetsSelectionChecked(): void
     {
@@ -1752,8 +1674,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test setting "always" for multi facet selection, the feature is enabled but the checkbox is hidden.
-     *
-     * @return void
      */
     public function testMultiFacetsSelectionAlways(): void
     {
@@ -1775,8 +1695,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that filters applied during search show up on the record page and can be removed there.
-     *
-     * @return void
      */
     public function testFilterClearingOnRecordPage(): void
     {

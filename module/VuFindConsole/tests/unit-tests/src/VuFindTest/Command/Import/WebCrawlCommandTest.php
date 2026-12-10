@@ -52,8 +52,6 @@ class WebCrawlCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testSuccessWithMinimalParameters().
-     *
-     * @return \Iterator
      */
     public static function successWithMinimalParametersProvider(): \Iterator
     {
@@ -77,8 +75,6 @@ class WebCrawlCommandTest extends \PHPUnit\Framework\TestCase
      * Normalize output for easier assertion-making.
      *
      * @param string $output Raw output
-     *
-     * @return string
      */
     protected function normalizeOutput(string $output): string
     {
@@ -97,8 +93,6 @@ class WebCrawlCommandTest extends \PHPUnit\Framework\TestCase
      * @param bool   $verbose        Run in verbose mode?
      * @param bool   $cache          Enable cache?
      * @param string $expectedOutput Expected normalized output string
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('successWithMinimalParametersProvider')]
     public function testSuccessWithMinimalParameters(bool $verbose, bool $cache, string $expectedOutput): void
@@ -147,8 +141,6 @@ class WebCrawlCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test re-indexing from a cached result.
-     *
-     * @return void
      */
     public function testForcedReadFromCache(): void
     {
@@ -187,8 +179,6 @@ class WebCrawlCommandTest extends \PHPUnit\Framework\TestCase
      * @param ?Writer   $solr     Solr writer object
      * @param ?array    $config   Configuration
      * @param array     $methods  Methods to mock
-     *
-     * @return MockObject&WebCrawlCommand
      */
     protected function getMockCommand(
         ?Importer $importer = null,
@@ -211,8 +201,6 @@ class WebCrawlCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock importer object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return MockObject&Importer
      */
     protected function getMockImporter($methods = []): MockObject&Importer
     {
@@ -228,8 +216,6 @@ class WebCrawlCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock solr writer object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return MockObject&Writer
      */
     protected function getMockSolrWriter($methods = []): MockObject&Writer
     {

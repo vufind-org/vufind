@@ -44,8 +44,6 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test that options sent to the constructor are respected.
-     *
-     * @return void
      */
     public function testConstructorOptions(): void
     {
@@ -56,8 +54,6 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that defaults are set if no options are provided to constructor.
-     *
-     * @return void
      */
     public function testConstructorDefaults(): void
     {
@@ -68,8 +64,6 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test column configuration merging behavior.
-     *
-     * @return void
      */
     public function testColumnConfigurationMerging(): void
     {
@@ -88,8 +82,6 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test field configuration merging behavior.
-     *
-     * @return void
      */
     public function testFieldConfigurationMerging(): void
     {
@@ -109,8 +101,6 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
     /**
      * Confirm that adding a column to field mapping adds the field
      * to the field list.
-     *
-     * @return void
      */
     public function testColumnFieldConfiguration(): void
     {
@@ -124,8 +114,6 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieval of hard-coded field values.
-     *
-     * @return void
      */
     public function testGetFixedFieldValues(): void
     {
@@ -140,8 +128,6 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getOutstandingCallbacks.
-     *
-     * @return void
      */
     public function testGetOutstandingCallbacks(): void
     {

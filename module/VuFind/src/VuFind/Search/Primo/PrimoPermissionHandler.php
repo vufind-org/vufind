@@ -81,8 +81,6 @@ class PrimoPermissionHandler
      * Set the institution code (no autodetection).
      *
      * @param string $code Institutioncode
-     *
-     * @return void
      */
     public function setInstCode(string $code): void
     {
@@ -95,8 +93,6 @@ class PrimoPermissionHandler
      * Determine if a institution code is set in config file.
      *
      * @param string $code Code to approve against config file
-     *
-     * @return bool
      */
     public function instCodeExists(string $code): bool
     {
@@ -106,8 +102,6 @@ class PrimoPermissionHandler
     /**
      * Determine the institution code
      * Returns false, if no institution can get set.
-     *
-     * @return string|bool
      */
     public function getInstCode(): string|bool
     {
@@ -119,8 +113,6 @@ class PrimoPermissionHandler
 
     /**
      * Check if the user has permission.
-     *
-     * @return bool
      */
     public function hasPermission(): bool
     {
@@ -130,8 +122,6 @@ class PrimoPermissionHandler
 
     /**
      * Checks the config file section for validity.
-     *
-     * @return void
      */
     protected function checkConfig(): void
     {
@@ -154,8 +144,6 @@ class PrimoPermissionHandler
 
     /**
      * Legacy settings support.
-     *
-     * @return void
      */
     protected function checkLegacySettings(): void
     {
@@ -208,8 +196,6 @@ class PrimoPermissionHandler
 
     /**
      * Autodetects the permissions by configuration file.
-     *
-     * @return void
      */
     protected function autodetectCode(): void
     {
@@ -252,8 +238,6 @@ class PrimoPermissionHandler
     /**
      * Determine the default institution code
      * Returns false, if no default code has been set.
-     *
-     * @return string|bool
      */
     protected function getDefaultCode(): string|bool
     {
@@ -262,8 +246,6 @@ class PrimoPermissionHandler
 
     /**
      * Determine the default onCampus Rule.
-     *
-     * @return ?string
      */
     protected function getDefaultOnCampusRule(): ?string
     {
@@ -276,8 +258,6 @@ class PrimoPermissionHandler
      * Determine a onCampus Rule for a certain code.
      *
      * @param ?string $code Code to determine the rule name for
-     *
-     * @return ?string
      */
     protected function getOnCampusRule(?string $code): ?string
     {
@@ -302,8 +282,6 @@ class PrimoPermissionHandler
      * Checks, if a rule is granted.
      *
      * @param string $code Code to check the rule name for
-     *
-     * @return bool
      */
     protected function checkPermission(string $code): bool
     {

@@ -50,8 +50,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that filters work as expected.
-     *
-     * @return void
      */
     public function testFilters(): void
     {
@@ -107,8 +105,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we get a mock search class ID while testing.
-     *
-     * @return void
      */
     public function testGetSearchClassId(): void
     {
@@ -117,8 +113,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that checkbox filters are always visible (or not) as appropriate.
-     *
-     * @return void
      */
     public function testCheckboxVisibility(): void
     {
@@ -162,8 +156,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testSortTieBreakerParameter.
-     *
-     * @return \Iterator
      */
     public static function sortValueProvider(): \Iterator
     {
@@ -181,8 +173,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      * @param string $sort           Sort parameter of normalizeSort method
      * @param string $tieBreaker     Sort tie breaker form Searches.ini
      * @param string $expectedResult Expected return value from normalizeSort
-     *
-     * @return void
      */
     #[DataProvider('sortValueProvider')]
     public function testSortTieBreakerParameter(
@@ -203,8 +193,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testSortList.
-     *
-     * @return \Iterator
      */
     public static function sortListDataProvider(): \Iterator
     {
@@ -410,8 +398,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      * @param array  $searchConfig     Search configuration
      * @param string $sort             Selected sort option
      * @param string $expectedSortList Expected sort list
-     *
-     * @return void
      */
     #[DataProvider('sortListDataProvider')]
     public function testSortList(array $searchConfig, string $sort, array $expectedSortList): void
@@ -423,8 +409,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetFacetSettings.
-     *
-     * @return \Iterator
      */
     public static function getFacetSettingsProvider(): \Iterator
     {
@@ -475,8 +459,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $additionalConfig Additional facet configuration
      * @param array $expectedSettings Expected results
-     *
-     * @return void
      */
     #[DataProvider('getFacetSettingsProvider')]
     public function testGetFacetSettings(array $additionalConfig, array $expectedSettings): void
@@ -506,8 +488,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?Options                $options           Options object (null to create)
      * @param ?ConfigManagerInterface $mockConfigManager Mock ConfigManager (null to create)
-     *
-     * @return Params
      */
     protected function getParams(
         ?Options $options = null,

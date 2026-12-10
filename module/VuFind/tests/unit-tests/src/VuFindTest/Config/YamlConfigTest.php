@@ -107,8 +107,6 @@ class YamlConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test @parent_yaml and @merged_sections directives.
-     *
-     * @return void
      */
     public function testParentYamlAndMergedSections(): void
     {
@@ -148,8 +146,6 @@ class YamlConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test @parent_yaml set to false.
-     *
-     * @return void
      */
     public function testParentYamlFalse(): void
     {
@@ -184,8 +180,6 @@ class YamlConfigTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $parentLocation Location of parent configuration to be loaded
      * @param string $childLocation  Location of child configuration to be loaded
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('parentConfigNameProvider')]
     public function testParentConfigName(string $parentLocation, string $childLocation): void
@@ -209,8 +203,6 @@ class YamlConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test @parent_config_name set to false.
-     *
-     * @return void
      */
     public function testParentConfigNameFalse(): void
     {

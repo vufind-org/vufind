@@ -53,8 +53,6 @@ class GlobalsContainer implements ArrayAccess
      * Isset check for ArrayAccess interface.
      *
      * @param mixed $offset Offset to check
-     *
-     * @return bool
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -65,8 +63,6 @@ class GlobalsContainer implements ArrayAccess
      * Getter for ArrayAccess interface.
      *
      * @param mixed $offset Offset to get
-     *
-     * @return mixed
      */
     public function offsetGet(mixed $offset): mixed
     {
@@ -78,8 +74,6 @@ class GlobalsContainer implements ArrayAccess
      *
      * @param mixed $offset Offset to set
      * @param mixed $value  New value
-     *
-     * @return void
      */
     public function offsetSet(mixed $offset, mixed $value): void
     {
@@ -90,8 +84,6 @@ class GlobalsContainer implements ArrayAccess
      * Unsetter for ArrayAccess interface.
      *
      * @param mixed $offset Offset to unset
-     *
-     * @return void
      */
     public function offsetUnset(mixed $offset): void
     {

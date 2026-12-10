@@ -45,8 +45,6 @@ class GetQueryBuilderCommandTest extends TestCase
 {
     /**
      * Test that an error is thrown for mismatched backend IDs.
-     *
-     * @return void
      */
     public function testMismatchedBackendId(): void
     {
@@ -61,8 +59,6 @@ class GetQueryBuilderCommandTest extends TestCase
 
     /**
      * Test that a supported backend behaves as expected.
-     *
-     * @return void
      */
     public function testSupportedBackend(): void
     {

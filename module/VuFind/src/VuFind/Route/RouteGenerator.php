@@ -60,8 +60,6 @@ class RouteGenerator
 
     /**
      * Reset Route Generator (used for tests).
-     *
-     * @return void
      */
     public function reset(): void
     {

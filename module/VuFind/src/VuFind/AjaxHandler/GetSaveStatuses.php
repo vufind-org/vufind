@@ -81,8 +81,6 @@ class GetSaveStatuses extends AbstractBase implements TranslatorAwareInterface
      * Format UserResourceEntityInterface object into array.
      *
      * @param UserResourceEntityInterface $data UserResourceEntityInterface object
-     *
-     * @return array
      */
     protected function formatListData(UserResourceEntityInterface $data): array
     {

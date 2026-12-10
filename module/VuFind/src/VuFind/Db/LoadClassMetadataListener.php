@@ -76,8 +76,6 @@ class LoadClassMetadataListener
      * Event listener for loadClassMetadata event.
      *
      * @param LoadClassMetadataEventArgs $eventArgs Event arguments
-     *
-     * @return void
      */
     public function loadClassMetadata(LoadClassMetadataEventArgs $eventArgs): void
     {

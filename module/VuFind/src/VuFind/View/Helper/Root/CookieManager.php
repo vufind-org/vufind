@@ -55,8 +55,6 @@ class CookieManager
 
     /**
      * Get cookie manager.
-     *
-     * @return \VuFind\Cookie\CookieManager
      */
     public function __invoke(): \VuFind\Cookie\CookieManager
     {

@@ -42,8 +42,6 @@ class ErrorHandlingTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Test error message when site email is displayed.
-     *
-     * @return void
      */
     public function testErrorWithEmail(): void
     {
@@ -59,8 +57,6 @@ class ErrorHandlingTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test error message when site email is hidden.
-     *
-     * @return void
      */
     public function testErrorWithoutEmail(): void
     {

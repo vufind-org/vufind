@@ -47,8 +47,6 @@ class SearchNormalizerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test normalizeMinifiedSearch(), which will also cover normalizeSearch().
-     *
-     * @return void
      */
     public function testNormalizeMinifiedSearch(): void
     {

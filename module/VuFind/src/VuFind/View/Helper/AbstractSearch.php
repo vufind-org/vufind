@@ -70,8 +70,6 @@ abstract class AbstractSearch
      * Render an expand link.
      *
      * @param string $url Link href
-     *
-     * @return string
      */
     abstract protected function renderExpandLink(string $url): string;
 
@@ -81,8 +79,6 @@ abstract class AbstractSearch
      * @param string  $msg     HTML to display at the top
      *                         of the spelling section.
      * @param Results $results Results object
-     *
-     * @return string
      */
     public function renderSpellingSuggestions(string $msg, Results $results): string
     {
@@ -124,8 +120,6 @@ abstract class AbstractSearch
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

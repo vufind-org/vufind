@@ -46,8 +46,6 @@ interface FlashMessengerInterface
      * Add a message with "error" type.
      *
      * @param string|array $message Message as a string, or a complex message as an array
-     *
-     * @return static
      */
     public function addErrorMessage(string|array $message): static;
 
@@ -55,8 +53,6 @@ interface FlashMessengerInterface
      * Add a message with "info" type.
      *
      * @param string|array $message Message as a string, or a complex message as an array
-     *
-     * @return static
      */
     public function addInfoMessage(string|array $message): static;
 
@@ -64,8 +60,6 @@ interface FlashMessengerInterface
      * Add a message with "success" type.
      *
      * @param string|array $message Message as a string, or a complex message as an array
-     *
-     * @return static
      */
     public function addSuccessMessage(string|array $message): static;
 
@@ -73,8 +67,6 @@ interface FlashMessengerInterface
      * Add a message with "warning" type.
      *
      * @param string|array $message Message as a string, or a complex message as an array
-     *
-     * @return static
      */
     public function addWarningMessage(string|array $message): static;
 
@@ -85,36 +77,26 @@ interface FlashMessengerInterface
      *
      * @param string|array $message   Message as a string, or a complex message as an array
      * @param string       $namespace Namespace
-     *
-     * @return static
      */
     public function addMessage(string|array $message, string $namespace): static;
 
     /**
      * Get error messages.
-     *
-     * @return array
      */
     public function getErrorMessages(): array;
 
     /**
      * Get info messages.
-     *
-     * @return array
      */
     public function getInfoMessages(): array;
 
     /**
      * Get success messages.
-     *
-     * @return array
      */
     public function getSuccessMessages(): array;
 
     /**
      * Get warning messages.
-     *
-     * @return array
      */
     public function getWarningMessages(): array;
 
@@ -124,15 +106,11 @@ interface FlashMessengerInterface
      * Note: The namespace-specific methods (e.g. getSuccessMessages) above should be used whenever possible.
      *
      * @param string $namespace Namespace
-     *
-     * @return array
      */
     public function getMessages(string $namespace): array;
 
     /**
      * Clear messages from all namespaces.
-     *
-     * @return void
      */
     public function clearAllMessages(): void;
 
@@ -140,8 +118,6 @@ interface FlashMessengerInterface
      * Clear messages from the given namespace.
      *
      * @param string $namespace Namespace
-     *
-     * @return void
      */
     public function clearMessages(string $namespace): void;
 }

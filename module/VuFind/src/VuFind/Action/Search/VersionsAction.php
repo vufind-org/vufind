@@ -141,8 +141,6 @@ class VersionsAction extends AbstractSearchAndResultsAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -173,8 +171,6 @@ class VersionsAction extends AbstractSearchAndResultsAction
      * @param ServerRequestInterface $request       Server request
      * @param string                 $searchClassId Search class id
      * @param ?callable              $setupCallback Optional setup callback that overrides the default one
-     *
-     * @return array
      */
     protected function getSearchResultsTemplateParams(
         ServerRequestInterface $request,

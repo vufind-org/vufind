@@ -52,8 +52,6 @@ class HomeAction extends AbstractPaymentAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -85,8 +83,6 @@ class HomeAction extends AbstractPaymentAction
 
     /**
      * Get a status set filter.
-     *
-     * @return array
      */
     protected function getStatusFilter(): array
     {

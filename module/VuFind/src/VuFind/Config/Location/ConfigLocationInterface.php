@@ -65,8 +65,6 @@ interface ConfigLocationInterface
 {
     /**
      * Get the complete path.
-     *
-     * @return string
      */
     public function getPath(): string;
 
@@ -74,15 +72,11 @@ interface ConfigLocationInterface
      * Set the complete path.
      *
      * @param string $path Path
-     *
-     * @return static
      */
     public function setPath(string $path): static;
 
     /**
      * Get the base path.
-     *
-     * @return string
      */
     public function getBasePath(): string;
 
@@ -90,15 +84,11 @@ interface ConfigLocationInterface
      * Set the base path.
      *
      * @param string $basePath Base path
-     *
-     * @return static
      */
     public function setBasePath(string $basePath): static;
 
     /**
      * Get the file name.
-     *
-     * @return string
      */
     public function getFileName(): string;
 
@@ -106,15 +96,11 @@ interface ConfigLocationInterface
      * Set the file name.
      *
      * @param string $fileName string
-     *
-     * @return static
      */
     public function setFileName(string $fileName): static;
 
     /**
      * Get the config name.
-     *
-     * @return string
      */
     public function getConfigName(): string;
 
@@ -122,15 +108,11 @@ interface ConfigLocationInterface
      * Set the config name.
      *
      * @param string $configName Config name
-     *
-     * @return static
      */
     public function setConfigName(string $configName): static;
 
     /**
      * Get subsection of the configuration.
-     *
-     * @return array
      */
     public function getSubsection(): array;
 
@@ -138,15 +120,11 @@ interface ConfigLocationInterface
      * Set subsection of the configuration.
      *
      * @param array $subsection Subsection
-     *
-     * @return static
      */
     public function setSubsection(array $subsection): static;
 
     /**
      * Get the location of the configuration in the parent directory that might be specified in DirLocations.ini.
-     *
-     * @return ?ConfigLocationInterface
      */
     public function getDirLocationsParent(): ?ConfigLocationInterface;
 
@@ -154,22 +132,16 @@ interface ConfigLocationInterface
      * Set the location of the configuration in the parent directory that might be specified in DirLocations.ini.
      *
      * @param ?ConfigLocationInterface $dirLocationsParent Parent location
-     *
-     * @return static
      */
     public function setDirLocationsParent(?ConfigLocationInterface $dirLocationsParent): static;
 
     /**
      * Get the name of the configuration handler to be used for this location.
-     *
-     * @return string
      */
     public function getHandler(): string;
 
     /**
      * Get cache key.
-     *
-     * @return string
      */
     public function getCacheKey(): string;
 }

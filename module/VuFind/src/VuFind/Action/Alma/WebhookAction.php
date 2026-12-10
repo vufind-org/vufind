@@ -105,8 +105,6 @@ class WebhookAction extends AbstractAction implements LoggerAwareInterface, Tran
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -181,8 +179,6 @@ class WebhookAction extends AbstractAction implements LoggerAwareInterface, Tran
      * Webhook actions related to a newly created, updated or deleted user in Alma.
      *
      * @param object $requestBodyJson Request JSON object
-     *
-     * @return ?ResponseInterface
      */
     protected function webhookUser(object $requestBodyJson): ?ResponseInterface
     {
@@ -307,8 +303,6 @@ class WebhookAction extends AbstractAction implements LoggerAwareInterface, Tran
     /**
      * The webhook challenge. This is used to activate the webhook in Alma. Without
      * activating it, Alma will not send its webhook messages to VuFind.
-     *
-     * @return ResponseInterface
      */
     protected function webhookChallenge(): ResponseInterface
     {
@@ -345,8 +339,6 @@ class WebhookAction extends AbstractAction implements LoggerAwareInterface, Tran
      * to VuFind via webhook.
      *
      * @param UserEntityInterface $user User entity object
-     *
-     * @return void
      */
     protected function sendSetPasswordEmail(UserEntityInterface $user): void
     {
@@ -409,8 +401,6 @@ class WebhookAction extends AbstractAction implements LoggerAwareInterface, Tran
      * @param string $text           The text that should be sent back to Alma
      * @param int    $httpStatusCode The HTTP status code that should be sent back
      *                               to Alma
-     *
-     * @return ResponseInterface
      */
     protected function createAlmaJsonResponse(string $text, int $httpStatusCode): ResponseInterface
     {
@@ -427,8 +417,6 @@ class WebhookAction extends AbstractAction implements LoggerAwareInterface, Tran
      * type is not implemented (yet).
      *
      * @param string $webhookType The type of the webhook
-     *
-     * @return ResponseInterface
      */
     protected function webhookNotImplemented(string $webhookType): ResponseInterface
     {
@@ -445,8 +433,6 @@ class WebhookAction extends AbstractAction implements LoggerAwareInterface, Tran
      *
      * @param string $accessPermission The permission name from permissions.ini that
      *                                 should be checked.
-     *
-     * @return void
      */
     protected function checkPermission(string $accessPermission): void
     {
@@ -465,8 +451,6 @@ class WebhookAction extends AbstractAction implements LoggerAwareInterface, Tran
      *
      * @throws \VuFind\Exception\Forbidden Throws forbidden exception if hash values
      * are not the same.
-     *
-     * @return void
      */
     protected function checkMessageSignature(ServerRequestInterface $request): void
     {

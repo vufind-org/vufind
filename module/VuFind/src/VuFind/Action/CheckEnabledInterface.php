@@ -42,8 +42,6 @@ interface CheckEnabledInterface extends ActionConfigInterface
 {
     /**
      * Get "check enabled" flag.
-     *
-     * @return bool
      */
     public function getCheckEnabled(): bool;
 
@@ -51,8 +49,6 @@ interface CheckEnabledInterface extends ActionConfigInterface
      * Set "check enabled" flag.
      *
      * @param bool $checkEnabled Check enabled?
-     *
-     * @return static
      */
     public function setCheckEnabled(bool $checkEnabled): static;
 }

@@ -120,8 +120,6 @@ class SetupThemeResourcesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a fake AssetManager helper.
-     *
-     * @return MockObject&AssetManager
      */
     protected function getMockAssetManager(): MockObject&AssetManager
     {
@@ -130,8 +128,6 @@ class SetupThemeResourcesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a fake ImageLink helper.
-     *
-     * @return MockObject&ImageLink
      */
     protected function getMockImageLink(): MockObject&ImageLink
     {

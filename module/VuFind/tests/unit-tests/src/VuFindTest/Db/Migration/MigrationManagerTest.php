@@ -51,8 +51,6 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a default mock Connection for use in getMockMigrationManager.
-     *
-     * @return MockObject&Connection
      */
     protected function getMockConnection(): MockObject&Connection
     {
@@ -69,8 +67,6 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
      * @param ?Connection      $connection Database connection (null for default mock)
      * @param ?MigrationLoader $loader     Migration loader (null for default mock)
      * @param string           $version    Target version number
-     *
-     * @return MockObject&MigrationManager
      */
     protected function getMockMigrationManager(
         array $methods,
@@ -91,8 +87,6 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getMigrations() sort behavior.
-     *
-     * @return void
      */
     public function testGetMigrationsSorting(): void
     {
@@ -127,8 +121,6 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that applyMigrations calls applyMigration appropriately.
-     *
-     * @return void
      */
     public function testApplyMigrations(): void
     {
@@ -145,8 +137,6 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test flow of applyMigration() while mocking all database interactions.
-     *
-     * @return void
      */
     public function testApplyMigration(): void
     {
@@ -184,8 +174,6 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getShortMigrationName().
-     *
-     * @return void
      */
     public function testGetShortMigrationName(): void
     {
@@ -197,8 +185,6 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test markMigrationApplied().
-     *
-     * @return void
      */
     public function testMarkMigrationApplied(): void
     {

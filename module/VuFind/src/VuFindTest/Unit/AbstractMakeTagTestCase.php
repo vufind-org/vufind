@@ -44,8 +44,6 @@ abstract class AbstractMakeTagTestCase extends \PHPUnit\Framework\TestCase
 {
     /**
      * Get makeTag helper with mock view.
-     *
-     * @return \VuFind\View\Helper\Root\MakeTag
      */
     protected function getMakeTagHelper(): \VuFind\View\Helper\Root\MakeTag
     {

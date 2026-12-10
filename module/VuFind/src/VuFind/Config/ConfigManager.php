@@ -86,8 +86,6 @@ class ConfigManager implements ConfigManagerInterface
      * directory; e.g. "config" or "RecordDataFormatter/EDS")
      * @param bool   $forceReload    If cache should be ignored
      * @param bool   $useLocalConfig Use local configuration if available
-     *
-     * @return mixed
      */
     public function getConfig(string $configName, bool $forceReload = false, bool $useLocalConfig = true): mixed
     {
@@ -109,8 +107,6 @@ class ConfigManager implements ConfigManagerInterface
      * directory; e.g. "config" or "RecordDataFormatter/EDS")
      * @param bool   $forceReload    If cache should be ignored
      * @param bool   $useLocalConfig Use local configuration if available
-     *
-     * @return array
      */
     public function getConfigArray(string $configName, bool $forceReload = false, bool $useLocalConfig = true): array
     {
@@ -129,7 +125,6 @@ class ConfigManager implements ConfigManagerInterface
      * @param bool   $forceReload    If cache should be ignored
      * @param bool   $useLocalConfig Use local configuration if available
      *
-     * @return     Config
      * @deprecated Use getConfigArray()
      */
     public function getConfigObject(string $configName, bool $forceReload = false, bool $useLocalConfig = true): Config
@@ -144,8 +139,6 @@ class ConfigManager implements ConfigManagerInterface
      * @param bool                    $handleParentConfig If parent configuration should be handled
      * @param bool                    $forceReload        If cache should be ignored
      * @param bool                    $useLocalConfig     Use local configuration if available
-     *
-     * @return mixed
      */
     public function loadConfigFromLocation(
         ConfigLocationInterface $configLocation,
@@ -204,8 +197,6 @@ class ConfigManager implements ConfigManagerInterface
      * @param array|string             $config              Configuration
      * @param ?ConfigLocationInterface $baseLocation        Optional base location that can provide additional
      * structure (e.g. comments)
-     *
-     * @return void
      */
     public function writeConfig(
         ConfigLocationInterface $destinationLocation,

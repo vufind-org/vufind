@@ -152,8 +152,6 @@ class AutowiringFactory implements FactoryInterface
      * @param ContainerInterface $container    Service container
      * @param string             $config       Configuration name
      * @param ?array             $autowireArgs Autowire attribute arguments
-     *
-     * @return mixed
      */
     protected function getConfig(
         ContainerInterface $container,
@@ -182,8 +180,6 @@ class AutowiringFactory implements FactoryInterface
      * @param ContainerInterface  $container           Service container
      * @param ReflectionParameter $reflectionParameter Parameter
      * @param ?array              $autowireArgs        Autowire attribute arguments
-     *
-     * @return mixed
      */
     protected function resolveService(
         ContainerInterface $container,
@@ -233,8 +229,6 @@ class AutowiringFactory implements FactoryInterface
      * @param string              $path                Path
      * @param ReflectionParameter $reflectionParameter Parameter
      * @param ?array              $autowireArgs        Autowire attribute arguments
-     *
-     * @return mixed
      */
     protected function extractValueByPath(
         mixed $value,

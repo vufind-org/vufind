@@ -76,8 +76,6 @@ class FavoriteFacetsTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?\VuFind\Search\Solr\Results $results    results object
      * @param string                       $tagSetting Are tags enabled?
-     *
-     * @return FavoriteFacets
      */
     protected function getFavoriteFacets(
         ?\VuFind\Search\Solr\Results $results = null,

@@ -170,7 +170,6 @@ class Backend extends AbstractBackend
      * @param ParamBag $params Parameters to look up
      *
      * @throws \Exception
-     * @return array
      */
     public function getHoldings(ParamBag $params): array
     {

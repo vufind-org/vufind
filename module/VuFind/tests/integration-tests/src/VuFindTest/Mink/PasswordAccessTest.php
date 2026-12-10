@@ -50,8 +50,6 @@ final class PasswordAccessTest extends \VuFindTest\Integration\MinkTestCase
      * Get config.ini override settings for testing SSO login.
      *
      * @param bool $hashedPassword If password is hashed in configuration
-     *
-     * @return array
      */
     public function getConfigIniOverrides(bool $hashedPassword = false): array
     {
@@ -76,8 +74,6 @@ final class PasswordAccessTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testLogin.
-     *
-     * @return \Iterator
      */
     public static function loginProvider(): \Iterator
     {
@@ -89,8 +85,6 @@ final class PasswordAccessTest extends \VuFindTest\Integration\MinkTestCase
      * Test logging in with a password.
      *
      * @param bool $hashedPassword If password is hashed in configuration
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('loginProvider')]
     public function testLogin(bool $hashedPassword): void
@@ -125,8 +119,6 @@ final class PasswordAccessTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test logging in when no password is set.
-     *
-     * @return void
      */
     public function testLoginWithMissingConfiguration(): void
     {
@@ -165,8 +157,6 @@ final class PasswordAccessTest extends \VuFindTest\Integration\MinkTestCase
      * Logs out on the current page and checks if logout was successful.
      *
      * @param Element $page Current page object
-     *
-     * @return void
      */
     protected function logoutAndAssertSuccess(Element $page): void
     {
@@ -179,8 +169,6 @@ final class PasswordAccessTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

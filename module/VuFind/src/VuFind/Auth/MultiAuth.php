@@ -129,7 +129,6 @@ class MultiAuth extends AbstractBase
      * @param ?array $config Configuration to set
      *
      * @throws AuthException
-     * @return void
      */
     public function setConfig(?array $config): void
     {

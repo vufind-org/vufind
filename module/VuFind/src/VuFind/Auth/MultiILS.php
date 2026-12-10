@@ -167,7 +167,6 @@ class MultiILS extends ILS
      *
      * @param ?string $target Authentication target for methods that support target selection
      *
-     * @return bool
      *
      * @throws \Exception
      */

@@ -44,8 +44,6 @@ class SwitchTabTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for testGetActiveTab.
-     *
-     * @return \Iterator
      */
     public static function tabConfigProvider(): \Iterator
     {
@@ -105,8 +103,6 @@ class SwitchTabTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $tabEnv         tabConfig
      * @param array $expectedResult expected result from getActiveTab
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('tabConfigProvider')]
     public function testGetActiveTab(array $tabEnv, $expectedResult): void
@@ -117,8 +113,6 @@ class SwitchTabTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetActiveTab.
-     *
-     * @return \Iterator
      */
     public static function inactiveTabConfigProvider(): \Iterator
     {
@@ -159,8 +153,6 @@ class SwitchTabTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $tabEnv         tabConfig
      * @param array $expectedResult expected result from getInactiveTabs
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('inactiveTabConfigProvider')]
     public function testGetInactiveTab(array $tabEnv, array $expectedResult): void
@@ -171,8 +163,6 @@ class SwitchTabTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test storing the configuration of recommendation module.
-     *
-     * @return void
      */
     public function testSetConfig(): void
     {
@@ -182,8 +172,6 @@ class SwitchTabTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the process method.
-     *
-     * @return void
      */
     public function testProcess(): void
     {

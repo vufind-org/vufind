@@ -91,8 +91,6 @@ class ResourceTagsService extends AbstractDbService implements
      * @param ?int    $page              The page number to select
      * @param int     $limit             The number of items to fetch
      * @param bool    $caseSensitiveTags Should we treat tags as case-sensitive?
-     *
-     * @return Paginator
      */
     public function getResourceTagsPaginator(
         ?int $userId = null,
@@ -152,8 +150,6 @@ class ResourceTagsService extends AbstractDbService implements
 
     /**
      * Create a ResourceTagsEntityInterface object.
-     *
-     * @return ResourceTagsEntityInterface
      */
     public function createEntity(): ResourceTagsEntityInterface
     {
@@ -296,8 +292,6 @@ class ResourceTagsService extends AbstractDbService implements
      * @param UserListEntityInterface|int|null $listOrId   ID of list to unlink (null for ALL matching tags)
      * @param int|int[]|null                   $tagId      ID or array of IDs of tag(s) to unlink (null
      * for ALL matching tags)
-     *
-     * @return void
      */
     public function destroyResourceTagsLinksForUser(
         int|array|null $resourceId,
@@ -321,8 +315,6 @@ class ResourceTagsService extends AbstractDbService implements
      * resources)
      * @param UserEntityInterface|int $userOrId   ID or entity representing user
      * @param int|int[]|null          $tagId      ID or array of IDs of tag(s) to unlink (null for ALL matching tags)
-     *
-     * @return void
      */
     public function destroyNonListResourceTagsLinksForUser(
         int|array|null $resourceId,
@@ -341,8 +333,6 @@ class ResourceTagsService extends AbstractDbService implements
      * resources)
      * @param UserEntityInterface|int $userOrId   ID or entity representing user
      * @param int|int[]|null          $tagId      ID or array of IDs of tag(s) to unlink (null for ALL matching tags)
-     *
-     * @return void
      */
     public function destroyAllListResourceTagsLinksForUser(
         int|array|null $resourceId,
@@ -360,8 +350,6 @@ class ResourceTagsService extends AbstractDbService implements
      * @param UserListEntityInterface|int $listOrId ID or entity representing list
      * @param UserEntityInterface|int     $userOrId ID or entity representing user
      * @param int|int[]|null              $tagId    ID or array of IDs of tag(s) to unlink (null for ALL matching tags)
-     *
-     * @return void
      */
     public function destroyUserListLinks(
         UserListEntityInterface|int $listOrId,
@@ -526,8 +514,6 @@ class ResourceTagsService extends AbstractDbService implements
      * @param ?int $userId     ID of user (null for any)
      * @param ?int $resourceId ID of the resource (null for any)
      * @param ?int $tagId      ID of the tag (null for any)
-     *
-     * @return int
      */
     public function deleteResourceTags(
         ?int $userId = null,
@@ -566,8 +552,6 @@ class ResourceTagsService extends AbstractDbService implements
      * Assign anonymous tags to the specified user.
      *
      * @param UserEntityInterface|int $userOrId User entity or ID to own anonymous tags.
-     *
-     * @return void
      */
     public function assignAnonymousTags(UserEntityInterface|int $userOrId): void
     {
@@ -585,8 +569,6 @@ class ResourceTagsService extends AbstractDbService implements
      *
      * @param int $old Original resource ID
      * @param int $new New resource ID
-     *
-     * @return void
      */
     public function changeResourceId(int $old, int $new): void
     {
@@ -601,8 +583,6 @@ class ResourceTagsService extends AbstractDbService implements
     /**
      * Get a list of duplicate resource_tags rows (this sometimes happens after merging IDs,
      * for example after a Summon resource ID changes).
-     *
-     * @return array
      */
     protected function getDuplicateResourceLinks(): array
     {
@@ -618,8 +598,6 @@ class ResourceTagsService extends AbstractDbService implements
 
     /**
      * Deduplicate rows (sometimes necessary after merging foreign key IDs).
-     *
-     * @return void
      */
     public function deduplicate(): void
     {

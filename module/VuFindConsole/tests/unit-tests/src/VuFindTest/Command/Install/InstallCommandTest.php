@@ -50,8 +50,6 @@ class InstallCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testing with or without the skip-backups flag.
-     *
-     * @return \Iterator
      */
     public static function skipBackupsProvider(): \Iterator
     {
@@ -63,8 +61,6 @@ class InstallCommandTest extends \PHPUnit\Framework\TestCase
      * Test the interactive installation process.
      *
      * @param bool $skipBackups Should we test with backups disabled?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('skipBackupsProvider')]
     public function testInteractiveInstallation(bool $skipBackups): void
@@ -169,8 +165,6 @@ class InstallCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the non-interactive installation process.
-     *
-     * @return void
      */
     public function testNonInteractiveInstallation(): void
     {
@@ -234,8 +228,6 @@ class InstallCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that providing an invalid Solr port number causes an error.
-     *
-     * @return void
      */
     public function testInvalidSolrPort(): void
     {
@@ -262,8 +254,6 @@ class InstallCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock command object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return InstallCommand&MockObject
      */
     protected function getMockCommand(
         array $methods = ['buildDirs', 'getInput', 'writeFileToDisk']

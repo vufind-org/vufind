@@ -54,8 +54,6 @@ final class LibraryCardsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -71,8 +69,6 @@ final class LibraryCardsTest extends \VuFindTest\Integration\MinkTestCase
      * @param ?string $pass    Password, if any
      * @param bool    $inModal Should we assume the login box is in a lightbox?
      * @param string  $prefix  Extra selector prefix
-     *
-     * @return void
      */
     protected function fillInLibraryCardForm(
         Element $page,
@@ -96,8 +92,6 @@ final class LibraryCardsTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool  $enabled                  Are library cards enabled?
      * @param array $extraCatalogSettings     Extra settings for Catalog section of config.ini
      * @param array $extraDemoCatalogSettings Extra settings for Catalog section of Demo.ini
-     *
-     * @return void
      */
     protected function setUpLibraryCardConfigs(
         bool $enabled = true,
@@ -132,8 +126,6 @@ final class LibraryCardsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test adding two library cards.
-     *
-     * @return void
      */
     public function testAddCards(): void
     {
@@ -189,8 +181,6 @@ final class LibraryCardsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test adding a card with email authentication.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddCards')]
     public function testAddCardsByEmail(): void
@@ -264,8 +254,6 @@ final class LibraryCardsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test switching between cards on the profile page.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddCards')]
     public function testSwitchingCards(): void
@@ -305,8 +293,6 @@ final class LibraryCardsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that library cards are disabled by default.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddCards')]
     public function testCardsDisabledByDefault(): void
@@ -325,8 +311,6 @@ final class LibraryCardsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test adding a card that duplicates an existing username.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddCards')]
     public function testAddingDuplicateCardUsername(): void
@@ -353,8 +337,6 @@ final class LibraryCardsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test editing a card.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddCards')]
     public function testEditingCard(): void
@@ -380,8 +362,6 @@ final class LibraryCardsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test deleting a card.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testEditingCard')]
     public function testDeletingCard(): void
@@ -424,8 +404,6 @@ final class LibraryCardsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

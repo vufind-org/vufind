@@ -168,8 +168,6 @@ abstract class AbstractSearchAndResultsFacetingAction extends AbstractSearchAndR
      *
      * @param array  $templateParams Template params
      * @param string $list           Name of facet list to retrieve
-     *
-     * @return array
      */
     protected function addFacetDetails(array $templateParams, $list = 'Advanced'): array
     {

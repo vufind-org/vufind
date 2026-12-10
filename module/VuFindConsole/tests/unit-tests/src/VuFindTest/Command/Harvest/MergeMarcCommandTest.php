@@ -47,8 +47,6 @@ class MergeMarcCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that missing parameters yield an error message.
-     *
-     * @return void
      */
     public function testWithoutParameters(): void
     {
@@ -65,8 +63,6 @@ class MergeMarcCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that merging a directory yields valid results.
-     *
-     * @return void
      */
     public function testMergingDirectory(): void
     {
@@ -96,8 +92,6 @@ class MergeMarcCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that merging an invalid MARC file generates an exception.
-     *
-     * @return void
      */
     public function testBadFile(): void
     {
@@ -113,8 +107,6 @@ class MergeMarcCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that merging a non-existent directory yields an error message.
-     *
-     * @return void
      */
     public function testMissingDirectory(): void
     {

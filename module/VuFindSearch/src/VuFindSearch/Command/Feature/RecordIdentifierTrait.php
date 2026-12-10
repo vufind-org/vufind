@@ -49,8 +49,6 @@ trait RecordIdentifierTrait
 
     /**
      * Return record identifier.
-     *
-     * @return string
      */
     public function getRecordIdentifier(): string
     {

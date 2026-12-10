@@ -57,8 +57,6 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?EntityManager $entityManager Entity manager.
      * @param array          $onlyMethods   Array containing mock only methods values.
-     *
-     * @return UserListServiceInterface
      */
     protected function getService(
         ?EntityManager $entityManager = null,
@@ -77,8 +75,6 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
      * Get entity manager.
      *
      * @param array $expected Expected values for setParameters
-     *
-     * @return EntityManager
      */
     protected function getEntityManager(array $expected): EntityManager
     {
@@ -110,8 +106,6 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider.
-     *
-     * @return Generator
      */
     public static function getTestPublicListsData(): Generator
     {
@@ -188,8 +182,6 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $params   Params for calling method
      * @param array $expected Expected values for createQuery and setParameters
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestPublicListsData')]
     public function testPublicLists($params, $expected): void
@@ -200,8 +192,6 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider.
-     *
-     * @return Generator
      */
     public static function getTestUserListsAndCountsByUserData(): Generator
     {
@@ -246,8 +236,6 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $params   Params for calling method
      * @param array $expected Expected values for setParameters
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestUserListsAndCountsByUserData')]
     public function testGetUserListsAndCountsByUser($params, $expected): void
@@ -274,8 +262,6 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider.
-     *
-     * @return Generator
      */
     public static function getTestGetUserListsByTagAndIdData(): Generator
     {
@@ -378,8 +364,6 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $params   Params for calling method
      * @param array $expected Expected values for setParameters
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestGetUserListsByTagAndIdData')]
     public function testGetUserListsByTagAndId($params, $expected): void
@@ -392,8 +376,6 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider.
-     *
-     * @return Generator
      */
     public static function getTestGetListsContainingRecordData(): Generator
     {
@@ -460,8 +442,6 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $params   Params for calling method
      * @param array $expected Expected values for setParameters
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestGetListsContainingRecordData')]
     public function testGetListsContainingRecord($params, $expected): void

@@ -62,8 +62,6 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
      * @param string  $limitParam Value of limit GET parameter
      * @param ?string $options    limit_options setting for searches.ini
      * @param string  $default    default_limit setting for searches.ini
-     *
-     * @return Element
      */
     protected function setUpLimitedSearch(
         string $limitParam,
@@ -99,8 +97,6 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
      * @param string  $first Expected first title
      * @param string  $last  Expected last title
      * @param int     $count Expected result count
-     *
-     * @return void
      */
     protected function assertResultTitles($page, string $first, string $last, int $count): void
     {
@@ -112,8 +108,6 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that default page size is 20, with no limit controls displayed.
-     *
-     * @return void
      */
     public function testDefaults(): void
     {
@@ -126,8 +120,6 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that a custom limit behaves as expected.
-     *
-     * @return void
      */
     public function testCustomLimits(): void
     {
@@ -144,8 +136,6 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that an invalid limit option sends us to the default value.
-     *
-     * @return void
      */
     public function testInvalidLimits(): void
     {
@@ -166,8 +156,6 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that non-numeric limit values in GET parameter are handled correctly.
-     *
-     * @return void
      */
     public function testNonNumericLimitValues(): void
     {
@@ -184,8 +172,6 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test the limit control.
-     *
-     * @return void
      */
     public function testLimitChange(): void
     {

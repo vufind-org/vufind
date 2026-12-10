@@ -66,8 +66,6 @@ class LibGuidesTest extends \PHPUnit\Framework\TestCase
      * Test config validation.
      *
      * @param string $missingConfig Config setting to omit
-     *
-     * @return void
      */
     #[DataProvider('configValidationProvider')]
     public function testMissingConfigValidation(string $missingConfig): void
@@ -80,8 +78,6 @@ class LibGuidesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading accounts.
-     *
-     * @return void
      */
     public function testGetAccounts(): void
     {
@@ -97,8 +93,6 @@ class LibGuidesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * GetAZ test provider.
-     *
-     * @return \Iterator
      */
     public static function getAzProvider(): \Iterator
     {
@@ -112,8 +106,6 @@ class LibGuidesTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?bool $excludeHidden Whether to exclude hidden databases
      * @param int   $expectedCount Expected result count
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getAzProvider')]
     public function testGetAz(?bool $excludeHidden, int $expectedCount): void
@@ -147,8 +139,6 @@ class LibGuidesTest extends \PHPUnit\Framework\TestCase
      * Load HTTP client w/ fixture.
      *
      * @param string $fixture Fixture name
-     *
-     * @return HttpClient
      */
     protected function getClient($fixture): HttpClient
     {

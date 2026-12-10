@@ -74,8 +74,6 @@ class SectionServiceTest extends AbstractSectionTestCase
      * @param string  $configName             Configuration name
      * @param string  $expectedExceptionClass Expected exception class
      * @param ?string $expectedExceptionMsg   Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getSectionConfigurationProvider')]
     public function testGetSectionConfiguration(
@@ -118,8 +116,6 @@ class SectionServiceTest extends AbstractSectionTestCase
      * @param array   $config                 Configuration
      * @param string  $expectedExceptionClass Expected exception class
      * @param ?string $expectedExceptionMsg   Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('sectionConfigurationProvider')]
     public function testSectionConfiguration(
@@ -137,8 +133,6 @@ class SectionServiceTest extends AbstractSectionTestCase
 
     /**
      * Test settings localization.
-     *
-     * @return void
      */
     public function testSettingsLocalization(): void
     {
@@ -235,8 +229,6 @@ class SectionServiceTest extends AbstractSectionTestCase
      *
      * @param array $config       Configuration
      * @param array $expectedMenu Expected menu
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('alwaysFailCheckMethodProvider')]
     public function testAlwaysFailCheckMethod(array $config, array $expectedMenu): void

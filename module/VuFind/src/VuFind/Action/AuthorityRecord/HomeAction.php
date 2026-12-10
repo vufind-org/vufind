@@ -49,8 +49,6 @@ class HomeAction extends AbstractRecordAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -61,8 +59,6 @@ class HomeAction extends AbstractRecordAction
 
     /**
      * Initialize the action.
-     *
-     * @return void
      */
     protected function init(): void
     {
@@ -76,8 +72,6 @@ class HomeAction extends AbstractRecordAction
      * Get the template to use for rendering a record tab.
      *
      * @param bool $ajax Is this an AJAX tab request?
-     *
-     * @return string
      */
     protected function getTabTemplate(bool $ajax): string
     {

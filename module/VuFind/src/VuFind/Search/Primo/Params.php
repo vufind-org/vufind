@@ -78,8 +78,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
     public function getBackendParameters(): ParamBag
     {
@@ -105,8 +103,6 @@ class Params extends \VuFind\Search\Base\Params
      *
      * @param string $field Facet field
      * @param string $value Facet value
-     *
-     * @return string
      */
     public function getFacetValueRawDisplayText(string $field, string $value): string
     {
@@ -119,8 +115,6 @@ class Params extends \VuFind\Search\Base\Params
      * Normalize a Primo facet value.
      *
      * @param string $str String to normalize
-     *
-     * @return string
      */
     public function fixPrimoFacetValue(string $str): string
     {
@@ -136,8 +130,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Return the current filters as an array.
-     *
-     * @return array
      */
     public function getFilterSettings(): array
     {

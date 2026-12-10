@@ -279,8 +279,6 @@ abstract class AbstractBase implements
 
     /**
      * Check if rating the record is allowed.
-     *
-     * @return bool
      */
     public function isRatingAllowed(): bool
     {
@@ -355,8 +353,6 @@ abstract class AbstractBase implements
 
     /**
      * Get class name for RecordDataFormatter spec.
-     *
-     * @return ?string
      */
     public function getRecordDataFormatterSpecClass(): ?string
     {

@@ -59,8 +59,6 @@ final class ApiTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -71,8 +69,6 @@ final class ApiTest extends \VuFindTest\Integration\MinkTestCase
      * Helper function to create a new API key entity.
      *
      * @param string $title API key title
-     *
-     * @return ApiKeyEntityInterface
      */
     protected function getApiKey(string $title = 'test_title'): ApiKeyEntityInterface
     {
@@ -85,8 +81,6 @@ final class ApiTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Helper function to get a revoked API key entity.
-     *
-     * @return ApiKeyEntityInterface
      */
     protected function getRevokedApiKey(): ApiKeyEntityInterface
     {
@@ -101,8 +95,6 @@ final class ApiTest extends \VuFindTest\Integration\MinkTestCase
      * Helper function to set correct API key configs.
      *
      * @param string $mode API key mode
-     *
-     * @return void
      */
     protected function setApiKeyConfigs(string $mode = 'disabled'): void
     {
@@ -139,8 +131,6 @@ final class ApiTest extends \VuFindTest\Integration\MinkTestCase
      * @param string  $id          Record    ID to retrieve.
      * @param ?string $apiKeyToken API key token.
      * @param string  $divId       id of HTML div element for the record API call
-     *
-     * @return Element
      */
     protected function makeRecordApiCall(
         string $id = 'testbug2',
@@ -162,8 +152,6 @@ final class ApiTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the API is disabled by default.
-     *
-     * @return void
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     public function testApiDisabledByDefault(): void
@@ -177,8 +165,6 @@ final class ApiTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the API can be turned on and accessed via Swagger UI.
-     *
-     * @return void
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     public function testEnabledRecordApi(): void
@@ -226,8 +212,6 @@ final class ApiTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test generating API keys.
-     *
-     * @return void
      */
     public function testApiKeys(): void
     {
@@ -270,8 +254,6 @@ final class ApiTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test API keys set to disabled.
-     *
-     * @return void
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     public function testApiKeysDisabled(): void
@@ -293,8 +275,6 @@ final class ApiTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test API keys set to Optional.
-     *
-     * @return void
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     public function testApiKeysOptional(): void
@@ -333,8 +313,6 @@ final class ApiTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test API keys set to enforced.
-     *
-     * @return void
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     public function testApiKeysEnforced(): void
@@ -373,8 +351,6 @@ final class ApiTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

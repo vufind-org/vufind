@@ -181,7 +181,6 @@ class ZoteroService implements LoggerAwareInterface, TranslatorAwareInterface
     /**
      * Get temporary credentials from Zotero and return an authorization URL.
      *
-     * @return string
      *
      * @throws ZoteroException
      */
@@ -303,8 +302,6 @@ class ZoteroService implements LoggerAwareInterface, TranslatorAwareInterface
      * Clean up records by removing fields and remapping author types to match Zotero's schema.
      *
      * @param array $records Records
-     *
-     * @return array
      */
     protected function cleanupRecords(array $records): array
     {
@@ -367,8 +364,6 @@ class ZoteroService implements LoggerAwareInterface, TranslatorAwareInterface
      *
      * @param array  $fullSchema Full schema
      * @param string $itemType   Item type
-     *
-     * @return ?array
      */
     protected function getItemTypeSchema(array $fullSchema, string $itemType): ?array
     {

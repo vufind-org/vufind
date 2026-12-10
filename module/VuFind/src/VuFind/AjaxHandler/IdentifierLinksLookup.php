@@ -156,8 +156,6 @@ class IdentifierLinksLookup extends AbstractBase
      *
      * @param ServerRequestInterface $request Request
      * @param array                  $data    Data to render
-     *
-     * @return string
      */
     protected function renderResponseChunk(ServerRequestInterface $request, array $data): string
     {
@@ -173,8 +171,6 @@ class IdentifierLinksLookup extends AbstractBase
      * Proxify external icon links and render local icons.
      *
      * @param array $data Identifier plugin data
-     *
-     * @return array
      */
     protected function processIconLinks(array $data): array
     {

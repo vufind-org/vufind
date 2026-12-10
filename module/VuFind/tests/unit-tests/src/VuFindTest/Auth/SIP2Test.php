@@ -48,8 +48,6 @@ class SIP2Test extends \PHPUnit\Framework\TestCase
      * Get an authentication object.
      *
      * @param ?array $config Configuration to use (null for default)
-     *
-     * @return SIP2
      */
     public function getAuthObject(?array $config = null): SIP2
     {
@@ -60,8 +58,6 @@ class SIP2Test extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a working configuration for the LDAP object.
-     *
-     * @return array
      */
     public function getAuthConfig(): array
     {
@@ -77,8 +73,6 @@ class SIP2Test extends \PHPUnit\Framework\TestCase
      * individual parameters so we can test different scenarios).
      *
      * @param array $overrides Associative array of parameters to override.
-     *
-     * @return Request
      */
     protected function getLoginRequest(array $overrides = []): Request
     {
@@ -92,8 +86,6 @@ class SIP2Test extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank username.
-     *
-     * @return void
      */
     public function testLoginWithBlankUsername(): void
     {
@@ -105,8 +97,6 @@ class SIP2Test extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank password.
-     *
-     * @return void
      */
     public function testLoginWithBlankPassword(): void
     {

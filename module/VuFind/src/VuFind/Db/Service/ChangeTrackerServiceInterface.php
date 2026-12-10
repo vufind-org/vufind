@@ -51,8 +51,6 @@ interface ChangeTrackerServiceInterface extends DbServiceInterface
      *
      * @param string $indexName The name of the Solr index holding the record.
      * @param string $id        The ID of the record being indexed.
-     *
-     * @return ?ChangeTrackerEntityInterface
      */
     public function getChangeTrackerEntity(string $indexName, string $id): ?ChangeTrackerEntityInterface;
 
@@ -62,8 +60,6 @@ interface ChangeTrackerServiceInterface extends DbServiceInterface
      * @param string   $indexName The name of the Solr index holding the record.
      * @param DateTime $from      The beginning date of the range to search.
      * @param DateTime $until     The end date of the range to search.
-     *
-     * @return int
      */
     public function getDeletedCount(string $indexName, DateTime $from, DateTime $until): int;
 
@@ -93,8 +89,6 @@ interface ChangeTrackerServiceInterface extends DbServiceInterface
      *
      * @param string $core The Solr core holding the record.
      * @param string $id   The ID of the record being indexed.
-     *
-     * @return ChangeTrackerEntityInterface
      */
     public function markDeleted(string $core, string $id): ChangeTrackerEntityInterface;
 
@@ -109,8 +103,6 @@ interface ChangeTrackerServiceInterface extends DbServiceInterface
      * @param string $core   The Solr core holding the record.
      * @param string $id     The ID of the record being indexed.
      * @param int    $change The timestamp of the last record change.
-     *
-     * @return ChangeTrackerEntityInterface
      */
     public function index(string $core, string $id, int $change): ChangeTrackerEntityInterface;
 }

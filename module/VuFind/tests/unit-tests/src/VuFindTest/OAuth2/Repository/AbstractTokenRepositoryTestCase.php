@@ -102,8 +102,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
 
     /**
      * Create OAuth2 Config.
-     *
-     * @return array
      */
     protected function getOAuth2Config(): array
     {
@@ -150,8 +148,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
      * Create a mock AccessTokenEntity from an array of values.
      *
      * @param array $fields Field values
-     *
-     * @return AccessTokenEntityInterface&MockObject
      */
     protected function createAccessTokenEntity(array $fields): AccessTokenEntityInterface&MockObject
     {
@@ -196,8 +192,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
      * if no match is found.
      *
      * @param array $data Data to match
-     *
-     * @return ?int
      */
     protected function findAccessTokenTableRow(array $data): ?int
     {
@@ -341,8 +335,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
      * Create a token ID.
      *
      * Follows OAuth2 server's generateUniqueIdentifier.
-     *
-     * @return string
      */
     protected function createTokenId(): string
     {
@@ -351,8 +343,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
 
     /**
      * Create an expiry datetime.
-     *
-     * @return \DateTimeImmutable
      */
     protected function createExpiryDateTime(): \DateTimeImmutable
     {
@@ -361,8 +351,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
 
     /**
      * Create a client entity.
-     *
-     * @return ClientEntity
      */
     protected function createClientEntity(): ClientEntity
     {

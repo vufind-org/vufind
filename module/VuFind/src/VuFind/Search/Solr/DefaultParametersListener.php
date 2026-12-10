@@ -74,8 +74,6 @@ class DefaultParametersListener
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
     public function attach(
         SharedEventManagerInterface $manager
@@ -91,8 +89,6 @@ class DefaultParametersListener
      * Add default parameters.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPre(EventInterface $event): EventInterface
     {

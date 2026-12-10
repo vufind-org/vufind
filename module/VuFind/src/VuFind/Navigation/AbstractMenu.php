@@ -100,7 +100,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
     /**
      * Get section service.
      *
-     * @return SectionServiceInterface
      * @throws Exception if section service has not been set
      */
     public function getSectionService(): SectionServiceInterface
@@ -112,8 +111,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
      * Set section service.
      *
      * @param SectionServiceInterface $sectionService Section service
-     *
-     * @return static
      */
     public function setSectionService(SectionServiceInterface $sectionService): static
     {
@@ -123,8 +120,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Localize section configuration.
-     *
-     * @return static
      */
     public function localizeSectionConfig(): static
     {
@@ -154,7 +149,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
      * @param array  $settings   Settings
      * @param string $contextKey Key identifying the context (optional)
      *
-     * @return array
      * @throws BadConfig
      */
     public function validateSettings(
@@ -175,8 +169,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Return context variables that can be used to render the section.
-     *
-     * @return array
      */
     public function getSectionContext(): array
     {
@@ -188,8 +180,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
     /**
      * Get processed and filtered menu configuration with groups and items to
      * display.
-     *
-     * @return array
      */
     public function getMenu(): array
     {
@@ -204,8 +194,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
      * Process and filter groups.
      *
      * @param array $groups Groups to process and filter
-     *
-     * @return array
      */
     protected function processGroups(array $groups): array
     {
@@ -240,8 +228,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
      * Process menu items.
      *
      * @param array $items Items to process
-     *
-     * @return array
      */
     protected function processItems(array $items): array
     {
@@ -253,8 +239,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
      * Process any items with a 'submenuItems' key.
      *
      * @param array $items Items to process
-     *
-     * @return array
      */
     protected function processItemSubmenuItemsKey(array $items): array
     {
@@ -276,15 +260,11 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Get default menu configuration.
-     *
-     * @return array
      */
     abstract public static function getDefaultMenuConfig(): array;
 
     /**
      * Check whether to show site map page item.
-     *
-     * @return bool
      */
     public function checkSiteMapPage(): bool
     {

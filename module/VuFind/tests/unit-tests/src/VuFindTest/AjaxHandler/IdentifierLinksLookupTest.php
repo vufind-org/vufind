@@ -180,8 +180,6 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Data provider for testSingleLookup.
-     *
-     * @return array
      */
     public static function getTestSingleLookupData(): array
     {
@@ -221,8 +219,6 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      * @param array  $config     Configuration
      * @param bool   $newWindow  Expected "new window" setting
      * @param string $remoteIcon Expected icon value
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestSingleLookupData')]
     public function testSingleLookup(

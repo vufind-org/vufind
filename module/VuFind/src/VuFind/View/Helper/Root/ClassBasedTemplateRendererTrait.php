@@ -144,7 +144,6 @@ trait ClassBasedTemplateRendererTrait
      * Get the context helper.
      *
      * @throws RuntimeException If context helper is not set
-     * @return Context
      */
     protected function getContextHelper(): Context
     {
@@ -158,7 +157,6 @@ trait ClassBasedTemplateRendererTrait
      * Get the template renderer.
      *
      * @throws RuntimeException If view renderer is not set
-     * @return TemplateRendererInterface
      */
     public function getTemplateRenderer(): TemplateRendererInterface
     {
@@ -172,7 +170,6 @@ trait ClassBasedTemplateRendererTrait
      * Get the view resolver.
      *
      * @throws RuntimeException If view resolver is not set
-     * @return ResolverInterface
      */
     public function getViewResolver(): ResolverInterface
     {
@@ -265,8 +262,6 @@ trait ClassBasedTemplateRendererTrait
      *
      * @param string $template  Template path (with %s as class name placeholder)
      * @param string $className Class name to abbreviate
-     *
-     * @return string
      */
     protected function getTemplateWithClass(
         string $template,

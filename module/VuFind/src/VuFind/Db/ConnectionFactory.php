@@ -272,8 +272,6 @@ class ConnectionFactory implements \Laminas\ServiceManager\Factory\FactoryInterf
      * from connection string)
      * @param ?string $overridePass     Password override (leave null to use password
      * from connection string)
-     *
-     * @return array
      */
     public function getOptionsFromConnectionString(
         string $connectionString,

@@ -45,8 +45,6 @@ class Demo extends AbstractBase
      *
      * @param array $postParams  POST params
      * @param array $queryParams Query params
-     *
-     * @return bool
      */
     #[\Override]
     public function verify(array $postParams, array $queryParams): bool

@@ -100,8 +100,6 @@ class EITBackendFactory extends AbstractBackendFactory
      * Create the EIT backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
@@ -113,8 +111,6 @@ class EITBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the EIT connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
@@ -136,8 +132,6 @@ class EITBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the EIT query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -146,8 +140,6 @@ class EITBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {

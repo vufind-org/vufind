@@ -695,8 +695,6 @@ class VuFind
      * Is the provided name inverted ("Last, First") or not ("First Last")?
      *
      * @param string $name Name to check
-     *
-     * @return bool
      */
     public static function isInvertedName(string $name): bool
     {
@@ -719,8 +717,6 @@ class VuFind
      * Invert "Firstname Lastname" authors into "Lastname, Firstname.".
      *
      * @param string $rawName Raw name
-     *
-     * @return string
      */
     public static function invertName(string $rawName): string
     {
@@ -738,8 +734,6 @@ class VuFind
      * name tag for each inverted name.
      *
      * @param array $input DOM elements to adjust
-     *
-     * @return DOMDocument
      */
     public static function invertNames($input): DOMDocument
     {

@@ -98,7 +98,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      *
      * @param string $sourceIls Source ILS
      *
-     * @return HandlerInterface
      *
      * @throws PaymentException
      */
@@ -120,8 +119,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * Get online payment handler name.
      *
      * @param string $sourceIls Source ILS
-     *
-     * @return string
      */
     public function getHandlerName(string $sourceIls): string
     {
@@ -135,8 +132,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * Check if online payment is enabled for an ILS.
      *
      * @param string $sourceIls Source ILS
-     *
-     * @return bool
      */
     public function isEnabled(string $sourceIls): bool
     {
@@ -157,7 +152,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * @param array               $fines         Fines data
      * @param string              $paymentParam  Payment status URL parameter
      *
-     * @return Response
      *
      * @throws PaymentException
      */
@@ -327,8 +321,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * Register the given payment with ILS.
      *
      * @param PaymentEntityInterface $payment Payment
-     *
-     * @return bool
      */
     public function registerPaymentWithILS(PaymentEntityInterface $payment): bool
     {
@@ -397,8 +389,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      *
      * @param PaymentEntityInterface $payment Payment
      * @param array                  $patron  Patron information
-     *
-     * @return bool
      */
     public function registerPaymentForPatron(PaymentEntityInterface $payment, array $patron): bool
     {
@@ -538,8 +528,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * Get online payment configuration for an ILS.
      *
      * @param string $sourceIls Source ILS
-     *
-     * @return array
      */
     public function getOnlinePaymentConfig(string $sourceIls): array
     {
@@ -551,8 +539,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * Get and validate online payment configuration for an ILS patron.
      *
      * @param array $patron Patron
-     *
-     * @return array
      */
     public function getAndValidateOnlinePaymentConfig(array $patron): array
     {
@@ -589,8 +575,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * @param string              $currencyCode     Currency code
      * @param int                 $serviceFee       Service fee
      * @param array               $fines            Fines data
-     *
-     * @return PaymentEntityInterface
      */
     public function createPaymentEntity(
         string $localIdentifier,
@@ -646,8 +630,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      *
      * @param array $patron Patron
      * @param int   $amount Total payable amount excluding fees
-     *
-     * @return void
      */
     public function storePayableAmount(array $patron, int $amount): void
     {
@@ -682,8 +664,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
 
     /**
      * Get any successful payment flag from session and clear the session.
-     *
-     * @return bool
      */
     public function getAndClearPaymentSuccessFlag(): bool
     {
@@ -700,8 +680,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * @param AuditEventSubtype      $eventSubtype Audit event subtype
      * @param string                 $auditMessage Audit message
      * @param array                  $eventData    Any additional audit event data
-     *
-     * @return void
      */
     public function persistEntityWithAuditEvent(
         PaymentEntityInterface $payment,
@@ -725,8 +703,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * Get patron's source ILS.
      *
      * @param array $patron Patron
-     *
-     * @return string
      */
     protected function getSourceIls(array $patron): string
     {
@@ -735,8 +711,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
 
     /**
      * Store a flag for successful payment in the session.
-     *
-     * @return void
      */
     protected function storePaymentSuccessFlag(): void
     {
@@ -745,8 +719,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
 
     /**
      * Get session for storing payment data.
-     *
-     * @return SessionContainer
      */
     protected function getOnlinePaymentSession(): SessionContainer
     {

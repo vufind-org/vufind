@@ -51,8 +51,6 @@ class ExampleExtension implements ConfigurableExtensionInterface
      * Set configuration schema.
      *
      * @param ConfigurationBuilderInterface $builder Configuration builder
-     *
-     * @return void
      */
     public function configureSchema(ConfigurationBuilderInterface $builder): void
     {
@@ -68,8 +66,6 @@ class ExampleExtension implements ConfigurableExtensionInterface
      * Register extension to environment.
      *
      * @param EnvironmentBuilderInterface $environment Environment builder
-     *
-     * @return void
      */
     #[\Override]
     public function register(EnvironmentBuilderInterface $environment): void

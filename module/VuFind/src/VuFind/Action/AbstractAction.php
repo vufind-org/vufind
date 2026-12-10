@@ -114,8 +114,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      * Set helper plugin manager.
      *
      * @param HelperPluginManager $helperPluginManager Helper plugin manager
-     *
-     * @return static
      */
     public function setHelperPluginManager(HelperPluginManager $helperPluginManager): static
     {
@@ -127,8 +125,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      * Set route helper.
      *
      * @param RouteHelper $routeHelper Route helper
-     *
-     * @return static
      */
     public function setRouteHelper(RouteHelper $routeHelper): static
     {
@@ -140,8 +136,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      * Set session settings.
      *
      * @param SessionSettings $sessionSettings Session settings
-     *
-     * @return static
      */
     public function setSessionSettings(SessionSettings $sessionSettings): static
     {
@@ -152,7 +146,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
     /**
      * Get access permission.
      *
-     * @return string|false|null
      *
      * @see AbstractAction::$accessPermission
      */
@@ -166,7 +159,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      *
      * @param string|false|null $permission Permission to require
      *
-     * @return static
      *
      * @see AbstractAction::$accessPermission
      */
@@ -179,7 +171,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
     /**
      * Get access denied behavior.
      *
-     * @return ?string
      *
      * @see AbstractAction::$accessDeniedBehavior
      */
@@ -193,7 +184,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      *
      * @param ?string $behavior Access denied behavior
      *
-     * @return static
      *
      * @see AbstractAction::$accessDeniedBehavior
      */
@@ -208,8 +198,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function __invoke(
         ServerRequestInterface $request,
@@ -243,8 +231,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
 
     /**
      * Initialize the action.
-     *
-     * @return void
      */
     protected function init(): void
     {
@@ -260,8 +246,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      *
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
-     *
-     * @return ?ResponseInterface
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function validateActionConfig(
@@ -280,8 +264,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      *
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
-     *
-     * @return ?ResponseInterface
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function preprocessRequest(
@@ -296,8 +278,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     abstract protected function action(
         ServerRequestInterface $request,
@@ -321,8 +301,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      * Handle an exception during action.
      *
      * @param Throwable $exception Exception
-     *
-     * @return ResponseInterface
      */
     protected function handleException(Throwable $exception): ResponseInterface
     {
@@ -332,8 +310,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
 
     /**
      * Check if method is POST.
-     *
-     * @return bool
      */
     protected function isPost(): bool
     {
@@ -346,8 +322,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      * @param string            $param       Param name
      * @param array|string|null $default     Default value
      * @param bool              $preferQuery Prefer query param if both POST and query param is available?
-     *
-     * @return array|string|null
      */
     protected function getPostOrQueryParam(
         string $param,
@@ -369,8 +343,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      *
      * @param string            $param   Param name
      * @param array|string|null $default Default value
-     *
-     * @return array|string|null
      */
     protected function getPostParam(string $param, array|string|null $default = null): array|string|null
     {
@@ -382,8 +354,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      *
      * @param string            $param   Param name
      * @param array|string|null $default Default value
-     *
-     * @return array|string|null
      */
     protected function getQueryParam(string $param, array|string|null $default = null): array|string|null
     {
@@ -395,8 +365,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      *
      * @param string            $param   Param name
      * @param array|string|null $default Default value
-     *
-     * @return array|string|null
      */
     protected function getRouteParam(string $param, array|string|null $default = null): array|string|null
     {
@@ -422,8 +390,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
 
     /**
      * Get route helper.
-     *
-     * @return RouteHelper
      */
     protected function getRouteHelper(): RouteHelper
     {
@@ -435,8 +401,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
 
     /**
      * Get session settings.
-     *
-     * @return SessionSettings
      */
     protected function getSessionSettings(): SessionSettings
     {
@@ -448,8 +412,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
 
     /**
      * Configure default access permission for the action.
-     *
-     * @return void
      */
     protected function configureDefaultAccessPermission(): void
     {

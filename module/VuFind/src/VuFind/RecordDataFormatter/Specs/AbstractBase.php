@@ -72,8 +72,6 @@ abstract class AbstractBase implements SpecInterface, \VuFind\I18n\Translator\Tr
 
     /**
      * Initialize specs.
-     *
-     * @return void
      */
     abstract protected function init(): void;
 
@@ -81,8 +79,6 @@ abstract class AbstractBase implements SpecInterface, \VuFind\I18n\Translator\Tr
      * Get default configuration.
      *
      * @param string $key Key for configuration to look up.
-     *
-     * @return array
      */
     public function getDefaults(string $key): array
     {
@@ -115,8 +111,6 @@ abstract class AbstractBase implements SpecInterface, \VuFind\I18n\Translator\Tr
      * @param string         $key    Key for configuration to set.
      * @param array|callable $values Defaults to store (either an array, or a
      * callable returning an array).
-     *
-     * @return static
      */
     public function setDefaults(string $key, array|callable $values): static
     {
@@ -133,8 +127,6 @@ abstract class AbstractBase implements SpecInterface, \VuFind\I18n\Translator\Tr
      * @param string $context Context of the field.
      * @param string $field   Field
      * @param array  $options Options of a field.
-     *
-     * @return ?array
      */
     protected function addOptions(string $context, string $field, array $options): ?array
     {

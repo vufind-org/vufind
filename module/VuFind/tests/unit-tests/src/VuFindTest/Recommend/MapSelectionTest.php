@@ -45,8 +45,6 @@ class MapSelectionTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Get a mock search service.
-     *
-     * @return Service
      */
     protected function getMockSearchService(): Service
     {
@@ -57,8 +55,6 @@ class MapSelectionTest extends \PHPUnit\Framework\TestCase
      * Get the class to test.
      *
      * @param ?Service $ss Search service
-     *
-     * @return MapSelection
      */
     protected function getMapSelection(?Service $ss = null): MapSelection
     {
@@ -81,8 +77,6 @@ class MapSelectionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getter for geofield.
-     *
-     * @return void
      */
     public function testGetGeoField(): void
     {
@@ -91,8 +85,6 @@ class MapSelectionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getter for height.
-     *
-     * @return void
      */
     public function testGetHeight(): void
     {
@@ -101,8 +93,6 @@ class MapSelectionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getter for default coordinates.
-     *
-     * @return void
      */
     public function testGetDefaultCoordinates(): void
     {
@@ -114,8 +104,6 @@ class MapSelectionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getter for basemap.
-     *
-     * @return void
      */
     public function testGetBasemap(): void
     {

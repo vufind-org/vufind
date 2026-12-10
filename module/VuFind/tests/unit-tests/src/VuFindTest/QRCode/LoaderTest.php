@@ -54,8 +54,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that failure to load even the baseline image causes an exception.
-     *
-     * @return void
      */
     public function testUtterFailure(): void
     {
@@ -74,8 +72,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that requesting a blank QR code returns the fail image.
-     *
-     * @return void
      */
     public function testDefaultLoadingForBlankText(): void
     {
@@ -87,8 +83,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that requesting a too small image returns the fail image.
-     *
-     * @return void
      */
     public function testDefaultLoadingForTooSmallImage(): void
     {
@@ -104,8 +98,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
      * @param array       $config Configuration
      * @param ?ThemeInfo  $theme  Theme info object (null to create default)
      * @param array|false $mock   Array of functions to mock, or false for real object
-     *
-     * @return Loader
      */
     protected function getLoader(array $config = [], ?ThemeInfo $theme = null, array|false $mock = false): Loader
     {
@@ -121,8 +113,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get the theme directory.
-     *
-     * @return string
      */
     protected function getThemeDir(): string
     {

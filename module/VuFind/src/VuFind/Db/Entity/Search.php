@@ -183,8 +183,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -193,8 +191,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface
     {
@@ -205,8 +201,6 @@ class Search implements SearchEntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static
     {
@@ -216,8 +210,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get session identifier.
-     *
-     * @return ?string
      */
     public function getSessionId(): ?string
     {
@@ -228,8 +220,6 @@ class Search implements SearchEntityInterface
      * Set session identifier.
      *
      * @param ?string $sessionId Session id
-     *
-     * @return static
      */
     public function setSessionId(?string $sessionId): static
     {
@@ -239,8 +229,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -252,8 +240,6 @@ class Search implements SearchEntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {
@@ -263,8 +249,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get title.
-     *
-     * @return ?string
      */
     public function getTitle(): ?string
     {
@@ -275,8 +259,6 @@ class Search implements SearchEntityInterface
      * Set title.
      *
      * @param ?string $title Title
-     *
-     * @return static
      */
     public function setTitle(?string $title): static
     {
@@ -286,8 +268,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get saved.
-     *
-     * @return bool
      */
     public function getSaved(): bool
     {
@@ -298,8 +278,6 @@ class Search implements SearchEntityInterface
      * Set saved.
      *
      * @param bool $saved Saved
-     *
-     * @return static
      */
     public function setSaved(bool $saved): static
     {
@@ -309,8 +287,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Post-load normalization (deserialization).
-     *
-     * @return void
      */
     #[ORM\PostLoad]
     public function postLoadNormalize(): void
@@ -330,8 +306,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get the search object from the row.
-     *
-     * @return ?\VuFind\Search\Minified
      */
     public function getSearchObject(): ?\VuFind\Search\Minified
     {
@@ -346,8 +320,6 @@ class Search implements SearchEntityInterface
      * Set search object.
      *
      * @param ?\VuFind\Search\Minified $searchObject Search object
-     *
-     * @return static
      */
     public function setSearchObject(?\VuFind\Search\Minified $searchObject): static
     {
@@ -358,8 +330,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get checksum.
-     *
-     * @return ?int
      */
     public function getChecksum(): ?int
     {
@@ -370,8 +340,6 @@ class Search implements SearchEntityInterface
      * Set checksum.
      *
      * @param ?int $checksum Checksum
-     *
-     * @return static
      */
     public function setChecksum(?int $checksum): static
     {
@@ -381,8 +349,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get notification frequency.
-     *
-     * @return int
      */
     public function getNotificationFrequency(): int
     {
@@ -393,8 +359,6 @@ class Search implements SearchEntityInterface
      * Set notification frequency.
      *
      * @param int $notificationFrequency Notification frequency
-     *
-     * @return static
      */
     public function setNotificationFrequency(int $notificationFrequency): static
     {
@@ -404,8 +368,6 @@ class Search implements SearchEntityInterface
 
     /**
      * When was the last notification sent?
-     *
-     * @return DateTime
      */
     public function getLastNotificationSent(): DateTime
     {
@@ -417,8 +379,6 @@ class Search implements SearchEntityInterface
      * Set when last notification was sent.
      *
      * @param DateTime $lastNotificationSent Time when last notification was sent
-     *
-     * @return static
      */
     public function setLastNotificationSent(DateTime $lastNotificationSent): static
     {
@@ -428,8 +388,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get notification base URL.
-     *
-     * @return string
      */
     public function getNotificationBaseUrl(): string
     {
@@ -440,8 +398,6 @@ class Search implements SearchEntityInterface
      * Set notification base URL.
      *
      * @param string $notificationBaseUrl Notification base URL
-     *
-     * @return static
      */
     public function setNotificationBaseUrl(string $notificationBaseUrl): static
     {

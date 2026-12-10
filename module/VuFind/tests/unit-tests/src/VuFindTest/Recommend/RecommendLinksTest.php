@@ -59,8 +59,6 @@ class RecommendLinksTest extends \PHPUnit\Framework\TestCase
      *
      * @param \VuFind\Config\ConfigManagerInterface $configManager Configuration manager
      * @param string                                $config        Recommendation config
-     *
-     * @return void
      */
     protected function runTestProcedure(\VuFind\Config\ConfigManagerInterface $configManager, string $config): void
     {
@@ -78,8 +76,6 @@ class RecommendLinksTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test with default configuration.
-     *
-     * @return void
      */
     public function testRecommendLinksWithDefaultConfiguration(): void
     {
@@ -91,8 +87,6 @@ class RecommendLinksTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test with custom configuration.
-     *
-     * @return void
      */
     public function testRecommendLinksWithCustomConfiguration(): void
     {

@@ -57,8 +57,6 @@ class ContentTest extends \PHPUnit\Framework\TestCase
      * @param string $expectedPathPrefix Formatted version of $pathPrefix
      * @param array  $context            Optional array of context variables
      * @param string $pattern            Optional file system pattern to search page
-     *
-     * @return void
      */
     protected function performTest(
         string $pageName = 'foo',
@@ -108,8 +106,6 @@ class ContentTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that the helper works when the $pathPrefix parameter has a trailing
      * slash.
-     *
-     * @return void
      */
     public function testBehaviorWithTrailingSlash(): void
     {
@@ -119,8 +115,6 @@ class ContentTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that the helper works when the $pathPrefix parameter has no trailing
      * slash.
-     *
-     * @return void
      */
     public function testBehaviorWithoutTrailingSlash(): void
     {

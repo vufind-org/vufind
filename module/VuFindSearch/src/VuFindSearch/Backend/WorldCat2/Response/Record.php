@@ -58,8 +58,6 @@ class Record implements RecordInterface
 
     /**
      * Get raw record.
-     *
-     * @return array
      */
     public function getRawData(): array
     {

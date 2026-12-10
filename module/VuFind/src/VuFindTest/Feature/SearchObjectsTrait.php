@@ -54,16 +54,12 @@ trait SearchObjectsTrait
      *
      * @param ?ConfigManagerInterface $configManager Config manager for Options object (null
      * for new mock)
-     *
-     * @return Options
      */
     protected function getBaseOptionsObject(?ConfigManagerInterface $configManager = null): Options
     {
         return new class ($configManager ?? $this->createMock(ConfigManagerInterface::class)) extends Options {
             /**
              * Return the route name for the search results action.
-             *
-             * @return string
              */
             public function getSearchAction(): string
             {
@@ -72,8 +68,6 @@ trait SearchObjectsTrait
 
             /**
              * Get the identifier used for naming the various search classes in this family.
-             *
-             * @return string
              */
             public function getSearchClassId(): string
             {
@@ -86,8 +80,6 @@ trait SearchObjectsTrait
      * Get mock search options.
      *
      * @param string $subNamespace The sub-namespace of \VuFind\Search for the object being mocked
-     *
-     * @return MockObject&Options
      */
     protected function getMockOptions(string $subNamespace = 'Solr'): MockObject&Options
     {
@@ -99,8 +91,6 @@ trait SearchObjectsTrait
      *
      * @param ?Options $options      The search options contained within the search parameters
      * @param string   $subNamespace The sub-namespace of \VuFind\Search for the object being mocked
-     *
-     * @return MockObject&Params
      */
     protected function getMockParams(?Options $options = null, string $subNamespace = 'Solr'): MockObject&Params
     {
@@ -114,8 +104,6 @@ trait SearchObjectsTrait
      *
      * @param ?Params $params       The search params contained within the search results
      * @param string  $subNamespace The sub-namespace of \VuFind\Search for the object being mocked
-     *
-     * @return MockObject&Results
      */
     protected function getMockResults(?Params $params = null, string $subNamespace = 'Solr'): MockObject&Results
     {
@@ -131,8 +119,6 @@ trait SearchObjectsTrait
      *
      * @param array $map                  Map of service name => object to return
      * @param bool  $allowDefaultFallback Should we return a default mock for services undefined in the map?
-     *
-     * @return MockObject&PluginManager
      */
     protected function getMockResultsPluginManager(
         array $map = [],

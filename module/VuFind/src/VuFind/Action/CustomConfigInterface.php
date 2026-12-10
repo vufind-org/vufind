@@ -44,8 +44,6 @@ interface CustomConfigInterface extends ActionConfigInterface
      * Set custom configuration.
      *
      * @param array $config Configuration
-     *
-     * @return static
      */
     public function setCustomConfig(array $config): static;
 }

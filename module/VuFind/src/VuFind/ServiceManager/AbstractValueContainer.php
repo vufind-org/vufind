@@ -79,8 +79,6 @@ abstract class AbstractValueContainer implements ContainerInterface
      * Get method name for a value.
      *
      * @param string $id Identifier of the value
-     *
-     * @return string
      */
     protected function getMethodName(string $id): string
     {

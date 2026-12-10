@@ -71,8 +71,6 @@ abstract class AbstractAjaxAction extends AbstractAction implements TranslatorAw
      * @param ResponseInterface      $response Response
      * @param string                 $method   AJAX method to call
      * @param string                 $type     Content type to output
-     *
-     * @return ResponseInterface
      */
     protected function callAjaxMethod(
         ServerRequestInterface $request,

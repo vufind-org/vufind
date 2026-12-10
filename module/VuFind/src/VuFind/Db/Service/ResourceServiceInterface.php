@@ -51,15 +51,11 @@ interface ResourceServiceInterface extends DbServiceInterface
      * Lookup and return a resource.
      *
      * @param int $id Identifier value
-     *
-     * @return ?ResourceEntityInterface
      */
     public function getResourceById(int $id): ?ResourceEntityInterface;
 
     /**
      * Create a resource entity object.
-     *
-     * @return ResourceEntityInterface
      */
     public function createEntity(): ResourceEntityInterface;
 
@@ -82,8 +78,6 @@ interface ResourceServiceInterface extends DbServiceInterface
      *
      * @param string $id     Record ID
      * @param string $source Record source
-     *
-     * @return ?ResourceEntityInterface
      */
     public function getResourceByRecordId(
         string $id,
@@ -131,7 +125,6 @@ interface ResourceServiceInterface extends DbServiceInterface
      * @param string $id     Resource ID
      * @param string $source Resource source
      *
-     * @return bool
      * @throws Exception
      */
     public function deleteResourceByRecordId(string $id, string $source): bool;
@@ -141,8 +134,6 @@ interface ResourceServiceInterface extends DbServiceInterface
      *
      * @param string $old Old source value
      * @param string $new New source value
-     *
-     * @return int
      */
     public function renameSource(string $old, string $new): int;
 
@@ -150,8 +141,6 @@ interface ResourceServiceInterface extends DbServiceInterface
      * Delete a resource entity.
      *
      * @param ResourceEntityInterface|int $resourceOrId Resource entity or ID value.
-     *
-     * @return void
      */
     public function deleteResource(ResourceEntityInterface|int $resourceOrId): void;
 }

@@ -96,8 +96,6 @@ class HoldingsWorldCat2 extends AbstractBase
 
     /**
      * Get the identifiers from the active record driver.
-     *
-     * @return array
      */
     protected function getIdentifiers(): array
     {

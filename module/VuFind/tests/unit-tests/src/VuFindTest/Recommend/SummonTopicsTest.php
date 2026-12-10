@@ -44,8 +44,6 @@ class SummonTopicsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting topic results.
-     *
-     * @return void
      */
     public function testGetResults(): void
     {
@@ -65,8 +63,6 @@ class SummonTopicsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test init.
-     *
-     * @return void
      */
     public function testInit(): void
     {
@@ -89,8 +85,6 @@ class SummonTopicsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test to configure SummonResults.
-     *
-     * @return void
      */
     public function testconfigureSummonResults(): void
     {

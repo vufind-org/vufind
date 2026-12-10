@@ -74,8 +74,6 @@ class CollectionHierarchyTree extends HierarchyTree
     /**
      * Get the current active record. Returns record driver if there is an active
      * record or null otherwise.
-     *
-     * @return ?\VuFind\RecordDriver\AbstractBase
      */
     public function getActiveRecord(): ?\VuFind\RecordDriver\AbstractBase
     {

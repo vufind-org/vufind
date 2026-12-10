@@ -115,8 +115,6 @@ trait HierarchyAwareTrait
 
     /**
      * Return the collection search ID for this record.
-     *
-     * @return string
      */
     public function getCollectionSearchId(): string
     {

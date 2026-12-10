@@ -46,8 +46,6 @@ class DatabaseCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test the simplest possible success case.
-     *
-     * @return void
      */
     public function testSimpleSuccess(): void
     {
@@ -76,8 +74,6 @@ class DatabaseCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test SQL-only mode.
-     *
-     * @return void
      */
     public function testSqlOnly(): void
     {

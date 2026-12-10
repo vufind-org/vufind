@@ -52,8 +52,6 @@ abstract class AbstractBackendFactory implements FactoryInterface
      * Initialize the factory.
      *
      * @param ContainerInterface $sm Service manager
-     *
-     * @return void
      */
     public function setup(ContainerInterface $sm): void
     {
@@ -67,8 +65,6 @@ abstract class AbstractBackendFactory implements FactoryInterface
      * @param array   $options Other options
      * @param ?string $url     Request URL (needed for proper local address check when
      * the client is being proxified)
-     *
-     * @return Client
      */
     protected function createHttpClient(
         ?int $timeout = null,
@@ -87,8 +83,6 @@ abstract class AbstractBackendFactory implements FactoryInterface
      * Create cache for the connector if enabled in configuration.
      *
      * @param array $searchConfig Search configuration
-     *
-     * @return ?StorageInterface
      */
     protected function createConnectorCache(array $searchConfig): ?StorageInterface
     {

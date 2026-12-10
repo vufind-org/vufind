@@ -75,8 +75,6 @@ class Sorter implements SorterInterface
      *
      * @param string $string1 First string to compare
      * @param string $string2 Second string to compare
-     *
-     * @return int
      */
     public function compare(string $string1, string $string2): int
     {
@@ -89,8 +87,6 @@ class Sorter implements SorterInterface
      * Sort array by values.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     public function sort(array &$array): bool
     {
@@ -103,8 +99,6 @@ class Sorter implements SorterInterface
      * Sort array by values and maintain index association.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     public function asort(array &$array): bool
     {
@@ -117,8 +111,6 @@ class Sorter implements SorterInterface
      * Natural sort by values and maintain index association.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     public function natsort(array &$array): bool
     {
@@ -131,8 +123,6 @@ class Sorter implements SorterInterface
      * Function to actually do natural sorting.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     protected function collatorNatsort(array &$array): bool
     {

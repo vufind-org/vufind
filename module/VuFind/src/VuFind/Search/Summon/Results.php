@@ -83,8 +83,6 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
     protected function performSearch(): void
     {
@@ -280,8 +278,6 @@ class Results extends \VuFind\Search\Base\Results
      * Process spelling suggestions from the results object.
      *
      * @param array $spelling Suggestions from Summon
-     *
-     * @return void
      */
     protected function processSpelling(array $spelling): void
     {
@@ -320,8 +316,6 @@ class Results extends \VuFind\Search\Base\Results
 
     /**
      * Get best bets from Summon, if any.
-     *
-     * @return array
      */
     public function getBestBets(): array
     {
@@ -330,8 +324,6 @@ class Results extends \VuFind\Search\Base\Results
 
     /**
      * Get database recommendations from Summon, if any.
-     *
-     * @return array
      */
     public function getDatabaseRecommendations(): array
     {
@@ -340,8 +332,6 @@ class Results extends \VuFind\Search\Base\Results
 
     /**
      * Get topic recommendations from Summon, if any.
-     *
-     * @return array
      */
     public function getTopicRecommendations(): array
     {

@@ -52,8 +52,6 @@ class BackendTest extends TestCase
 
     /**
      * Setup method.
-     *
-     * @return void
      */
     protected function setUp(): void
     {

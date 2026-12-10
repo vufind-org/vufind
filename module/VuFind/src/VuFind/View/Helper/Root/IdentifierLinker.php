@@ -79,8 +79,6 @@ class IdentifierLinker
      *
      * @param RecordDriver $driver  The current record driver
      * @param string       $context Display context ('results', 'record' or 'holdings')
-     *
-     * @return string
      */
     public function __invoke(RecordDriver $driver, string $context): string
     {
@@ -91,8 +89,6 @@ class IdentifierLinker
      * Get all available identifiers.
      *
      * @param RecordDriver $driver The current record driver
-     *
-     * @return array
      */
     protected function getIdentifiers(RecordDriver $driver): array
     {
@@ -113,8 +109,6 @@ class IdentifierLinker
      * Render the identifier links template.
      *
      * @param RecordDriver $driver The current record driver
-     *
-     * @return string
      */
     protected function renderTemplate(RecordDriver $driver): string
     {
@@ -135,8 +129,6 @@ class IdentifierLinker
      * the specified context?
      *
      * @param string $context Display context ('results', 'record' or 'holdings')
-     *
-     * @return bool
      */
     protected function checkContext(string $context): bool
     {
@@ -161,8 +153,6 @@ class IdentifierLinker
      *
      * @param RecordDriver $driver  The current record driver
      * @param string       $context Display context ('results', 'record' or 'holdings')
-     *
-     * @return bool
      */
     protected function isActive(RecordDriver $driver, string $context): bool
     {

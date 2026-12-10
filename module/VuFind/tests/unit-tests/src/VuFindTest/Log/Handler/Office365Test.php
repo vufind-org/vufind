@@ -47,8 +47,6 @@ class Office365Test extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test handler functionality.
-     *
-     * @return void
      */
     public function testHandler(): void
     {

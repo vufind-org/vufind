@@ -121,8 +121,6 @@ class MultiIndexListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Setup.
-     *
-     * @return void
      */
     protected function setUp(): void
     {

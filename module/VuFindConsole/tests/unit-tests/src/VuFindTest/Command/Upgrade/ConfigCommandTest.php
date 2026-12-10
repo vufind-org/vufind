@@ -46,8 +46,6 @@ class ConfigCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test a success case.
-     *
-     * @return void
      */
     public function testSuccess(): void
     {
@@ -68,8 +66,6 @@ class ConfigCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an exception scenario.
-     *
-     * @return void
      */
     public function testUpgradeThrowsException(): void
     {

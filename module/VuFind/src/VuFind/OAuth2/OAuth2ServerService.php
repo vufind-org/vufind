@@ -136,8 +136,6 @@ class OAuth2ServerService
      * Get authorization server for the specified client.
      *
      * @param ?string $clientId Client ID, or null for generic server without client-specific configuration
-     *
-     * @return AuthorizationServer
      */
     public function getAuthorizationServer(?string $clientId): AuthorizationServer
     {
@@ -148,8 +146,6 @@ class OAuth2ServerService
      * Get OAuth2 user entity from database user entity.
      *
      * @param UserEntityInterface $user Database user entity
-     *
-     * @return OAuth2UserEntityInterface
      */
     public function getOAuth2UserEntity(UserEntityInterface $user): OAuth2UserEntityInterface
     {
@@ -164,8 +160,6 @@ class OAuth2ServerService
 
     /**
      * Check if the OAuth2 server configuration is valid.
-     *
-     * @return bool
      */
     public function configValid(): bool
     {
@@ -182,8 +176,6 @@ class OAuth2ServerService
      * Get client configuration.
      *
      * @param string $clientId Client ID
-     *
-     * @return array
      */
     public function getClientConfig(string $clientId): array
     {
@@ -192,8 +184,6 @@ class OAuth2ServerService
 
     /**
      * Get the configured user identifier field.
-     *
-     * @return string
      */
     public function getUserIdentifierField(): string
     {
@@ -202,8 +192,6 @@ class OAuth2ServerService
 
     /**
      * Get JWKS as an array.
-     *
-     * @return array
      */
     public function getJwks(): array
     {
@@ -249,8 +237,6 @@ class OAuth2ServerService
      * @param ServerRequestInterface $request User info request
      *
      * @throws OAuthServerException
-     *
-     * @return array
      */
     public function getUserInfo(ServerRequestInterface $request): array
     {
@@ -275,7 +261,6 @@ class OAuth2ServerService
      *
      * @param ServerRequestInterface $request Request
      *
-     * @return array
      *
      * @see https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfigurationRequest
      */

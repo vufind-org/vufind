@@ -162,8 +162,6 @@ class ImportLokaliseCommand extends AbstractCommand
      * processing by the language file normalizer.
      *
      * @param string $line Line to format
-     *
-     * @return string
      */
     protected function formatLokaliseLine(string $line): string
     {
@@ -176,8 +174,6 @@ class ImportLokaliseCommand extends AbstractCommand
      *
      * @param string $file Filename
      * @param string $text Text to write
-     *
-     * @return void
      */
     protected function writeToDisk(string $file, string $text): void
     {
@@ -192,8 +188,6 @@ class ImportLokaliseCommand extends AbstractCommand
      * @param array           $sourceStrings Strings extracted from source file
      * @param array           $targetStrings Strings extracted from target file
      * @param OutputInterface $output        Output object
-     *
-     * @return void
      */
     protected function validateStrings(
         string $sourceFile,
@@ -222,8 +216,6 @@ class ImportLokaliseCommand extends AbstractCommand
      * @param string          $sourceFile New file from Lokalise
      * @param string          $targetFile Existing file in VuFind
      * @param OutputInterface $output     Output object
-     *
-     * @return void
      */
     protected function importStrings(string $sourceFile, string $targetFile, OutputInterface $output): void
     {

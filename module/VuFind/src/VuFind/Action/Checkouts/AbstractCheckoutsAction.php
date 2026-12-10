@@ -85,8 +85,6 @@ abstract class AbstractCheckoutsAction extends AbstractTemplateRenderingAction
 
     /**
      * Return a session container for validating selected row ids.
-     *
-     * @return SessionContainer
      */
     protected function getRowIdContainer(): SessionContainer
     {
@@ -99,8 +97,6 @@ abstract class AbstractCheckoutsAction extends AbstractTemplateRenderingAction
     /**
      * Reset the array of valid IDs in the session (used for form submission
      * validation).
-     *
-     * @return void
      */
     protected function resetValidRowIds(): void
     {
@@ -111,8 +107,6 @@ abstract class AbstractCheckoutsAction extends AbstractTemplateRenderingAction
      * Add an ID to the validation array.
      *
      * @param string $id ID to remember
-     *
-     * @return void
      */
     protected function rememberValidRowId(string $id): void
     {
@@ -124,8 +118,6 @@ abstract class AbstractCheckoutsAction extends AbstractTemplateRenderingAction
      * IDs are remembered, otherwise returns false.
      *
      * @param array $ids IDs to validate
-     *
-     * @return bool
      */
     public function validateRowIds(array $ids): bool
     {

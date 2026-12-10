@@ -80,8 +80,6 @@ class AccessTokenRepository extends AbstractTokenRepository implements AccessTok
      * @param ClientEntityInterface  $clientEntity   Client entity
      * @param ScopeEntityInterface[] $scopes         Scopes
      * @param mixed                  $userIdentifier User identifier
-     *
-     * @return AccessTokenEntityInterface
      */
     public function getNewToken(
         ClientEntityInterface $clientEntity,
@@ -102,7 +100,6 @@ class AccessTokenRepository extends AbstractTokenRepository implements AccessTok
      *
      * @param AccessTokenEntityInterface $entity Access token entity
      *
-     * @return void
      *
      * @throws InvalidArgumentException
      */
@@ -115,8 +112,6 @@ class AccessTokenRepository extends AbstractTokenRepository implements AccessTok
      * Revoke an access token.
      *
      * @param string $tokenId Token ID
-     *
-     * @return void
      */
     public function revokeAccessToken($tokenId): void
     {

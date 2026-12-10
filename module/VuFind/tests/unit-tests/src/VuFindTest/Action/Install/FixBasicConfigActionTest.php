@@ -48,8 +48,6 @@ class FixBasicConfigActionTest extends AbstractInstallActionTestCase
 {
     /**
      * Test that a successful config fix writes the site and Solr URLs and redirects to the install home page.
-     *
-     * @return void
      */
     public function testWritesConfigAndRedirectsHomeOnSuccess(): void
     {
@@ -87,8 +85,6 @@ class FixBasicConfigActionTest extends AbstractInstallActionTestCase
 
     /**
      * Test that a failure to copy the base configuration renders the troubleshooting template with the error message.
-     *
-     * @return void
      */
     public function testRendersErrorWhenBasicConfigCannotBeInstalled(): void
     {

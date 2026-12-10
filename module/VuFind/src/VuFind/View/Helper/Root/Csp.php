@@ -67,8 +67,6 @@ class Csp
 
     /**
      * Disable Content Security Policy by removing the headers.
-     *
-     * @return void
      */
     public function disablePolicy(): void
     {
@@ -97,8 +95,6 @@ class Csp
      * Return the current nonce.
      *
      * Result is a base64 encoded string that does not need escaping.
-     *
-     * @return string
      */
     public function getNonce(): string
     {
@@ -107,8 +103,6 @@ class Csp
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

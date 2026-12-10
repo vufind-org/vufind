@@ -61,8 +61,6 @@ interface HandlerInterface
      *
      * @param ConfigLocationInterface $configLocation     Config location
      * @param bool                    $handleParentConfig If parent configuration should be handled
-     *
-     * @return array
      */
     public function parseConfig(ConfigLocationInterface $configLocation, bool $handleParentConfig = true): array;
 
@@ -71,8 +69,6 @@ interface HandlerInterface
      *
      * @param string $includeSetting Settings of the include statement
      * @param string $basePath       Base path used for relative includes
-     *
-     * @return mixed
      */
     public function handleInclude(string $includeSetting, string $basePath): mixed;
 
@@ -83,8 +79,6 @@ interface HandlerInterface
      * @param array|string             $config              Config to write
      * @param ?ConfigLocationInterface $baseLocation        Location of a base configuration that can provide additional
      * structure (e.g. comments)
-     *
-     * @return void
      */
     public function writeConfig(
         ConfigLocationInterface $destinationLocation,

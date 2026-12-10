@@ -72,8 +72,6 @@ class ExternalVuFind implements
      * Set the API base URL.
      *
      * @param string $baseUrl The base url
-     *
-     * @return void
      */
     public function setBaseUrl(string $baseUrl): void
     {

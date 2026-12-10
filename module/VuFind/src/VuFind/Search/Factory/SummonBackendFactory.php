@@ -110,8 +110,6 @@ class SummonBackendFactory extends AbstractBackendFactory
      * Create the Summon backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
@@ -123,8 +121,6 @@ class SummonBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Summon connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
@@ -149,8 +145,6 @@ class SummonBackendFactory extends AbstractBackendFactory
 
     /**
      * Is the current user of the Summon connector authenticated?
-     *
-     * @return bool
      */
     protected function isAuthed(): bool
     {
@@ -160,8 +154,6 @@ class SummonBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Summon query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -175,8 +167,6 @@ class SummonBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {

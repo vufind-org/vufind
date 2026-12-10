@@ -166,8 +166,6 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
 
     /**
      * Get backend identifier.
-     *
-     * @return string
      */
     public function getBackendId(): string
     {
@@ -181,8 +179,6 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
      * Set backend identifier.
      *
      * @param string $id Backend identifier
-     *
-     * @return static
      */
     public function setBackendId(string $id): static
     {
@@ -194,8 +190,6 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
      * Set custom configuration.
      *
      * @param array $config Configuration
-     *
-     * @return static
      */
     public function setCustomConfig(array $config): static
     {
@@ -219,8 +213,6 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
 
     /**
      * Get search class identifier.
-     *
-     * @return string
      */
     public function getSearchClassId(): string
     {
@@ -232,8 +224,6 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
      * Set search class identifier.
      *
      * @param string $id Search class identifier
-     *
-     * @return static
      */
     public function setSearchClassId(string $id): static
     {
@@ -243,8 +233,6 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
 
     /**
      * Initialize the action.
-     *
-     * @return void
      */
     protected function init(): void
     {
@@ -260,8 +248,6 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
      *
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
-     *
-     * @return ?ResponseInterface
      */
     protected function validateActionConfig(
         ServerRequestInterface $request,
@@ -281,8 +267,6 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
      * Get field list based on the request.
      *
      * @param array $request Request params
-     *
-     * @return array
      */
     protected function getFieldList(array $request): array
     {
@@ -299,8 +283,6 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
 
     /**
      * Get default record field names.
-     *
-     * @return array
      */
     protected function getDefaultRecordFieldNames(): array
     {
@@ -314,8 +296,6 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
 
     /**
      * Get optional record field names.
-     *
-     * @return array
      */
     protected function getOptionalRecordFieldNames(): array
     {
@@ -329,8 +309,6 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
 
     /**
      * Get record field configuration.
-     *
-     * @return array
      */
     protected function getRecordFieldConfig(): array
     {
@@ -339,8 +317,6 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
 
     /**
      * Get default record configuration file name.
-     *
-     * @return string
      */
     protected function getRecordFieldConfigFile(): string
     {

@@ -61,8 +61,6 @@ abstract class AbstractIdFetcher
 
     /**
      * Get the initial offset to seed the search process.
-     *
-     * @return string
      */
     abstract public function getInitialOffset(): string;
 
@@ -70,8 +68,6 @@ abstract class AbstractIdFetcher
      * Set up the backend.
      *
      * @param string $backend Search backend ID
-     *
-     * @return void
      */
     abstract public function setupBackend(string $backend): void;
 
@@ -86,8 +82,6 @@ abstract class AbstractIdFetcher
      * @param string $currentOffset String representing progress through set
      * @param int    $countPerPage  Page size
      * @param array  $filters       Filters to apply to the search
-     *
-     * @return array
      */
     abstract public function getIdsFromBackend(
         string $backend,

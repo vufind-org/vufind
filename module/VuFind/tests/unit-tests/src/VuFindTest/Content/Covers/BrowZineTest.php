@@ -46,8 +46,6 @@ class BrowZineTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testCoverLoading.
-     *
-     * @return \Iterator
      */
     public static function coverProvider(): \Iterator
     {
@@ -66,8 +64,6 @@ class BrowZineTest extends \PHPUnit\Framework\TestCase
      * @param array       $ids      Array of IDs to look up
      * @param ?string     $fixture  Fixture to return from backend (null to assume backend will not be called)
      * @param string|bool $expected Expected cover URL
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('coverProvider')]
     public function testCoverLoading(array $ids, ?string $fixture, string|bool $expected): void

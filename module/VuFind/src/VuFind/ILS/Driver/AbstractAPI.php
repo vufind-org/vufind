@@ -103,8 +103,6 @@ abstract class AbstractAPI extends AbstractBase implements
      * @param true|int[]|string $allowedFailureCodes HTTP failure codes that should
      * NOT cause an ILSException to be thrown. May be an array of integers, a regular
      * expression, or boolean true to allow all codes.
-     *
-     * @return bool
      */
     protected function failureCodeIsAllowed(int $code, $allowedFailureCodes): bool
     {
@@ -122,8 +120,6 @@ abstract class AbstractAPI extends AbstractBase implements
      *
      * @param Response $response      HTTP response
      * @param int      $attemptNumber Counter to keep track of attempts (starts at 1 for the first attempt)
-     *
-     * @return bool
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function shouldRetryAfterUnexpectedStatusCode(Response $response, int $attemptNumber): bool

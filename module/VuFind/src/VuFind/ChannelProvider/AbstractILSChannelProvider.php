@@ -117,8 +117,6 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      * @param string       $context      Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
      */
     #[\Override]
     public function getFromRecord(
@@ -135,8 +133,6 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
      * @param Results $results      Search results
      * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded) -- not used in this provider
-     *
-     * @return array
      */
     #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array

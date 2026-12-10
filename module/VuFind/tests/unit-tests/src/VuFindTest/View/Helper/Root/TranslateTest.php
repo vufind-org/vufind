@@ -48,8 +48,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translation without a loaded translator.
-     *
-     * @return void
      */
     public function testTranslateWithoutTranslator(): void
     {
@@ -67,8 +65,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test invalid translation array.
-     *
-     * @return void
      */
     public function testTranslateWithEmptyArray(): void
     {
@@ -81,8 +77,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test invalid translation array.
-     *
-     * @return void
      */
     public function testTranslateWithOverfilledArray(): void
     {
@@ -95,8 +89,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translation with a loaded translator.
-     *
-     * @return void
      */
     public function testTranslateWithTranslator(): void
     {
@@ -152,8 +144,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test TranslatableString default values.
-     *
-     * @return void
      */
     public function testTranslateTranslatableStringDefaultValues(): void
     {
@@ -171,8 +161,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translation with domain fallback.
-     *
-     * @return void
      */
     public function testTranslationWithDomainFallback(): void
     {
@@ -214,8 +202,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translation of a key with illegal characters.
-     *
-     * @return void
      */
     public function testTranslationWithIllegalKeyCharacters(): void
     {
@@ -230,8 +216,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     /**
      * Test default fallback after translation of a key with illegal characters when
      * no matching translations are found.
-     *
-     * @return void
      */
     public function testTranslationDefaultsWithIllegalKeyCharacters(): void
     {
@@ -245,8 +229,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translation of a TranslatableString object with a loaded translator.
-     *
-     * @return void
      */
     public function testTranslateTranslatableStringWithTranslator(): void
     {
@@ -318,8 +300,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     /**
      * Test translation of a TranslatableString object using text domains with a
      * loaded translator.
-     *
-     * @return void
      */
     public function testTranslateTranslatableStringAndTextDomainsWithTranslator(): void
     {
@@ -385,8 +365,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translation with a loaded translator and a text domain.
-     *
-     * @return void
      */
     public function testTranslateTextDomainWithTranslator(): void
     {
@@ -418,8 +396,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test nested translation with potential text domain conflict.
-     *
-     * @return void
      */
     public function testTranslateNestedTextDomainWithConflict(): void
     {
@@ -440,8 +416,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test locale retrieval without a loaded translator.
-     *
-     * @return void
      */
     public function testLocaleWithoutTranslator(): void
     {
@@ -451,8 +425,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test locale retrieval without a loaded translator.
-     *
-     * @return void
      */
     public function testLocaleWithTranslator(): void
     {
@@ -463,8 +435,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translator retrieval.
-     *
-     * @return void
      */
     public function testGetTranslator(): void
     {
@@ -476,8 +446,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test ICU translation with a translator object.
-     *
-     * @return void
      */
     public function testIcuMessageTranslation(): void
     {

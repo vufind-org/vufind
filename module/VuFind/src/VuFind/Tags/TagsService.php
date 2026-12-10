@@ -84,8 +84,6 @@ class TagsService
      * Parse a user-submitted tag string into an array of separate tags.
      *
      * @param string $tags User-provided tags
-     *
-     * @return array
      */
     public function parse(string $tags): array
     {
@@ -105,8 +103,6 @@ class TagsService
      * @param UserEntityInterface $user   The user adding the tag(s)
      * @param string|string[]     $tags   The user-provided tag(s), either as a string (to parse) or an
      * array (already parsed)
-     *
-     * @return void
      */
     public function linkTagsToRecord(RecordDriver $driver, UserEntityInterface $user, string|array $tags): void
     {
@@ -121,8 +117,6 @@ class TagsService
      * Get a tag entity if it exists; create it otherwise.
      *
      * @param string $tag Text of tag to fetch/create
-     *
-     * @return TagsEntityInterface
      */
     public function getOrCreateTagByText(string $tag): TagsEntityInterface
     {
@@ -142,8 +136,6 @@ class TagsService
      * @param ResourceEntityInterface|int      $resourceOrId Resource entity or ID to link
      * @param UserEntityInterface|int          $userOrId     Owner of tag link
      * @param null|UserListEntityInterface|int $listOrId     Optional list (omit to tag at resource level)
-     *
-     * @return void
      */
     public function linkTagToResource(
         string $tagText,
@@ -202,8 +194,6 @@ class TagsService
      * @param RecordDriver        $driver Driver representing record being tagged
      * @param UserEntityInterface $user   The user deleting the tag(s)
      * @param string[]            $tags   The user-provided tag(s)
-     *
-     * @return void
      */
     public function unlinkTagsFromRecord(RecordDriver $driver, UserEntityInterface $user, array $tags): void
     {
@@ -237,8 +227,6 @@ class TagsService
 
     /**
      * Repair duplicate tags in the database (if any). Returns the number of tags merged.
-     *
-     * @return int
      */
     public function fixDuplicateTags(): int
     {
@@ -251,8 +239,6 @@ class TagsService
 
     /**
      * Are tags case-sensitive?
-     *
-     * @return bool
      */
     public function hasCaseSensitiveTags(): bool
     {
@@ -263,8 +249,6 @@ class TagsService
      * Get statistics on use of tags.
      *
      * @param bool $extended Include extended (unique/anonymous) stats.
-     *
-     * @return array
      */
     public function getStatistics(bool $extended = false): array
     {
@@ -277,8 +261,6 @@ class TagsService
      * @param string $text  Tag to look up.
      * @param string $sort  Sort type
      * @param int    $limit Maximum results to retrieve
-     *
-     * @return array
      */
     public function getNonListTagsFuzzilyMatchingString(
         string $text,
@@ -306,8 +288,6 @@ class TagsService
      * Get the first available matching tag by text; return null if no match is found.
      *
      * @param string $text Tag text to match
-     *
-     * @return ?TagsEntityInterface
      */
     public function getTagByText(string $text): ?TagsEntityInterface
     {
@@ -323,8 +303,6 @@ class TagsService
      * @param int     $offset Offset for results
      * @param ?int    $limit  Limit for results (null for none)
      * @param bool    $fuzzy  Are we doing an exact (false) or fuzzy (true) search?
-     *
-     * @return array
      */
     public function getResourcesMatchingTagQuery(
         string $q,
@@ -343,8 +321,6 @@ class TagsService
      *
      * @param string $sort  Sort/search parameter
      * @param int    $limit Maximum number of tags (default = 100, < 1 = no limit)
-     *
-     * @return array
      */
     public function getTagBrowseList(string $sort, int $limit): array
     {
@@ -361,8 +337,6 @@ class TagsService
      * @param UserEntityInterface|int|null     $userOrId  ID of user to load tags from (null for all users)
      * @param string                           $sort      Sort type ('count' or 'tag')
      * @param UserEntityInterface|int|null     $ownerOrId ID of user to check for ownership
-     *
-     * @return array
      */
     public function getRecordTags(
         string $id,
@@ -424,8 +398,6 @@ class TagsService
      * @param string                       $sort      Sort type ('count' or 'tag')
      * @param UserEntityInterface|int|null $ownerOrId ID of user to check for ownership
      * (this will not filter the result list, but rows owned by this user will have an is_me column set to 1)
-     *
-     * @return array
      */
     public function getRecordTagsNotInFavorites(
         string $id,
@@ -449,8 +421,6 @@ class TagsService
     /**
      * Get a list of duplicate tags (this should never happen, but past bugs and the introduction of case-insensitive
      * tags have introduced problems).
-     *
-     * @return array
      */
     public function getDuplicateTags(): array
     {
@@ -467,8 +437,6 @@ class TagsService
      * filter).
      * @param ?string                          $source   Filter for tags tied to a specific record source (null
      * for no filter).
-     *
-     * @return array
      */
     public function getUserTagsFromFavorites(
         UserEntityInterface|int $userOrId,
@@ -521,8 +489,6 @@ class TagsService
      * @param ?string $order      The order in which to return the data
      * @param ?int    $page       The page number to select
      * @param int     $limit      The number of items to fetch
-     *
-     * @return Paginator
      */
     public function getResourceTagsPaginator(
         ?int $userId = null,
@@ -559,8 +525,6 @@ class TagsService
 
     /**
      * Delete orphaned tags (those not present in resource_tags) from the tags table.
-     *
-     * @return void
      */
     public function deleteOrphanedTags(): void
     {

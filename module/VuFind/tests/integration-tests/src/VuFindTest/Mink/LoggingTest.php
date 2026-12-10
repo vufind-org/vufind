@@ -59,8 +59,6 @@ final class LoggingTest extends MinkTestCase
 
     /**
      * Data provider for email logging test scenarios.
-     *
-     * @return array
      */
     public static function emailLoggingScenarioProvider(): array
     {
@@ -240,7 +238,6 @@ final class LoggingTest extends MinkTestCase
      * @param string[] $unexpectedPatterns Array of unexpected regular expressions
      * @param string   $description        Description of current test scenario
      *
-     * @return void
      * @throws ExpectationFailedException
      * @throws GeneratorNotSupportedException
      */
@@ -315,8 +312,6 @@ final class LoggingTest extends MinkTestCase
      * @param array  $unexpectedPatterns Patterns that should NOT be found in log
      * @param int    $minEmails          Minimum number of emails expected
      * @param string $description        Test scenario description
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('emailLoggingScenarioProvider')]
     public function testEmailLogging(
@@ -402,8 +397,6 @@ final class LoggingTest extends MinkTestCase
 
     /**
      * Data provider for file logging test scenarios.
-     *
-     * @return array
      */
     public static function fileLoggingScenarioProvider(): array
     {
@@ -433,8 +426,6 @@ final class LoggingTest extends MinkTestCase
      * @param array  $expectedPatterns   Patterns that should be found in log
      * @param array  $unexpectedPatterns Patterns that should NOT be found in log
      * @param string $description        Test scenario description
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('fileLoggingScenarioProvider')]
     public function testFileLogging(
@@ -472,8 +463,6 @@ final class LoggingTest extends MinkTestCase
 
     /**
      * Test that no emails are sent when logging is disabled.
-     *
-     * @return void
      */
     public function testNoEmailLoggingWhenDisabled(): void
     {
@@ -518,8 +507,6 @@ final class LoggingTest extends MinkTestCase
 
     /**
      * Data provider for database logging test scenarios.
-     *
-     * @return array
      */
     public static function databaseLoggingScenarioProvider(): array
     {
@@ -546,8 +533,6 @@ final class LoggingTest extends MinkTestCase
      * @param array  $expectedPatterns   Patterns that should be found in log
      * @param array  $unexpectedPatterns Patterns that should NOT be found in log
      * @param string $description        Test scenario description
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('DatabaseLoggingScenarioProvider')]
     public function testDatabaseLogging(

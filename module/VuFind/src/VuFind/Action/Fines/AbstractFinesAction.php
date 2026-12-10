@@ -94,8 +94,6 @@ abstract class AbstractFinesAction extends AbstractTemplateRenderingAction imple
      * Get fines.
      *
      * @param array $patron Patron
-     *
-     * @return array
      */
     protected function getFines(array $patron): array
     {
@@ -115,8 +113,6 @@ abstract class AbstractFinesAction extends AbstractTemplateRenderingAction imple
      * Get account status information if enabled.
      *
      * @param array $fines Fines
-     *
-     * @return ?array
      */
     protected function getAccountStatus(array $fines): ?array
     {
@@ -131,8 +127,6 @@ abstract class AbstractFinesAction extends AbstractTemplateRenderingAction imple
      *
      * @param array $patron         Patron
      * @param array $templateParams Parameters to include
-     *
-     * @return array
      */
     protected function getTemplateParams(array $patron, array $templateParams = []): array
     {

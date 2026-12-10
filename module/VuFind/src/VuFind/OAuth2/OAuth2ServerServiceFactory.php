@@ -158,8 +158,6 @@ class OAuth2ServerServiceFactory implements FactoryInterface
 
     /**
      * Return a factory function for creating the authorization server.
-     *
-     * @return callable
      */
     protected function getAuthorizationServerFactory(): callable
     {
@@ -185,8 +183,6 @@ class OAuth2ServerServiceFactory implements FactoryInterface
 
     /**
      * Return a ResourceServer.
-     *
-     * @return callable
      */
     protected function getResourceServerFactory(): callable
     {
@@ -203,8 +199,6 @@ class OAuth2ServerServiceFactory implements FactoryInterface
      *
      * @param AuthorizationServer $server       Authorization server
      * @param ?array              $clientConfig Client configuration
-     *
-     * @return void
      */
     protected function addGrantTypes(
         AuthorizationServer $server,
@@ -231,8 +225,6 @@ class OAuth2ServerServiceFactory implements FactoryInterface
      * Create an auth code grant.
      *
      * @param ?array $clientConfig Client configuration
-     *
-     * @return AuthCodeGrant
      */
     protected function createAuthCodeGrant(?array $clientConfig): AuthCodeGrant
     {
@@ -255,8 +247,6 @@ class OAuth2ServerServiceFactory implements FactoryInterface
 
     /**
      * Create a refresh token grant.
-     *
-     * @return RefreshTokenGrant
      */
     protected function createRefreshTokenGrant(): RefreshTokenGrant
     {
@@ -272,8 +262,6 @@ class OAuth2ServerServiceFactory implements FactoryInterface
 
     /**
      * Return an OAuth2 response type.
-     *
-     * @return ResponseTypeInterface
      */
     protected function getResponseType(): ResponseTypeInterface
     {
@@ -285,8 +273,6 @@ class OAuth2ServerServiceFactory implements FactoryInterface
 
     /**
      * Get the claim extractor.
-     *
-     * @return ClaimExtractor
      */
     protected function getClaimExtractor(): ClaimExtractor
     {
@@ -309,7 +295,6 @@ class OAuth2ServerServiceFactory implements FactoryInterface
      *
      * @param string $setting Setting name
      *
-     * @return string
      *
      * @throws \Exception if the setting doesn't exist or is empty.
      */
@@ -352,7 +337,6 @@ class OAuth2ServerServiceFactory implements FactoryInterface
      *
      * @param string $key Key path to return
      *
-     * @return CryptKey
      *
      * @throws \Exception if the setting doesn't exist or is empty.
      */

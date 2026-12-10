@@ -53,8 +53,6 @@ class Params extends \VuFind\Search\Solr\Params
 
     /**
      * Initialize facet settings for the advanced search screen.
-     *
-     * @return void
      */
     public function initAdvancedFacets(): void
     {
@@ -63,8 +61,6 @@ class Params extends \VuFind\Search\Solr\Params
 
     /**
      * Initialize facet settings for the home page.
-     *
-     * @return void
      */
     public function initHomePageFacets(): void
     {

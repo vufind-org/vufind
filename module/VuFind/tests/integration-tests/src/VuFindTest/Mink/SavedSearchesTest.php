@@ -50,8 +50,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -62,8 +60,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
      * Click on the "Save Search" link in a search result set (or fail trying).
      *
      * @param Element $page Current page
-     *
-     * @return void
      */
     protected function clickSaveLink(Element $page): void
     {
@@ -83,8 +79,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test saving and clearing a search.
-     *
-     * @return void
      */
     public function testSaveSearch(): void
     {
@@ -108,8 +102,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string[] $expected Array of search strings
      * @param Element  $page     Page object to check
-     *
-     * @return void
      */
     protected function assertSavedSearchList(array $expected, Element $page): void
     {
@@ -134,8 +126,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that saving a search while logging in does not create a duplicate.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testSaveSearch')]
     public function testSavedSearchDeduplication(): void
@@ -160,8 +150,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test search history.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testSaveSearch')]
     public function testSearchHistory(): void
@@ -220,8 +208,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that user A cannot delete user B's favorites.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testSaveSearch')]
     public function testSavedSearchSecurity(): void
@@ -276,8 +262,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Turn on notifications and reload the page.
-     *
-     * @return Element
      */
     protected function activateNotifications(): Element
     {
@@ -295,8 +279,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that notification settings work correctly.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testSaveSearch')]
     public function testNotificationSettings(): void
@@ -474,8 +456,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

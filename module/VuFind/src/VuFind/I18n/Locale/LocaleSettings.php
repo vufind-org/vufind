@@ -121,8 +121,6 @@ class LocaleSettings
 
     /**
      * Should we use auto-detect language based on browser settings?
-     *
-     * @return bool
      */
     public function browserLanguageDetectionEnabled(): bool
     {
@@ -133,8 +131,6 @@ class LocaleSettings
      * Identify whether a particular locale uses right-to-left layout.
      *
      * @param string $locale Locale to check
-     *
-     * @return bool
      */
     public function isRightToLeftLocale(string $locale): bool
     {
@@ -143,8 +139,6 @@ class LocaleSettings
 
     /**
      * Get the current active locale.
-     *
-     * @return string
      */
     public function getUserLocale(): string
     {
@@ -157,8 +151,6 @@ class LocaleSettings
 
     /**
      * Get default locale.
-     *
-     * @return string
      */
     public function getDefaultLocale(): string
     {
@@ -167,8 +159,6 @@ class LocaleSettings
 
     /**
      * Get an associative (code => description) array of enabled locales.
-     *
-     * @return array
      */
     public function getEnabledLocales(): array
     {
@@ -201,7 +191,6 @@ class LocaleSettings
      *
      * @param array $config Configuration
      *
-     * @return string
      * @throws \Exception
      */
     protected function parseDefaultLocale(array $config): string
@@ -277,8 +266,6 @@ class LocaleSettings
      * Detect locale from query string, cookies or the Accept-Language header.
      *
      * @param ?ServerRequestInterface $request Request, if available
-     *
-     * @return string
      */
     public function detectLocale(?ServerRequestInterface $request): string
     {
@@ -309,8 +296,6 @@ class LocaleSettings
      * Get locale from query string.
      *
      * @param ServerRequestInterface $request Request
-     *
-     * @return ?string
      */
     protected function getLocaleFromQueryString(ServerRequestInterface $request): ?string
     {
@@ -327,8 +312,6 @@ class LocaleSettings
      * Get locale from cookies.
      *
      * @param ServerRequestInterface $request Request
-     *
-     * @return ?string
      */
     protected function getLocaleFromCookie(ServerRequestInterface $request): ?string
     {
@@ -345,8 +328,6 @@ class LocaleSettings
      * Get locale from the Accept-Language header.
      *
      * @param ServerRequestInterface $request Request
-     *
-     * @return ?string
      */
     protected function getLocaleFromAcceptLanguageHeader(ServerRequestInterface $request): ?string
     {
@@ -374,8 +355,6 @@ class LocaleSettings
      * Parse and sort the Accept-Language header.
      *
      * @param string $header Header
-     *
-     * @return array
      */
     protected function parseAcceptLanguageHeader(string $header): array
     {

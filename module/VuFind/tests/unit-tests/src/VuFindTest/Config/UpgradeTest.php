@@ -65,8 +65,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
      * @param Upgrade         $upgrader Upgrade object
      * @param string|string[] $expected Warning or warnings expected
      * @param string          $message  Custom error message (empty by default)
-     *
-     * @return void
      */
     protected function assertContainsWarnings(Upgrade $upgrader, string|array $expected, string $message = ''): void
     {
@@ -80,8 +78,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
      * Get an upgrade object for the specified source version:
      *
      * @param string $fixture Fixture
-     *
-     * @return Upgrade
      */
     protected function getUpgrader(string $fixture): Upgrade
     {
@@ -99,8 +95,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
      * Run config upgrader with fixture.
      *
      * @param string $fixture Fixture
-     *
-     * @return Upgrade
      */
     protected function runAndGetConfigUpgrader(string $fixture): Upgrade
     {
@@ -112,8 +106,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testDatabaseUpgrade().
-     *
-     * @return \Iterator
      */
     public static function databaseUpgradeProvider(): \Iterator
     {
@@ -172,8 +164,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $fixture  Fixture file
      * @param array  $expected Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('databaseUpgradeProvider')]
     public function testDatabaseUpgrade(string $fixture, array $expected): void
@@ -185,8 +175,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generator upgrade.
-     *
-     * @return void
      */
     public function testDefaultGenerator(): void
     {
@@ -209,8 +197,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test searches cache setting migration.
-     *
-     * @return void
      */
     public function testSearchCacheUpgrade(): void
     {
@@ -227,8 +213,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test spellchecker changes.
-     *
-     * @return void
      */
     public function testSpelling(): void
     {
@@ -242,8 +226,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test new items ILS method removal.
-     *
-     * @return void
      */
     public function testIlsNewItems(): void
     {
@@ -261,8 +243,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testSyndetics.
-     *
-     * @return \Iterator
      */
     public static function syndeticsProvider(): \Iterator
     {
@@ -274,8 +254,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
      * Test Syndetics upgrade.
      *
      * @param string $fixtureDir Fixture directory
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('syndeticsProvider')]
     public function testSyndetics(string $fixtureDir): void
@@ -291,8 +269,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test Google preview setting upgrade.
-     *
-     * @return void
      */
     public function testGooglePreviewUpgrade(): void
     {
@@ -306,8 +282,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test permission upgrade.
-     *
-     * @return void
      */
     public function testPermissionUpgrade(): void
     {
@@ -442,8 +416,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $fixture         Fixture to load
      * @param string $expectedWarning Expected warning
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('simpleWarningsProvider')]
     public function testSimpleWarnings(string $fixture, string $expectedWarning): void
@@ -454,8 +426,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test [Piwik] / [Matomo] section conflict handling.
-     *
-     * @return void
      */
     public function testPiwikAndMatomoConflict(): void
     {
@@ -474,8 +444,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test [Piwik] getting upgraded to [Matomo].
-     *
-     * @return void
      */
     public function testPiwikUpgrade(): void
     {
@@ -489,8 +457,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test Google-related warnings.
-     *
-     * @return void
      */
     public function testGoogleWarnings(): void
     {
@@ -511,8 +477,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testEbscoUpgrades.
-     *
-     * @return \Iterator
      */
     public static function ebscoUpgradeProvider(): \Iterator
     {
@@ -531,8 +495,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $backend    Name of the backend
      * @param string $configName Configuration name, EDS or EPF
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('ebscoUpgradeProvider')]
     public function testEbscoUpgrade(string $backend, string $configName): void
@@ -556,8 +518,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test EDS record data formatter upgrade with legacy default configs in EDS.ini.
-     *
-     * @return void
      */
     public function testEDSRecordDataFormatterUpgradeSimple(): void
     {
@@ -572,8 +532,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test EDS record data formatter upgrade with changes to legacy configs in EDS.ini.
-     *
-     * @return void
      */
     public function testEDSRecordDataFormatterUpgradeAdvanced(): void
     {
@@ -616,8 +574,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
      * @param string $section                   Section to check
      * @param string $lineIdentifierKey         Expected identifier key
      * @param string $lineIdentifierValue       Expected identifier value
-     *
-     * @return void
      */
     protected function checkFilterConfig(
         array $recordDataFormatterConfig,
@@ -642,8 +598,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test Primo upgrade.
-     *
-     * @return void
      */
     public function testPrimoUpgrade(): void
     {
@@ -658,8 +612,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test bad theme warning.
-     *
-     * @return void
      */
     public function testBadThemeWarning(): void
     {
@@ -680,8 +632,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test deprecated Amazon/Booksite cover content warnings.
-     *
-     * @return void
      */
     public function testObsoleteCoverWarning(): void
     {
@@ -712,8 +662,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
      * Test that deprecated image CAPTCHA settings trigger a warning.
      *
      * @param string $fixture Fixture to load for test
-     *
-     * @return void
      */
     #[DataProvider('obsoleteCaptchaSettingProvider')]
     public function testObsoleteCaptchaSettingWarning(string $fixture): void
@@ -729,8 +677,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test deprecated Amazon/Booksite review content warnings.
-     *
-     * @return void
      */
     public function testObsoleteReviewWarnings(): void
     {
@@ -747,8 +693,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test ReCaptcha setting migration.
-     *
-     * @return void
      */
     public function testReCaptcha(): void
     {
@@ -763,8 +707,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testMailRequireLoginMigration().
-     *
-     * @return \Iterator
      */
     public static function mailRequireLoginProvider(): \Iterator
     {
@@ -777,8 +719,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $fixture  Fixture to load
      * @param string $expected Expected migrated setting
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('mailRequireLoginProvider')]
     public function testMailRequireLoginMigration(string $fixture, string $expected): void
@@ -791,8 +731,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testLdapUriMigration.
-     *
-     * @return \Iterator
      */
     public static function ldapUriMigrationProvider(): \Iterator
     {
@@ -807,8 +745,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $fixture  Fixture to load
      * @param string $expected Expected migrated uri setting
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('ldapUriMigrationProvider')]
     public function testLdapUriMigration(string $fixture, string $expected): void
@@ -822,8 +758,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test upgrades without a special logic.
-     *
-     * @return void
      */
     public function testDefaultUpgrade(): void
     {
@@ -838,8 +772,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test citation format upgrade.
-     *
-     * @return void
      */
     public function testCitationFormatUpgrade(): void
     {
@@ -854,8 +786,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test upgrades for subject limit config.
-     *
-     * @return void
      */
     public function testSubjectLimitUpgrade(): void
     {

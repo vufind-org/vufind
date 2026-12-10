@@ -46,8 +46,6 @@ class VersionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
@@ -73,8 +71,6 @@ class VersionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsActive.
-     *
-     * @return \Iterator
      */
     public static function isActiveProvider(): \Iterator
     {
@@ -90,8 +86,6 @@ class VersionsTest extends \PHPUnit\Framework\TestCase
      * @param ?string $versionAction  Action from Plugin
      * @param int     $versionCount   Version count from Record Driver
      * @param bool    $expectedResult Expected return value from isActive
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isActiveProvider')]
     public function testisActive(?string $versionAction, int $versionCount, bool $expectedResult): void

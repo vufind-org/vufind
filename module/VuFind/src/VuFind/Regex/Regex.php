@@ -45,8 +45,6 @@ class Regex
      * Set the config to use.
      *
      * @param array $config Config (usually from Regex.yaml)
-     *
-     * @return void
      */
     public function setConfig(array $config): void
     {
@@ -60,7 +58,6 @@ class Regex
      * @param string $string    The string to test against
      * @param ?bool  $default   Boolean to return if the regex doesn't exist, or null to throw an error (default)
      *
-     * @return bool
      * @throws Exception        If the regex given as parameter does not exist and default is not set
      */
     public function matches(string $regexName, string $string, ?bool $default = null): bool

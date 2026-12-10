@@ -57,8 +57,6 @@ abstract class AbstractExpirationAction extends AbstractAdminAction
      * @param string             $failString    String for reporting failure.
      * @param int                $minAge        Minimum age allowed for expiration (also used
      *                                          as default value).
-     *
-     * @return void
      */
     protected function expire(
         DbServiceInterface $service,

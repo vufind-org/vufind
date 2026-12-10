@@ -90,8 +90,6 @@ class AuthToken
 
     /**
      * String to be used as Authorization header value.
-     *
-     * @return string
      */
     public function getHeaderValue(): string
     {
@@ -100,8 +98,6 @@ class AuthToken
 
     /**
      * To string casting method.
-     *
-     * @return string
      */
     public function __toString(): string
     {
@@ -110,8 +106,6 @@ class AuthToken
 
     /**
      * Is token expired?
-     *
-     * @return bool
      */
     public function isExpired(): bool
     {
@@ -120,8 +114,6 @@ class AuthToken
 
     /**
      * Return expires in value in seconds.
-     *
-     * @return ?int
      */
     public function getExpiresIn(): ?int
     {

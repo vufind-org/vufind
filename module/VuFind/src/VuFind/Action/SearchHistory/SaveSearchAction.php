@@ -123,8 +123,6 @@ class SaveSearchAction extends AbstractSearchHistoryAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -188,8 +186,6 @@ class SaveSearchAction extends AbstractSearchHistoryAction
      * @param UserEntityInterface $user     Logged-in user object
      * @param int                 $schedule Requested schedule setting
      * @param int                 $sid      Search ID to schedule
-     *
-     * @return void
      */
     protected function scheduleSearch(UserEntityInterface $user, int $schedule, int $sid): void
     {
@@ -245,7 +241,6 @@ class SaveSearchAction extends AbstractSearchHistoryAction
      * @param UserEntityInterface $user     The user requesting the change
      *
      * @throws \Exception
-     * @return void
      */
     protected function setSavedFlagSecurely(int $searchId, bool $saved, UserEntityInterface $user): void
     {

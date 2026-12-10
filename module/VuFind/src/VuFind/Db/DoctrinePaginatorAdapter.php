@@ -57,8 +57,6 @@ class DoctrinePaginatorAdapter implements AdapterInterface
      *
      * @param int $offset           Page offset
      * @param int $itemCountPerPage Number of items per page
-     *
-     * @return iterable
      */
     public function getItems($offset, $itemCountPerPage): iterable
     {
@@ -68,8 +66,6 @@ class DoctrinePaginatorAdapter implements AdapterInterface
 
     /**
      * Get count for purposes of Countable interface.
-     *
-     * @return int
      */
     public function count(): int
     {

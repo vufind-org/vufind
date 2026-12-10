@@ -219,8 +219,6 @@ class HoldingsILS extends AbstractBase
 
     /**
      * Getter for GetThisLoader.
-     *
-     * @return ?GetThisLoader
      */
     public function getGetThisLoader(): ?GetThisLoader
     {

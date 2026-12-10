@@ -111,8 +111,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -125,8 +123,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
      * @param array                $config    Configuration
      * @param ?RouteStackInterface $router    Router object
      * @param ?ThemeInfo           $themeInfo ThemeInfo object
-     *
-     * @return ContentPages
      */
     protected function getContentPages(
         array $config = [],
@@ -149,8 +145,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock router object.
-     *
-     * @return RouteStackInterface
      */
     protected function getMockRouter(): RouteStackInterface
     {
@@ -169,8 +163,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock ThemeInfo object.
-     *
-     * @return ThemeInfo
      */
     protected function getMockThemeInfo(): ThemeInfo
     {
@@ -186,8 +178,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test URL generation without languages.
-     *
-     * @return void
      */
     public function testWithoutLanguages(): void
     {
@@ -209,8 +199,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test URL generation with languages.
-     *
-     * @return void
      */
     public function testWithLanguages(): void
     {

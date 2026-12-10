@@ -82,8 +82,6 @@ class KohaRestTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -100,8 +98,6 @@ class KohaRestTest extends \VuFindTest\Unit\ILSDriverTestCase
      *
      * @param array $request Either a path as string or non-keyed array of path
      *                       elements, or a keyed array of request parameters
-     *
-     * @return array
      */
     public function mockMakeRequest(array $request): array
     {
@@ -131,8 +127,6 @@ class KohaRestTest extends \VuFindTest\Unit\ILSDriverTestCase
      *
      * @param string $test   Name of test fixture to load
      * @param ?array $config Driver configuration (null to use default)
-     *
-     * @return void
      */
     protected function createConnector(string $test, ?array $config = null): void
     {
@@ -166,8 +160,6 @@ class KohaRestTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test getUrlsForRecord.
-     *
-     * @return void
      */
     public function testGetUrlsForRecord(): void
     {
@@ -199,8 +191,6 @@ class KohaRestTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test purging of transaction history.
-     *
-     * @return void
      */
     public function testPurgeTransactionHistoryAll(): void
     {
@@ -210,8 +200,6 @@ class KohaRestTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test that selective deletion of entries from transaction history throws an exception.
-     *
-     * @return void
      */
     public function testPurgeTransactionHistorySelected(): void
     {
@@ -256,8 +244,6 @@ class KohaRestTest extends \VuFindTest\Unit\ILSDriverTestCase
      * @param string $code     Status code
      * @param array  $data     Status data
      * @param string $expected Expected result
-     *
-     * @return void
      */
     #[DataProvider('getStatusCodeItemNotForLoanOrLostProvider')]
     public function testGetStatusCodeItemNotForLoanOrLost(string $code, array $data, string $expected): void

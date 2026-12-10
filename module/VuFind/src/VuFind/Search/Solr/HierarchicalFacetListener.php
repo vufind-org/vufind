@@ -112,8 +112,6 @@ class HierarchicalFacetListener
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
     public function attach(
         SharedEventManagerInterface $manager
@@ -129,8 +127,6 @@ class HierarchicalFacetListener
      * Format hierarchical facets accordingly.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPost(EventInterface $event): EventInterface
     {
@@ -150,8 +146,6 @@ class HierarchicalFacetListener
      * Process hierarchical facets and format them accordingly.
      *
      * @param EventInterface $event Event
-     *
-     * @return void
      */
     protected function processHierarchicalFacets(EventInterface $event): void
     {

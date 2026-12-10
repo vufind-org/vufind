@@ -99,8 +99,6 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
      * Create the Pazpar2 backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
@@ -120,8 +118,6 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Pazpar2 connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
@@ -135,8 +131,6 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Pazpar2 query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -145,8 +139,6 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {

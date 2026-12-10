@@ -88,8 +88,6 @@ class FormAction extends AbstractTemplateRenderingAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -165,8 +163,6 @@ class FormAction extends AbstractTemplateRenderingAction
      * Prefill form sender fields for logged in users.
      *
      * @param Form $form Form
-     *
-     * @return Form
      */
     protected function prefillUserInfo(Form $form): Form
     {
@@ -185,8 +181,6 @@ class FormAction extends AbstractTemplateRenderingAction
      * Check if sender email is blocked.
      *
      * @param Form $form Form
-     *
-     * @return bool
      */
     protected function senderIsBlocked(Form $form): bool
     {
@@ -197,8 +191,6 @@ class FormAction extends AbstractTemplateRenderingAction
      * Check if sender email is ignored.
      *
      * @param Form $form Form
-     *
-     * @return bool
      */
     protected function senderIsIgnored(Form $form): bool
     {
@@ -210,8 +202,6 @@ class FormAction extends AbstractTemplateRenderingAction
      *
      * @param Form  $form     Form
      * @param array $patterns Patterns (substring or regexp)
-     *
-     * @return bool
      */
     protected function senderEmailMatchesPattern(Form $form, array $patterns): bool
     {

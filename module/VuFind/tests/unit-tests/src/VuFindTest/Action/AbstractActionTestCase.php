@@ -92,8 +92,6 @@ abstract class AbstractActionTestCase extends TestCase
      * @param ?RouteHelper               $routeHelper Route helper (defaults to a stub)
      * @param ?TemplateRendererInterface $renderer    Template renderer for template-rendering actions (defaults to a
      * stub)
-     *
-     * @return AbstractAction
      */
     protected function initializeAction(
         AbstractAction $action,
@@ -115,8 +113,6 @@ abstract class AbstractActionTestCase extends TestCase
      * will be added if no PermissionHelper is already provided.
      *
      * @param HelperInterface[] $helpers Extra helpers keyed by class name
-     *
-     * @return HelperPluginManager
      */
     protected function getHelperPluginManager(array $helpers = []): HelperPluginManager
     {
@@ -141,8 +137,6 @@ abstract class AbstractActionTestCase extends TestCase
      * @param ?string $matchedRouteName Matched route name to set on the route match
      * @param array   $headers          Headers
      * @param array   $serverParams     Server parameters (e.g. HTTP_HOST)
-     *
-     * @return ServerRequestInterface
      */
     protected function getServerRequest(
         array $routeParams = [],
@@ -165,8 +159,6 @@ abstract class AbstractActionTestCase extends TestCase
     /**
      * Get a template renderer that captures the template name and parameters passed to renderTemplate() and returns the
      * response unchanged.
-     *
-     * @return TemplateRendererInterface
      */
     protected function getCapturingRenderer(): TemplateRendererInterface
     {

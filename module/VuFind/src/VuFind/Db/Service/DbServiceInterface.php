@@ -47,8 +47,6 @@ interface DbServiceInterface
      * Persist an entity.
      *
      * @param EntityInterface $entity Entity to persist.
-     *
-     * @return void
      */
     public function persistEntity(EntityInterface $entity): void;
 
@@ -59,15 +57,12 @@ interface DbServiceInterface
      * entity of this entity with "ON DELETE SET NULL" is going to be deleted.
      *
      * @param EntityInterface $entity Entity to detach.
-     *
-     * @return void
      */
     public function detachEntity(EntityInterface $entity): void;
 
     /**
      * Begin a database transaction.
      *
-     * @return void
      * @throws Exception
      */
     public function beginTransaction(): void;
@@ -75,7 +70,6 @@ interface DbServiceInterface
     /**
      * Commit a database transaction.
      *
-     * @return void
      * @throws Exception
      */
     public function commitTransaction(): void;
@@ -83,7 +77,6 @@ interface DbServiceInterface
     /**
      * Roll back a database transaction.
      *
-     * @return void
      * @throws Exception
      */
     public function rollBackTransaction(): void;

@@ -61,8 +61,6 @@ trait SecureDatabaseTrait
 
     /**
      * Does the instance have secure database configuration and contents?
-     *
-     * @return bool
      */
     protected function hasSecureDatabase(): bool
     {

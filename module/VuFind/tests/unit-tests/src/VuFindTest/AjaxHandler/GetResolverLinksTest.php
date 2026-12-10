@@ -53,8 +53,6 @@ class GetResolverLinksTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      * Set up configuration for a test.
      *
      * @param array $config Configuration to set.
-     *
-     * @return void
      */
     protected function setupConfig($config = []): void
     {
@@ -66,8 +64,6 @@ class GetResolverLinksTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's basic response.
-     *
-     * @return void
      */
     public function testResponse(): void
     {

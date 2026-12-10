@@ -75,8 +75,6 @@ class CustomFilterListener
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
     public function attach(SharedEventManagerInterface $manager): void
     {
@@ -91,8 +89,6 @@ class CustomFilterListener
      * Apply/translate custom filters.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPre(EventInterface $event): EventInterface
     {

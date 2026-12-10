@@ -163,8 +163,6 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
     public function getSearchAction(): string
     {
@@ -174,8 +172,6 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
     /**
      * Return the route name of the action used for performing advanced searches.
      * Returns null if the feature is not supported.
-     *
-     * @return ?string
      */
     public function getAdvancedSearchAction(): ?string
     {
@@ -185,8 +181,6 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
     /**
      * Return the route name for the facet list action. Returns null to cover
      * unimplemented support.
-     *
-     * @return ?string
      */
     public function getFacetListAction(): ?string
     {
@@ -197,8 +191,6 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
      * Override the facet list action (needed for new items).
      *
      * @param string $action New facet list action
-     *
-     * @return void
      */
     public function setFacetListAction(string $action): void
     {
@@ -208,8 +200,6 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
     /**
      * Return the route name for the versions search action. Returns null to cover
      * unimplemented support.
-     *
-     * @return ?string
      */
     public function getVersionsAction(): ?string
     {
@@ -238,8 +228,6 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
 
     /**
      * Does this search backend support scheduled searching?
-     *
-     * @return bool
      */
     public function supportsScheduledSearch(): bool
     {
@@ -249,8 +237,6 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
 
     /**
      * Get date range facets.
-     *
-     * @return array
      */
     public function getDateRangeFacets(): array
     {
@@ -259,8 +245,6 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
 
     /**
      * Get full date range facets.
-     *
-     * @return array
      */
     public function getFullDateRangeFacets(): array
     {
@@ -269,8 +253,6 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
 
     /**
      * Get date range field types in the search index.
-     *
-     * @return array
      */
     public function getDateRangeFieldTypes(): array
     {

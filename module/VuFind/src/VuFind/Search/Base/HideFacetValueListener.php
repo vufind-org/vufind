@@ -66,8 +66,6 @@ class HideFacetValueListener
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
     public function attach(
         SharedEventManagerInterface $manager
@@ -83,8 +81,6 @@ class HideFacetValueListener
      * Hide facet values from display.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPost(EventInterface $event): EventInterface
     {
@@ -104,8 +100,6 @@ class HideFacetValueListener
      * Process hide facet value.
      *
      * @param EventInterface $event Event
-     *
-     * @return void
      */
     protected function processHideFacetValue(EventInterface $event): void
     {

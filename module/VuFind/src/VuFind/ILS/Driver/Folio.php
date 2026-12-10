@@ -183,8 +183,6 @@ class Folio extends AbstractAPI implements
      *
      * @param Response $response      HTTP response
      * @param int      $attemptNumber Counter to keep track of attempts (starts at 1 for the first attempt)
-     *
-     * @return bool
      */
     protected function shouldRetryAfterUnexpectedStatusCode(Response $response, int $attemptNumber): bool
     {
@@ -376,8 +374,6 @@ class Folio extends AbstractAPI implements
 
     /**
      * Should we use a global cache for FOLIO API tokens?
-     *
-     * @return bool
      */
     protected function useGlobalTokenCache(): bool
     {
@@ -523,8 +519,6 @@ class Folio extends AbstractAPI implements
      * Escape a string for use in a CQL query.
      *
      * @param string $in Input string
-     *
-     * @return string
      */
     protected function escapeCql(string $in): string
     {
@@ -980,8 +974,6 @@ class Folio extends AbstractAPI implements
      * Support method: format a note for display.
      *
      * @param object $note Note object decoded from FOLIO JSON.
-     *
-     * @return string
      */
     protected function formatNote($note): string
     {
@@ -994,8 +986,6 @@ class Folio extends AbstractAPI implements
      * will be needed by formatHoldingItem() below.
      *
      * @param object $holding FOLIO holding record (decoded from JSON)
-     *
-     * @return array
      */
     protected function getHoldingDetailsForItem($holding): array
     {
@@ -1051,8 +1041,6 @@ class Folio extends AbstractAPI implements
      * @param string     $locationId     Location identifier from FOLIO
      * @param array      $holdingDetails Holding details produced by getHoldingDetailsForItem()
      * @param ?\stdClass $currentLoan    Any current loan on this item
-     *
-     * @return array
      */
     protected function getItemFieldsFromNonItemData(
         string $locationId,
@@ -1087,8 +1075,6 @@ class Folio extends AbstractAPI implements
      * @param string     $dueDateValue     The due date to display to the user
      * @param array      $boundWithRecords Any bib records this holding is bound with
      * @param ?\stdClass $currentLoan      Any current loan on this item
-     *
-     * @return array
      */
     protected function formatHoldingItem(
         string $bibId,
@@ -1158,8 +1144,6 @@ class Folio extends AbstractAPI implements
      *
      * @param array  $holdings  Holdings to sort
      * @param string $sortField Sort field
-     *
-     * @return array
      */
     protected function sortHoldings(array $holdings, string $sortField): array
     {
@@ -1171,8 +1155,6 @@ class Folio extends AbstractAPI implements
      *
      * @param array  $data      Array to sort
      * @param string $sortField Sort field
-     *
-     * @return array
      */
     protected function sortArray(array $data, string $sortField): array
     {
@@ -1401,8 +1383,6 @@ class Folio extends AbstractAPI implements
      * Convert a FOLIO date string to a DateTime object.
      *
      * @param string $str FOLIO date string
-     *
-     * @return DateTime
      */
     protected function getDateTimeFromString(string $str): DateTime
     {
@@ -1462,8 +1442,6 @@ class Folio extends AbstractAPI implements
 
     /**
      * Should we use the legacy authentication mechanism?
-     *
-     * @return bool
      */
     protected function useLegacyAuthentication(): bool
     {
@@ -1475,8 +1453,6 @@ class Folio extends AbstractAPI implements
      *
      * @param string $username The patron username
      * @param string $password The patron password
-     *
-     * @return Response
      */
     protected function performOkapiUsernamePasswordAuthentication(string $username, string $password): Response
     {
@@ -1497,8 +1473,6 @@ class Folio extends AbstractAPI implements
      *
      * @param Response $response   Response from performOkapiUsernamePasswordAuthentication().
      * @param string   $cookieName Name of the cookie to get from the response.
-     *
-     * @return \Laminas\Http\Header\SetCookie
      */
     protected function getCookieByName(Response $response, string $cookieName): \Laminas\Http\Header\SetCookie
     {
@@ -1579,8 +1553,6 @@ class Folio extends AbstractAPI implements
      *
      * @param string  $username The patron username
      * @param ?string $password The patron password
-     *
-     * @return string
      */
     protected function getUserWithCql(string $username, ?string $password): string
     {
@@ -1625,8 +1597,6 @@ class Folio extends AbstractAPI implements
      *
      * @param string $interface FOLIO api interface to call
      * @param array  $query     Extra GET parameters (e.g. ['query' => 'your cql here'])
-     *
-     * @return int
      */
     protected function getResultCount(string $interface, array $query = []): int
     {
@@ -1767,8 +1737,6 @@ class Folio extends AbstractAPI implements
      * Given a user UUID, return the user's profile object (null if not found).
      *
      * @param string $id User UUID
-     *
-     * @return ?object
      */
     protected function getUserById(string $id): ?object
     {
@@ -2525,8 +2493,6 @@ class Folio extends AbstractAPI implements
      * Support method for placeHold(): get a list of request types to try.
      *
      * @param string $preferred Method to try first.
-     *
-     * @return array
      */
     protected function getRequestTypeList(string $preferred): array
     {
@@ -2542,7 +2508,6 @@ class Folio extends AbstractAPI implements
      *
      * @param array $requestBody Request body
      *
-     * @return array
      * @throws ILSException
      */
     protected function performHoldRequest(array $requestBody): array
@@ -2597,8 +2562,6 @@ class Folio extends AbstractAPI implements
      * @param ?string $itemId      Item UUID being requested (or null if unavailable/inapplicable)
      * @param string  $requesterId Patron UUID placing request
      * @param string  $operation   Operation type (default = create)
-     *
-     * @return ?array
      */
     protected function getAllowedServicePoints(
         string $instanceId,
@@ -2628,8 +2591,6 @@ class Folio extends AbstractAPI implements
      * Get the preferred request type for the provided hold details.
      *
      * @param array $holdDetails An array of item and patron data
-     *
-     * @return string
      */
     protected function getPreferredRequestType(array $holdDetails): string
     {
@@ -2901,8 +2862,6 @@ class Folio extends AbstractAPI implements
 
     /**
      * Get the callback (or null for no callback) for filtering the course listings used to retrieve instructor data.
-     *
-     * @return ?callable
      */
     protected function getInstructorsCourseListingsFilterCallback(): ?callable
     {
@@ -3129,8 +3088,6 @@ class Folio extends AbstractAPI implements
      * Given a user object from the FOLIO API, return a name string.
      *
      * @param object $user User object
-     *
-     * @return string
      */
     protected function userObjectToNameString(object $user): string
     {
@@ -3148,8 +3105,6 @@ class Folio extends AbstractAPI implements
      * the user's name.
      *
      * @param object $proxy User object from FOLIO
-     *
-     * @return string
      */
     protected function formatUserNameForProxyList(object $proxy): string
     {
@@ -3165,8 +3120,6 @@ class Folio extends AbstractAPI implements
      * @param array  $patron       The patron array with username and password
      * @param string $lookupField  Field to use for looking up matching users
      * @param string $displayField Field in response to use for displaying user names
-     *
-     * @return array
      */
     protected function loadProxyUserData(array $patron, string $lookupField, string $displayField): array
     {
@@ -3193,8 +3146,6 @@ class Folio extends AbstractAPI implements
      * Get list of users for whom the provided patron is a proxy.
      *
      * @param array $patron The patron array with username and password
-     *
-     * @return array
      */
     public function getProxiedUsers(array $patron): array
     {
@@ -3205,8 +3156,6 @@ class Folio extends AbstractAPI implements
      * Get list of users who act as proxies for the provided patron.
      *
      * @param array $patron The patron array with username and password
-     *
-     * @return array
      */
     public function getProxyingUsers(array $patron): array
     {

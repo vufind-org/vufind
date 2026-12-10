@@ -460,8 +460,6 @@ class GeneratorTools
      *
      * @param ContainerInterface $container Container to inspect
      * @param string             $class     Class whose factory we want
-     *
-     * @return ?string
      */
     protected function getFactoryFromContainer(ContainerInterface $container, string $class): ?string
     {

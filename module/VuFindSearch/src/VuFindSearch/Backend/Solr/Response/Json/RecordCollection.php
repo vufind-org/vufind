@@ -168,8 +168,6 @@ class RecordCollection extends AbstractRecordCollection
      * Set filtered facet data.
      *
      * @param array $counts Counts of filtered facet values, indexed by field name.
-     *
-     * @return void
      */
     public function setFilteredFacetCounts(array $counts): void
     {
@@ -178,8 +176,6 @@ class RecordCollection extends AbstractRecordCollection
 
     /**
      * Get filtered facet data.
-     *
-     * @return array
      */
     public function getFilteredFacetCounts(): array
     {
@@ -190,8 +186,6 @@ class RecordCollection extends AbstractRecordCollection
      * Set facets.
      *
      * @param array $facets Facet fields
-     *
-     * @return void
      */
     public function setFacets(array $facets): void
     {

@@ -51,8 +51,6 @@ class UserIpReaderFactoryTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $config Configuration (simulated config.ini)
      * @param array $server Simulated $_SERVER superglobal data
-     *
-     * @return \VuFindTest\Container\MockContainer
      */
     protected function getContainer($config = [], $server = ['server' => true]): \VuFindTest\Container\MockContainer
     {

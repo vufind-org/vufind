@@ -338,8 +338,6 @@ class Params extends \VuFind\Search\Base\Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initSearch(array $request): void
     {
@@ -357,8 +355,6 @@ class Params extends \VuFind\Search\Base\Params
      * Set Facet Contains.
      *
      * @param string $p the new contains value
-     *
-     * @return void
      */
     public function setFacetContains(string $p): void
     {
@@ -369,8 +365,6 @@ class Params extends \VuFind\Search\Base\Params
      * Set Facet Contains Ignore Case.
      *
      * @param bool $val the new boolean value
-     *
-     * @return void
      */
     public function setFacetContainsIgnoreCase(bool $val): void
     {
@@ -381,8 +375,6 @@ class Params extends \VuFind\Search\Base\Params
      * Set Facet Offset.
      *
      * @param int $o the new offset value
-     *
-     * @return void
      */
     public function setFacetOffset(int $o): void
     {
@@ -393,8 +385,6 @@ class Params extends \VuFind\Search\Base\Params
      * Set Facet Prefix.
      *
      * @param string $p the new prefix value
-     *
-     * @return void
      */
     public function setFacetPrefix(string $p): void
     {
@@ -405,8 +395,6 @@ class Params extends \VuFind\Search\Base\Params
      * Set Facet Sorting.
      *
      * @param string $s the new sorting action value
-     *
-     * @return void
      */
     public function setFacetSort(string $s): void
     {
@@ -417,8 +405,6 @@ class Params extends \VuFind\Search\Base\Params
      * Set Index Facet Sorting.
      *
      * @param array $s the facets sorted by index
-     *
-     * @return void
      */
     public function setIndexSortedFacets(array $s): void
     {
@@ -446,8 +432,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Initialize facet settings for the advanced search screen.
-     *
-     * @return void
      */
     public function initAdvancedFacets(): void
     {
@@ -456,8 +440,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Initialize facet settings for the home page.
-     *
-     * @return void
      */
     public function initHomePageFacets(): void
     {
@@ -469,8 +451,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Initialize facet settings for the new items page.
-     *
-     * @return void
      */
     public function initNewItemsFacets(): void
     {
@@ -485,8 +465,6 @@ class Params extends \VuFind\Search\Base\Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initFilters(array $request): void
     {
@@ -508,8 +486,6 @@ class Params extends \VuFind\Search\Base\Params
      * be retrieved.
      *
      * @param array $ids Record IDs to load
-     *
-     * @return void
      */
     public function setQueryIDs(array $ids): void
     {
@@ -534,8 +510,6 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Get the maximum number of IDs that may be sent to setQueryIDs (-1 for no
      * limit).
-     *
-     * @return int
      */
     public function getQueryIDLimit(): int
     {
@@ -547,8 +521,6 @@ class Params extends \VuFind\Search\Base\Params
      * Normalize sort parameters.
      *
      * @param string $sort Sort parameter
-     *
-     * @return string
      */
     protected function normalizeSort(string $sort): string
     {
@@ -586,8 +558,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
     public function getBackendParameters(): ParamBag
     {
@@ -670,8 +640,6 @@ class Params extends \VuFind\Search\Base\Params
      * Set pivot facet fields to use for visual results.
      *
      * @param string $facets A comma-separated list of fields
-     *
-     * @return void
      */
     public function setPivotFacets(string $facets): void
     {
@@ -680,8 +648,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Get pivot facet information for visual facets.
-     *
-     * @return ?string
      */
     public function getPivotFacets(): ?string
     {
@@ -695,8 +661,6 @@ class Params extends \VuFind\Search\Base\Params
      * @param string $value     Field value
      * @param string $operator  Operator (AND/OR/NOT)
      * @param bool   $translate Should we translate the label?
-     *
-     * @return array
      */
     protected function formatFilterListEntry(string $field, string $value, string $operator, bool $translate): array
     {
@@ -768,8 +732,6 @@ class Params extends \VuFind\Search\Base\Params
      * @param ?array $include        List of checkbox filters to return (null for all)
      * @param bool   $includeDynamic Should we include dynamically-generated
      * checkboxes that are not part of the include list above?
-     *
-     * @return array
      */
     public function getCheckboxFacets(
         ?array $include = null,

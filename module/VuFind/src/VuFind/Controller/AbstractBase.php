@@ -318,8 +318,6 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
 
     /**
      * Get the user object if logged in, false otherwise.
-     *
-     * @return ?UserEntityInterface
      */
     protected function getUser(): ?UserEntityInterface
     {
@@ -376,8 +374,6 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
      * If there is an ILS exception, a flash message is added.
      *
      * @param bool $forwardToCatalogLogin Forward to catalog login if not logged in?
-     *
-     * @return null|array|Response
      */
     protected function catalogLogin(bool $forwardToCatalogLogin = true): null|array|Response
     {
@@ -486,8 +482,6 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
      * Get a VuFind configuration as an associative array.
      *
      * @param string $id Configuration identifier (default = config)
-     *
-     * @return array
      */
     public function getConfigArray(string $id = 'config'): array
     {
@@ -630,8 +624,6 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
 
     /**
      * Get the captcha service.
-     *
-     * @return CaptchaService
      */
     protected function getCaptcha(): CaptchaService
     {
@@ -640,8 +632,6 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
 
     /**
      * Verify submitted captcha.
-     *
-     * @return bool
      */
     protected function verifyCaptcha(): bool
     {
@@ -717,8 +707,6 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
 
     /**
      * Are ratings enabled?
-     *
-     * @return bool
      */
     protected function ratingsEnabled(): bool
     {
@@ -962,8 +950,6 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
      * Is the provided URL local to this instance?
      *
      * @param string $url URL to check
-     *
-     * @return bool
      */
     protected function isLocalUrl(string $url): bool
     {
@@ -973,8 +959,6 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
 
     /**
      * Get audit event service.
-     *
-     * @return AuditEventServiceInterface
      */
     protected function getAuditEventService(): AuditEventServiceInterface
     {
@@ -987,8 +971,6 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
 
     /**
      * Get flash messenger.
-     *
-     * @return FlashMessengerInterface
      */
     public function getFlashMessenger(): FlashMessengerInterface
     {

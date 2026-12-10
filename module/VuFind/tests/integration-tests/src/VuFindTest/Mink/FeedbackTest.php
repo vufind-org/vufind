@@ -49,8 +49,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing feedback.
-     *
-     * @return array
      */
     public function getConfigIniOverrides(): array
     {
@@ -79,8 +77,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
      * Set up the page for testing.
      *
      * @param array $extraConfigs Top-level config.ini overrides
-     *
-     * @return Element
      */
     protected function setupPage(array $extraConfigs = []): Element
     {
@@ -102,8 +98,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
      * @param Element $page  Page element
      * @param string  $email Email to fill in
      * @param string  $msg   Message to fill in
-     *
-     * @return void
      */
     protected function fillInAndSubmitFeedbackForm(
         Element $page,
@@ -119,8 +113,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testFeedbackForm.
-     *
-     * @return \Iterator
      */
     public static function feedbackFormProvider(): \Iterator
     {
@@ -138,8 +130,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $sender        Sender email address
      * @param bool   $expectSuccess Expect successful send?
      * @param bool   $expectEmail   Expect email to be received?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('feedbackFormProvider')]
     public function testFeedbackForm(string $sender, bool $expectSuccess, bool $expectEmail): void
@@ -171,8 +161,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that feedback form can save to the database.
-     *
-     * @return void
      */
     public function testFeedbackFormDatabaseStorage(): void
     {
@@ -205,8 +193,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the feedback admin module works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testFeedbackFormDatabaseStorage')]
     public function testFeedbackAdmin(): void
@@ -276,8 +262,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that feedback form can be successfully populated and submitted.
-     *
-     * @return void
      */
     public function testFeedbackFormWithCaptcha(): void
     {
@@ -304,8 +288,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test feedback form with the interval captcha.
-     *
-     * @return void
      */
     public function testIntervalCaptcha(): void
     {
@@ -344,8 +326,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test feedback form with a choice of two CAPTCHAs.
-     *
-     * @return void
      */
     public function testCaptchaChoice(): void
     {

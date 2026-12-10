@@ -46,8 +46,6 @@ class LibGuidesAZBackendFactory extends LibGuidesBackendFactory
 {
     /**
      * Return the service name.
-     *
-     * @return string
      */
     protected function getServiceName(): string
     {
@@ -56,8 +54,6 @@ class LibGuidesAZBackendFactory extends LibGuidesBackendFactory
 
     /**
      * Create the LibGuides query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {

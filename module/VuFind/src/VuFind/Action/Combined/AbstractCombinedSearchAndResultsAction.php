@@ -52,8 +52,6 @@ abstract class AbstractCombinedSearchAndResultsAction extends AbstractSearchAndR
      * @param ServerRequestInterface $request    Request to adjust
      * @param array                  $settings   Settings
      * @param string                 $searchType Override for search handler name
-     *
-     * @return ServerRequestInterface
      */
     protected function adjustQueryForSettings(
         ServerRequestInterface $request,

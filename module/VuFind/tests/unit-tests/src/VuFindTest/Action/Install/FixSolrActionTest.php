@@ -53,8 +53,6 @@ class FixSolrActionTest extends AbstractInstallActionTestCase
      * Get a search service whose command either returns a result or throws when executed.
      *
      * @param ?\Throwable $throws Exception thrown when the command is invoked (null = success)
-     *
-     * @return SearchService
      */
     protected function getSearchService(?\Throwable $throws = null): SearchService
     {
@@ -71,8 +69,6 @@ class FixSolrActionTest extends AbstractInstallActionTestCase
 
     /**
      * Test that a reachable Solr redirects back to the install home page.
-     *
-     * @return void
      */
     public function testRedirectsHomeWhenSolrIsReachable(): void
     {
@@ -92,8 +88,6 @@ class FixSolrActionTest extends AbstractInstallActionTestCase
 
     /**
      * Test that an unreachable Solr renders troubleshooting details, rewriting loopback hosts to the request host.
-     *
-     * @return void
      */
     public function testRendersTroubleshootingWhenSolrIsUnreachable(): void
     {

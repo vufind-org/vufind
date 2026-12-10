@@ -91,8 +91,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
 
     /**
      * Get default config name.
-     *
-     * @return string
      */
     protected function getDefaultConfigName(): string
     {
@@ -101,8 +99,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
 
     /**
      * Get the complete path.
-     *
-     * @return string
      */
     public function getPath(): string
     {
@@ -113,8 +109,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
      * Set the complete path.
      *
      * @param string $path Path
-     *
-     * @return static
      */
     public function setPath(string $path): static
     {
@@ -125,8 +119,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
 
     /**
      * Get the base path.
-     *
-     * @return string
      */
     public function getBasePath(): string
     {
@@ -137,8 +129,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
      * Set the base path.
      *
      * @param string $basePath Base path
-     *
-     * @return static
      */
     public function setBasePath(string $basePath): static
     {
@@ -148,8 +138,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
 
     /**
      * Get the file name.
-     *
-     * @return string
      */
     public function getFileName(): string
     {
@@ -160,8 +148,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
      * Set the file name.
      *
      * @param string $fileName string
-     *
-     * @return static
      */
     public function setFileName(string $fileName): static
     {
@@ -171,8 +157,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
 
     /**
      * Get the config name.
-     *
-     * @return string
      */
     public function getConfigName(): string
     {
@@ -183,8 +167,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
      * Set the config name.
      *
      * @param string $configName Config name
-     *
-     * @return static
      */
     public function setConfigName(string $configName): static
     {
@@ -194,8 +176,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
 
     /**
      * Get subsection of the configuration.
-     *
-     * @return array
      */
     public function getSubsection(): array
     {
@@ -206,8 +186,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
      * Set subsection of the configuration.
      *
      * @param array $subsection Subsection
-     *
-     * @return static
      */
     public function setSubsection(array $subsection): static
     {
@@ -217,8 +195,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
 
     /**
      * Get the location of the configuration in the parent directory that might be specified in DirLocations.ini.
-     *
-     * @return ?ConfigLocationInterface
      */
     public function getDirLocationsParent(): ?ConfigLocationInterface
     {
@@ -229,8 +205,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
      * Set the location of the configuration in the parent directory that might be specified in DirLocations.ini.
      *
      * @param ?ConfigLocationInterface $dirLocationsParent Parent location
-     *
-     * @return static
      */
     public function setDirLocationsParent(?ConfigLocationInterface $dirLocationsParent): static
     {
@@ -240,8 +214,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
 
     /**
      * Get the extension of the file.
-     *
-     * @return ?string
      */
     protected function getExtension(): ?string
     {
@@ -251,8 +223,6 @@ abstract class AbstractConfigLocation implements ConfigLocationInterface
 
     /**
      * Get cache key.
-     *
-     * @return string
      */
     public function getCacheKey(): string
     {

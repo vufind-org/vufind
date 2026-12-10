@@ -42,8 +42,6 @@ interface NoticeTranslationEntityInterface extends EntityInterface
 {
     /**
      * Get notice.
-     *
-     * @return NoticeEntityInterface
      */
     public function getNotice(): NoticeEntityInterface;
 
@@ -51,15 +49,11 @@ interface NoticeTranslationEntityInterface extends EntityInterface
      * Set notice.
      *
      * @param NoticeEntityInterface $notice Notice
-     *
-     * @return static
      */
     public function setNotice(NoticeEntityInterface $notice): static;
 
     /**
      * Get language.
-     *
-     * @return string
      */
     public function getLanguage(): string;
 
@@ -67,15 +61,11 @@ interface NoticeTranslationEntityInterface extends EntityInterface
      * Set language.
      *
      * @param string $language Language
-     *
-     * @return static
      */
     public function setLanguage(string $language): static;
 
     /**
      * Get content.
-     *
-     * @return ?string
      */
     public function getContent(): ?string;
 
@@ -83,8 +73,6 @@ interface NoticeTranslationEntityInterface extends EntityInterface
      * Set content.
      *
      * @param ?string $content Content
-     *
-     * @return static
      */
     public function setContent(?string $content): static;
 }

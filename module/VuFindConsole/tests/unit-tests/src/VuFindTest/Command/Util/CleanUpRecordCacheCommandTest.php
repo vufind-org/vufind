@@ -46,8 +46,6 @@ class CleanUpRecordCacheCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test that the cache clear action is delegated properly.
-     *
-     * @return void
      */
     public function testBasicOperation(): void
     {

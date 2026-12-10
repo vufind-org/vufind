@@ -44,8 +44,6 @@ class AnalyticsTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Data provider for testTitleSearchNormalization.
-     *
-     * @return \Iterator
      */
     public static function analyticsProvider(): \Iterator
     {
@@ -173,8 +171,6 @@ class AnalyticsTest extends \VuFindTest\Integration\MinkTestCase
      * @param array    $configs        Configs to change
      * @param string[] $expectedText   Array of strings to look for in the resulting HTML
      * @param string[] $unexpectedText Array of strings NOT expected in the resulting HTML
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('analyticsProvider')]
     public function testAnalytics(string $path, array $configs, array $expectedText, array $unexpectedText = []): void
@@ -196,8 +192,6 @@ class AnalyticsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public function tearDown(): void
     {

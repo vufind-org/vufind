@@ -53,8 +53,6 @@ trait VerbosityTrait
      * Set verbosity.
      *
      * @param int $verb verbosity setting
-     *
-     * @return void
      */
     public function setVerbosity(int $verb): void
     {

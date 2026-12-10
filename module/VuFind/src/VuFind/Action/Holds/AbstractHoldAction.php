@@ -97,8 +97,6 @@ abstract class AbstractHoldAction extends AbstractTemplateRenderingAction
 
     /**
      * Return a session container for hold update results.
-     *
-     * @return Container
      */
     protected function getHoldUpdateResultsContainer(): Container
     {
@@ -110,8 +108,6 @@ abstract class AbstractHoldAction extends AbstractTemplateRenderingAction
      *
      * @param array  $patron Patron
      * @param string $type   Type of cached data
-     *
-     * @return string
      */
     protected function getCacheId(array $patron, string $type): string
     {
@@ -133,8 +129,6 @@ abstract class AbstractHoldAction extends AbstractTemplateRenderingAction
      * Get page options.
      *
      * @param array $patron Patron
-     *
-     * @return array
      */
     protected function getPageOptions(array $patron): array
     {

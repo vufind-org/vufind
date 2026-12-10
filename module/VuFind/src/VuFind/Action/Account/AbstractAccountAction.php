@@ -221,8 +221,6 @@ abstract class AbstractAccountAction extends AbstractTemplateRenderingAction imp
 
     /**
      * Checks if a followup url is set.
-     *
-     * @return bool
      */
     protected function hasFollowupUrl(): bool
     {
@@ -231,8 +229,6 @@ abstract class AbstractAccountAction extends AbstractTemplateRenderingAction imp
 
     /**
      * Configure the authentication manager to use a user-specified method.
-     *
-     * @return void
      */
     protected function setUpAuthenticationFromRequest(): void
     {
@@ -245,8 +241,6 @@ abstract class AbstractAccountAction extends AbstractTemplateRenderingAction imp
      * Add a message about any pending email change to the flash messenger.
      *
      * @param UserEntityInterface $user User
-     *
-     * @return void
      */
     protected function addPendingEmailChangeMessage(UserEntityInterface $user): void
     {

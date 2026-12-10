@@ -66,8 +66,6 @@ class PersistenceManager implements DbServiceAwareInterface
      * Persist an entity.
      *
      * @param EntityInterface $entity Entity to persist.
-     *
-     * @return void
      */
     public function persistEntity(EntityInterface $entity): void
     {
@@ -89,8 +87,6 @@ class PersistenceManager implements DbServiceAwareInterface
      * Delete an entity.
      *
      * @param EntityInterface $entity Entity to persist.
-     *
-     * @return void
      */
     public function deleteEntity(EntityInterface $entity): void
     {
@@ -100,8 +96,6 @@ class PersistenceManager implements DbServiceAwareInterface
 
     /**
      * Flush any changes to managed entities.
-     *
-     * @return void
      */
     public function flushEntities(): void
     {
@@ -118,8 +112,6 @@ class PersistenceManager implements DbServiceAwareInterface
      * Clear all entities from EntityManager.
      *
      * Allows all managed entities to be detached so that they don't pile up during batch processing.
-     *
-     * @return void
      */
     public function clearAllEntities(): void
     {
@@ -132,8 +124,6 @@ class PersistenceManager implements DbServiceAwareInterface
      * Allows entities to become unmanaged so that they don't pile up in the EntityManager during batch processing.
      *
      * @param EntityInterface $entity Entity to detach.
-     *
-     * @return void
      */
     public function detachEntity(EntityInterface $entity): void
     {
@@ -145,8 +135,6 @@ class PersistenceManager implements DbServiceAwareInterface
      * created?
      *
      * @param \Exception $e Exception to check
-     *
-     * @return bool
      */
     protected function exceptionIndicatesDuplicateKey(\Exception $e): bool
     {

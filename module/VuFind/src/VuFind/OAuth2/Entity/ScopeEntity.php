@@ -88,8 +88,6 @@ class ScopeEntity implements ScopeEntityInterface
 
     /**
      * Get description.
-     *
-     * @return string
      */
     public function getDescription(): string
     {
@@ -100,8 +98,6 @@ class ScopeEntity implements ScopeEntityInterface
      * Set description.
      *
      * @param string $description Description
-     *
-     * @return static
      */
     public function setDescription(string $description): static
     {
@@ -111,8 +107,6 @@ class ScopeEntity implements ScopeEntityInterface
 
     /**
      * Get hidden flag.
-     *
-     * @return bool
      */
     public function getHidden(): bool
     {
@@ -123,8 +117,6 @@ class ScopeEntity implements ScopeEntityInterface
      * Set hidden flag.
      *
      * @param bool $value New value
-     *
-     * @return static
      */
     public function setHidden(bool $value): static
     {
@@ -134,8 +126,6 @@ class ScopeEntity implements ScopeEntityInterface
 
     /**
      * Get ILS needed flag.
-     *
-     * @return bool
      */
     public function getILSNeeded(): bool
     {
@@ -146,8 +136,6 @@ class ScopeEntity implements ScopeEntityInterface
      * Set ILS needed flag.
      *
      * @param bool $value New value
-     *
-     * @return static
      */
     public function setILSNeeded(bool $value): static
     {

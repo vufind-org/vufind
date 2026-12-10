@@ -75,8 +75,6 @@ abstract class AbstractInputCaptcha extends AbstractBase
 
     /**
      * Getter for template.
-     *
-     * @return string
      */
     public function getHtmlInternalId(): string
     {
@@ -85,8 +83,6 @@ abstract class AbstractInputCaptcha extends AbstractBase
 
     /**
      * Getter for template.
-     *
-     * @return string
      */
     public function getHtmlInputId(): string
     {

@@ -108,7 +108,6 @@ class FavoritesService implements TranslatorAwareInterface
      *
      * @param ?UserEntityInterface $user Logged in user (null if logged out)
      *
-     * @return UserListEntityInterface
      * @throws LoginRequiredException
      */
     public function createListForUser(?UserEntityInterface $user): UserListEntityInterface
@@ -129,7 +128,6 @@ class FavoritesService implements TranslatorAwareInterface
      * @param ?UserEntityInterface    $user  Logged-in user (null if none)
      * @param bool                    $force Should we force the delete without checking permissions?
      *
-     * @return void
      * @throws ListPermissionException
      */
     public function destroyList(
@@ -160,8 +158,6 @@ class FavoritesService implements TranslatorAwareInterface
      * dialog boxes.
      *
      * @param UserListEntityInterface $list List to remember
-     *
-     * @return void
      */
     public function rememberLastUsedList(UserListEntityInterface $list): void
     {
@@ -178,7 +174,6 @@ class FavoritesService implements TranslatorAwareInterface
      * @param ?int                $listId List ID (or null to create a new list)
      * @param UserEntityInterface $user   The user saving the record
      *
-     * @return UserListEntityInterface
      *
      * @throws \VuFind\Exception\ListPermission
      */
@@ -204,8 +199,6 @@ class FavoritesService implements TranslatorAwareInterface
      * if no valid ID is found or if a "NEW" record is requested.
      *
      * @param array $params Parameters to process
-     *
-     * @return ?int
      */
     public function getListIdFromParams(array $params): ?int
     {
@@ -252,8 +245,6 @@ class FavoritesService implements TranslatorAwareInterface
      * @param ?UserEntityInterface    $user   Logged-in user (null if none)
      * @param string[]                $ids    IDs to remove from the list
      * @param string                  $source Type of resource identified by IDs
-     *
-     * @return void
      */
     public function removeListResourcesById(
         UserListEntityInterface $list,
@@ -286,8 +277,6 @@ class FavoritesService implements TranslatorAwareInterface
      * @param UserEntityInterface $user   User owning lists
      * @param string[]            $ids    IDs to remove from the list
      * @param string              $source Type of resource identified by IDs
-     *
-     * @return void
      */
     public function removeUserResourcesById(
         UserEntityInterface $user,
@@ -330,8 +319,6 @@ class FavoritesService implements TranslatorAwareInterface
      * @param string                      $notes           User notes about the resource.
      * @param bool                        $replaceExisting Whether to replace all existing tags (true) or
      * append to the existing list (false).
-     *
-     * @return void
      */
     public function saveResourceToFavorites(
         UserEntityInterface|int $userOrId,
@@ -417,7 +404,6 @@ class FavoritesService implements TranslatorAwareInterface
      * @param UserListEntityInterface $list List to save
      * @param ?UserEntityInterface    $user Logged-in user (null if none)
      *
-     * @return void
      * @throws ListPermissionException
      * @throws MissingFieldException
      */
@@ -440,8 +426,6 @@ class FavoritesService implements TranslatorAwareInterface
      * @param string                  $tagText The tag to save.
      * @param UserListEntityInterface $list    The list being tagged.
      * @param UserEntityInterface     $user    The user posting the tag.
-     *
-     * @return void
      */
     public function addListTag(string $tagText, UserListEntityInterface $list, UserEntityInterface $user): void
     {
@@ -492,8 +476,6 @@ class FavoritesService implements TranslatorAwareInterface
      *
      * @param ?UserEntityInterface    $user Logged-in user (null if none)
      * @param UserListEntityInterface $list List to check
-     *
-     * @return bool
      */
     public function userCanEditList(?UserEntityInterface $user, UserListEntityInterface $list): bool
     {
@@ -577,8 +559,6 @@ class FavoritesService implements TranslatorAwareInterface
      * @param string[]            $ids    Array of IDs in source|id format.
      * @param ?int                $listID ID of list to delete from (null for all lists)
      * @param UserEntityInterface $user   Logged in user
-     *
-     * @return void
      */
     public function deleteFavorites(array $ids, ?int $listID, UserEntityInterface $user): void
     {
@@ -616,8 +596,6 @@ class FavoritesService implements TranslatorAwareInterface
      * filter).
      * @param ?string                          $source   Filter for tags tied to a specific record source (null for
      * no filter).
-     *
-     * @return string
      */
     public function getTagStringForEditing(
         UserEntityInterface|int $userOrId,
@@ -639,8 +617,6 @@ class FavoritesService implements TranslatorAwareInterface
      * Convert an array representing tags into a string for an edit form.
      *
      * @param array $tags Tags
-     *
-     * @return string
      */
     public function formatTagStringForEditing($tags): string
     {

@@ -71,7 +71,6 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
      * @param array                      $config          Configuration settings
      * @param ?AuthHashServiceInterface  $authHashService AuthHash database service
      *
-     * @return EmailAuthenticator
      * @throws InvalidArgumentException
      * @throws Exception
      * @throws NoPreviousThrowableException
@@ -104,8 +103,6 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we can't send links too frequently.
-     *
-     * @return void
      */
     public function testRecoveryInterval(): void
     {
@@ -124,8 +121,6 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that a link is sent when everything is successful.
-     *
-     * @return void
      */
     public function testSendAuthenticationLink(): void
     {
@@ -200,8 +195,6 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * If no hash can be found in the table, an exception should be thrown.
-     *
-     * @return void
      */
     public function testExpiredHash(): void
     {
@@ -212,8 +205,6 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * If there's a session/IP mismatch, an exception should be thrown.
-     *
-     * @return void
      */
     public function testSessionAndIpMismatch(): void
     {
@@ -233,8 +224,6 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a successful authentication.
-     *
-     * @return void
      */
     public function testSuccessfulAuthentication(): void
     {
@@ -254,8 +243,6 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test invalid login request.
-     *
-     * @return void
      */
     public function testInvalidLoginRequest(): void
     {
@@ -265,8 +252,6 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test valid login request.
-     *
-     * @return void
      */
     public function testValidLoginRequest(): void
     {

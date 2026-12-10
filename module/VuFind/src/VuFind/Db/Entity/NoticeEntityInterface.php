@@ -45,15 +45,11 @@ interface NoticeEntityInterface extends EntityInterface
 {
     /**
      * Get id.
-     *
-     * @return int
      */
     public function getId(): int;
 
     /**
      * Is notice enabled?
-     *
-     * @return bool
      */
     public function isEnabled(): bool;
 
@@ -61,15 +57,11 @@ interface NoticeEntityInterface extends EntityInterface
      * Set if enabled.
      *
      * @param bool $enabled If enabled
-     *
-     * @return static
      */
     public function setEnabled(bool $enabled): static;
 
     /**
      * Get display order.
-     *
-     * @return int
      */
     public function getDisplayOrder(): int;
 
@@ -77,15 +69,11 @@ interface NoticeEntityInterface extends EntityInterface
      * Set display order.
      *
      * @param int $displayOrder Display order
-     *
-     * @return static
      */
     public function setDisplayOrder(int $displayOrder): static;
 
     /**
      * Get position.
-     *
-     * @return ?string
      */
     public function getPosition(): ?string;
 
@@ -93,15 +81,11 @@ interface NoticeEntityInterface extends EntityInterface
      * Set position.
      *
      * @param ?string $position Position
-     *
-     * @return static
      */
     public function setPosition(?string $position): static;
 
     /**
      * Get style.
-     *
-     * @return ?string
      */
     public function getStyle(): ?string;
 
@@ -109,15 +93,11 @@ interface NoticeEntityInterface extends EntityInterface
      * Set style.
      *
      * @param ?string $style Style
-     *
-     * @return static
      */
     public function setStyle(?string $style): static;
 
     /**
      * Get content type.
-     *
-     * @return string
      */
     public function getContentType(): string;
 
@@ -125,15 +105,11 @@ interface NoticeEntityInterface extends EntityInterface
      * Set content type.
      *
      * @param string $contentType Position
-     *
-     * @return static
      */
     public function setContentType(string $contentType): static;
 
     /**
      * Get conditions.
-     *
-     * @return ?array
      */
     public function getConditions(): ?array;
 
@@ -141,15 +117,11 @@ interface NoticeEntityInterface extends EntityInterface
      * Set conditions.
      *
      * @param ?array $conditions Conditions
-     *
-     * @return static
      */
     public function setConditions(?array $conditions): static;
 
     /**
      * Get created.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime;
 
@@ -157,8 +129,6 @@ interface NoticeEntityInterface extends EntityInterface
      * Set created.
      *
      * @param DateTime $created Create date
-     *
-     * @return static
      */
     public function setCreated(DateTime $created): static;
 
@@ -166,8 +136,6 @@ interface NoticeEntityInterface extends EntityInterface
      * Add translations.
      *
      * @param Collection<int, NoticeTranslationEntityInterface> $translations Translations
-     *
-     * @return void
      */
     public function addTranslations(Collection $translations): void;
 
@@ -175,8 +143,6 @@ interface NoticeEntityInterface extends EntityInterface
      * Remove translations.
      *
      * @param Collection<int, NoticeTranslationEntityInterface> $translations Translations
-     *
-     * @return void
      */
     public function removeTranslations(Collection $translations): void;
 

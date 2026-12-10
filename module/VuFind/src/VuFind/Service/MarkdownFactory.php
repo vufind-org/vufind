@@ -139,8 +139,6 @@ class MarkdownFactory implements FactoryInterface
 
     /**
      * Get Markdown environment.
-     *
-     * @return EnvironmentBuilderInterface
      */
     protected function getEnvironment(): EnvironmentBuilderInterface
     {
@@ -160,8 +158,6 @@ class MarkdownFactory implements FactoryInterface
 
     /**
      * Get Markdown base config.
-     *
-     * @return array
      */
     protected function getBaseConfig(): array
     {
@@ -186,8 +182,6 @@ class MarkdownFactory implements FactoryInterface
      * Get full class name for given extension.
      *
      * @param string $extension Extension name
-     *
-     * @return string
      */
     protected function getExtensionClass(string $extension): string
     {
@@ -213,8 +207,6 @@ class MarkdownFactory implements FactoryInterface
      * Get config for given extension.
      *
      * @param string $extension Extension name
-     *
-     * @return array
      */
     protected function getConfigForExtension(string $extension): array
     {
@@ -232,8 +224,6 @@ class MarkdownFactory implements FactoryInterface
 
     /**
      * Get config for core extension.
-     *
-     * @return array
      */
     protected function getConfigForCoreExtension(): array
     {
@@ -264,8 +254,6 @@ class MarkdownFactory implements FactoryInterface
      * Sanitize some config options.
      *
      * @param array $config Full config
-     *
-     * @return array
      */
     protected function sanitizeConfig(array $config): array
     {
@@ -325,8 +313,6 @@ class MarkdownFactory implements FactoryInterface
 
     /**
      * Create full config for markdown converter.
-     *
-     * @return array
      */
     protected function createConfig(): array
     {

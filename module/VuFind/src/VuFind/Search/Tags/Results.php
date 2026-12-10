@@ -69,8 +69,6 @@ class Results extends BaseResults
      * Process a fuzzy tag query.
      *
      * @param string $q Raw query
-     *
-     * @return string
      */
     protected function formatFuzzyQuery(string $q): string
     {
@@ -83,8 +81,6 @@ class Results extends BaseResults
      * Return resources associated with the user tag query.
      *
      * @param bool $fuzzy Is this a fuzzy query or an exact match?
-     *
-     * @return array
      */
     protected function performTagSearch(bool $fuzzy): array
     {
@@ -122,8 +118,6 @@ class Results extends BaseResults
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
     protected function performSearch(): void
     {

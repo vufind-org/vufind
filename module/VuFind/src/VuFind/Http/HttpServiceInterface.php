@@ -55,8 +55,6 @@ interface HttpServiceInterface
      *
      * @param ?string $url     Target URL (required for proper proxy setup for non-local addresses)
      * @param ?float  $timeout Request timeout in seconds (overrides configuration)
-     *
-     * @return ClientInterface
      */
     public function createClient(?string $url = null, ?float $timeout = null): ClientInterface;
 }

@@ -49,8 +49,6 @@ class HomeActionTest extends AbstractCollectionsActionTestCase
 {
     /**
      * Test that the alphabetic browse formats browse strings into display text and exposes the initial-letter list.
-     *
-     * @return void
      */
     public function testAlphabeticBrowseFormatsResults(): void
     {
@@ -91,8 +89,6 @@ class HomeActionTest extends AbstractCollectionsActionTestCase
 
     /**
      * Test that the alphabetic browse adds next/previous page links when the result set warrants them.
-     *
-     * @return void
      */
     public function testAlphabeticBrowseAddsPageLinks(): void
     {
@@ -119,8 +115,6 @@ class HomeActionTest extends AbstractCollectionsActionTestCase
 
     /**
      * Test that a configured browse delimiter is used when splitting browse strings.
-     *
-     * @return void
      */
     public function testAlphabeticBrowseUsesConfiguredDelimiter(): void
     {
@@ -151,8 +145,6 @@ class HomeActionTest extends AbstractCollectionsActionTestCase
 
     /**
      * Test that an empty first page of alphabetic results triggers a retry with the previous page.
-     *
-     * @return void
      */
     public function testAlphabeticBrowseStepsBackWhenPageEmpty(): void
     {
@@ -175,8 +167,6 @@ class HomeActionTest extends AbstractCollectionsActionTestCase
 
     /**
      * Test that the index browse splits facet values on the delimiter and sorts them alphabetically.
-     *
-     * @return void
      */
     public function testIndexBrowseFormatsAndSortsFacets(): void
     {
@@ -206,8 +196,6 @@ class HomeActionTest extends AbstractCollectionsActionTestCase
 
     /**
      * Test that index browse filters from the request are applied to the search and passed to the template.
-     *
-     * @return void
      */
     public function testIndexBrowseAppliesFilters(): void
     {
@@ -235,8 +223,6 @@ class HomeActionTest extends AbstractCollectionsActionTestCase
 
     /**
      * Test that index browse offsets the result window by page and adds next/previous page links when "from" is empty.
-     *
-     * @return void
      */
     public function testIndexBrowsePaginates(): void
     {
@@ -253,8 +239,6 @@ class HomeActionTest extends AbstractCollectionsActionTestCase
 
     /**
      * Build a three-item index browse action (browse limit 1).
-     *
-     * @return AbstractAction
      */
     protected function buildThreeItemIndexBrowseAction(): AbstractAction
     {
@@ -274,8 +258,6 @@ class HomeActionTest extends AbstractCollectionsActionTestCase
 
     /**
      * Test that a negative page is clamped to the start of the result set.
-     *
-     * @return void
      */
     public function testIndexBrowseClampsNegativePage(): void
     {
@@ -292,8 +274,6 @@ class HomeActionTest extends AbstractCollectionsActionTestCase
 
     /**
      * Test that a page beyond the end is clamped to the last item of the result set.
-     *
-     * @return void
      */
     public function testIndexBrowseClampsPageBeyondEnd(): void
     {

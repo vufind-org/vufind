@@ -51,8 +51,6 @@ class Options extends \VuFind\Search\LibGuides\Options
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
     public function getSearchAction(): string
     {

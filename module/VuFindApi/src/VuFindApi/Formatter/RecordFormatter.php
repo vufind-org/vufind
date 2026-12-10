@@ -73,8 +73,6 @@ class RecordFormatter extends BaseFormatter implements TranslatorAwareInterface
      * Get dedup IDs.
      *
      * @param AbstractRecord $record Record driver
-     *
-     * @return ?array
      */
     protected function getDedupIds(AbstractRecord $record): ?array
     {
@@ -88,8 +86,6 @@ class RecordFormatter extends BaseFormatter implements TranslatorAwareInterface
      * Get extended subject headings.
      *
      * @param AbstractRecord $record Record driver
-     *
-     * @return ?array
      */
     protected function getExtendedSubjectHeadings(AbstractRecord $record): ?array
     {
@@ -102,8 +98,6 @@ class RecordFormatter extends BaseFormatter implements TranslatorAwareInterface
      * Get full record for a record as XML.
      *
      * @param AbstractRecord $record Record driver
-     *
-     * @return ?string
      */
     protected function getFullRecord(AbstractRecord $record): ?string
     {
@@ -118,8 +112,6 @@ class RecordFormatter extends BaseFormatter implements TranslatorAwareInterface
      * Get raw data for a record as an array.
      *
      * @param AbstractRecord $record Record driver
-     *
-     * @return array
      */
     protected function getRawData(AbstractRecord $record): array
     {
@@ -136,7 +128,6 @@ class RecordFormatter extends BaseFormatter implements TranslatorAwareInterface
      *
      * @param AbstractRecord $record Record driver
      *
-     * @return string
      *
      * @deprecated Use getRecordPageRelativeLink instead
      */
@@ -149,8 +140,6 @@ class RecordFormatter extends BaseFormatter implements TranslatorAwareInterface
      * Get relative link to record page.
      *
      * @param AbstractRecord $record Record driver
-     *
-     * @return string
      */
     protected function getRecordPageRelativeLink(AbstractRecord $record): string
     {
@@ -161,8 +150,6 @@ class RecordFormatter extends BaseFormatter implements TranslatorAwareInterface
      * Get absolute link to record page.
      *
      * @param AbstractRecord $record Record driver
-     *
-     * @return string
      */
     protected function getRecordPageAbsoluteLink(AbstractRecord $record): string
     {
@@ -174,8 +161,6 @@ class RecordFormatter extends BaseFormatter implements TranslatorAwareInterface
      * Get URLs.
      *
      * @param AbstractRecord $record Record driver
-     *
-     * @return array
      */
     protected function getURLs(AbstractRecord $record): array
     {
@@ -188,8 +173,6 @@ class RecordFormatter extends BaseFormatter implements TranslatorAwareInterface
      * @param AbstractRecord $record            Record driver
      * @param array          $fields            Fields to get
      * @param array          $recordFieldConfig Record field configuration
-     *
-     * @return array
      */
     protected function getFields(AbstractRecord $record, array $fields, array $recordFieldConfig): array
     {
@@ -228,8 +211,6 @@ class RecordFormatter extends BaseFormatter implements TranslatorAwareInterface
      * Return record field specs for the API specification.
      *
      * @param array $recordFieldConfig Record field configuration
-     *
-     * @return array
      */
     public function getRecordFieldSpec(array $recordFieldConfig): array
     {
@@ -253,8 +234,6 @@ class RecordFormatter extends BaseFormatter implements TranslatorAwareInterface
      * @param array $results           Results to process (array of record drivers)
      * @param array $requestedFields   Fields to include in response
      * @param array $recordFieldConfig Record field configuration
-     *
-     * @return array
      */
     public function format(array $results, array $requestedFields, array $recordFieldConfig): array
     {

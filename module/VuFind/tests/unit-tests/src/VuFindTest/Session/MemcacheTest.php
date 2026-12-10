@@ -44,8 +44,6 @@ class MemcacheTest extends \VuFindTest\Unit\SessionHandlerTestCase
 {
     /**
      * Test reading a session from the database with Memcache.
-     *
-     * @return void
      */
     public function testRead(): void
     {
@@ -74,8 +72,6 @@ class MemcacheTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test writing a session with default configs (Memcached version).
-     *
-     * @return void
      */
     public function testWriteWithDefaults(): void
     {
@@ -110,8 +106,6 @@ class MemcacheTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test writing a session with non-default configs (Memcached version).
-     *
-     * @return void
      */
     public function testWriteWithNonDefaults(): void
     {
@@ -150,8 +144,6 @@ class MemcacheTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test destroying a session (Memcached version).
-     *
-     * @return void
      */
     public function testDestroy(): void
     {
@@ -185,8 +177,6 @@ class MemcacheTest extends \VuFindTest\Unit\SessionHandlerTestCase
      *
      * @param array       $config Optional configuration
      * @param ?\Memcached $client Optional client object
-     *
-     * @return Memcache
      */
     protected function getHandler(array $config = [], ?\Memcached $client = null): Memcache
     {

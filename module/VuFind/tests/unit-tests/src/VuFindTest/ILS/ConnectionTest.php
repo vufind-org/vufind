@@ -54,8 +54,6 @@ class ConnectionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -74,8 +72,6 @@ class ConnectionTest extends \PHPUnit\Framework\TestCase
      * Set TimedBlocks driver configuration.
      *
      * @param array $timedBlocks timed blocks as defined in Demo.ini
-     *
-     * @return void
      */
     public function setTimedBlocks(array $timedBlocks): void
     {
@@ -88,8 +84,6 @@ class ConnectionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsMethodBlocked.
-     *
-     * @return \Iterator
      */
     public static function isMethodBlockedProvider(): \Iterator
     {
@@ -228,8 +222,6 @@ class ConnectionTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $timedBlocks    timedBlocks as defined in Demo.ini
      * @param bool  $expectedResult The expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isMethodBlockedProvider')]
     public function testIsMethodBlocked(array $timedBlocks, array $expectedResult): void

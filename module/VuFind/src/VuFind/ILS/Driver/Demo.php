@@ -860,8 +860,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Generate random notes and summary for inclusion in a status/holding array.
      *
      * @param int $itemNum Number of item having notes generated
-     *
-     * @return array
      */
     protected function getNotesAndSummary(int $itemNum): array
     {
@@ -881,8 +879,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
 
     /**
      * Get loan type data for inclusion in a holding entry.
-     *
-     * @return array
      */
     protected function getLoanTypeForHolding(): array
     {
@@ -1089,8 +1085,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
 
     /**
      * Generate random fines.
-     *
-     * @return array
      */
     protected function getRandomFines(): array
     {
@@ -1843,8 +1837,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Determine a course ID for findReserves.
      *
      * @param string $course Course ID (or empty for a random choice)
-     *
-     * @return string
      */
     protected function getCourseId(string $course = ''): string
     {
@@ -1855,8 +1847,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Determine a department ID for findReserves.
      *
      * @param string $dept Department ID (or empty for a random choice)
-     *
-     * @return string
      */
     protected function getDepartmentId(string $dept = ''): string
     {
@@ -1867,8 +1857,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Determine an instructor ID for findReserves.
      *
      * @param string $inst Instructor ID (or empty for a random choice)
-     *
-     * @return string
      */
     protected function getInstructorId(string $inst = ''): string
     {
@@ -2964,8 +2952,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Get list of users for whom the provided patron is a proxy.
      *
      * @param array $patron The patron array with username and password
-     *
-     * @return array
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getProxiedUsers(array $patron): array
@@ -2977,8 +2963,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Get list of users who act as proxies for the provided patron.
      *
      * @param array $patron The patron array with username and password
-     *
-     * @return array
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getProxyingUsers(array $patron): array
@@ -2991,8 +2975,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * driver's getURLs method) for the specified bibliographic record.
      *
      * @param string $id Bibliographic record ID
-     *
-     * @return array
      */
     public function getUrlsForRecord(string $id): array
     {

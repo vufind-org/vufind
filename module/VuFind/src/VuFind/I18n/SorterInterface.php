@@ -47,8 +47,6 @@ interface SorterInterface
      *
      * @param string $string1 First string to compare
      * @param string $string2 Second string to compare
-     *
-     * @return int
      */
     public function compare(string $string1, string $string2): int;
 
@@ -56,8 +54,6 @@ interface SorterInterface
      * Sort array by values.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     public function sort(array &$array): bool;
 
@@ -65,8 +61,6 @@ interface SorterInterface
      * Sort array by values and maintain index association.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     public function asort(array &$array): bool;
 
@@ -74,8 +68,6 @@ interface SorterInterface
      * Natural sort by values and maintain index association.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     public function natsort(array &$array): bool;
 }

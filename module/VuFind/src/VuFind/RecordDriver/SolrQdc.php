@@ -69,8 +69,6 @@ class SolrQdc extends SolrDefault implements LocaleSettingsAwareInterface
 
     /**
      * Get the abstract notes.
-     *
-     * @return array
      */
     public function getAbstractNotes(): array
     {

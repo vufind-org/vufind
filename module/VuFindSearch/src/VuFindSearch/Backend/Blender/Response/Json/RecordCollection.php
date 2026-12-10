@@ -133,8 +133,6 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
      * Add an error message.
      *
      * @param mixed $error Error
-     *
-     * @return void
      */
     public function addError($error): void
     {
@@ -175,8 +173,6 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
      * Get delimiter for the given facet field.
      *
      * @param string $field Facet field
-     *
-     * @return string
      */
     public function getFacetDelimiter(string $field): string
     {
@@ -195,8 +191,6 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
      * Collect records from all backends to an associative array.
      *
      * @param array $collections Array of record collections
-     *
-     * @return array
      */
     protected function collectBackendRecords(array $collections): array
     {
@@ -238,8 +232,6 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
      * Store errors from all backends.
      *
      * @param array $collections Array of record collections
-     *
-     * @return void
      */
     protected function addErrorsFromBackends(array $collections): void
     {
@@ -273,8 +265,6 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
      * @param array $backendIds             Available backends
      * @param array $initialResultsBackends List of backends for initial result
      * boosts
-     *
-     * @return string
      */
     protected function getBackendAtPosition(
         int $position,
@@ -296,8 +286,6 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
      * Merge facets.
      *
      * @param array $collections Result collections
-     *
-     * @return array
      */
     protected function getMergedFacets(array $collections): array
     {
@@ -340,8 +328,6 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
      *
      * @param array $collections Result collections
      * @param array $settings    Settings for a single facet field
-     *
-     * @return array
      */
     protected function mapFacetValues(array $collections, array $settings): array
     {
@@ -402,8 +388,6 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
      * ]
      *
      * @param string $value Hierarchical facet value
-     *
-     * @return array
      */
     protected function getHierarchyParentKeys(string $value): array
     {
@@ -421,8 +405,6 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
      * Get facet counts for Blender backend facet.
      *
      * @param array $collections Collections
-     *
-     * @return array
      */
     protected function getBlenderFacetStats(array $collections): array
     {
@@ -452,8 +434,6 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
      * @param string $unmapped     Unmapped facet handling rule
      * @param array  $valueMap     Value map for the field
      * @param bool   $hierarchical Whether the facet is hierarchical
-     *
-     * @return string
      */
     protected function convertFacetValue(
         string $value,

@@ -50,8 +50,6 @@ class ExtendedIniNormalizerTest extends \PHPUnit\Framework\TestCase
      * Test consistent normalization of translation files on disk. This tests not
      * only the functionality of ExtendedIniNormalizer but also the integrity of
      * the language files themselves.
-     *
-     * @return void
      */
     public function testLanguageFileIntegrity(): void
     {
@@ -62,8 +60,6 @@ class ExtendedIniNormalizerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test bypassing of non-language-files.
-     *
-     * @return void
      */
     public function testLanguageFileCheck(): void
     {
@@ -80,8 +76,6 @@ class ExtendedIniNormalizerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test bypassing of files with sections.
-     *
-     * @return void
      */
     public function testLanguageFileSectionCheck(): void
     {
@@ -97,8 +91,6 @@ class ExtendedIniNormalizerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testEscaping.
-     *
-     * @return \Iterator
      */
     public static function escapingProvider(): \Iterator
     {
@@ -110,8 +102,6 @@ class ExtendedIniNormalizerTest extends \PHPUnit\Framework\TestCase
      * Test escaping.
      *
      * @param string $value Value to test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('escapingProvider')]
     public function testEscaping(string $value): void
@@ -127,8 +117,6 @@ class ExtendedIniNormalizerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test key normalization.
-     *
-     * @return void
      */
     public function testKeyNormalization(): void
     {
@@ -145,8 +133,6 @@ class ExtendedIniNormalizerTest extends \PHPUnit\Framework\TestCase
      *
      * @param ExtendedIniNormalizer $normalizer Normalizer to test
      * @param string                $dir        Directory name.
-     *
-     * @return void
      */
     protected function checkDirectory(ExtendedIniNormalizer $normalizer, string $dir): void
     {

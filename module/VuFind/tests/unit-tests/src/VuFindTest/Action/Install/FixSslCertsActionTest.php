@@ -51,8 +51,6 @@ class FixSslCertsActionTest extends AbstractInstallActionTestCase
      * Get an HTTP service whose get() either succeeds or throws a VuFindHttp runtime exception.
      *
      * @param bool $succeeds Whether the HTTPS request succeeds
-     *
-     * @return HttpService
      */
     protected function getHttpService(bool $succeeds): HttpService
     {
@@ -68,8 +66,6 @@ class FixSslCertsActionTest extends AbstractInstallActionTestCase
 
     /**
      * Test that a working SSL connection reports success and redirects to the install home page.
-     *
-     * @return void
      */
     public function testRedirectsHomeWhenSslWorks(): void
     {
@@ -92,8 +88,6 @@ class FixSslCertsActionTest extends AbstractInstallActionTestCase
     /**
      * Test that a failed SSL connection tries the next configuration and increments
      * the "try" counter.
-     *
-     * @return void
      */
     public function testAppliesNextConfigAndRetriesWhenSslFails(): void
     {
@@ -115,8 +109,6 @@ class FixSslCertsActionTest extends AbstractInstallActionTestCase
 
     /**
      * Test that once every candidate configuration has been exhausted, the manual-instructions template is rendered.
-     *
-     * @return void
      */
     public function testRendersInstructionsWhenAllConfigsExhausted(): void
     {

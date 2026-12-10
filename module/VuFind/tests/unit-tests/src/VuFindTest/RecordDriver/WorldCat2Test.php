@@ -46,8 +46,6 @@ class WorldCat2Test extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testMethod().
-     *
-     * @return \Iterator
      */
     public static function methodTests(): \Iterator
     {
@@ -286,8 +284,6 @@ class WorldCat2Test extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that an exception is thrown if the OCLC number is missing.
-     *
-     * @return void
      */
     public function testMissingIdentifier(): void
     {

@@ -127,8 +127,6 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Setup.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -829,8 +827,6 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
     /**
      * Helper function (Callback) to inject different return values
      * for the mock object with different parameters.
-     *
-     * @return bool
      */
     public function handlerMemberAuthNotSuccessfullCallback(): bool
     {
@@ -842,8 +838,6 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
      * for the mock object with different parameters.
      *
      * @param string $param Parameter name
-     *
-     * @return bool
      */
     public function handlerMemberAuthSuccessfullCallback($param): bool
     {
@@ -855,8 +849,6 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
      * for the mock object with different parameters.
      *
      * @param string $param Parameter name
-     *
-     * @return bool
      */
     public function handlerDefaultAuthSuccessfullCallback($param): bool
     {
@@ -866,8 +858,6 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
     /**
      * Helper function (Callback) to inject different return values
      * for the mock object with different parameters.
-     *
-     * @return bool
      */
     public function handlerDefaultAuthNotSuccessfullCallback(): bool
     {
@@ -879,8 +869,6 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
      * for the mock object with different parameters.
      *
      * @param string $param Parameter name
-     *
-     * @return bool
      */
     public function handlerMemberIsOnCampusCallback($param): bool
     {
@@ -898,8 +886,6 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
      * for the mock object with different parameters.
      *
      * @param string $param Parameter name
-     *
-     * @return bool
      */
     public function handlerMemberIsNotOnCampusCallback($param): bool
     {
@@ -912,8 +898,6 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
     /**
      * Helper function (Callback) to inject different return values
      * for the mock object with different parameters.
-     *
-     * @return bool
      */
     public function handlerIsNotAMemberCallback(): bool
     {
@@ -925,8 +909,6 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
      * for the mock object with different parameters.
      *
      * @param string $param Parameter name
-     *
-     * @return bool
      */
     public function handlerIsOnDefaultCampusCallback($param): bool
     {

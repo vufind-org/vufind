@@ -69,8 +69,6 @@ class Record implements RecordInterface
 
     /**
      * Get MARC record.
-     *
-     * @return MarcReader
      */
     public function getMarc(): MarcReader
     {

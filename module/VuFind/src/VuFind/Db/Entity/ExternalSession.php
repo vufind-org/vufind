@@ -95,8 +95,6 @@ class ExternalSession implements ExternalSessionEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -105,8 +103,6 @@ class ExternalSession implements ExternalSessionEntityInterface
 
     /**
      * Get PHP session id string.
-     *
-     * @return string
      */
     public function getSessionId(): string
     {
@@ -117,8 +113,6 @@ class ExternalSession implements ExternalSessionEntityInterface
      * Set PHP session id string.
      *
      * @param string $sessionId PHP session id string
-     *
-     * @return static
      */
     public function setSessionId(string $sessionId): static
     {
@@ -128,8 +122,6 @@ class ExternalSession implements ExternalSessionEntityInterface
 
     /**
      * Get external session id string.
-     *
-     * @return string
      */
     public function getExternalSessionId(): string
     {
@@ -140,8 +132,6 @@ class ExternalSession implements ExternalSessionEntityInterface
      * Set external session id string.
      *
      * @param string $externalSessionId External session id string
-     *
-     * @return static
      */
     public function setExternalSessionId(string $externalSessionId): static
     {
@@ -151,8 +141,6 @@ class ExternalSession implements ExternalSessionEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -164,8 +152,6 @@ class ExternalSession implements ExternalSessionEntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {

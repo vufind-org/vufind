@@ -47,8 +47,6 @@ class GetIdsCommandTest extends TestCase
 {
     /**
      * Test GetIds with GetIdsInterface.
-     *
-     * @return void
      */
     public function testGetIdsInterface(): void
     {
@@ -71,8 +69,6 @@ class GetIdsCommandTest extends TestCase
 
     /**
      * Test GetIds without GetIdsInterface.
-     *
-     * @return void
      */
     public function testGetIdsNoInterface(): void
     {
@@ -95,8 +91,6 @@ class GetIdsCommandTest extends TestCase
 
     /**
      * Test getArguments method.
-     *
-     * @return void
      */
     public function testgetArguments(): void
     {

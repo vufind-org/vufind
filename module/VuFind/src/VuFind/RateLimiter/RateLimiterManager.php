@@ -318,8 +318,6 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
      *
      * @param MvcEvent $event  Event
      * @param array    $filter Filter from configuration
-     *
-     * @return bool
      */
     protected function eventMatchesFilter(MvcEvent $event, array $filter): bool
     {
@@ -352,8 +350,6 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
      * Log a verbose debug message if configured.
      *
      * @param string $msg Message
-     *
-     * @return void
      */
     protected function verboseDebug(string $msg): void
     {
@@ -367,8 +363,6 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
      *
      * @param MvcEvent $event  Request event
      * @param array    $result Rate limiter result
-     *
-     * @return string
      */
     protected function getTooManyRequestsResponseMessage(MvcEvent $event, array $result): string
     {
@@ -388,8 +382,6 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
      * Check if the request is from a crawler.
      *
      * @param MvcEvent $event Request event
-     *
-     * @return bool
      */
     protected function isCrawlerRequest(MvcEvent $event): bool
     {

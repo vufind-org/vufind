@@ -42,8 +42,6 @@ interface ApiInterface
 {
     /**
      * Get API specification fragment for services provided by the action.
-     *
-     * @return array
      */
     public function getApiSpecFragment(): array;
 }

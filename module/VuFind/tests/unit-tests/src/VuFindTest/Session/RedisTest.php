@@ -44,8 +44,6 @@ class RedisTest extends \VuFindTest\Unit\SessionHandlerTestCase
 {
     /**
      * Test reading a session from the database.
-     *
-     * @return void
      */
     public function testRead(): void
     {
@@ -66,8 +64,6 @@ class RedisTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test writing a session with default configs.
-     *
-     * @return void
      */
     public function testWrite(): void
     {
@@ -90,8 +86,6 @@ class RedisTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test destroying a session with default (Redis version 3) support.
-     *
-     * @return void
      */
     public function testDestroyDefault(): void
     {
@@ -114,8 +108,6 @@ class RedisTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test destroying a session with newer (Redis version 4+) support.
-     *
-     * @return void
      */
     public function testDestroyNewRedis(): void
     {
@@ -142,8 +134,6 @@ class RedisTest extends \VuFindTest\Unit\SessionHandlerTestCase
      *
      * @param \Credis_Client $client Client object
      * @param ?array         $config Optional configuration
-     *
-     * @return Redis
      */
     protected function getHandler(\Credis_Client $client, ?array $config = null): Redis
     {

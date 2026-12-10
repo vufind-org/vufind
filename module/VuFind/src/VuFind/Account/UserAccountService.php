@@ -69,8 +69,6 @@ class UserAccountService implements DbServiceAwareInterface
      * @param UserEntityInterface $user           User to delete
      * @param bool                $removeComments Whether to remove user's comments
      * @param bool                $removeRatings  Whether to remove user's ratings
-     *
-     * @return void
      */
     public function purgeUserData(
         UserEntityInterface $user,

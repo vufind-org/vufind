@@ -72,8 +72,6 @@ class Terms implements IteratorAggregate
 
     /**
      * Return aggregated iterator.
-     *
-     * @return Traversable
      */
     public function getIterator(): Traversable
     {

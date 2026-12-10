@@ -185,8 +185,6 @@ class BlockCipher implements LoggerAwareInterface
      *
      * @param string $string    String to pad
      * @param int    $blockSize Target size
-     *
-     * @return string
      */
     protected function pkcs7Pad(string $string, int $blockSize = 32): string
     {
@@ -198,8 +196,6 @@ class BlockCipher implements LoggerAwareInterface
      * Unpad a PKCS#7 string.
      *
      * @param string $string String to unpad
-     *
-     * @return string
      */
     protected function pkcs7Strip(string $string): string
     {
@@ -214,8 +210,6 @@ class BlockCipher implements LoggerAwareInterface
 
     /**
      * Look up appropriate key size for selected algorithm.
-     *
-     * @return int
      */
     protected function getKeySize(): int
     {
@@ -228,7 +222,6 @@ class BlockCipher implements LoggerAwareInterface
      *
      * @param string $key OpenSSL encryption key
      *
-     * @return static
      * @throws InvalidArgumentException
      */
     protected function setOpenSslKey(string $key): static
@@ -245,8 +238,6 @@ class BlockCipher implements LoggerAwareInterface
 
     /**
      * Get the key to use for OpenSSL encryption/decryption.
-     *
-     * @return string
      */
     protected function getOpenSslKey(): string
     {
@@ -262,7 +253,6 @@ class BlockCipher implements LoggerAwareInterface
      * @param string  $algo New algorithm
      * @param ?string $mode New mode (null to keep current setting)
      *
-     * @return static
      * @throws InvalidArgumentException
      */
     protected function setAlgorithmAndMode(string $algo, ?string $mode = null): static
@@ -283,7 +273,6 @@ class BlockCipher implements LoggerAwareInterface
      *
      * @param string $algo New algorithm
      *
-     * @return static
      * @throws InvalidArgumentException
      */
     public function setAlgorithm(string $algo): static
@@ -297,7 +286,6 @@ class BlockCipher implements LoggerAwareInterface
      * @param string $data Data to encrypt
      *
      * @throws InvalidArgumentException
-     * @return string
      */
     protected function openSslEncrypt(string $data): string
     {
@@ -334,7 +322,6 @@ class BlockCipher implements LoggerAwareInterface
      * @param string $data Data to decrypt
      *
      * @throws InvalidArgumentException
-     * @return string
      */
     protected function openSslDecrypt(string $data): string
     {
@@ -359,8 +346,6 @@ class BlockCipher implements LoggerAwareInterface
 
     /**
      * Get the salt (IV) size.
-     *
-     * @return int
      */
     protected function getSaltSize(): int
     {
@@ -374,7 +359,6 @@ class BlockCipher implements LoggerAwareInterface
      *
      * @param string $salt Salt value
      *
-     * @return static
      * @throws InvalidArgumentException
      */
     protected function setSalt(string $salt): static
@@ -385,8 +369,6 @@ class BlockCipher implements LoggerAwareInterface
 
     /**
      * Get an appropriate salt for the current algorithm.
-     *
-     * @return string
      */
     protected function getSalt(): string
     {
@@ -399,8 +381,6 @@ class BlockCipher implements LoggerAwareInterface
 
     /**
      * Get the block size for the selected algorithm.
-     *
-     * @return int
      */
     protected function getBlockSize(): int
     {
@@ -412,7 +392,6 @@ class BlockCipher implements LoggerAwareInterface
      *
      * @param string $key Encryption/decryption key
      *
-     * @return static
      * @throws InvalidArgumentException
      */
     public function setKey(string $key): static
@@ -430,8 +409,6 @@ class BlockCipher implements LoggerAwareInterface
      *
      * @param string $hash   Hash algorithm to measure
      * @param bool   $binary Output in binary mode?
-     *
-     * @return int
      */
     protected function getHashSize(string $hash, bool $binary = false): int
     {
@@ -450,7 +427,6 @@ class BlockCipher implements LoggerAwareInterface
      * @param int    $length     The output size
      *
      * @throws InvalidArgumentException
-     * @return string
      */
     protected function getLegacyPbkdf2(
         string $hash,
@@ -480,8 +456,6 @@ class BlockCipher implements LoggerAwareInterface
      * @param int    $keySize Key size
      * @param ?bool  $legacy  Use legacy pbkdf2 algorithm for compatibility with old data?
      * (pass null to use configured setting)
-     *
-     * @return string
      */
     protected function getPbKdf2(string $salt, int $keySize, ?bool $legacy = null): string
     {
@@ -500,7 +474,6 @@ class BlockCipher implements LoggerAwareInterface
      *
      * @param string $data Data to encrypt
      *
-     * @return string
      * @throws InvalidArgumentException
      */
     public function encrypt(string $data): string
@@ -537,7 +510,6 @@ class BlockCipher implements LoggerAwareInterface
      * @param ?bool  $legacy     Use legacy pbkdf2 algorithm for compatibility with old data?
      * (pass null to use configured setting)
      *
-     * @return string
      * @throws InvalidArgumentException
      */
     protected function setOpenSslKeyAndGetValidationHmac(
@@ -560,7 +532,6 @@ class BlockCipher implements LoggerAwareInterface
      *
      * @param string $data Data to decrypt
      *
-     * @return string|bool
      *
      * @throws InvalidArgumentException
      */

@@ -44,8 +44,6 @@ class NewGenLibTest extends \VuFindTest\Unit\ILSDriverTestCase
 {
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {

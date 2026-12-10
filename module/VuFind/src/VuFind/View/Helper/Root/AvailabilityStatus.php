@@ -121,8 +121,6 @@ class AvailabilityStatus
      * Get html class for availability status.
      *
      * @param AvailabilityStatusInterface $availabilityStatus Availability Status
-     *
-     * @return string
      */
     public function getClass(AvailabilityStatusInterface $availabilityStatus): string
     {
@@ -142,8 +140,6 @@ class AvailabilityStatus
      * Get icon name for availability status.
      *
      * @param AvailabilityStatusInterface $availabilityStatus Availability Status
-     *
-     * @return string
      */
     public function getIcon(AvailabilityStatusInterface $availabilityStatus): string
     {
@@ -163,8 +159,6 @@ class AvailabilityStatus
      * Render ajax status.
      *
      * @param AvailabilityStatusInterface $availabilityStatus Availability Status
-     *
-     * @return string
      */
     public function renderStatusForAjaxResponse(AvailabilityStatusInterface $availabilityStatus): string
     {
@@ -185,8 +179,6 @@ class AvailabilityStatus
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

@@ -131,8 +131,6 @@ class BlenderBackendFactory implements FactoryInterface
      * Create Blender listeners.
      *
      * @param Backend $backend Backend
-     *
-     * @return void
      */
     protected function attachEvents(Backend $backend): void
     {

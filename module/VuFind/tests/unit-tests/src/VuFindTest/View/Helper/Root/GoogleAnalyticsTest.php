@@ -46,8 +46,6 @@ class GoogleAnalyticsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the helper (basic setup).
-     *
-     * @return void
      */
     public function testBasicSetup(): void
     {
@@ -68,8 +66,6 @@ class GoogleAnalyticsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test custom create options.
-     *
-     * @return void
      */
     public function testCustomCreateOptions(): void
     {
@@ -94,8 +90,6 @@ class GoogleAnalyticsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the helper (disabled mode).
-     *
-     * @return void
      */
     public function testDisabled(): void
     {
@@ -107,8 +101,6 @@ class GoogleAnalyticsTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?string $key     GA key (null for disabled)
      * @param array   $options Options for GA helper
-     *
-     * @return string
      */
     protected function renderGA(?string $key, array $options = []): string
     {

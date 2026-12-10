@@ -51,8 +51,6 @@ class FixIlsActionTest extends AbstractInstallActionTestCase
 {
     /**
      * Test that selecting a new driver writes the configuration and redirects to the install home page.
-     *
-     * @return void
      */
     public function testSelectingNewDriverRedirectsHome(): void
     {
@@ -72,8 +70,6 @@ class FixIlsActionTest extends AbstractInstallActionTestCase
 
     /**
      * Test that a failure to write the new driver configuration forwards to FixBasicConfig action.
-     *
-     * @return void
      */
     public function testForwardsToFixBasicConfigWhenConfigWriteFails(): void
     {
@@ -98,8 +94,6 @@ class FixIlsActionTest extends AbstractInstallActionTestCase
 
     /**
      * Test that a real configured driver renders the path to its configuration file.
-     *
-     * @return void
      */
     public function testRendersConfigPathForRealDriver(): void
     {
@@ -123,8 +117,6 @@ class FixIlsActionTest extends AbstractInstallActionTestCase
 
     /**
      * Test that a sample/demo driver offers a list of available real drivers to switch to.
-     *
-     * @return void
      */
     public function testOffersDriverListForDemoDriver(): void
     {

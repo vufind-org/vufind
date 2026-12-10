@@ -390,8 +390,6 @@ class Record implements DbServiceAwareInterface
      * @param UserEntityInterface|int|null     $userOrId  ID of user to load tags from (null for all users)
      * @param string                           $sort      Sort type ('count' or 'tag')
      * @param UserEntityInterface|int|null     $ownerOrId ID of user to check for ownership
-     *
-     * @return array
      */
     public function getTags(
         UserListEntityInterface|int|null $listOrId = null,
@@ -418,8 +416,6 @@ class Record implements DbServiceAwareInterface
      * @param UserEntityInterface|int|null     $userOrId  ID of user to load tags from (null for all users)
      * @param string                           $sort      Sort type ('count' or 'tag')
      * @param UserEntityInterface|int|null     $ownerOrId ID of user to check for ownership
-     *
-     * @return array
      */
     public function getTagsFromFavorites(
         UserListEntityInterface|int|null $listOrId = null,

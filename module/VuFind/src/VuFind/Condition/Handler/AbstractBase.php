@@ -60,7 +60,6 @@ abstract class AbstractBase implements ConditionHandlerInterface
      *
      * @param array $condition Condition
      *
-     * @return bool
      * @throws ConditionException
      */
     public function checkCondition(array $condition): bool
@@ -82,7 +81,6 @@ abstract class AbstractBase implements ConditionHandlerInterface
      *
      * @param array $condition Optionally used for handler specific parameters
      *
-     * @return string
      * @throws ConditionException
      */
     abstract protected function getBaseValue(array $condition): string;
@@ -94,7 +92,6 @@ abstract class AbstractBase implements ConditionHandlerInterface
      * @param string   $baseValue     The value to validate
      * @param string[] $checkedValues Values that are checked against with the comparator
      *
-     * @return bool
      * @throws ConditionException
      */
     protected function handleComparison(

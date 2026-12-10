@@ -2286,8 +2286,6 @@ class SierraRest extends AbstractBase implements
      * Build an API URL from a hierarchy array.
      *
      * @param array $hierarchy Hierarchy
-     *
-     * @return string
      */
     protected function getApiUrlFromHierarchy(array $hierarchy): string
     {
@@ -2564,8 +2562,6 @@ class SierraRest extends AbstractBase implements
      * Get due status for a checkout.
      *
      * @param array $checkout Checkout
-     *
-     * @return string
      */
     protected function getDueStatus(array $checkout): string
     {
@@ -2764,8 +2760,6 @@ class SierraRest extends AbstractBase implements
      * Extract the actual call number from item's call number field.
      *
      * @param string $callNumber Call number field
-     *
-     * @return string
      */
     protected function extractCallNumber(string $callNumber): string
     {
@@ -2776,8 +2770,6 @@ class SierraRest extends AbstractBase implements
      * Get textual messages for orders.
      *
      * @param array $orders Orders
-     *
-     * @return array
      */
     protected function getOrderMessages(array $orders): array
     {
@@ -3079,8 +3071,6 @@ class SierraRest extends AbstractBase implements
      *
      * @param array $item Item from Sierra
      * @param array $bib  Bib record from Sierra
-     *
-     * @return bool
      */
     protected function isHoldable(array $item, array $bib): bool
     {
@@ -3283,8 +3273,6 @@ class SierraRest extends AbstractBase implements
      * @param array  $fields  Fields contained in the data
      * @param array  $data    Data
      * @param int    $ttl     Cache entry life time
-     *
-     * @return void
      */
     protected function putCachedRecordData(string $cacheId, array $fields, array $data, int $ttl): void
     {
@@ -3299,8 +3287,6 @@ class SierraRest extends AbstractBase implements
      * @param string $id     Bib record id
      * @param ?array $fields Fields to request or null for defaults
      * @param ?array $patron Patron information, if available
-     *
-     * @return ?array
      */
     protected function getBibRecord(string $id, ?array $fields = null, ?array $patron = null): ?array
     {
@@ -3318,8 +3304,6 @@ class SierraRest extends AbstractBase implements
      * @param array  $fields Fields to request
      * @param int    $ttl    Cache TTL
      * @param ?array $patron Patron information, if available
-     *
-     * @return ?array
      */
     protected function getRecords(
         array $ids,
@@ -3380,8 +3364,6 @@ class SierraRest extends AbstractBase implements
      * @param array  $ids    Bib record ids
      * @param ?array $fields Fields to request or null for defaults
      * @param ?array $patron Patron information, if available
-     *
-     * @return ?array
      */
     protected function getBibRecords(array $ids, ?array $fields = null, ?array $patron = null): ?array
     {
@@ -3397,8 +3379,6 @@ class SierraRest extends AbstractBase implements
      * @param array  $ids    Item record ids
      * @param ?array $fields Fields to request or null for defaults
      * @param ?array $patron Patron information, if available
-     *
-     * @return ?array
      */
     protected function getItemRecords(array $ids, ?array $fields = null, ?array $patron = null): ?array
     {
@@ -3414,8 +3394,6 @@ class SierraRest extends AbstractBase implements
      * @param string $id     Bib record id
      * @param ?array $fields Fields to request or null for defaults
      * @param ?array $patron Patron information, if available
-     *
-     * @return array
      */
     protected function getItemsForBibRecord(
         string $id,
@@ -3524,8 +3502,6 @@ class SierraRest extends AbstractBase implements
      *
      * @param string $username The patron username
      * @param string $password The patron password
-     *
-     * @return array
      */
     protected function getPatronInformationFromAuthToken(
         string $username,
@@ -3567,8 +3543,6 @@ class SierraRest extends AbstractBase implements
      *
      * @param string $username Username
      * @param string $password Password
-     *
-     * @return array|null
      */
     protected function authenticatePatron(
         string $username,
@@ -3613,7 +3587,6 @@ class SierraRest extends AbstractBase implements
      * @param string  $validationField Field to use for validation
      * @param ?string $password        Value to use in validation
      *
-     * @return ?array
      * @throws \Exception
      */
     protected function validatePatron(
@@ -3639,8 +3612,6 @@ class SierraRest extends AbstractBase implements
      *
      * @param string $username Username
      * @param string $password Password
-     *
-     * @return array|null
      */
     protected function authenticatePatronV5(
         string $username,
@@ -3693,8 +3664,6 @@ class SierraRest extends AbstractBase implements
      * @param string $username Username
      * @param string $password Password
      * @param string $method   Authentication method
-     *
-     * @return array|null
      */
     protected function authenticatePatronV6(
         string $username,
@@ -3729,8 +3698,6 @@ class SierraRest extends AbstractBase implements
      *
      * @param array $transactions Transaction list
      * @param array $patron       The patron array from patronLogin
-     *
-     * @return array
      */
     protected function getItemsWithBibsForTransactions(
         array $transactions,
@@ -3837,7 +3804,6 @@ class SierraRest extends AbstractBase implements
      * @param $holdId the id of the hold from Sierra
      * @param $bibId  the id of the bib from Sierra
      *
-     * @return array
      *
      * @throws ILSException
      */
@@ -3885,7 +3851,6 @@ class SierraRest extends AbstractBase implements
      * @param $checkOutId the id of the checkout from Sierra
      * @param $bibId      the id of the bib from Sierra
      *
-     * @return array
      *
      * @throws ILSException
      */
@@ -3930,8 +3895,6 @@ WHERE
      *
      * @param array $fine       Fine
      * @param array $sierraFine Sierra fine entry
-     *
-     * @return bool
      */
     protected function fineIsPayable(array $fine, array $sierraFine): bool
     {
@@ -3955,8 +3918,6 @@ WHERE
      * Get a product code for a fine.
      *
      * @param array $fine Fine
-     *
-     * @return ?string
      */
     protected function getFineProductCode(array $fine): ?string
     {

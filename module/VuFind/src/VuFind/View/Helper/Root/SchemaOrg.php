@@ -62,8 +62,6 @@ class SchemaOrg
      * Format schema.org attributes (if enabled).
      *
      * @param array $attributes HTML attributes (in key/value format)
-     *
-     * @return string
      */
     public function getAttributes(array $attributes): string
     {
@@ -76,8 +74,6 @@ class SchemaOrg
      *
      * @param string $tag        Tag name
      * @param array  $attributes Tag attributes
-     *
-     * @return string
      */
     public function getTag(string $tag, array $attributes): string
     {
@@ -91,8 +87,6 @@ class SchemaOrg
      * @param string $href       Link target
      * @param string $property   Property attribute
      * @param array  $attributes Additional attributes (optional)
-     *
-     * @return string
      */
     public function getLink(string $href, string $property, array $attributes = []): string
     {
@@ -105,8 +99,6 @@ class SchemaOrg
      * @param string $property   Property name
      * @param string $content    Property value
      * @param array  $attributes Additional attributes (optional)
-     *
-     * @return string
      */
     public function getMeta(string $property, string $content, array $attributes = []): string
     {
@@ -117,8 +109,6 @@ class SchemaOrg
      * Get all record types for the given record.
      *
      * @param RecordDriver $driver Record Driver
-     *
-     * @return array
      */
     public function getRecordTypesArray(RecordDriver $driver): array
     {
@@ -129,8 +119,6 @@ class SchemaOrg
      * Get all record types for the given record.
      *
      * @param RecordDriver $driver Record Driver
-     *
-     * @return string
      */
     public function getRecordTypes(RecordDriver $driver): string
     {
@@ -139,8 +127,6 @@ class SchemaOrg
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

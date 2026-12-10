@@ -61,8 +61,6 @@ class OaiResumptionService extends AbstractDbService implements
      * Removes tokens expired more than a day ago. This allows the ExpireOaiResumptionTokensCommand
      * to do the work in background if it's enabled.
      * Removal is done in a loop to avoid long database locks.
-     *
-     * @return void
      */
     public function removeExpired(): void
     {
@@ -77,8 +75,6 @@ class OaiResumptionService extends AbstractDbService implements
      * is not found.
      *
      * @param string $id Id to use for the search.
-     *
-     * @return ?OaiResumptionEntityInterface
      */
     public function findWithId(string $id): ?OaiResumptionEntityInterface
     {
@@ -96,8 +92,6 @@ class OaiResumptionService extends AbstractDbService implements
      * is not found.
      *
      * @param string $token Token used for the search.
-     *
-     * @return ?OaiResumptionEntityInterface
      */
     public function findWithToken(string $token): ?OaiResumptionEntityInterface
     {
@@ -115,7 +109,6 @@ class OaiResumptionService extends AbstractDbService implements
      *
      * @param int $id Id used for the search.
      *
-     * @return ?OaiResumptionEntityInterface
      * @todo   In future, we should migrate data to prevent null token fields, which will make this method obsolete.
      */
     protected function findWithLegacyIdToken(int $id): ?OaiResumptionEntityInterface
@@ -134,7 +127,6 @@ class OaiResumptionService extends AbstractDbService implements
      *
      * @param string $tokenOrId Token or id
      *
-     * @return ?OaiResumptionEntityInterface
      * @todo   In future, we should migrate data to prevent null token fields, which will make this method obsolete.
      */
     final public function findWithTokenOrLegacyIdToken(string $tokenOrId): ?OaiResumptionEntityInterface
@@ -151,8 +143,6 @@ class OaiResumptionService extends AbstractDbService implements
 
     /**
      * Generate a random token using random_bytes and bin2hex.
-     *
-     * @return string
      */
     protected function createRandomToken(): string
     {
@@ -165,7 +155,6 @@ class OaiResumptionService extends AbstractDbService implements
      * @param array    $params Parameters associated with the token.
      * @param DateTime $expiry Expiration time for the token.
      *
-     * @return OaiResumptionEntityInterface
      * @throws \Exception
      */
     public function createAndPersistToken(array $params, DateTime $expiry): OaiResumptionEntityInterface
@@ -194,8 +183,6 @@ class OaiResumptionService extends AbstractDbService implements
 
     /**
      * Create a OaiResumption entity object.
-     *
-     * @return OaiResumptionEntityInterface
      */
     public function createEntity(): OaiResumptionEntityInterface
     {
@@ -206,8 +193,6 @@ class OaiResumptionService extends AbstractDbService implements
      * Encode an array of parameters into the object.
      *
      * @param array $params Parameters to save.
-     *
-     * @return string
      */
     protected function encodeParams(array $params): string
     {
@@ -249,8 +234,6 @@ class OaiResumptionService extends AbstractDbService implements
      * NOTE: This method is useful because it helps with mocking dates in tests.
      *
      * @param string $datetime Time to return
-     *
-     * @return DateTime
      */
     protected function getDateTime(string $datetime = 'now'): DateTime
     {

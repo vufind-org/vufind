@@ -47,8 +47,6 @@ class RecordsHelperTest extends TestCase
 {
     /**
      * Test getDrivers with empty array.
-     *
-     * @return void
      */
     public function testGetDriversWithEmptyArray(): void
     {
@@ -66,8 +64,6 @@ class RecordsHelperTest extends TestCase
 
     /**
      * Test getDrivers with valid records.
-     *
-     * @return void
      */
     public function testGetDriversWithValidRecords(): void
     {
@@ -117,8 +113,6 @@ class RecordsHelperTest extends TestCase
 
     /**
      * Test getDrivers with records missing id field.
-     *
-     * @return void
      */
     public function testGetDriversWithMissingId(): void
     {
@@ -153,8 +147,6 @@ class RecordsHelperTest extends TestCase
 
     /**
      * Test getDrivers with records using default search backend.
-     *
-     * @return void
      */
     public function testGetDriversWithDefaultSearchBackend(): void
     {
@@ -206,8 +198,6 @@ class RecordsHelperTest extends TestCase
      * Test collectRequestStats when ajax is enabled.
      *
      * @param array $config Configuration data
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('ajaxConfigProvider')]
     public function testCollectRequestStatsWithAjaxEnabled(array $config): void
@@ -246,8 +236,6 @@ class RecordsHelperTest extends TestCase
 
     /**
      * Test collectRequestStats when ajax is disabled.
-     *
-     * @return void
      */
     public function testCollectRequestStatsWithAjaxDisabled(): void
     {
@@ -268,8 +256,6 @@ class RecordsHelperTest extends TestCase
 
     /**
      * Test collectRequestStats with empty records array.
-     *
-     * @return void
      */
     public function testCollectRequestStatsWithEmptyRecords(): void
     {
@@ -289,8 +275,6 @@ class RecordsHelperTest extends TestCase
 
     /**
      * Test getDrivers maintains correct order from loadBatch.
-     *
-     * @return void
      */
     public function testGetDriversMaintainsOrder(): void
     {

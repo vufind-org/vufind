@@ -45,8 +45,6 @@ class NextPrevNavTest extends \VuFindTest\Integration\MinkTestCase
      * and a search which returns no results is run
      * when a record page is visited no next prev navigation should be shown
      * and no exception should be thrown.
-     *
-     * @return void
      */
     public function testEmptySearchResultsCauseNoProblems(): void
     {
@@ -76,8 +74,6 @@ class NextPrevNavTest extends \VuFindTest\Integration\MinkTestCase
      * If next_prev_navigation and first_last_navigation are set to true
      * and a search results have been loaded via JS the navigation should
      * be shown in the results.
-     *
-     * @return void
      */
     public function testJSCauseNoProblems(): void
     {
@@ -104,8 +100,6 @@ class NextPrevNavTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * If the total result count decreases during the next-prev navigation controls should update.
-     *
-     * @return void
      */
     public function testDecreasedResultCountChangesCauseNoProblems(): void
     {

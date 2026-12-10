@@ -81,8 +81,6 @@ abstract class AbstractOaiServerAction extends AbstractTemplateRenderingAction i
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
      * @param Server                 $server   Class for handling OAI requests
-     *
-     * @return ResponseInterface
      */
     protected function handleOAI(
         ServerRequestInterface $request,

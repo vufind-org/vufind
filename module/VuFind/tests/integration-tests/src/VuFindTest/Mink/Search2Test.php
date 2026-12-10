@@ -42,8 +42,6 @@ class Search2Test extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Test that out of range search results page detection redirects to the right place.
-     *
-     * @return void
      */
     public function testOutOfRangePageDetection(): void
     {

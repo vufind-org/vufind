@@ -158,8 +158,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get backend identifier.
-     *
-     * @return string
      */
     public function getBackendId(): string
     {
@@ -173,8 +171,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Set backend identifier.
      *
      * @param string $id Backend identifier
-     *
-     * @return static
      */
     public function setBackendId(string $id): static
     {
@@ -184,8 +180,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get "check enabled" flag.
-     *
-     * @return bool
      */
     public function getCheckEnabled(): bool
     {
@@ -196,8 +190,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Set "check enabled" flag.
      *
      * @param bool $checkEnabled Check enabled?
-     *
-     * @return static
      */
     public function setCheckEnabled(bool $checkEnabled): static
     {
@@ -207,8 +199,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get default tab.
-     *
-     * @return ?string
      */
     public function getDefaultTab(): ?string
     {
@@ -223,8 +213,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Set default tab.
      *
      * @param ?string $tab Default tab
-     *
-     * @return static
      */
     public function setDefaultTab(?string $tab): static
     {
@@ -234,8 +222,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get fallback default tab.
-     *
-     * @return ?string
      */
     public function getFallbackDefaultTab(): ?string
     {
@@ -246,8 +232,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Set fallback default tab.
      *
      * @param ?string $tab Fallback default tab
-     *
-     * @return static
      */
     public function setFallbackDefaultTab(?string $tab): static
     {
@@ -264,8 +248,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      *
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
-     *
-     * @return ?ResponseInterface
      */
     protected function validateActionConfig(
         ServerRequestInterface $request,
@@ -294,8 +276,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Create view params array.
      *
      * @param array $params Parameters
-     *
-     * @return array
      */
     protected function getTemplateParams(array $params = []): array
     {
@@ -312,8 +292,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * @param ?ParamBag $params Search backend parameters
      * @param bool      $force  Set to true to force a reload of the record, even if
      * already loaded (useful if loading a record using different parameters)
-     *
-     * @return AbstractRecordDriver
      */
     protected function loadRecord(?ParamBag $params = null, bool $force = false): AbstractRecordDriver
     {
@@ -338,8 +316,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Support method to load tab information from the RecordTab PluginManager.
-     *
-     * @return void
      */
     protected function loadTabDetails(): void
     {
@@ -355,8 +331,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get all tab information for a given driver.
-     *
-     * @return array
      */
     protected function getAllTabs(): array
     {
@@ -368,8 +342,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get names of tabs to be loaded in the background.
-     *
-     * @return array
      */
     protected function getBackgroundTabs(): array
     {
@@ -383,8 +355,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Get extra scripts required by tabs.
      *
      * @param array $tabs Tab names to consider
-     *
-     * @return array
      */
     protected function getTabsExtraScripts(array $tabs): array
     {
@@ -405,8 +375,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      *
      * @param string $tab  Name of tab to display
      * @param bool   $ajax Are we in AJAX mode?
-     *
-     * @return ResponseInterface
      */
     protected function showTab(string $tab, bool $ajax = false): ResponseInterface
     {
@@ -453,8 +421,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Get the template to use for rendering a record tab.
      *
      * @param bool $ajax Is this an AJAX tab request?
-     *
-     * @return string
      */
     protected function getTabTemplate(bool $ajax): string
     {
@@ -465,8 +431,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Get tab manager.
      *
      * This may be overridden e.g. to set the context.
-     *
-     * @return TabManager
      */
     protected function getRecordTabManager(): TabManager
     {
@@ -478,8 +442,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      *
      * @param string  $params Parameters to append to record URL.
      * @param ?string $tab    Record tab to display (null for default).
-     *
-     * @return ResponseInterface
      */
     protected function redirectToRecord(string $params = '', ?string $tab = null): ResponseInterface
     {

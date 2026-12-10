@@ -53,8 +53,6 @@ class ForwardHelperTest extends TestCase
 {
     /**
      * Test forwarding to an invalid action.
-     *
-     * @return void
      */
     public function testInvalidAction(): void
     {
@@ -72,8 +70,6 @@ class ForwardHelperTest extends TestCase
 
     /**
      * Test forwarding to a valid action.
-     *
-     * @return void
      */
     public function testValidAction(): void
     {
@@ -99,8 +95,6 @@ class ForwardHelperTest extends TestCase
              * Set helper plugin manager.
              *
              * @param HelperPluginManager $helperPluginManager Helper plugin manager
-             *
-             * @return static
              */
             public function setHelperPluginManager(HelperPluginManager $helperPluginManager): static
             {
@@ -111,8 +105,6 @@ class ForwardHelperTest extends TestCase
              * Set route helper.
              *
              * @param RouteHelper $routeHelper Route helper
-             *
-             * @return static
              */
             public function setRouteHelper(RouteHelper $routeHelper): static
             {
@@ -123,8 +115,6 @@ class ForwardHelperTest extends TestCase
              * Set session settings.
              *
              * @param SessionSettings $sessionSettings Session settings
-             *
-             * @return static
              */
             public function setSessionSettings(SessionSettings $sessionSettings): static
             {
@@ -136,8 +126,6 @@ class ForwardHelperTest extends TestCase
              *
              * @param ServerRequestInterface $request  Request
              * @param ResponseInterface      $response Response
-             *
-             * @return ResponseInterface
              */
             public function __invoke(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
             {

@@ -46,8 +46,6 @@ class RawJsonSearchCommandTest extends TestCase
 {
     /**
      * Test that an error is thrown for unsupported backends.
-     *
-     * @return void
      */
     public function testUnsupportedBackend(): void
     {
@@ -61,8 +59,6 @@ class RawJsonSearchCommandTest extends TestCase
 
     /**
      * Test that a supported backend behaves as expected.
-     *
-     * @return void
      */
     public function testSupportedBackend(): void
     {

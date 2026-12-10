@@ -94,8 +94,6 @@ class ChannelLoader
      * Load the configuration settings for the specified channel provider.
      *
      * @param string $providerId Provider ID
-     *
-     * @return array
      */
     protected function getConfigByProviderId(string $providerId): array
     {

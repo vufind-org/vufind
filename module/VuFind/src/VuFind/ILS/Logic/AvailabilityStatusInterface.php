@@ -72,8 +72,6 @@ interface AvailabilityStatusInterface
 
     /**
      * Check if available.
-     *
-     * @return bool
      */
     public function isAvailable(): bool;
 
@@ -81,15 +79,11 @@ interface AvailabilityStatusInterface
      * Check if item has given availability status.
      *
      * @param int $availability Availability status
-     *
-     * @return bool
      */
     public function is(int $availability): bool;
 
     /**
      * Check if status should be visible.
-     *
-     * @return bool
      */
     public function isVisibleInHoldings(): bool;
 
@@ -97,43 +91,31 @@ interface AvailabilityStatusInterface
      * Set visibility status.
      *
      * @param bool $visibilityInHoldingsTab Visibility toggle
-     *
-     * @return AvailabilityStatus
      */
     public function setVisibilityInHoldings(bool $visibilityInHoldingsTab): AvailabilityStatus;
 
     /**
      * Get status description.
-     *
-     * @return string
      */
     public function getStatusDescription(): string;
 
     /**
      * Get extra status information.
-     *
-     * @return array
      */
     public function getExtraStatusInformation(): array;
 
     /**
      * Get status description tokens. Used when status description is being translated.
-     *
-     * @return array
      */
     public function getStatusDescriptionTokens(): array;
 
     /**
      * Get schema.org availability URI.
-     *
-     * @return ?string
      */
     public function getSchemaAvailabilityUri(): ?string;
 
     /**
      * Convert availability to a string.
-     *
-     * @return string
      */
     public function availabilityAsString(): string;
 
@@ -141,15 +123,11 @@ interface AvailabilityStatusInterface
      * Compares priority with other availability status for acquiring overall status of multiple status.
      *
      * @param AvailabilityStatusInterface $other Other Availability Status
-     *
-     * @return int
      */
     public function compareTo(AvailabilityStatusInterface $other): int;
 
     /**
      * Get status priority.
-     *
-     * @return int
      */
     public function getPriority(): int;
 }

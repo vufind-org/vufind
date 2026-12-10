@@ -52,8 +52,6 @@ class EmailTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test default email values with no configuration specified.
-     *
-     * @return void
      */
     public function testDefaultEmailBehaviorNoConfig(): void
     {
@@ -67,8 +65,6 @@ class EmailTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test default email values with configuration specified.
-     *
-     * @return void
      */
     public function testDefaultEmailBehaviorWithConfig(): void
     {
@@ -89,8 +85,6 @@ class EmailTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test extracting user data from the user object.
-     *
-     * @return void
      */
     public function testExtractDataFromUserObject(): void
     {
@@ -107,8 +101,6 @@ class EmailTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test extracting user data from the request.
-     *
-     * @return void
      */
     public function testExtractDataFromRequest(): void
     {
@@ -128,8 +120,6 @@ class EmailTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test absent user object handling.
-     *
-     * @return void
      */
     public function testHandleMissingUserObject(): void
     {
@@ -143,8 +133,6 @@ class EmailTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test success with a user.
-     *
-     * @return void
      */
     public function testSuccessWithUser(): void
     {
@@ -181,8 +169,6 @@ class EmailTest extends \PHPUnit\Framework\TestCase
      * @param array $config             Configuration array
      * @param int   $expectedSendCount  Expected number of calls to send an email
      * @param array $expectedSendParams Expected email send params
-     *
-     * @return Email
      */
     protected function getHandler(array $config = [], int $expectedSendCount = 0, array $expectedSendParams = []): Email
     {

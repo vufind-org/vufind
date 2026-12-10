@@ -55,8 +55,6 @@ class BrowZineTest extends \PHPUnit\Framework\TestCase
      * Given a connector, wrap it up in a backend and backend manager.
      *
      * @param Connector $connector Connector
-     *
-     * @return BackendManager
      */
     protected function getBackendManager(Connector $connector): BackendManager
     {
@@ -94,8 +92,6 @@ class BrowZineTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testDOIApiSuccess().
-     *
-     * @return \Iterator
      */
     public static function doiProvider(): \Iterator
     {
@@ -230,8 +226,6 @@ class BrowZineTest extends \PHPUnit\Framework\TestCase
      * @param array  $identifierLinksConfig     BrowZine configuration for identifier links
      * @param ?array $doiServicesConfig         BrowZine configuration for DOI services
      * @param ?array $bestIntegratorLinksConfig BrowZine configuration for bestIntegratorLinks
-     *
-     * @return BrowZine
      */
     protected function getBrowZineHandler(
         array $ids,
@@ -271,8 +265,6 @@ class BrowZineTest extends \PHPUnit\Framework\TestCase
      * @param array  $doiServicesConfig         BrowZine configuration for DOI services
      * @param ?array $bestIntegratorLinksConfig BrowZine configuration for bestIntegratorLinks
      * @param ?array $expectedResponse          Expected response
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('doiProvider')]
     public function testDOIApiSuccess(
@@ -303,8 +295,6 @@ class BrowZineTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an ISSN API response.
-     *
-     * @return void
      */
     public function testISSNApiSuccess(): void
     {

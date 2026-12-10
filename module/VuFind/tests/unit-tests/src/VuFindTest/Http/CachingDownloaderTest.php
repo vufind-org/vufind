@@ -51,8 +51,6 @@ class CachingDownloaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testDownload.
-     *
-     * @return \Iterator
      */
     public static function downloadProvider(): \Iterator
     {
@@ -64,8 +62,6 @@ class CachingDownloaderTest extends \PHPUnit\Framework\TestCase
      * Test a download.
      *
      * @param bool $cacheEnabled Is the cache enabled?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('downloadProvider')]
     public function testDownload(bool $cacheEnabled): void
@@ -134,8 +130,6 @@ class CachingDownloaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test exception handling.
-     *
-     * @return void
      */
     public function testException(): void
     {

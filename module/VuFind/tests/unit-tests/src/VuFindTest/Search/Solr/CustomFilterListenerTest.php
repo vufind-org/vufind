@@ -51,8 +51,6 @@ class CustomFilterListenerTest extends \PHPUnit\Framework\TestCase
      * Get a mock backend.
      *
      * @param string $id ID of fake backend.
-     *
-     * @return Backend
      */
     protected function getMockBackend(string $id = 'Solr'): Backend
     {
@@ -66,8 +64,6 @@ class CustomFilterListenerTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $normal   Normal custom filters
      * @param array $inverted Inverted custom filters
-     *
-     * @return CustomFilterListener
      */
     protected function getListener(
         array $normal = [],
@@ -78,8 +74,6 @@ class CustomFilterListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test attaching listener.
-     *
-     * @return void
      */
     public function testAttach(): void
     {
@@ -95,8 +89,6 @@ class CustomFilterListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test remapping of custom filters.
-     *
-     * @return void
      */
     public function testRemapping(): void
     {
@@ -116,8 +108,6 @@ class CustomFilterListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we don't apply changes to the wrong backend.
-     *
-     * @return void
      */
     public function testMismatchedBackendIsIgnored(): void
     {
@@ -137,8 +127,6 @@ class CustomFilterListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we don't apply changes to the wrong context.
-     *
-     * @return void
      */
     public function testWrongContextIsIgnored(): void
     {
@@ -159,8 +147,6 @@ class CustomFilterListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test inverted filter functionality (part 1) -- if the inverted filter is
      * not set, the filter should be applied.
-     *
-     * @return void
      */
     public function testMissingInvertedFilterAddsContent(): void
     {
@@ -181,8 +167,6 @@ class CustomFilterListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test inverted filter functionality (part 2) -- if the inverted filter is
      * set, the filter should not be applied.
-     *
-     * @return void
      */
     public function testInvertedFilterPreventsAdditionOfContent(): void
     {

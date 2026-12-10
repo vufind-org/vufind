@@ -47,8 +47,6 @@ class PaymentFeeService extends AbstractDbService implements PaymentFeeServiceIn
 {
     /**
      * Create a PaymentFee entity object.
-     *
-     * @return PaymentFeeEntityInterface
      */
     public function createEntity(): PaymentFeeEntityInterface
     {

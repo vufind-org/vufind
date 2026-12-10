@@ -61,8 +61,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
      *
      * @param bool $extended          Include extended (unique/anonymous) stats.
      * @param bool $caseSensitiveTags Should we treat tags case-sensitively?
-     *
-     * @return array
      */
     public function getStatistics(bool $extended = false, bool $caseSensitiveTags = false): array
     {
@@ -87,8 +85,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
      * @param string $sort          Sort type
      * @param int    $limit         Maximum results to retrieve
      * @param bool   $caseSensitive Should tags be treated as case-sensitive?
-     *
-     * @return array
      */
     public function getNonListTagsFuzzilyMatchingString(
         string $text,
@@ -194,8 +190,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
      * @param ?int    $limit         Limit for results (null for none)
      * @param bool    $fuzzy         Are we doing an exact (false) or fuzzy (true) search?
      * @param ?bool   $caseSensitive Should search be case sensitive? (Ignored when fuzzy = true)
-     *
-     * @return array
      */
     public function getResourcesMatchingTagQuery(
         string $q,
@@ -257,8 +251,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
      * @param array                        $extraWhereClauses Extra where clauses to apply to query
      * @param array                        $extraParameters   Extra parameters to provide with query
      * @param bool                         $caseSensitive     Should tags be treated case-sensitively?
-     *
-     * @return array
      */
     protected function getRecordTagsWithDoctrine(
         string $id,
@@ -315,8 +307,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
      * @param string $sort          Sort/search parameter
      * @param int    $limit         Maximum number of tags (default = 100, < 1 = no limit)
      * @param bool   $caseSensitive Treat tags as case-sensitive?
-     *
-     * @return array
      */
     public function getTagBrowseList(string $sort, int $limit, bool $caseSensitive = false): array
     {
@@ -336,8 +326,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
      * @param string                           $sort          Sort type ('count' or 'tag')
      * @param UserEntityInterface|int|null     $ownerOrId     ID of user to check for ownership
      * @param bool                             $caseSensitive Treat tags as case-sensitive?
-     *
-     * @return array
      */
     public function getRecordTags(
         string $id,
@@ -380,8 +368,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
      * @param UserEntityInterface|int|null     $ownerOrId     ID of user to check for ownership
      * (this will not filter the result list, but rows owned by this user will have an is_me column set to 1)
      * @param bool                             $caseSensitive Treat tags as case-sensitive?
-     *
-     * @return array
      */
     public function getRecordTagsFromFavorites(
         string $id,
@@ -424,8 +410,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
      * @param UserEntityInterface|int|null $ownerOrId     Entity/ID representing user to check for ownership
      * (this will not filter the result list, but rows owned by this user will have an is_me column set to 1)
      * @param bool                         $caseSensitive Treat tags as case-sensitive?
-     *
-     * @return array
      */
     public function getRecordTagsNotInFavorites(
         string $id,
@@ -454,8 +438,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
      *
      * @param TagsEntityInterface $target Target tag
      * @param TagsEntityInterface $source Source tag
-     *
-     * @return void
      */
     public function mergeTags(TagsEntityInterface $target, TagsEntityInterface $source): void
     {
@@ -495,8 +477,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
      * tags have introduced problems).
      *
      * @param bool $caseSensitive Treat tags as case-sensitive?
-     *
-     * @return array
      */
     public function getDuplicateTags(bool $caseSensitive = false): array
     {
@@ -525,8 +505,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
      * @param ?string                          $source        Filter for tags tied to a specific record source (null
      * for no filter).
      * @param bool                             $caseSensitive Treat tags as case-sensitive?
-     *
-     * @return array
      */
     public function getUserTagsFromFavorites(
         UserEntityInterface|int $userOrId,
@@ -602,8 +580,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
 
     /**
      * Delete orphaned tags (those not present in resource_tags) from the tags table.
-     *
-     * @return void
      */
     public function deleteOrphanedTags(): void
     {
@@ -618,8 +594,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
      * Retrieve a tag by ID.
      *
      * @param int $id Tag ID
-     *
-     * @return ?TagsEntityInterface
      */
     public function getTagById(int $id): ?TagsEntityInterface
     {
@@ -628,8 +602,6 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
 
     /**
      * Create a new Tag entity.
-     *
-     * @return TagsEntityInterface
      */
     public function createEntity(): TagsEntityInterface
     {

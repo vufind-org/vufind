@@ -59,8 +59,6 @@ class PrintArrayHtmlTest extends AbstractMakeTagTestCase
 
     /**
      * Data provider for test.
-     *
-     * @return \Iterator
      */
     public static function getPrintArrayHtmlData(): \Iterator
     {
@@ -363,8 +361,6 @@ class PrintArrayHtmlTest extends AbstractMakeTagTestCase
      *
      * @param array|string $entry    Array to print
      * @param string       $expected Expected HTML
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getPrintArrayHtmlData')]
     public function testPrintArrayHtml($entry, string $expected): void

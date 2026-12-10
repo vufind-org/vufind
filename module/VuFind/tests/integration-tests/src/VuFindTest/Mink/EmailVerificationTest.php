@@ -48,8 +48,6 @@ final class EmailVerificationTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -58,8 +56,6 @@ final class EmailVerificationTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test the email verification process.
-     *
-     * @return void
      */
     public function testEmailVerification(): void
     {
@@ -127,8 +123,6 @@ final class EmailVerificationTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test changing email address.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testEmailVerification')]
     public function testEmailAddressChange(): void
@@ -223,8 +217,6 @@ final class EmailVerificationTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

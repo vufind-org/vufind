@@ -49,8 +49,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Is this a fuzzy search?
-     *
-     * @return bool
      */
     public function isFuzzyTagSearch(): bool
     {
@@ -62,8 +60,6 @@ class Params extends \VuFind\Search\Base\Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     public function initFromRequest(array $request): void
     {

@@ -75,8 +75,6 @@ interface RatingsServiceInterface extends DbServiceInterface
      * Deletes all ratings by a user.
      *
      * @param UserEntityInterface|int $userOrId User object or identifier
-     *
-     * @return void
      */
     public function deleteByUser(UserEntityInterface|int $userOrId): void;
 
@@ -85,15 +83,11 @@ interface RatingsServiceInterface extends DbServiceInterface
      *
      * @param array $ids    Array of rating ids
      * @param int   $userId User ID
-     *
-     * @return void
      */
     public function deleteByIdsAndUserId(array $ids, int $userId): void;
 
     /**
      * Get statistics on use of Ratings.
-     *
-     * @return array
      */
     public function getStatistics(): array;
 
@@ -120,8 +114,6 @@ interface RatingsServiceInterface extends DbServiceInterface
      * @param int    $limit  Limit
      * @param int    $page   Page
      * @param string $sort   Sort
-     *
-     * @return \Laminas\Paginator\Paginator
      */
     public function getRatingsPaginator(
         int $userId,

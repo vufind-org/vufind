@@ -42,8 +42,6 @@ interface SearchClassIdInterface extends ActionConfigInterface
 {
     /**
      * Get search class identifier.
-     *
-     * @return string
      */
     public function getSearchClassId(): string;
 
@@ -51,8 +49,6 @@ interface SearchClassIdInterface extends ActionConfigInterface
      * Set search class identifier.
      *
      * @param string $id Search class identifier
-     *
-     * @return static
      */
     public function setSearchClassId(string $id): static;
 }

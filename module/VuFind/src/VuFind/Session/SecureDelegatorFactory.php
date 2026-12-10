@@ -82,8 +82,6 @@ class SecureDelegatorFactory implements DelegatorFactoryInterface
      *
      * @param ContainerInterface $container Service Container
      * @param HandlerInterface   $handler   Wrapped session handler
-     *
-     * @return HandlerInterface
      */
     protected function delegate(
         ContainerInterface $container,

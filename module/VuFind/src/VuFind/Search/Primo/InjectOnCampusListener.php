@@ -70,8 +70,6 @@ class InjectOnCampusListener
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
     public function attach(SharedEventManagerInterface $manager): void
     {
@@ -84,8 +82,6 @@ class InjectOnCampusListener
 
     /**
      * Determines, which value is needed for the onCampus parameter.
-     *
-     * @return bool
      */
     protected function getOnCampus(): bool
     {
@@ -100,8 +96,6 @@ class InjectOnCampusListener
      * Set up onCampus Listener.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPre(EventInterface $event): EventInterface
     {

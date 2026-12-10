@@ -50,7 +50,6 @@ trait DirUtilityTrait
      * @param string $src  Source directory
      * @param string $dest Target directory
      *
-     * @return void
      *
      * @throws FileAccess
      */
@@ -83,7 +82,6 @@ trait DirUtilityTrait
      *
      * @param string $path Directory to delete.
      *
-     * @return void
      *
      * @throws FileAccess
      */

@@ -114,8 +114,6 @@ class Results extends \VuFind\Search\Base\Results
 
     /**
      * Get spelling processor.
-     *
-     * @return SpellingProcessor
      */
     public function getSpellingProcessor(): SpellingProcessor
     {
@@ -129,8 +127,6 @@ class Results extends \VuFind\Search\Base\Results
      * Set spelling processor.
      *
      * @param SpellingProcessor $processor Spelling processor
-     *
-     * @return void
      */
     public function setSpellingProcessor(SpellingProcessor $processor): void
     {
@@ -139,8 +135,6 @@ class Results extends \VuFind\Search\Base\Results
 
     /**
      * Get cursorMark.
-     *
-     * @return ?string
      */
     public function getCursorMark(): ?string
     {
@@ -151,8 +145,6 @@ class Results extends \VuFind\Search\Base\Results
      * Set cursorMark.
      *
      * @param ?string $cursorMark New cursor mark
-     *
-     * @return void
      */
     public function setCursorMark(?string $cursorMark): void
     {
@@ -161,8 +153,6 @@ class Results extends \VuFind\Search\Base\Results
 
     /**
      * Get an array of the record ID mapped to its score, or to null if it has no score.
-     *
-     * @return array
      */
     public function getScores(): array
     {
@@ -176,8 +166,6 @@ class Results extends \VuFind\Search\Base\Results
 
     /**
      * Getting the highest relevance of all the results.
-     *
-     * @return ?float
      */
     public function getMaxScore(): ?float
     {
@@ -187,8 +175,6 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
     protected function performSearch(): void
     {
@@ -360,8 +346,6 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Get counts of facet values filtered out by the HideFacetValueListener,
      * indexed by field name.
-     *
-     * @return array
      */
     public function getFilteredFacetCounts(): array
     {

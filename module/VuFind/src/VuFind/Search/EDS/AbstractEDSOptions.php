@@ -67,8 +67,6 @@ abstract class AbstractEDSOptions extends \VuFind\Search\Base\Options
      *
      * @param int    $index   Index of part to extract from the property
      * @param string $default Default to use as a fallback if the property does not contain delimited values
-     *
-     * @return string
      */
     protected function getDefaultViewPart(int $index, string $default): string
     {
@@ -81,8 +79,6 @@ abstract class AbstractEDSOptions extends \VuFind\Search\Base\Options
 
     /**
      * Get default view setting.
-     *
-     * @return string
      */
     public function getDefaultView(): string
     {
@@ -91,8 +87,6 @@ abstract class AbstractEDSOptions extends \VuFind\Search\Base\Options
 
     /**
      * Return the view type to request from the EBSCO API.
-     *
-     * @return string
      */
     public function getEbscoView(): string
     {

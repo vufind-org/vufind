@@ -67,8 +67,6 @@ class SearchNormalizer
      * Normalize a search.
      *
      * @param Results $results Search results object
-     *
-     * @return NormalizedSearch
      */
     public function normalizeSearch(Results $results): NormalizedSearch
     {
@@ -79,8 +77,6 @@ class SearchNormalizer
      * Normalize a minified search.
      *
      * @param Minified $minified Minified search results object
-     *
-     * @return NormalizedSearch
      */
     public function normalizeMinifiedSearch(Minified $minified): NormalizedSearch
     {
@@ -128,7 +124,6 @@ class SearchNormalizer
      * @param string                      $sessionId Current session ID
      * @param ?int                        $userId    Current user ID
      *
-     * @return SearchEntityInterface
      * @throws Exception
      */
     public function saveNormalizedSearch(

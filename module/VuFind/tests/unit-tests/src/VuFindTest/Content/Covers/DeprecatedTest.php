@@ -44,8 +44,6 @@ class DeprecatedTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test that the handler never actually does anything.
-     *
-     * @return void
      */
     public function testEverythingDisabled(): void
     {

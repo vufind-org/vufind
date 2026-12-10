@@ -243,8 +243,6 @@ class Generator
 
     /**
      * Generate sitemaps from all mandatory and configured plugins.
-     *
-     * @return array
      */
     protected function generateWithPlugins(): array
     {
@@ -422,8 +420,6 @@ class Generator
      * Create and setup a plugin.
      *
      * @param string $pluginName Plugin name
-     *
-     * @return Plugin\GeneratorPluginInterface
      */
     protected function getPlugin(string $pluginName): Plugin\GeneratorPluginInterface
     {
@@ -448,8 +444,6 @@ class Generator
      * values.
      *
      * @param array $locales Enabled VuFind locales
-     *
-     * @return array
      */
     protected function getSitemapLanguages(array $locales): array
     {

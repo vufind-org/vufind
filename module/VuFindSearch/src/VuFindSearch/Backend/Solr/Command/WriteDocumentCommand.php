@@ -94,8 +94,6 @@ class WriteDocumentCommand extends \VuFindSearch\Command\CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {
@@ -109,8 +107,6 @@ class WriteDocumentCommand extends \VuFindSearch\Command\CallMethodCommand
 
     /**
      * Return document to write.
-     *
-     * @return DocumentInterface
      */
     public function getDocument(): DocumentInterface
     {
@@ -119,8 +115,6 @@ class WriteDocumentCommand extends \VuFindSearch\Command\CallMethodCommand
 
     /**
      * Return timeout value.
-     *
-     * @return int|null
      */
     public function getTimeout(): ?int
     {
@@ -129,8 +123,6 @@ class WriteDocumentCommand extends \VuFindSearch\Command\CallMethodCommand
 
     /**
      * Return handler to use.
-     *
-     * @return string
      */
     public function getHandler(): string
     {

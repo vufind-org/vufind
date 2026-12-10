@@ -44,8 +44,6 @@ interface AuthorizationServiceAwareInterface
      * Set the authorization service.
      *
      * @param AuthorizationServiceInterface $service Authorization service
-     *
-     * @return void
      */
     public function setAuthorizationService(AuthorizationServiceInterface $service): void;
 }

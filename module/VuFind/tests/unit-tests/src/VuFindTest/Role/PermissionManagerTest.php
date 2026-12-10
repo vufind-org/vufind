@@ -63,8 +63,6 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getAllConfiguredPermissions().
-     *
-     * @return void
      */
     public function testGetAllConfiguredPermissions(): void
     {
@@ -77,8 +75,6 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a non existent permission section.
-     *
-     * @return void
      */
     public function testNonExistentPermission(): void
     {
@@ -89,8 +85,6 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an existing permission section.
-     *
-     * @return void
      */
     public function testExistentPermission(): void
     {
@@ -101,8 +95,6 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an existing permission section in an array.
-     *
-     * @return void
      */
     public function testExistentPermissionInArray(): void
     {
@@ -113,8 +105,6 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a granted permission.
-     *
-     * @return void
      */
     public function testGrantedPermission(): void
     {

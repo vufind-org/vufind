@@ -53,8 +53,6 @@ final class ExternalAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -67,8 +65,6 @@ final class ExternalAuthTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool    $anonymousTicket Use anonymous ticket?
      * @param ?string $hashMethod      Secret hash method
      * @param string  $ezproxyUrl      EZproxy base URL
-     *
-     * @return array
      */
     protected function getConfigIniOverrides(bool $anonymousTicket, ?string $hashMethod, string $ezproxyUrl): array
     {
@@ -90,8 +86,6 @@ final class ExternalAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testEZproxyAuthorization.
-     *
-     * @return \Iterator
      */
     public static function ezproxyAuthorizationProvider(): \Iterator
     {
@@ -122,8 +116,6 @@ final class ExternalAuthTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool    $anonymousTicket   Use anonymous ticket?
      * @param ?string $hashMethod        Secret hash method
      * @param bool    $missingPermission Permission missing?
-     *
-     * @return void
      */
     #[DataProvider('ezproxyAuthorizationProvider')]
     public function testEZproxyAuthorization(
@@ -203,8 +195,6 @@ final class ExternalAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

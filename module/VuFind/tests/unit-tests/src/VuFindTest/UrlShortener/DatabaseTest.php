@@ -56,8 +56,6 @@ class DatabaseTest extends TestCase
      *
      * @param ShortlinksServiceInterface $service   Database service object/mock
      * @param string                     $algorithm Hashing algorithm
-     *
-     * @return Database
      */
     public function getShortener(ShortlinksServiceInterface $service, string $algorithm = 'md5'): Database
     {
@@ -67,7 +65,6 @@ class DatabaseTest extends TestCase
     /**
      * Test that the shortener works correctly under "happy path.".
      *
-     * @return void
      *
      * @throws Exception
      */
@@ -93,7 +90,6 @@ class DatabaseTest extends TestCase
     /**
      * Test that the shortener works correctly with legacy hashing.
      *
-     * @return void
      *
      * @throws Exception
      */
@@ -115,7 +111,6 @@ class DatabaseTest extends TestCase
     /**
      * Test that resolve is supported.
      *
-     * @return void
      *
      * @throws Exception
      */
@@ -133,7 +128,6 @@ class DatabaseTest extends TestCase
     /**
      * Test that resolve errors correctly when given bad input.
      *
-     * @return void
      *
      * @throws Exception
      */

@@ -82,8 +82,6 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -92,8 +90,6 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test webhook with invalid credentials.
-     *
-     * @return void
      */
     public function testBadCredentials(): void
     {
@@ -113,8 +109,6 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test webhook with unsupported request.
-     *
-     * @return void
      */
     public function testUnsupportedRequest(): void
     {
@@ -134,8 +128,6 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test webhook USER request.
-     *
-     * @return void
      */
     public function testUserRequest(): void
     {
@@ -182,8 +174,6 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {
@@ -198,8 +188,6 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $type    Request body content type
      * @param float  $timeout Request timeout in seconds
      * @param array  $headers Request http-headers
-     *
-     * @return ResponseInterface
      */
     protected function httpPostWithSignature(
         $url,

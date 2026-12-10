@@ -95,8 +95,6 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
     public function getSearchAction(): string
     {
@@ -106,8 +104,6 @@ class Options extends \VuFind\Search\Base\Options
     /**
      * Return the route name of the action used for performing advanced searches.
      * Returns null if the feature is not supported.
-     *
-     * @return ?string
      */
     public function getAdvancedSearchAction(): ?string
     {
@@ -117,8 +113,6 @@ class Options extends \VuFind\Search\Base\Options
     /**
      * Return the route name for the facet list action. Returns null to cover
      * unimplemented support.
-     *
-     * @return ?string
      */
     public function getFacetListAction(): ?string
     {
@@ -137,8 +131,6 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Get the maximum number of topic recommendations (false for none).
-     *
-     * @return ?int
      */
     public function getMaxTopicRecommendations(): ?int
     {
@@ -149,8 +141,6 @@ class Options extends \VuFind\Search\Base\Options
      * Set the maximum number of topic recommendations (false for none).
      *
      * @param ?int $max New maximum setting
-     *
-     * @return void
      */
     public function setMaxTopicRecommendations(?int $max): void
     {

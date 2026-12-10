@@ -46,8 +46,6 @@ class SetRecordCollectionFactoryCommandTest extends TestCase
 {
     /**
      * Test that the command works as expected.
-     *
-     * @return void
      */
     public function testCommand(): void
     {
@@ -64,8 +62,6 @@ class SetRecordCollectionFactoryCommandTest extends TestCase
 
     /**
      * Test getArguments method.
-     *
-     * @return void
      */
     public function testgetArguments(): void
     {

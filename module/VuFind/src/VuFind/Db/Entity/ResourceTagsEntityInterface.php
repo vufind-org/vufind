@@ -44,15 +44,11 @@ interface ResourceTagsEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get resource.
-     *
-     * @return ?ResourceEntityInterface
      */
     public function getResource(): ?ResourceEntityInterface;
 
@@ -60,15 +56,11 @@ interface ResourceTagsEntityInterface extends EntityInterface
      * Set resource.
      *
      * @param ?ResourceEntityInterface $resource Resource
-     *
-     * @return static
      */
     public function setResource(?ResourceEntityInterface $resource): static;
 
     /**
      * Get tag.
-     *
-     * @return TagsEntityInterface
      */
     public function getTag(): TagsEntityInterface;
 
@@ -76,15 +68,11 @@ interface ResourceTagsEntityInterface extends EntityInterface
      * Set tag.
      *
      * @param TagsEntityInterface $tag Tag
-     *
-     * @return static
      */
     public function setTag(TagsEntityInterface $tag): static;
 
     /**
      * Get user list.
-     *
-     * @return ?UserListEntityInterface
      */
     public function getUserList(): ?UserListEntityInterface;
 
@@ -92,15 +80,11 @@ interface ResourceTagsEntityInterface extends EntityInterface
      * Set user list.
      *
      * @param ?UserListEntityInterface $list User list
-     *
-     * @return static
      */
     public function setUserList(?UserListEntityInterface $list): static;
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface;
 
@@ -108,15 +92,11 @@ interface ResourceTagsEntityInterface extends EntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static;
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getPosted(): DateTime;
 
@@ -124,8 +104,6 @@ interface ResourceTagsEntityInterface extends EntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setPosted(DateTime $dateTime): static;
 }

@@ -85,8 +85,6 @@ class Mail extends \Exception
 
     /**
      * Returns the error message, but excludes too technical messages.
-     *
-     * @return string
      */
     public function getDisplayMessage(): string
     {

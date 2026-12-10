@@ -142,8 +142,6 @@ class FixDatabaseAction extends AbstractUpgradeAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -243,8 +241,6 @@ class FixDatabaseAction extends AbstractUpgradeAction
      * Generate base62 encoding to migrate old shortlinks.
      *
      * @throws Exception
-     *
-     * @return void
      */
     protected function fixShortlinks(): void
     {
@@ -271,8 +267,6 @@ class FixDatabaseAction extends AbstractUpgradeAction
 
     /**
      * Clean up legacy 'VuFind' source values in the database.
-     *
-     * @return void
      */
     protected function fixVuFindSourceInDatabase(): void
     {
@@ -284,8 +278,6 @@ class FixDatabaseAction extends AbstractUpgradeAction
 
     /**
      * Add checksums to search table rows.
-     *
-     * @return void
      */
     protected function fixSearchChecksumsInDatabase(): void
     {
@@ -317,8 +309,6 @@ class FixDatabaseAction extends AbstractUpgradeAction
 
     /**
      * Get a database connection for root access using credentials in session.
-     *
-     * @return DbConnection
      */
     protected function getRootDbConnection(): DbConnection
     {

@@ -51,8 +51,6 @@ class EnvTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Clean up test environment.
-     *
-     * @return void
      */
     protected function tearDown(): void
     {
@@ -62,8 +60,6 @@ class EnvTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test true condition for an unset environment variable.
-     *
-     * @return void
      */
     public function testTrueMatchingForUnsetEnv(): void
     {
@@ -79,8 +75,6 @@ class EnvTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test true condition.
-     *
-     * @return void
      */
     public function testTrueMatching(): void
     {
@@ -96,8 +90,6 @@ class EnvTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test false condition.
-     *
-     * @return void
      */
     public function testFalseMatching(): void
     {
@@ -113,8 +105,6 @@ class EnvTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test invalid condition.
-     *
-     * @return void
      */
     public function testInvalidCondition(): void
     {

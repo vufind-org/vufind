@@ -115,8 +115,6 @@ class RateLimiterManagerFactory implements FactoryInterface
      * @param string  $clientIp      Client's IP address
      * @param ?string $userId        User ID or null if not logged in
      * @param string  $configSection Section of $config to get the rate limiter settings
-     *
-     * @return LimiterInterface
      */
     protected function getRateLimiter(
         array $config,
@@ -152,8 +150,6 @@ class RateLimiterManagerFactory implements FactoryInterface
      *
      * @param array  $config          Rate limiter configuration
      * @param string $namespaceSuffix Qualifier for the namespace
-     *
-     * @return ?StorageInterface
      */
     protected function createCache(array $config, string $namespaceSuffix): StorageInterface
     {
@@ -177,8 +173,6 @@ class RateLimiterManagerFactory implements FactoryInterface
      * Create Redis cache for the rate limiter.
      *
      * @param array $storageConfig Storage configuration
-     *
-     * @return ?StorageInterface
      */
     protected function createRedisCache(array $storageConfig): StorageInterface
     {

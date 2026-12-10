@@ -42,8 +42,6 @@ class CssSourcemapTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for source map test.
-     *
-     * @return \Iterator
      */
     public static function fileProvider(): \Iterator
     {
@@ -56,8 +54,6 @@ class CssSourcemapTest extends \PHPUnit\Framework\TestCase
      * Test for non-standard paths in source map files.
      *
      * @param string $sourceMapFile Source map file to check
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('fileProvider')]
     public function testForNonStandardSourceMapPaths(string $sourceMapFile): void

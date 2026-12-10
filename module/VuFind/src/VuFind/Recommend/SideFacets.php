@@ -253,8 +253,6 @@ class SideFacets extends AbstractFacets
      * @param \VuFind\Search\Base\Params $params  Search parameter object
      * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
@@ -508,8 +506,6 @@ class SideFacets extends AbstractFacets
      * Get the result count for a checkbox facet.
      *
      * @param string $facet Facet
-     *
-     * @return ?int
      */
     public function getCheckboxFacetCount(string $facet): ?int
     {

@@ -90,8 +90,6 @@ class RandomCommand extends CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {
@@ -163,8 +161,6 @@ class RandomCommand extends CallMethodCommand
 
     /**
      * Return search query.
-     *
-     * @return QueryInterface
      */
     public function getQuery(): QueryInterface
     {
@@ -173,8 +169,6 @@ class RandomCommand extends CallMethodCommand
 
     /**
      * Return search limit.
-     *
-     * @return int
      */
     public function getLimit(): int
     {

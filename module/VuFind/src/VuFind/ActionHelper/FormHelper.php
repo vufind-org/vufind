@@ -70,8 +70,6 @@ class FormHelper implements HelperInterface
      * @param string|string[]|null   $submitElements Name of the post field(s) to check to indicate a form submission
      *                                               (or null for default)
      * @param bool                   $useCaptcha     Are we using captcha in this situation?
-     *
-     * @return bool
      */
     public function formWasSubmitted(
         ServerRequestInterface $request,
@@ -97,8 +95,6 @@ class FormHelper implements HelperInterface
      * Verify submitted captcha.
      *
      * @param ServerRequestInterface $request Request
-     *
-     * @return bool
      */
     protected function verifyCaptcha(ServerRequestInterface $request): bool
     {

@@ -68,8 +68,6 @@ class SpecBuilder
      * @param string|bool $dataMethod Method of data retrieval for rendering element
      * @param ?string     $renderType Type of rendering to use to generate output
      * @param array       $options    Additional options
-     *
-     * @return static
      */
     public function setLine(
         string $key,
@@ -91,8 +89,6 @@ class SpecBuilder
      * Remove a previously set generic spec line.
      *
      * @param string $key Label associated with this spec line
-     *
-     * @return static
      */
     public function removeLine(string $key): static
     {
@@ -107,8 +103,6 @@ class SpecBuilder
      * @param string|bool $dataMethod Method of data retrieval for rendering element
      * @param callable    $callback   Callback function for multi-processing
      * @param array       $options    Additional options
-     *
-     * @return static
      */
     public function setMultiLine(string $key, string|bool $dataMethod, callable $callback, array $options = []): static
     {
@@ -122,8 +116,6 @@ class SpecBuilder
      * @param string      $key        Label to associate with this spec line
      * @param string|bool $dataMethod Method of data retrieval for rendering element
      * @param array       $options    Additional options
-     *
-     * @return static
      */
     public function setCombineAltLine(string $key, string|bool $dataMethod, array $options = []): static
     {
@@ -137,8 +129,6 @@ class SpecBuilder
      * @param string|bool $dataMethod Method of data retrieval for rendering element
      * @param string      $template   Record driver template to render with data
      * @param array       $options    Additional options
-     *
-     * @return static
      */
     public function setTemplateLine(string $key, string|bool $dataMethod, string $template, array $options = []): static
     {
@@ -152,8 +142,6 @@ class SpecBuilder
      * @param array $orderedKeys Keys in the desired order
      * @param ?int  $defaultPos  Position to use for elements not included in
      * $orderedKeys (null to put unrecognized items at end of list).
-     *
-     * @return static
      */
     public function reorderKeys(array $orderedKeys, ?int $defaultPos = null): static
     {
@@ -170,8 +158,6 @@ class SpecBuilder
 
     /**
      * Get the spec.
-     *
-     * @return array
      */
     public function getArray(): array
     {

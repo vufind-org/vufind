@@ -73,8 +73,6 @@ class InjectConditionalFilterListener
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
     public function attach(SharedEventManagerInterface $manager): void
     {
@@ -89,8 +87,6 @@ class InjectConditionalFilterListener
      * Add a conditional filter.
      *
      * @param String $configOption Conditional Filter
-     *
-     * @return void
      */
     protected function addConditionalFilter(string $configOption): void
     {
@@ -122,8 +118,6 @@ class InjectConditionalFilterListener
      * Set up conditional hidden filters.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPre(EventInterface $event): EventInterface
     {

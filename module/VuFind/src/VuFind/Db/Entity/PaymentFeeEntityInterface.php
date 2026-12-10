@@ -44,15 +44,11 @@ interface PaymentFeeEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get payment.
-     *
-     * @return PaymentEntityInterface
      */
     public function getPayment(): PaymentEntityInterface;
 
@@ -60,15 +56,11 @@ interface PaymentFeeEntityInterface extends EntityInterface
      * Set payment.
      *
      * @param PaymentEntityInterface $payment Payment.
-     *
-     * @return static
      */
     public function setPayment(PaymentEntityInterface $payment): static;
 
     /**
      * Get title.
-     *
-     * @return string
      */
     public function getTitle(): string;
 
@@ -76,15 +68,11 @@ interface PaymentFeeEntityInterface extends EntityInterface
      * Set title.
      *
      * @param string $title Title
-     *
-     * @return static
      */
     public function setTitle(string $title): static;
 
     /**
      * Get type.
-     *
-     * @return string
      */
     public function getType(): string;
 
@@ -92,15 +80,11 @@ interface PaymentFeeEntityInterface extends EntityInterface
      * Set type.
      *
      * @param string $type Type
-     *
-     * @return static
      */
     public function setType(string $type): static;
 
     /**
      * Get description.
-     *
-     * @return string
      */
     public function getDescription(): string;
 
@@ -108,15 +92,11 @@ interface PaymentFeeEntityInterface extends EntityInterface
      * Set description.
      *
      * @param string $description Description
-     *
-     * @return static
      */
     public function setDescription(string $description): static;
 
     /**
      * Get amount (in pennies, including any tax).
-     *
-     * @return int
      */
     public function getAmount(): int;
 
@@ -124,15 +104,11 @@ interface PaymentFeeEntityInterface extends EntityInterface
      * Set amount (in pennies, including any tax).
      *
      * @param int $amount Amount
-     *
-     * @return static
      */
     public function setAmount(int $amount): static;
 
     /**
      * Get tax percent (in 1/100ths of a percent).
-     *
-     * @return int
      */
     public function getTaxPercent(): int;
 
@@ -140,15 +116,11 @@ interface PaymentFeeEntityInterface extends EntityInterface
      * Set tax percent (in 1/100ths of a percent).
      *
      * @param int $taxPercent Tax percent
-     *
-     * @return static
      */
     public function setTaxPercent(int $taxPercent): static;
 
     /**
      * Get currency.
-     *
-     * @return string
      */
     public function getCurrency(): string;
 
@@ -156,15 +128,11 @@ interface PaymentFeeEntityInterface extends EntityInterface
      * Set currency.
      *
      * @param string $currency Currency
-     *
-     * @return static
      */
     public function setCurrency(string $currency): static;
 
     /**
      * Get fine identifier.
-     *
-     * @return string
      */
     public function getFineId(): string;
 
@@ -172,15 +140,11 @@ interface PaymentFeeEntityInterface extends EntityInterface
      * Set fine identifier.
      *
      * @param string $fineId Fine identifier (ILS)
-     *
-     * @return static
      */
     public function setFineId(string $fineId): static;
 
     /**
      * Get organization.
-     *
-     * @return string
      */
     public function getOrganization(): string;
 
@@ -188,22 +152,16 @@ interface PaymentFeeEntityInterface extends EntityInterface
      * Set organization.
      *
      * @param string $organization Organization
-     *
-     * @return static
      */
     public function setOrganization(string $organization): static;
 
     /**
      * Get amount excluding any tax (in pennies).
-     *
-     * @return int
      */
     public function calculateAmountExcludingTax(): int;
 
     /**
      * Get tax included in amount.
-     *
-     * @return int
      */
     public function calculateTax(): int;
 }

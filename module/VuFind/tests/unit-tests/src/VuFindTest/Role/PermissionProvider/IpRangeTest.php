@@ -48,8 +48,6 @@ class IpRangeTest extends \PHPUnit\Framework\TestCase
      *
      * @param string         $ipAddr IP address to send to provider.
      * @param IpAddressUtils $utils  IP address utils to use
-     *
-     * @return IpRange
      */
     protected function getPermissionProvider($ipAddr, IpAddressUtils $utils): IpRange
     {

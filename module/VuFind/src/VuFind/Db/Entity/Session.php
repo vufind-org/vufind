@@ -103,8 +103,6 @@ class Session implements SessionEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -115,8 +113,6 @@ class Session implements SessionEntityInterface
      * Session Id setter.
      *
      * @param ?string $sid Session Id.
-     *
-     * @return static
      */
     public function setSessionId(?string $sid): static
     {
@@ -128,8 +124,6 @@ class Session implements SessionEntityInterface
      * Created setter.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {
@@ -141,8 +135,6 @@ class Session implements SessionEntityInterface
      * Set time the session is last used.
      *
      * @param int $lastUsed Time last used
-     *
-     * @return static
      */
     public function setLastUsed(int $lastUsed): static
     {
@@ -152,8 +144,6 @@ class Session implements SessionEntityInterface
 
     /**
      * Get time when the session was last used.
-     *
-     * @return int
      */
     public function getLastUsed(): int
     {
@@ -164,8 +154,6 @@ class Session implements SessionEntityInterface
      * Session data setter.
      *
      * @param ?string $data Session data.
-     *
-     * @return static
      */
     public function setData(?string $data): static
     {
@@ -175,8 +163,6 @@ class Session implements SessionEntityInterface
 
     /**
      * Get session data.
-     *
-     * @return ?string
      */
     public function getData(): ?string
     {

@@ -137,8 +137,6 @@ class UserCard implements UserCardEntityInterface
 
     /**
      * ID getter (returns null if the entity has not been saved/populated yet).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -149,8 +147,6 @@ class UserCard implements UserCardEntityInterface
      * Card name setter.
      *
      * @param string $cardName User card name.
-     *
-     * @return static
      */
     public function setCardName(string $cardName): static
     {
@@ -160,8 +156,6 @@ class UserCard implements UserCardEntityInterface
 
     /**
      * Get user card name.
-     *
-     * @return string
      */
     public function getCardName(): string
     {
@@ -172,8 +166,6 @@ class UserCard implements UserCardEntityInterface
      * Catalog username setter.
      *
      * @param string $catUsername Catalog username
-     *
-     * @return static
      */
     public function setCatUsername(string $catUsername): static
     {
@@ -183,8 +175,6 @@ class UserCard implements UserCardEntityInterface
 
     /**
      * Get catalog username.
-     *
-     * @return string
      */
     public function getCatUsername(): string
     {
@@ -195,8 +185,6 @@ class UserCard implements UserCardEntityInterface
      * Raw catalog password setter.
      *
      * @param ?string $catPassword Cat password
-     *
-     * @return static
      */
     public function setRawCatPassword(?string $catPassword): static
     {
@@ -206,8 +194,6 @@ class UserCard implements UserCardEntityInterface
 
     /**
      * Get raw catalog password.
-     *
-     * @return ?string
      */
     public function getRawCatPassword(): ?string
     {
@@ -218,8 +204,6 @@ class UserCard implements UserCardEntityInterface
      * Encrypted catalog password setter.
      *
      * @param ?string $passEnc Encrypted password
-     *
-     * @return static
      */
     public function setCatPassEnc(?string $passEnc): static
     {
@@ -229,8 +213,6 @@ class UserCard implements UserCardEntityInterface
 
     /**
      * Get encrypted catalog password.
-     *
-     * @return ?string
      */
     public function getCatPassEnc(): ?string
     {
@@ -241,8 +223,6 @@ class UserCard implements UserCardEntityInterface
      * Home library setter.
      *
      * @param ?string $homeLibrary Home library
-     *
-     * @return static
      */
     public function setHomeLibrary(?string $homeLibrary): static
     {
@@ -252,8 +232,6 @@ class UserCard implements UserCardEntityInterface
 
     /**
      * Get home library.
-     *
-     * @return ?string
      */
     public function getHomeLibrary(): ?string
     {
@@ -264,8 +242,6 @@ class UserCard implements UserCardEntityInterface
      * Created date setter.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {
@@ -275,8 +251,6 @@ class UserCard implements UserCardEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -288,8 +262,6 @@ class UserCard implements UserCardEntityInterface
      * Set time the card is saved.
      *
      * @param DateTime $dateTime Saved date and time
-     *
-     * @return static
      */
     public function setSaved(DateTime $dateTime): static
     {
@@ -299,8 +271,6 @@ class UserCard implements UserCardEntityInterface
 
     /**
      * Get saved time.
-     *
-     * @return DateTime
      */
     public function getSaved(): DateTime
     {
@@ -312,8 +282,6 @@ class UserCard implements UserCardEntityInterface
      * User setter.
      *
      * @param UserEntityInterface $user User that owns card
-     *
-     * @return static
      */
     public function setUser(UserEntityInterface $user): static
     {
@@ -323,8 +291,6 @@ class UserCard implements UserCardEntityInterface
 
     /**
      * User getter.
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface
     {

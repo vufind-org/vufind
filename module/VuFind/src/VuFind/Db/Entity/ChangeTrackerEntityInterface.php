@@ -46,15 +46,11 @@ interface ChangeTrackerEntityInterface extends EntityInterface
      * Setter for identifier.
      *
      * @param string $id Id
-     *
-     * @return static
      */
     public function setId(string $id): static;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?string
      */
     public function getId(): ?string;
 
@@ -62,15 +58,11 @@ interface ChangeTrackerEntityInterface extends EntityInterface
      * Setter for index name (formerly core).
      *
      * @param string $name Index name
-     *
-     * @return static
      */
     public function setIndexName(string $name): static;
 
     /**
      * Getter for index name (formerly core).
-     *
-     * @return string
      */
     public function getIndexName(): string;
 
@@ -78,15 +70,11 @@ interface ChangeTrackerEntityInterface extends EntityInterface
      * FirstIndexed setter.
      *
      * @param ?DateTime $dateTime Time first added to index.
-     *
-     * @return static
      */
     public function setFirstIndexed(?DateTime $dateTime): static;
 
     /**
      * FirstIndexed getter.
-     *
-     * @return ?DateTime
      */
     public function getFirstIndexed(): ?DateTime;
 
@@ -94,15 +82,11 @@ interface ChangeTrackerEntityInterface extends EntityInterface
      * LastIndexed setter.
      *
      * @param ?DateTime $dateTime Last time changed in index.
-     *
-     * @return static
      */
     public function setLastIndexed(?DateTime $dateTime): static;
 
     /**
      * LastIndexed getter.
-     *
-     * @return ?DateTime
      */
     public function getLastIndexed(): ?DateTime;
 
@@ -110,15 +94,11 @@ interface ChangeTrackerEntityInterface extends EntityInterface
      * LastRecordChange setter.
      *
      * @param ?DateTime $dateTime Last time original record was edited
-     *
-     * @return static
      */
     public function setLastRecordChange(?DateTime $dateTime): static;
 
     /**
      * LastRecordChange getter.
-     *
-     * @return ?DateTime
      */
     public function getLastRecordChange(): ?DateTime;
 
@@ -126,15 +106,11 @@ interface ChangeTrackerEntityInterface extends EntityInterface
      * Deleted setter.
      *
      * @param ?DateTime $dateTime Time record was removed from index
-     *
-     * @return static
      */
     public function setDeleted(?DateTime $dateTime): static;
 
     /**
      * Deleted getter.
-     *
-     * @return ?DateTime
      */
     public function getDeleted(): ?DateTime;
 }

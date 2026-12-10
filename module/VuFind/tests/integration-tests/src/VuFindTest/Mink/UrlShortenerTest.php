@@ -44,8 +44,6 @@ class UrlShortenerTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test database-driven URL shortening.
-     *
-     * @return void
      */
     public function testDatabaseDrivenShortening(): void
     {

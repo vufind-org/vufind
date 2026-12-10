@@ -126,8 +126,6 @@ class Params extends AbstractEDSParams
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     public function initFromRequest(array $request): void
     {
@@ -142,8 +140,6 @@ class Params extends AbstractEDSParams
 
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
     public function getBackendParameters(): ParamBag
     {
@@ -178,8 +174,6 @@ class Params extends AbstractEDSParams
      * @param string  $newField Field name
      * @param ?string $newAlias Optional on-screen display label
      * @param bool    $ored     Should we treat this as an ORed facet?
-     *
-     * @return void
      */
     public function addFacet(string $newField, ?string $newAlias = null, bool $ored = false): void
     {
@@ -202,8 +196,6 @@ class Params extends AbstractEDSParams
     /**
      * Get the full facet settings stored by addFacet -- these may include extra
      * parameters needed by the search results class.
-     *
-     * @return array
      */
     public function getFullFacetSettings(): array
     {
@@ -239,8 +231,6 @@ class Params extends AbstractEDSParams
 
     /**
      * Get the date facet settings stored by addFacet.
-     *
-     * @return array
      */
     public function getDateFacetSettings(): array
     {
@@ -251,8 +241,6 @@ class Params extends AbstractEDSParams
      * Populate common limiters as checkbox facets.
      *
      * @param Options $options Options
-     *
-     * @return void
      */
     public function addLimitersAsCheckboxFacets(Options $options): void
     {
@@ -270,8 +258,6 @@ class Params extends AbstractEDSParams
      * Populate expanders as checkbox facets.
      *
      * @param Options $options Options
-     *
-     * @return void
      */
     public function addExpandersAsCheckboxFacets(Options $options): void
     {
@@ -304,8 +290,6 @@ class Params extends AbstractEDSParams
 
     /**
      * Return checkbox facets without any processing.
-     *
-     * @return array
      */
     protected function getRawCheckboxFacets(): array
     {
@@ -316,8 +300,6 @@ class Params extends AbstractEDSParams
     /**
      * Augment checkbox facets with limiters and expanders retrieved from the API
      * info.
-     *
-     * @return void
      */
     protected function augmentCheckboxFacets(): void
     {

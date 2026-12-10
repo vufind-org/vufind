@@ -73,8 +73,6 @@ class EmailHelper implements HelperInterface
      * @param ServerRequestInterface $request        Request
      * @param array                  $params         Template parameters
      * @param string                 $defaultSubject Default subject line to use
-     *
-     * @return array
      */
     public function createEmailTemplateParams(
         ServerRequestInterface $request,
@@ -132,8 +130,6 @@ class EmailHelper implements HelperInterface
      * Check email address validity.
      *
      * @param string $email Email address
-     *
-     * @return bool
      */
     public function isValidAddress(string $email): bool
     {

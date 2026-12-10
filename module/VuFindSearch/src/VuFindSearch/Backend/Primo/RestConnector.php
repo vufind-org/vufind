@@ -628,8 +628,6 @@ class RestConnector implements ConnectorInterface, \Psr\Log\LoggerAwareInterface
      * @param array     $record    Record data
      * @param array     $params    Request params
      * @param \StdClass $highlight Highlighting data
-     *
-     * @return void
      */
     protected function processHighlighting(array &$record, array $params, \stdClass $highlight): void
     {
@@ -704,8 +702,6 @@ class RestConnector implements ConnectorInterface, \Psr\Log\LoggerAwareInterface
      * Get a JWT token for the session.
      *
      * @param bool $renew Whether to renew the token
-     *
-     * @return string
      */
     protected function getJWT(bool $renew = false): string
     {
@@ -733,8 +729,6 @@ class RestConnector implements ConnectorInterface, \Psr\Log\LoggerAwareInterface
      * Build a URL from a configured one.
      *
      * @param string $url URL
-     *
-     * @return string
      */
     protected function getUrl(string $url): string
     {
@@ -745,8 +739,6 @@ class RestConnector implements ConnectorInterface, \Psr\Log\LoggerAwareInterface
      * Get a working identifier from an identifier of a search result.
      *
      * @param string $id Identifier
-     *
-     * @return string
      */
     protected function getRecordId(string $id): string
     {
@@ -760,8 +752,6 @@ class RestConnector implements ConnectorInterface, \Psr\Log\LoggerAwareInterface
      * Example field: 'Mattila, Jaakko$$QMattila, Jaakko'
      *
      * @param string $field Field
-     *
-     * @return string
      */
     protected function getFirstSubfield(string $field): string
     {
