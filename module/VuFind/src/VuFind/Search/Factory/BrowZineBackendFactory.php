@@ -55,15 +55,11 @@ class BrowZineBackendFactory extends AbstractBackendFactory
 
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * BrowZine configuration.
-     *
-     * @var array
      */
     protected array $browzineConfig;
 

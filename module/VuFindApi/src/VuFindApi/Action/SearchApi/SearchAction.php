@@ -68,8 +68,6 @@ class SearchAction extends AbstractApiSearchAndRecordAction
 
     /**
      * Search access permission.
-     *
-     * @var ?string
      */
     protected ?string $searchAccessPermission = null;
 

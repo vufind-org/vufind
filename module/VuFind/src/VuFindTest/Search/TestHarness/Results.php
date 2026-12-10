@@ -48,22 +48,16 @@ class Results extends \VuFind\Search\Base\Results
 {
     /**
      * Fake expected total.
-     *
-     * @var int
      */
     protected int $fakeExpectedTotal;
 
     /**
      * Cache for fake drivers.
-     *
-     * @var array
      */
     protected array $driverCache = [];
 
     /**
      * Fake facet response.
-     *
-     * @var array
      */
     protected array $facets;
 

@@ -56,8 +56,6 @@ class ChannelLoader
 
     /**
      * Current locale (used for caching).
-     *
-     * @var string
      */
     protected string $locale;
 

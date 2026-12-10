@@ -44,8 +44,6 @@ class Options extends \VuFind\Search\Base\Options
 {
     /**
      * Advanced search operators.
-     *
-     * @var array
      */
     protected array $advancedOperators = [];
 

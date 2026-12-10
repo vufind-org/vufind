@@ -85,8 +85,6 @@ class FlashMessenger implements FlashMessengerInterface
 
     /**
      * Lazily instantiated session container.
-     *
-     * @var ?Container
      */
     protected ?Container $container = null;
 

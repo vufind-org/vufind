@@ -53,15 +53,11 @@ class WorldCat2Similar extends Similar
 {
     /**
      * Maximum number of recommendations to return.
-     *
-     * @var int
      */
     protected int $maxRecommendations = 5;
 
     /**
      * Maximum term count in query.
-     *
-     * @var int
      */
     protected int $termLimit = 30;
 

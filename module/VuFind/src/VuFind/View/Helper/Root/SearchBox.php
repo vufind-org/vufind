@@ -60,15 +60,11 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
 
     /**
      * Array of placeholders keyed by backend.
-     *
-     * @var array
      */
     protected array $placeholders;
 
     /**
      * Source => label config for alphabrowse options to display in combined box (empty for none).
-     *
-     * @var array
      */
     protected array $alphabrowseConfig;
 

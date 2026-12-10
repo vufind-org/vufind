@@ -75,8 +75,6 @@ class FixDatabaseAction extends AbstractUpgradeAction
      * Root database connection.
      *
      * Retrieve with getRootDbConnection().
-     *
-     * @var ?DbConnection
      */
     protected ?DbConnection $rootDbConnection = null;
 

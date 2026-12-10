@@ -54,8 +54,6 @@ class EzproxyLoginAction extends AbstractTemplateRenderingAction
 {
     /**
      * Permission from permissions.ini required for EZProxy authorization.
-     *
-     * @var string
      */
     protected string $ezproxyRequiredPermission = 'ezproxy.authorized';
 

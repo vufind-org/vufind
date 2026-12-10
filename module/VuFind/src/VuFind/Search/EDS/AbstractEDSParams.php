@@ -53,8 +53,6 @@ class AbstractEDSParams extends \VuFind\Search\Base\Params
 {
     /**
      * Fields that the EDS API will always filter multiple values using OR, not AND.
-     *
-     * @var array
      */
     protected array $forcedOrFields = [
     ];

@@ -46,8 +46,6 @@ class Options extends \VuFind\Search\Blender\Options
      * Configuration file to read search settings from.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var string
      */
     protected string $searchIni = 'Blender2';
 
@@ -55,22 +53,16 @@ class Options extends \VuFind\Search\Blender\Options
      * Configuration file to read facet settings from.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var string
      */
     protected string $facetsIni = 'Blender2';
 
     /**
      * The route name for the search results action.
-     *
-     * @var string
      */
     protected string $searchAction = 'blender2-results';
 
     /**
      * The route name for the advanced search action.
-     *
-     * @var string
      */
     protected string $advancedSearchAction = 'blender2-advanced';
 }

@@ -48,15 +48,11 @@ class EmailAddressValidator
 {
     /**
      * Email validator.
-     *
-     * @var ?EmailValidator
      */
     protected ?EmailValidator $validator = null;
 
     /**
      * Email validation handler.
-     *
-     * @var ?EmailValidation
      */
     protected ?EmailValidation $validationHandler = null;
 

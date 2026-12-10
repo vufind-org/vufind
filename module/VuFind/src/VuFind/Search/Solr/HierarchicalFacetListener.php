@@ -54,29 +54,21 @@ class HierarchicalFacetListener
 {
     /**
      * Facet display styles.
-     *
-     * @var array
      */
     protected array $displayStyles;
 
     /**
      * Hierarchy level separators.
-     *
-     * @var array
      */
     protected array $separators;
 
     /**
      * Facet settings.
-     *
-     * @var array
      */
     protected array $translatedFacets = [];
 
     /**
      * Text domains for translated facets.
-     *
-     * @var array
      */
     protected array $translatedFacetsTextDomains = [];
 

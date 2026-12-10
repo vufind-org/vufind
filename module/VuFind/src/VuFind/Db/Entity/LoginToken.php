@@ -52,8 +52,6 @@ class LoginToken implements LoginTokenEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -62,8 +60,6 @@ class LoginToken implements LoginTokenEntityInterface
 
     /**
      * User ID.
-     *
-     * @var UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -71,56 +67,42 @@ class LoginToken implements LoginTokenEntityInterface
 
     /**
      * Token.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'token', type: 'string', length: 255, nullable: false)]
     protected string $token;
 
     /**
      * Series.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'series', type: 'string', length: 255, nullable: false)]
     protected string $series;
 
     /**
      * Last login date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'last_login', type: 'datetime', nullable: false)]
     protected DateTime $lastLogin;
 
     /**
      * Browser.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'browser', type: 'string', length: 255, nullable: true)]
     protected ?string $browser = null;
 
     /**
      * Platform.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'platform', type: 'string', length: 255, nullable: true)]
     protected ?string $platform = null;
 
     /**
      * Expires.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'expires', type: 'integer', nullable: false)]
     protected int $expires;
 
     /**
      * Last session ID.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'last_session_id', type: 'string', length: 255, nullable: true)]
     protected ?string $lastSessionId = null;

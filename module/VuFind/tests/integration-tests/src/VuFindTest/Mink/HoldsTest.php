@@ -52,8 +52,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Sample record titles.
-     *
-     * @var array
      */
     protected array $sampleRecordTitles = [
         'Journal of rational emotive therapy : the journal of the Institute for Rational-Emotive Therapy.',

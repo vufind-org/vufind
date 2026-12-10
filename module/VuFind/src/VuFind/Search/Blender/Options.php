@@ -48,8 +48,6 @@ class Options extends \VuFind\Search\Solr\Options
      * Configuration file to read search settings from.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var string
      */
     protected string $searchIni = 'Blender';
 
@@ -57,22 +55,16 @@ class Options extends \VuFind\Search\Solr\Options
      * Configuration file to read facet settings from.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var string
      */
     protected string $facetsIni = 'Blender';
 
     /**
      * The route name for the search results action.
-     *
-     * @var string
      */
     protected string $searchAction = 'blender-results';
 
     /**
      * The route name for the advanced search action.
-     *
-     * @var string
      */
     protected string $advancedSearchAction = 'blender-advanced';
 

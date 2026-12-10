@@ -1483,15 +1483,11 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Campus addresss type id.
-     *
-     * @var string
      */
     protected static string $campusTypeId = 'e4b2d831-2c9e-4a67-b841-5dfa031e8c92';
 
     /**
      * Home addresss type id.
-     *
-     * @var string
      */
     protected static string $homeTypeId = 'f5de8b20-1492-498c-be82-cd2831bb2d60';
 
@@ -1650,8 +1646,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Example campus pickup location.
-     *
-     * @var array
      */
     protected static array $campusPickupLocation = [
         'locationID' => 'e4b2d831-2c9e-4a67-b841-5dfa031e8c92',
@@ -1660,8 +1654,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Example home pickup location.
-     *
-     * @var array
      */
     protected static array $homePickupLocation = [
         'locationID' => 'f5de8b20-1492-498c-be82-cd2831bb2d60',

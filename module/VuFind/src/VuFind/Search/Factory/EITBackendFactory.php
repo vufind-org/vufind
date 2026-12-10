@@ -54,15 +54,11 @@ class EITBackendFactory extends AbstractBackendFactory
 {
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * VuFind configuration.
-     *
-     * @var array
      */
     protected array $config;
 

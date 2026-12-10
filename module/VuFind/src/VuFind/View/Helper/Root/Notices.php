@@ -52,8 +52,6 @@ class Notices implements TranslatorAwareInterface
 
     /**
      * Default style classes.
-     *
-     * @var array
      */
     protected array $defaultStyleClasses = [];
 

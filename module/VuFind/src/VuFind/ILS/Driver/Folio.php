@@ -148,15 +148,11 @@ class Folio extends AbstractAPI implements
 
     /**
      * Cache for request preference data.
-     *
-     * @var array
      */
     protected array $requestPreferenceCache = [];
 
     /**
      * Timeout in seconds for webhook calls.
-     *
-     * @var float
      */
     protected float $webhookTimeout = 5;
 

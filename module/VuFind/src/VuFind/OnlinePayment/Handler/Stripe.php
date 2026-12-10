@@ -62,8 +62,6 @@ class Stripe extends AbstractBase implements
 
     /**
      * Mappings from fine tax percentages to tax codes.
-     *
-     * @var array
      */
     protected array $taxPercentToTaxCodeMappings = [];
 

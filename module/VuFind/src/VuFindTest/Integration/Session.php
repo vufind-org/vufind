@@ -63,8 +63,6 @@ class Session extends \Behat\Mink\Session
 
     /**
      * API key token to request header.
-     *
-     * @var ?string
      */
     protected ?string $apiKeyToken = null;
 

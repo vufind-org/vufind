@@ -42,8 +42,6 @@ class JsConfigs
 {
     /**
      * Config.
-     *
-     * @var array
      */
     protected array $config = [];
 

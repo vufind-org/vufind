@@ -60,15 +60,11 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
 
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * LibGuides configuration.
-     *
-     * @var array
      */
     protected array $libGuidesConfig;
 

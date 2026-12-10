@@ -67,8 +67,6 @@ class VersionsAction extends AbstractSearchAndResultsAction
 {
     /**
      * Current record ID.
-     *
-     * @var ?string
      */
     protected ?string $recordId = null;
 

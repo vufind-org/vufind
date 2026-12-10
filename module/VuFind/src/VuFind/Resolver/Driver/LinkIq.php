@@ -49,8 +49,6 @@ class LinkIq extends AbstractBase implements TranslatorAwareInterface
 
     /**
      * Service type map.
-     *
-     * @var array
      */
     protected array $serviceTypeMap = [
         'FullText' => 'getFullTxt',

@@ -52,8 +52,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -62,8 +60,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * User ID.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -71,8 +67,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Resource ID.
-     *
-     * @var ResourceEntityInterface
      */
     #[ORM\JoinColumn(
         name: 'resource_id',
@@ -86,16 +80,12 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Rating.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'rating', type: 'integer', nullable: false)]
     protected int $rating;
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $created;

@@ -54,8 +54,6 @@ class Params extends \VuFind\Search\Solr\Params
 {
     /**
      * Current filters not supported by a backend.
-     *
-     * @var array
      */
     protected array $unsupportedFilters = [];
 

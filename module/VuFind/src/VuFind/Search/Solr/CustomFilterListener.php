@@ -50,8 +50,6 @@ class CustomFilterListener
 {
     /**
      * Name of parameter used to store filters.
-     *
-     * @var string
      */
     protected string $filterParam = 'fq';
 

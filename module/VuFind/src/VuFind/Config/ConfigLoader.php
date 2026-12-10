@@ -62,8 +62,6 @@ class ConfigLoader
 
     /**
      * Simple configuration cache.
-     *
-     * @var array
      */
     protected array $configCache = [];
 

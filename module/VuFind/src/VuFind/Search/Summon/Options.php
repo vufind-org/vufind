@@ -46,15 +46,11 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Maximum number of topic recommendations to show (null for none).
-     *
-     * @var ?int
      */
     protected ?int $maxTopicRecommendations = null;
 
     /**
      * Relevance sort override for empty searches.
-     *
-     * @var ?string
      */
     protected ?string $emptySearchRelevanceOverride = null;
 

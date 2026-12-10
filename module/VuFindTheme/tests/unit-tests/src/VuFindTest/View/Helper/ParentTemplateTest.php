@@ -46,8 +46,6 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Path to theme fixtures.
-     *
-     * @var string
      */
     protected string $fixturePath;
 

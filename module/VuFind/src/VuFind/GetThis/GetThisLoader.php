@@ -58,36 +58,26 @@ class GetThisLoader implements LoggerAwareInterface
 
     /**
      * Items.
-     *
-     * @var ?array
      */
     protected ?array $items;
 
     /**
      * Holding item id to use when none is passed.
-     *
-     * @var ?string
      */
     protected ?string $defaultItemId;
 
     /**
      * Sub-templates to display.
-     *
-     * @var ?array
      */
     protected ?array $subTemplates;
 
     /**
      * Sub-templates params from config.
-     *
-     * @var ?array
      */
     protected ?array $subTemplatesParams;
 
     /**
      * Record driver.
-     *
-     * @var RecordDriver
      */
     protected RecordDriver $recordDriver;
 

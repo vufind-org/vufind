@@ -49,15 +49,11 @@ class LoadClassMetadataListener
 {
     /**
      * Reverse lookup array for aliased entities.
-     *
-     * @var array
      */
     protected array $aliases;
 
     /**
      * Cache for loaded metadata.
-     *
-     * @var array
      */
     protected array $loadedMetadata = [];
 

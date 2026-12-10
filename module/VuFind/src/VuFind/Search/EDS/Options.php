@@ -53,50 +53,36 @@ class Options extends AbstractEDSOptions
 
     /**
      * Default limit option.
-     *
-     * @var ?int
      */
     protected ?int $defaultLimit = null;
 
     /**
      * Available search mode options.
-     *
-     * @var array
      */
     protected array $modeOptions = [];
 
     /**
      * Default search mode options.
-     *
-     * @var string
      */
     protected string $defaultMode = 'all';
 
     /**
      * The search mode (null to use default mode).
-     *
-     * @var ?string
      */
     protected ?string $searchMode = null;
 
     /**
      * Default expanders to apply.
-     *
-     * @var array
      */
     protected array $defaultExpanders = [];
 
     /**
      * Available expander options.
-     *
-     * @var array
      */
     protected array $expanderOptions = [];
 
     /**
      * Available limiter options.
-     *
-     * @var array
      */
     protected array $limiterOptions = [];
 
@@ -109,36 +95,26 @@ class Options extends AbstractEDSOptions
 
     /**
      * Available Search Options from the API or null if not yet initialized.
-     *
-     * @var ?array
      */
     protected ?array $apiInfo;
 
     /**
      * Callback to get available Search Options from the API.
-     *
-     * @var ?Closure
      */
     protected ?Closure $apiInfoCallback = null;
 
     /**
      * Whether settings based on API info have been initialized.
-     *
-     * @var bool
      */
     protected bool $apiOptionsInitialized = false;
 
     /**
      * Limiters to display on the basic search screen.
-     *
-     * @var array
      */
     protected array $commonLimiters = [];
 
     /**
      * Expanders to display on the basic search screen.
-     *
-     * @var array
      */
     protected array $commonExpanders = [];
 

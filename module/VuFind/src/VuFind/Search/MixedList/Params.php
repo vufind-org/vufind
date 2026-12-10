@@ -44,8 +44,6 @@ class Params extends \VuFind\Search\Base\Params
 {
     /**
      * Array of target record ids.
-     *
-     * @var array
      */
     protected array $recordsToRequest;
 

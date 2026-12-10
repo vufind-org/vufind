@@ -59,15 +59,11 @@ class MenuCommand extends Command
 {
     /**
      * Menu option for running a command.
-     *
-     * @var string
      */
     protected string $runCommand = 'Run Command';
 
     /**
      * Menu option for exiting a command without running it.
-     *
-     * @var string
      */
     protected string $exitCommand = 'Exit Command';
 

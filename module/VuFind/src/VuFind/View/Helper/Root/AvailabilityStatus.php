@@ -46,64 +46,46 @@ class AvailabilityStatus
 {
     /**
      * Html class for available items.
-     *
-     * @var string
      */
     protected string $classAvailable = 'text-success';
 
     /**
      * Html class for unavailable items.
-     *
-     * @var string
      */
     protected string $classUnavailable = 'text-danger';
 
     /**
      * Html class for items where status is uncertain.
-     *
-     * @var string
      */
     protected string $classUncertain = 'text-warning';
 
     /**
      * Html class for items where status is unknown.
-     *
-     * @var string
      */
     protected string $classUnknown = 'text-muted';
 
     /**
      * Icon for available items.
-     *
-     * @var string
      */
     protected string $iconAvailable = 'status-available';
 
     /**
      * Icon for unavailable items.
-     *
-     * @var string
      */
     protected string $iconUnavailable = 'status-unavailable';
 
     /**
      * Icon for items where status is uncertain.
-     *
-     * @var string
      */
     protected string $iconUncertain = 'status-uncertain';
 
     /**
      * Icon for items where status is unknown.
-     *
-     * @var string
      */
     protected string $iconUnknown = 'status-unknown';
 
     /**
      * Message cache.
-     *
-     * @var array
      */
     protected array $messageCache = [];
 

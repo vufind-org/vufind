@@ -339,8 +339,6 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Very simple array acting as a database.
-     *
-     * @var array
      */
     protected array $mockEntities = [
       [

@@ -52,37 +52,27 @@ class SpellingProcessor
 {
     /**
      * Spelling limit.
-     *
-     * @var int
      */
     protected int $spellingLimit;
 
     /**
      * Spell check words with numbers in them?
-     *
-     * @var bool
      */
     protected bool $spellSkipNumeric;
 
     /**
      * Offer expansions on terms as well as basic replacements?
-     *
-     * @var bool
      */
     protected bool $expand;
 
     /**
      * Show the full modified search phrase on screen rather then just the suggested
      * word?
-     *
-     * @var bool
      */
     protected bool $phrase;
 
     /**
      * Callback for normalizing text.
-     *
-     * @var ?Closure
      */
     protected ?Closure $normalizer;
 

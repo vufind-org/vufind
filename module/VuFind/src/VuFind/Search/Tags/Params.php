@@ -42,8 +42,6 @@ class Params extends \VuFind\Search\Base\Params
 {
     /**
      * Is this a fuzzy search?
-     *
-     * @var bool
      */
     protected bool $fuzzy = false;
 

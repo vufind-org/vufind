@@ -54,8 +54,6 @@ class NoticeManager implements LocaleSettingsAwareInterface
 
     /**
      * Notices cache.
-     *
-     * @var ?array
      */
     protected ?array $notices = null;
 

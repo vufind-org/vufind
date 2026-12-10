@@ -53,8 +53,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Id]
     #[ORM\Column(name: 'id', type: 'bigint', nullable: false, options: ['unsigned' => true])]
@@ -63,40 +61,30 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Session ID.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'session_id', type: 'string', length: 128, nullable: true)]
     protected ?string $sessionId = null;
 
     /**
      * Hash value.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'hash', type: 'string', length: 255, nullable: false, options: ['default' => ''])]
     protected string $hash = '';
 
     /**
      * Type of the hash.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'type', type: 'string', length: 50, nullable: true)]
     protected ?string $type = null;
 
     /**
      * Data.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'data', type: 'text', length: 16777215, nullable: true)]
     protected ?string $data = null;
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     protected DateTime $created;

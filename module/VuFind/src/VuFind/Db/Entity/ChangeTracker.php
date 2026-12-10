@@ -51,8 +51,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
 
     /**
      * Solr core containing record.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'core', type: 'string', length: 30, nullable: false)]
     #[ORM\Id]
@@ -60,8 +58,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
 
     /**
      * Id of record within core.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'id', type: 'string', length: 120, nullable: false)]
     #[ORM\Id]
@@ -69,32 +65,24 @@ class ChangeTracker implements ChangeTrackerEntityInterface
 
     /**
      * First time added to index.
-     *
-     * @var ?DateTime
      */
     #[ORM\Column(name: 'first_indexed', type: 'datetime', nullable: true)]
     protected ?DateTime $firstIndexed = null;
 
     /**
      * Last time changed in index.
-     *
-     * @var ?DateTime
      */
     #[ORM\Column(name: 'last_indexed', type: 'datetime', nullable: true)]
     protected ?DateTime $lastIndexed = null;
 
     /**
      * Last time original record was edited.
-     *
-     * @var ?DateTime
      */
     #[ORM\Column(name: 'last_record_change', type: 'datetime', nullable: true)]
     protected ?DateTime $lastRecordChange = null;
 
     /**
      * Time record was removed from index.
-     *
-     * @var ?DateTime
      */
     #[ORM\Column(name: 'deleted', type: 'datetime', nullable: true)]
     protected ?DateTime $deleted = null;

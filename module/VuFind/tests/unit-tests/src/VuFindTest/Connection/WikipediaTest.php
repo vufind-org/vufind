@@ -49,8 +49,6 @@ class WikipediaTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Property to capture the first URI requested from the HTTP client.
-     *
-     * @var ?string
      */
     protected ?string $firstRequestedUri = null;
 

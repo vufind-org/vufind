@@ -113,8 +113,6 @@ class MonitorCommand extends Command
 
     /**
      * Output interface.
-     *
-     * @var ?OutputInterface
      */
     protected ?OutputInterface $output = null;
 

@@ -52,8 +52,6 @@ class Notice implements NoticeEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -62,56 +60,42 @@ class Notice implements NoticeEntityInterface
 
     /**
      * Enabled.
-     *
-     * @var bool
      */
     #[ORM\Column(name: 'enabled', type: 'boolean', nullable: false, options: ['default' => true])]
     protected bool $enabled = true;
 
     /**
      * Display order.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'display_order', type: 'integer', nullable: false, options: ['default' => 0])]
     protected int $displayOrder = 0;
 
     /**
      * Position.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'position', type: 'string', length: 50, nullable: true, options: ['default' => null])]
     protected ?string $position = null;
 
     /**
      * Style.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'style', type: 'string', length: 50, nullable: true, options: ['default' => null])]
     protected ?string $style = null;
 
     /**
      * Content type.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'content_type', type: 'string', length: 50, nullable: false, options: ['default' => 'text'])]
     protected string $contentType = 'text';
 
     /**
      * Create date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false)]
     protected DateTime $created;
 
     /**
      * Conditions.
-     *
-     * @var ?array
      */
     #[ORM\Column(name: 'conditions', type: 'json', nullable: true, options: ['jsonb' => true, 'default' => null])]
     protected ?array $conditions = null;

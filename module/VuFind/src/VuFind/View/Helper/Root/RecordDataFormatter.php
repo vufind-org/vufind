@@ -58,8 +58,6 @@ class RecordDataFormatter
 {
     /**
      * Record driver object.
-     *
-     * @var ?RecordDriver
      */
     protected ?RecordDriver $driver = null;
 

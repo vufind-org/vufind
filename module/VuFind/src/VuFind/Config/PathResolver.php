@@ -67,8 +67,6 @@ class PathResolver
      * directory           - The base configuration directory
      * defaultConfigSubdir - Default subdirectory under directory for configuration
      *                       files
-     *
-     * @var array
      */
     protected array $baseDirectorySpec;
 
@@ -81,15 +79,11 @@ class PathResolver
      * directory           - The local configuration directory
      * defaultConfigSubdir - Default subdirectory under directory for configuration
      *                       files
-     *
-     * @var array
      */
     protected array $localConfigDirStack;
 
     /**
      * Cache for locations found in getConfigLocationsInPath.
-     *
-     * @var array
      */
     protected array $configLocationCache = [];
 

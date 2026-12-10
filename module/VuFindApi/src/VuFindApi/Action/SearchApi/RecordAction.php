@@ -61,8 +61,6 @@ class RecordAction extends AbstractApiSearchAndRecordAction
 
     /**
      * Record access permission.
-     *
-     * @var ?string
      */
     protected ?string $recordAccessPermission = null;
 

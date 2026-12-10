@@ -74,8 +74,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 {
     /**
      * Array of available tab options.
-     *
-     * @var ?array
      */
     protected ?array $allTabs = null;
 
@@ -84,36 +82,26 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      *
      * Note that false is only used internally to indicate that the defaults were loaded but a default tab was not
      * specified.
-     *
-     * @var string|null|false
      */
     protected string|null|false $defaultTab = null;
 
     /**
      * Default tab to display (fallback used if no record driver configuration).
-     *
-     * @var ?string
      */
     protected ?string $fallbackDefaultTab = null;
 
     /**
      * Array of background tabs.
-     *
-     * @var ?array
      */
     protected ?array $backgroundTabs = null;
 
     /**
      * Array of extra scripts for tabs.
-     *
-     * @var ?array
      */
     protected ?array $tabsExtraScripts = null;
 
     /**
      * Type of record to display.
-     *
-     * @var ?string
      */
     protected ?string $sourceId = null;
 
@@ -124,8 +112,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Record driver.
-     *
-     * @var ?AbstractRecordDriver
      */
     protected ?AbstractRecordDriver $driver = null;
 

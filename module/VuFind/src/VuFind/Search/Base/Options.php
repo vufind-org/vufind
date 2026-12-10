@@ -59,99 +59,71 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Available sort options.
-     *
-     * @var array
      */
     protected array $sortOptions;
 
     /**
      * Allowed hidden sort options.
-     *
-     * @var array
      */
     protected array $hiddenSortOptions = [];
 
     /**
      * Available sort options for facets.
-     *
-     * @var array
      */
     protected array $facetSortOptions = [];
 
     /**
      * Overall default sort option.
-     *
-     * @var string
      */
     protected string $defaultSort;
 
     /**
      * Handler-specific defaults.
-     *
-     * @var array
      */
     protected array $defaultSortByHandler;
 
     /**
      * RSS-specific sort option.
-     *
-     * @var ?string
      */
     protected ?string $rssSort;
 
     /**
      * Default search handler.
-     *
-     * @var ?string
      */
     protected ?string $defaultHandler;
 
     /**
      * Advanced search handlers.
-     *
-     * @var array
      */
     protected array $advancedHandlers;
 
     /**
      * Basic search handlers.
-     *
-     * @var array
      */
     protected array $basicHandlers;
 
     /**
      * Special advanced facet settings.
-     *
-     * @var string
      */
     protected string $specialAdvancedFacets = '';
 
     /**
      * Should we retain filters by default?
-     *
-     * @var bool
      */
     protected bool $retainFiltersByDefault;
 
     /**
      * Should we display a "Reset Filters" link regardless of retainFiltersByDefault?
-     *
-     * @var bool
      */
     protected bool $alwaysDisplayResetFilters;
 
     /**
      * Default filters to apply to new searches.
-     *
-     * @var array
      */
     protected array $defaultFilters;
 
     /**
      * Default limit option.
-     *
-     * @var ?int
      */
     protected ?int $defaultLimit;
 
@@ -164,134 +136,96 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * If result scroller is used.
-     *
-     * @var bool
      */
     protected bool $resultScrollerActive = false;
 
     /**
      * Default view option.
-     *
-     * @var string
      */
     protected string $defaultView = 'list';
 
     /**
      * Available view options.
-     *
-     * @var array
      */
     protected array $viewOptions = [];
 
     /**
      * Default delimiter used for delimited facets.
-     *
-     * @var string
      */
     protected string $defaultFacetDelimiter = '{{{_:::_}}}';
 
     /**
      * Facet settings.
-     *
-     * @var array
      */
     protected array $delimitedFacets = [];
 
     /**
      * Convenient field => delimiter lookup array derived from $delimitedFacets.
-     *
-     * @var ?array
      */
     protected ?array $processedDelimitedFacets = null;
 
     /**
      * Facet settings.
-     *
-     * @var array
      */
     protected array $translatedFacets = [];
 
     /**
      * Text domains for translated facets.
-     *
-     * @var array
      */
     protected array $translatedFacetsTextDomains = [];
 
     /**
      * Formats for translated facets.
-     *
-     * @var array
      */
     protected array $translatedFacetsFormats = [];
 
     /**
      * Hierarchical facets.
-     *
-     * @var array
      */
     protected array $hierarchicalFacets = [];
 
     /**
      * Hierarchical facet separators.
-     *
-     * @var array
      */
     protected array $hierarchicalFacetSeparators = [];
 
     /**
      * Hierarchical facet sort settings.
-     *
-     * @var array
      */
     protected array $hierarchicalFacetSortSettings = [];
 
     /**
      * Spelling setting.
-     *
-     * @var bool
      */
     protected bool $spellcheck = true;
 
     /**
      * Available shards.
-     *
-     * @var array
      */
     protected array $shards = [];
 
     /**
      * Default selected shards.
-     *
-     * @var array
      */
     protected array $defaultSelectedShards = [];
 
     /**
      * Should we present shard checkboxes to the user?
-     *
-     * @var bool
      */
     protected bool $visibleShardCheckboxes = false;
 
     /**
      * Highlighting setting.
-     *
-     * @var bool
      */
     protected bool $highlight = false;
 
     /**
      * Autocomplete setting.
-     *
-     * @var bool
      */
     protected bool $autocompleteEnabled = false;
 
     /**
      * Autocomplete auto submit setting.
-     *
-     * @var bool
      */
     protected bool $autocompleteAutoSubmit = true;
 
@@ -311,8 +245,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Autocomplete query formatting rules.
-     *
-     * @var array
      */
     protected array $autocompleteFormattingRules = [];
 
@@ -320,8 +252,6 @@ abstract class Options implements TranslatorAwareInterface
      * Configuration file to read global settings from.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var string
      */
     protected string $mainIni = 'config';
 
@@ -329,8 +259,6 @@ abstract class Options implements TranslatorAwareInterface
      * Configuration file to read search settings from.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var string
      */
     protected string $searchIni = 'searches';
 
@@ -338,22 +266,16 @@ abstract class Options implements TranslatorAwareInterface
      * Configuration file to read facet settings from.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var string
      */
     protected string $facetsIni = 'facets';
 
     /**
      * Active list view option (see [List] in searches.ini).
-     *
-     * @var string
      */
     protected string $listviewOption;
 
     /**
      * Maximum number of results (-1 = unlimited).
-     *
-     * @var int
      */
     protected int $resultLimit;
 
@@ -361,8 +283,6 @@ abstract class Options implements TranslatorAwareInterface
      * Default result limit if not set in configuration.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var int
      */
     protected int $defaultResultLimit = -1;
 
@@ -370,100 +290,72 @@ abstract class Options implements TranslatorAwareInterface
      * Maximum supported value for $resultLimit above, or null for no limit.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var ?int
      */
     protected ?int $maxResultLimit = null;
 
     /**
      * Is first/last navigation supported by the backend?
-     *
-     * @var bool
      */
     protected bool $firstLastNavigationSupported = true;
 
     /**
      * Is the record page first/last navigation scroller enabled?
-     *
-     * @var bool
      */
     protected bool $recordPageFirstLastNavigation = false;
 
     /**
      * Should hierarchicalFacetFilters and hierarchicalExcludeFilters
      * apply in advanced search.
-     *
-     * @var bool
      */
     protected bool $filterHierarchicalFacetsInAdvanced;
 
     /**
      * Hierarchical exclude filters.
-     *
-     * @var array
      */
     protected array $hierarchicalExcludeFilters;
 
     /**
      * Hierarchical facet filters.
-     *
-     * @var array
      */
     protected array $hierarchicalFacetFilters;
 
     /**
      * Top pagination control style (none, simple or full).
-     *
-     * @var string
      */
     protected string $topPaginatorStyle;
 
     /**
      * Is loading of results with JavaScript enabled?
-     *
-     * @var bool
      */
     protected bool $loadResultsWithJs;
 
     /**
      * Should we display citation search links in results?
-     *
-     * @var bool
      */
     protected bool $displayCitationLinksInResults;
 
     /**
      * Contexts where the restricted view warning is being displayed.
-     *
-     * @var array
      */
     protected array $restrictedViewWarningContexts;
 
     /**
      * VuFind main configuration.
-     *
-     * @var array
      */
     protected array $mainConfig;
 
     /**
      * Search settings.
-     *
-     * @var array
      */
     protected array $searchSettings;
 
     /**
      * Facet settings.
-     *
-     * @var array
      */
     protected array $facetSettings;
 
     /**
      * Section name for advanced facet settings.
-     *
-     * @var string
      */
     protected string $advancedFacetSettingsSection = 'Advanced_Settings';
 

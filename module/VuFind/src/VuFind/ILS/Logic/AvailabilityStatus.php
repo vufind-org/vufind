@@ -44,15 +44,11 @@ class AvailabilityStatus implements AvailabilityStatusInterface
 {
     /**
      * Items availability.
-     *
-     * @var int
      */
     protected int $availability;
 
     /**
      * Item visibility in holdings tab.
-     *
-     * @var bool
      */
     protected bool $visibilityInHoldingsTab = true;
 

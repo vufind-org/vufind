@@ -59,8 +59,6 @@ class WebCrawlCommand extends Command
 {
     /**
      * Should we bypass cache expiration?
-     *
-     * @var bool
      */
     protected bool $bypassCacheExpiration = false;
 

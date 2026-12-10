@@ -45,22 +45,16 @@ abstract class AbstractInputCaptcha extends AbstractBase
 {
     /**
      * HTML input name for generated captcha.
-     *
-     * @var string
      */
     protected string $captchaHtmlInternalId = 'captcha-id';
 
     /**
      * HTML input name for user input.
-     *
-     * @var string
      */
     protected string $captchaHtmlInputId = 'captcha-input';
 
     /**
      * Session lifetime for the captcha data.
-     *
-     * @var int
      */
     protected int $timeout = 300;
 

@@ -46,8 +46,6 @@ class RecommendLinksTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test configuration data.
-     *
-     * @var array
      */
     protected array $sampleLinks = [
         'foo' => 'http://foo',

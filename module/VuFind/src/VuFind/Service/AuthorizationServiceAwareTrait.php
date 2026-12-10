@@ -42,8 +42,6 @@ trait AuthorizationServiceAwareTrait
 {
     /**
      * Authorization service.
-     *
-     * @var ?AuthorizationServiceInterface
      */
     protected ?AuthorizationServiceInterface $authorizationService = null;
 

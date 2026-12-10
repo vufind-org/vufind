@@ -52,8 +52,6 @@ abstract class AbstractCollectionsAction extends AbstractTemplateRenderingAction
 
     /**
      * The name of the backend providing alphabrowse services.
-     *
-     * @var string
      */
     protected string $alphabrowseBackend = DEFAULT_SEARCH_BACKEND;
 

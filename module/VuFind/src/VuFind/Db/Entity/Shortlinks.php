@@ -51,8 +51,6 @@ class Shortlinks implements ShortlinksEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -61,24 +59,18 @@ class Shortlinks implements ShortlinksEntityInterface
 
     /**
      * Path (minus hostname) from shortened URL.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'path', type: 'text', length: 16777215, nullable: false)]
     protected string $path;
 
     /**
      * Shortlinks hash.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'hash', type: 'string', length: 32, nullable: true)]
     protected ?string $hash = null;
 
     /**
      * Creation timestamp.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     protected DateTime $created;

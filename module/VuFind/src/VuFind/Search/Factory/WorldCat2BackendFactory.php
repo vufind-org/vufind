@@ -58,15 +58,11 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
 {
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * WorldCat v2 configuration.
-     *
-     * @var array
      */
     protected array $wcConfig;
 

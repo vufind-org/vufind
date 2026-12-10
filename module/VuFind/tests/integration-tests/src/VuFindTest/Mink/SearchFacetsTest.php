@@ -1501,6 +1501,67 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Data provider for testRangeFacetsWithStats.
+     *
+     * @return \Iterator
+     */
+    public static function rangeFacetsWithStatsTestProvider(): \Iterator
+    {
+        yield 'facet publishDate with own stats'
+            => ['publishDate', null, false];
+        yield 'facet publishDateRange with stats from publishDate'
+            => ['publishDateRange', 'publishDate', false];
+        yield 'facet publishDate with own stats and allowed range'
+            => ['publishDate', null, true];
+        yield 'facet publishDateRange with stats from publishDate and allowed range'
+            => ['publishDateRange', 'publishDate', true];
+    }
+
+    /**
+     * Test range facets with stats.
+     *
+     * @param string  $rangeFacet      Range facet
+     * @param ?string $statsField      Stats field (default is range facet)
+     * @param bool    $setAllowedRange If the slider should be restricted
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('rangeFacetsWithStatsTestProvider')]
+    public function testRangeFacetsWithStats(string $rangeFacet, ?string $statsField, bool $setAllowedRange): void
+    {
+        $this->changeConfigs(
+            [
+                'facets' => [
+                    'Results' => [
+                        $rangeFacet => 'adv_search_year',
+                    ],
+                    'SpecialFacets' => [
+                        'dateRange' => [$rangeFacet],
+                        'dateRangeFieldType' => ['publishDateRange' => 'DateRangeField'],
+                        'includeStats' => [$rangeFacet . ($statsField ? ':' . $statsField : '')],
+                    ],
+                    'Facet_' . $rangeFacet => $setAllowedRange ? [
+                        'slider_min_value' => '1950',
+                        'slider_max_value' => '2000',
+                    ] : [],
+                ],
+            ],
+            ['facets']
+        );
+
+        $page = $this->performSearch('building:weird_ids.mrc');
+
+        $this->assertEquals(
+            $setAllowedRange ? '1950' : '1783',
+            $this->findCssAndGetValue($page, '.date-from input')
+        );
+        $this->assertEquals(
+            $setAllowedRange ? '2000' : '2007',
+            $this->findCssAndGetValue($page, '.date-to input')
+        );
+    }
+
+    /**
      * Assert that the filter used by these tests is still applied.
      *
      * @param Element $page Mink page object
