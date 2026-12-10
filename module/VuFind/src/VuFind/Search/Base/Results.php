@@ -85,8 +85,6 @@ abstract class Results
 
     /**
      * Array of field stats.
-     *
-     * @var array
      */
     protected array $fieldStats = [];
 
