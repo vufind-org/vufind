@@ -56,7 +56,6 @@ abstract class AbstractAPI extends AbstractBase implements
     use \VuFind\Log\LoggerAwareTrait {
         logError as error;
     }
-    use \VuFindHttp\HttpServiceAwareTrait;
 
     /**
      * Guzzle client.
