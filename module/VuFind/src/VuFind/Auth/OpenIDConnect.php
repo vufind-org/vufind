@@ -114,7 +114,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      * @param string $key Configuration key
      *
      * @throws AuthException
-     * @return null|string|array
      */
     public function getConfig(string $key = ''): null|string|array
     {

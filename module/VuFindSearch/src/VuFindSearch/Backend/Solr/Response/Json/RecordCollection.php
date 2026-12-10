@@ -233,8 +233,6 @@ class RecordCollection extends AbstractRecordCollection
      *
      * Returns an associative array with the field name as key. The value is an associative
      * array of the minimal and maximal value of the field.
-     *
-     * @return array
      */
     public function getFieldStats(): array
     {

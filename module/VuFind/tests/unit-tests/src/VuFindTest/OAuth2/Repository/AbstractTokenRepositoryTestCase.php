@@ -208,8 +208,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
 
     /**
      * Create Access token service.
-     *
-     * @return MockObject&AccessTokenServiceInterface
      */
     protected function getMockAccessTokenService(): AccessTokenServiceInterface&MockObject
     {
@@ -315,8 +313,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
 
     /**
      * Create User service.
-     *
-     * @return MockObject&UserServiceInterface
      */
     protected function getMockUserService(): UserServiceInterface&MockObject
     {

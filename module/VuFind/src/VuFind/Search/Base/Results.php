@@ -383,8 +383,6 @@ abstract class Results
 
     /**
      * Get field stats.
-     *
-     * @return array
      */
     public function getFieldStats(): array
     {

@@ -296,11 +296,8 @@ abstract class AbstractRecordCollection implements RecordCollectionInterface
     }
 
     /// Countable interface
-
     /**
      * Return number of records in collection.
-     *
-     * @return integer
      */
     public function count(): int
     {

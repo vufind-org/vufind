@@ -150,8 +150,6 @@ class AlephTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Data provider for testing getMyProfile.
-     *
-     * @return Generator
      */
     public static function getTestGetMyProfileData(): \Generator
     {

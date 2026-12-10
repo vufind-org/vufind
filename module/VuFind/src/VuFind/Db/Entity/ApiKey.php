@@ -135,8 +135,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set title.
      *
      * @param string $title Title
-     *
-     * @return static
      */
     public function setTitle(string $title): static
     {

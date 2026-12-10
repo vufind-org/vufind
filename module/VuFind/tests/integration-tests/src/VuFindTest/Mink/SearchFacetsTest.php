@@ -1502,8 +1502,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testRangeFacetsWithStats.
-     *
-     * @return \Iterator
      */
     public static function rangeFacetsWithStatsTestProvider(): \Iterator
     {
@@ -1523,8 +1521,6 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
      * @param string  $rangeFacet      Range facet
      * @param ?string $statsField      Stats field (default is range facet)
      * @param bool    $setAllowedRange If the slider should be restricted
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('rangeFacetsWithStatsTestProvider')]
     public function testRangeFacetsWithStats(string $rangeFacet, ?string $statsField, bool $setAllowedRange): void

@@ -976,8 +976,6 @@ class Params
      * Add a field that the stats are acquired from.
      *
      * @param string $field Field name
-     *
-     * @return void
      */
     public function addStatsField(string $field): void
     {

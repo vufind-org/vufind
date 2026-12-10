@@ -63,8 +63,6 @@ class HttpDownloadException extends \Exception implements HttpStatusInterface
 
     /**
      * Get HTTP status associated with this exception.
-     *
-     * @return ?int
      */
     public function getHttpStatus(): ?int
     {

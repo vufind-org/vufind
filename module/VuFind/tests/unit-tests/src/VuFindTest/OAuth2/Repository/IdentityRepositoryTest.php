@@ -227,8 +227,6 @@ class IdentityRepositoryTest extends AbstractTokenRepositoryTestCase
      * Create a mock user service that returns a fake user object.
      *
      * @param int $getCalls Number of expected calls to getUserByField.
-     *
-     * @return MockObject&\VuFind\Db\Service\UserServiceInterface
      */
     protected function getMockUserService(int $getCalls = 2): MockObject&UserServiceInterface
     {

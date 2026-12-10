@@ -220,8 +220,6 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Data provider for testing getMyProfile.
-     *
-     * @return Generator
      */
     public static function getTestGetMyProfileData(): \Generator
     {
@@ -293,8 +291,6 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Data provider for testing patronLogin.
-     *
-     * @return Generator
      */
     public static function getTestPatronLoginData(): \Generator
     {
