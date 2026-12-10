@@ -59,8 +59,6 @@ class SystemStatus extends AbstractBase implements \Psr\Log\LoggerAwareInterface
 
     /**
      * Default status check config.
-     *
-     * @var array
      */
     protected array $defaultStatusCheckConfig = [
         'index' => 'default_enabled',

@@ -66,8 +66,6 @@ class Payment implements PaymentEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -76,24 +74,18 @@ class Payment implements PaymentEntityInterface
 
     /**
      * Local identifier.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'local_identifier', type: 'string', length: 255, nullable: false)]
     protected string $localIdentifier;
 
     /**
      * Remote identifier.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'remote_identifier', type: 'string', length: 255, nullable: true)]
     protected ?string $remoteIdentifier = null;
 
     /**
      * User.
-     *
-     * @var User
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: \VuFind\Db\Entity\UserEntityInterface::class)]
@@ -101,64 +93,48 @@ class Payment implements PaymentEntityInterface
 
     /**
      * Source ILS.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'source_ils', type: 'string', length: 255, nullable: false)]
     protected string $sourceIls;
 
     /**
      * Catalog username.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'cat_username', type: 'string', length: 50, nullable: false)]
     protected string $catUsername;
 
     /**
      * Amount.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'amount', type: 'integer', nullable: false)]
     protected int $amount;
 
     /**
      * Currency.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'currency', type: 'string', length: 3, nullable: false)]
     protected string $currency;
 
     /**
      * Service fee.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'service_fee', type: 'integer', nullable: false)]
     protected int $serviceFee;
 
     /**
      * Created date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $created;
 
     /**
      * Paid date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'paid', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $paid;
 
     /**
      * Registration started date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(
         name: 'registration_started',
@@ -170,32 +146,24 @@ class Payment implements PaymentEntityInterface
 
     /**
      * Registered date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'registered', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $registered;
 
     /**
      * Status.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'status', type: 'integer', nullable: false, options: ['default' => 0])]
     protected int $status;
 
     /**
      * Status message.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'status_message', type: 'string', length: 255, nullable: true)]
     protected string $statusMessage;
 
     /**
      * Reported date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'reported', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $reported;

@@ -68,8 +68,6 @@ class OAuth2ServerService
 
     /**
      * Mapping of predefined scopes to claims.
-     *
-     * @var array
      */
     protected array $defaultClaims = [
         'address' => [

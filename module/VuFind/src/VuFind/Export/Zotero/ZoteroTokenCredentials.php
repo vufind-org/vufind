@@ -48,8 +48,6 @@ class ZoteroTokenCredentials extends TokenCredentials
 {
     /**
      * User ID.
-     *
-     * @var ?string
      */
     protected ?string $userId = null;
 

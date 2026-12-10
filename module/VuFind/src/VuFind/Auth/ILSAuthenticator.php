@@ -84,8 +84,6 @@ class ILSAuthenticator implements DbServiceAwareInterface
 
     /**
      * Audit event service (optional).
-     *
-     * @var ?AuditEventServiceInterface
      */
     protected ?AuditEventServiceInterface $auditEventService = null;
 

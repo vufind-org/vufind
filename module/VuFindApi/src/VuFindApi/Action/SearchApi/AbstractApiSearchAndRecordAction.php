@@ -64,15 +64,11 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
 {
     /**
      * Search backend identifier.
-     *
-     * @var ?string
      */
     protected ?string $backendId = null;
 
     /**
      * Search class to use.
-     *
-     * @var ?string
      */
     protected ?string $searchClassId = null;
 
@@ -137,8 +133,6 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
 
     /**
      * Record field config file.
-     *
-     * @var string
      */
     protected string $recordFieldConfigFile = 'SearchApiRecordFields';
 

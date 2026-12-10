@@ -52,8 +52,6 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -62,24 +60,18 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Comment.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'comment', type: 'text', length: 65535, nullable: false)]
     protected string $comment;
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $created;
 
     /**
      * User ID.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -87,8 +79,6 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Resource ID.
-     *
-     * @var ResourceEntityInterface
      */
     #[ORM\JoinColumn(
         name: 'resource_id',

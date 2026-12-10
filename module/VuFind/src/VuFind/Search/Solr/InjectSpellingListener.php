@@ -54,8 +54,6 @@ class InjectSpellingListener
 
     /**
      * Is spelling active?
-     *
-     * @var bool
      */
     protected bool $active = false;
 

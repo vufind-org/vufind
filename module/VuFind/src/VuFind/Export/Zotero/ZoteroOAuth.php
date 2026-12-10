@@ -55,8 +55,6 @@ class ZoteroOAuth extends \League\OAuth1\Client\Server\Server
 {
     /**
      * Zotero OAuth base URL including the trailing slash.
-     *
-     * @var string
      */
     protected string $baseUrl = 'https://www.zotero.org/oauth/';
 

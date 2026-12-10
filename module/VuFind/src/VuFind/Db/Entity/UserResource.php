@@ -53,8 +53,6 @@ class UserResource implements UserResourceEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -63,24 +61,18 @@ class UserResource implements UserResourceEntityInterface
 
     /**
      * Notes associated with the resource.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'notes', type: 'text', length: 65535, nullable: true)]
     protected ?string $notes = null;
 
     /**
      * Date saved.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'saved', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     protected DateTime $saved;
 
     /**
      * User ID.
-     *
-     * @var UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -88,8 +80,6 @@ class UserResource implements UserResourceEntityInterface
 
     /**
      * Resource.
-     *
-     * @var ResourceEntityInterface
      */
     #[ORM\JoinColumn(name: 'resource_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: ResourceEntityInterface::class)]
@@ -97,8 +87,6 @@ class UserResource implements UserResourceEntityInterface
 
     /**
      * User list ID.
-     *
-     * @var ?UserListEntityInterface
      */
     #[ORM\JoinColumn(name: 'list_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: UserListEntityInterface::class)]

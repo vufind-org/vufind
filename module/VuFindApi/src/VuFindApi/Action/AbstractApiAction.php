@@ -57,36 +57,26 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
 
     /**
      * Callback function in JSONP mode.
-     *
-     * @var ?string
      */
     protected ?string $jsonpCallback = null;
 
     /**
      * Whether to pretty-print JSON.
-     *
-     * @var bool
      */
     protected bool $jsonPrettyPrint = false;
 
     /**
      * Type of output to use.
-     *
-     * @var string
      */
     protected string $outputMode = 'json';
 
     /**
      * Whether unicode should be returned or encoded in the output.
-     *
-     * @var bool
      */
     protected bool $returnUnicode = false;
 
     /**
      * Name of HTTP header.
-     *
-     * @var string
      */
     protected string $apiKeyHeaderField = VUFIND_API_KEY_DEFAULT_HEADER_FIELD;
 

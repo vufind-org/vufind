@@ -49,8 +49,6 @@ trait HandleIlsExceptionsTrait
      * Optional custom exception response.
      *
      * If set, this is returned on exception instead of a default response
-     *
-     * @var ?ResponseInterface
      */
     protected ?ResponseInterface $ilsExceptionResponse = null;
 

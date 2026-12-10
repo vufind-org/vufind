@@ -55,8 +55,6 @@ abstract class AbstractCollectionsActionTestCase extends AbstractActionTestCase
 {
     /**
      * Command captured from the search service invoke() call.
-     *
-     * @var ?CommandInterface
      */
     protected ?CommandInterface $capturedCommand = null;
 

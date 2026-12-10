@@ -49,8 +49,6 @@ class DefaultParametersListener
 {
     /**
      * Mapping from search methods to contexts.
-     *
-     * @var array
      */
     protected array $contextMap = [
         'getIds' => 'search',

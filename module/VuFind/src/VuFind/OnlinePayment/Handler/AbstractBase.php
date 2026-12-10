@@ -77,22 +77,16 @@ abstract class AbstractBase implements
 
     /**
      * Payment Configuration.
-     *
-     * @var array
      */
     protected array $paymentConfig = [];
 
     /**
      * Basic mappings from fine types to product codes.
-     *
-     * @var array
      */
     protected array $productCodeMappings = [];
 
     /**
      * Fine organization-specific mappings from fine types to product codes.
-     *
-     * @var array
      */
     protected array $organizationProductCodePrefixMappings = [];
 

@@ -47,8 +47,6 @@ class InjectHighlightingListener
 {
     /**
      * Is highlighting active?
-     *
-     * @var bool
      */
     protected bool $active = false;
 

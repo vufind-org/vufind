@@ -44,8 +44,6 @@ trait VerbosityTrait
 {
     /**
      * Holds the verbosity level.
-     *
-     * @var int
      */
     protected int $verbosity = 1;
 

@@ -57,8 +57,6 @@ abstract class AbstractCheckoutsAction extends AbstractTemplateRenderingAction
 
     /**
      * Session container.
-     *
-     * @var ?SessionContainer
      */
     protected ?SessionContainer $sessionContainer = null;
 

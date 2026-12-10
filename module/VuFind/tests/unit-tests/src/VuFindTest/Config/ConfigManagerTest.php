@@ -58,8 +58,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test config environment variable.
-     *
-     * @var string
      */
     protected string $testEnvVar = 'VUFIND_TEST_CONFIG_ENV_VAR';
 

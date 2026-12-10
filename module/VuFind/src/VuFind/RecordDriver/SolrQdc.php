@@ -53,8 +53,6 @@ class SolrQdc extends SolrDefault implements LocaleSettingsAwareInterface
      * Dublin Core XML namespace.
      *
      * Note: this is a property instead of a constant to make use of it in strings cleaner.
-     *
-     * @var string
      */
     protected string $dcNs = 'http://purl.org/dc/elements/1.1/';
 
@@ -62,8 +60,6 @@ class SolrQdc extends SolrDefault implements LocaleSettingsAwareInterface
      * Dublin Core Terms vocabulary namespace.
      *
      * Note: this is a property instead of a constant to make use of it in strings cleaner.
-     *
-     * @var string
      */
     protected string $dcTermsNs = 'http://purl.org/dc/terms/';
 

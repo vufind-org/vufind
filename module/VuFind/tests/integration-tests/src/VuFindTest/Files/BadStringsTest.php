@@ -47,8 +47,6 @@ class BadStringsTest extends \PHPUnit\Framework\TestCase
     /**
      * List of bad strings to check for. Will be matched as plain text unless they
      * start with a '/' character, in which case they will be treated as regex.
-     *
-     * @var array
      */
     protected array $badStrings = [
         'non-standard boolean annotation (use bool)' => '/(@(param|return|var)\s+[^\s]*\|?boolean)/',
