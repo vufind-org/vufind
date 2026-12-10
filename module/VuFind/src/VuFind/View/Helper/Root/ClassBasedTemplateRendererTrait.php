@@ -61,22 +61,16 @@ trait ClassBasedTemplateRendererTrait
 
     /**
      * Template renderer.
-     *
-     * @var ?TemplateRendererInterface
      */
     protected ?TemplateRendererInterface $templateRenderer = null;
 
     /**
      * View resolver.
-     *
-     * @var ?ResolverInterface
      */
     protected ?ResolverInterface $viewResolver = null;
 
     /**
      * Context helper.
-     *
-     * @var ?Context
      */
     protected ?Context $contextHelper = null;
 

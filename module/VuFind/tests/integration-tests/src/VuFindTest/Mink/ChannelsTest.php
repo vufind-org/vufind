@@ -53,15 +53,11 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Selector for finding a complete channel.
-     *
-     * @var string
      */
     protected string $channelSelector = 'div.channel';
 
     /**
      * Selector for finding all visible items in a channel.
-     *
-     * @var string
      */
     protected string $visibleItemsSelector = 'li.channel-item:not(.hidden-batch-item)';
 

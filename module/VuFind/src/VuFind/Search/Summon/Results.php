@@ -47,36 +47,26 @@ class Results extends \VuFind\Search\Base\Results
 {
     /**
      * Facet details:
-     *
-     * @var ?array
      */
     protected ?array $responseFacets = null;
 
     /**
      * Best bets.
-     *
-     * @var array
      */
     protected array $bestBets = [];
 
     /**
      * Database recommendations.
-     *
-     * @var array
      */
     protected array $databaseRecommendations = [];
 
     /**
      * Topic recommendations.
-     *
-     * @var array
      */
     protected array $topicRecommendations = [];
 
     /**
      * Search backend identifier.
-     *
-     * @var ?string
      */
     protected ?string $backendId = 'Summon';
 

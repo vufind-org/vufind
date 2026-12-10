@@ -54,8 +54,6 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Tested service.
-     *
-     * @var OpenIDConnect
      */
     protected OpenIDConnect $openid;
 

@@ -44,8 +44,6 @@ class GlobalsContainer implements ArrayAccess
 {
     /**
      * Storage for data.
-     *
-     * @var array
      */
     protected array $data = [];
 

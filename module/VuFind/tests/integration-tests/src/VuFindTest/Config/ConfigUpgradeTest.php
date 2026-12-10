@@ -47,8 +47,6 @@ class ConfigUpgradeTest extends ConfigTestCase
 {
     /**
      * Target upgrade version.
-     *
-     * @var string
      */
     protected static string $targetVersion = '11.0';
 

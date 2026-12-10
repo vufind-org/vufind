@@ -44,8 +44,6 @@ class EPFBackendFactory extends EdsBackendFactory
 {
     /**
      * Default URL for the EDS Backend.  Set here for the EPF API.
-     *
-     * @var string
      */
     protected string $defaultApiUrl = 'https://eds-api.ebscohost.com/edsapi/publication';
 

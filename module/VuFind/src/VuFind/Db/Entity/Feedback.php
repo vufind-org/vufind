@@ -55,8 +55,6 @@ class Feedback implements FeedbackEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false, options: ['unsigned' => true])]
     #[ORM\Id]
@@ -65,64 +63,48 @@ class Feedback implements FeedbackEntityInterface
 
     /**
      * Message.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'message', type: 'text', nullable: true)]
     protected string $message;
 
     /**
      * Form data.
-     *
-     * @var ?array
      */
     #[ORM\Column(name: 'form_data', type: 'json', nullable: true)]
     protected ?array $formData = null;
 
     /**
      * Form name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'form_name', type: 'string', length: 255, nullable: false)]
     protected string $formName;
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     protected DateTime $created;
 
     /**
      * Last update date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'updated', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     protected DateTime $updated;
 
     /**
      * Status.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'status', type: 'string', length: 255, nullable: false, options: ['default' => 'open'])]
     protected string $status = 'open';
 
     /**
      * Site URL.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'site_url', type: 'string', length: 255, nullable: false)]
     protected string $siteUrl;
 
     /**
      * User that created request.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -130,8 +112,6 @@ class Feedback implements FeedbackEntityInterface
 
     /**
      * User that updated request.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'updated_by', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]

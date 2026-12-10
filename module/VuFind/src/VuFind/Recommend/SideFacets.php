@@ -84,8 +84,6 @@ class SideFacets extends AbstractFacets
     /**
      * Associative array with range facets that should include values from stats as default range.
      * Keys are the facets the stats should be used for. Values are the fields the stats are acquired from.
-     *
-     * @var array
      */
     protected array $rangeStatFacets = [];
 

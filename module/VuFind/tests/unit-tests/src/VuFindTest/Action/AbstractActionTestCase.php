@@ -58,29 +58,21 @@ abstract class AbstractActionTestCase extends TestCase
 {
     /**
      * Template name captured from the renderTemplate() call in getCapturingRenderer().
-     *
-     * @var ?string
      */
     protected ?string $capturedTemplate = null;
 
     /**
      * Request captured from the renderTemplate() call in getCapturingRenderer().
-     *
-     * @var ServerRequestInterface
      */
     protected ServerRequestInterface $capturedRequest;
 
     /**
      * Template parameters captured from the renderTemplate() call in getCapturingRenderer().
-     *
-     * @var array
      */
     protected array $capturedTemplateParams = [];
 
     /**
      * Number of times the getCapturingRenderer() renderer called renderTemplate().
-     *
-     * @var int
      */
     protected int $renderTemplateCallCount = 0;
 

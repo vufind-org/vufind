@@ -44,8 +44,6 @@ class GoogleAnalytics
 {
     /**
      * Options to pass to the gtag() config command.
-     *
-     * @var string
      */
     protected string $createOptions;
 

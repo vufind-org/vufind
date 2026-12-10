@@ -50,8 +50,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      * Category aliases from default case to the actual case used.
      *
      * Required for action categories not following the format Uppercase letter + lowercase letters.
-     *
-     * @var array
      */
     protected array $categoryAliases = [];
 
@@ -59,8 +57,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      * Namespaces used for auto-discovery (excluding leading backslash).
      *
      * The namespaces are checked in order from first to last.
-     *
-     * @var array
      */
     protected array $autoDiscoveryNamespaces = [];
 

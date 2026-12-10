@@ -72,8 +72,6 @@ class AssetManager
 
     /**
      * Should we allow arbitrary attributes on scripts by default?
-     *
-     * @var bool
      */
     protected bool $allowArbitraryScriptAttributesByDefault = true;
 

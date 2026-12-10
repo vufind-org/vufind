@@ -47,22 +47,16 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Yaml reader needed for GetThis.
-     *
-     * @var YamlReader
      */
     protected YamlReader $yamlReader;
 
     /**
      * GetThis base config.
-     *
-     * @var array
      */
     protected array $baseConfig;
 
     /**
      * GetThis regex config.
-     *
-     * @var array
      */
     protected array $regexConfig;
 

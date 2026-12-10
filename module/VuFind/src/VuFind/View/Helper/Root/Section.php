@@ -69,22 +69,16 @@ class Section
 
     /**
      * Default template directory.
-     *
-     * @var string
      */
     protected string $defaultTemplateDir = 'Section';
 
     /**
      * Section.
-     *
-     * @var SectionInterface
      */
     protected SectionInterface $section;
 
     /**
      * Template to use for the section.
-     *
-     * @var string
      */
     protected string $template;
 

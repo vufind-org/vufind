@@ -48,8 +48,6 @@ class Params extends AbstractEDSParams
 {
     /**
      * Fields that the EDS API will always filter multiple values using OR, not AND.
-     *
-     * @var array
      */
     protected array $forcedOrFields = [
         'ContentProvider',
@@ -58,23 +56,17 @@ class Params extends AbstractEDSParams
 
     /**
      * Settings for the date facet only.
-     *
-     * @var array
      */
     protected array $dateFacetSettings = [];
 
     /**
      * Additional filters to display as side facets.
-     *
-     * @var array
      */
     protected array $extraFilterList = [];
 
     /**
      * Config sections to search for facet labels if no override configuration
      * is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelSections
         = ['FacetsTop', 'Facets'];
@@ -82,15 +74,11 @@ class Params extends AbstractEDSParams
     /**
      * Config sections to search for checkbox facet labels if no override
      * configuration is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelCheckboxSections = ['CheckboxFacets'];
 
     /**
      * Facet settings.
-     *
-     * @var array
      */
     protected array $fullFacetSettings = [];
 
@@ -98,15 +86,11 @@ class Params extends AbstractEDSParams
      * A flag indicating whether limiters and expanders have been added to the
      * checkbox facets. Used to defer adding them (and accessing the API) until
      * necessary.
-     *
-     * @var bool
      */
     protected bool $checkboxFacetsAugmented = false;
 
     /**
      * Default query adapter class (override to use EDS version).
-     *
-     * @var string
      */
     protected string $queryAdapterClass = QueryAdapter::class;
 

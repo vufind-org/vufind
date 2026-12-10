@@ -52,8 +52,6 @@ class ExternalSession implements ExternalSessionEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'bigint', nullable: false, options: ['unsigned' => true])]
     #[ORM\Id]
@@ -62,24 +60,18 @@ class ExternalSession implements ExternalSessionEntityInterface
 
     /**
      * Session ID.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'session_id', type: 'string', length: 128, nullable: false)]
     protected string $sessionId;
 
     /**
      * External session ID.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'external_session_id', type: 'string', length: 255, nullable: false)]
     protected string $externalSessionId;
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $created;

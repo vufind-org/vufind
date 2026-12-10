@@ -76,8 +76,6 @@ abstract class AbstractBase implements
 
     /**
      * Pre-authentication data, if any.
-     *
-     * @var ?array
      */
     protected ?array $preAuthenticationData = null;
 

@@ -52,8 +52,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Container for building mocks.
-     *
-     * @var \VuFindTest\Container\MockContainer
      */
     protected \VuFindTest\Container\MockContainer $container;
 

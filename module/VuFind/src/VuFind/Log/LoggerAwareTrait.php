@@ -52,8 +52,6 @@ trait LoggerAwareTrait
 
     /**
      * This property will hold the logger instance injected by the ServiceManager.
-     *
-     * @var LoggerInterface
      */
     protected ?LoggerInterface $logger = null;
 

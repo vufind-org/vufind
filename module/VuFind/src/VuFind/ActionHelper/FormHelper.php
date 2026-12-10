@@ -46,8 +46,6 @@ class FormHelper implements HelperInterface
 {
     /**
      * Default submit element names.
-     *
-     * @var array
      */
     protected array $defaultSubmitElements = ['submitButton', 'submit'];
 

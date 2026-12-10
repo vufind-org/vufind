@@ -44,8 +44,6 @@ trait LocaleSettingsAwareTrait
 {
     /**
      * Locale settings.
-     *
-     * @var LocaleSettings
      */
     protected LocaleSettings $localeSettings;
 

@@ -48,8 +48,6 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Expected base URL in tests.
-     *
-     * @var string
      */
     protected string $expectedBaseUri
         = 'https://api.clickatell.com/http/sendmsg?api_id=api_id&user=user&password=password';

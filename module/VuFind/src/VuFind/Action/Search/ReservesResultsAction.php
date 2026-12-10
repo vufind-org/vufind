@@ -71,8 +71,6 @@ class ReservesResultsAction extends AbstractSearchAndResultsAction
 {
     /**
      * Results for reserves search.
-     *
-     * @var array
      */
     protected array $results = [];
 

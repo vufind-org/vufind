@@ -46,15 +46,11 @@ trait SectionTrait
 
     /**
      * Section key in configuration.
-     *
-     * @var string
      */
     protected string $sectionKey;
 
     /**
      * Section configuration.
-     *
-     * @var array
      */
     protected array $sectionConfig;
 

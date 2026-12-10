@@ -58,8 +58,6 @@ class RecordCollection extends AbstractRecordCollection
 
     /**
      * If the results only provide a restricted view.
-     *
-     * @var bool
      */
     protected bool $restrictedView = false;
 

@@ -66,22 +66,16 @@ trait LiveDatabaseTrait
     /**
      * Flag to allow other traits to test for the presence of this one (to enforce
      * dependencies).
-     *
-     * @var bool
      */
     public bool $hasLiveDatabaseTrait = true;
 
     /**
      * Plugin manager for database services.
-     *
-     * @var ?DbServiceManager
      */
     protected ?DbServiceManager $liveDatabaseServiceManager = null;
 
     /**
      * Container with database-related services configured.
-     *
-     * @var ?MockContainer
      */
     protected ?MockContainer $liveDatabaseContainer = null;
 

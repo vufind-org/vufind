@@ -49,8 +49,6 @@ class TabManager
 {
     /**
      * Settings for different tab contexts.
-     *
-     * @var array
      */
     protected array $contextSettings = [
         'record' => [
@@ -63,15 +61,11 @@ class TabManager
 
     /**
      * Tab configurations.
-     *
-     * @var array
      */
     protected array $config = [];
 
     /**
      * Current active context (defaults to 'record').
-     *
-     * @var string
      */
     protected string $context = 'record';
 

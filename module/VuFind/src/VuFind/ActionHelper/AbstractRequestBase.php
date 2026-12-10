@@ -59,8 +59,6 @@ abstract class AbstractRequestBase implements HelperInterface
 {
     /**
      * Session data.
-     *
-     * @var Container
      */
     protected Container $session;
 

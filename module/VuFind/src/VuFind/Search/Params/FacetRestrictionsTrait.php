@@ -43,15 +43,11 @@ trait FacetRestrictionsTrait
 {
     /**
      * Per-field facet prefix.
-     *
-     * @var array
      */
     protected array $facetPrefixByField = [];
 
     /**
      * Per-field facet matches.
-     *
-     * @var array
      */
     protected array $facetMatchesByField = [];
 

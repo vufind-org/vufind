@@ -54,8 +54,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -64,16 +62,12 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Posted time.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'posted', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     protected DateTime $posted;
 
     /**
      * Resource ID.
-     *
-     * @var ?ResourceEntityInterface
      */
     #[ORM\JoinColumn(name: 'resource_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: ResourceEntityInterface::class)]
@@ -81,8 +75,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Tag ID.
-     *
-     * @var TagsEntityInterface
      */
     #[ORM\JoinColumn(
         name: 'tag_id',
@@ -96,8 +88,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * List ID.
-     *
-     * @var ?UserListEntityInterface
      */
     #[ORM\JoinColumn(name: 'list_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     #[ORM\ManyToOne(targetEntity: UserListEntityInterface::class)]
@@ -105,8 +95,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * User ID.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]

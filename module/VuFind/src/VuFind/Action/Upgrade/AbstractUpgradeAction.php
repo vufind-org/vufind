@@ -59,15 +59,11 @@ abstract class AbstractUpgradeAction extends AbstractInstallOrUpgradeAction
 {
     /**
      * Cookie container.
-     *
-     * @var CookieContainer
      */
     protected CookieContainer $cookie;
 
     /**
      * Session container.
-     *
-     * @var SessionContainer
      */
     protected SessionContainer $session;
 

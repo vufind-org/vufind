@@ -46,8 +46,6 @@ class ServerUrlHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Specific $_SERVER fields to backup before tests and restore after.
-     *
-     * @var array
      */
     protected array $serverBackupFields = ['HTTPS', 'HTTP_HOST', 'REQUEST_URI'];
 

@@ -72,29 +72,21 @@ class OAuth2ServerServiceFactory implements FactoryInterface
 {
     /**
      * Service manager.
-     *
-     * @var ?ContainerInterface
      */
     protected ?ContainerInterface $container = null;
 
     /**
      * OAuth2 configuration.
-     *
-     * @var ?array
      */
     protected ?array $oauth2Config = null;
 
     /**
      * Config file path resolver.
-     *
-     * @var ?PathResolver
      */
     protected ?PathResolver $pathResolver = null;
 
     /**
      * Claim extractor.
-     *
-     * @var ?ClaimExtractor
      */
     protected ?ClaimExtractor $claimExtractor = null;
 

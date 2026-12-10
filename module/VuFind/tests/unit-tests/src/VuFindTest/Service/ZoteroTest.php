@@ -61,8 +61,6 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
 
     /**
      * OAuth params.
-     *
-     * @var array
      */
     protected array $oauthParams = [
         'oauth_token' => 'token',
@@ -71,22 +69,16 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Zotero export URL.
-     *
-     * @var string
      */
     protected string $zoteroExportUrl = 'https://api.zotero.org/users/zotero_user_id/items';
 
     /**
      * Cached access token.
-     *
-     * @var ?AccessToken
      */
     protected ?AccessToken $storedAccessToken = null;
 
     /**
      * Container id for session storage.
-     *
-     * @var int
      */
     protected static int $containerId = 0;
 

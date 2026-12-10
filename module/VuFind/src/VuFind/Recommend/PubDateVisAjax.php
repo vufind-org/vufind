@@ -48,36 +48,26 @@ class PubDateVisAjax implements RecommendInterface
 
     /**
      * Raw settings string.
-     *
-     * @var string
      */
     protected string $settings;
 
     /**
      * Search results object.
-     *
-     * @var \VuFind\Search\Base\Results
      */
     protected \VuFind\Search\Base\Results $searchObject;
 
     /**
      * Should we allow zooming?
-     *
-     * @var bool
      */
     protected bool $zooming = false;
 
     /**
      * Should we initially hide controls?
-     *
-     * @var bool
      */
     protected bool $initiallyHideControls = false;
 
     /**
      * Facet fields to use.
-     *
-     * @var array
      */
     protected array $dateFacets = [];
 

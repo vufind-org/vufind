@@ -44,8 +44,6 @@ class EnvTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test environment variable name.
-     *
-     * @var string
      */
     protected string $envVar = 'VUFIND_ENV_TEST_VAR';
 

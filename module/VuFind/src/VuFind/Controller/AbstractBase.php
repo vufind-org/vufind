@@ -105,8 +105,6 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
 
     /**
      * Audit event service.
-     *
-     * @var ?AuditEventServiceInterface
      */
     protected ?AuditEventServiceInterface $auditEventService = null;
 

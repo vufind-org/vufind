@@ -44,8 +44,6 @@ trait AutowireableTrait
 {
     /**
      * Autowireability of known services.
-     *
-     * @var array
      */
     protected array $autowireable = [
     ];

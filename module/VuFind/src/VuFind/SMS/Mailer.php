@@ -46,8 +46,6 @@ class Mailer extends AbstractBase
 {
     /**
      * Default carriers, usually overridden by contents of sms.ini.
-     *
-     * @var array
      */
     protected array $carriers = [
         'virgin' => ['name' => 'Virgin Mobile', 'domain' => 'vmobl.com'],
@@ -58,15 +56,11 @@ class Mailer extends AbstractBase
 
     /**
      * Default "from" address.
-     *
-     * @var string
      */
     protected string $defaultFrom;
 
     /**
      * VuFind Mailer object.
-     *
-     * @var \VuFind\Mailer\Mailer
      */
     protected \VuFind\Mailer\Mailer $mailer;
 

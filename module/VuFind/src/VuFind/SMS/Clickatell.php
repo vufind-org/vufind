@@ -46,8 +46,6 @@ class Clickatell extends AbstractBase
 {
     /**
      * HTTP client.
-     *
-     * @var \Laminas\Http\Client
      */
     protected \Laminas\Http\Client $client;
 

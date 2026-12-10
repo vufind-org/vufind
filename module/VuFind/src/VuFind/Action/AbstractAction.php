@@ -53,44 +53,32 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
 {
     /**
      * Current request.
-     *
-     * @var ?ServerRequestInterface $request
      */
     protected ?ServerRequestInterface $request = null;
 
     /**
      * Current response.
-     *
-     * @var ?ResponseInterface $response
      */
     protected ?ResponseInterface $response = null;
 
     /**
      * Route helper.
-     *
-     * @var ?RouteHelper
      */
     protected ?RouteHelper $routeHelper = null;
 
     /**
      * Action helper plugin manager.
-     *
-     * @var ?HelperPluginManager
      */
     protected ?HelperPluginManager $helperPluginManager = null;
 
     /**
      * Session settings.
-     *
-     * @var ?SessionSettings
      */
     protected ?SessionSettings $sessionSettings = null;
 
     /**
      * Permission that must be granted to access this action (false for no restriction, null to use configured default
      * (which is usually the same as false)).
-     *
-     * @var string|false|null
      */
     protected string|false|null $accessPermission = null;
 
@@ -98,8 +86,6 @@ abstract class AbstractAction implements ActionInterface, AccessPermissionInterf
      * Behavior when access is denied (used unless overridden through permissionBehavior.ini). Valid values are
      * 'promptLogin' and 'exception'. Leave at null to use the defaultDeniedActionBehavior set in
      * permissionBehavior.ini (normally 'promptLogin' unless changed).
-     *
-     * @var ?string
      */
     protected ?string $accessDeniedBehavior = null;
 

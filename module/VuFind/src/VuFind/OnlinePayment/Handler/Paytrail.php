@@ -70,8 +70,6 @@ class Paytrail extends AbstractBase
 
     /**
      * Mappings from fine organizations to merchant identifiers for shop-in-shop support.
-     *
-     * @var array
      */
     protected array $organizationMerchantIdMappings = [];
 

@@ -52,8 +52,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Id]
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
@@ -62,8 +60,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * User.
-     *
-     * @var UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -71,40 +67,30 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     protected DateTime $created;
 
     /**
      * Last used date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'last_used', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     protected DateTime $lastUsed;
 
     /**
      * Data.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'token', type: 'string', length: 255, nullable: false)]
     protected string $token;
 
     /**
      * Flag indicating status of the token.
-     *
-     * @var bool
      */
     #[ORM\Column(name: 'revoked', type: 'boolean', nullable: false, options: ['default' => false])]
     protected bool $revoked = false;
 
     /**
      * Token title.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'title', type: 'string', length: 255, nullable: false)]
     protected string $title = '';

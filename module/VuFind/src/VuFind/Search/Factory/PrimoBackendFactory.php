@@ -60,36 +60,26 @@ class PrimoBackendFactory extends AbstractBackendFactory
 
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * Primo configuration.
-     *
-     * @var array
      */
     protected array $primoConfig;
 
     /**
      * Primo backend class.
-     *
-     * @var string
      */
     protected string $backendClass = Backend::class;
 
     /**
      * Primo REST API connector class.
-     *
-     * @var string
      */
     protected string $restConnectorClass = RestConnector::class;
 
     /**
      * CDI attribute mappings.
-     *
-     * @var array
      */
     protected array $attributeLabelTypeMappings = [
         'review_article' => [

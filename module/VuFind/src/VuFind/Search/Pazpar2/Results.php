@@ -44,8 +44,6 @@ class Results extends \VuFind\Search\Base\Results
 {
     /**
      * Search backend identifier.
-     *
-     * @var ?string
      */
     protected ?string $backendId = 'Pazpar2';
 

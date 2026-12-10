@@ -46,8 +46,6 @@ class Csp
 {
     /**
      * CSP nonce.
-     *
-     * @var string
      */
     protected string $nonce;
 

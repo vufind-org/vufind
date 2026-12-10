@@ -44,15 +44,11 @@ class Results extends \VuFind\Search\Base\Results
 {
     /**
      * Facet details:
-     *
-     * @var ?array
      */
     protected ?array $responseFacets = null;
 
     /**
      * Search backend identifier.
-     *
-     * @var ?string
      */
     protected ?string $backendId = 'Primo';
 

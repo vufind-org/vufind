@@ -50,15 +50,11 @@ class PasswordHasher
 {
     /**
      * Algorithm to use for hashing.
-     *
-     * @var string
      */
     protected string $algorithm = PASSWORD_BCRYPT;
 
     /**
      * Cost of hashing.
-     *
-     * @var int
      */
     protected int $cost = 10;
 
