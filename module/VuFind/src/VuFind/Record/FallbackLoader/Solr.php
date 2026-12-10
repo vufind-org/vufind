@@ -63,10 +63,7 @@ class Solr extends AbstractFallbackLoader
      * disable lookups)
      */
     public function __construct(
-        #[Autowire(
-            service: ResourceServiceInterface::class,
-            container: \VuFind\Db\Service\PluginManager::class
-        )]
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         ResourceServiceInterface $resourceService,
         RecordIdUpdater $recordIdUpdater,
         Service $searchService,
