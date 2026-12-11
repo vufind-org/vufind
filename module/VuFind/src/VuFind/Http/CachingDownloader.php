@@ -129,19 +129,20 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      * Download a resource using the cache in the background.
      *
      * @param string    $url            URL
-     * @param array     $params         Request parameters
-     *                                  (e.g. additional headers)
+     * @param array     $params         Request parameters (query string)
+     * (either an associative key=>value array, or a regular array of preformatted key=value strings)
+     * @param array     $headers        Additional request headers (e.g. User-Agent)
      * @param ?callable $decodeCallback Callback for decoding
-     *
-     * @return mixed
+     * (first parameter equals the response, second parameter the URL for error messages)
      */
     public function download(
-        $url,
-        $params = [],
+        string $url,
+        array $params = [],
+        array $headers = [],
         ?callable $decodeCallback = null
-    ) {
+    ): mixed {
         $cache = $this->getDownloaderCache();
-        $cacheItemKey = md5($url . http_build_query($params));
+        $cacheItemKey = md5($url . http_build_query($params) . http_build_query($headers));
 
         if ($cache && $cache->hasItem($cacheItemKey)) {
             return $cache->getItem($cacheItemKey);
@@ -149,7 +150,7 @@ class CachingDownloader implements GuzzleServiceAwareInterface
 
         // Add new item to cache if not exists
         try {
-            $response = $this->guzzleService->get($url, $params);
+            $response = $this->guzzleService->get($url, $params, headers: $headers);
         } catch (\Exception $e) {
             throw new HttpDownloadException(
                 'HttpService download failed (error)',
@@ -161,24 +162,64 @@ class CachingDownloader implements GuzzleServiceAwareInterface
             );
         }
 
-        $body = $response->getBody()->getContents();
-        $response->getBody()->rewind(); // later code might need to read the body again
-        if ($response->getStatusCode() != 200) {
+        $this->validateResponse($url, $response);
+
+        if ($decodeCallback !== null) {
+            $body = $decodeCallback($response, $url);
+        } else {
+            $body = $response->getBody()->getContents();
+            $response->getBody()->rewind(); // later code might need to read the body again
+        }
+
+        $this->validateResponseBody($url, $response, $body);
+
+        if ($cache) {
+            $cache->addItem($cacheItemKey, $body);
+        }
+        return $body;
+    }
+
+    /**
+     * Validate the response (especially response code).
+     * This has been modularized to allow easy overriding depending on
+     * the behaviour of certain APIs.
+     *
+     * @param string            $url      URL
+     * @param ResponseInterface $response Response
+     *
+     * @throws HttpDownloadException
+     */
+    protected function validateResponse(string $url, ResponseInterface $response): void
+    {
+        if ($response->getStatusCode() !== 200) {
             throw new HttpDownloadException(
                 'HttpService download failed (not ok)',
                 $url,
                 $response->getStatusCode(),
                 $response->getHeaders(),
-                $body
+                $response->getBody()->getContents()
             );
         }
+    }
 
-        $finalValue = $decodeCallback !== null
-            ? $decodeCallback($response, $url) : $body;
-        if ($cache) {
-            $cache->addItem($cacheItemKey, $finalValue);
-        }
-        return $finalValue;
+    /**
+     * Validate the decoded body of the response. Throw HttpDownloadException if something is wrong.
+     *
+     * This has been modularized to allow easy overriding depending on the behaviour of certain APIs.
+     * An example would be a API that returns status code 200 OK, but uses additional error codes
+     * inside the delivered JSON.
+     *
+     * @param string            $url      URL
+     * @param ResponseInterface $response Response
+     * @param mixed             $body     The final version of the response body
+     * (raw or decoded, if a decodeCallback was specified)
+     *
+     * @throws HttpDownloadException
+     */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    protected function validateResponseBody(string $url, ResponseInterface $response, mixed $body): void
+    {
+        // default: No specific body-related validation
     }
 
     /**
@@ -186,16 +227,21 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      * including decoding for JSON.
      *
      * @param string    $url         URL
-     * @param array     $params      Request parameters (e.g. additional headers)
+     * @param array     $params      Additional request parameters (e.g. for URL)
+     * @param array     $headers     Additional request headers (e.g. User-Agent)
      * @param bool|null $associative Sent to json_decode
-     *
-     * @return \stdClass|array
+     * @param int       $flags       Sent to json_decode
      */
-    public function downloadJson($url, $params = [], $associative = null)
-    {
-        $decodeJson = function (ResponseInterface $response, string $url) use ($associative) {
+    public function downloadJson(
+        string $url,
+        array $params = [],
+        array $headers = [],
+        ?bool $associative = null,
+        int $flags = 0
+    ): mixed {
+        $decodeJson = function (ResponseInterface $response, string $url) use ($associative, $flags): mixed {
             $body = $response->getBody()->getContents();
-            $decodedJson = json_decode($body, $associative);
+            $decodedJson = json_decode($body, $associative, flags: $flags);
             if ($decodedJson === null) {
                 throw new HttpDownloadException(
                     'Invalid response body',
@@ -208,6 +254,6 @@ class CachingDownloader implements GuzzleServiceAwareInterface
                 return $decodedJson;
             }
         };
-        return $this->download($url, $params, $decodeJson);
+        return $this->download($url, $params, $headers, $decodeJson);
     }
 }

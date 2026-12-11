@@ -31,6 +31,7 @@ namespace VuFind\Record\FallbackLoader;
 
 use VuFind\Db\Service\ResourceServiceInterface;
 use VuFind\Record\RecordIdUpdater;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\SearchCommand;
 use VuFindSearch\Service;
 
@@ -62,9 +63,15 @@ class Solr extends AbstractFallbackLoader
      * disable lookups)
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         ResourceServiceInterface $resourceService,
         RecordIdUpdater $recordIdUpdater,
         Service $searchService,
+        #[Autowire(
+            config: 'searches',
+            path: 'General/fallback_id_field',
+            default: null
+        )]
         protected ?string $legacyIdField = 'previous_id_str_mv'
     ) {
         parent::__construct($resourceService, $recordIdUpdater, $searchService);

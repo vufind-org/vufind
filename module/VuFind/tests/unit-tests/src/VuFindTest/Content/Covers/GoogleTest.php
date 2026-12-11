@@ -57,13 +57,14 @@ class GoogleTest extends \PHPUnit\Framework\TestCase
         string $body,
         string|array $expectedIds,
     ): callable {
-        return function ($url, $params, $callback) use ($body, $expectedIds) {
-            $this->assertEquals(
+        return function (string $url, array $params, array $headers, ?callable $callback) use ($body, $expectedIds) {
+            $this->assertSame(
                 'https://books.google.com/books?jscmd=viewapi'
                 . '&bibkeys=' . urlencode(implode(',', (array)$expectedIds)) . '&callback=addTheCover',
                 $url
             );
-            $this->assertEquals([], $params);
+            $this->assertSame([], $params);
+            $this->assertSame([], $headers);
 
             $mockStream = $this->createMock(\Psr\Http\Message\StreamInterface::class);
             $mockStream->method('getContents')->willReturn($body);

@@ -76,8 +76,19 @@ Storage:
 #                       fields:
 #
 #                         controller   The controller handling the request
+#                                      (case-insensitive)
 #                         action       The action in the controller
-#                         name         Matched route name
+#                                      (case-insensitive)
+#                         name         Matched route name. Note that most pages can
+#                                      also be reached through the generic "default"
+#                                      route (/[controller]/[action]), and requests
+#                                      can be crafted to use it instead of the named
+#                                      route: e.g. /Search/Results matches the
+#                                      "search-results" route, but /search/results
+#                                      matches "default". Only use name where a
+#                                      missed match is harmless, e.g. to grant a
+#                                      more lenient limit than a later policy;
+#                                      otherwise use controller and action.
 #                         params       POST request or query parameters
 #                         query        Query string parameters
 #                         post         POST request parameters
@@ -191,7 +202,9 @@ Policies:
 
   # Skip Turnstile and allow the request if the controller matches a regex.
   # In these cases a challenge can't practically be displayed. Default is below.
-  #skipOnControllerPattern: "/AJAX|Cover|Api/"
+  # Controllers are dispatched case-insensitively (e.g. /ajax/json works the same as
+  # /AJAX/JSON), so include the "i" modifier to match all variants.
+  #skipOnControllerPattern: "/AJAX|Cover|Api/i"
 
   # Verify API URL. Default is below.
   #verifyUrl: https://challenges.cloudflare.com/turnstile/v0/siteverify

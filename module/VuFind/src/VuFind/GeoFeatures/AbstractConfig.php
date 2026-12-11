@@ -29,6 +29,8 @@
 
 namespace VuFind\GeoFeatures;
 
+use VuFind\ServiceManager\Factory\Autowire;
+
 /**
  * MapTab Configuration Class.
  *
@@ -45,6 +47,7 @@ class AbstractConfig
      *
      * @param \VuFind\Config\ConfigManagerInterface $configManager Configuration manager
      */
+    #[Autowire]
     public function __construct(protected \VuFind\Config\ConfigManagerInterface $configManager)
     {
     }

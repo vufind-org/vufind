@@ -41,6 +41,7 @@ use VuFind\Db\Type\AuditEventSubtype;
 use VuFind\I18n\Locale\LocaleSettings;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\OnlinePayment\OnlinePaymentManager;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindHttp\HttpService;
 
 use function count;
@@ -100,10 +101,12 @@ abstract class AbstractBase implements
      * @param AuditEventServiceInterface $auditEventService    Audit event log database service
      */
     public function __construct(
+        #[Autowire(config: 'config')]
         protected array $config,
         protected HttpService $httpService,
         protected LocaleSettings $localeSettings,
         protected OnlinePaymentManager $onlinePaymentManager,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected AuditEventServiceInterface $auditEventService
     ) {
     }

@@ -135,10 +135,11 @@ class Upgrade implements LoggerAwareInterface
         // Load all old configurations:
         $this->loadConfigs();
 
-        // Upgrade them one by one and write the results to disk; order is
-        // important since in some cases, settings may migrate out of config.ini
-        // and into other files.
+        // Upgrade them one by one and write the results to disk; order is important since in some cases, settings may
+        // migrate out of config.ini and into other files.
         $this->applyOldSettings('searches');
+        $this->applyOldSettings('permissions');
+
         $this->upgradeConfig($newVersion);
         $this->upgradeFacetsAndCollection();
         $this->upgradeSearches();
