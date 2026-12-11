@@ -32,13 +32,13 @@ namespace VuFind\ILS\Driver;
 use DateTime;
 use DateTimeZone;
 use Exception;
-use Laminas\Http\Response;
+use GuzzleHttp\Cookie\SetCookie;
+use GuzzleHttp\Psr7\Response;
 use VuFind\Config\Feature\SecretTrait;
 use VuFind\Connection\Webhook;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\ILS\Logic\AvailabilityStatus;
-use VuFindHttp\HttpServiceAwareInterface as HttpServiceAwareInterface;
 
 use function array_key_exists;
 use function array_slice;
@@ -60,11 +60,9 @@ use function sprintf;
  * @link     https://vufind.org/wiki/development:plugins:ils_drivers Wiki
  */
 class Folio extends AbstractAPI implements
-    HttpServiceAwareInterface,
     TranslatorAwareInterface
 {
     use SecretTrait;
-    use \VuFindHttp\HttpServiceAwareTrait;
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
     use \VuFind\Log\LoggerAwareTrait {
         logWarning as warning;
@@ -178,7 +176,8 @@ class Folio extends AbstractAPI implements
      * a retry of the API call or false to throw an exception.
      *
      * @param Response $response      HTTP response
-     * @param int      $attemptNumber Counter to keep track of attempts (starts at 1 for the first attempt)
+     * @param int      $attemptNumber Counter to keep track of attempts
+     *                                (starts at 1 for the first attempt)
      *
      * @return bool
      */
@@ -222,15 +221,15 @@ class Folio extends AbstractAPI implements
     /**
      * Function that obscures and logs debug data.
      *
-     * @param string                $method      Request method
+     * @param string $method      Request method
      * (GET/POST/PUT/DELETE/etc.)
-     * @param string                $path        Request URL
-     * @param array                 $params      Request parameters
-     * @param \Laminas\Http\Headers $req_headers Headers object
+     * @param string $path        Request URL
+     * @param array  $params      Request parameters
+     * @param array  $req_headers Headers array
      *
      * @return void
      */
-    protected function debugRequest($method, $path, $params, $req_headers)
+    protected function debugRequest($method, $path, $params, $req_headers): void
     {
         // Only log non-GET requests, unless configured otherwise
         if (
@@ -245,7 +244,7 @@ class Folio extends AbstractAPI implements
             unset($logParams['password']);
         }
         // truncate headers for token obscuring
-        $logHeaders = $req_headers->toArray();
+        $logHeaders = $req_headers;
         if (isset($logHeaders['X-Okapi-Token'])) {
             $logHeaders['X-Okapi-Token'] = substr(
                 $logHeaders['X-Okapi-Token'],
@@ -283,20 +282,21 @@ class Folio extends AbstractAPI implements
      *
      * Add X-Okapi headers and Content-Type to every request
      *
-     * @param \Laminas\Http\Headers $headers the request headers
-     * @param object                $params  the parameters object
+     * @param array $headers the request headers
+     * @param mixed $params  the parameters
      *
      * @return array
      */
-    public function preRequest(\Laminas\Http\Headers $headers, $params)
+    public function preRequest($headers, $params): array
     {
-        $headers->addHeaderLine('Accept', 'application/json');
-        if (!$headers->has('Content-Type')) {
-            $headers->addHeaderLine('Content-Type', 'application/json');
+        $headers['Accept'] = 'application/json';
+        $lowerKeys = array_change_key_case($headers, CASE_LOWER);
+        if (!array_key_exists('content-type', $lowerKeys)) {
+            $headers['Content-Type'] = 'application/json';
         }
-        $headers->addHeaderLine('X-Okapi-Tenant', $this->tenant);
+        $headers['X-Okapi-Tenant'] = $this->tenant;
         if ($this->token != null) {
-            $headers->addHeaderLine('X-Okapi-Token', $this->token);
+            $headers['X-Okapi-Token'] = $this->token;
         }
         return [$headers, $params];
     }
@@ -913,7 +913,7 @@ class Folio extends AbstractAPI implements
                 'GET',
                 '/locations/' . $locationId
             );
-            if ($locationResponse->isSuccess()) {
+            if ($this->isSuccessResponse($locationResponse)) {
                 $location = json_decode($locationResponse->getBody());
                 $name = $location->discoveryDisplayName ?? $location->name;
                 $code = $location->code;
@@ -1494,16 +1494,13 @@ class Folio extends AbstractAPI implements
      * @param Response $response   Response from performOkapiUsernamePasswordAuthentication().
      * @param string   $cookieName Name of the cookie to get from the response.
      *
-     * @return \Laminas\Http\Header\SetCookie
+     * @return SetCookie
      */
-    protected function getCookieByName(Response $response, string $cookieName): \Laminas\Http\Header\SetCookie
+    protected function getCookieByName(Response $response, string $cookieName): SetCookie
     {
-        $folioUrl = $this->config['API']['base_url'];
-        $cookies = new \Laminas\Http\Cookies();
-        $cookies->addCookiesFromResponse($response, $folioUrl);
-        $results = $cookies->getAllCookies();
-        foreach ($results as $cookie) {
-            if ($cookie->getName() == $cookieName) {
+        foreach ($response->getHeader('Set-Cookie') as $cookieHeader) {
+            $cookie = SetCookie::fromString($cookieHeader);
+            if ($cookie->getName() === $cookieName) {
                 return $cookie;
             }
         }
@@ -1516,19 +1513,22 @@ class Folio extends AbstractAPI implements
      *
      * @param Response $response Response from performOkapiUsernamePasswordAuthentication().
      *
-     * @return null
+     * @return void
+     * @throws Exception when no token found in response
      */
-    protected function setTokenValuesFromResponse(Response $response)
+    protected function setTokenValuesFromResponse(Response $response): void
     {
         // If using legacy authentication, there is no option to renew tokens,
         // so assume the token is expired as of now
         if ($this->useLegacyAuthentication()) {
-            $this->token = $response->getHeaders()->get('X-Okapi-Token')->getFieldValue();
+            $this->token = $response->getHeaderLine('X-Okapi-Token') ?: null;
             $this->tokenExpiration = gmdate('D, d-M-Y H:i:s T', strtotime('now'));
             $tokenCacheLifetime = 600; // cache old-fashioned tokens for 10 minutes
         } elseif ($cookie = $this->getCookieByName($response, 'folioAccessToken')) {
             $this->token = $cookie->getValue();
-            $this->tokenExpiration = $cookie->getExpires();
+            $expires = $cookie->getExpires();
+            $this->tokenExpiration =
+                is_int($expires) ? gmdate('D, d-M-Y H:i:s', $expires) . ' GMT' : $expires;
             // cache RTR tokens using their known lifetime:
             $tokenCacheLifetime = strtotime($this->tokenExpiration) - strtotime('now');
         }
@@ -1656,7 +1656,7 @@ class Folio extends AbstractAPI implements
             $combinedQuery
         );
         $json = json_decode($response->getBody());
-        if (!$response->isSuccess() || !$json) {
+        if (!$this->isSuccessResponse($response) || !$json) {
             $msg = $json->errors[0]->message ?? json_last_error_msg();
             throw new ILSException("Error: '$msg' fetching from '$interface'");
         }
@@ -2017,7 +2017,7 @@ class Folio extends AbstractAPI implements
                     [],
                     true
                 );
-                if ($response->isSuccess()) {
+                if ($this->isSuccessResponse($response)) {
                     $json = json_decode($response->getBody());
                     $renewal = [
                         'success' => true,
@@ -2555,7 +2555,7 @@ class Folio extends AbstractAPI implements
         } catch (Exception $e) {
             $this->throwAsIlsException($e, $response->getBody());
         }
-        if ($response->isSuccess() && isset($json->status)) {
+        if ($this->isSuccessResponse($response) && isset($json->status)) {
             return [
                 'success' => true,
                 'status' => $json->status,
@@ -2609,7 +2609,7 @@ class Folio extends AbstractAPI implements
                 '/circulation/requests/allowed-service-points?'
                 . http_build_query(compact(empty($itemId) ? 'instanceId' : 'itemId', 'requesterId', 'operation'))
             );
-            if (!$response->isSuccess()) {
+            if (!$this->isSuccessResponse($response)) {
                 $this->warning('Unexpected service point lookup response: ' . $response->getBody());
                 return null;
             }
