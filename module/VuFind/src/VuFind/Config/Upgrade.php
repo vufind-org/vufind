@@ -92,10 +92,13 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Track which configs have already been written.
-     *
-     * @var array
      */
     protected array $writtenConfig = [];
+
+    /**
+     * Track which configs have actually been upgraded.
+     */
+    protected array $upgradedConfigs = [];
 
     /**
      * Constructor.
@@ -192,6 +195,16 @@ class Upgrade implements LoggerAwareInterface
     public function getNewConfigs(): array
     {
         return $this->newConfigs;
+    }
+
+    /**
+     * Get upgraded configurations.
+     *
+     * @return array
+     */
+    public function getUpgradedConfigs(): array
+    {
+        return $this->upgradedConfigs;
     }
 
     /**
@@ -342,16 +355,19 @@ class Upgrade implements LoggerAwareInterface
     {
         $this->writtenConfig[] = $configName;
 
-        // don't write to files when write mode is disabled.
-        if (!$this->writeMode) {
-            return;
-        }
-
         // If the source config is empty, there is usually no point in upgrading anything (the config doesn't exist).
         if (
             empty($this->oldConfigs[$configName])
             && !$forceCreation
         ) {
+            return;
+        }
+
+        // Track upgraded files for change report regardless of write mode.
+        $this->upgradedConfigs[] = $configName;
+
+        // Don't write to files when write mode is disabled.
+        if (!$this->writeMode) {
             return;
         }
 

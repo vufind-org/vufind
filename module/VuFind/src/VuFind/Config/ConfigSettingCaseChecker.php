@@ -58,8 +58,6 @@ class ConfigSettingCaseChecker
      *   string delimiter             Delimiter character if the setting is a multi-valued string
      *   string split                 Character to use for splitting a setting into the plugin name and any parameters
      *   bool   key                   Process the key of multivalued setting instead of value?
-     *
-     * @var array
      */
     protected array $configSettingCaseMap = [
         'Authentication' => [
@@ -195,8 +193,6 @@ class ConfigSettingCaseChecker
      * Mappings for case normalization of content block settings.
      *
      * Structure follows $configSettingCaseMap above.
-     *
-     * @var array
      */
     protected array $contentBlockSettingCaseMap = [
         'HomePage' => [
@@ -212,8 +208,6 @@ class ConfigSettingCaseChecker
      * Mappings for case normalization of record tabs settings.
      *
      * Structure follows $configSettingCaseMap above.
-     *
-     * @var array
      */
     protected array $recordTabsSettingCaseMap = [
         '*' => [
@@ -248,8 +242,6 @@ class ConfigSettingCaseChecker
      * Mappings for case normalization of hierarchy settings.
      *
      * Structure follows $configSettingCaseMap above.
-     *
-     * @var array
      */
     protected array $hierarchySettingCaseMap = [
         'HierarchyTree' => [
@@ -268,8 +260,6 @@ class ConfigSettingCaseChecker
      * Mappings for case normalization of search settings.
      *
      * Structure follows $configSettingCaseMap above.
-     *
-     * @var array
      */
     protected array $searchSettingCaseMap = [
         'General' => [
@@ -367,8 +357,6 @@ class ConfigSettingCaseChecker
      * Mappings for case normalization of sitemap settings.
      *
      * Structure follows $configSettingCaseMap above.
-     *
-     * @var array
      */
     protected array $sitemapSettingCaseMap = [
         'Sitemap' => [
@@ -383,8 +371,6 @@ class ConfigSettingCaseChecker
      * Mappings for case normalization of permission settings.
      *
      * Structure follows $configSettingCaseMap above.
-     *
-     * @var array
      */
     protected array $permissionSettingCaseMap = [
         '*' => [

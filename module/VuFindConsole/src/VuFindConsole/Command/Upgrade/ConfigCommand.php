@@ -115,35 +115,60 @@ class ConfigCommand extends Command
             );
             $output->writeln('Backups of your old configurations have been created for comparison purposes.');
         } else {
-            $oldConfigs = $this->upgrader->getOldConfigs();
-            $newConfigs = $this->upgrader->getNewConfigs();
-            foreach ($newConfigs as $file => $newConfig) {
-                if (
-                    (null === ($oldConfig = $oldConfigs[$file] ?? null))
-                    || (!$oldConfig && $newConfig)
-                ) {
-                    $output->writeln("<info>Configuration added: $file</info>");
-                    continue;
-                }
-                $output->writeln("<info>Comparing configuration: $file</info>");
-                foreach ($newConfig as $sectionName => $settings) {
-                    foreach ($settings as $settingName => $newValue) {
-                        $oldValue = $oldConfig[$sectionName][$settingName] ?? null;
-                        if ($oldValue !== $newValue) {
-                            $output->writeln("$sectionName/$settingName:");
-                            $output->writeln('Old value:');
-                            $output->writeln(var_export($oldValue, true));
-                            $output->writeln('New value:');
-                            $output->writeln(var_export($newValue, true));
-                            $output->writeln('');
-                        }
+            $this->reportChanges($output);
+        }
+        return self::SUCCESS;
+    }
+
+    /**
+     * Output a report of changes to configurations.
+     *
+     * @param OutputInterface $output Output object
+     *
+     * @return void
+     */
+    protected function reportChanges(OutputInterface $output): void
+    {
+        $oldConfigs = $this->upgrader->getOldConfigs();
+        $newConfigs = $this->upgrader->getNewConfigs();
+        $upgradedConfigs = $this->upgrader->getUpgradedConfigs();
+        // Skip configs that would not actually be upgraded:
+        $oldConfigs = array_intersect_key($oldConfigs, array_flip($upgradedConfigs));
+        $newConfigs = array_intersect_key($newConfigs, array_flip($upgradedConfigs));
+        if (!$oldConfigs && !$newConfigs) {
+            $output->writeln('<info>No changes required</info>');
+            return;
+        }
+        foreach ($newConfigs as $file => $newConfig) {
+            if (
+                (null === ($oldConfig = $oldConfigs[$file] ?? null))
+                || (!$oldConfig && $newConfig)
+            ) {
+                $output->writeln("<info>Configuration added: $file</info>");
+                continue;
+            }
+            $output->writeln("<info>Comparing configuration: $file</info>");
+            $changes = false;
+            foreach ($newConfig as $sectionName => $settings) {
+                foreach ($settings as $settingName => $newValue) {
+                    $oldValue = $oldConfig[$sectionName][$settingName] ?? null;
+                    if ($oldValue !== $newValue) {
+                        $changes = true;
+                        $output->writeln("$sectionName/$settingName:");
+                        $output->writeln('Old value:');
+                        $output->writeln(var_export($oldValue, true));
+                        $output->writeln('New value:');
+                        $output->writeln(var_export($newValue, true));
+                        $output->writeln('');
                     }
                 }
             }
-            foreach (array_diff(array_keys($oldConfigs), array_keys($newConfigs)) as $deleted) {
-                $output->writeln("<info>Configuration removed: $deleted</info>");
+            if (!$changes) {
+                $output->writeln('No changes');
             }
         }
-        return self::SUCCESS;
+        foreach (array_diff(array_keys($oldConfigs), array_keys($newConfigs)) as $deleted) {
+            $output->writeln("<info>Configuration removed: $deleted</info>");
+        }
     }
 }
