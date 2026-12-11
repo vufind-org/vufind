@@ -1,16 +1,16 @@
 <?php $recommend = $this->recommend->getResults(); ?>
 <?php if (count($recommend) > 0): ?>
-  <ul class="list-group random <?=$this->recommend->getDisplayMode()?>">
-    <li
-      class="list-group-item title"
+  <div class="recommendation random <?=$this->recommend->getDisplayMode()?>">
+    <button class="recommendation__toggle"
       data-bs-toggle="collapse" data-bs-target="#side-collapse-randomrecommend"
       aria-expanded="true" aria-controls="side-collapse-randomrecommend"
     >
-      <?=$this->transEsc('random_recommendation_title')?>
-    </li>
-    <div id="side-collapse-randomrecommend" class="collapse show">
+      <span class="recommendation-title"><?=$this->transEsc('random_recommendation_title')?></span>
+      <?=$this->icon('collapse', 'recommendation-title-icon') ?>
+    </button>
+    <ul id="side-collapse-randomrecommend" class="recommendation-group collapse show">
     <?php foreach ($recommend as $driver): ?>
-      <li class="list-group-item">
+      <li class="recommendation__item">
         <?php if ($this->recommend->getDisplayMode() === 'images' || $this->recommend->getDisplayMode() === 'mixed'): ?>
           <?php /* Display thumbnail if appropriate: */ ?>
           <?=$this->record($driver)->getCover('RandomRecommend', 'small:medium', $this->recordLinker()->getUrl($driver)); ?>
@@ -20,7 +20,8 @@
           $formats = $driver->getFormats();
           $format = $formats[0] ?? '';
         ?>
-        <a href="<?=$this->escapeHtmlAttr($this->recordLinker()->getUrl($driver))?>" class="title <?=$this->record($driver)->getFormatClass($format)?> clearfix">
+        <a class="recommendation__link <?=$this->record($driver)->getFormatClass($format)?>"
+          href="<?=$this->escapeHtmlAttr($this->recordLinker()->getUrl($driver))?>">
           <?=$this->record($driver)->getTitleHtml()?>
         </a>
         <?php $summAuthors = $driver->getPrimaryAuthors(); ?>
@@ -38,6 +39,6 @@
         <?php endif; ?>
       </li>
     <?php endforeach; ?>
-    </div>
-  </ul>
+    </ul>
+  </div>
 <?php endif; ?>
