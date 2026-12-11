@@ -323,6 +323,12 @@ class ConfigSettingCaseChecker
     protected array $hierarchySettingCaseMap = [
         'settings' => [
             'HierarchyTree' => [
+                'treeSource' => [
+                    [
+                        'pluginManager' => \VuFind\Hierarchy\TreeDataSource\PluginManager::class,
+                        'pluginManagerSection' => 'hierarchy_treedatasource',
+                    ],
+                ],
                 'treeRenderer' => [
                     [
                         'pluginManager' => \VuFind\Hierarchy\TreeRenderer\PluginManager::class,
@@ -732,8 +738,8 @@ class ConfigSettingCaseChecker
     {
         // Process settings in sections:
         foreach ($settingMap['settings'] ?? [] as $sectionFilter => $entries) {
-            foreach ($entries as $settingFilter => $ruless) {
-                foreach ($ruless as $rule) {
+            foreach ($entries as $settingFilter => $rules) {
+                foreach ($rules as $rule) {
                     $valueMap = $this->getValueMap($rule);
                     $delimiter = $rule['delimiter'] ?? null;
                     $split = $rule['split'] ?? null;

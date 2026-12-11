@@ -924,6 +924,7 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
         );
 
         // HierarchyDefault.ini
+        $this->assertSame('Solr', $results['HierarchyDefault']['HierarchyTree']['treeSource'] ?? null);
         $this->assertSame('HTMLTree', $results['HierarchyDefault']['HierarchyTree']['treeRenderer'] ?? null);
 
         // HierarchyFlat.ini
