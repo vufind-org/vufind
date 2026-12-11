@@ -43,7 +43,7 @@ use VuFind\Http\GuzzleService;
 class AnalyticsTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
-     * Data provider for testTitleSearchNormalization.
+     * Data provider for testAnalytics.
      *
      * @return \Iterator
      */
