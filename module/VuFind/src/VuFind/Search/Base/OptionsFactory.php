@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Generic factory for search results objects.
+ * Generic factory for search options objects.
  *
  * PHP version 8
  *
@@ -27,17 +27,17 @@
  * @link     https://vufind.org/wiki/development Wiki
  */
 
-namespace VuFind\Search\Results;
+namespace VuFind\Search\Base;
 
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
-use VuFind\Search\Factory\UrlQueryHelperFactory;
+use VuFind\Config\ConfigManagerInterface;
 
 /**
- * Generic factory for search results objects.
+ * Generic factory for search options objects.
  *
  * @category VuFind
  * @package  Search
@@ -45,7 +45,7 @@ use VuFind\Search\Factory\UrlQueryHelperFactory;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class ResultsFactory implements FactoryInterface
+class OptionsFactory implements FactoryInterface
 {
     /**
      * Create an object.
@@ -66,27 +66,9 @@ class ResultsFactory implements FactoryInterface
         $requestedName,
         ?array $options = null
     ) {
-        // Replace trailing "Results" with "Params" to get the params service:
-        $paramsService = preg_replace('/Results$/', 'Params', $requestedName);
-        // Replace leading namespace with "VuFind" if service is not available:
-        $paramsServiceAvailable = $container
-            ->get(\VuFind\Search\Params\PluginManager::class)->has($paramsService);
-        if (!$paramsServiceAvailable) {
-            $paramsService = preg_replace('/^[^\\\]+/', 'VuFind', $paramsService);
-        }
-        $params = $container->get(\VuFind\Search\Params\PluginManager::class)
-            ->get($paramsService);
-        $searchService = $container->get(\VuFindSearch\Service::class);
-        $recordLoader = $container->get(\VuFind\Record\Loader::class);
-        $results = new $requestedName(
-            $params,
-            $searchService,
-            $recordLoader,
+        return new $requestedName(
+            $container->get(ConfigManagerInterface::class),
             ...($options ?: [])
         );
-        $results->setUrlQueryHelperFactory(
-            $container->get(UrlQueryHelperFactory::class)
-        );
-        return $results;
     }
 }

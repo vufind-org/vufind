@@ -608,7 +608,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
             new \VuFindTest\Container\MockContainer($this),
             [
                 'abstract_factories' => [
-                    \VuFind\Auth\PluginFactory::class,
+                    \VuFind\ServiceManager\AbstractPluginFactory::class,
                 ],
                 'initializers' => [
                     \VuFind\ServiceManager\ServiceInitializer::class,

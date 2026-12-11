@@ -32,6 +32,7 @@ namespace VuFindTest\Config;
 use Generator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\Config\ConfigManagerInterface;
+use VuFind\Config\ConfigSettingCaseChecker;
 use VuFind\Config\PathResolver;
 use VuFind\Config\Upgrade;
 use VuFindTest\Feature\ConfigRelatedServicesTrait;
@@ -87,9 +88,11 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
             localDir: $this->getFixtureDir() . 'configs/' . $fixture,
             localSubDir: ''
         );
+        $moduleConfig = include APPLICATION_PATH . '/module/VuFind/config/module.config.php';
         return new Upgrade(
             $container->get(PathResolver::class),
             $container->get(ConfigManagerInterface::class),
+            new ConfigSettingCaseChecker($moduleConfig)
         );
     }
 
@@ -870,5 +873,107 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
             ],
             $recordDataFormatterConfig['Field_Subjects']
         );
+    }
+
+    /**
+     * Test character case normalization.
+     *
+     * @return void
+     */
+    public function testCaseNormalization(): void
+    {
+        $upgrader = $this->runAndGetConfigUpgrader('case-normalization');
+        $results = $upgrader->getNewConfigs();
+
+        // config.ini
+        $config = $results['config'] ?? [];
+        $this->assertSame('bar', $config['Site']['foo'] ?? null);
+        $this->assertSame('ILS', $config['Authentication']['method'] ?? null);
+        $this->assertSame('MultiBackend', $config['Catalog']['driver'] ?? null);
+        $this->assertSame(['demo', 'dumb'], $config['Captcha']['types'] ?? null);
+        $this->assertSame('Syndetics:foo', $config['Content']['summaries'] ?? null);
+        $this->assertSame('Syndetics:foo,Demo', $config['Content']['toc'] ?? null);
+        $this->assertSame('Demo,custom', $config['Content']['authorNotes'] ?? null);
+        $this->assertSame('OpenLibrary,HathiTrust', $config['Content']['previews'] ?? null);
+
+        // RecordTabs.ini
+        $tabConfig = $results['RecordTabs'] ?? [];
+        $this->assertSame(
+            [
+                'Holdings' => 'HoldingsILS',
+                'TOC' => 'TOC',
+            ],
+            $tabConfig['VuFind\RecordDriver\DefaultRecord']['tabs'] ?? null
+        );
+        $this->assertArrayHasKey('defaultTab', $tabConfig['VuFind\RecordDriver\DefaultRecord']);
+        // This would be null, but we don't currently use INI_SCANNER_TYPED with parse_ini_file:
+        $this->assertSame('', $tabConfig['VuFind\RecordDriver\DefaultRecord']['defaultTab']);
+        $this->assertSame(
+            [
+                'Holdings' => 'HoldingsILS',
+                'TOC' => 'TOC',
+            ],
+            $tabConfig['VuFind\RecordDriver\DefaultRecord']['tabs'] ?? null
+        );
+        $this->assertSame('TOC', $tabConfig['VuFind\RecordDriver\Foo']['defaultTab'] ?? null);
+        $this->assertSame(
+            [
+                'UserComments',
+            ],
+            $tabConfig['VuFind\RecordDriver\Foo']['backgroundLoadedTabs'] ?? null
+        );
+
+        // HierarchyDefault.ini
+        $this->assertSame('Solr', $results['HierarchyDefault']['HierarchyTree']['treeSource'] ?? null);
+        $this->assertSame('HTMLTree', $results['HierarchyDefault']['HierarchyTree']['treeRenderer'] ?? null);
+
+        // HierarchyFlat.ini
+        $this->assertSame('HTMLTree', $results['HierarchyFlat']['HierarchyTree']['treeRenderer'] ?? null);
+
+        // searches.ini
+        $searches = $results['searches'] ?? [];
+        $this->assertSame('Solr', $searches['Autocomplete']['default_handler'] ?? null);
+        $this->assertSame('Solr:Title', $searches['Autocomplete_Types']['Title'] ?? null);
+        $this->assertSame('None', $searches['Autocomplete_Types']['Author'] ?? null);
+        $this->assertSame('SolrCN', $searches['Autocomplete_Types']['CallNumber'] ?? null);
+        $this->assertSame(
+            [
+                'TopFacets:ResultsTop',
+                'SpellingSuggestions',
+            ],
+            $searches['General']['default_top_recommend'] ?? null
+        );
+        $this->assertSame(
+            [
+                'SwitchQuery::wildcard:truncatechar',
+                'RemoveFilters',
+            ],
+            $searches['NoResultsRecommendations']['CallNumber'] ?? null
+        );
+
+        // permissions.ini
+        $this->assertSame(
+            [
+                'require' => 'ANY',
+                'role' => 'loggedin',
+                'permission' => 'primoOnCampus.MYINSTITUTION',
+                'ipRange' => ['1.2.3.1-1.2.3.254'],
+            ],
+            $results['permissions']['default.primoOnCampusRule'] ?? null
+        );
+
+        // channels.ini
+        $channels = $results['channels'] ?? [];
+        $this->assertSame('Solr', $channels['General']['default_home_source'] ?? null);
+
+        $this->assertSame(['Facets:provider.Facets.home'], $channels['source.Solr']['home'] ?? null);
+        $this->assertSame(['SimilarItems', 'Facets'], $channels['source.Solr']['record'] ?? null);
+        $this->assertArrayNotHasKey('source.solr', $channels);
+
+        $this->assertArrayHasKey('provider.Facets.home', $channels);
+        $this->assertArrayNotHasKey('provider.facets.home', $channels);
+
+        $this->assertArrayHasKey('provider.Facets.Summon.home', $channels);
+        $this->assertArrayNotHasKey('provider.facets.Summon.home', $channels);
     }
 }

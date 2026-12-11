@@ -755,7 +755,7 @@ class Loader extends \VuFind\ImageLoader
         $providers = explode(',', $this->config['Content']['coverimages']);
         foreach ($providers as $provider) {
             $provider = explode(':', trim($provider));
-            $apiName = strtolower(trim($provider[0]));
+            $apiName = trim($provider[0]);
             $key = isset($provider[1]) ? trim($provider[1]) : null;
             yield [
                 'key' => $key,

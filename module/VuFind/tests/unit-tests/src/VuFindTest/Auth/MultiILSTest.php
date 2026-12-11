@@ -307,10 +307,13 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
             $this->container,
             [
                 'abstract_factories' => [
-                    \VuFind\ILS\Driver\PluginFactory::class,
+                    \VuFind\ServiceManager\AbstractPluginFactory::class,
                 ],
                 'initializers' => [
                     \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+                'aliases' => [
+                    'MultiBackend' => \VuFind\ILS\Driver\MultiBackend::class,
                 ],
             ]
         );
