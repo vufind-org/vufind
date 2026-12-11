@@ -57,8 +57,6 @@ class ErrorListener
 
     /**
      * Backends to listen for.
-     *
-     * @var array
      */
     protected array $backends;
 

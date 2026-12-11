@@ -53,8 +53,6 @@ class LinkIqTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Resolver base URL.
-     *
-     * @var string
      */
     protected string $baseUrl = 'https://localhost/ftf/ftfaccount/ns123456.main.ftf/openurl';
 

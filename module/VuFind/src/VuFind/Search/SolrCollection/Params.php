@@ -46,15 +46,11 @@ class Params extends \VuFind\Search\Solr\Params
      * The field which defines something as being a collection
      * this is usually either hierarchy_parent_id or
      * hierarchy_top_id.
-     *
-     * @var ?string
      */
     protected ?string $collectionField = null;
 
     /**
      * The ID of the collection being searched.
-     *
-     * @var ?string
      */
     protected ?string $collectionID = null;
 

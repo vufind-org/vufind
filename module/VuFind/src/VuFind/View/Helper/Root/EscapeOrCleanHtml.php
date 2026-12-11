@@ -46,8 +46,6 @@ class EscapeOrCleanHtml
 {
     /**
      * Contexts that allow HTML.
-     *
-     * @var array
      */
     protected array $htmlContexts;
 

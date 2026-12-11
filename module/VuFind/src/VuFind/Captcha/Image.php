@@ -49,8 +49,6 @@ class Image extends AbstractInputCaptcha
 {
     /**
      * Has the captcha image been built?
-     *
-     * @var bool
      */
     protected bool $built = false;
 

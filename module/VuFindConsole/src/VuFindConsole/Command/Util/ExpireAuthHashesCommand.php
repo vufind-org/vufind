@@ -30,6 +30,9 @@
 namespace VuFindConsole\Command\Util;
 
 use Symfony\Component\Console\Attribute\AsCommand;
+use VuFind\Db\Service\AuthHashServiceInterface;
+use VuFind\Db\Service\Feature\DeleteExpiredInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Console command: expire authentication hashes.
@@ -45,6 +48,20 @@ use Symfony\Component\Console\Attribute\AsCommand;
 )]
 class ExpireAuthHashesCommand extends AbstractExpireCommand
 {
+    /**
+     * Constructor.
+     *
+     * @param AuthHashServiceInterface&DeleteExpiredInterface $service Service on which to expire rows
+     * @param ?string                                         $name    The name of the command
+     */
+    public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
+        AuthHashServiceInterface $service,
+        ?string $name = null
+    ) {
+        parent::__construct($service, $name);
+    }
+
     /**
      * Help description for the command.
      *

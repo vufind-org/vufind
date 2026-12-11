@@ -55,8 +55,6 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Target upgrade version.
-     *
-     * @var string
      */
     protected string $targetVersion = '11.1';
 

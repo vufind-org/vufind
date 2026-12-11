@@ -89,29 +89,21 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
 {
     /**
      * Search backend to use.
-     *
-     * @var ?string
      */
     protected ?string $backendId = null;
 
     /**
      * Search class to use.
-     *
-     * @var ?string
      */
     protected ?string $searchClassId = null;
 
     /**
      * Should we save searches to history?
-     *
-     * @var bool
      */
     protected bool $saveToHistory = true;
 
     /**
      * Should we remember the search for breadcrumb purposes?
-     *
-     * @var bool
      */
     protected bool $rememberSearch = true;
 

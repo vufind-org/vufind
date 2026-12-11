@@ -32,6 +32,7 @@ namespace VuFind\ILS\Logic;
 
 use VuFind\Exception\ILS as ILSException;
 use VuFind\ILS\Connection as ILSConnection;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function in_array;
 use function is_array;
@@ -60,6 +61,7 @@ class Holds
         protected \VuFind\Auth\ILSAuthenticator $ilsAuth,
         protected ILSConnection $catalog,
         protected \VuFind\Crypt\HMAC $hmac,
+        #[Autowire(config: 'config')]
         protected array $config
     ) {
     }

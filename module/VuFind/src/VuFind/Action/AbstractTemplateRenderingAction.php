@@ -53,8 +53,6 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction implements
 
     /**
      * Template renderer.
-     *
-     * @var ?TemplateRendererInterface
      */
     protected ?TemplateRendererInterface $templateRenderer = null;
 

@@ -52,8 +52,6 @@ class InjectConditionalFilterListener
 
     /**
      * Filters to apply.
-     *
-     * @var array
      */
     protected array $filterList = [];
 

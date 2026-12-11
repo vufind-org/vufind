@@ -44,15 +44,11 @@ trait FacetLimitTrait
 {
     /**
      * Default facet result limit.
-     *
-     * @var int
      */
     protected int $facetLimit = 30;
 
     /**
      * Per-field facet result limit.
-     *
-     * @var array
      */
     protected array $facetLimitByField = [];
 
@@ -60,8 +56,6 @@ trait FacetLimitTrait
      * Hierarchical facet limit when facets are requested.
      *
      * -1 = unlimited
-     *
-     * @var int
      */
     protected int $hierarchicalFacetLimit = -1;
 

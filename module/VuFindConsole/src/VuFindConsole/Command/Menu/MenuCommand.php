@@ -36,6 +36,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\ChoiceQuestion;
 use Symfony\Component\Console\Question\Question;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindConsole\Command\PluginManager;
 
 use function count;
@@ -58,15 +59,11 @@ class MenuCommand extends Command
 {
     /**
      * Menu option for running a command.
-     *
-     * @var string
      */
     protected string $runCommand = 'Run Command';
 
     /**
      * Menu option for exiting a command without running it.
-     *
-     * @var string
      */
     protected string $exitCommand = 'Exit Command';
 
@@ -78,8 +75,12 @@ class MenuCommand extends Command
      * @param string|null   $name           The name of the command; passing null means it must
      * be set in configure()
      */
-    public function __construct(protected array $config, protected PluginManager $commandManager, ?string $name = null)
-    {
+    public function __construct(
+        #[Autowire(config: 'ConsoleMenu')]
+        protected array $config,
+        protected PluginManager $commandManager,
+        ?string $name = null
+    ) {
         parent::__construct($name);
     }
 

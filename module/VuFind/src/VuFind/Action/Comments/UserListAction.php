@@ -56,8 +56,6 @@ class UserListAction extends AbstractTemplateRenderingAction
 {
     /**
      * Array of supported sort options.
-     *
-     * @var array
      */
     protected array $sortList = [
         'created desc' => 'sort_created_desc',

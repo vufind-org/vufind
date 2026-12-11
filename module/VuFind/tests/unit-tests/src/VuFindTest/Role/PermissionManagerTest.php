@@ -44,8 +44,6 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Sample configuration with various config options.
-     *
-     * @var array
      */
     protected array $permissionConfig = [
         'permission.all' => [

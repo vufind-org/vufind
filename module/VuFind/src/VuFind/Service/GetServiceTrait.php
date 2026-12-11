@@ -44,8 +44,6 @@ trait GetServiceTrait
 {
     /**
      * Service manager.
-     *
-     * @var ContainerInterface
      */
     protected ContainerInterface $serviceLocator;
 

@@ -63,8 +63,6 @@ abstract class AbstractHoldAction extends AbstractTemplateRenderingAction
 
     /**
      * ILS Pagination Helper.
-     *
-     * @var ?PaginationHelper
      */
     protected ?PaginationHelper $paginationHelper = null;
 

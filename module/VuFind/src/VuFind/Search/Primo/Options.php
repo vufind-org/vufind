@@ -44,8 +44,6 @@ class Options extends \VuFind\Search\Base\Options
 {
     /**
      * Advanced search operators.
-     *
-     * @var array
      */
     protected array $advancedOperators = [];
 
@@ -64,7 +62,7 @@ class Options extends \VuFind\Search\Base\Options
 
         parent::__construct($configManager);
 
-        $this->highlight = !empty($this->searchSettings->General->highlighting);
+        $this->highlight = !empty($this->searchSettings['General']['highlighting']);
 
         // Advanced operators:
         $this->advancedOperators = $this->searchSettings['Advanced_Operators'] ?? [];

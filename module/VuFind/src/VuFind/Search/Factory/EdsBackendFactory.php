@@ -55,22 +55,16 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Logger.
-     *
-     * @var ?LoggerInterface
      */
     protected ?LoggerInterface $logger = null;
 
     /**
      * EDS configuration.
-     *
-     * @var array
      */
     protected array $edsConfig;
 
     /**
      * Default URL for the EDS Backend.  Set here for the EDS API.
-     *
-     * @var string
      */
     protected string $defaultApiUrl = 'https://eds-api.ebscohost.com/edsapi/rest';
 

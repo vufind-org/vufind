@@ -80,8 +80,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Category configuration elements exposed to client JavaScript.
-     *
-     * @var array
      */
     protected array $jsCategoryConfigElements = [
         'DefaultEnabled',

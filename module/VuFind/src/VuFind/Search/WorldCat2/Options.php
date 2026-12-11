@@ -44,8 +44,6 @@ class Options extends \VuFind\Search\Base\Options
 {
     /**
      * Max number of terms allowed in a search.
-     *
-     * @var int
      */
     protected int $termsLimit;
 

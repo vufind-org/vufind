@@ -57,73 +57,53 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Search with facet.contains
      * cf. https://lucene.apache.org/solr/guide/7_3/faceting.html.
-     *
-     * @var ?string
      */
     protected ?string $facetContains = null;
 
     /**
      * Ignore Case when using facet.contains
      * cf. https://lucene.apache.org/solr/guide/7_3/faceting.html.
-     *
-     * @var ?bool
      */
     protected ?bool $facetContainsIgnoreCase = null;
 
     /**
      * Offset for facet results.
-     *
-     * @var ?int
      */
     protected ?int $facetOffset = null;
 
     /**
      * Prefix for facet searching.
-     *
-     * @var ?string
      */
     protected ?string $facetPrefix = null;
 
     /**
      * Sorting order for facet search results.
-     *
-     * @var ?string
      */
     protected ?string $facetSort = null;
 
     /**
      * Sorting order of single facet by index.
-     *
-     * @var ?array
      */
     protected ?array $indexSortedFacets = null;
 
     /**
      * Fields for visual faceting.
-     *
-     * @var ?string
      */
     protected ?string $pivotFacets = null;
 
     /**
      * Hierarchical Facet Helper.
-     *
-     * @var ?HierarchicalFacetHelper
      */
     protected ?HierarchicalFacetHelper $facetHelper;
 
     /**
      * Are we searching by ID only (instead of a normal query)?
-     *
-     * @var bool
      */
     protected bool $searchingById = false;
 
     /**
      * Config sections to search for facet labels if no override configuration
      * is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelSections
         = ['Advanced', 'HomePage', 'ResultsTop', 'Results', 'ExtraFacetLabels'];
@@ -131,22 +111,16 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Config sections to search for checkbox facet labels if no override
      * configuration is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelCheckboxSections = ['CheckboxFacets'];
 
     /**
      * Virtual field name used for custom filters.
-     *
-     * @var string
      */
     protected string $customFilterFieldName;
 
     /**
      * Default sort aliases.
-     *
-     * @var array
      */
     protected array $sortDefinitions =  [
         'year' => ['field' => 'publishDateSort', 'order' => 'desc'],
@@ -185,7 +159,7 @@ class Params extends \VuFind\Search\Base\Params
         }
         if (count($config['Results_Settings']['sorted_by_index'] ?? []) > 0) {
             $this->setIndexSortedFacets(
-                $config['Results_Settings']['-sorted_by_index']
+                $config['Results_Settings']['sorted_by_index']
             );
         }
         $this->customFilterFieldName = $config['CustomFilters']['custom_filter_field'] ?? 'vufind';
@@ -661,6 +635,14 @@ class Params extends \VuFind\Search\Base\Params
         if ($pf = $this->getPivotFacets()) {
             $backendParams->add('facet.pivot', $pf);
             $backendParams->set('facet', 'true');
+        }
+
+        if ($statsFields = $this->getStatsFields()) {
+            $backendParams->add('stats', 'true');
+
+            foreach ($statsFields as $statsField) {
+                $backendParams->add('stats.field', $statsField);
+            }
         }
 
         return $backendParams;

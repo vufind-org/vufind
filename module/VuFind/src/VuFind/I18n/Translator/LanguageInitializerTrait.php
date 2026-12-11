@@ -48,8 +48,6 @@ trait LanguageInitializerTrait
 {
     /**
      * Path resolver.
-     *
-     * @var ?PathResolver
      */
     protected ?PathResolver $pathResolver = null;
 

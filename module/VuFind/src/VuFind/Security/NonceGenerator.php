@@ -43,8 +43,6 @@ class NonceGenerator
 {
     /**
      * Generated nonce (number used once).
-     *
-     * @var string
      */
     protected string $nonce = '';
 

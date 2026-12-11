@@ -55,15 +55,11 @@ class LocaleSettings
 {
     /**
      * Default locale (code).
-     *
-     * @var string
      */
     protected string $defaultLocale;
 
     /**
      * Associative (code => description) array of enabled locales.
-     *
-     * @var array
      */
     protected array $enabledLocales;
 
@@ -91,15 +87,11 @@ class LocaleSettings
 
     /**
      * Should we use auto-detect language based on browser settings?
-     *
-     * @var bool
      */
     protected bool $browserDetectLanguage;
 
     /**
      * Has locale been detected already?
-     *
-     * @var bool
      */
     protected bool $localeDetected = false;
 

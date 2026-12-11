@@ -69,29 +69,21 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Default form configuration (from config.ini > Feedback).
-     *
-     * @var array
      */
     protected array $defaultFormConfig;
 
     /**
      * Form element configuration.
-     *
-     * @var array
      */
     protected array $formElementConfig = [];
 
     /**
      * Form configuration.
-     *
-     * @var array
      */
     protected array $formConfig;
 
     /**
      * Field data.
-     *
-     * @var array
      */
     protected array $fieldData = [];
 
@@ -488,7 +480,7 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
             case 'url':
             case 'hidden':
                 $conf['value'] = $value;
-                // no break
+                break;
             case 'date':
                 $conf['value'] = $value;
                 if (isset($el['minValue'])) {

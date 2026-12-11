@@ -44,6 +44,7 @@ use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\I18n\Translator\TranslatorAwareTrait;
 use VuFind\Mailer\Mailer;
 use VuFind\Service\CurrencyFormatter;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function count;
@@ -64,15 +65,11 @@ class Receipt implements TranslatorAwareInterface
 
     /**
      * Left margin of PDF (millimeters).
-     *
-     * @var int
      */
     protected int $left = 10;
 
     /**
      * Max x position of PDF (millimeters).
-     *
-     * @var int
      */
     protected int $right = 200;
 
@@ -83,8 +80,6 @@ class Receipt implements TranslatorAwareInterface
 
     /**
      * Payment configuration.
-     *
-     * @var array
      */
     protected array $paymentConfig = [];
 
@@ -98,17 +93,20 @@ class Receipt implements TranslatorAwareInterface
      * @param Mailer                     $mailer            Mailer
      * @param TemplateRendererInterface  $templateRenderer  Template renderer
      * @param PaymentFeeServiceInterface $paymentFeeService Payment fee database service
-     * @param string                     $cacheDir          Cache directory for temporary files
+     * @param \VuFind\Cache\Manager      $cacheManager      Cache manager
      */
+    #[Autowire]
     public function __construct(
+        #[Autowire(config: 'config')]
         protected array $config,
         protected DateConverter $dateConverter,
         protected LocaleSettings $localeSettings,
         protected CurrencyFormatter $currencyFormatter,
         protected Mailer $mailer,
         protected TemplateRendererInterface $templateRenderer,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected PaymentFeeServiceInterface $paymentFeeService,
-        protected string $cacheDir
+        protected \VuFind\Cache\Manager $cacheManager
     ) {
     }
 
@@ -174,7 +172,7 @@ class Receipt implements TranslatorAwareInterface
         $mpdf = new Mpdf([
             'mode' => 'utf-8',
             'format' => $this->paymentConfig['receiptFormat'] ?? 'A4',
-            'tempDir' => $this->cacheDir,
+            'tempDir' => $this->cacheManager->getNamedCacheDir('object'),
         ]);
         $mpdf->setCreator($creator);
         $mpdf->WriteHTML($pdfHtml);

@@ -149,15 +149,11 @@ class VoyagerTest extends \VuFindTest\Unit\ILSDriverTestCase
         return new class ($mockResult) extends Voyager {
             /**
              * Last SQL statement passed to executeSQL.
-             *
-             * @var string
              */
             public string $lastSql = '';
 
             /**
              * Last bind array passed to executeSQL.
-             *
-             * @var array
              */
             public array $lastBind = [];
 

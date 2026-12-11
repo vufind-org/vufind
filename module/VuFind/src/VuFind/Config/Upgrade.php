@@ -58,8 +58,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Default full sections.
-     *
-     * @var array
      */
     protected array $defaultFullSections = [
         'Results', 'ResultsTop', 'Advanced', 'Author', 'CheckboxFacets',
@@ -69,36 +67,26 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Parsed old configurations.
-     *
-     * @var array
      */
     protected array $oldConfigs = [];
 
     /**
      * Processed new configurations.
-     *
-     * @var array
      */
     protected array $newConfigs = [];
 
     /**
      * Warnings generated during upgrade process.
-     *
-     * @var array
      */
     protected array $warnings = [];
 
     /**
      * Have we modified permissions.ini?
-     *
-     * @var bool
      */
     protected bool $permissionsModified = false;
 
     /**
      * If writing of configuration is enabled (disabled in tests).
-     *
-     * @var bool
      */
     protected bool $writeMode = true;
 
