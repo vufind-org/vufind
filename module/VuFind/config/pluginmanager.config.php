@@ -1061,7 +1061,7 @@ return [
             'Primo' => \VuFind\RecordDriver\Primo::class,
             'ProquestFSG' => \VuFind\RecordDriver\ProQuestFSG::class,
             'Search2Default' => \VuFind\RecordDriver\Search2Default::class,
-            'SolrArchivesSpace' => \VuFind\RecordDriver\SolrArchivesSpace::class,
+            'SolrArchivesspace' => \VuFind\RecordDriver\SolrArchivesSpace::class,
             'SolrAuth' => \VuFind\RecordDriver\SolrAuthMarc::class, // legacy name
             'SolrAuthDefault' => \VuFind\RecordDriver\SolrAuthDefault::class,
             'SolrAuthMarc' => \VuFind\RecordDriver\SolrAuthMarc::class,
