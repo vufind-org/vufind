@@ -73,7 +73,7 @@ class Turnstile implements HttpServiceAwareInterface, LoggerAwareInterface
     {
         $routeMatch = $event->getRouteMatch();
         $controller = $routeMatch?->getParam('controller') ?? '??';
-        $skipOnControllerPattern = $this->config['Turnstile']['skipOnControllerPattern'] ?? '/AJAX|Cover|Api/';
+        $skipOnControllerPattern = $this->config['Turnstile']['skipOnControllerPattern'] ?? '/AJAX|Cover|Api/i';
         $skip = preg_match($skipOnControllerPattern, $controller);
         return !$skip;
     }
