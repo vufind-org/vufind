@@ -288,8 +288,8 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test the conditions functions including the "show" prefixed function.
      *
-     * @param $items    array Items for GetThis loader
-     * @param $expected array Expected templates to display
+     * @param array $items    Items for GetThis loader
+     * @param array $expected Expected templates to display
      *
      * @return void
      * @throws Exception
@@ -397,8 +397,8 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method getSubTemplates and indirect functions relating to GetThis config.
      *
-     * @param $templateConfig array Sub config for GetThis loader templates
-     * @param $expected       array Expected templates to display
+     * @param array $templateConfig Sub config for GetThis loader templates
+     * @param array $expected       Expected templates to display
      *
      * @return void
      * @throws Exception
@@ -476,8 +476,8 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method getSubTemplates for regex conditional display in GetThis config.
      *
-     * @param $templateConfig array Sub config for GetThis loader templates
-     * @param $expected       array Expected templates to display
+     * @param array $templateConfig Sub config for GetThis loader templates
+     * @param array $expected       Expected templates to display
      *
      * @return void
      * @throws Exception
@@ -598,8 +598,8 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method getSubTemplateParams.
      *
-     * @param $templateConfig array Sub config for GetThis loader templates
-     * @param $expected       array Expected templates params
+     * @param array $templateConfig Sub config for GetThis loader templates
+     * @param array $expected       Expected templates params
      *
      * @return void
      * @throws Exception

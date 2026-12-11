@@ -82,8 +82,8 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     /**
      * Test capitalizeBooleans functionality.
      *
-     * @param $input    Input to test
-     * @param $expected Expected output
+     * @param string $input    Input to test
+     * @param string $expected Expected output
      *
      * @return void
      */
@@ -259,8 +259,8 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     /**
      * Test capitalizeRanges functionality.
      *
-     * @param $input    Input to test
-     * @param $expected Expected output
+     * @param string $input    Input to test
+     * @param string $expected Expected output
      *
      * @return void
      */
@@ -373,8 +373,8 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     /**
      * Test colon normalization.
      *
-     * @param $input    Input to test
-     * @param $expected Expected output
+     * @param string $input    Input to test
+     * @param string $expected Expected output
      *
      * @return void
      */
@@ -419,8 +419,8 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     /**
      * Test search term extraction.
      *
-     * @param $input    Input to test
-     * @param $expected Expected output
+     * @param string $input    Input to test
+     * @param string $expected Expected output
      *
      * @return void
      */
