@@ -141,7 +141,7 @@ class TurnstileTest extends \PHPUnit\Framework\TestCase
      * Build a mock HttpService that returns a JSON
      * representation of the given data.
      *
-     * @param mixed $returnData The data
+     * @param array $returnData The data
      */
     protected function buildHttpService($returnData): HttpService
     {

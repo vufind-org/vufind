@@ -669,7 +669,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
     /**
      * Support method for renderSearchResults() -- return the search results reformatted as an RSS feed.
      *
-     * @param $templateParams Template parameters
+     * @param array $templateParams Template parameters
      */
     protected function getRssSearchResponse(array $templateParams): ResponseInterface
     {

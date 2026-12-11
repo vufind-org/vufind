@@ -73,7 +73,7 @@ trait CachingDownloaderAwareTrait
     /**
      * Set caching downloader.
      *
-     * @param $cachingDownloader CachingDownloader
+     * @param CachingDownloader $cachingDownloader Caching downloader
      *
      * @return void
      */

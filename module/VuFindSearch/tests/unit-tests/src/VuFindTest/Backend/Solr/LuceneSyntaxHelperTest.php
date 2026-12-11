@@ -80,8 +80,8 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     /**
      * Test capitalizeBooleans functionality.
      *
-     * @param $input    Input to test
-     * @param $expected Expected output
+     * @param string $input    Input to test
+     * @param string $expected Expected output
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('capitalizeBooleansProvider')]
     public function testCapitalizeBooleans(string $input, string $expected): void
@@ -245,8 +245,8 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     /**
      * Test capitalizeRanges functionality.
      *
-     * @param $input    Input to test
-     * @param $expected Expected output
+     * @param string $input    Input to test
+     * @param string $expected Expected output
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('capitalizeRangesProvider')]
     public function testCapitalizeRanges(string $input, string $expected): void
@@ -349,8 +349,8 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     /**
      * Test colon normalization.
      *
-     * @param $input    Input to test
-     * @param $expected Expected output
+     * @param string $input    Input to test
+     * @param string $expected Expected output
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('colonNormalizationProvider')]
     public function testColonNormalization(string $input, string $expected): void
@@ -391,8 +391,8 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     /**
      * Test search term extraction.
      *
-     * @param $input    Input to test
-     * @param $expected Expected output
+     * @param string $input    Input to test
+     * @param string $expected Expected output
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('extractSearchTermsProvider')]
     public function testExtractSearchTerms(string $input, string $expected): void

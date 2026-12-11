@@ -172,8 +172,8 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
     /**
      * Build a Databases module, set config and process results.
      *
-     * @param $configData  array  A Databases config section
-     * @param $queryString string Query string
+     * @param array  $configData  A Databases config section
+     * @param string $queryString Query string
      */
     protected function buildModuleAndProcessResults(
         array $configData,
@@ -209,8 +209,8 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
     /**
      * Mock up search results.
      *
-     * @param $facetList   array Result facets
-     * @param $queryString string Query string
+     * @param array  $facetList   Result facets
+     * @param string $queryString Query string
      */
     protected function mockResults(array $facetList, string $queryString): MockObject&Results
     {
