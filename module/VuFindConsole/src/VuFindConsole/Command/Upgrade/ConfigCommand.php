@@ -150,17 +150,33 @@ class ConfigCommand extends Command
             $output->writeln("<info>Comparing configuration: $file</info>");
             $changes = false;
             foreach ($newConfig as $sectionName => $settings) {
+                if (!isset($oldConfig[$sectionName])) {
+                    $changes = true;
+                    $output->writeln("Section added: $sectionName");
+                    continue;
+                }
+                $currentSetting = null;
                 foreach ($settings as $settingName => $newValue) {
                     $oldValue = $oldConfig[$sectionName][$settingName] ?? null;
                     if ($oldValue !== $newValue) {
                         $changes = true;
-                        $output->writeln("$sectionName/$settingName:");
+                        if ($currentSetting !== $settingName) {
+                            $output->writeln("<fg=cyan>$sectionName/$settingName:</>");
+                            $output->writeln('');
+                            $currentSetting = $settingName;
+                        }
                         $output->writeln('Old value:');
                         $output->writeln(var_export($oldValue, true));
                         $output->writeln('New value:');
                         $output->writeln(var_export($newValue, true));
                         $output->writeln('');
                     }
+                }
+            }
+            foreach (array_keys($oldConfig) as $sectionName) {
+                if (!isset($newConfig[$sectionName])) {
+                    $output->writeln("Section removed: $sectionName");
+                    $changes = true;
                 }
             }
             if (!$changes) {
