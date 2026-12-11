@@ -94,12 +94,16 @@
     <div class="panel panel-default <?=implode(' ', $tab_classes) ?>">
       <div role="tab"
         id="<?=$this->escapeHtmlAttr(strtolower($tab))?>_<?=$idSuffixEsc?>" class="list-tab-toggle panel-heading"
-        data-bs-toggle="collapse" data-bs-target="#<?=strtolower($tab)?>_<?=$idSuffixEsc?>-content"
-        aria-expanded="<?= ($defaultTab === strtolower($tab)) ? 'true' : 'false' ?>" aria-controls="<?=strtolower($tab)?>_<?=$idSuffixEsc?>-content"
         <?php if ($obj->supportsAjax() && in_array($tab, $this->backgroundTabs)):?>data-background<?php endif ?>
       >
         <h4 class="panel-title">
-          <a class="accordion-toggle" data-href="<?=$this->escapeHtmlAttr($this->recordLinker()->getTabUrl($this->driver, $tab))?>#tabnav"><?=$this->transEsc($desc) ?></a>
+          <a
+            class="accordion-toggle" data-href="<?=$this->escapeHtmlAttr($this->recordLinker()->getTabUrl($this->driver, $tab))?>#tabnav"
+            data-bs-toggle="collapse" data-bs-target="#<?=strtolower($tab)?>_<?=$idSuffixEsc?>-content"
+            aria-expanded="<?= ($defaultTab === strtolower($tab)) ? 'true' : 'false' ?>" aria-controls="<?=strtolower($tab)?>_<?=$idSuffixEsc?>-content"
+          >
+            <?=$this->transEsc($desc) ?>
+          </a>
         </h4>
       </div>
       <div id="<?=$this->escapeHtmlAttr(strtolower($tab))?>_<?=$idSuffixEsc?>-content" class="list-tab-content panel-collapse collapse<?php if ($defaultTab === strtolower($tab)): ?> show<?php endif; ?>" data-bs-parent="#<?=$parentIdEsc?>"></div>
