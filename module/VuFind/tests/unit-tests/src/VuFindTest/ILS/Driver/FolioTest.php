@@ -30,7 +30,8 @@
 
 namespace VuFindTest\ILS\Driver;
 
-use Laminas\Http\Response;
+use GuzzleHttp\Promise;
+use GuzzleHttp\Psr7\Response;
 use VuFind\Connection\Webhook;
 use VuFind\ILS\Driver\Folio;
 
@@ -108,9 +109,7 @@ class FolioTest extends \PHPUnit\Framework\TestCase
         array $headers = []
     ): Response {
         // Run preRequest
-        $httpHeaders = new \Laminas\Http\Headers();
-        $httpHeaders->addHeaders($headers);
-        [$httpHeaders, $params] = $this->driver->preRequest($httpHeaders, $params);
+        [$req_headers, $params] = $this->driver->preRequest($headers, $params);
 
         // Get the next step of the test, and make assertions as necessary
         // (we'll skip making assertions if the next step is empty):
@@ -132,21 +131,74 @@ class FolioTest extends \PHPUnit\Framework\TestCase
                 $this
                     ->assertEquals($testData['expectedParams'] ?? [], $params, $msg);
             }
-            $actualHeaders = $httpHeaders->toArray();
             foreach ($testData['expectedHeaders'] ?? [] as $header => $expected) {
-                $this->assertEquals($expected, $actualHeaders[$header]);
+                $this->assertEquals($expected, $req_headers[$header]);
             }
         }
 
         // Create response
-        $response = new \Laminas\Http\Response();
-        $response->setStatusCode($testData['status'] ?? 200);
         $bodyType = $testData['bodyType'] ?? 'string';
         $rawBody = $testData['body'] ?? '';
         $body = $bodyType === 'json' ? json_encode($rawBody) : $rawBody;
-        $response->setContent($body);
-        $response->getHeaders()->addHeaders($testData['headers'] ?? []);
+        $response = new Response(
+            $testData['status'] ?? 200,
+            $testData['headers'] ?? [],
+            $body
+        );
         return $response;
+    }
+
+    /**
+     * Replace makeRequestAsync to inject test returns.
+     *
+     * @param string       $path    API path (with a leading /)
+     * @param string|array $params  Parameters object to be sent as data
+     * @param array        $headers Additional headers
+     *
+     * @return Promise\FulfilledPromise
+     */
+    public function mockMakeRequestAsync(
+        string $path = '/',
+        $params = [],
+        array $headers = []
+    ): Promise\FulfilledPromise {
+        // Run preRequest
+        [$httpHeaders, $params] = $this->driver->preRequest($headers, $params);
+
+        // Get the next step of the test, and make assertions as necessary
+        // (we'll skip making assertions if the next step is empty):
+        $testData = $this->fixtureSteps[$this->currentFixtureStep] ?? [];
+        $this->currentFixtureStep++;
+        unset($testData['comment']);
+        if (!empty($testData)) {
+            $msg = "Error in step {$this->currentFixtureStep} of fixture: "
+                . $this->currentFixture;
+            $this->assertEquals($testData['expectedPath'] ?? '/', $path, $msg);
+            if (isset($testData['expectedParamsRegEx'])) {
+                $this->assertMatchesRegularExpression(
+                    $testData['expectedParamsRegEx'],
+                    $params,
+                    $msg
+                );
+            } else {
+                $this
+                    ->assertEquals($testData['expectedParams'] ?? [], $params, $msg);
+            }
+            foreach ($testData['expectedHeaders'] ?? [] as $header => $expected) {
+                $this->assertEquals($expected, $httpHeaders[$header]);
+            }
+        }
+
+        // Create response
+        $bodyType = $testData['bodyType'] ?? 'string';
+        $rawBody = $testData['body'] ?? '';
+        $body = $bodyType === 'json' ? json_encode($rawBody) : $rawBody;
+        $response = new Response(
+            $testData['status'] ?? 200,
+            $testData['headers'] ?? [],
+            $body
+        );
+        return new Promise\FulfilledPromise($response);
     }
 
     /**
@@ -180,7 +232,7 @@ class FolioTest extends \PHPUnit\Framework\TestCase
         // Create a stub for the SomeClass class
         $this->driver = $this->getMockBuilder(Folio::class)
             ->setConstructorArgs([new \VuFind\Date\Converter(), $factory, $webhookConnection])
-            ->onlyMethods(['makeRequest', ...$extraMockMethods])
+            ->onlyMethods(['makeRequest', 'makeRequestAsync', ...$extraMockMethods])
             ->getMock();
         // Configure the stub
         $this->driver->setConfig($config ?? $this->defaultDriverConfig);
@@ -188,6 +240,7 @@ class FolioTest extends \PHPUnit\Framework\TestCase
         $cache->setOptions(['memory_limit' => -1]);
         $this->driver->setCacheStorage($cache);
         $this->driver->method('makeRequest')->willReturnCallback([$this, 'mockMakeRequest']);
+        $this->driver->method('makeRequestAsync')->willReturnCallback([$this, 'mockMakeRequestAsync']);
         $this->driver->init();
     }
 
@@ -1686,13 +1739,13 @@ class FolioTest extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
-    public function testGetBoundWithRecords(): void
+    public function testGetBoundWithRecordsPromise(): void
     {
         $this->createConnector('get-bound-with-records');
         $item = [
             'id' => 'bc3fd525-4254-4075-845b-1428986d811b',
         ];
-        $result = $this->callMethod($this->driver, 'getBoundWithRecords', [(object)$item]);
+        $result = $this->callMethod($this->driver, 'getBoundWithRecordsPromise', [(object)$item])->wait();
         $expected = [
             [
                 'title' => 'Slavery as it once prevailed in Massachusetts : A lecture for the Massachusetts ' .

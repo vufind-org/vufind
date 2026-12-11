@@ -29,11 +29,15 @@
 
 namespace VuFind\ILS\Driver;
 
-use Laminas\Http\Response;
+use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\Request;
+use GuzzleHttp\Psr7\Response;
 use Psr\Log\LoggerAwareInterface;
 use VuFind\Exception\BadConfig;
 use VuFind\Exception\ILS as ILSException;
-use VuFindHttp\HttpServiceAwareInterface;
+use VuFind\Http\GuzzleLivePool;
+use VuFind\Http\GuzzleServiceAwareInterface;
+use VuFind\Http\GuzzleServiceAwareTrait;
 
 use function in_array;
 use function is_string;
@@ -48,23 +52,62 @@ use function is_string;
  * @link     https://vufind.org/wiki/development:plugins:ils_drivers Wiki
  */
 abstract class AbstractAPI extends AbstractBase implements
-    HttpServiceAwareInterface,
+    GuzzleServiceAwareInterface,
     LoggerAwareInterface
 {
+    use GuzzleServiceAwareTrait;
     use \VuFind\Log\LoggerAwareTrait {
         logError as error;
     }
-    use \VuFindHttp\HttpServiceAwareTrait;
+    use GuzzleServiceAwareTrait;
+
+    /**
+     * Guzzle client.
+     *
+     * @var \GuzzleHttp\Client
+     */
+    protected $client;
+
+    /**
+     * Guzzle live pool.
+     *
+     * @var \VuFind\Http\GuzzleLivePool
+     */
+    protected $pool;
+
+    /**
+     * Get the class' Guzzle client, instantiating it if needed.
+     *
+     * @return Client
+     */
+    protected function getClient(): Client
+    {
+        return $this->client ??= $this->getGuzzleService()->createClient(
+            $this->config['API']['base_url'],
+            120
+        );
+    }
+
+    /**
+     * Get the class' Guzzle pool, instantiating it if needed.
+     *
+     * @return GuzzleLivePool
+     */
+    protected function getPool(): GuzzleLivePool
+    {
+        $concurrency = (int)($this->config['Catalog']['concurrency'] ?? 1);
+        return $this->pool ??= new GuzzleLivePool($this->getClient(), $concurrency);
+    }
 
     /**
      * Allow default corrections to all requests.
      *
-     * @param \Laminas\Http\Headers $headers the request headers
-     * @param array                 $params  the parameters object
+     * @param array $headers the request headers
+     * @param mixed $params  the parameters
      *
      * @return array
      */
-    protected function preRequest(\Laminas\Http\Headers $headers, $params)
+    protected function preRequest(array $headers, $params)
     {
         return [$headers, $params];
     }
@@ -72,11 +115,11 @@ abstract class AbstractAPI extends AbstractBase implements
     /**
      * Function that obscures and logs debug data.
      *
-     * @param string                $method      Request method
+     * @param string $method      Request method
      * (GET/POST/PUT/DELETE/etc.)
-     * @param string                $path        Request URL
-     * @param array                 $params      Request parameters
-     * @param \Laminas\Http\Headers $req_headers Headers object
+     * @param string $path        Request URL
+     * @param mixed  $params      Request parameters
+     * @param array  $req_headers Headers associative array
      *
      * @return void
      */
@@ -86,7 +129,7 @@ abstract class AbstractAPI extends AbstractBase implements
         $logHeaders = [];
         if ($method == 'GET') {
             $logParams = $params;
-            $logHeaders = $req_headers->toArray();
+            $logHeaders = $req_headers;
         }
         $this->debug(
             $method . ' request.' .
@@ -94,6 +137,19 @@ abstract class AbstractAPI extends AbstractBase implements
             ' Params: ' . $this->varDump($logParams) . '.' .
             ' Headers: ' . $this->varDump($logHeaders)
         );
+    }
+
+    /**
+     * Check that an response has a 2xx status code.
+     *
+     * @param Response $response HTTP response
+     *
+     * @return bool
+     */
+    protected function isSuccessResponse(Response $response): bool
+    {
+        $code = $response->getStatusCode();
+        return $code >= 200 && $code < 300;
     }
 
     /**
@@ -120,14 +176,17 @@ abstract class AbstractAPI extends AbstractBase implements
      * Support method for makeRequest to process an unexpected status code. Can return true to trigger
      * a retry of the API call or false to throw an exception.
      *
-     * @param Response $response      HTTP response
-     * @param int      $attemptNumber Counter to keep track of attempts (starts at 1 for the first attempt)
+     * @param Response|Response $response      HTTP response
+     * @param int               $attemptNumber Counter to keep track of attempts
+     *                                         (starts at 1 for the first attempt)
      *
      * @return bool
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
-    protected function shouldRetryAfterUnexpectedStatusCode(Response $response, int $attemptNumber): bool
-    {
+    protected function shouldRetryAfterUnexpectedStatusCode(
+        Response $response,
+        int $attemptNumber
+    ): bool {
         // No retries by default.
         return false;
     }
@@ -147,7 +206,7 @@ abstract class AbstractAPI extends AbstractBase implements
      * @param int               $attemptNumber       Counter to keep track of attempts
      * (starts at 1 for the first attempt)
      *
-     * @return \Laminas\Http\Response
+     * @return Response
      * @throws ILSException
      */
     public function makeRequest(
@@ -159,34 +218,31 @@ abstract class AbstractAPI extends AbstractBase implements
         $debugParams = null,
         $attemptNumber = 1
     ) {
-        $client = $this->httpService->createClient(
-            $this->config['API']['base_url'] . $path,
-            $method,
-            120
-        );
-
         // Add default headers and parameters
-        $req_headers = $client->getRequest()->getHeaders();
-        $req_headers->addHeaders($headers);
-        [$req_headers, $params] = $this->preRequest($req_headers, $params);
+        [$req_headers, $params] = $this->preRequest($headers, $params);
 
         if ($this->logger) {
             $this->debugRequest($method, $path, $debugParams ?? $params, $req_headers);
         }
 
         // Add params
+        $options = [
+            'base_uri' => $this->config['API']['base_url'],
+            'headers' => $req_headers,
+        ];
         if (in_array($method, ['GET', 'DELETE'])) {
-            $client->setParameterGet($params);
+            $options['query'] = $params;
         } else {
             if (is_string($params)) {
-                $client->getRequest()->setContent($params);
+                $options['body'] = $params;
             } else {
-                $client->setParameterPost($params);
+                $options['form_params'] = $params;
             }
         }
+
         $startTime = microtime(true);
         try {
-            $response = $client->send();
+            $response = $this->getClient()->request($method, $path, $options);
         } catch (\Exception $e) {
             $this->logError('Unexpected ' . $e::class . ': ' . (string)$e);
             throw new ILSException('Error during send operation.');
@@ -196,12 +252,12 @@ abstract class AbstractAPI extends AbstractBase implements
         $this->debug('Request Response Time --- ' . $responseTime . ' seconds. ' . $path);
         $code = $response->getStatusCode();
         if (
-            !$response->isSuccess()
+            !$this->isSuccessResponse($response)
             && !$this->failureCodeIsAllowed($code, $allowedFailureCodes)
         ) {
             $this->logError(
                 "Unexpected error response (attempt #$attemptNumber"
-                . "); code: {$response->getStatusCode()}, body: {$response->getBody()}"
+                . "); code: {$code}, body: {$response->getBody()}"
             );
             if ($this->shouldRetryAfterUnexpectedStatusCode($response, $attemptNumber)) {
                 return $this->makeRequest(
@@ -239,6 +295,101 @@ abstract class AbstractAPI extends AbstractBase implements
             }
         }
         return $response;
+    }
+
+    /**
+     * Make GET request async; async requests always use the GET method.
+     *
+     * @param string            $path                API path (with a leading /)
+     * @param string|array      $params              Query parameters
+     * @param array             $headers             Additional headers
+     * @param true|int[]|string $allowedFailureCodes HTTP failure codes that should
+     * NOT cause an ILSException to be thrown. May be an array of integers, a regular
+     * expression, or boolean true to allow all codes.
+     * @param string|array      $debugParams         Value to use in place of $params
+     * in debug messages (useful for concealing sensitive data, etc.)
+     * @param int               $attemptNumber       Counter to keep track of attempts
+     * (starts at 1 for the first attempt)
+     * @param ?string           $baseUrl             Provide an alternate schema, host,
+     * and optionally port to submit the request to (http://alt.example.edu:8080)
+     * For async API to work propery, even across different hosts, they need to make
+     * use of the same GuzzleHTTP client instance, so API calls to other endpoints
+     * should use this function instead of instantiating their own client instnace.
+     *
+     * @return \GuzzleHttp\Promise\Promise for a Response
+     * @throws ILSException possible on Promise unwrap
+     */
+    public function makeRequestAsync(
+        $path = '/',
+        $params = [],
+        $headers = [],
+        $allowedFailureCodes = [],
+        $debugParams = null,
+        $attemptNumber = 1,
+        $baseUrl = null
+    ) {
+        [$req_headers, $params] = $this->preRequest($headers, $params);
+
+        $folioBaseUrl = $this->config['API']['base_url'];
+        $baseUrl ??= $folioBaseUrl;
+        $logPath = ($folioBaseUrl != $baseUrl ? $baseUrl . $path : $path);
+        $request = new Request('GET', $baseUrl . $path);
+
+        if ($this->logger) {
+            $this->debugRequest('GET', $path, $debugParams ?? $params, $headers);
+        }
+
+        $this->debug('Request ASYNC start for path ' . $logPath);
+        $startTime = microtime(true);
+        $promise = $this->getPool()->add(
+            $request,
+            ['headers' => $req_headers, 'query' => $params]
+        );
+        return $promise->then(
+            function (Response $response) use (
+                $startTime,
+                $path,
+                $params,
+                $headers,
+                $allowedFailureCodes,
+                $debugParams,
+                $attemptNumber,
+                $baseUrl,
+                $logPath
+            ) {
+                $endTime = microtime(true);
+                $responseTime = $endTime - $startTime;
+                $this->debug('Request ASYNC time to unwrap --- ' . $responseTime . ' seconds for ' . $logPath);
+                $code = $response->getStatusCode();
+                if (
+                    !$this->isSuccessResponse($response)
+                    && !$this->failureCodeIsAllowed($code, $allowedFailureCodes)
+                ) {
+                    $this->logError(
+                        "Unexpected error response (attempt #$attemptNumber"
+                        . "); code: {$code}, body: {$response->getBody()}"
+                    );
+                    if ($this->shouldRetryAfterUnexpectedStatusCode($response, $attemptNumber)) {
+                        return $this->makeRequestAsync(
+                            $path,
+                            $params,
+                            $headers,
+                            $allowedFailureCodes,
+                            $debugParams,
+                            $attemptNumber + 1,
+                            $baseUrl
+                        );
+                    } else {
+                        throw new ILSException('Unexpected error code.');
+                    }
+                }
+                return $response;
+            },
+            function (\Throwable $e): void {
+                $this->logError('Unexpected ' . $e::class . ': ' . (string)$e);
+                throw new ILSException('Error during send operation.');
+            }
+        );
     }
 
     /**
