@@ -64,8 +64,6 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
 {
     /**
      * Cache storage.
-     *
-     * @var ?StorageInterface
      */
     protected ?StorageInterface $cacheStorage = null;
 

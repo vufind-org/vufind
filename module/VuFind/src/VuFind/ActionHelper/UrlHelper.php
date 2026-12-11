@@ -45,15 +45,11 @@ class UrlHelper implements HelperInterface
 {
     /**
      * Cache for isLocalUrl.
-     *
-     * @var array
      */
     protected array $localUrlCheckCache = [];
 
     /**
      * Normalized service base URL.
-     *
-     * @var ?string
      */
     protected ?string $normalizedBaseUrl = null;
 

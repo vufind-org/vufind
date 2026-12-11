@@ -82,59 +82,43 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
 
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * Primary configuration file identifier.
-     *
-     * @var string
      */
     protected string $mainConfig = 'config';
 
     /**
      * Search configuration file identifier.
-     *
-     * @var string
      */
     protected string $searchConfig;
 
     /**
      * Facet configuration file identifier.
-     *
-     * @var string
      */
     protected string $facetConfig;
 
     /**
      * Search specs config name.
-     *
-     * @var string
      */
     protected string $searchSpecsConfig;
 
     /**
      * VuFind configuration reader.
-     *
-     * @var ConfigManagerInterface
      */
     protected ConfigManagerInterface $configManager;
 
     /**
      * Name of index configuration setting to use to retrieve Solr index name
      * (core or collection).
-     *
-     * @var string
      */
     protected string $indexNameSetting = 'default_core';
 
     /**
      * Solr index name (used as default if $this->indexNameSetting is unset in
      * the config).
-     *
-     * @var string
      */
     protected string $defaultIndexName = '';
 
@@ -142,50 +126,36 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
      * When looking up the Solr index name config setting, should we allow fallback
      * into the main configuration (true), or limit ourselves to the search
      * config (false)?
-     *
-     * @var bool
      */
     protected bool $allowFallbackForIndexName = false;
 
     /**
      * Solr field used to store unique identifiers.
-     *
-     * @var string
      */
     protected string $uniqueKey = 'id';
 
     /**
      * Solr connector class.
-     *
-     * @var string
      */
     protected string $connectorClass = Connector::class;
 
     /**
      * Solr backend class.
-     *
-     * @var string
      */
     protected string $backendClass = Backend::class;
 
     /**
      * Record collection class for RecordCollectionFactory.
-     *
-     * @var string
      */
     protected string $recordCollectionClass = RecordCollection::class;
 
     /**
      * Record collection factory class.
-     *
-     * @var string
      */
     protected string $recordCollectionFactoryClass = RecordCollectionFactory::class;
 
     /**
      * Merged index configuration.
-     *
-     * @var ?array
      */
     protected ?array $mergedIndexConfig = null;
 

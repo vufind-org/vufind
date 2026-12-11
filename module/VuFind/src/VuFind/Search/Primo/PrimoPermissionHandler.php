@@ -49,16 +49,12 @@ class PrimoPermissionHandler
 
     /**
      * Primo-Config for Institutions.
-     *
-     * @var array
      */
     protected array $primoConfig;
 
     /**
      * Institution code applicable for the user (null = not set yet -- attempt autodetection;
      * false = invalid value provided, or autodetection failed).
-     *
-     * @var string|bool|null
      */
     protected string|bool|null $instCode = null;
 

@@ -57,8 +57,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Processed and filtered menu configuration returned by getMenu().
-     *
-     * @var ?array
      */
     protected ?array $menu;
 

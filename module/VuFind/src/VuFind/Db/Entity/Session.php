@@ -52,8 +52,6 @@ class Session implements SessionEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'bigint', nullable: false, options: ['unsigned' => true])]
     #[ORM\Id]
@@ -62,32 +60,24 @@ class Session implements SessionEntityInterface
 
     /**
      * Session ID.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'session_id', type: 'string', length: 128, nullable: true)]
     protected ?string $sessionId = null;
 
     /**
      * Session data.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'data', type: 'text', length: 16777215, nullable: true)]
     protected ?string $data = null;
 
     /**
      * Time session last used.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'last_used', type: 'integer', nullable: false, options: ['default' => 0])]
     protected int $lastUsed = 0;
 
     /**
      * Time session is created.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $created;

@@ -47,8 +47,6 @@ class ClassMetadataFactory extends \Doctrine\ORM\Mapping\ClassMetadataFactory im
 {
     /**
      * Alias mappings.
-     *
-     * @var array
      */
     protected array $aliases = [];
 

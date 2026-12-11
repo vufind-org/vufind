@@ -280,8 +280,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * Koha version.
      *
      * 20.05 is the oldest we support and is used as default.
-     *
-     * @var string
      */
     protected string $kohaVersion = '20.05';
 

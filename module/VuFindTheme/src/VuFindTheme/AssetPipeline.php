@@ -56,8 +56,6 @@ class AssetPipeline implements LoggerAwareInterface
 
     /**
      * Map of asset types to minifier classes.
-     *
-     * @var array
      */
     protected array $minifiers = [
         'css' => \VuFindTheme\Minify\CSS::class,

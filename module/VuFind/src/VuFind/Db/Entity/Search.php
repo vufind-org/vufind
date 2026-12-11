@@ -59,8 +59,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'bigint', nullable: false, options: ['unsigned' => true])]
     #[ORM\Id]
@@ -69,8 +67,6 @@ class Search implements SearchEntityInterface
 
     /**
      * User ID.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -78,16 +74,12 @@ class Search implements SearchEntityInterface
 
     /**
      * Session ID.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'session_id', type: 'string', length: 128, nullable: true)]
     protected ?string $sessionId = null;
 
     /**
      * Created date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(
         name: 'created',
@@ -99,55 +91,41 @@ class Search implements SearchEntityInterface
 
     /**
      * Title.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'title', type: 'string', length: 20, nullable: true)]
     protected ?string $title = null;
 
     /**
      * Saved.
-     *
-     * @var bool
      */
     #[ORM\Column(name: 'saved', type: 'boolean', nullable: false, options: ['default' => false])]
     protected bool $saved = false;
 
     /**
      * Search object.
-     *
-     * @var mixed
      */
     #[ORM\Column(name: 'search_object', type: 'blob', length: 65535, nullable: true)]
     protected mixed $searchObject = null;
 
     /**
      * Normalized search object after loading.
-     *
-     * @var ?Minified
      */
     protected ?Minified $deserializedSearchObject = null;
 
     /**
      * Checksum.
-     *
-     * @var ?int
      */
     #[ORM\Column(name: 'checksum', type: 'integer', nullable: true)]
     protected ?int $checksum = null;
 
     /**
      * Notification frequency.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'notification_frequency', type: 'integer', nullable: false, options: ['default' => 0])]
     protected int $notificationFrequency = 0;
 
     /**
      * Date last notification is sent.
-     *
-     * @var DateTime
      */
     #[ORM\Column(
         name: 'last_notification_sent',
@@ -159,8 +137,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Notification base URL.
-     *
-     * @var string
      */
     #[ORM\Column(
         name: 'notification_base_url',

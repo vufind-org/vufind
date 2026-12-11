@@ -103,8 +103,6 @@ class HierarchicalFacetHelper implements
 
     /**
      * View renderer.
-     *
-     * @var ?RendererInterface
      */
     protected ?RendererInterface $viewRenderer = null;
 

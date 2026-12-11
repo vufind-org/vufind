@@ -49,29 +49,21 @@ abstract class Explanation
 {
     /**
      * Configuration.
-     *
-     * @var array
      */
     protected array $config;
 
     /**
      * Configuration file to read search settings from.
-     *
-     * @var string
      */
     protected string $searchIni = 'searches';
 
     /**
      * Search string used for query.
-     *
-     * @var string
      */
     protected string $lookfor;
 
     /**
      * RecordId of title the explanation is built for.
-     *
-     * @var string
      */
     protected string $recordId;
 

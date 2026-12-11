@@ -48,22 +48,16 @@ class MoreByAuthorSolr implements RelatedInterface
 {
     /**
      * Similar records.
-     *
-     * @var array
      */
     protected array $results = [];
 
     /**
      * Author being searched.
-     *
-     * @var string
      */
     protected string $author = '';
 
     /**
      * Maximum number of titles to suggest.
-     *
-     * @var int
      */
     protected int $maxRecommendations = 5;
 

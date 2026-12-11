@@ -76,43 +76,31 @@ class Manager implements LoggerAwareInterface
 
     /**
      * Currently selected authentication module.
-     *
-     * @var string
      */
     protected string $activeAuth;
 
     /**
      * List of values allowed to be set into $activeAuth.
-     *
-     * @var array
      */
     protected array $legalAuthOptions = [];
 
     /**
      * Cache for current logged in user object.
-     *
-     * @var ?UserEntityInterface
      */
     protected ?UserEntityInterface $currentUser = null;
 
     /**
      * Cache for hideLogin setting.
-     *
-     * @var ?bool
      */
     protected ?bool $hideLogin = null;
 
     /**
      * ILS Authenticator.
-     *
-     * @var ?ILSAuthenticator
      */
     protected ?ILSAuthenticator $ilsAuthenticator = null;
 
     /**
      * Default session initiator target.
-     *
-     * @var ?string
      */
     protected ?string $defaultSessionInitiatorTarget = null;
 

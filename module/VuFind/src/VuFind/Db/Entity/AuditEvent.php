@@ -56,8 +56,6 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -66,32 +64,24 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'date', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     protected DateTime $date;
 
     /**
      * Event type.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'type', type: 'string', length: 50, nullable: false)]
     protected string $type;
 
     /**
      * Event subtype.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'subtype', type: 'string', length: 50, nullable: false)]
     protected string $subtype;
 
     /**
      * User.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -108,56 +98,42 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Session ID.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'session_id', type: 'string', length: 128, nullable: true)]
     protected ?string $sessionId = null;
 
     /**
      * Username.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'username', type: 'string', length: 255, nullable: true)]
     protected ?string $username = null;
 
     /**
      * Client IP address.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'client_ip', type: 'string', length: 255, nullable: true)]
     protected ?string $clientIp = null;
 
     /**
      * Server IP address.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'server_ip', type: 'string', length: 255, nullable: true)]
     protected ?string $serverIp = null;
 
     /**
      * Server name.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'server_name', type: 'string', length: 255, nullable: true)]
     protected ?string $serverName = null;
 
     /**
      * Log message.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'message', type: 'string', length: 255, nullable: true)]
     protected ?string $message = null;
 
     /**
      * Additional data (JSON).
-     *
-     * @var ?array
      */
     #[ORM\Column(name: 'data', type: 'json', nullable: true)]
     protected ?array $data = null;

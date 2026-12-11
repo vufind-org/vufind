@@ -55,15 +55,11 @@ class ConnectionFactory implements \Laminas\ServiceManager\Factory\FactoryInterf
 
     /**
      * Configuration file name when used as a factory.
-     *
-     * @var string
      */
     protected string $configName = 'config';
 
     /**
      * Connection wrapper class.
-     *
-     * @var string
      */
     protected string $wrapperClass = \VuFind\Db\Connection::class;
 

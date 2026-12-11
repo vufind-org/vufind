@@ -55,8 +55,6 @@ class User implements UserEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -65,168 +63,126 @@ class User implements UserEntityInterface
 
     /**
      * Username.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'username', type: 'string', length: 255, nullable: false, options: ['default' => ''])]
     protected string $username = '';
 
     /**
      * Password.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'password', type: 'string', length: 32, nullable: false, options: ['default' => ''])]
     protected string $password = '';
 
     /**
      * Hash of the password.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'pass_hash', type: 'string', length: 60, nullable: true)]
     protected ?string $passHash = null;
 
     /**
      * First Name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'firstname', type: 'string', length: 50, nullable: false, options: ['default' => ''])]
     protected string $firstname = '';
 
     /**
      * Last Name.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'lastname', type: 'string', length: 50, nullable: false, options: ['default' => ''])]
     protected string $lastname = '';
 
     /**
      * Email.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'email', type: 'string', length: 255, nullable: false, options: ['default' => ''])]
     protected string $email = '';
 
     /**
      * Date of email verification.
-     *
-     * @var ?DateTime
      */
     #[ORM\Column(name: 'email_verified', type: 'datetime', nullable: true)]
     protected ?DateTime $emailVerified = null;
 
     /**
      * Pending email.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'pending_email', type: 'string', length: 255, nullable: false, options: ['default' => ''])]
     protected string $pendingEmail = '';
 
     /**
      * User provided email.
-     *
-     * @var bool
      */
     #[ORM\Column(name: 'user_provided_email', type: 'boolean', nullable: false, options: ['default' => false])]
     protected bool $userProvidedEmail = false;
 
     /**
      * Cat ID.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'cat_id', type: 'string', length: 255, nullable: true)]
     protected ?string $catId = null;
 
     /**
      * Cat username.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'cat_username', type: 'string', length: 50, nullable: true)]
     protected ?string $catUsername = null;
 
     /**
      * Cat password.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'cat_password', type: 'string', length: 70, nullable: true)]
     protected ?string $catPassword = null;
 
     /**
      * Cat encrypted password.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'cat_pass_enc', type: 'string', length: 255, nullable: true)]
     protected ?string $catPassEnc = null;
 
     /**
      * College.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'college', type: 'string', length: 100, nullable: false, options: ['default' => ''])]
     protected string $college = '';
 
     /**
      * Major.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'major', type: 'string', length: 100, nullable: false, options: ['default' => ''])]
     protected string $major = '';
 
     /**
      * Home library.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'home_library', type: 'string', length: 100, nullable: true, options: ['default' => ''])]
     protected ?string $homeLibrary = '';
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $created;
 
     /**
      * Verify hash.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'verify_hash', type: 'string', length: 42, nullable: false, options: ['default' => ''])]
     protected string $verifyHash = '';
 
     /**
      * Time last loggedin.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'last_login', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $lastLogin;
 
     /**
      * Method of authentication.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'auth_method', type: 'string', length: 50, nullable: true)]
     protected ?string $authMethod = null;
 
     /**
      * Last known language.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'last_language', type: 'string', length: 30, nullable: false, options: ['default' => ''])]
     protected string $lastLanguage = '';

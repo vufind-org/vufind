@@ -47,8 +47,6 @@ class RouteHelper
 {
     /**
      * URL helper.
-     *
-     * @var ?Url
      */
     protected ?Url $urlHelper = null;
 

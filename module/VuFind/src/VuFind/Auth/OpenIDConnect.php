@@ -67,29 +67,21 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
 
     /**
      * Request token.
-     *
-     * @var array
      */
     protected array $requestTokens = [];
 
     /**
      * OpenID Connect provider settings.
-     *
-     * @var object
      */
     protected object $provider;
 
     /**
      * Open Id connect JWKs.
-     *
-     * @var array
      */
     protected array $jwks = [];
 
     /**
      * Default attributes mappings.
-     *
-     * @var array
      */
     protected array $defaultAttributesMappings = [
         'firstname' => 'given_name',

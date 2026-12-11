@@ -46,8 +46,6 @@ class AdminMenu extends AbstractMenu
 {
     /**
      * Show Overdrive admin menu item?
-     *
-     * @var bool
      */
     protected bool $showOverdriveAdminMenu;
 

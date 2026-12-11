@@ -58,15 +58,11 @@ class AutowiringFactory implements FactoryInterface
 
     /**
      * Configuration manager.
-     *
-     * @var ?ConfigManagerInterface
      */
     protected ?ConfigManagerInterface $configManager = null;
 
     /**
      * YAML reader.
-     *
-     * @var ?YamlReader
      */
     protected ?YamlReader $yamlReader = null;
 

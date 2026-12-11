@@ -58,8 +58,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Default full sections.
-     *
-     * @var array
      */
     protected array $defaultFullSections = [
         'Results', 'ResultsTop', 'Advanced', 'Author', 'CheckboxFacets',
@@ -69,36 +67,26 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Parsed old configurations.
-     *
-     * @var array
      */
     protected array $oldConfigs = [];
 
     /**
      * Processed new configurations.
-     *
-     * @var array
      */
     protected array $newConfigs = [];
 
     /**
      * Warnings generated during upgrade process.
-     *
-     * @var array
      */
     protected array $warnings = [];
 
     /**
      * Have we modified permissions.ini?
-     *
-     * @var bool
      */
     protected bool $permissionsModified = false;
 
     /**
      * If writing of configuration is enabled (disabled in tests).
-     *
-     * @var bool
      */
     protected bool $writeMode = true;
 
@@ -151,10 +139,11 @@ class Upgrade implements LoggerAwareInterface
         // Load all old configurations:
         $this->loadConfigs();
 
-        // Upgrade them one by one and write the results to disk; order is
-        // important since in some cases, settings may migrate out of config.ini
-        // and into other files.
+        // Upgrade them one by one and write the results to disk; order is important since in some cases, settings may
+        // migrate out of config.ini and into other files.
         $this->applyOldSettings('searches');
+        $this->applyOldSettings('permissions');
+
         $this->upgradeConfig($newVersion);
         $this->upgradeFacetsAndCollection();
         $this->upgradeSearches();

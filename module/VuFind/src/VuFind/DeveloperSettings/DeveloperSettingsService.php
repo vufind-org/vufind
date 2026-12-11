@@ -51,15 +51,11 @@ class DeveloperSettingsService
 {
     /**
      * Limit for how many API keys can a user have. Default is 10.
-     *
-     * @var int
      */
     protected int $keyLimitPerUser;
 
     /**
      * Update interval to update last_used values in minutes.
-     *
-     * @var int
      */
     protected int $updateInterval = 60;
 

@@ -51,8 +51,6 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'id', type: 'string', length: 255, nullable: false)]
     #[ORM\Id]
@@ -61,8 +59,6 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * Token type.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'type', type: 'string', length: 128, nullable: false)]
     #[ORM\Id]
@@ -71,8 +67,6 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * User.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -80,24 +74,18 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $created;
 
     /**
      * Data.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'data', type: 'text', length: 16777215, nullable: true)]
     protected ?string $data = null;
 
     /**
      * Flag indicating status of the token.
-     *
-     * @var bool
      */
     #[ORM\Column(name: 'revoked', type: 'boolean', nullable: false, options: ['default' => false])]
     protected bool $revoked = false;

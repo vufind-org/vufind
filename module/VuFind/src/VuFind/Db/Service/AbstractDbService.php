@@ -52,8 +52,6 @@ abstract class AbstractDbService implements DbServiceInterface
     /**
      * Variable to allow multiple functions to use the same retry count if necessary.
      * How many times can a function try, before continuing?
-     *
-     * @var int
      */
     protected int $retryCount = 5;
 

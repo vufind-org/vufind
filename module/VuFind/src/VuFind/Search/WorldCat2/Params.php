@@ -45,8 +45,6 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Some facet fields are named differently than the corresponding filter parameters;
      * this map lists those exceptions.
-     *
-     * @var array
      */
     protected array $facetToFilterFieldMap = [
         'language' => 'inLanguage',

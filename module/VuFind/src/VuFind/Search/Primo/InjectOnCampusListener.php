@@ -50,8 +50,6 @@ class InjectOnCampusListener
 
     /**
      * Is user on campus or not? (null will trigger a lookup to determine status).
-     *
-     * @var ?bool
      */
     protected ?bool $isOnCampus = null;
 

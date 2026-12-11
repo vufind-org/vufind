@@ -86,8 +86,6 @@ class Solr implements AutocompleteInterface
 
     /**
      * Max number of search result rows.
-     *
-     * @var ?int
      */
     protected ?int $limit = null;
 

@@ -51,8 +51,6 @@ abstract class AbstractBase implements SpecInterface, \VuFind\I18n\Translator\Tr
 
     /**
      * Default settings.
-     *
-     * @var array
      */
     protected array $defaults = [];
 

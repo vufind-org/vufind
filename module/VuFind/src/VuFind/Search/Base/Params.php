@@ -68,186 +68,141 @@ class Params
 {
     /**
      * Internal representation of user query.
-     *
-     * @var QueryInterface
      */
     protected QueryInterface $query;
 
     /**
      * Page number.
-     *
-     * @var int
      */
     protected int $page = 1;
 
     /**
      * Sort setting.
-     *
-     * @var ?string
      */
     protected ?string $sort = null;
 
     /**
      * Override special RSS sort feature?
-     *
-     * @var bool
      */
     protected bool $skipRssSort = false;
 
     /**
      * Result limit.
-     *
-     * @var ?int
      */
     protected ?int $limit = null;
 
     /**
      * Search type (basic or advanced).
-     *
-     * @var string
      */
     protected string $searchType  = 'basic';
 
     /**
      * Shards.
-     *
-     * @var array
      */
     protected array $selectedShards = [];
 
     /**
      * View.
-     *
-     * @var ?string
      */
     protected ?string $view = null;
 
     /**
      * Previously-used view (loaded in from session).
-     *
-     * @var ?string
      */
     protected ?string $lastView = null;
 
     /**
      * Search options.
-     *
-     * @var \VuFind\Search\Base\Options
      */
     protected \VuFind\Search\Base\Options $options;
 
     /**
      * Main facet configuration.
-     *
-     * @var array
      */
     protected array $facetConfig = [];
 
     /**
      * Extra facet labels.
-     *
-     * @var array
      */
     protected array $extraFacetLabels = [];
 
     /**
      * Config sections to search for facet labels if no override configuration
      * is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelSections = ['ExtraFacetLabels'];
 
     /**
      * Config sections to search for checkbox facet labels if no override
      * configuration is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelCheckboxSections = [];
 
     /**
      * Checkbox facet configuration.
-     *
-     * @var array
      */
     protected array $checkboxFacets = [];
 
     /**
-     * Whether to fetch result counts for checkbox facets.
+     * Fields that the stats are acquired from.
      *
-     * @var bool
+     * @var string[]
+     */
+    protected array $statsFields = [];
+
+    /**
+     * Whether to fetch result counts for checkbox facets.
      */
     protected bool $fetchCheckboxFacetCounts = false;
 
     /**
      * Applied filters.
-     *
-     * @var array
      */
     protected array $filterList = [];
 
     /**
      * Pre-assigned filters.
-     *
-     * @var array
      */
     protected array $hiddenFilters = [];
 
     /**
      * Facets in "OR" mode.
-     *
-     * @var array
      */
     protected array $orFacets = [];
 
     /**
      * Override Query.
-     *
-     * @var ?string
      */
     protected ?string $overrideQuery = null;
 
     /**
      * Are default filters applied?
-     *
-     * @var bool
      */
     protected bool $defaultsApplied = false;
 
     /**
      * Map of facet field aliases.
-     *
-     * @var array
      */
     protected array $facetAliases = [];
 
     /**
      * Search context parameters.
-     *
-     * @var array
      */
     protected array $searchContextParameters = [];
 
     /**
      * Query adapter.
-     *
-     * @var ?QueryAdapterInterface
      */
     protected ?QueryAdapterInterface $queryAdapter = null;
 
     /**
      * Default query adapter class.
-     *
-     * @var string
      */
     protected string $queryAdapterClass = QueryAdapter::class;
 
     /**
      * Is this a specialized search (i.e. a customized scenario like new items,
      * rather than a "normal" backend search)?
-     *
-     * @var bool
      */
     protected bool $isSpecializedSearch = false;
 
@@ -1096,6 +1051,18 @@ class Params
     }
 
     /**
+     * Add a field that the stats are acquired from.
+     *
+     * @param string $field Field name
+     *
+     * @return void
+     */
+    public function addStatsField(string $field): void
+    {
+        $this->statsFields[] = $field;
+    }
+
+    /**
      * Enable or disable fetching of checkbox facet counts.
      *
      * @param bool $enable Whether to enable counts
@@ -1398,6 +1365,16 @@ class Params
     protected function getRawCheckboxFacets(): array
     {
         return $this->checkboxFacets;
+    }
+
+    /**
+     * Get the fields that the stats are acquired from.
+     *
+     * @return string[]
+     */
+    public function getStatsFields(): array
+    {
+        return $this->statsFields;
     }
 
     /**

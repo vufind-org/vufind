@@ -44,15 +44,11 @@ class Results extends \VuFind\Search\Base\Results
 {
     /**
      * Search backend identifier.
-     *
-     * @var ?string
      */
     protected ?string $backendId = 'ProQuestFSG';
 
     /**
      * Facets returned in search response.
-     *
-     * @var ?array
      */
     protected ?array $responseFacets = null;
 

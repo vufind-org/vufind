@@ -45,8 +45,6 @@ class Options extends \VuFind\Search\Base\Options
     /**
      * Should we load Solr search options for a more integrated search experience
      * or omit them to prevent confusion in multi-backend environments?
-     *
-     * @var bool
      */
     protected bool $useSolrSearchOptions;
 

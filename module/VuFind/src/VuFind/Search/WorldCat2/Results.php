@@ -46,15 +46,11 @@ class Results extends \VuFind\Search\Base\Results
 {
     /**
      * Search backend identifier.
-     *
-     * @var ?string
      */
     protected ?string $backendId = 'WorldCat2';
 
     /**
      * Facet list.
-     *
-     * @var ?array
      */
     protected ?array $responseFacets = null;
 

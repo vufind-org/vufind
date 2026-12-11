@@ -52,8 +52,6 @@ class Resource implements ResourceEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -62,64 +60,48 @@ class Resource implements ResourceEntityInterface
 
     /**
      * Record ID.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'record_id', type: 'string', length: 255, nullable: false, options: ['default' => ''])]
     protected string $recordId = '';
 
     /**
      * Record title.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'title', type: 'string', length: 255, nullable: false, options: ['default' => ''])]
     protected string $title = '';
 
     /**
      * Record display title.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'display_title', type: 'string', length: 255, nullable: true)]
     protected ?string $displayTitle = null;
 
     /**
      * Primary author.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'author', type: 'string', length: 255, nullable: true)]
     protected ?string $author = null;
 
     /**
      * Published year.
-     *
-     * @var ?int
      */
     #[ORM\Column(name: 'year', type: 'integer', nullable: true)]
     protected ?int $year = null;
 
     /**
      * Record source.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'source', type: 'string', length: 50, nullable: false, options: ['default' => 'Solr'])]
     protected string $source = 'Solr';
 
     /**
      * Record Metadata.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'extra_metadata', type: 'text', length: 16777215, nullable: true)]
     protected ?string $extraMetadata = null;
 
     /**
      * Last update date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'updated', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $updated;

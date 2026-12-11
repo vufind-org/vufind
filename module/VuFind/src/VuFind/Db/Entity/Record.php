@@ -55,8 +55,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -65,40 +63,30 @@ class Record implements RecordEntityInterface
 
     /**
      * Record ID.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'record_id', type: 'string', length: 255, nullable: true)]
     protected ?string $recordId = null;
 
     /**
      * Record source.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'source', type: 'string', length: 50, nullable: true)]
     protected ?string $source = null;
 
     /**
      * Record version.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'version', type: 'string', length: 20, nullable: false)]
     protected string $version;
 
     /**
      * Record Data.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'data', type: 'text', length: 0, nullable: true)]
     protected ?string $data = null;
 
     /**
      * Updated date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'updated', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $updated;

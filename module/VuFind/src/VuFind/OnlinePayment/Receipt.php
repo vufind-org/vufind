@@ -65,15 +65,11 @@ class Receipt implements TranslatorAwareInterface
 
     /**
      * Left margin of PDF (millimeters).
-     *
-     * @var int
      */
     protected int $left = 10;
 
     /**
      * Max x position of PDF (millimeters).
-     *
-     * @var int
      */
     protected int $right = 200;
 
@@ -84,8 +80,6 @@ class Receipt implements TranslatorAwareInterface
 
     /**
      * Payment configuration.
-     *
-     * @var array
      */
     protected array $paymentConfig = [];
 

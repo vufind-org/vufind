@@ -55,8 +55,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Default test configuration.
-     *
-     * @var array
      */
     protected array $defaultDriverConfig = [
         'General' => [
@@ -70,8 +68,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Valid eds record title.
-     *
-     * @var array
      */
     protected static array $validTitle = [
         'Name' => 'Title',
@@ -86,8 +82,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Valid eds record author.
-     *
-     * @var array
      */
     protected static array $validAuthor = [
         'Name' => 'Author',
@@ -107,8 +101,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Valid eds record publisher.
-     *
-     * @var array
      */
     protected static array $validPublisher = [
         'Name' => 'Publisher',

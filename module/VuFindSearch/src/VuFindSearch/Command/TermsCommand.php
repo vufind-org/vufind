@@ -45,22 +45,16 @@ class TermsCommand extends CallMethodCommand
 {
     /**
      * Index field.
-     *
-     * @var ?string
      */
     protected ?string $field;
 
     /**
      * Starting term.
-     *
-     * @var ?string
      */
     protected ?string $start;
 
     /**
      * Maximum number of terms.
-     *
-     * @var ?int
      */
     protected ?int $limit;
 

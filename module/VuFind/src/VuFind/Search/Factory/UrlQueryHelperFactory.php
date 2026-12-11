@@ -46,8 +46,6 @@ class UrlQueryHelperFactory
 {
     /**
      * Name of class built by factory.
-     *
-     * @var string
      */
     protected string $helperClass = UrlQueryHelper::class;
 

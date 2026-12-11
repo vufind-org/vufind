@@ -46,8 +46,6 @@ trait ResumptionTokenTrait
 {
     /**
      * Resumption service for managing resumption tokens.
-     *
-     * @var OaiResumptionServiceInterface
      */
     protected OaiResumptionServiceInterface $resumptionService;
 

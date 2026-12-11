@@ -46,8 +46,6 @@ class Tags implements TagsEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -56,8 +54,6 @@ class Tags implements TagsEntityInterface
 
     /**
      * Name of tag.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'tag', type: 'string', length: 64, nullable: false, options: ['default' => ''])]
     protected string $tag = '';

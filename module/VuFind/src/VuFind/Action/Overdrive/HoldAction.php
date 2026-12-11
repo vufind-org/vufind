@@ -55,8 +55,6 @@ class HoldAction extends AbstractOverdriveAction implements LoggerAwareInterface
 
     /**
      * Overdrive action definitions.
-     *
-     * @var array
      */
     protected array $actions = [
         'checkoutConfirm' => ['titleCode' => 'od_checkout', 'resMeth' => 'getConfirmCheckoutRes'],

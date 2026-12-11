@@ -47,8 +47,6 @@ class NoticeTranslation implements NoticeTranslationEntityInterface
 {
     /**
      * Notice.
-     *
-     * @var NoticeEntityInterface
      */
     #[ORM\JoinColumn(name: 'notice_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     #[ORM\Id]
@@ -57,8 +55,6 @@ class NoticeTranslation implements NoticeTranslationEntityInterface
 
     /**
      * Language.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'language', type: 'string', length: 50, nullable: false)]
     #[ORM\Id]
@@ -66,8 +62,6 @@ class NoticeTranslation implements NoticeTranslationEntityInterface
 
     /**
      * Content.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'content', type: 'text', length: 65535, nullable: true, options: ['default' => null])]
     protected ?string $content = null;

@@ -51,72 +51,52 @@ class Explanation extends \VuFind\Search\Base\Explanation
 {
     /**
      * Search backend identifier.
-     *
-     * @var string
      */
     protected string $backendId = 'Solr';
 
     /**
      * Value of the relevance score of the best match.
-     *
-     * @var float
      */
     protected float $maxScore;
 
     /**
      * Relevance score of the title with the recordId.
-     *
-     * @var float
      */
     protected float $totalScore;
 
     /**
      * Relevance score of the title with the recordId without modifiers (boost / coord).
-     *
-     * @var float
      */
     protected float $baseScore;
 
     /**
      * Value of boost.
-     *
-     * @var ?array
      */
     protected ?array $boost = null;
 
     /**
      * Value of coord. If only 2 out of 4 search query parts match, then coord would be 1/2.
      * It adjusts the score so that the 2 other search query parts also influence the score.
-     *
-     * @var ?array
      */
     protected ?array $coord = null;
 
     /**
      * The main result of the explain class, an array with every match and its values.
-     *
-     * @var array
      */
     protected array $explanation = [];
 
     /**
      * Describes the rest. It has restValue and the percentage from total value.
-     *
-     * @var ?array
      */
     protected ?array $rest = null;
 
     /**
      * Contains the fields that were removed from the main explanation.
-     *
-     * @var array
      */
     protected array $explanationForRest = [];
 
     /**
      * Raw explanation.
-     *
-     * @var ?string
      */
     protected ?string $rawExplanation = null;
 

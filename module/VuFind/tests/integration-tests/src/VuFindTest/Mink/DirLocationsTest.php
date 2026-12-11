@@ -46,8 +46,6 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Path of DirLocations.ini.
-     *
-     * @var string
      */
     protected string $dirLocationsIni;
 

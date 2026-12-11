@@ -54,8 +54,6 @@ class OaiResumption implements OaiResumptionEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -64,24 +62,18 @@ class OaiResumption implements OaiResumptionEntityInterface
 
     /**
      * Resumption parameters.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'params', type: 'text', length: 65535, nullable: true)]
     protected ?string $params = null;
 
     /**
      * Expiry date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'expires', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $expires;
 
     /**
      * Token.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'token', type: 'string', length: 255, nullable: true)]
     protected ?string $token = null;

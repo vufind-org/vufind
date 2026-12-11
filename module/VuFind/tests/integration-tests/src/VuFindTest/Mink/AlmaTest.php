@@ -52,8 +52,6 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Required configuration.
-     *
-     * @var array
      */
     protected array $configs = [
         'Alma' => [
