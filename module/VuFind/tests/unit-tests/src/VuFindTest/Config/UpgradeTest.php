@@ -960,5 +960,19 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
             ],
             $results['permissions']['default.primoOnCampusRule'] ?? null
         );
+
+        // channels.ini
+        $channels = $results['channels'] ?? [];
+        $this->assertSame('Solr', $channels['General']['default_home_source'] ?? null);
+
+        $this->assertSame(['Facets:provider.Facets.home'], $channels['source.Solr']['home'] ?? null);
+        $this->assertSame(['SimilarItems', 'Facets'], $channels['source.Solr']['record'] ?? null);
+        $this->assertArrayNotHasKey('source.solr', $channels);
+
+        $this->assertArrayHasKey('provider.Facets.home', $channels);
+        $this->assertArrayNotHasKey('provider.facets.home', $channels);
+
+        $this->assertArrayHasKey('provider.Facets.Summon.home', $channels);
+        $this->assertArrayNotHasKey('provider.facets.Summon.home', $channels);
     }
 }

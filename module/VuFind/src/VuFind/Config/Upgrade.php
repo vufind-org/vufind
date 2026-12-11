@@ -165,6 +165,7 @@ class Upgrade implements LoggerAwareInterface
         $this->upgradeRecordTabs();
         $this->upgradeHierarchyConfigs();
         $this->upgradeSitemap();
+        $this->upgradeChannels();
         // The previous upgrade routines may have added values to permissions.ini, so we should process it last.
         $this->upgradePermissions();
 
@@ -1400,5 +1401,23 @@ class Upgrade implements LoggerAwareInterface
 
         // Save the configuration
         $this->saveModifiedConfig('sitemap');
+    }
+
+    /**
+     * Upgrade channels.ini.
+     *
+     * @throws FileAccessException
+     * @return void
+     */
+    protected function upgradeChannels(): void
+    {
+        // Carry over old settings
+        $this->applyOldSettings('channels');
+
+        $this->newConfigs['channels']
+            = $this->configSettingCaseChecker->normalizeChannelsSettingCase($this->newConfigs['channels']);
+
+        // Save the configuration
+        $this->saveModifiedConfig('channels');
     }
 }

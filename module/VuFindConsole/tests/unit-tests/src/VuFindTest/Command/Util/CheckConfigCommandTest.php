@@ -96,6 +96,7 @@ class CheckConfigCommandTest extends \PHPUnit\Framework\TestCase
             <<<EOT
                 Checking settings in configuration: Blender
                 Checking settings in configuration: Blender2
+                Checking settings in configuration: channels
                 Checking settings in configuration: combined
                 Checking settings in configuration: config
                   Authentication/method: $expectedResult

@@ -490,15 +490,15 @@ return [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
         'aliases' => [
-            'alphabrowse' => \VuFind\ChannelProvider\AlphaBrowse::class,
-            'facets' => \VuFind\ChannelProvider\Facets::class,
-            'listitems' => \VuFind\ChannelProvider\ListItems::class,
-            'newilsitems' => \VuFind\ChannelProvider\Deprecated::class,
-            'newsearchitems' => \VuFind\ChannelProvider\NewSearchItems::class,
-            'random' => \VuFind\ChannelProvider\Random::class,
-            'recentlyreturned' => \VuFind\ChannelProvider\RecentlyReturned::class,
-            'similaritems' => \VuFind\ChannelProvider\SimilarItems::class,
-            'trendingilsitems' => \VuFind\ChannelProvider\TrendingILSItems::class,
+            'AlphaBrowse' => \VuFind\ChannelProvider\AlphaBrowse::class,
+            'Facets' => \VuFind\ChannelProvider\Facets::class,
+            'ListItems' => \VuFind\ChannelProvider\ListItems::class,
+            'NewILSItems' => \VuFind\ChannelProvider\Deprecated::class,
+            'NewSearchItems' => \VuFind\ChannelProvider\NewSearchItems::class,
+            'Random' => \VuFind\ChannelProvider\Random::class,
+            'RecentlyReturned' => \VuFind\ChannelProvider\RecentlyReturned::class,
+            'SimilarItems' => \VuFind\ChannelProvider\SimilarItems::class,
+            'TrendingILSItems' => \VuFind\ChannelProvider\TrendingILSItems::class,
         ],
     ],
 
@@ -1193,7 +1193,7 @@ return [
         ],
     ],
 
-    // Configuration for VuFind\Search\Backend\PluginManager
+    // Configuration for VuFind\Search\BackendRegistry
     'search_backend' => [
         'abstract_factories' => [
         ],

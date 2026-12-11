@@ -100,29 +100,32 @@ class CheckConfigCommand extends Command
         foreach ($this->caseChecker->getMappings() as $configName => $mappings) {
             $config = $this->configManager->getConfig($configName);
             $output->writeln("<info>Checking settings in configuration: $configName</info>");
-            foreach ($mappings as $sectionName => $settings) {
+            foreach ($mappings['settings'] ?? [] as $sectionName => $settings) {
                 foreach ($settings as $settingName => $rules) {
-                    if (
-                        !($pluginManagerClass = $rules['pluginManager'] ?? null)
-                        || !($values = $config[$sectionName][$settingName] ?? null)
-                    ) {
-                        continue;
-                    }
-                    try {
-                        $pluginManager = $this->serviceManager->get($pluginManagerClass);
-                        if ($delimiter = $rules['delimiter'] ?? null) {
-                            $values = $this->explodeSetting($values, 'trim', $delimiter);
+                    foreach ($rules as $rule) {
+                        if (
+                            !($pluginManagerClass = $rule['pluginManager'] ?? null)
+                            || !($values = $config[$sectionName][$settingName] ?? null)
+                        ) {
+                            continue;
                         }
-                        $split = $rules['split'] ?? null;
-                        foreach ((array)$values as $value) {
-                            $plugin = $split ? explode($split, $value)[0] : $value;
-                            $pluginManager->get($plugin);
+                        try {
+                            $pluginManager = $this->serviceManager->get($pluginManagerClass);
+                            if ($delimiter = $rule['delimiter'] ?? null) {
+                                $values = $this->explodeSetting($values, 'trim', $delimiter);
+                            }
+                            $split = $rule['split'] ?? null;
+                            foreach ((array)$values as $value) {
+                                $plugin = $split ? explode($split, $value)[0] : $value;
+                                $pluginManager->get($plugin);
+                            }
+                            $output->writeln("  <info>$sectionName/$settingName: OK</info>");
+                        } catch (\Exception $e) {
+                            $output->writeln(
+                                "  <error>$sectionName/$settingName: " . OutputFormatter::escape((string)$e)
+                                . '</error>'
+                            );
                         }
-                        $output->writeln("  <info>$sectionName/$settingName: OK</info>");
-                    } catch (\Exception $e) {
-                        $output->writeln(
-                            "  <error>$sectionName/$settingName: " . OutputFormatter::escape((string)$e) . '</error>'
-                        );
                     }
                 }
             }
