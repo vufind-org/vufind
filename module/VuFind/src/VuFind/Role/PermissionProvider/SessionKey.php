@@ -50,7 +50,7 @@ class SessionKey implements PermissionProviderInterface
     /**
      * Constructor.
      *
-     * @param $session Session container
+     * @param Container $session Session container
      */
     public function __construct(
         #[Autowire(container: SessionContainerRegistry::class, service: 'SessionKey')]

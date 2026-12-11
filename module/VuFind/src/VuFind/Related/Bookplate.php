@@ -124,7 +124,7 @@ class Bookplate implements RelatedInterface
     /**
      * Get an array of data representing bookplates.
      *
-     * @param $field string name of data to retrieve.
+     * @param string $field name of data to retrieve.
      *
      * @return array
      */

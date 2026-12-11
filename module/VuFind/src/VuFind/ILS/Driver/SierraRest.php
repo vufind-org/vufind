@@ -3834,8 +3834,8 @@ class SierraRest extends AbstractBase implements
     /**
      * Gets title information for holds placed in an INN-Reach system.
      *
-     * @param $holdId the id of the hold from Sierra
-     * @param $bibId  the id of the bib from Sierra
+     * @param string $holdId the id of the hold from Sierra
+     * @param string $bibId  the id of the bib from Sierra
      *
      * @return array
      *
@@ -3882,8 +3882,8 @@ class SierraRest extends AbstractBase implements
     /**
      * Gets title information for checked out items from INN-Reach systems.
      *
-     * @param $checkOutId the id of the checkout from Sierra
-     * @param $bibId      the id of the bib from Sierra
+     * @param string $checkOutId the id of the checkout from Sierra
+     * @param string $bibId      the id of the bib from Sierra
      *
      * @return array
      *
