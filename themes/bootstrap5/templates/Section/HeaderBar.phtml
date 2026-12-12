@@ -49,9 +49,7 @@
               <?php else: ?>
                 <?php
                   $attributes = $this->htmlAttributes($item['attributes'] ?? []);
-                  $attributes['href'] = isset($item['route'])
-                    ? $this->url($item['route'], $item['routeParams'] ?? [])
-                    : $item['url'];
+                  $attributes['href'] = $item['url'];
                   $attributes->add('class', 'nav-link');
                   if (isset($item['icon'])) {
                     $attributes->add('class', 'icon-link');
