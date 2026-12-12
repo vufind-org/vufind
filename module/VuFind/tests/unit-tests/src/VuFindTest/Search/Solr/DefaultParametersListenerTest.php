@@ -60,8 +60,6 @@ class DefaultParametersListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Setup.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -92,8 +90,6 @@ class DefaultParametersListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testSearch().
-     *
-     * @return \Iterator
      */
     public static function searchProvider(): \Iterator
     {
@@ -113,8 +109,6 @@ class DefaultParametersListenerTest extends \PHPUnit\Framework\TestCase
      * @param string $searchBackendId 'primary' or 'secondary' as defined above
      * @param ?array $expectFoo       Expected 'foo' params
      * @param ?array $expectBar       Expected 'bar' params
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('searchProvider')]
     public function testSearch(

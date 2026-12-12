@@ -66,8 +66,6 @@ class SierraRestTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -136,8 +134,6 @@ class SierraRestTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Data provider for testGetMyProfileData.
-     *
-     * @return Generator
      */
     public static function getTestGetMyProfileData(): Generator
     {
@@ -195,8 +191,6 @@ class SierraRestTest extends \VuFindTest\Unit\ILSDriverTestCase
      * @param array  $patron   User patron
      * @param string $fixture  Name of the response fixture file
      * @param array  $expected Expected results
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestGetMyProfileData')]
     public function testGetMyProfile(array $patron, string $fixture, array $expected): void
@@ -219,8 +213,6 @@ class SierraRestTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Data provider for testPatronLogin.
-     *
-     * @return Generator
      */
     public static function getTestPatronLoginData(): Generator
     {
@@ -268,8 +260,6 @@ class SierraRestTest extends \VuFindTest\Unit\ILSDriverTestCase
      * @param array  $patron   User patron
      * @param string $fixture  Name of the response fixture file
      * @param array  $expected Expected results
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestPatronLoginData')]
     public function testPatronLogin(array $patron, string $fixture, array $expected): void
@@ -303,8 +293,6 @@ class SierraRestTest extends \VuFindTest\Unit\ILSDriverTestCase
      * @param ?Converter $dateConverter  Date converter
      * @param ?callable  $sessionFactory Session factory function
      * @param array      $requestMap     Make request responses map
-     *
-     * @return MockObject&SierraRest
      */
     protected function createDriver(
         ?Converter $dateConverter = null,

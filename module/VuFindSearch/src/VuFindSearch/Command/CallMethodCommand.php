@@ -96,15 +96,11 @@ abstract class CallMethodCommand extends AbstractBase
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     abstract public function getArguments(): array;
 
     /**
      * Get extra request details.
-     *
-     * @return ?array
      */
     public function getExtraRequestDetails(): ?array
     {

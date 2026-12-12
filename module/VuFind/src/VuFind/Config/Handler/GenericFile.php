@@ -51,8 +51,6 @@ class GenericFile extends AbstractBase
      *
      * @param ConfigLocationInterface $configLocation     Config location
      * @param bool                    $handleParentConfig If parent configuration should be handled
-     *
-     * @return array
      */
     #[\Override]
     public function parseConfig(ConfigLocationInterface $configLocation, bool $handleParentConfig = true): array
@@ -68,8 +66,6 @@ class GenericFile extends AbstractBase
      * @param array|string             $config              Config to write
      * @param ?ConfigLocationInterface $baseLocation        Location of a base configuration that can provide additional
      * structure (e.g. comments)
-     *
-     * @return void
      */
     public function writeConfig(
         ConfigLocationInterface $destinationLocation,

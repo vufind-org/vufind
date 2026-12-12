@@ -66,8 +66,6 @@ class UtilsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testSanitizeDate.
-     *
-     * @return \Iterator
      */
     public static function sanitizeDateProvider(): \Iterator
     {

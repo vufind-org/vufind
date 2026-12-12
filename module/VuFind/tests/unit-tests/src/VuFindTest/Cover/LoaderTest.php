@@ -180,8 +180,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
      * fetchFromAPI to throw an exception, and falls back to the fail image.
      *
      * @param array $settings Settings to pass to loadImage()
-     *
-     * @return void
      */
     #[DataProvider('partialRecordIdentifiersProvider')]
     public function testPartialRecordIdentifiers(array $settings): void
@@ -203,8 +201,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
      * @param ?ThemeInfo                            $theme       Theme info object (null to create default)
      * @param ?HttpService                          $httpService HTTP client factory
      * @param array|false                           $mock        Array of functions to mock, or false for real object
-     *
-     * @return Loader
      */
     protected function getLoader(
         array $config = [],

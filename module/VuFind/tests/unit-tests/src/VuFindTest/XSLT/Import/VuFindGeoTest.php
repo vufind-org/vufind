@@ -76,8 +76,6 @@ class VuFindGeoTest extends \PHPUnit\Framework\TestCase
              * Capture a log message.
              *
              * @param string $msg Log message
-             *
-             * @return void
              */
             public function log($msg): void
             {

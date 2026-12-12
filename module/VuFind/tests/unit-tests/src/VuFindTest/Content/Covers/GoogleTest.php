@@ -52,8 +52,6 @@ class GoogleTest extends \PHPUnit\Framework\TestCase
      *
      * @param string          $body        Body for mock to return
      * @param string|string[] $expectedIds Identifier(s) expected in request URL
-     *
-     * @return callable
      */
     protected function getDownloadCallback(
         string $body,
@@ -82,8 +80,6 @@ class GoogleTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test cover loading with a single ISBN.
-     *
-     * @return void
      */
     public function testValidCoverLoading(): void
     {
@@ -110,8 +106,6 @@ class GoogleTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test cover loading with multiple IDs.
-     *
-     * @return void
      */
     public function testValidCoverLoadingWithMultipleIds(): void
     {
@@ -138,8 +132,6 @@ class GoogleTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test cover loading at a larger size.
-     *
-     * @return void
      */
     public function testValidLargeCoverLoading(): void
     {
@@ -166,8 +158,6 @@ class GoogleTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful transaction containing no thumbnails.
-     *
-     * @return void
      */
     public function testNoAvailableThumbnailLoading(): void
     {
@@ -192,8 +182,6 @@ class GoogleTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful transaction using OCLC number.
-     *
-     * @return void
      */
     public function testOCLCLoading(): void
     {
@@ -218,8 +206,6 @@ class GoogleTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test invalid (empty) response.
-     *
-     * @return void
      */
     public function testEmptyResponse(): void
     {
@@ -239,8 +225,6 @@ class GoogleTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test invalid (non-empty, non-parseable) response.
-     *
-     * @return void
      */
     public function testInvalidNonEmptyResponse(): void
     {
@@ -263,8 +247,6 @@ class GoogleTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test missing downloader.
-     *
-     * @return void
      */
     public function testMissingDownloader(): void
     {
@@ -279,8 +261,6 @@ class GoogleTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test missing ISBN.
-     *
-     * @return void
      */
     public function testMissingIsbn(): void
     {

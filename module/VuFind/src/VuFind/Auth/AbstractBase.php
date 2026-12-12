@@ -143,8 +143,6 @@ abstract class AbstractBase implements
      * Set configuration.
      *
      * @param ?array $config Configuration to set
-     *
-     * @return void
      */
     public function setConfig(?array $config): void
     {
@@ -211,8 +209,6 @@ abstract class AbstractBase implements
      * Set pre-authentication data.
      *
      * @param ?array $data Pre-authentication data
-     *
-     * @return void
      */
     public function setPreAuthenticationData(?array $data): void
     {
@@ -309,8 +305,6 @@ abstract class AbstractBase implements
 
     /**
      * Check if session initiator is used.
-     *
-     * @return bool
      */
     public function hasSessionInitiator(): bool
     {
@@ -323,8 +317,6 @@ abstract class AbstractBase implements
      *
      * @param string $target Full URL where external authentication method should
      * send user after login (some drivers may override this).
-     *
-     * @return ?string
      */
     #[\Override]
     public function getSessionInitiator(string $target): ?string
@@ -358,8 +350,6 @@ abstract class AbstractBase implements
 
     /**
      * Does this authentication method support password changing.
-     *
-     * @return bool
      */
     public function supportsPasswordChange(): bool
     {
@@ -371,8 +361,6 @@ abstract class AbstractBase implements
      * Does this authentication method support password recovery.
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return bool
      */
     public function supportsPasswordRecovery(?string $target = null): bool
     {
@@ -413,8 +401,6 @@ abstract class AbstractBase implements
      *
      * @param string  $type    Policy type (password or username)
      * @param ?string $pattern Current policy pattern
-     *
-     * @return ?string
      */
     protected function getCannedPolicyHint(string $type, ?string $pattern): ?string
     {
@@ -433,8 +419,6 @@ abstract class AbstractBase implements
      * Get a policy configuration.
      *
      * @param string $type Policy type (password or username)
-     *
-     * @return array
      */
     public function getPolicyConfig(string $type): array
     {
@@ -482,8 +466,6 @@ abstract class AbstractBase implements
      * Get password policy for a new password (e.g. minLength, maxLength).
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return array
      */
     public function getPasswordPolicy(?string $target = null): array
     {
@@ -492,8 +474,6 @@ abstract class AbstractBase implements
 
     /**
      * Get access to the user table.
-     *
-     * @return UserServiceInterface
      */
     public function getUserService(): UserServiceInterface
     {
@@ -506,7 +486,6 @@ abstract class AbstractBase implements
      *
      * @param string $username Password to verify
      *
-     * @return void
      * @throws AuthException
      */
     protected function validateUsernameAgainstPolicy(string $username): void
@@ -525,7 +504,6 @@ abstract class AbstractBase implements
      * @param string  $password Password to verify
      * @param ?string $target   Authentication target for methods that support target selection
      *
-     * @return void
      * @throws AuthException
      */
     protected function validatePasswordAgainstPolicy(string $password, ?string $target = null): void
@@ -545,7 +523,6 @@ abstract class AbstractBase implements
      * @param array  $policy Policy configuration
      * @param string $string String to verify
      *
-     * @return void
      * @throws AuthException
      */
     protected function validateStringAgainstPolicy(
@@ -614,7 +591,6 @@ abstract class AbstractBase implements
      *
      * @param string $username Username
      *
-     * @return UserEntityInterface
      * @throws Exception
      */
     protected function getOrCreateUserByUsername(string $username): UserEntityInterface
@@ -631,7 +607,6 @@ abstract class AbstractBase implements
      * @param string              $field Field name being updated
      * @param mixed               $value New value to set
      *
-     * @return void
      * @throws Exception
      */
     protected function setUserValueByField(UserEntityInterface $user, string $field, $value): void
@@ -651,8 +626,6 @@ abstract class AbstractBase implements
      * @param UserEntityInterface $user             User
      * @param ?string             $catPassword      ILS catalog password
      * @param ILSAuthenticator    $ilsAuthenticator ILS authenticator
-     *
-     * @return void
      */
     protected function saveUserAndCredentials(
         UserEntityInterface $user,

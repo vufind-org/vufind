@@ -59,8 +59,6 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      *
      * @param bool                 $enabled Are comments enabled?
      * @param ?UserEntityInterface $user    Return value for getUserObject() in auth manager
-     *
-     * @return CommentRecord
      */
     protected function getHandler(bool $enabled = true, ?UserEntityInterface $user = null): CommentRecord
     {
@@ -94,8 +92,6 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's response when comments are disabled.
-     *
-     * @return void
      */
     public function testDisabledResponse(): void
     {
@@ -108,8 +104,6 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's response when no one is logged in.
-     *
-     * @return void
      */
     public function testLoggedOutUser(): void
     {
@@ -122,8 +116,6 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's response when the query is empty.
-     *
-     * @return void
      */
     public function testEmptyQuery(): void
     {
@@ -136,8 +128,6 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test a successful scenario.
-     *
-     * @return void
      */
     public function testSuccessfulTransaction(): void
     {

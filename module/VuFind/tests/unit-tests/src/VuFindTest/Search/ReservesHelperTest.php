@@ -51,8 +51,6 @@ class ReservesHelperTest extends TestCase
 {
     /**
      * Test constructor throws exception when useIndex is true but searchService is null.
-     *
-     * @return void
      */
     public function testConstructorThrowsExceptionWhenSearchServiceMissing(): void
     {
@@ -64,8 +62,6 @@ class ReservesHelperTest extends TestCase
 
     /**
      * Test constructor succeeds when useIndex is true and searchService is provided.
-     *
-     * @return void
      */
     public function testConstructorSucceedsWithSearchService(): void
     {
@@ -79,8 +75,6 @@ class ReservesHelperTest extends TestCase
 
     /**
      * Test constructor succeeds when useIndex is false and searchService is null.
-     *
-     * @return void
      */
     public function testConstructorSucceedsWithoutSearchService(): void
     {
@@ -93,8 +87,6 @@ class ReservesHelperTest extends TestCase
 
     /**
      * Test useIndex returns correct value.
-     *
-     * @return void
      */
     public function testUseIndexReturnsTrue(): void
     {
@@ -108,8 +100,6 @@ class ReservesHelperTest extends TestCase
 
     /**
      * Test useIndex returns false.
-     *
-     * @return void
      */
     public function testUseIndexReturnsFalse(): void
     {
@@ -122,8 +112,6 @@ class ReservesHelperTest extends TestCase
 
     /**
      * Test findReserves using catalog (ILS driver).
-     *
-     * @return void
      */
     public function testFindReservesUsingCatalog(): void
     {
@@ -147,8 +135,6 @@ class ReservesHelperTest extends TestCase
 
     /**
      * Test findReserves using Solr index with results.
-     *
-     * @return void
      */
     public function testFindReservesUsingSolrIndexWithResults(): void
     {
@@ -222,8 +208,6 @@ class ReservesHelperTest extends TestCase
 
     /**
      * Test findReserves using Solr index with no results.
-     *
-     * @return void
      */
     public function testFindReservesUsingSolrIndexWithNoResults(): void
     {
@@ -257,8 +241,6 @@ class ReservesHelperTest extends TestCase
 
     /**
      * Test findReserves using catalog with null parameters.
-     *
-     * @return void
      */
     public function testFindReservesUsingCatalogWithNullParameters(): void
     {

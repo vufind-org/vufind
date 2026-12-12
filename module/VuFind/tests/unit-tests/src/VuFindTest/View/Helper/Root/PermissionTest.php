@@ -90,8 +90,6 @@ class PermissionTest extends \PHPUnit\Framework\TestCase
      * Convenience method to get permission helper.
      *
      * @param PermissionDeniedManager $mockPdm Mock permission denied manager
-     *
-     * @return Permission
      */
     protected function getPermissionHelper(PermissionDeniedManager $mockPdm): Permission
     {
@@ -189,8 +187,6 @@ class PermissionTest extends \PHPUnit\Framework\TestCase
      * Get mock driver that returns a deniedTemplateBehavior.
      *
      * @param array $config Config containing DeniedTemplateBehavior to return
-     *
-     * @return PermissionDeniedManager
      */
     protected function getMockPdm($config = false): PermissionDeniedManager
     {

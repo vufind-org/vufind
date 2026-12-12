@@ -50,8 +50,6 @@ final class AccountMenuTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -117,8 +115,6 @@ final class AccountMenuTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for menu configuration tests.
-     *
-     * @return \Iterator
      */
     public static function menuConfigurationProvider(): \Iterator
     {
@@ -236,8 +232,6 @@ final class AccountMenuTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testAccountIcon.
-     *
-     * @return \Iterator
      */
     public static function accountIconProvider(): \Iterator
     {
@@ -318,8 +312,6 @@ final class AccountMenuTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param array  $storage    Array of storage values to test
      * @param string $checkClass Icon class to check
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('accountIconProvider')]
     public function testAccountIcon(array $storage, string $checkClass): void
@@ -348,8 +340,6 @@ final class AccountMenuTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test status badges.
-     *
-     * @return void
      */
     public function testStatusBadges(): void
     {
@@ -437,8 +427,6 @@ final class AccountMenuTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

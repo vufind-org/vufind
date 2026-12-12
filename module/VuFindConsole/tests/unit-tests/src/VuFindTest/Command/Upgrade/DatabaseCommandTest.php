@@ -50,8 +50,6 @@ class DatabaseCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for SQL-only or non-SQL-only scenarios.
-     *
-     * @return \Iterator
      */
     public static function sqlOnlyProvider(): \Iterator
     {
@@ -63,8 +61,6 @@ class DatabaseCommandTest extends \PHPUnit\Framework\TestCase
      * Test the simplest possible success case.
      *
      * @param bool $sqlOnly Test in sql-only mode?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('sqlOnlyProvider')]
     public function testSimpleSuccess(bool $sqlOnly): void
@@ -107,8 +103,6 @@ class DatabaseCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the "nothing to do" scenario.
-     *
-     * @return void
      */
     public function testNothingToDo(): void
     {

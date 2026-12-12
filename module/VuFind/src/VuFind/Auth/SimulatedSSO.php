@@ -143,8 +143,6 @@ class SimulatedSSO extends AbstractBase
      *
      * @param string $target Full URL where external authentication method should
      * send user after login (some drivers may override this).
-     *
-     * @return ?string
      */
     public function getSessionInitiator(string $target): ?string
     {
@@ -156,8 +154,6 @@ class SimulatedSSO extends AbstractBase
      * Add session id mapping to external_session table for single logout support.
      *
      * Using 'EXTERNAL_SESSION_ID' as the id -- for testing only.
-     *
-     * @return void
      */
     protected function storeExternalSession(): void
     {

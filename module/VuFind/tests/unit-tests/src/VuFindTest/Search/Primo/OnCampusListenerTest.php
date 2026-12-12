@@ -60,8 +60,6 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
      * Construct a mock search backend pre event.
      *
      * @param ParamBag $params Search backend parameters
-     *
-     * @return Event
      */
     protected function getMockPreEvent(ParamBag $params): Event
     {
@@ -75,8 +73,6 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Setup.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -86,8 +82,6 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test attaching listener.
-     *
-     * @return void
      */
     public function testAttach(): void
     {
@@ -103,8 +97,6 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test attaching listener with parameter.
-     *
-     * @return void
      */
     public function testAttachWithParameter(): void
     {
@@ -122,8 +114,6 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the listener without setting an authorization service.
      * This should return false.
-     *
-     * @return void
      */
     public function testOnCampusWithoutAuthorizationService(): void
     {
@@ -139,8 +129,6 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the listener if default permission rule applies.
-     *
-     * @return void
      */
     public function testOnCampusDefaultSuccessfull(): void
     {
@@ -163,8 +151,6 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the listener if default permission rule applies and default permission
      * is not enough to get Primo results.
-     *
-     * @return void
      */
     public function testOnCampusDefaultNotSuccessfull(): void
     {
@@ -183,8 +169,6 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the listener if certain rule applies (user is inside a configured
      * network).
-     *
-     * @return void
      */
     public function testOnCampusInsideNetwork(): void
     {
@@ -204,8 +188,6 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the listener if certain rule applies (user is outside of any configured
      * network).
-     *
-     * @return void
      */
     public function testOnCampusOutsideNetwork(): void
     {
@@ -224,8 +206,6 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the listener if no permission controller exists.
-     *
-     * @return void
      */
     public function testOnCampusNoPermissionController(): void
     {

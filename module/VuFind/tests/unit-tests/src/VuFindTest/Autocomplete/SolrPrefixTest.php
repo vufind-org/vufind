@@ -50,8 +50,6 @@ class SolrPrefixTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test check on order of operations.
-     *
-     * @return void
      */
     public function testSearchObjectValidation(): void
     {
@@ -62,8 +60,6 @@ class SolrPrefixTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetSuggestions().
-     *
-     * @return \Iterator
      */
     public static function getSuggestionsProvider(): \Iterator
     {
@@ -80,8 +76,6 @@ class SolrPrefixTest extends \PHPUnit\Framework\TestCase
      * @param string $facetField        Name of expected facet field
      * @param string $config            Configuration to test with
      * @param int    $expectedLimit     Expected limit value
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getSuggestionsProvider')]
     public function testGetSuggestions(

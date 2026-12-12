@@ -69,8 +69,6 @@ class SolrWeb extends SolrDefault
 
     /**
      * Get the fulltext for the current record.
-     *
-     * @return string
      */
     public function getFulltext(): string
     {

@@ -149,8 +149,6 @@ class ILSAuthenticator implements DbServiceAwareInterface
      * Set audit event service.
      *
      * @param AuditEventServiceInterface $auditEventService Audit event service
-     *
-     * @return void
      */
     public function setAuditEventService(AuditEventServiceInterface $auditEventService): void
     {
@@ -242,8 +240,6 @@ class ILSAuthenticator implements DbServiceAwareInterface
      * @param UserEntityInterface $user     User to update
      * @param string              $username Username to save
      * @param ?string             $password Password to save (null for none)
-     *
-     * @return void
      */
     public function setUserCatalogCredentials(UserEntityInterface $user, string $username, ?string $password): void
     {
@@ -264,7 +260,6 @@ class ILSAuthenticator implements DbServiceAwareInterface
      * @param string              $username Username to save
      * @param ?string             $password Password to save
      *
-     * @return void
      * @throws \VuFind\Exception\PasswordSecurity
      */
     public function saveUserCatalogCredentials(UserEntityInterface $user, string $username, ?string $password): void
@@ -282,8 +277,6 @@ class ILSAuthenticator implements DbServiceAwareInterface
      *
      * @param UserEntityInterface $user        User to update
      * @param ?string             $homeLibrary New home library value (or null to clear)
-     *
-     * @return void
      */
     public function updateUserHomeLibrary(UserEntityInterface $user, ?string $homeLibrary): void
     {
@@ -394,8 +387,6 @@ class ILSAuthenticator implements DbServiceAwareInterface
      * @param array                $urlParams    URL parameters
      * @param ?UserEntityInterface $loggedInUser Logged-in user (optional, for auditing purposes)
      *
-     * @return void
-     *
      * @deprecated Use code-based authentication instead
      */
     public function sendEmailLoginLink(
@@ -482,8 +473,6 @@ class ILSAuthenticator implements DbServiceAwareInterface
 
     /**
      * Get authentication manager.
-     *
-     * @return Manager
      */
     protected function getAuthManager(): Manager
     {

@@ -54,8 +54,6 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
      * @param string $expectedUri URI expected by client.
      * @param string $body        Response body returned by client.
      * @param int    $status      Response status
-     *
-     * @return MockObject&Client
      */
     protected function getMockClient($expectedUri, $body = '{ "foo": "bar" }', $status = 200): MockObject&Client
     {
@@ -76,8 +74,6 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
      * Get a mock OAuth2 provider.
      *
      * @param string $token Token to return
-     *
-     * @return MockObject&GenericProvider
      */
     protected function getMockAuthProvider($token = 'fakeToken'): MockObject&GenericProvider
     {
@@ -92,8 +88,6 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
      * Get a connector.
      *
      * @param Client $client HTTP client
-     *
-     * @return Connector
      */
     protected function getConnector(Client $client): Connector
     {
@@ -109,8 +103,6 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHoldings().
-     *
-     * @return void
      */
     public function testGetHoldings(): void
     {
@@ -126,8 +118,6 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test "get record" success.
-     *
-     * @return void
      */
     public function testGetRecordSuccess(): void
     {
@@ -147,8 +137,6 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test "get record" 429 response.
-     *
-     * @return void
      */
     public function testGetRecord429Response(): void
     {
@@ -168,8 +156,6 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test "get record" with error.
-     *
-     * @return void
      */
     public function testGetRecordWithError(): void
     {
@@ -189,8 +175,6 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful search.
-     *
-     * @return void
      */
     public function testSearch(): void
     {
@@ -208,8 +192,6 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unsuccessful search.
-     *
-     * @return void
      */
     public function testSearchWithError(): void
     {

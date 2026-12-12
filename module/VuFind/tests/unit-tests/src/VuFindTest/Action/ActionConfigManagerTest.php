@@ -60,8 +60,6 @@ class ActionConfigManagerTest extends TestCase
      * @param array             $actionConfig Entries for appConfig['vufind']['action_config']
      * @param array             $config       VuFind configuration
      * @param ?GlobalsContainer $globals      Globals container (defaults to a stub)
-     *
-     * @return ActionConfigManager
      */
     protected function buildManager(
         array $actionConfig = [],
@@ -89,8 +87,6 @@ class ActionConfigManagerTest extends TestCase
 
     /**
      * Test that nothing happens when neither a route match nor an explicit identifier is supplied.
-     *
-     * @return void
      */
     public function testDoesNothingWithoutRouteMatchOrIdentifier(): void
     {
@@ -102,8 +98,6 @@ class ActionConfigManagerTest extends TestCase
 
     /**
      * Test that nothing is applied when the action is not configurable (does not implement ActionConfigInterface).
-     *
-     * @return void
      */
     public function testDoesNothingWhenActionNotConfigurable(): void
     {
@@ -116,8 +110,6 @@ class ActionConfigManagerTest extends TestCase
 
     /**
      * Data provider for testResolvesActionIdentifierFromRouteMatch().
-     *
-     * @return \Iterator
      */
     public static function identifierResolutionProvider(): \Iterator
     {
@@ -136,8 +128,6 @@ class ActionConfigManagerTest extends TestCase
      * @param array   $routeParams Route match parameters
      * @param ?string $routeName   Matched route name (or null)
      * @param string  $expectedId  Action identifier the config should match against
-     *
-     * @return void
      */
     #[DataProvider('identifierResolutionProvider')]
     public function testResolvesActionIdentifierFromRouteMatch(
@@ -160,8 +150,6 @@ class ActionConfigManagerTest extends TestCase
 
     /**
      * Data provider for testAppliesConfigKeyToSetter().
-     *
-     * @return \Iterator
      */
     public static function configKeySetterProvider(): \Iterator
     {
@@ -188,8 +176,6 @@ class ActionConfigManagerTest extends TestCase
      * @param string $key       Configuration key
      * @param mixed  $value     Configured value
      * @param string $setter    Setter expected to be called with the value
-     *
-     * @return void
      */
     #[DataProvider('configKeySetterProvider')]
     public function testAppliesConfigKeyToSetter(string $interface, string $key, mixed $value, string $setter): void
@@ -202,8 +188,6 @@ class ActionConfigManagerTest extends TestCase
 
     /**
      * Test that an empty fallbackDefaultTab falls back to the site's default record tab setting.
-     *
-     * @return void
      */
     public function testEmptyFallbackDefaultTabUsesSiteDefault(): void
     {
@@ -218,8 +202,6 @@ class ActionConfigManagerTest extends TestCase
 
     /**
      * Test that an empty fallbackDefaultTab with no site default leaves the fallback tab unset.
-     *
-     * @return void
      */
     public function testEmptyFallbackDefaultTabWithoutSiteDefaultDoesNothing(): void
     {
@@ -231,8 +213,6 @@ class ActionConfigManagerTest extends TestCase
 
     /**
      * Test that the poweredBy value is stored in the globals container.
-     *
-     * @return void
      */
     public function testPoweredByStoredInGlobalsContainer(): void
     {
@@ -245,8 +225,6 @@ class ActionConfigManagerTest extends TestCase
 
     /**
      * Data provider for testThrowsWhenActionMissingRequiredInterface().
-     *
-     * @return \Iterator
      */
     public static function missingInterfaceProvider(): \Iterator
     {
@@ -269,8 +247,6 @@ class ActionConfigManagerTest extends TestCase
      * @param string $key            Configuration key
      * @param mixed  $value          Configured value
      * @param string $otherInterface A configuration interface the action implements instead of the required one
-     *
-     * @return void
      */
     #[DataProvider('missingInterfaceProvider')]
     public function testThrowsWhenActionMissingRequiredInterface(
@@ -286,8 +262,6 @@ class ActionConfigManagerTest extends TestCase
 
     /**
      * Test that an unknown configuration key throws a ConfigException.
-     *
-     * @return void
      */
     public function testInvalidConfigKeyThrows(): void
     {
@@ -299,8 +273,6 @@ class ActionConfigManagerTest extends TestCase
 
     /**
      * Test that a prefix-type actionIds entry matches identifiers sharing the prefix.
-     *
-     * @return void
      */
     public function testPrefixActionIdMatches(): void
     {
@@ -316,8 +288,6 @@ class ActionConfigManagerTest extends TestCase
 
     /**
      * Test that no configuration is applied when neither a string nor a prefix actionId matches the identifier.
-     *
-     * @return void
      */
     public function testNoMatchingConfigLeavesActionUntouched(): void
     {
@@ -333,8 +303,6 @@ class ActionConfigManagerTest extends TestCase
 
     /**
      * Test that an unknown actionIds entry type throws a ConfigException.
-     *
-     * @return void
      */
     public function testInvalidActionIdTypeThrows(): void
     {

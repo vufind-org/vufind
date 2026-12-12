@@ -48,8 +48,6 @@ class RetrieveBatchCommandTest extends TestCase
 
     /**
      * Test RetrieveBatch with RetrieveBatchInterface.
-     *
-     * @return void
      */
     public function testExecute(): void
     {
@@ -70,8 +68,6 @@ class RetrieveBatchCommandTest extends TestCase
 
     /**
      * Test RetrieveBatch without RetrieveBatchInterface.
-     *
-     * @return void
      */
     public function testExecuteWithoutRetrieveBatchInterface(): void
     {
@@ -95,8 +91,6 @@ class RetrieveBatchCommandTest extends TestCase
 
     /**
      * Test getArguments method.
-     *
-     * @return void
      */
     public function testgetArguments(): void
     {
@@ -113,8 +107,6 @@ class RetrieveBatchCommandTest extends TestCase
 
     /**
      * Test getRecordIdentifiers method.
-     *
-     * @return void
      */
     public function testgetRecordIdentifiers(): void
     {

@@ -240,8 +240,6 @@ class Params
 
     /**
      * Get the search options object.
-     *
-     * @return \VuFind\Search\Base\Options
      */
     public function getOptions(): \VuFind\Search\Base\Options
     {
@@ -252,8 +250,6 @@ class Params
      * Set the search options object.
      *
      * @param \VuFind\Search\Base\Options $options Options to use
-     *
-     * @return void
      */
     public function setOptions(\VuFind\Search\Base\Options $options): void
     {
@@ -262,8 +258,6 @@ class Params
 
     /**
      * Get query adapter.
-     *
-     * @return QueryAdapterInterface
      */
     public function getQueryAdapter(): QueryAdapterInterface
     {
@@ -277,8 +271,6 @@ class Params
      * Set query adapter.
      *
      * @param QueryAdapterInterface $queryAdapter Query adapter
-     *
-     * @return void
      */
     public function setQueryAdapter(QueryAdapterInterface $queryAdapter): void
     {
@@ -287,8 +279,6 @@ class Params
 
     /**
      * Copy constructor.
-     *
-     * @return void
      */
     public function __clone(): void
     {
@@ -302,8 +292,6 @@ class Params
 
     /**
      * Get the identifier used for naming the various search classes in this family.
-     *
-     * @return string
      */
     public function getSearchClassId(): string
     {
@@ -315,8 +303,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     public function initFromRequest(array $request): void
     {
@@ -340,8 +326,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initShards(array $request): void
     {
@@ -371,8 +355,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initLimit(array $request): void
     {
@@ -409,8 +391,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initPage(array $request): void
     {
@@ -425,8 +405,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initSearch(array $request): void
     {
@@ -484,8 +462,6 @@ class Params
      *
      * @param string  $lookfor The search query
      * @param ?string $handler The search handler (null for default)
-     *
-     * @return void
      */
     public function setBasicSearch(string $lookfor, ?string $handler = null): void
     {
@@ -500,8 +476,6 @@ class Params
 
     /**
      * Convert a basic query into an advanced query:
-     *
-     * @return void
      */
     public function convertToAdvancedSearch(): void
     {
@@ -526,8 +500,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initAdvancedSearch(array $request): void
     {
@@ -558,8 +530,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initSort(array $request): void
     {
@@ -574,8 +544,6 @@ class Params
      * Set the last value of the view parameter (if available in session).
      *
      * @param ?string $view Last valid view parameter value (null to clear)
-     *
-     * @return void
      */
     public function setLastView(?string $view): void
     {
@@ -587,8 +555,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initView(array $request): void
     {
@@ -616,8 +582,6 @@ class Params
 
     /**
      * Return the default sorting value.
-     *
-     * @return string
      */
     public function getDefaultSort(): string
     {
@@ -627,8 +591,6 @@ class Params
 
     /**
      * Return the currently set limit value.
-     *
-     * @return ?int
      */
     public function getActiveLimitSetting(): ?int
     {
@@ -637,8 +599,6 @@ class Params
 
     /**
      * Return the limit value and fallback to default.
-     *
-     * @return int
      */
     public function getLimit(): int
     {
@@ -649,8 +609,6 @@ class Params
      * Change the value of the limit.
      *
      * @param int $l New limit value.
-     *
-     * @return void
      */
     public function setLimit(int $l): void
     {
@@ -661,8 +619,6 @@ class Params
      * Change the page.
      *
      * @param int $p New page value.
-     *
-     * @return void
      */
     public function setPage(int $p): void
     {
@@ -671,8 +627,6 @@ class Params
 
     /**
      * Get the page value.
-     *
-     * @return int
      */
     public function getPage(): int
     {
@@ -681,8 +635,6 @@ class Params
 
     /**
      * Return the sorting value.
-     *
-     * @return ?string
      */
     public function getSort(): ?string
     {
@@ -694,8 +646,6 @@ class Params
      *
      * @param ?string $sort            Sort value
      * @param bool    $allowHiddenSort If hidden sort is allowed
-     *
-     * @return bool
      */
     public function isValidSort(?string $sort, bool $allowHiddenSort = true): bool
     {
@@ -713,8 +663,6 @@ class Params
      *
      * @param ?string $sort  New sort value (null for default)
      * @param bool    $force Set sort value without validating it?
-     *
-     * @return void
      */
     public function setSort(?string $sort, bool $force = false): void
     {
@@ -736,8 +684,6 @@ class Params
     /**
      * Return the selected search handler (null for complex searches which have no
      * single handler).
-     *
-     * @return ?string
      */
     public function getSearchHandler(): ?string
     {
@@ -748,8 +694,6 @@ class Params
 
     /**
      * Return the search type (i.e. basic or advanced).
-     *
-     * @return string
      */
     public function getSearchType(): string
     {
@@ -758,8 +702,6 @@ class Params
 
     /**
      * Return the value for which search view we use.
-     *
-     * @return string
      */
     public function getView(): string
     {
@@ -770,8 +712,6 @@ class Params
      * Set the value for which search view we use.
      *
      * @param string $v New view setting
-     *
-     * @return void
      */
     public function setView(string $v): void
     {
@@ -853,8 +793,6 @@ class Params
      * field.
      *
      * @param string $field Field to look up
-     *
-     * @return array
      */
     public function getAliasesForFacetField(string $field): array
     {
@@ -879,8 +817,6 @@ class Params
      * Does the object already contain the specified filter?
      *
      * @param string $filter A filter string from url : "field:value"
-     *
-     * @return bool
      */
     public function hasFilter(string $filter): bool
     {
@@ -904,8 +840,6 @@ class Params
      *   array checking for duplicates.
      *
      * @param string $newFilter A filter string from url : "field:value"
-     *
-     * @return void
      */
     public function addFilter(string $newFilter): void
     {
@@ -926,8 +860,6 @@ class Params
      * operators.
      *
      * @param string $filter A filter string
-     *
-     * @return bool
      */
     public function isAdvancedFilter(string $filter): bool
     {
@@ -938,8 +870,6 @@ class Params
      * Remove a filter from the list.
      *
      * @param string $oldFilter A filter string from url : "field:value"
-     *
-     * @return void
      */
     public function removeFilter(string $oldFilter): void
     {
@@ -978,8 +908,6 @@ class Params
      *
      * @param ?string $field Name of field to remove filters from (null to remove
      * all filters from all fields)
-     *
-     * @return void
      */
     public function removeAllFilters(?string $field = null): void
     {
@@ -1000,8 +928,6 @@ class Params
      * @param string  $newField Field name
      * @param ?string $newAlias Optional on-screen display label
      * @param bool    $ored     Should we treat this as an ORed facet?
-     *
-     * @return void
      */
     public function addFacet(string $newField, ?string $newAlias = null, bool $ored = false): void
     {
@@ -1021,8 +947,6 @@ class Params
      * Get facet operator for the specified field.
      *
      * @param string $field Field name
-     *
-     * @return string
      */
     public function getFacetOperator(string $field): string
     {
@@ -1038,8 +962,6 @@ class Params
      * @param string $desc    Description to associate with the checkbox
      * @param bool   $dynamic Is this being added dynamically (true) or in response
      * to a user configuration (false)?
-     *
-     * @return void
      */
     public function addCheckboxFacet(string $filter, string $desc, bool $dynamic = false): void
     {
@@ -1054,8 +976,6 @@ class Params
      * Add a field that the stats are acquired from.
      *
      * @param string $field Field name
-     *
-     * @return void
      */
     public function addStatsField(string $field): void
     {
@@ -1066,8 +986,6 @@ class Params
      * Enable or disable fetching of checkbox facet counts.
      *
      * @param bool $enable Whether to enable counts
-     *
-     * @return void
      */
     public function toggleCheckboxFacetCounts(bool $enable): void
     {
@@ -1110,8 +1028,6 @@ class Params
 
     /**
      * Get the current facet configuration.
-     *
-     * @return array
      */
     public function getFacetConfig(): array
     {
@@ -1120,8 +1036,6 @@ class Params
 
     /**
      * Reset the current facet configuration.
-     *
-     * @return void
      */
     public function resetFacetConfig(): void
     {
@@ -1130,8 +1044,6 @@ class Params
 
     /**
      * Get the raw filter list.
-     *
-     * @return array
      */
     public function getRawFilters(): array
     {
@@ -1205,8 +1117,6 @@ class Params
      * Get the filter list as a query parameter array.
      *
      * Returns an array of strings that parseFilter can parse.
-     *
-     * @return array
      */
     public function getFiltersAsQueryParams(): array
     {
@@ -1218,8 +1128,6 @@ class Params
      *
      * @param string $field Facet field
      * @param string $value Facet value
-     *
-     * @return string
      */
     public function getFacetValueRawDisplayText(string $field, string $value): string
     {
@@ -1240,8 +1148,6 @@ class Params
      * @param string                             $field Field name
      * @param string|TranslatableStringInterface $text  Field value (processed by
      * getFacetValueRawDisplayText)
-     *
-     * @return string
      */
     public function translateFacetValue(string $field, string|TranslatableStringInterface $text): string
     {
@@ -1265,8 +1171,6 @@ class Params
      * @param string $value     Field value
      * @param string $operator  Operator (AND/OR/NOT)
      * @param bool   $translate Should we translate the label?
-     *
-     * @return array
      */
     protected function formatFilterListEntry(string $field, string $value, string $operator, bool $translate): array
     {
@@ -1302,8 +1206,6 @@ class Params
 
     /**
      * Get a formatted list of checkbox filter values ($field => array of values).
-     *
-     * @return array
      */
     protected function getCheckboxFacetValues(): array
     {
@@ -1326,8 +1228,6 @@ class Params
      * @param ?array $include        List of checkbox filters to return (null for all)
      * @param bool   $includeDynamic Should we include dynamically-generated
      * checkboxes that are not part of the include list above?
-     *
-     * @return array
      */
     public function getCheckboxFacets(
         ?array $include = null,
@@ -1359,8 +1259,6 @@ class Params
 
     /**
      * Return checkbox facets without any processing.
-     *
-     * @return array
      */
     protected function getRawCheckboxFacets(): array
     {
@@ -1383,8 +1281,6 @@ class Params
      * Returns an array of strings that parseFilter can parse.
      *
      * @param array $filterArray Filter array
-     *
-     * @return array
      */
     protected function formatFilterArrayAsQueryParams(array $filterArray): array
     {
@@ -1402,8 +1298,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initRangeFilters(array $request): void
     {
@@ -1501,8 +1395,6 @@ class Params
      * @param string    $requestParam    Name of parameter containing names of range filter fields.
      * @param ?callable $valueFilter     Optional callback to process values in the range.
      * @param ?callable $filterGenerator Optional callback to create a filter query from the range values.
-     *
-     * @return void
      */
     protected function initGenericRangeFilters(
         array $request,
@@ -1602,8 +1494,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initDateFilters(array $request): void
     {
@@ -1622,8 +1512,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initFullDateFilters(array $request): void
     {
@@ -1642,8 +1530,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initNumericRangeFilters(array $request): void
     {
@@ -1660,8 +1546,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initFilters(array $request): void
     {
@@ -1700,8 +1584,6 @@ class Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initHiddenFilters(array $request): void
     {
@@ -1715,8 +1597,6 @@ class Params
 
     /**
      * Get hidden filters grouped by field like normal filters.
-     *
-     * @return array
      */
     public function getHiddenFilters(): array
     {
@@ -1727,8 +1607,6 @@ class Params
      * Get the hidden filter list as a query parameter array.
      *
      * Returns an array of strings that parseFilter can parse.
-     *
-     * @return array
      */
     public function getHiddenFiltersAsQueryParams(): array
     {
@@ -1739,8 +1617,6 @@ class Params
      * Does the object already contain the specified hidden filter?
      *
      * @param string $filter A filter string from url : "field:value"
-     *
-     * @return bool
      */
     public function hasHiddenFilter(string $filter): bool
     {
@@ -1754,8 +1630,6 @@ class Params
      *   array checking for duplicates.
      *
      * @param string $newFilter A filter string from url : "field:value"
-     *
-     * @return void
      */
     public function addHiddenFilter(string $newFilter): void
     {
@@ -1775,8 +1649,6 @@ class Params
      *
      * @param string $field Field
      * @param string $value Filter value
-     *
-     * @return void
      */
     public function addHiddenFilterForField(string $field, string $value): void
     {
@@ -1807,8 +1679,6 @@ class Params
 
     /**
      * Basic 'getter' for list of available view options.
-     *
-     * @return array
      */
     public function getViewList(): array
     {
@@ -1880,8 +1750,6 @@ class Params
      * Store settings to a minified object.
      *
      * @param Minified $minified Minified Search Object
-     *
-     * @return void
      */
     public function minify(Minified &$minified): void
     {
@@ -1907,8 +1775,6 @@ class Params
      * Restore settings from a minified object found in the database.
      *
      * @param \VuFind\Search\Minified $minified Minified Search Object
-     *
-     * @return void
      */
     public function deminify(\VuFind\Search\Minified $minified): void
     {
@@ -1934,8 +1800,6 @@ class Params
      * in some contexts we want to use them (e.g. linking back to a search in breadcrumbs), but in
      * other contexts we want to ignore them (e.g. comparing two searches to see if they represent
      * the same query -- because page 1 and page 2 still represent the same overall search).
-     *
-     * @return array
      */
     public function getSavedSearchContextParameters(): array
     {
@@ -1947,8 +1811,6 @@ class Params
      * be retrieved.
      *
      * @param array $ids Record IDs to load
-     *
-     * @return void
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function setQueryIDs(array $ids): void
@@ -1960,8 +1822,6 @@ class Params
     /**
      * Get the maximum number of IDs that may be sent to setQueryIDs (-1 for no
      * limit).
-     *
-     * @return int
      */
     public function getQueryIDLimit(): int
     {
@@ -1971,8 +1831,6 @@ class Params
     /**
      * Get an array of the names of all selected shards. These should correspond
      * with keys in the array returned by the option class's getShards() method.
-     *
-     * @return array
      */
     public function getSelectedShards(): array
     {
@@ -1988,8 +1846,6 @@ class Params
      * string
      * @param ?string             $default Default value to use if no translation is
      * found (null for no default).
-     *
-     * @return string
      */
     public function translate(string|object|array $target, array $tokens = [], ?string $default = null): string
     {
@@ -2000,8 +1856,6 @@ class Params
      * Set the override query.
      *
      * @param ?string $q Override query (null to clear)
-     *
-     * @return void
      */
     public function setOverrideQuery(?string $q): void
     {
@@ -2010,8 +1864,6 @@ class Params
 
     /**
      * Get the override query.
-     *
-     * @return ?string
      */
     public function getOverrideQuery(): ?string
     {
@@ -2020,8 +1872,6 @@ class Params
 
     /**
      * Return search query object.
-     *
-     * @return QueryInterface
      */
     public function getQuery(): QueryInterface
     {
@@ -2035,8 +1885,6 @@ class Params
      * Set search query object.
      *
      * @param QueryInterface $query Query
-     *
-     * @return void
      */
     public function setQuery(QueryInterface $query): void
     {
@@ -2080,8 +1928,6 @@ class Params
 
     /**
      * Are default filters applied?
-     *
-     * @return bool
      */
     public function hasDefaultsApplied(): bool
     {
@@ -2123,8 +1969,6 @@ class Params
      * Check whether a specific facet supports filtering.
      *
      * @param string $facet The facet to check
-     *
-     * @return bool
      */
     public function supportsFacetFiltering(string $facet): bool
     {
@@ -2135,8 +1979,6 @@ class Params
     /**
      * Is this a specialized search (i.e. a customized scenario like new items,
      * rather than a "normal" backend search)?
-     *
-     * @return bool
      */
     public function isSpecializedSearch(): bool
     {

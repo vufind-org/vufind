@@ -69,8 +69,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock Solr Params object.
-     *
-     * @return MockObject&Params
      */
     protected function getMockSolrParams(): MockObject&Params
     {
@@ -83,8 +81,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock Solr Results object.
-     *
-     * @return MockObject&Results
      */
     protected function getMockSolrResults(): MockObject&Results
     {
@@ -131,8 +127,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $query                Query to parse
      * @param array  $expectedRequestArray Expected request parameters to parse
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getLastSearchParamsProvider')]
     public function testGetLastSearchParams(
@@ -149,8 +143,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search memory helper's getLastSearchUrl() method with a saved search.
-     *
-     * @return void
      */
     public function testGetLastSearchUrlWithSavedSearch(): void
     {
@@ -163,8 +155,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search memory helper's getLastSearchUrl() method with no saved search.
-     *
-     * @return void
      */
     public function testGetLastSearchUrlWithoutSavedSearch(): void
     {
@@ -177,8 +167,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search memory helper's getLastSearchLink() method with a saved search.
-     *
-     * @return void
      */
     public function testGetLastSearchLinkWithSavedSearch(): void
     {
@@ -194,8 +182,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search memory helper's getLastSearchLink() method with no saved search.
-     *
-     * @return void
      */
     public function testGetLastSearchLinkWithoutSavedSearch(): void
     {
@@ -208,8 +194,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetLastSearchParams().
-     *
-     * @return \Iterator
      */
     public static function getLastSearchParamsProvider(): \Iterator
     {

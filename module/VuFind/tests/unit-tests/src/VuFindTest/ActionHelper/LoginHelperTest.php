@@ -91,8 +91,6 @@ class LoginHelperTest extends TestCase
      * @param array   $extras           Associative array of extra fields to store
      * @param bool    $forward          True to forward, false to redirect
      * @param ?string $lbParent         Lightbox parent
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('forceLoginProvider')]
     public function testForceLogin(
@@ -252,8 +250,6 @@ class LoginHelperTest extends TestCase
      * @param ?string $expectedForward  Expected forward route
      * @param bool    $ilsFailure       Should ILSAuthenticator calls throw an ILS exception?
      * @param bool    $forwardCatLogin  Should the catalogLogin call forward the request if needed?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('catalogLoginProvider')]
     public function testCatalogLogin(
@@ -334,8 +330,6 @@ class LoginHelperTest extends TestCase
 
     /**
      * Test disabled catalog login.
-     *
-     * @return void
      */
     public function testDisabledCatalogLogin(): void
     {
@@ -369,8 +363,6 @@ class LoginHelperTest extends TestCase
      *
      * @param ?string $route       Route name
      * @param array   $routeParams Route parameters
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('emailCatalogLoginProvider')]
     public function testEmailCatalogLogin(?string $route, array $routeParams): void
@@ -436,8 +428,6 @@ class LoginHelperTest extends TestCase
 
     /**
      * Test catalog login ILS connection failure.
-     *
-     * @return void
      */
     public function testCatalogLoginIlsException(): void
     {
@@ -471,8 +461,6 @@ class LoginHelperTest extends TestCase
 
     /**
      * Test that a failed catalog login returns null rather than the false value produced by the ILS authenticator.
-     *
-     * @return void
      */
     public function testCatalogLoginFailedLoginReturnsNull(): void
     {
@@ -521,8 +509,6 @@ class LoginHelperTest extends TestCase
      * @param string $expectedMethod    Expected return value of getILSLoginMethod()
      * @param array  $patronLoginConfig Configuration for patronLogin method
      * @param string $target            Target to pass to getILSLoginMethod()
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getILSLoginMethodProvider')]
     public function testGetILSLoginMethod(string $expectedMethod, array $patronLoginConfig, string $target): void
@@ -534,8 +520,6 @@ class LoginHelperTest extends TestCase
 
     /**
      * Data provider for testSetFollowupToReferrer.
-     *
-     * @return \Iterator
      */
     public static function setFollowupToReferrerProvider(): \Iterator
     {
@@ -593,8 +577,6 @@ class LoginHelperTest extends TestCase
      * @param array   $extras                 Extra information to store
      * @param ?string $expectedStoredReferrer Expected referrer to be stored
      * @param array   $expectedStoredExtras   Expected extras to be stored
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('setFollowupToReferrerProvider')]
     public function testSetFollowupToReferrer(

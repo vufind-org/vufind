@@ -134,8 +134,6 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      * @param array     $headers        Additional request headers (e.g. User-Agent)
      * @param ?callable $decodeCallback Callback for decoding
      * (first parameter equals the response, second parameter the URL for error messages)
-     *
-     * @return mixed
      */
     public function download(
         string $url,
@@ -189,7 +187,6 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      * @param string            $url      URL
      * @param ResponseInterface $response Response
      *
-     * @return void
      * @throws HttpDownloadException
      */
     protected function validateResponse(string $url, ResponseInterface $response): void
@@ -217,7 +214,6 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      * @param mixed             $body     The final version of the response body
      * (raw or decoded, if a decodeCallback was specified)
      *
-     * @return void
      * @throws HttpDownloadException
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
@@ -235,8 +231,6 @@ class CachingDownloader implements GuzzleServiceAwareInterface
      * @param array     $headers     Additional request headers (e.g. User-Agent)
      * @param bool|null $associative Sent to json_decode
      * @param int       $flags       Sent to json_decode
-     *
-     * @return mixed
      */
     public function downloadJson(
         string $url,

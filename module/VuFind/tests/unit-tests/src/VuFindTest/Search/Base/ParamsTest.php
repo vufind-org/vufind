@@ -63,8 +63,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      *                                              constructor (null for new mock)
      * @param ConfigManagerInterface $configManager Config manager for Params object (null
      * for new mock)
-     *
-     * @return Params
      */
     protected function getMockParams(
         ?Options $options = null,
@@ -77,8 +75,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that getCheckboxFacets works as expected.
-     *
-     * @return void
      */
     public function testGetCheckboxFacets(): void
     {
@@ -110,8 +106,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that filters work as expected.
-     *
-     * @return void
      */
     public function testFilters(): void
     {
@@ -225,8 +219,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that getFacetLabel works as expected.
-     *
-     * @return void
      */
     public function testGetFacetLabel(): void
     {
@@ -248,8 +240,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that getFacetLabel works as expected with aliases.
-     *
-     * @return void
      */
     public function testGetFacetLabelWithAliases(): void
     {
@@ -277,8 +267,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we get a mock search class ID while testing.
-     *
-     * @return void
      */
     public function testGetSearchClassId(): void
     {
@@ -287,8 +275,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that spelling replacement works as expected.
-     *
-     * @return void
      */
     public function testSpellingReplacements(): void
     {
@@ -314,8 +300,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test query adapters.
-     *
-     * @return void
      */
     public function testQueryAdapters(): void
     {

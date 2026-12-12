@@ -63,8 +63,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get config manager.
-     *
-     * @return ConfigManagerInterface
      */
     protected function getConfigManager(): ConfigManagerInterface
     {
@@ -79,8 +77,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
      * @param string $name               Configuration to load
      * @param array  $subsection         Subsection
      * @param bool   $handleParentConfig If parent configuration should be handled
-     *
-     * @return mixed
      */
     protected function getConfig(string $name, array $subsection = [], bool $handleParentConfig = true): mixed
     {
@@ -113,8 +109,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test get config by name.
-     *
-     * @return void
      */
     public function testGetConfigByName(): void
     {
@@ -124,8 +118,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test get config with subsection.
-     *
-     * @return void
      */
     public function testGetConfigWithSubsection(): void
     {
@@ -138,8 +130,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test get config array.
-     *
-     * @return void
      */
     public function testGetConfigArray(): void
     {
@@ -149,8 +139,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test get config array exception.
-     *
-     * @return void
      */
     public function testGetConfigArrayException(): void
     {
@@ -161,8 +149,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test get config object.
-     *
-     * @return void
      */
     public function testGetConfigObject(): void
     {
@@ -172,8 +158,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test get config object exception.
-     *
-     * @return void
      */
     public function testGetConfigObjectException(): void
     {
@@ -184,8 +168,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testReadOnlyConfig().
-     *
-     * @return \Iterator
      */
     public static function readOnlyConfigProvider(): \Iterator
     {
@@ -197,8 +179,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
      * Test configuration is read-only.
      *
      * @param string $key Key to change
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('readOnlyConfigProvider')]
     public function testReadOnlyConfig($key): void
@@ -212,8 +192,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test basic config.ini loading.
-     *
-     * @return void
      */
     public function testBasicRead(): void
     {
@@ -225,8 +203,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading of a custom .ini file.
-     *
-     * @return void
      */
     public function testCustomRead(): void
     {
@@ -237,8 +213,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test inheritance features.
-     *
-     * @return void
      */
     public function testInheritance(): void
     {
@@ -269,8 +243,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test inheritance features with subsections.
-     *
-     * @return void
      */
     public function testInheritanceWithSubsections(): void
     {
@@ -302,8 +274,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test inheritance features with array merging turned on.
-     *
-     * @return void
      */
     public function testInheritanceWithArrayMerging(): void
     {
@@ -338,8 +308,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that the plugin factory omits the Parent_Config section from the
      * merged configuration.
-     *
-     * @return void
      */
     public function testParentConfigOmission(): void
     {
@@ -349,8 +317,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading of configs in subdirectories.
-     *
-     * @return void
      */
     public function testGenericFileConfig(): void
     {
@@ -363,8 +329,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading of configs in subdirectories.
-     *
-     * @return void
      */
     public function testDirConfig(): void
     {
@@ -399,8 +363,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading of configs in subdirectories with subsection.
-     *
-     * @return void
      */
     public function testDirConfigWithSubsection(): void
     {
@@ -431,8 +393,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading of configs from environment variable.
-     *
-     * @return void
      */
     public function testEnvVarConfig(): void
     {
@@ -446,8 +406,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading of configs from environment variable.
-     *
-     * @return void
      */
     public function testMissingEnvVarConfig(): void
     {
@@ -457,8 +415,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading of INI config with handling of parent configuration disabled.
-     *
-     * @return void
      */
     public function testIniConfigWithHandleParentConfigDisabled(): void
     {
@@ -476,8 +432,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading of INI config with include statements.
-     *
-     * @return void
      */
     public function testIniConfigWithIncludeStatement(): void
     {
@@ -507,8 +461,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading of INI config with include statements on section level.
-     *
-     * @return void
      */
     public function testIniConfigWithIncludeStatementOnSectionLevel(): void
     {
@@ -538,8 +490,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading of directory config with handling of parent configuration disabled.
-     *
-     * @return void
      */
     public function testDirConfigWithHandleParentConfigDisabled(): void
     {
@@ -558,8 +508,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test including configuration.
-     *
-     * @return void
      */
     public function testIncludingConfig(): void
     {
@@ -586,8 +534,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testConfigsInLocalDirStack().
-     *
-     * @return \Iterator
      */
     public static function localDirStackTestProvider(): \Iterator
     {
@@ -784,8 +730,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $configName     Config name
      * @param array  $expectedConfig Expected config
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('localDirStackTestProvider')]
     public function testConfigsInLocalDirStack(
@@ -807,8 +751,6 @@ class ConfigManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Clean up test environment.
-     *
-     * @return void
      */
     protected function tearDown(): void
     {

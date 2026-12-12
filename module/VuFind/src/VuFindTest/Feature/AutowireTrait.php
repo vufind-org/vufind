@@ -54,8 +54,6 @@ trait AutowireTrait
      *
      * @param class-string<T>    $class     Class to build
      * @param ContainerInterface $container Container to populate
-     *
-     * @return void
      */
     protected function addMissingContainersToContainer(string $class, ContainerInterface $container): void
     {

@@ -48,8 +48,6 @@ class SolrQdcTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testMethods.
-     *
-     * @return \Iterator
      */
     public static function methodsProvider(): \Iterator
     {
@@ -127,8 +125,6 @@ class SolrQdcTest extends \PHPUnit\Framework\TestCase
      * @param string $defaultLanguage   Default language
      * @param array  $fallbackLanguages Fallback languages
      * @param mixed  $expected          Expected result
-     *
-     * @return void
      */
     #[DataProvider('methodsProvider')]
     public function testLocaleSpecificMethods(
@@ -152,8 +148,6 @@ class SolrQdcTest extends \PHPUnit\Framework\TestCase
      * @param string  $defaultLanguage   Default language
      * @param array   $fallbackLanguages Fallback languages
      * @param ?string $fixture           Metadata fixture
-     *
-     * @return SolrQdc
      */
     protected function getDriver(
         string $language,

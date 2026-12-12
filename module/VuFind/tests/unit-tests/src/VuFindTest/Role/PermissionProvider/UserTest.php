@@ -148,8 +148,6 @@ class UserTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock user object.
-     *
-     * @return UserEntityInterface&MockObject
      */
     protected function getMockUser(): UserEntityInterface&MockObject
     {

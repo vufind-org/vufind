@@ -53,8 +53,6 @@ class DatabaseTest extends \PHPUnit\Framework\TestCase
      * Get a mock feedback object configured for tests.
      *
      * @param ?UserEntityInterface $user User expected by feedback.
-     *
-     * @return MockObject&FeedbackEntityInterface
      */
     protected function getMockFeedback(?UserEntityInterface $user): MockObject&FeedbackEntityInterface
     {
@@ -71,8 +69,6 @@ class DatabaseTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test success with a user.
-     *
-     * @return void
      */
     public function testSuccessWithUser(): void
     {
@@ -92,8 +88,6 @@ class DatabaseTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test success with no user.
-     *
-     * @return void
      */
     public function testSuccessWithoutUser(): void
     {

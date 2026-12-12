@@ -46,8 +46,6 @@ class RetrieveCommandTest extends TestCase
 {
     /**
      * Test that a supported backed behaves as expected.
-     *
-     * @return void
      */
     public function testExecute(): void
     {
@@ -68,8 +66,6 @@ class RetrieveCommandTest extends TestCase
 
     /**
      * Test getArguments method.
-     *
-     * @return void
      */
     public function testgetArguments(): void
     {

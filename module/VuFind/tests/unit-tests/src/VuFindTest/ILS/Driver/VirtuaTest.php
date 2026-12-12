@@ -76,8 +76,6 @@ class VirtuaTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testing getMyProfile.
-     *
-     * @return Generator
      */
     public static function getTestGetMyProfileData(): Generator
     {
@@ -172,8 +170,6 @@ class VirtuaTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $profiles Profiles mocking db select
      * @param array $expected Expected results
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestGetMyProfileData')]
     public function testGetMyProfile(array $profiles, array $expected): void
@@ -192,8 +188,6 @@ class VirtuaTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?array      $config Driver configuration (null to use default)
      * @param ?MockObject $db     Db mock object.
-     *
-     * @return MockObject&Virtua
      */
     protected function createConnector(?array $config = null, ?MockObject $db = null): MockObject&Virtua
     {

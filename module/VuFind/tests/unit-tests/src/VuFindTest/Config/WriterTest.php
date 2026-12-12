@@ -257,8 +257,6 @@ class WriterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test comment extraction.
-     *
-     * @return void
      */
     public function testCommentExtraction(): void
     {

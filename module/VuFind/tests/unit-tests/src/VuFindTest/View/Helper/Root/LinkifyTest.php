@@ -47,8 +47,6 @@ class LinkifyTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test that Linkify proxies the UrlHighlight object as expected.
-     *
-     * @return void
      */
     public function testLinkify(): void
     {

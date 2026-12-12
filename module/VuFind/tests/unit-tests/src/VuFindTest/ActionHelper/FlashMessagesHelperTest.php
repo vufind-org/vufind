@@ -47,8 +47,6 @@ class FlashMessagesHelperTest extends TestCase
 {
     /**
      * Test that getFlashMessenger() returns the injected messenger.
-     *
-     * @return void
      */
     public function testGetFlashMessenger(): void
     {
@@ -59,8 +57,6 @@ class FlashMessagesHelperTest extends TestCase
 
     /**
      * Data provider for testAddMessageDelegates().
-     *
-     * @return \Iterator
      */
     public static function addMessageProvider(): \Iterator
     {
@@ -80,8 +76,6 @@ class FlashMessagesHelperTest extends TestCase
      * @param string       $helperMethod    Method to call on the helper
      * @param string       $messengerMethod Method expected to be called on the messenger
      * @param string|array $message         Message to pass through
-     *
-     * @return void
      */
     #[DataProvider('addMessageProvider')]
     public function testAddMessageDelegates(string $helperMethod, string $messengerMethod, string|array $message): void

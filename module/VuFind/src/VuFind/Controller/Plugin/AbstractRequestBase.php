@@ -146,8 +146,6 @@ abstract class AbstractRequestBase extends AbstractPlugin
      * IDs are remembered, otherwise returns false.
      *
      * @param array $ids IDs to validate
-     *
-     * @return bool
      */
     public function validateIds($ids): bool
     {
@@ -370,8 +368,6 @@ abstract class AbstractRequestBase extends AbstractPlugin
 
     /**
      * Get remembered valid IDs.
-     *
-     * @return array
      */
     protected function getValidIds(): array
     {

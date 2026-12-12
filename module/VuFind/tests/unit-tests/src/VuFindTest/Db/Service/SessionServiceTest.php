@@ -53,8 +53,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
      * Mock entity plugin manager.
      *
      * @param bool $setExpectation Flag to set the method expectations.
-     *
-     * @return PluginManager&MockObject
      */
     protected function getPluginManager($setExpectation = false): PluginManager&MockObject
     {
@@ -71,8 +69,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
      * Mock persistence manager.
      *
      * @param int $count Expectation count
-     *
-     * @return PersistenceManager&MockObject
      */
     protected function getPersistenceManager(int $count = 0): PersistenceManager&MockObject
     {
@@ -85,8 +81,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
      * Mock EntityManager.
      *
      * @param ?MockObject $session Session returned from repository's findBy method
-     *
-     * @return MockObject&EntityManager
      */
     protected function getEntityManager(?MockObject $session): MockObject&EntityManager
     {
@@ -107,8 +101,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
      * @param PluginManager           $pluginManager      Mock plugin manager object
      * @param PersistenceManager      $persistenceManager Persistence manager object
      * @param ?SessionEntityInterface $session            Mock session entity object
-     *
-     * @return SessionService&MockObject
      */
     protected function getService(
         EntityManager $entityManager,
@@ -129,8 +121,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving an session object from database.
-     *
-     * @return void
      */
     public function testGetSessionById(): void
     {
@@ -145,8 +135,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the case where a session is not found and creating a new session
      * is not required.
-     *
-     * @return void
      */
     public function testSessionNotFound(): void
     {
@@ -159,8 +147,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test creating a new session if no existing session is found.
-     *
-     * @return void
      */
     public function testCreatingSession(): void
     {
@@ -180,8 +166,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test reading session data.
-     *
-     * @return void
      */
     public function testReadSession(): void
     {
@@ -201,8 +185,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test reading expired session data.
-     *
-     * @return void
      */
     public function testReadingExpiredSession(): void
     {
@@ -220,8 +202,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test storing session data.
-     *
-     * @return void
      */
     public function testWriteSession(): void
     {
@@ -241,8 +221,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test destroying the session.
-     *
-     * @return void
      */
     public function testDestroySession(): void
     {
@@ -275,8 +253,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test destroying the expired sessions.
-     *
-     * @return void
      */
     public function testGarbageCollect(): void
     {

@@ -55,8 +55,6 @@ trait LanguageInitializerTrait
      * Set path resolver.
      *
      * @param PathResolver $pathResolver Path resolver
-     *
-     * @return void
      */
     public function setPathResolver(PathResolver $pathResolver): void
     {
@@ -65,8 +63,6 @@ trait LanguageInitializerTrait
 
     /**
      * Look up all text domains.
-     *
-     * @return array
      */
     protected function getTextDomains(): array
     {
@@ -102,8 +98,6 @@ trait LanguageInitializerTrait
      * @param Translator     $translator Translator
      * @param LocaleSettings $settings   Locale settings
      * @param string         $language   Language to set up
-     *
-     * @return void
      */
     protected function addLanguageToTranslator(
         Translator $translator,

@@ -60,8 +60,6 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction implements
      * Set template renderer.
      *
      * @param TemplateRendererInterface $templateRenderer Template renderer
-     *
-     * @return static
      */
     public function setTemplateRenderer(TemplateRendererInterface $templateRenderer): static
     {
@@ -73,8 +71,6 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction implements
      * Handle an exception during action.
      *
      * @param Throwable $exception Exception
-     *
-     * @return ResponseInterface
      */
     protected function handleException(Throwable $exception): ResponseInterface
     {
@@ -97,8 +93,6 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction implements
      * @param ResponseInterface      $response Response object
      * @param array                  $params   Template parameters
      * @param ?string                $template Template name, or null to use default for the action
-     *
-     * @return ResponseInterface
      */
     protected function renderTemplate(
         ServerRequestInterface $request,
@@ -115,8 +109,6 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction implements
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response object
      * @param array                  $params   Template parameters
-     *
-     * @return ResponseInterface
      */
     protected function renderErrorPage(
         ServerRequestInterface $request,
@@ -132,8 +124,6 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction implements
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response object
      * @param array                  $params   Template parameters
-     *
-     * @return ResponseInterface
      */
     protected function renderNotFoundPage(
         ServerRequestInterface $request,
@@ -145,8 +135,6 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction implements
 
     /**
      * Get template renderer.
-     *
-     * @return TemplateRendererInterface
      */
     protected function getTemplateRenderer(): TemplateRendererInterface
     {

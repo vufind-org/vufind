@@ -68,8 +68,6 @@ class CurrentContext extends \VuFind\ServiceManager\AbstractValueContainer
 
     /**
      * Get absolute base URL.
-     *
-     * @return string
      */
     protected function getValueAbsoluteBaseUrl(): string
     {
@@ -78,8 +76,6 @@ class CurrentContext extends \VuFind\ServiceManager\AbstractValueContainer
 
     /**
      * Get absolute URL for the account-home route.
-     *
-     * @return string
      */
     protected function getValueAccountHomeAbsoluteUrl(): string
     {
@@ -88,8 +84,6 @@ class CurrentContext extends \VuFind\ServiceManager\AbstractValueContainer
 
     /**
      * Get base path.
-     *
-     * @return string
      */
     protected function getValueBaseUrlPath(): string
     {
@@ -98,8 +92,6 @@ class CurrentContext extends \VuFind\ServiceManager\AbstractValueContainer
 
     /**
      * Get logged-in user.
-     *
-     * @return ?UserEntityInterface
      */
     protected function getValueCurrentUser(): ?UserEntityInterface
     {
@@ -108,8 +100,6 @@ class CurrentContext extends \VuFind\ServiceManager\AbstractValueContainer
 
     /**
      * Get session ID.
-     *
-     * @return string
      */
     protected function getValueSessionId(): string
     {

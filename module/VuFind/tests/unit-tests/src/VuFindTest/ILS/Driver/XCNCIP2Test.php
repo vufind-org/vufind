@@ -52,8 +52,6 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -1367,7 +1365,6 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     /**
      * Test method getPatronBlocks.
      *
-     * @return void
      * @throws \ReflectionException
      */
     public function testGetPatronBlocks(): void
@@ -1389,8 +1386,6 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test method getPatronBlocks.
-     *
-     * @return void
      */
     public function testGetAccountBlocks(): void
     {
@@ -1405,7 +1400,6 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     /**
      * Test method for isPatronBlocked.
      *
-     * @return void
      * @throws \ReflectionException
      */
     public function testIsPatronBlocked(): void

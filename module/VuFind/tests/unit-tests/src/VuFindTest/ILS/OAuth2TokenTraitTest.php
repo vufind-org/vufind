@@ -130,8 +130,6 @@ class OAuth2TokenTraitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Basic configuration for tested service.
-     *
-     * @return void
      */
     public function configureDriver(): void
     {

@@ -52,22 +52,16 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get the class name of the module.
-     *
-     * @return string
      */
     abstract protected function getTestClass(): string;
 
     /**
      * Get search class id for the module.
-     *
-     * @return string
      */
     abstract protected function getExpectedSearchClassId(): string;
 
     /**
      * Get the default heading for the module.
-     *
-     * @return string
      */
     abstract protected function getExpectedDefaultHeading(): string;
 
@@ -76,8 +70,6 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param ?SearchRunner           $runner        Search runner (null for mock)
      * @param ?ConfigManagerInterface $configManager Config manager (null for mock)
-     *
-     * @return AbstractSearchObject
      */
     protected function getRecommend(
         ?SearchRunner $runner = null,
@@ -92,8 +84,6 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that an empty recommend configuration string returns the module's default heading.
-     *
-     * @return void
      */
     public function testDefaultHeading(): void
     {
@@ -104,8 +94,6 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that a configured heading overrides the default.
-     *
-     * @return void
      */
     public function testCustomHeadingFromConfig(): void
     {
@@ -117,8 +105,6 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
     /**
      * Test that init() runs a search using the module's expected search class
      * ID, and that getResults() exposes whatever the runner returns.
-     *
-     * @return void
      */
     public function testInitRunsSearchWithExpectedClassId(): void
     {
@@ -140,8 +126,6 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that filters are applied to the search parameters when the search callback runs.
-     *
-     * @return void
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function testInitAppliesConfiguredFilters(): void
@@ -185,8 +169,6 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that process() does not replace the results already set by init().
-     *
-     * @return void
      */
     public function testProcessDoesNotAlterResults(): void
     {
@@ -208,8 +190,6 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that getResults() throws an exception if called before init().
-     *
-     * @return void
      */
     public function testGetResultsWithoutInitialization(): void
     {

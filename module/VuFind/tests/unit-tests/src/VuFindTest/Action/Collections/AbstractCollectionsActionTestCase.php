@@ -67,8 +67,6 @@ abstract class AbstractCollectionsActionTestCase extends AbstractActionTestCase
      * @param HelperInterface[] $helpers       Extra action helpers
      * @param ?SearchResults    $searchResults Search results returned by the results plugin manager (index browse)
      * @param ?Sorter           $sorter        Sorter (defaults to a stub; pass a real one when sorting matters)
-     *
-     * @return AbstractAction
      */
     protected function buildAction(
         string $class,
@@ -99,8 +97,6 @@ abstract class AbstractCollectionsActionTestCase extends AbstractActionTestCase
      * invoke() is captured so tests can assert on the query that was built.
      *
      * @param mixed $result Result to return from the executed command
-     *
-     * @return SearchService
      */
     protected function getMockSearchService(mixed $result): SearchService
     {
@@ -121,8 +117,6 @@ abstract class AbstractCollectionsActionTestCase extends AbstractActionTestCase
      *
      * @param array $facetList  Facet entries to return from getFullFieldFacets()
      * @param array $filterList Filter list to return from getParams()->getFilterList()
-     *
-     * @return SearchResults
      */
     protected function getMockSearchResults(array $facetList, array $filterList = []): SearchResults
     {
@@ -141,8 +135,6 @@ abstract class AbstractCollectionsActionTestCase extends AbstractActionTestCase
      *
      * @param AbstractAction $action      Action to invoke
      * @param array          $queryParams Query parameters for the request
-     *
-     * @return ResponseInterface
      */
     protected function invokeAction(AbstractAction $action, array $queryParams = []): ResponseInterface
     {
