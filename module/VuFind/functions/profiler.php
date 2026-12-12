@@ -36,7 +36,7 @@
  *
  * @return void
  */
-function enableVuFindProfiling($profilerBaseUrl)
+function enableVuFindProfiling($profilerBaseUrl): void
 {
     $profilerEnableFunc = false;
     $profilerDisableFunc = false;
