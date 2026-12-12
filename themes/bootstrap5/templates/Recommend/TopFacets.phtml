@@ -14,7 +14,11 @@
     <div class="top-facets">
       <!--Toggle for mobile collapse -->
       <?php $topLabel = $this->transEsc('top_facet_label', ['%%label%%' => $this->translate($cluster['label'])]); ?>
-      <a class="top-title top-title__toggle js-toggle icon-link" data-bs-toggle="collapse" data-bs-target="#top_<?=$this->escapeHtml($title) ?>">
+      <a
+        class="top-title top-title__toggle js-toggle icon-link"
+        data-bs-toggle="collapse" data-bs-target="#top_<?=$this->escapeHtml($title) ?>"
+        aria-expanded="true" aria-controls="top_<?=$this->escapeHtml($title) ?>"
+      >
         <?=$this->icon('collapse', 'icon-link__icon') ?> <span class="icon-link__label"><?=$topLabel ?></span>
       </a>
       <!--Regular title for non-mobile -->

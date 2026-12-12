@@ -309,3 +309,42 @@ h3.facet-title {
     }
   }
 }
+
+.recommendation__toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-inline: $list-group-item-padding-x;
+  padding-block: $list-group-item-padding-y;
+  font-weight: 700;
+  color: $list-group-color;
+  background-color: $list-group-bg;
+  border: 1px solid $list-group-border-color;
+  border-radius: $list-group-border-radius;
+
+  &:hover,
+  &:focus {
+    background-color: $list-group-hover-bg;
+  }
+
+  &[aria-expanded="true"] {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+.recommendation-group {
+  @extend .list-group;
+}
+.recommendation__item {
+  @extend .list-group-item;
+
+  &:first-child {
+    border-block-start: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
+.recommendation__link {
+  display: block;
+}
