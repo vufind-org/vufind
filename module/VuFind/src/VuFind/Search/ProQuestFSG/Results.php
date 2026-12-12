@@ -55,8 +55,6 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
     protected function performSearch(): void
     {
@@ -92,8 +90,6 @@ class Results extends \VuFind\Search\Base\Results
      * Store an empty response with an error message instead of performing a search.
      *
      * @param string|array $error Error message(s) to display to user.
-     *
-     * @return void
      */
     protected function storeErrorResponse(string|array $error): void
     {

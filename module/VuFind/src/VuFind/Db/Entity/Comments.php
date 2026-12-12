@@ -101,8 +101,6 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -111,8 +109,6 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Get comment.
-     *
-     * @return string
      */
     public function getComment(): string
     {
@@ -123,8 +119,6 @@ class Comments implements CommentsEntityInterface
      * Set comment.
      *
      * @param string $comment Comment
-     *
-     * @return static
      */
     public function setComment(string $comment): static
     {
@@ -134,8 +128,6 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -147,8 +139,6 @@ class Comments implements CommentsEntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {
@@ -158,8 +148,6 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface
     {
@@ -170,8 +158,6 @@ class Comments implements CommentsEntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User that created comment
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static
     {
@@ -181,8 +167,6 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Get resource.
-     *
-     * @return ResourceEntityInterface
      */
     public function getResource(): ResourceEntityInterface
     {
@@ -193,8 +177,6 @@ class Comments implements CommentsEntityInterface
      * Set resource.
      *
      * @param ResourceEntityInterface $resource Resource
-     *
-     * @return static
      */
     public function setResource(ResourceEntityInterface $resource): static
     {

@@ -48,8 +48,6 @@ class DoneActionTest extends AbstractInstallActionTestCase
 {
     /**
      * Test that a successful configuration change renders the "done" template with the local config directory.
-     *
-     * @return void
      */
     public function testDisablesAutoConfigureAndRendersDoneTemplate(): void
     {
@@ -62,8 +60,6 @@ class DoneActionTest extends AbstractInstallActionTestCase
 
     /**
      * Test that a failure to write the configuration forwards to the "fix basic config" action.
-     *
-     * @return void
      */
     public function testForwardsToFixBasicConfigWhenConfigWriteFails(): void
     {

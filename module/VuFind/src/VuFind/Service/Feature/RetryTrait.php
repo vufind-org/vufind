@@ -113,8 +113,6 @@ trait RetryTrait
      *
      * @param int   $attempt Failed attempt number
      * @param array $options Current options
-     *
-     * @return bool
      */
     protected function shouldRetry(int $attempt, array $options): bool
     {

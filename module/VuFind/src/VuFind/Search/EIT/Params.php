@@ -47,8 +47,6 @@ class Params extends BaseParams
 {
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
     public function getBackendParameters(): ParamBag
     {

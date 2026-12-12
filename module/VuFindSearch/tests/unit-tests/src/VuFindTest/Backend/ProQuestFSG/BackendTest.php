@@ -101,8 +101,6 @@ class BackendTest extends TestCase
 
     /**
      * Build a RecordCollectionFactory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function getRecordCollectionFactory(): RecordCollectionFactory
     {

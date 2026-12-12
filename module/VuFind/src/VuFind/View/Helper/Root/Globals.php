@@ -55,8 +55,6 @@ class Globals
 
     /**
      * Return the container.
-     *
-     * @return GlobalsContainer
      */
     public function __invoke(): GlobalsContainer
     {

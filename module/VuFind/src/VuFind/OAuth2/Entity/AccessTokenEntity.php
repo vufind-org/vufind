@@ -51,8 +51,6 @@ class AccessTokenEntity implements AccessTokenEntityInterface, \JsonSerializable
 
     /**
      * Serialize to a JSON string.
-     *
-     * @return mixed
      */
     public function jsonSerialize(): mixed
     {

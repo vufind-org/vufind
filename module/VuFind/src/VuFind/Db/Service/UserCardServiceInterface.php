@@ -91,7 +91,6 @@ interface UserCardServiceInterface extends DbServiceInterface
      * @param UserEntityInterface         $user     User owning card to delete
      * @param UserCardEntityInterface|int $userCard UserCard id or object to be deleted
      *
-     * @return bool
      * @throws \Exception
      */
     public function deleteLibraryCard(UserEntityInterface $user, UserCardEntityInterface|int $userCard): bool;
@@ -111,7 +110,6 @@ interface UserCardServiceInterface extends DbServiceInterface
      * @param string                           $password Password
      * @param string                           $homeLib  Home Library
      *
-     * @return UserCardEntityInterface
      * @throws \VuFind\Exception\LibraryCard
      */
     public function persistLibraryCardData(
@@ -130,7 +128,6 @@ interface UserCardServiceInterface extends DbServiceInterface
      *
      * @param UserEntityInterface|int $userOrId User object or identifier
      *
-     * @return bool
      * @throws \VuFind\Exception\PasswordSecurity
      */
     public function synchronizeUserLibraryCardData(UserEntityInterface|int $userOrId): bool;
@@ -141,15 +138,12 @@ interface UserCardServiceInterface extends DbServiceInterface
      * @param UserEntityInterface|int $userOrId User owning card
      * @param int                     $id       Library card ID to activate
      *
-     * @return void
      * @throws \VuFind\Exception\LibraryCard
      */
     public function activateLibraryCard(UserEntityInterface|int $userOrId, int $id): void;
 
     /**
      * Create a UserCard entity object.
-     *
-     * @return UserCardEntityInterface
      */
     public function createEntity(): UserCardEntityInterface;
 }

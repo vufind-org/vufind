@@ -49,8 +49,6 @@ class EscapeOrCleanHtmlTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testEscapeOrCleanHtml.
-     *
-     * @return \Iterator
      */
     public static function escapeOrCleanHtmlProvider(): \Iterator
     {
@@ -89,8 +87,6 @@ class EscapeOrCleanHtmlTest extends \PHPUnit\Framework\TestCase
      * @param string                $renderingContext Rendering context
      * @param array                 $config           Data context configuration
      * @param string                $expected         Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('escapeOrCleanHtmlProvider')]
     public function testEscapeOrCleanHtml(

@@ -44,8 +44,6 @@ class PropertyStringTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getters and setters.
-     *
-     * @return void
      */
     public function testBasicFunctionality(): void
     {
@@ -80,8 +78,6 @@ class PropertyStringTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testFromHtml.
-     *
-     * @return \Iterator
      */
     public static function fromHtmlProvider(): \Iterator
     {
@@ -130,8 +126,6 @@ class PropertyStringTest extends \PHPUnit\Framework\TestCase
      * @param string $expectedPlain Expected plain text result
      * @param string $expectedHtml  Expected HTML result
      * @param array  $expectedAttrs Expected attributes
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('fromHtmlProvider')]
     public function testFromHtml(

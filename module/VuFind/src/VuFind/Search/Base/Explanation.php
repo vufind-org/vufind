@@ -88,14 +88,11 @@ abstract class Explanation
      * @param string $recordId Record Id
      *
      * @throws \VuFindSearch\Backend\Exception\BackendException
-     * @return void
      */
     abstract public function performRequest(string $recordId): void;
 
     /**
      * Get the search string used for query.
-     *
-     * @return string
      */
     public function getLookfor(): string
     {
@@ -104,8 +101,6 @@ abstract class Explanation
 
     /**
      * Get the record id of title the explanation is built for.
-     *
-     * @return string
      */
     public function getRecordId(): string
     {
@@ -114,8 +109,6 @@ abstract class Explanation
 
     /**
      * Get the search parameters object.
-     *
-     * @return \VuFind\Search\Base\Params
      */
     public function getParams(): \VuFind\Search\Base\Params
     {

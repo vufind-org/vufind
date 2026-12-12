@@ -54,8 +54,6 @@ class WikipediaTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test processing of English-language Jane Austen entry.
-     *
-     * @return void
      */
     public function testEnglishJane(): void
     {
@@ -74,8 +72,6 @@ class WikipediaTest extends \PHPUnit\Framework\TestCase
      * Load HTTP client w/ fixture.
      *
      * @param string $fixture Fixture name
-     *
-     * @return HttpClient&MockObject
      */
     protected function getClient(string $fixture): HttpClient&MockObject
     {

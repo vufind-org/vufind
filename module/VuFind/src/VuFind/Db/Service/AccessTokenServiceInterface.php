@@ -44,8 +44,6 @@ interface AccessTokenServiceInterface extends DbServiceInterface
 {
     /**
      * Create an access_token entity object.
-     *
-     * @return AccessTokenEntityInterface
      */
     public function createEntity(): AccessTokenEntityInterface;
 
@@ -56,8 +54,6 @@ interface AccessTokenServiceInterface extends DbServiceInterface
      * @param string $id     Token ID
      * @param string $type   Token type
      * @param bool   $create Should we create rows that don't already exist?
-     *
-     * @return ?AccessTokenEntityInterface
      */
     public function getByIdAndType(
         string $id,
@@ -70,8 +66,6 @@ interface AccessTokenServiceInterface extends DbServiceInterface
      *
      * @param int     $userId User ID
      * @param ?string $nonce  Nonce
-     *
-     * @return void
      */
     public function storeNonce(int $userId, ?string $nonce): void;
 
@@ -79,8 +73,6 @@ interface AccessTokenServiceInterface extends DbServiceInterface
      * Retrieve an OpenID nonce for a user.
      *
      * @param int $userId User ID
-     *
-     * @return ?string
      */
     public function getNonce(int $userId): ?string;
 
@@ -88,8 +80,6 @@ interface AccessTokenServiceInterface extends DbServiceInterface
      * Delete an access_token entity object.
      *
      * @param AccessTokenEntityInterface $accessToken AccessToken object to delete
-     *
-     * @return void
      */
     public function deleteAccessToken(AccessTokenEntityInterface $accessToken): void;
 }

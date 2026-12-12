@@ -59,8 +59,6 @@ class MailerFactory implements FactoryInterface
      * Return DSN from the configuration.
      *
      * @param array $config Configuration
-     *
-     * @return string
      */
     protected function getDSN(array $config): string
     {

@@ -110,8 +110,6 @@ class MarcBasicTraitTest extends \PHPUnit\Framework\TestCase
      * Create mock record.
      *
      * @param string $fixture Record metadata fixture
-     *
-     * @return MarcBasicTraitTestHarness&MockObject
      */
     protected function createMockRecord(string $fixture): MarcBasicTraitTestHarness&MockObject
     {

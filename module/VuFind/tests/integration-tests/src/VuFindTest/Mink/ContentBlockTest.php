@@ -42,8 +42,6 @@ class ContentBlockTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Test the Recommend ContentBlock.
-     *
-     * @return void
      */
     public function testRecommend(): void
     {

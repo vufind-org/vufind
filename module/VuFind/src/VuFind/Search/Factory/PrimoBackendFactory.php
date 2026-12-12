@@ -150,8 +150,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
      * Create the Primo Central backend.
      *
      * @param ConnectorInterface $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(ConnectorInterface $connector): Backend
     {
@@ -168,8 +166,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
      * Create listeners.
      *
      * @param Backend $backend Backend
-     *
-     * @return void
      */
     protected function createListeners(Backend $backend): void
     {
@@ -187,8 +183,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Primo Central REST connector.
-     *
-     * @return RestConnector
      */
     protected function createRestConnector(): RestConnector
     {
@@ -232,8 +226,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Primo query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -242,8 +234,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {
@@ -265,8 +255,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
 
     /**
      * Get a OnCampus Listener.
-     *
-     * @return InjectOnCampusListener
      */
     protected function getInjectOnCampusListener(): InjectOnCampusListener
     {
@@ -275,8 +263,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
 
     /**
      * Get a PrimoPermissionHandler.
-     *
-     * @return ?PrimoPermissionHandler
      */
     protected function getPermissionHandler(): ?PrimoPermissionHandler
     {
@@ -296,8 +282,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
      * Get HTTP options for the client.
      *
      * @param string $url URL being requested
-     *
-     * @return array
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getHttpOptions(string $url): array

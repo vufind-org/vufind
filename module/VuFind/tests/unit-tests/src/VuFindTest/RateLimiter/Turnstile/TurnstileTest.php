@@ -75,8 +75,6 @@ class TurnstileTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $controller Controller in route match
      * @param bool   $expected   Whether a challenge is expected to be allowed
-     *
-     * @return void
      */
     #[DataProvider('isChallengeAllowedProvider')]
     public function testIsChallengeAllowed(string $controller, bool $expected): void
@@ -116,8 +114,6 @@ class TurnstileTest extends \PHPUnit\Framework\TestCase
      * Build a Turnstile object.
      *
      * @param mixed $cacheResult The result to report for a cache lookup.
-     *
-     * @return Turnstile
      */
     protected function buildTurnstile($cacheResult = null): Turnstile
     {
@@ -146,8 +142,6 @@ class TurnstileTest extends \PHPUnit\Framework\TestCase
      * representation of the given data.
      *
      * @param array $returnData The data
-     *
-     * @return HttpService
      */
     protected function buildHttpService($returnData): HttpService
     {

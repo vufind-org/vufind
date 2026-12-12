@@ -49,8 +49,6 @@ interface TagServiceInterface extends DbServiceInterface
      *
      * @param bool $extended          Include extended (unique/anonymous) stats.
      * @param bool $caseSensitiveTags Should we treat tags case-sensitively?
-     *
-     * @return array
      */
     public function getStatistics(bool $extended = false, bool $caseSensitiveTags = false): array;
 
@@ -61,8 +59,6 @@ interface TagServiceInterface extends DbServiceInterface
      * @param string $sort          Sort type
      * @param int    $limit         Maximum results to retrieve
      * @param bool   $caseSensitive Should tags be treated as case-sensitive?
-     *
-     * @return array
      */
     public function getNonListTagsFuzzilyMatchingString(
         string $text,
@@ -88,8 +84,6 @@ interface TagServiceInterface extends DbServiceInterface
      *
      * @param string $text          Tag text to match
      * @param bool   $caseSensitive Should tags be retrieved case-sensitively?
-     *
-     * @return ?TagsEntityInterface
      */
     public function getTagByText(string $text, bool $caseSensitive = false): ?TagsEntityInterface;
 
@@ -103,8 +97,6 @@ interface TagServiceInterface extends DbServiceInterface
      * @param ?int    $limit         Limit for results (null for none)
      * @param bool    $fuzzy         Are we doing an exact (false) or fuzzy (true) search?
      * @param ?bool   $caseSensitive Should search be case sensitive? (Ignored when fuzzy = true)
-     *
-     * @return array
      */
     public function getResourcesMatchingTagQuery(
         string $q,
@@ -122,8 +114,6 @@ interface TagServiceInterface extends DbServiceInterface
      * @param string $sort          Sort/search parameter
      * @param int    $limit         Maximum number of tags (default = 100, < 1 = no limit)
      * @param bool   $caseSensitive Treat tags as case-sensitive?
-     *
-     * @return array
      */
     public function getTagBrowseList(string $sort, int $limit, bool $caseSensitive = false): array;
 
@@ -138,8 +128,6 @@ interface TagServiceInterface extends DbServiceInterface
      * @param string                           $sort          Sort type ('count' or 'tag')
      * @param UserEntityInterface|int|null     $ownerOrId     ID of user to check for ownership
      * @param bool                             $caseSensitive Treat tags as case-sensitive?
-     *
-     * @return array
      */
     public function getRecordTags(
         string $id,
@@ -165,8 +153,6 @@ interface TagServiceInterface extends DbServiceInterface
      * @param UserEntityInterface|int|null     $ownerOrId     ID of user to check for ownership
      * (this will not filter the result list, but rows owned by this user will have an is_me column set to 1)
      * @param bool                             $caseSensitive Treat tags as case-sensitive?
-     *
-     * @return array
      */
     public function getRecordTagsFromFavorites(
         string $id,
@@ -190,8 +176,6 @@ interface TagServiceInterface extends DbServiceInterface
      * @param UserEntityInterface|int|null $ownerOrId     Entity/ID representing user to check for ownership
      * (this will not filter the result list, but rows owned by this user will have an is_me column set to 1)
      * @param bool                         $caseSensitive Treat tags as case-sensitive?
-     *
-     * @return array
      */
     public function getRecordTagsNotInFavorites(
         string $id,
@@ -208,8 +192,6 @@ interface TagServiceInterface extends DbServiceInterface
      *
      * @param TagsEntityInterface $target Target tag
      * @param TagsEntityInterface $source Source tag
-     *
-     * @return void
      */
     public function mergeTags(TagsEntityInterface $target, TagsEntityInterface $source): void;
 
@@ -218,8 +200,6 @@ interface TagServiceInterface extends DbServiceInterface
      * tags have introduced problems).
      *
      * @param bool $caseSensitive Treat tags as case-sensitive?
-     *
-     * @return array
      */
     public function getDuplicateTags(bool $caseSensitive = false): array;
 
@@ -235,8 +215,6 @@ interface TagServiceInterface extends DbServiceInterface
      * @param ?string                          $source        Filter for tags tied to a specific record source (null
      * for no filter).
      * @param bool                             $caseSensitive Treat tags as case-sensitive?
-     *
-     * @return array
      */
     public function getUserTagsFromFavorites(
         UserEntityInterface|int $userOrId,
@@ -263,8 +241,6 @@ interface TagServiceInterface extends DbServiceInterface
 
     /**
      * Delete orphaned tags (those not present in resource_tags) from the tags table.
-     *
-     * @return void
      */
     public function deleteOrphanedTags(): void;
 
@@ -272,15 +248,11 @@ interface TagServiceInterface extends DbServiceInterface
      * Retrieve a tag by ID.
      *
      * @param int $id Tag ID
-     *
-     * @return ?TagsEntityInterface
      */
     public function getTagById(int $id): ?TagsEntityInterface;
 
     /**
      * Create a new Tag entity.
-     *
-     * @return TagsEntityInterface
      */
     public function createEntity(): TagsEntityInterface;
 }

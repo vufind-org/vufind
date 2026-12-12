@@ -51,8 +51,6 @@ class StartPage extends AbstractGeneratorPlugin
      * Set plugin options.
      *
      * @param array $options Options
-     *
-     * @return void
      */
     public function setOptions(array $options): void
     {
@@ -64,8 +62,6 @@ class StartPage extends AbstractGeneratorPlugin
      * Get the name of the sitemap used to create the sitemap file. This will be
      * appended to the configured base name, and may be blank to use the base
      * name without a suffix.
-     *
-     * @return string
      */
     public function getSitemapName(): string
     {
@@ -74,8 +70,6 @@ class StartPage extends AbstractGeneratorPlugin
 
     /**
      * Generate urls for the sitemap.
-     *
-     * @return \Generator
      */
     public function getUrls(): \Generator
     {

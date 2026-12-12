@@ -70,8 +70,6 @@ abstract class AbstractMaintenanceAction extends AbstractAdminAction
 
     /**
      * Get a list of the names of scripts available to run through the admin panel.
-     *
-     * @return array
      */
     protected function getScripts(): array
     {

@@ -46,8 +46,6 @@ class TagTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test real suggestions.
-     *
-     * @return void
      */
     public function testSuggestions(): void
     {
@@ -58,8 +56,6 @@ class TagTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get tagService mock.
-     *
-     * @return MockObject&TagsService
      */
     public function getTagsServiceMock(): MockObject&TagsService
     {

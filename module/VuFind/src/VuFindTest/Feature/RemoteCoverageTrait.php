@@ -42,8 +42,6 @@ trait RemoteCoverageTrait
 {
     /**
      * Get the remote coverage directory (or return null if remote coverage disabled).
-     *
-     * @return ?string
      */
     public function getRemoteCoverageDirectory(): ?string
     {

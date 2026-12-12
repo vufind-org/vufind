@@ -60,8 +60,6 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
     protected function performSearch(): void
     {

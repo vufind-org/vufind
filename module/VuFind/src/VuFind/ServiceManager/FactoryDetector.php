@@ -68,8 +68,6 @@ class FactoryDetector
      * Given a class name, detect the best matching factory. Return null if none can be found.
      *
      * @param string $class Class name
-     *
-     * @return ?string
      */
     public function detectFactoryForClass(string $class): ?string
     {

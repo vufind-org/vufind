@@ -86,8 +86,6 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -155,8 +153,6 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
      * @param ?array  $config     Driver configuration (null to use default)
      * @param ?string $fixtureKey If test fixture contains multiple different tests, then setting the
      *                            fixtureKey will load the correct test. Default is null.
-     *
-     * @return void
      */
     protected function createConnector(string $test, ?array $config = null, ?string $fixtureKey = null): void
     {
@@ -210,8 +206,6 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test getHolding.
-     *
-     * @return void
      */
     public function testGetHolding(): void
     {
@@ -226,8 +220,6 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Data provider for testing getMyProfile.
-     *
-     * @return Generator
      */
     public static function getTestGetMyProfileData(): \Generator
     {
@@ -282,8 +274,6 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
      * @param string $fixtureKey Key which selects the correct test path in json file containing
      *                           multiple tests.
      * @param array  $expected   Expected results for the test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestGetMyProfileData')]
     public function testGetMyProfile(string $fixtureKey, array $expected): void
@@ -301,8 +291,6 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Data provider for testing patronLogin.
-     *
-     * @return Generator
      */
     public static function getTestPatronLoginData(): \Generator
     {
@@ -369,8 +357,6 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
      * @param array  $config     Driver config
      * @param array  $expected   Expected results
      * @param string $fixtureKey Fixture key for response mapping
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestPatronLoginData')]
     public function testPatronLogin(array $config, array $expected, string $fixtureKey): void
@@ -382,8 +368,6 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test getHolding with location type to item status mappings.
-     *
-     * @return void
      */
     public function testGetHoldingWithMappings(): void
     {
@@ -409,8 +393,6 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
      * Convert TranslatableString instances for easier comparison.
      *
      * @param array $array Array to process
-     *
-     * @return array
      */
     protected function convertTranslatableStrings(array $array): array
     {

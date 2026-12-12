@@ -47,8 +47,6 @@ class ShortlinksService extends AbstractDbService implements ShortlinksServiceIn
 {
     /**
      * Create a short link entity.
-     *
-     * @return ShortlinksEntityInterface
      */
     public function createEntity(): ShortlinksEntityInterface
     {
@@ -59,8 +57,6 @@ class ShortlinksService extends AbstractDbService implements ShortlinksServiceIn
      * Create and persist an entity for the provided path.
      *
      * @param string $path Path part of URL being shortened.
-     *
-     * @return ShortlinksEntityInterface
      */
     public function createAndPersistEntityForPath(string $path): ShortlinksEntityInterface
     {
@@ -75,8 +71,6 @@ class ShortlinksService extends AbstractDbService implements ShortlinksServiceIn
      * Look up a short link by hash value.
      *
      * @param string $hash Hash value.
-     *
-     * @return ?ShortlinksEntityInterface
      */
     public function getShortLinkByHash(string $hash): ?ShortlinksEntityInterface
     {

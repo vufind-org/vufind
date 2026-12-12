@@ -52,8 +52,6 @@ interface TemplateRendererInterface
      * @param array                  $params         Template parameters
      * @param array[]                $childTemplates Any child templates; an array of associative array with keys
      * 'template' and 'params'
-     *
-     * @return ResponseInterface
      */
     public function renderTemplate(
         ServerRequestInterface $request,
@@ -69,8 +67,6 @@ interface TemplateRendererInterface
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response object
      * @param array                  $params   Template parameters
-     *
-     * @return ResponseInterface
      */
     public function renderErrorPage(
         ServerRequestInterface $request,
@@ -84,8 +80,6 @@ interface TemplateRendererInterface
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response object
      * @param array                  $params   Template parameters
-     *
-     * @return ResponseInterface
      */
     public function renderNotFoundPage(
         ServerRequestInterface $request,
@@ -103,8 +97,6 @@ interface TemplateRendererInterface
      *                                                'template' and 'params'
      * @param bool                    $useLayout      Render full page with the layout?
      * @param bool                    $rootContext    Include root context (main template variables)?
-     *
-     * @return string
      */
     public function renderTemplateAsString(
         ?ServerRequestInterface $request = null,

@@ -45,8 +45,6 @@ class MemoryTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test basic memory.
-     *
-     * @return void
      */
     public function testBasicMemory(): void
     {
@@ -59,8 +57,6 @@ class MemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test forgetting.
-     *
-     * @return void
      */
     public function testForgetting(): void
     {
@@ -74,8 +70,6 @@ class MemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting an empty URL.
-     *
-     * @return void
      */
     public function testEmptyURL(): void
     {
@@ -86,8 +80,6 @@ class MemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test disabling the memory.
-     *
-     * @return void
      */
     public function testDisable(): void
     {
@@ -102,8 +94,6 @@ class MemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Create a search memory class.
-     *
-     * @return Memory
      */
     protected function getMemory(): Memory
     {

@@ -42,8 +42,6 @@ class AuthorControllerTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Standard setup method that runs before each test.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -61,8 +59,6 @@ class AuthorControllerTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test searching for an author in the author module.
-     *
-     * @return void
      */
     public function testAuthorSearch(): void
     {
@@ -92,8 +88,6 @@ class AuthorControllerTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider that offers various author controller paths for testing.
-     *
-     * @return \Iterator
      */
     public static function authorPathsProvider(): \Iterator
     {
@@ -106,8 +100,6 @@ class AuthorControllerTest extends \VuFindTest\Integration\MinkTestCase
      * Confirm that the author controller does not interfere with the regular search box.
      *
      * @param string $path Starting URL path to test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('authorPathsProvider')]
     public function testAuthorSearchDoesNotBreakSearchBox(string $path): void

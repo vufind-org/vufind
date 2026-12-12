@@ -117,8 +117,6 @@ class Resource implements ResourceEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -129,8 +127,6 @@ class Resource implements ResourceEntityInterface
      * Record Id setter.
      *
      * @param string $recordId recordId
-     *
-     * @return static
      */
     public function setRecordId(string $recordId): static
     {
@@ -140,8 +136,6 @@ class Resource implements ResourceEntityInterface
 
     /**
      * Record Id getter.
-     *
-     * @return string
      */
     public function getRecordId(): string
     {
@@ -152,8 +146,6 @@ class Resource implements ResourceEntityInterface
      * Title setter.
      *
      * @param string $title Title of the record.
-     *
-     * @return static
      */
     public function setTitle(string $title): static
     {
@@ -163,8 +155,6 @@ class Resource implements ResourceEntityInterface
 
     /**
      * Title getter.
-     *
-     * @return string
      */
     public function getTitle(): string
     {
@@ -175,8 +165,6 @@ class Resource implements ResourceEntityInterface
      * Display title setter.
      *
      * @param string $title Display title of the record.
-     *
-     * @return static
      */
     public function setDisplayTitle(string $title): static
     {
@@ -186,8 +174,6 @@ class Resource implements ResourceEntityInterface
 
     /**
      * Display title getter.
-     *
-     * @return ?string
      */
     public function getDisplayTitle(): ?string
     {
@@ -198,8 +184,6 @@ class Resource implements ResourceEntityInterface
      * Author setter.
      *
      * @param ?string $author Author of the title.
-     *
-     * @return static
      */
     public function setAuthor(?string $author): static
     {
@@ -209,8 +193,6 @@ class Resource implements ResourceEntityInterface
 
     /**
      * Author getter.
-     *
-     * @return ?string
      */
     public function getAuthor(): ?string
     {
@@ -221,8 +203,6 @@ class Resource implements ResourceEntityInterface
      * Year setter.
      *
      * @param ?int $year Year title is published.
-     *
-     * @return static
      */
     public function setYear(?int $year): static
     {
@@ -232,8 +212,6 @@ class Resource implements ResourceEntityInterface
 
     /**
      * Year getter.
-     *
-     * @return ?int
      */
     public function getYear(): ?int
     {
@@ -244,8 +222,6 @@ class Resource implements ResourceEntityInterface
      * Source setter.
      *
      * @param string $source Source (a search backend ID).
-     *
-     * @return static
      */
     public function setSource(string $source): static
     {
@@ -255,8 +231,6 @@ class Resource implements ResourceEntityInterface
 
     /**
      * Source getter.
-     *
-     * @return string
      */
     public function getSource(): string
     {
@@ -267,8 +241,6 @@ class Resource implements ResourceEntityInterface
      * Extra Metadata setter.
      *
      * @param ?string $extraMetadata ExtraMetadata.
-     *
-     * @return static
      */
     public function setExtraMetadata(?string $extraMetadata): static
     {
@@ -278,8 +250,6 @@ class Resource implements ResourceEntityInterface
 
     /**
      * Extra Metadata getter.
-     *
-     * @return ?string
      */
     public function getExtraMetadata(): ?string
     {
@@ -290,8 +260,6 @@ class Resource implements ResourceEntityInterface
      * Set last update date.
      *
      * @param DateTime $date Update date
-     *
-     * @return static
      */
     public function setUpdated(DateTime $date): static
     {
@@ -301,8 +269,6 @@ class Resource implements ResourceEntityInterface
 
     /**
      * Get last update date.
-     *
-     * @return ?DateTime
      */
     public function getUpdated(): ?DateTime
     {

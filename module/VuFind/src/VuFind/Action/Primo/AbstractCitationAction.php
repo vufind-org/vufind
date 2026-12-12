@@ -133,8 +133,6 @@ abstract class AbstractCitationAction extends AbstractSearchAndResultsAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return mixed
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function performCitationSearch(

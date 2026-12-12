@@ -48,8 +48,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Params includes limiter test provider.
-     *
-     * @return \Iterator
      */
     public static function paramsIncludesLimiterProvider(): \Iterator
     {
@@ -88,8 +86,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $filters         A set of filters
      * @param bool  $includesLimiter Whether the filters include at least one that limits the results
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('paramsIncludesLimiterProvider')]
     public function testParamsIncludesLimiter(array $filters, bool $includesLimiter): void

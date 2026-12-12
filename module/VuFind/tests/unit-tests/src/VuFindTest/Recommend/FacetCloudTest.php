@@ -62,8 +62,6 @@ class FacetCloudTest extends \PHPUnit\Framework\TestCase
      * Get a fully configured module.
      *
      * @param ?\VuFind\Search\Solr\Results $results populated results object
-     *
-     * @return FacetCloud
      */
     protected function getFacetCloud(?\VuFind\Search\Solr\Results $results = null): FacetCloud
     {

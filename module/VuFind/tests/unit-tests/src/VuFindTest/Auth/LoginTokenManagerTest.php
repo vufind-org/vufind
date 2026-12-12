@@ -138,8 +138,6 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock Login Token.
-     *
-     * @return MockObject&LoginTokenEntityInterface
      */
     protected function getMockLoginToken(): MockObject&LoginTokenEntityInterface
     {
@@ -166,8 +164,6 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
      * Get cookie manager.
      *
      * @param array $cookies Cookies
-     *
-     * @return CookieManager
      */
     protected function getCookieManager(array $cookies): CookieManager
     {

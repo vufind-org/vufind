@@ -47,8 +47,6 @@ class SolrTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test that the fallback loader works when enabled (default settings).
-     *
-     * @return void
      */
     public function testEnabledLoader(): void
     {
@@ -85,8 +83,6 @@ class SolrTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the fallback loader can be disabled.
-     *
-     * @return void
      */
     public function testDisabledLoader(): void
     {

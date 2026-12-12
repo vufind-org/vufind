@@ -144,8 +144,6 @@ trait MarcAdvancedTrait
      *  - heading: the actual subject heading chunks
      *  - type: heading type
      *  - source: source vocabulary
-     *
-     * @return array
      */
     protected function getAllSubjectHeadingsRecordOrder(bool $extended = false): array
     {
@@ -174,8 +172,6 @@ trait MarcAdvancedTrait
      *  - heading: the actual subject heading chunks
      *  - type: heading type
      *  - source: source vocabulary
-     *
-     * @return array
      */
     protected function getAllSubjectHeadingsNumericalOrder(bool $extended = false): array
     {
@@ -207,8 +203,6 @@ trait MarcAdvancedTrait
      *                          - heading: the actual subject heading chunks - type:
      *                          heading type - source: source vocabulary
      * @param string $fieldType Type of the field
-     *
-     * @return ?array
      */
     protected function processSubjectHeadings(
         array $field,
@@ -1099,8 +1093,6 @@ trait MarcAdvancedTrait
 
     /**
      * Get the full titles of the record in alternative scripts.
-     *
-     * @return array
      */
     public function getTitlesAltScript(): array
     {
@@ -1111,8 +1103,6 @@ trait MarcAdvancedTrait
     /**
      * Get the full titles of the record including section and part information in
      * alternative scripts.
-     *
-     * @return array
      */
     public function getFullTitlesAltScript(): array
     {
@@ -1122,8 +1112,6 @@ trait MarcAdvancedTrait
 
     /**
      * Get the short (pre-subtitle) title of the record in alternative scripts.
-     *
-     * @return array
      */
     public function getShortTitlesAltScript(): array
     {
@@ -1132,8 +1120,6 @@ trait MarcAdvancedTrait
 
     /**
      * Get the subtitle of the record in alternative script.
-     *
-     * @return array
      */
     public function getSubtitlesAltScript(): array
     {
@@ -1142,8 +1128,6 @@ trait MarcAdvancedTrait
 
     /**
      * Get the text of the part/section portion of the title in alternative scripts.
-     *
-     * @return array
      */
     public function getTitleSectionsAltScript(): array
     {
@@ -1168,8 +1152,6 @@ trait MarcAdvancedTrait
      * @param array $indFilter Array with up to 2 keys ('1', and '2') with an array as their value
      * containing what to match on in the marc indicator.
      * ex: ['1' => ['0','1']] would filter ind1 with 0 or 1
-     *
-     * @return bool
      */
     protected function checkIndicatorFilter($marc_data, $indFilter): bool
     {
@@ -1189,8 +1171,6 @@ trait MarcAdvancedTrait
      *
      * @param array $marc_data MARC data for a specific field
      * @param array $indData   Indicator filters as described in getMarcFieldWithInd()
-     *
-     * @return bool
      */
     protected function checkIndicatorFilters($marc_data, $indData): bool
     {

@@ -44,8 +44,6 @@ class FormatsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
@@ -57,8 +55,6 @@ class FormatsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsActive.
-     *
-     * @return \Iterator
      */
     public static function isActiveProvider(): \Iterator
     {
@@ -71,8 +67,6 @@ class FormatsTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool $enable         Enable the formats tab
      * @param bool $expectedResult Expected return value from isActive
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isActiveProvider')]
     public function testisActive(bool $enable, bool $expectedResult): void

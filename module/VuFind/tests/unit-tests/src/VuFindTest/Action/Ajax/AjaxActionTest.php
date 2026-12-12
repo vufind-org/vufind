@@ -63,8 +63,6 @@ class AjaxActionTest extends AbstractActionTestCase
      * @param ?AjaxPluginManager $ajaxManager    AJAX handler plugin manager (defaults to a stub)
      * @param ?ResponseHelper    $responseHelper Response helper returned by the helper plugin manager
      * (defaults to a stub)
-     *
-     * @return AbstractAjaxAction
      */
     protected function buildAction(
         string $class,
@@ -86,8 +84,6 @@ class AjaxActionTest extends AbstractActionTestCase
      *
      * @param ?string          $method            Method the manager should recognize (null = recognizes nothing)
      * @param array|\Throwable $resultOrException Result array the handler returns, or an exception it throws instead
-     *
-     * @return AjaxPluginManager
      */
     protected function getAjaxManager(
         ?string $method = null,
@@ -113,8 +109,6 @@ class AjaxActionTest extends AbstractActionTestCase
      * Build a request carrying the given query parameters.
      *
      * @param array $query Query parameters
-     *
-     * @return ServerRequestInterface
      */
     protected function request(array $query = []): ServerRequestInterface
     {
@@ -123,8 +117,6 @@ class AjaxActionTest extends AbstractActionTestCase
 
     /**
      * Test that JsonAction returns a 400 JSON error when the "method" parameter is missing.
-     *
-     * @return void
      */
     public function testJsonActionMissingMethodReturnsError(): void
     {
@@ -141,8 +133,6 @@ class AjaxActionTest extends AbstractActionTestCase
 
     /**
      * Test that JsonAction dispatches to the named handler and wraps its data in a JSON response.
-     *
-     * @return void
      */
     public function testJsonActionDispatchesToHandler(): void
     {
@@ -162,8 +152,6 @@ class AjaxActionTest extends AbstractActionTestCase
 
     /**
      * Test that an HTTP status returned by the handler is forwarded to the response helper.
-     *
-     * @return void
      */
     public function testHandlerHttpStatusIsForwarded(): void
     {
@@ -183,8 +171,6 @@ class AjaxActionTest extends AbstractActionTestCase
 
     /**
      * Test that an exception thrown by a handler is turned into an exception response.
-     *
-     * @return void
      */
     public function testHandlerExceptionReturnsExceptionResponse(): void
     {
@@ -205,8 +191,6 @@ class AjaxActionTest extends AbstractActionTestCase
 
     /**
      * Data provider for testUnknownMethodReturnsBadRequest().
-     *
-     * @return \Iterator
      */
     public static function unknownMethodProvider(): \Iterator
     {
@@ -225,8 +209,6 @@ class AjaxActionTest extends AbstractActionTestCase
      * @param class-string $class        Action class to build
      * @param string       $type         Expected response content type
      * @param array|string $expectedData Expected response data
-     *
-     * @return void
      */
     #[DataProvider('unknownMethodProvider')]
     public function testUnknownMethodReturnsBadRequest(string $class, string $type, array|string $expectedData): void
@@ -243,8 +225,6 @@ class AjaxActionTest extends AbstractActionTestCase
 
     /**
      * Data provider for testActionDispatchesUsingContentType().
-     *
-     * @return \Iterator
      */
     public static function dispatchContentTypeProvider(): \Iterator
     {
@@ -261,8 +241,6 @@ class AjaxActionTest extends AbstractActionTestCase
      * @param string       $method AJAX method the action dispatches
      * @param array        $result Result returned by the handler
      * @param string       $type   Expected response content type
-     *
-     * @return void
      */
     #[DataProvider('dispatchContentTypeProvider')]
     public function testActionDispatchesUsingContentType(

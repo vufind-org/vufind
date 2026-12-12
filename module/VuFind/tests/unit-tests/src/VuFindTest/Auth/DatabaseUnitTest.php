@@ -50,8 +50,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test validation of empty create request.
-     *
-     * @return void
      */
     public function testEmptyCreateRequest(): void
     {
@@ -64,8 +62,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test validation of create request w/blank password.
-     *
-     * @return void
      */
     public function testEmptyPasswordCreateRequest(): void
     {
@@ -80,8 +76,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test validation of create request w/mismatched passwords.
-     *
-     * @return void
      */
     public function testMismatchedPasswordCreateRequest(): void
     {
@@ -96,8 +90,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testCreateWithPasswordPolicy.
-     *
-     * @return \Iterator
      */
     public static function getTestCreateWithPasswordPolicyData(): \Iterator
     {
@@ -212,8 +204,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
      * @param string $password               Password for test
      * @param string $expectedExceptionClass Expected exception class
      * @param string $expectedExceptionMsg   Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestCreateWithPasswordPolicyData')]
     public function testCreateWithPasswordPolicy(
@@ -234,8 +224,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test validation of create request with a password policy.
-     *
-     * @return void
      */
     public function testCreateWithBadPasswordPolicyPattern(): void
     {
@@ -250,8 +238,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testCreateWithUsernamePolicy.
-     *
-     * @return \Iterator
      */
     public static function getTestCreateWithUsernamePolicyData(): \Iterator
     {
@@ -389,8 +375,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
      * @param string $username               Username for test
      * @param string $expectedExceptionClass Expected exception class
      * @param string $expectedExceptionMsg   Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestCreateWithUsernamePolicyData')]
     public function testCreateWithUsernamePolicy(
@@ -410,8 +394,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test missing table manager.
-     *
-     * @return void
      */
     public function testCreateWithMissingTableManager(): void
     {
@@ -424,8 +406,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test creation w/duplicate email.
-     *
-     * @return void
      */
     public function testCreateDuplicateEmail(): void
     {
@@ -446,8 +426,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test creation w/duplicate username.
-     *
-     * @return void
      */
     public function testCreateDuplicateUsername(): void
     {
@@ -467,8 +445,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful creation.
-     *
-     * @return void
      */
     public function testSuccessfulCreation(): void
     {
@@ -488,8 +464,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get fake create account parameters.
-     *
-     * @return array
      */
     protected function getCreateParams(): array
     {
@@ -507,8 +481,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
      * Get a fake HTTP request.
      *
      * @param array $post POST parameters
-     *
-     * @return MockObject&Request
      */
     protected function getRequest($post = []): MockObject&Request
     {
@@ -523,8 +495,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
      * Get a handler w/ fake table manager.
      *
      * @param UserServiceInterface $service Mock user database service
-     *
-     * @return Database
      */
     protected function getDatabase(UserServiceInterface $service): Database
     {
@@ -543,8 +513,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
      * Get a Database authenticator instance.
      *
      * @param array $config Configuration
-     *
-     * @return Database
      */
     protected function getDatabaseAuth(array $config = []): Database
     {

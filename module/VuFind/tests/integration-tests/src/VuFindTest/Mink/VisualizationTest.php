@@ -57,8 +57,6 @@ class VisualizationTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Run the basic visualization test procedure; this allows us to do the same
      * checks in multiple configuration contexts.
-     *
-     * @return void
      */
     protected function doVisualizationCheck(): void
     {
@@ -77,8 +75,6 @@ class VisualizationTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that visualization results display correctly.
-     *
-     * @return void
      */
     public function testVisualization(): void
     {
@@ -89,8 +85,6 @@ class VisualizationTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test that visualization results display correctly even when no other
      * recommendation modules are active.
-     *
-     * @return void
      */
     public function testVisualizationWithoutSideFacets(): void
     {

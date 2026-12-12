@@ -84,8 +84,6 @@ class ParamBag implements \Countable
 
     /**
      * Count parameters in internal array. Needed for Countable interface.
-     *
-     * @return int
      */
     public function count(): int
     {

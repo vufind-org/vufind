@@ -81,8 +81,6 @@ class IndexAction extends AbstractApiAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -105,8 +103,6 @@ class IndexAction extends AbstractApiAction
 
     /**
      * Get API specification fragment for services provided by the action.
-     *
-     * @return array
      */
     public function getApiSpecFragment(): array
     {
@@ -120,8 +116,6 @@ class IndexAction extends AbstractApiAction
 
     /**
      * Initialize the action.
-     *
-     * @return void
      */
     protected function init(): void
     {
@@ -130,8 +124,6 @@ class IndexAction extends AbstractApiAction
 
     /**
      * Merge specification fragments from all APIs to an array.
-     *
-     * @return array
      */
     protected function getApiSpecs(): array
     {

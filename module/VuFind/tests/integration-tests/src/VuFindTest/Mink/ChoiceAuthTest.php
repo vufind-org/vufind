@@ -48,8 +48,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -58,8 +56,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing ChoiceAuth.
-     *
-     * @return array
      */
     protected function getConfigIniOverrides(): array
     {
@@ -78,8 +74,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing ChoiceAuth with SSO.
-     *
-     * @return array
      */
     protected function getConfigIniSSOOverrides(): array
     {
@@ -92,8 +86,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing ChoiceAuth with Email authentication.
-     *
-     * @return array
      */
     protected function getConfigIniEmailOverrides(): array
     {
@@ -112,8 +104,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get Demo.ini override settings for testing ILS functions.
-     *
-     * @return array
      */
     protected function getDemoIniOverrides(): array
     {
@@ -124,8 +114,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get SimulatedSSO.ini override settings for testing ChoiceAuth with SSO.
-     *
-     * @return array
      */
     protected function getSimulatedSSOIniOverrides(): array
     {
@@ -138,8 +126,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test creating a DB user....
-     *
-     * @return void
      */
     public function testCreateDatabaseUser(): void
     {
@@ -177,8 +163,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test user profile action.
-     *
-     * @return void
      */
     public function testProfile(): void
     {
@@ -209,8 +193,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test login on record page with ILS and SSO authentication.
-     *
-     * @return void
      */
     public function testRecordPageWithILSAndSSO(): void
     {
@@ -261,8 +243,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test login with Email authentication.
-     *
-     * @return void
      */
     public function testEmailAuthentication(): void
     {
@@ -311,8 +291,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

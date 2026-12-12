@@ -111,8 +111,6 @@ class UserList implements UserListEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -123,8 +121,6 @@ class UserList implements UserListEntityInterface
      * Set title.
      *
      * @param string $title Title
-     *
-     * @return static
      */
     public function setTitle(string $title): static
     {
@@ -134,8 +130,6 @@ class UserList implements UserListEntityInterface
 
     /**
      * Get title.
-     *
-     * @return string
      */
     public function getTitle(): string
     {
@@ -146,8 +140,6 @@ class UserList implements UserListEntityInterface
      * Set description.
      *
      * @param ?string $description Description
-     *
-     * @return static
      */
     public function setDescription(?string $description): static
     {
@@ -157,8 +149,6 @@ class UserList implements UserListEntityInterface
 
     /**
      * Get description.
-     *
-     * @return ?string
      */
     public function getDescription(): ?string
     {
@@ -167,8 +157,6 @@ class UserList implements UserListEntityInterface
 
     /**
      * Get list type.
-     *
-     * @return string
      */
     public function getType(): string
     {
@@ -179,8 +167,6 @@ class UserList implements UserListEntityInterface
      * Set list type.
      *
      * @param string $type Type of the user list
-     *
-     * @return static
      */
     public function setType(string $type): static
     {
@@ -192,8 +178,6 @@ class UserList implements UserListEntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {
@@ -203,8 +187,6 @@ class UserList implements UserListEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -216,8 +198,6 @@ class UserList implements UserListEntityInterface
      * Set whether the list is public.
      *
      * @param bool $public Is the list public?
-     *
-     * @return static
      */
     public function setPublic(bool $public): static
     {
@@ -227,8 +207,6 @@ class UserList implements UserListEntityInterface
 
     /**
      * Is this a public list?
-     *
-     * @return bool
      */
     public function isPublic(): bool
     {
@@ -239,8 +217,6 @@ class UserList implements UserListEntityInterface
      * Set user.
      *
      * @param UserEntityInterface $user User object
-     *
-     * @return static
      */
     public function setUser(UserEntityInterface $user): static
     {
@@ -250,8 +226,6 @@ class UserList implements UserListEntityInterface
 
     /**
      * Get user.
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface
     {

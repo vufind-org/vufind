@@ -76,8 +76,6 @@ class Virtua extends AbstractBase implements \VuFindHttp\HttpServiceAwareInterfa
 
     /**
      * Get the Oracle database connection (and initialize if not already established).
-     *
-     * @return Oracle
      */
     protected function getDb(): Oracle
     {

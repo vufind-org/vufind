@@ -67,8 +67,6 @@ class LookupIssnsCommand extends \VuFindSearch\Command\CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {

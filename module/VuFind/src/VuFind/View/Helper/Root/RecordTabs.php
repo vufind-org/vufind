@@ -69,8 +69,6 @@ class RecordTabs
      *
      * @param \VuFind\RecordDriver\AbstractBase $driver Record driver
      * @param array                             $tabs   Tabs
-     *
-     * @return array
      */
     public function getTabs(
         \VuFind\RecordDriver\AbstractBase $driver,
@@ -109,8 +107,6 @@ class RecordTabs
 
     /**
      * Get extra JS scripts required by the record tabs.
-     *
-     * @return array
      */
     public function getExtraScripts(): array
     {

@@ -102,8 +102,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
 
     /**
      * Get relevance value of best scoring title.
-     *
-     * @return float
      */
     public function getMaxScore(): float
     {
@@ -112,8 +110,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
 
     /**
      * Get relevance score of this title.
-     *
-     * @return float
      */
     public function getTotalScore(): float
     {
@@ -122,8 +118,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
 
     /**
      * Get relevance score of this title without modifier (boost/coord).
-     *
-     * @return float
      */
     public function getBaseScore(): float
     {
@@ -132,8 +126,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
 
     /**
      * Get value of the boost used in Solr query.
-     *
-     * @return ?array
      */
     public function getBoost(): ?array
     {
@@ -142,8 +134,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
 
     /**
      * Get value of coord.
-     *
-     * @return ?array
      */
     public function getCoord(): ?array
     {
@@ -152,8 +142,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
 
     /**
      * Get the explanation, parsed from Solr response.
-     *
-     * @return array
      */
     public function getExplanation(): array
     {
@@ -162,8 +150,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
 
     /**
      * Get rest. It has restValue and the percentage from total value.
-     *
-     * @return ?array
      */
     public function getRest(): ?array
     {
@@ -172,8 +158,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
 
     /**
      * Get the explanation for the rest.
-     *
-     * @return array
      */
     public function getExplanationForRest(): array
     {
@@ -182,8 +166,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
 
     /**
      * Get the raw explanation.
-     *
-     * @return ?string
      */
     public function getRawExplanation(): ?string
     {
@@ -192,8 +174,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
 
     /**
      * Get the maximal number of fields to be included.
-     *
-     * @return int
      */
     public function getMaxFields(): int
     {
@@ -202,8 +182,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
 
     /**
      * Get the minimal percentage for fields to be included.
-     *
-     * @return float
      */
     public function getMinPercentage(): float
     {
@@ -212,8 +190,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
 
     /**
      * Get number of decimal places for to be shown in the explanation.
-     *
-     * @return int
      */
     public function getDecimalPlaces(): int
     {
@@ -226,7 +202,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
      * @param string $recordId Record Id
      *
      * @throws \VuFindSearch\Backend\Exception\BackendException
-     * @return void
      */
     public function performRequest(string $recordId): void
     {
@@ -268,7 +243,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
      * @param string $recordId recordId of title for Solr explainOther
      *
      * @throws \VuFindSearch\Backend\Exception\BackendException
-     * @return void
      */
     protected function build(array $response, string $recordId): void
     {
@@ -457,8 +431,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
      * Returns indent of a line.
      *
      * @param string $line Line
-     *
-     * @return int
      */
     protected function getLevel(string $line): int
     {
@@ -470,8 +442,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
      *
      * @param array $lines Lines
      * @param int   $level Level
-     *
-     * @return array
      */
     protected function getChildLines(array $lines, int $level): array
     {
@@ -489,8 +459,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
      * Extracts value and description of a line.
      *
      * @param string $line Line
-     *
-     * @return array
      */
     protected function parseLine(string $line): array
     {
@@ -508,8 +476,6 @@ class Explanation extends \VuFind\Search\Base\Explanation
      * @param string $description   Description
      * @param float  $percentage    Percentage
      * @param ?float $fieldModifier Field Modifier
-     *
-     * @return array
      */
     protected function parseExplainElement(
         float $value,

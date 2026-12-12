@@ -60,8 +60,6 @@ class RedirectHelper implements HelperInterface
      *
      * @param ResponseInterface $response Response
      * @param string            $url      URL
-     *
-     * @return ResponseInterface
      */
     public function redirectToUrl(
         ResponseInterface $response,
@@ -78,8 +76,6 @@ class RedirectHelper implements HelperInterface
      * @param string            $name        Name of the route
      * @param array             $routeParams Path parameters
      * @param array             $queryParams Query parameters
-     *
-     * @return ResponseInterface
      */
     public function redirectToRoute(
         ResponseInterface $response,
@@ -95,8 +91,6 @@ class RedirectHelper implements HelperInterface
      * Return a response that redirects to Account/Home with any further redirects disabled.
      *
      * @param ResponseInterface $response Response
-     *
-     * @return ResponseInterface
      */
     public function getNonRedirectingAccountHomeRedirect(ResponseInterface $response): ResponseInterface
     {

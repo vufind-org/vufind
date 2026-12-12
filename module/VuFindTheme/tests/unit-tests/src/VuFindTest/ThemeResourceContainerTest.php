@@ -44,8 +44,6 @@ class ThemeResourceContainerTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test CSS add/remove using strings.
-     *
-     * @return void
      */
     public function testCssStringSupport(): void
     {
@@ -66,8 +64,6 @@ class ThemeResourceContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test CSS add/remove with a mix of strings/arrays (and using advanced features).
-     *
-     * @return void
      */
     public function testCssMixedSupport(): void
     {
@@ -100,8 +96,6 @@ class ThemeResourceContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test disabling CSS.
-     *
-     * @return void
      */
     public function testCssDisabling(): void
     {
@@ -119,8 +113,6 @@ class ThemeResourceContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test Exception for priority + load_after in same CSS entry.
-     *
-     * @return void
      */
     public function testCsssException(): void
     {
@@ -137,8 +129,6 @@ class ThemeResourceContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test Javascript add/remove.
-     *
-     * @return void
      */
     public function testJs(): void
     {
@@ -201,8 +191,6 @@ class ThemeResourceContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test disabling JS.
-     *
-     * @return void
      */
     public function testJsDisabling(): void
     {
@@ -220,8 +208,6 @@ class ThemeResourceContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test Exception for priority + load_after in same js entry.
-     *
-     * @return void
      */
     public function testJsException(): void
     {
@@ -238,8 +224,6 @@ class ThemeResourceContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test Encoding set/get.
-     *
-     * @return void
      */
     public function testEncoding(): void
     {
@@ -250,8 +234,6 @@ class ThemeResourceContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test Favicon set/get.
-     *
-     * @return void
      */
     public function testFavicon(): void
     {
@@ -262,8 +244,6 @@ class ThemeResourceContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test Generator set/get.
-     *
-     * @return void
      */
     public function testGenerator(): void
     {
@@ -274,8 +254,6 @@ class ThemeResourceContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test configuration parsing.
-     *
-     * @return void
      */
     public function testConfigParsing(): void
     {

@@ -44,8 +44,6 @@ class ScopusTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test name splitting (default behavior).
-     *
-     * @return void
      */
     public function testNameSplittingDefaultBehavior(): void
     {
@@ -64,8 +62,6 @@ class ScopusTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test name splitting with hyphenated initials in the list.
-     *
-     * @return void
      */
     public function testNameSplittingWithHyphenatedInitials(): void
     {
@@ -81,8 +77,6 @@ class ScopusTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test name splitting with a one-part name in the list.
-     *
-     * @return void
      */
     public function testNameSplittingWithMissingInitials(): void
     {
@@ -101,8 +95,6 @@ class ScopusTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test name splitting (with "first only" flag).
-     *
-     * @return void
      */
     public function testNameSplittingWithFirstOnlyFlag(): void
     {

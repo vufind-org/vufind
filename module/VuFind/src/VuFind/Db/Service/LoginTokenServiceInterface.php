@@ -46,8 +46,6 @@ interface LoginTokenServiceInterface extends DbServiceInterface
 {
     /**
      * Create a new login token entity.
-     *
-     * @return LoginTokenEntityInterface
      */
     public function createEntity(): LoginTokenEntityInterface;
 
@@ -61,8 +59,6 @@ interface LoginTokenServiceInterface extends DbServiceInterface
      * @param string              $platform  User platform
      * @param int                 $expires   Token expiration timestamp
      * @param string              $sessionId Session associated with the token
-     *
-     * @return LoginTokenEntityInterface
      */
     public function createAndPersistToken(
         UserEntityInterface $user,
@@ -79,7 +75,6 @@ interface LoginTokenServiceInterface extends DbServiceInterface
      *
      * @param array $token array containing user id, token and series
      *
-     * @return ?LoginTokenEntityInterface
      * @throws LoginTokenException
      */
     public function matchToken(array $token): ?LoginTokenEntityInterface;
@@ -89,8 +84,6 @@ interface LoginTokenServiceInterface extends DbServiceInterface
      *
      * @param string $series         series
      * @param ?int   $currentTokenId Current token ID to keep
-     *
-     * @return void
      */
     public function deleteBySeries(string $series, ?int $currentTokenId = null): void;
 
@@ -98,8 +91,6 @@ interface LoginTokenServiceInterface extends DbServiceInterface
      * Delete all tokens for a user.
      *
      * @param UserEntityInterface|int $userOrId User entity object or identifier
-     *
-     * @return void
      */
     public function deleteByUser(UserEntityInterface|int $userOrId): void;
 

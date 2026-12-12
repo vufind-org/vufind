@@ -112,8 +112,6 @@ abstract class AbstractBase implements
 
     /**
      * Can this tab be embedded in search results (via tab/accordion)?
-     *
-     * @return bool
      */
     public function supportsSearchResultEmbedding(): bool
     {

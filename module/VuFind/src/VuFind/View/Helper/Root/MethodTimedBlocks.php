@@ -65,8 +65,6 @@ class MethodTimedBlocks
      * @param string $methodName        Method to check
      * @param string $methodDisplayName Method display name translation key (Defaults to "This feature")
      * @param array  $params            Optional parameters passed to getConfig driver function
-     *
-     * @return string
      */
     public function __invoke(
         string $methodName,

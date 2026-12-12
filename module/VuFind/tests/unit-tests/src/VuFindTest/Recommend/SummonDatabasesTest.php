@@ -44,8 +44,6 @@ class SummonDatabasesTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting database results.
-     *
-     * @return void
      */
     public function testGetResults(): void
     {

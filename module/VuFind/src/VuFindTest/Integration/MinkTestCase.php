@@ -205,8 +205,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get name of the current test.
-     *
-     * @return string
      */
     protected function getTestName(): string
     {
@@ -224,8 +222,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * opposed to modifying); if a config file from $configs is included in this
      * array, the $configs setting will be used as the entire configuration, and
      * the defaults from the config/vufind directory will be ignored.
-     *
-     * @return void
      */
     protected function changeConfigs(array $configs, array $replace = []): void
     {
@@ -248,8 +244,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * opposed to modifying); if a config file from $configs is included in this
      * array, the $configs setting will be used as the entire configuration, and
      * the defaults from the config/vufind directory will be ignored.
-     *
-     * @return void
      */
     protected function changeYamlConfigs(array $configs, array $replace = []): void
     {
@@ -265,8 +259,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param array  $settings   Settings to change.
      * @param bool   $replace    Should we replace the existing config entirely
      * (as opposed to extending it with new settings)?
-     *
-     * @return void
      */
     protected function changeConfigFile(string $configName, array $settings, bool $replace = false): void
     {
@@ -301,8 +293,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param array  $settings Settings to change.
      * @param bool   $replace  Should we replace the existing config entirely
      * (as opposed to extending it with new settings)?
-     *
-     * @return void
      */
     protected function writeConfigFile(string $path, array $settings, bool $replace = false): void
     {
@@ -327,8 +317,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param array  $settings   Settings to change.
      * @param bool   $replace    Should we replace the existing config entirely
      * (as opposed to extending it with new settings)?
-     *
-     * @return void
      */
     protected function changeYamlConfigFile(string $configName, array $settings, bool $replace = false): void
     {
@@ -358,8 +346,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * Note: This is just a simple ini file reader and does not handle inheritance
      *
      * @param string $configName Configuration name (without file suffix)
-     *
-     * @return array
      */
     protected function getConfig(string $configName = 'config'): array
     {
@@ -376,8 +362,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get current theme name.
-     *
-     * @return string
      */
     protected function getCurrentTheme(): string
     {
@@ -387,8 +371,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get the default timeout in milliseconds.
-     *
-     * @return int
      */
     protected function getDefaultTimeout(): int
     {
@@ -399,8 +381,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get the default retry delay in milliseconds.
-     *
-     * @return int
      */
     protected function getDefaultRetryDelay(): int
     {
@@ -411,8 +391,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get the default retry count.
-     *
-     * @return int
      */
     protected function getDefaultRetryCount(): int
     {
@@ -425,8 +403,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * Test an element for visibility.
      *
      * @param NodeElement $element Element to test
-     *
-     * @return bool
      */
     protected function checkVisibility(NodeElement $element): bool
     {
@@ -435,8 +411,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get the Mink driver, initializing it if necessary.
-     *
-     * @return CoreDriver
      */
     protected function getMinkDriver(): CoreDriver
     {
@@ -450,8 +424,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a Mink session.
-     *
-     * @return Session
      */
     protected function getMinkSession(): Session
     {
@@ -476,8 +448,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param bool $clearLocalStorage   Should we clear out local storage as part of reset?
      * @param bool $clearSessionStorage Should we clear out session storage as part of reset?
-     *
-     * @return void
      */
     protected function resetMinkSession(bool $clearLocalStorage = true, bool $clearSessionStorage = true): void
     {
@@ -511,8 +481,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * Shut down the Mink session.
      *
      * @param bool $clearLocalStorage Should we clear out local storage as part of shutdown?
-     *
-     * @return void
      */
     protected function stopMinkSession(bool $clearLocalStorage = true): void
     {
@@ -531,8 +499,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param string $path     Relative or absolute path to add to base URL/hostname.
      * @param bool   $relative Is $path relative to the base URL (true), or an absolute path on the hostname (false)?
-     *
-     * @return string
      */
     protected function getVuFindUrl(string $path = '', bool $relative = true): string
     {
@@ -552,8 +518,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * Load the Search/Home page as a foundation for searching.
      *
      * @param ?Session $session Mink session (will be automatically established if not provided).
-     *
-     * @return Element
      */
     protected function getSearchHomePage(?Session $session = null): Element
     {
@@ -566,8 +530,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * Get query string for the current page.
      *
      * @param bool $excludeSid Whether to remove any sid from the query string
-     *
-     * @return string
      */
     protected function getCurrentQueryString(bool $excludeSid = false): string
     {
@@ -584,8 +546,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get current URL without any sid parameter in the query string.
-     *
-     * @return string
      */
     protected function getCurrentUrlWithoutSid(): string
     {
@@ -599,8 +559,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
     /**
      * Restore configurations to the state they were in prior to a call to
      * changeConfig().
-     *
-     * @return void
      */
     protected function restoreConfigs(): void
     {
@@ -633,8 +591,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param string  $selector CSS selector
      * @param ?int    $timeout  Wait timeout (in ms)
      * @param int     $index    Index of the element (0-based)
-     *
-     * @return NodeElement
      */
     protected function findCss(
         Element $page,
@@ -666,8 +622,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param string  $targetSelector       Element to select from open lightbox
      * @param ?int    $maxRetries           Maximum number of retries to open lightbox (in case initial click fails),
      * or null for default
-     *
-     * @return NodeElement
      */
     protected function openLightboxAndFindCss(
         Element $page,
@@ -695,8 +649,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param string $statement JavaScript statement to evaluate
      * @param ?int   $timeout   Wait timeout (in ms)
-     *
-     * @return void
      */
     protected function waitStatement(string $statement, ?int $timeout = null): void
     {
@@ -718,8 +670,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param string  $selector CSS selector
      * @param ?int    $timeout  Wait timeout (in ms)
      * @param int     $index    Index of the element (0-based)
-     *
-     * @return void
      */
     protected function unFindCss(
         Element $page,
@@ -764,7 +714,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param ?int    $timeout  Wait timeout (in ms)
      * @param int     $index    Index of the element (0-based)
      *
-     * @return NodeElement
      * @throws \Exception
      */
     protected function clickCss(
@@ -802,8 +751,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param ?int    $maxRetries  Maximum number of retries for the set loop, or null for default
      * @param bool    $verifyValue Whether to verify that the value was written
      * @param bool    $reFocus     Whether to focus the element when done setting the value
-     *
-     * @return void
      */
     protected function findCssAndSetValue(
         Element $page,
@@ -859,8 +806,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param ?int    $timeout    Wait timeout for CSS selection (in ms)
      * @param int     $index      Index of the element (0-based)
      * @param ?int    $maxRetries Maximum number of retries, or null for default
-     *
-     * @return string
      */
     protected function findCssAndGetText(
         Element $page,
@@ -880,8 +825,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param ?int    $timeout    Wait timeout for CSS selection (in ms)
      * @param int     $index      Index of the element (0-based)
      * @param ?int    $maxRetries Maximum number of retries, or null for default
-     *
-     * @return string
      */
     protected function findCssAndGetValue(
         Element $page,
@@ -901,8 +844,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param ?int    $timeout    Wait timeout for CSS selection (in ms)
      * @param int     $index      Index of the element (0-based)
      * @param ?int    $maxRetries Maximum number of retries, or null for default
-     *
-     * @return string
      */
     protected function findCssAndGetHtml(
         Element $page,
@@ -959,8 +900,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param TraversableElement $page Page element
      * @param string             $text Link text to match
-     *
-     * @return NodeElement
      */
     protected function findAndAssertLink(TraversableElement $page, string $text): NodeElement
     {
@@ -975,8 +914,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param Element $page     Page element
      * @param string  $selector CSS selector
      * @param string  $text     Expected text
-     *
-     * @return bool
      */
     protected function hasElementsMatchingText(Element $page, string $selector, string $text): bool
     {
@@ -993,8 +930,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param Element $page     Page element (not currently used)
      * @param string  $selector CSS selector
-     *
-     * @return void
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkFieldIsValid(Element $page, string $selector): void
@@ -1011,8 +946,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param Element $page     Page element (not currently used)
      * @param string  $selector CSS selector
-     *
-     * @return void
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkFieldIsInvalid(Element $page, string $selector): void
@@ -1032,8 +965,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param callable $compareFunc Callback used to compare the results
      * @param callable $assertion   Assertion to make
      * @param ?int     $timeout     Wait timeout (in ms)
-     *
-     * @return void
      */
     protected function assertWithTimeout(
         $expected,
@@ -1072,8 +1003,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param mixed    $expected Expected value
      * @param callable $callback Callback
      * @param ?int     $timeout  Wait timeout (in ms)
-     *
-     * @return void
      */
     protected function assertEqualsWithTimeout(
         $expected,
@@ -1097,8 +1026,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param mixed    $expected Expected value
      * @param callable $callback Callback
      * @param ?int     $timeout  Wait timeout (in ms)
-     *
-     * @return void
      */
     protected function assertSameWithTimeout(
         $expected,
@@ -1122,8 +1049,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param string   $expected Expected value
      * @param callable $callback Callback
      * @param ?int     $timeout  Wait timeout (in ms)
-     *
-     * @return void
      */
     protected function assertStringContainsStringWithTimeout(
         string $expected,
@@ -1147,8 +1072,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param int      $expected Expected count
      * @param callable $callback Callback
      * @param ?int     $timeout  Wait timeout (in ms)
-     *
-     * @return void
      */
     protected function assertCountWithTimeout(
         int $expected,
@@ -1172,8 +1095,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param string  $query   Search term(s)
      * @param ?string $handler Search type (optional)
      * @param string  $path    Path to use as search starting point (optional)
-     *
-     * @return DocumentElement
      */
     protected function performSearch(string $query, ?string $handler = null, string $path = '/Search'): DocumentElement
     {
@@ -1190,8 +1111,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param Element $page    Current page object
      * @param string  $query   Search term(s)
      * @param string  $handler Search type (optional)
-     *
-     * @return void
      *
      * @throws \Exception
      */
@@ -1213,8 +1132,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param Element $page    Page element
      * @param ?int    $timeout Wait timeout (in ms)
-     *
-     * @return void
      */
     protected function waitForPageLoad(
         Element $page,
@@ -1280,8 +1197,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param Element $page        Page element
      * @param bool    $closeButton Whether there should be a close button in the
      * modal body
-     *
-     * @return void
      */
     protected function closeLightbox(Element $page, bool $closeButton = false): void
     {
@@ -1303,8 +1218,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Wait for Lightbox to become hidden if it isn't already.
-     *
-     * @return void
      */
     protected function waitForLightboxHidden(): void
     {
@@ -1319,8 +1232,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param Element $page  Page element
      * @param string  $title Expected title
-     *
-     * @return void
      */
     protected function assertLightboxTitle(Element $page, string $title): void
     {
@@ -1335,8 +1246,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param Element $page    Page element
      * @param string  $message Expected message
-     *
-     * @return void
      */
     protected function assertLightboxWarning(Element $page, string $message): void
     {
@@ -1352,8 +1261,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param string $consoleMsg Message to output to console
      * @param string $logMsg     Message to output to PHP error log
-     *
-     * @return void
      */
     protected function logWarning(string $consoleMsg, string $logMsg = ''): void
     {
@@ -1371,7 +1278,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param string $attribute Attribute class name to look up
      * @param mixed  $default   Default value to use if no match found
      *
-     * @return mixed
      * @throws ReflectionException
      */
     protected function getFirstMethodAttributeValue(
@@ -1390,8 +1296,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param ?Element $page Page to check (optional; uses the page from session by
      * default)
-     *
-     * @return void
      *
      * @throws \RuntimeException
      */
@@ -1477,8 +1381,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * Convert a NU HTML Validator message to a string.
      *
      * @param array $message Validation message
-     *
-     * @return string
      */
     protected function htmlValidationMsgToStr(array $message): string
     {
@@ -1501,8 +1403,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      * @param string $level    Message level (info or error)
      * @param string $logFile  Log file name
      * @param bool   $quiet    Whether the console output should be quiet
-     *
-     * @return void
      */
     protected function outputHtmlValidationMessages(
         array $messages,
@@ -1532,8 +1432,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Clear the browser's local storage.
-     *
-     * @return void
      */
     protected function clearBrowserLocalStorage(): void
     {
@@ -1542,8 +1440,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Clear the browser's session storage.
-     *
-     * @return void
      */
     protected function clearBrowserSessionStorage(): void
     {
@@ -1558,8 +1454,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get config settings for activating the admin module.
-     *
-     * @return array
      */
     protected function getAdminPermissionConfig(): array
     {
@@ -1575,8 +1469,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -1608,8 +1500,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -1665,8 +1555,6 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard tear-down.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

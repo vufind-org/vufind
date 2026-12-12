@@ -46,8 +46,6 @@ class FixCacheActionTest extends AbstractInstallActionTestCase
 {
     /**
      * Test that the action renders the cache directory and running user for troubleshooting.
-     *
-     * @return void
      */
     public function testRendersCacheTroubleshootingDetails(): void
     {
@@ -67,8 +65,6 @@ class FixCacheActionTest extends AbstractInstallActionTestCase
 
     /**
      * Test that the action renders the "disabled" template when auto-configuration is turned off.
-     *
-     * @return void
      */
     public function testRendersDisabledTemplateWhenAutoConfigureOff(): void
     {

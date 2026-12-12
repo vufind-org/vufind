@@ -44,8 +44,6 @@ class HoldingsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for testBarcodeVisibilityBehavior().
-     *
-     * @return \Iterator
      */
     public static function barcodeVisibilityBehaviorProvider(): \Iterator
     {
@@ -61,8 +59,6 @@ class HoldingsTest extends \PHPUnit\Framework\TestCase
      * @param bool  $expectedBarcodeResult   Expected result for items with barcodes
      * @param bool  $expectedNoBarcodeResult Expected result for items without
      * barcodes
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('barcodeVisibilityBehaviorProvider')]
     public function testBarcodeVisibilityBehavior(

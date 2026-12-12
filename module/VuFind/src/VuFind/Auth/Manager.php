@@ -144,8 +144,6 @@ class Manager implements LoggerAwareInterface
      * Set ILS Authenticator.
      *
      * @param ILSAuthenticator $ilsAuthenticator ILS authenticator
-     *
-     * @return void
      */
     public function setILSAuthenticator(ILSAuthenticator $ilsAuthenticator): void
     {
@@ -156,8 +154,6 @@ class Manager implements LoggerAwareInterface
      * Get the authentication handler.
      *
      * @param ?string $name Auth module to load (null for currently active one)
-     *
-     * @return AuthInterface
      */
     protected function getAuth(?string $name = null): AuthInterface
     {
@@ -180,8 +176,6 @@ class Manager implements LoggerAwareInterface
      * Helper.
      *
      * @param string $method auth method to instantiate
-     *
-     * @return AuthInterface
      */
     protected function makeAuth(string $method): AuthInterface
     {
@@ -200,8 +194,6 @@ class Manager implements LoggerAwareInterface
      *
      * @param ?string $authMethod optional; check this auth method rather than
      *  the one in config file
-     *
-     * @return bool
      */
     public function supportsCreation(?string $authMethod = null): bool
     {
@@ -213,8 +205,6 @@ class Manager implements LoggerAwareInterface
      *
      * @param ?string $authMethod optional; check this auth method rather than the one in config file
      * @param ?string $target     Login target (only for MultiILS)
-     *
-     * @return bool
      */
     public function supportsRecovery(?string $authMethod = null, ?string $target = null): bool
     {
@@ -249,8 +239,6 @@ class Manager implements LoggerAwareInterface
      *
      * @param ?string $authMethod optional; check this auth method rather than
      * the one in config file
-     *
-     * @return bool
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function supportsEmailChange(?string $authMethod = null): bool
@@ -263,8 +251,6 @@ class Manager implements LoggerAwareInterface
      *
      * @param ?string $authMethod optional; check this auth method rather than
      * the one in config file
-     *
-     * @return bool
      */
     public function supportsPasswordChange(?string $authMethod = null): bool
     {
@@ -277,8 +263,6 @@ class Manager implements LoggerAwareInterface
      *
      * @param ?string $authMethod optional; check this auth method rather than
      * the one in config file
-     *
-     * @return bool
      */
     public function supportsConnectingLibraryCard(?string $authMethod = null): bool
     {
@@ -290,8 +274,6 @@ class Manager implements LoggerAwareInterface
      * Is persistent login supported by the authentication method?
      *
      * @param ?string $authMethod Authentication method (overrides currently selected method)
-     *
-     * @return bool
      */
     public function supportsPersistentLogin(?string $authMethod = null): bool
     {
@@ -306,8 +288,6 @@ class Manager implements LoggerAwareInterface
 
     /**
      * Get persistent login lifetime in days.
-     *
-     * @return int
      */
     public function getPersistentLoginLifetime(): int
     {
@@ -319,8 +299,6 @@ class Manager implements LoggerAwareInterface
      *
      * @param ?string $authMethod optional; check this auth method rather than
      * the one in config file
-     *
-     * @return array
      */
     public function getUsernamePolicy(?string $authMethod = null): array
     {
@@ -334,8 +312,6 @@ class Manager implements LoggerAwareInterface
      *
      * @param ?string $authMethod optional; check this auth method rather than the one in config file
      * @param ?string $target     Authentication target for methods that support target selection
-     *
-     * @return array
      */
     public function getPasswordPolicy(?string $authMethod = null, ?string $target = null): array
     {
@@ -346,8 +322,6 @@ class Manager implements LoggerAwareInterface
 
     /**
      * Check if session initiator is used.
-     *
-     * @return bool
      */
     public function hasSessionInitiator(): bool
     {
@@ -360,8 +334,6 @@ class Manager implements LoggerAwareInterface
      *
      * @param ?string $target Full URL where external authentication method should
      * send user after login (some drivers may override this).
-     *
-     * @return ?string
      */
     public function getSessionInitiator(?string $target = null): ?string
     {
@@ -386,8 +358,6 @@ class Manager implements LoggerAwareInterface
 
     /**
      * Get default session initiator target.
-     *
-     * @return string
      */
     protected function getDefaultSessionInitiatorTarget(): string
     {
@@ -402,8 +372,6 @@ class Manager implements LoggerAwareInterface
      * This method returns that name so that an appropriate template can be
      * selected. It supports authentication methods that proxy other authentication
      * methods (see ChoiceAuth for an example).
-     *
-     * @return string
      */
     public function getAuthClassForTemplateRendering(): string
     {
@@ -421,8 +389,6 @@ class Manager implements LoggerAwareInterface
      * Return an array of all the authentication options supported by the
      * current auth class. In most cases (except for ChoiceAuth), this will
      * just contain a single value.
-     *
-     * @return array
      */
     public function getSelectableAuthOptions(): array
     {
@@ -439,8 +405,6 @@ class Manager implements LoggerAwareInterface
      * Does the current auth class allow for authentication from more than
      * one target? (e.g. MultiILS)
      * If so return an array that lists the targets.
-     *
-     * @return array
      */
     public function getLoginTargets(): array
     {
@@ -453,8 +417,6 @@ class Manager implements LoggerAwareInterface
      * Does the current auth class allow for authentication from more than
      * one target? (e.g. MultiILS)
      * If so return the default target.
-     *
-     * @return ?string
      */
     public function getDefaultLoginTarget(): ?string
     {
@@ -465,8 +427,6 @@ class Manager implements LoggerAwareInterface
 
     /**
      * Get the name of the current authentication method.
-     *
-     * @return string
      */
     public function getAuthMethod(): string
     {
@@ -476,8 +436,6 @@ class Manager implements LoggerAwareInterface
     /**
      * Get the name of the currently selected authentication method (if applicable)
      * or the active authentication method.
-     *
-     * @return ?string
      */
     public function getSelectedAuthMethod(): ?string
     {
@@ -493,8 +451,6 @@ class Manager implements LoggerAwareInterface
 
     /**
      * Is login currently allowed?
-     *
-     * @return bool
      */
     public function loginEnabled(): bool
     {
@@ -522,8 +478,6 @@ class Manager implements LoggerAwareInterface
 
     /**
      * Is login currently allowed?
-     *
-     * @return bool
      */
     public function ajaxEnabled(): bool
     {
@@ -533,8 +487,6 @@ class Manager implements LoggerAwareInterface
 
     /**
      * Is login currently allowed?
-     *
-     * @return bool
      */
     public function dropdownEnabled(): bool
     {
@@ -547,8 +499,6 @@ class Manager implements LoggerAwareInterface
      *
      * @param bool $destroy Should we destroy the session (true) or just reset it
      * (false); destroy is for log out, reset is for expiration.
-     *
-     * @return void
      */
     public function clearLoginState(bool $destroy = true): void
     {
@@ -594,8 +544,6 @@ class Manager implements LoggerAwareInterface
 
     /**
      * Checks whether the user has recently logged out.
-     *
-     * @return bool
      */
     public function userHasLoggedOut(): bool
     {
@@ -664,8 +612,6 @@ class Manager implements LoggerAwareInterface
      * @param bool $regenerate Should we regenerate token? (default false)
      * @param int  $maxTokens  The maximum number of tokens to store in the
      * session.
-     *
-     * @return string
      */
     public function getCsrfHash(bool $regenerate = false, int $maxTokens = 5): string
     {
@@ -676,8 +622,6 @@ class Manager implements LoggerAwareInterface
 
     /**
      * Get the logged-in user's identity (null if not logged in).
-     *
-     * @return ?IdentityInterface
      */
     public function getIdentity(): ?IdentityInterface
     {
@@ -700,8 +644,6 @@ class Manager implements LoggerAwareInterface
 
     /**
      * Are we in privacy mode?
-     *
-     * @return bool
      */
     public function inPrivacyMode(): bool
     {
@@ -712,8 +654,6 @@ class Manager implements LoggerAwareInterface
      * Updates the user information in the session.
      *
      * @param UserEntityInterface $user User object to store in the session
-     *
-     * @return void
      */
     public function updateSession(UserEntityInterface $user): void
     {
@@ -795,7 +735,6 @@ class Manager implements LoggerAwareInterface
      * @param string              $email New email address to set (must be pre-validated!).
      *
      * @throws AuthException
-     * @return void
      */
     public function updateEmail(UserEntityInterface $user, string $email): void
     {
@@ -826,8 +765,6 @@ class Manager implements LoggerAwareInterface
      * Update the verification hash for the provided user.
      *
      * @param UserEntityInterface $user User to update
-     *
-     * @return void
      */
     public function updateUserVerifyHash(UserEntityInterface $user): void
     {
@@ -1031,8 +968,6 @@ class Manager implements LoggerAwareInterface
      * Delete a login token.
      *
      * @param string $series Series to identify the token
-     *
-     * @return void
      */
     public function deleteToken(string $series): void
     {
@@ -1043,8 +978,6 @@ class Manager implements LoggerAwareInterface
      * Delete all login tokens for a user.
      *
      * @param int $userId User identifier
-     *
-     * @return void
      */
     public function deleteUserLoginTokens(int $userId): void
     {
@@ -1056,8 +989,6 @@ class Manager implements LoggerAwareInterface
      *
      * @param string $method     The auth class to proxy
      * @param bool   $forceLegal Whether to force the new method legal
-     *
-     * @return void
      */
     public function setAuthMethod(string $method, bool $forceLegal = false): void
     {
@@ -1096,7 +1027,6 @@ class Manager implements LoggerAwareInterface
      * @param Request $request Request object containing account credentials.
      *
      * @throws AuthException
-     * @return bool
      */
     public function validateCredentials(Request $request): bool
     {
@@ -1107,8 +1037,6 @@ class Manager implements LoggerAwareInterface
      * What login method does the ILS use (password, email, vufind).
      *
      * @param string $target Login target (MultiILS only)
-     *
-     * @return ?string
      */
     public function getILSLoginMethod(string $target = ''): ?string
     {
@@ -1126,7 +1054,6 @@ class Manager implements LoggerAwareInterface
      * @param UserEntityInterface $user    Connect newly created
      * library card to this user.
      *
-     * @return void
      * @throws \Exception
      */
     public function connectLibraryCard(Request $request, UserEntityInterface $user): void
@@ -1146,8 +1073,6 @@ class Manager implements LoggerAwareInterface
 
     /**
      * Get recovery hash life time in seconds.
-     *
-     * @return int
      */
     public function getRecoveryHashLifeTime(): int
     {
@@ -1159,8 +1084,6 @@ class Manager implements LoggerAwareInterface
      *
      * @param UserEntityInterface $user       User object
      * @param ?string             $authMethod Authentication method to user
-     *
-     * @return void
      */
     protected function updateUser(UserEntityInterface $user, ?string $authMethod): void
     {
@@ -1182,8 +1105,6 @@ class Manager implements LoggerAwareInterface
 
     /**
      * Is the user allowed to log directly into the ILS?
-     *
-     * @return bool
      */
     public function allowsUserIlsLogin(): bool
     {
@@ -1194,8 +1115,6 @@ class Manager implements LoggerAwareInterface
      * Process a raw policy configuration.
      *
      * @param array $policy Policy configuration
-     *
-     * @return array
      */
     protected function processPolicyConfig(array $policy): array
     {

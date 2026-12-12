@@ -67,8 +67,6 @@ class LookupDoiCommand extends \VuFindSearch\Command\CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {
@@ -77,8 +75,6 @@ class LookupDoiCommand extends \VuFindSearch\Command\CallMethodCommand
 
     /**
      * Return DOI to look up.
-     *
-     * @return string
      */
     public function getDoi(): string
     {

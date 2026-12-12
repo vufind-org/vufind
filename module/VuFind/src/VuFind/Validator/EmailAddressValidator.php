@@ -60,8 +60,6 @@ class EmailAddressValidator
      * Check email address validity.
      *
      * @param string $email Email address
-     *
-     * @return bool
      */
     public function isValid(string $email): bool
     {

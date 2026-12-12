@@ -152,8 +152,6 @@ trait MockContainerTrait
      * on demand.
      *
      * @param string $rawId Identifier of the entry to look for.
-     *
-     * @return bool
      */
     public function willAutoMockService($rawId): bool
     {
@@ -191,8 +189,6 @@ trait MockContainerTrait
 
     /**
      * Clear all services from the container.
-     *
-     * @return void
      */
     public function clear(): void
     {

@@ -317,8 +317,6 @@ trait SearchFacetFilterTrait
      * @param int     $index          Filter index (0-based)
      * @param string  $expectedType   Filter type or empty string for checkbox filter
      * @param string  $expectedFilter Filter description
-     *
-     * @return void
      */
     protected function assertAppliedFilter(
         Element $page,
@@ -340,8 +338,6 @@ trait SearchFacetFilterTrait
      *
      * @param Element $page    Page
      * @param array   $filters Filters (array of 'type:filter')
-     *
-     * @return void
      */
     protected function assertAppliedFilters(Element $page, array $filters): void
     {
@@ -357,8 +353,6 @@ trait SearchFacetFilterTrait
      *
      * @param Element $page     Page
      * @param string  $selector CSS selector for facet link
-     *
-     * @return string
      */
     protected function getFacetTextByLinkSelector(Element $page, string $selector): string
     {
@@ -375,8 +369,6 @@ trait SearchFacetFilterTrait
      * Assert that no filters are applied.
      *
      * @param Element $page Mink page object
-     *
-     * @return void
      */
     protected function assertNoFilters(Element $page): void
     {
@@ -388,8 +380,6 @@ trait SearchFacetFilterTrait
      *
      * @param Element $page     Mink page object
      * @param int     $expected Expected filter count
-     *
-     * @return void
      */
     protected function assertFilterCount(Element $page, int $expected): void
     {
@@ -410,8 +400,6 @@ trait SearchFacetFilterTrait
      * @param string  $list            List type ('count' or 'index')
      * @param int     $expected        Expected filter count
      * @param bool    $exclusionActive Should exclude links be present?
-     *
-     * @return void
      */
     protected function assertFullListFacetCount(
         Element $page,
@@ -437,8 +425,6 @@ trait SearchFacetFilterTrait
      * @param ?string $from           "From" value
      * @param ?string $to             "To" value
      * @param bool    $multiselection Use multi-facet selection?
-     *
-     * @return void
      */
     protected function applyRangeFacet(
         Element $page,
@@ -474,8 +460,6 @@ trait SearchFacetFilterTrait
      * Get expected <select> field options for a hierarchical facet.
      *
      * @param string $sort Sort setting
-     *
-     * @return array
      */
     protected function getExpectedHierarchicalFacetOptions(string $sort): array
     {
@@ -495,8 +479,6 @@ trait SearchFacetFilterTrait
      * Get expected facet tree contents as a list for a hierarchical facet.
      *
      * @param string $sort Sort setting
-     *
-     * @return array
      */
     protected function getExpectedHierarchicalFacetTreeItems(string $sort): array
     {
@@ -515,8 +497,6 @@ trait SearchFacetFilterTrait
      *
      * @param string $sort  Sort setting
      * @param int    $index Item index
-     *
-     * @return string
      */
     protected function getExpectedHierarchicalFacetFilterText(string $sort, int $index): string
     {
@@ -571,8 +551,6 @@ trait SearchFacetFilterTrait
      *
      * @param Element $page                  Mink page object
      * @param string  $treeContainerSelector Tree container element selector (ul needs to be an immediate child of this)
-     *
-     * @return array
      */
     protected function getHierarchicalFacetTreeItems(Element $page, string $treeContainerSelector): array
     {
@@ -583,8 +561,6 @@ trait SearchFacetFilterTrait
      * Recursive helper for getHierarchicalFacetTreeItems to return a facet level and its children.
      *
      * @param Element $node Container element for the list
-     *
-     * @return array
      */
     protected function processFacetLevel(Element $node): array
     {
@@ -602,7 +578,6 @@ trait SearchFacetFilterTrait
      * @param Element   $container Container containing the checkbox
      * @param bool|null $activate  True to activate, false to deactivate, null to toggle
      *
-     * @return void
      * @throws \Exception
      */
     protected function multiFilterSelectionToggle(Element $container, ?bool $activate = null): void
@@ -619,7 +594,6 @@ trait SearchFacetFilterTrait
      *
      * @param Element $container Container containing the checkbox
      *
-     * @return void
      * @throws \Exception
      */
     protected function deactivateMultiFilterSelection(Element $container): void
@@ -632,7 +606,6 @@ trait SearchFacetFilterTrait
      *
      * @param Element $container Container containing the checkbox
      *
-     * @return void
      * @throws \Exception
      */
     protected function activateMultiFilterSelection(Element $container): void

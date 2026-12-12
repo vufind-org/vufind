@@ -45,8 +45,6 @@ class ThemeMobileTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for testDetection.
-     *
-     * @return \Iterator
      */
     public static function detectionProvider(): \Iterator
     {
@@ -58,8 +56,6 @@ class ThemeMobileTest extends \PHPUnit\Framework\TestCase
      * Test detection wrapping.
      *
      * @param bool $active Result of mobile detection
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('detectionProvider')]
     public function testDetection(bool $active): void

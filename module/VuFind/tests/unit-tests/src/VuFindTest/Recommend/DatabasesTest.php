@@ -47,8 +47,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test forgetting the Databases config section.
-     *
-     * @return void
      */
     public function testEmptyConfig(): void
     {
@@ -61,8 +59,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a default config.
-     *
-     * @return void
      */
     public function testNormal(): void
     {
@@ -77,8 +73,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting useQuery to false.
-     *
-     * @return void
      */
     public function testDontUseQuery(): void
     {
@@ -93,8 +87,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a query with punctuation.
-     *
-     * @return void
      */
     public function testQueryWithPunctuation(): void
     {
@@ -108,8 +100,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a database name with punctuation.
-     *
-     * @return void
      */
     public function testDatabaseNameWithPunctuation(): void
     {
@@ -123,8 +113,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a database name with punctuation but regex disabled.
-     *
-     * @return void
      */
     public function testQueryRegexDisabled(): void
     {
@@ -139,8 +127,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting useLibGuides to true.
-     *
-     * @return void
      */
     public function testUseLibGuides(): void
     {
@@ -155,8 +141,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test using LibGuides with a query that matches an alternate name.
-     *
-     * @return void
      */
     public function testUseLibGuidesWithAlternateName(): void
     {
@@ -172,8 +156,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
     /**
      * Test using LibGuides with a query that matches an alternate name,
      * but that config disabled.
-     *
-     * @return void
      */
     public function testUseLibGuidesWithAlternateNameDisabled(): void
     {
@@ -192,8 +174,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $configData  A Databases config section
      * @param string $queryString Query string
-     *
-     * @return MockObject&Databases
      */
     protected function buildModuleAndProcessResults(
         array $configData,
@@ -231,8 +211,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $facetList   Result facets
      * @param string $queryString Query string
-     *
-     * @return MockObject&Results
      */
     protected function mockResults(array $facetList, string $queryString): MockObject&Results
     {
@@ -250,8 +228,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Mock up a results facet list.
-     *
-     * @return array
      */
     protected function mockFacetList(): array
     {
@@ -274,8 +250,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Mock up a standard Databases config section.
-     *
-     * @return array
      */
     protected function mockConfigData(): array
     {
@@ -299,8 +273,6 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Mock up LibGuides API databases data.
-     *
-     * @return array
      */
     protected function mockLibGuidesData(): array
     {

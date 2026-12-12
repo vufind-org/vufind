@@ -102,8 +102,6 @@ class Icon
      *
      * @param string $name       Icon name or key from theme.config.php
      * @param array  $aliasTrail Safety mechanism to prevent circular aliases
-     *
-     * @return array
      */
     protected function mapIcon(string $name, $aliasTrail = []): array
     {
@@ -142,8 +140,6 @@ class Icon
      * Broken out for easier customization.
      *
      * @param array $attrs Additional HTML attributes for the HTML tag
-     *
-     * @return string
      */
     protected function compileAttrs(array $attrs): string
     {
@@ -163,8 +159,6 @@ class Icon
      *
      * @param string $name  Icon name or key from theme.config.php
      * @param array  $attrs Additional HTML attributes for the HTML tag
-     *
-     * @return string
      */
     protected function cacheKey(string $name, $attrs = []): string
     {
@@ -180,8 +174,6 @@ class Icon
      *
      * @param string       $name  Which icon?
      * @param array|string $attrs Additional HTML attributes
-     *
-     * @return string
      */
     public function __invoke(string $name, $attrs = []): string
     {

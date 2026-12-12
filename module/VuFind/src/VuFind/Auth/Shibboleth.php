@@ -117,8 +117,6 @@ class Shibboleth extends AbstractBase
      * Set configuration.
      *
      * @param ?array $config Configuration to set
-     *
-     * @return void
      */
     public function setConfig(?array $config): void
     {
@@ -237,8 +235,6 @@ class Shibboleth extends AbstractBase
      *
      * @param string $target Full URL where external authentication method should
      * send user after login (some drivers may override this).
-     *
-     * @return ?string
      */
     public function getSessionInitiator(string $target): ?string
     {

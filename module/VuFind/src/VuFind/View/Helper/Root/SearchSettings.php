@@ -116,8 +116,6 @@ class SearchSettings
 
     /**
      * Get search options from params.
-     *
-     * @return Options
      */
     protected function getOptions(): Options
     {

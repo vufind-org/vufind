@@ -55,8 +55,6 @@ class UserContentHelperTest extends TestCase
      *
      * @param ?RecordLoader        $recordLoader        Record loader (null for mock)
      * @param ?AccountCapabilities $accountCapabilities Account capabilities (null for mock)
-     *
-     * @return UserContentHelper
      */
     protected function getHelper(
         ?RecordLoader $recordLoader = null,
@@ -70,8 +68,6 @@ class UserContentHelperTest extends TestCase
 
     /**
      * Test that getSortList() builds the expected structure and marks the active option.
-     *
-     * @return void
      */
     public function testGetSortList(): void
     {
@@ -88,8 +84,6 @@ class UserContentHelperTest extends TestCase
 
     /**
      * Test that getSortList() marks nothing selected when the active sort is not in the options.
-     *
-     * @return void
      */
     public function testGetSortListWithNoMatchingActive(): void
     {
@@ -99,8 +93,6 @@ class UserContentHelperTest extends TestCase
 
     /**
      * Data provider for testGetPagingParams().
-     *
-     * @return \Iterator
      */
     public static function pagingParamsProvider(): \Iterator
     {
@@ -127,8 +119,6 @@ class UserContentHelperTest extends TestCase
      * @param array $queryParams Query parameters on the request
      * @param array $sortList    Allowed sort options
      * @param array $expected    Expected result
-     *
-     * @return void
      */
     #[DataProvider('pagingParamsProvider')]
     public function testGetPagingParams(array $queryParams, array $sortList, array $expected): void
@@ -146,8 +136,6 @@ class UserContentHelperTest extends TestCase
     /**
      * Test that getUserContentRecordTitles() composes record ids correctly, delegates to the record loader, and
      * adds the loaded titles back onto the content items.
-     *
-     * @return void
      */
     public function testGetUserContentRecordTitles(): void
     {
@@ -182,8 +170,6 @@ class UserContentHelperTest extends TestCase
 
     /**
      * Data provider for testCapabilityFlags().
-     *
-     * @return \Iterator
      */
     public static function capabilityFlagProvider(): \Iterator
     {
@@ -204,8 +190,6 @@ class UserContentHelperTest extends TestCase
      * @param string $capabilityMethod AccountCapabilities method it reads
      * @param string $settingValue     Value the capability method returns
      * @param bool   $expected         Expected boolean result
-     *
-     * @return void
      */
     #[DataProvider('capabilityFlagProvider')]
     public function testCapabilityFlags(
@@ -221,8 +205,6 @@ class UserContentHelperTest extends TestCase
 
     /**
      * Test that isRatingRemovalAllowed() delegates to the account capabilities.
-     *
-     * @return void
      */
     public function testIsRatingRemovalAllowed(): void
     {

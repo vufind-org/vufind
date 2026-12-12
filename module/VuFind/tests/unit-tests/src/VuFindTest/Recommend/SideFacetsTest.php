@@ -48,8 +48,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test "getResults".
-     *
-     * @return void
      */
     public function testGetResults(): void
     {
@@ -60,8 +58,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHierarchicalFacets() and getHierarchicalFacetSortOptions().
-     *
-     * @return void
      */
     public function testHierarchicalGetters(): void
     {
@@ -83,8 +79,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test facet initialization.
-     *
-     * @return void
      */
     public function testFacetInit(): void
     {
@@ -121,8 +115,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFacetOperator.
-     *
-     * @return void
      */
     public function testGetFacetOperator(): void
     {
@@ -149,8 +141,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test excludeAllowed.
-     *
-     * @return void
      */
     public function testExcludeAllowed(): void
     {
@@ -176,8 +166,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getAllRangeFacets().
-     *
-     * @return void
      */
     public function testGetAllRangeFacets(): void
     {
@@ -217,8 +205,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test default getCollapsedFacets behavior.
-     *
-     * @return void
      */
     public function testGetCollapsedFacetsDefault(): void
     {
@@ -227,8 +213,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test asterisk support in getCollapsedFacets.
-     *
-     * @return void
      */
     public function testGetCollapsedFacetsDelimitedList(): void
     {
@@ -246,8 +230,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test delimited list support in getCollapsedFacets.
-     *
-     * @return void
      */
     public function testGetCollapsedFacetsWildcard(): void
     {
@@ -270,8 +252,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that getCheckboxFacetSet returns an empty array when no checkboxes are
      * requested.
-     *
-     * @return void
      */
     public function testGetCheckboxFacetSetDefaultsToEmptyArray(): void
     {
@@ -287,8 +267,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that getCheckboxFacetSet returns values when expected.
-     *
-     * @return void
      */
     public function testGetCheckboxFacetSetReturnsValueWhenAppropriate(): void
     {
@@ -320,8 +298,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that dynamic checkboxes can be disabled.
-     *
-     * @return void
      */
     public function testDynamicCheckboxesCanBeDisabled(): void
     {
@@ -359,8 +335,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
      * @param ?Results                               $results       results object
      * @param string                                 $settings      settings
      * @param array                                  $request       request
-     *
-     * @return SideFacets
      */
     protected function getSideFacets(
         ?\VuFind\Config\ConfigManagerInterface $configManager = null,
@@ -385,8 +359,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
      * Get a mock results object.
      *
      * @param ?Params $params Params to include in container.
-     *
-     * @return Results
      */
     protected function getMockResults(?Params $params = null): Results
     {
@@ -406,8 +378,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
      * Get a mock params object.
      *
      * @param ?\VuFindSearch\Query\Query $query Query to include in container.
-     *
-     * @return Params
      */
     protected function getMockParams(?\VuFindSearch\Query\Query $query = null): Params
     {

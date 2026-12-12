@@ -45,8 +45,6 @@ class RelaisAvailabilityTest extends AjaxHandlerTestCase
 {
     /**
      * Test authorization failure.
-     *
-     * @return void
      */
     public function testAuthorizationFailure(): void
     {
@@ -60,8 +58,6 @@ class RelaisAvailabilityTest extends AjaxHandlerTestCase
 
     /**
      * Data provider for testSearchResponse().
-     *
-     * @return \Iterator
      */
     public static function searchResponseProvider(): \Iterator
     {
@@ -76,8 +72,6 @@ class RelaisAvailabilityTest extends AjaxHandlerTestCase
      *
      * @param string $response Relais search response
      * @param array  $expected Expected handler response
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('searchResponseProvider')]
     public function testSearchResponse(string $response, array $expected): void

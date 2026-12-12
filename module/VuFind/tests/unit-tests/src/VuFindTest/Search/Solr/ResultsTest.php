@@ -103,8 +103,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test CursorMark functionality.
-     *
-     * @return void
      */
     public function testCursorMark(): void
     {
@@ -115,8 +113,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test facet translation functionality.
-     *
-     * @return void
      */
     public function testFacetTranslations(): void
     {
@@ -171,8 +167,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test spelling processor support.
-     *
-     * @return void
      */
     public function testSpellingProcessor(): void
     {
@@ -191,8 +185,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving a result count.
-     *
-     * @return void
      */
     public function testGetResultTotal(): void
     {
@@ -212,8 +204,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $response       Decoded Solr response for search to return
      * @param array $expectedParams Expected ParamBag parameters
-     *
-     * @return SearchService
      */
     protected function getSearchServiceWithMockSearchMethod(
         array $response,
@@ -242,8 +232,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving facets.
-     *
-     * @return void
      */
     public function testGetFacetList(): void
     {
@@ -425,8 +413,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test exception from missing hierarchical facet helper.
-     *
-     * @return void
      */
     public function testMissingHierarchicalFacetHelper(): void
     {
@@ -437,8 +423,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test exception from missing sorter.
-     *
-     * @return void
      */
     public function testMissingSorter(): void
     {
@@ -455,8 +439,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
      * @param ?Params        $params        Params object
      * @param ?SearchService $searchService Search service
      * @param ?Loader        $loader        Record loader
-     *
-     * @return Results
      */
     protected function getResults(
         ?Params $params = null,
@@ -478,8 +460,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?array  $response Solr response array or null for default
      * @param ?Params $params   Params or null for default
-     *
-     * @return Results
      */
     protected function getResultsFromResponse(
         ?array $response = null,
@@ -512,8 +492,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?Options                $options    Options object (null to create)
      * @param ?ConfigManagerInterface $mockConfig Mock ConfigManager (null to create)
-     *
-     * @return Params
      */
     protected function getParams(
         ?Options $options = null,

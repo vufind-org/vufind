@@ -63,8 +63,6 @@ class ScopeRepository implements ScopeRepositoryInterface
      * Return information about a scope.
      *
      * @param string $identifier The scope identifier
-     *
-     * @return ?ScopeEntityInterface
      */
     public function getScopeEntityByIdentifier($identifier): ?ScopeEntityInterface
     {

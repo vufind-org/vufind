@@ -62,8 +62,6 @@ class PasswordHasher
      * Create a hash from a password.
      *
      * @param string $password Password to hash
-     *
-     * @return string
      */
     public function create(string $password): string
     {
@@ -76,8 +74,6 @@ class PasswordHasher
      *
      * @param string $password Password to check
      * @param string $hash     Hash to compare against
-     *
-     * @return bool
      */
     public function verify(string $password, string $hash): bool
     {

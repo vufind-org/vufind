@@ -51,8 +51,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving a record.
-     *
-     * @return void
      */
     public function testRetrieve(): void
     {
@@ -75,8 +73,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test performing a search.
-     *
-     * @return void
      */
     public function testSearch(): void
     {
@@ -110,8 +106,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting a query builder.
-     *
-     * @return void
      */
     public function testSetQueryBuilder(): void
     {
@@ -123,8 +117,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting a custom record collection factory.
-     *
-     * @return void
      */
     public function testConstructorSetters(): void
     {
@@ -139,8 +131,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search exception handling.
-     *
-     * @return void
      */
     public function testSearchWrapsPrimoException(): void
     {
@@ -158,8 +148,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieve exception handling.
-     *
-     * @return void
      */
     public function testRetrieveWrapsPrimoException(): void
     {
@@ -177,8 +165,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test merged param bag.
-     *
-     * @return void
      */
     public function testMergedParamBag(): void
     {
@@ -208,8 +194,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testPcAvailabilityFilter.
-     *
-     * @return \Iterator
      */
     public static function getPcAvailabilityData(): \Iterator
     {
@@ -256,8 +240,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      *
      * @param mixed $value    Input value of filter
      * @param bool  $expected Expected output value of filter
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getPcAvailabilityData')]
     public function testPcAvailabilityFilter(mixed $value, bool $expected): void
@@ -320,8 +302,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      * Return connector mock.
      *
      * @param array $mock Functions to mock
-     *
-     * @return MockObject&ConnectorInterface
      */
     protected function getConnectorMock(array $mock = []): MockObject&ConnectorInterface
     {

@@ -127,8 +127,6 @@ class EITTest extends \PHPUnit\Framework\TestCase
      * Get a record driver with fake data.
      *
      * @param array $overrides Fixture fields to override.
-     *
-     * @return EIT
      */
     protected function getDriver($overrides = []): EIT
     {

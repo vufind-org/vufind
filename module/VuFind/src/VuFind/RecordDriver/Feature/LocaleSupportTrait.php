@@ -50,8 +50,6 @@ trait LocaleSupportTrait
      *
      * @param array        $localeResults Result(s) keyed by locale
      * @param array|string $allResults    All results
-     *
-     * @return array|string
      */
     protected function getLocaleSpecificResults(array $localeResults, array|string $allResults): array|string
     {
@@ -78,8 +76,6 @@ trait LocaleSupportTrait
      *
      * @param string $locale        Locale
      * @param array  $localeResults Result(s) keyed by locale
-     *
-     * @return mixed
      */
     protected function getBestLocaleMatch(string $locale, array $localeResults): mixed
     {

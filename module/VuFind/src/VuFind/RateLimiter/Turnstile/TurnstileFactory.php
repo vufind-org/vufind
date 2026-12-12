@@ -90,8 +90,6 @@ class TurnstileFactory implements FactoryInterface
      * Create a cache for Turnstile results.
      *
      * @param array $config Rate limiter configuration
-     *
-     * @return ?StorageInterface
      */
     protected function createTurnstileCache(array $config): StorageInterface
     {

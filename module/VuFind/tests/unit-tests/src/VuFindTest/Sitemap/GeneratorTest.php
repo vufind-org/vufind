@@ -58,8 +58,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -93,8 +91,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testBuildIndex().
-     *
-     * @return array
      */
     public static function buildIndexProvider(): array
     {
@@ -134,8 +130,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
      * Configure a mock object for the "empty configuration" buildIndex test.
      *
      * @param MockObject&SitemapIndex $mockIndex Mock to configure
-     *
-     * @return void
      */
     protected function setEmptyConfigIndexExpectations(MockObject&SitemapIndex $mockIndex): void
     {
@@ -147,8 +141,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
      * Configure a mock object for the "relative file" buildIndex test.
      *
      * @param MockObject&SitemapIndex $mockIndex Mock to configure
-     *
-     * @return void
      */
     protected function setRelativeFileIndexExpectations(MockObject&SitemapIndex $mockIndex): void
     {
@@ -161,8 +153,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
      * Configure a mock object for the "absolute URL" buildIndex test.
      *
      * @param MockObject&SitemapIndex $mockIndex Mock to configure
-     *
-     * @return void
      */
     protected function setAbsoluteUrlIndexExpectations(MockObject&SitemapIndex $mockIndex): void
     {
@@ -175,8 +165,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
      * Configure a mock object for the "multiple index files" buildIndex test.
      *
      * @param MockObject&SitemapIndex $mockIndex Mock to configure
-     *
-     * @return void
      */
     protected function setMultipleIndexExpectations(MockObject&SitemapIndex $mockIndex): void
     {
@@ -199,8 +187,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
      *
      * @param array    $config            Configuration settings
      * @param callable $expectationMethod Name of method to set up expectations for mock index object
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('buildIndexProvider')]
     public function testBuildIndex(array $config, string $expectationMethod): void
@@ -231,8 +217,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
 
             /**
              * Generate sitemaps from all mandatory and configured plugins.
-             *
-             * @return array
              */
             protected function generateWithPlugins(): array
             {
@@ -254,8 +238,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the warnings array is initialized correctly.
-     *
-     * @return void
      */
     public function testEmptyWarnings(): void
     {

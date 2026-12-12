@@ -47,8 +47,6 @@ trait EmailSettingsTrait
      *
      * @param array   $config    VuFind configuration
      * @param ?string $userEmail User's own email address that is used if permitted by settings
-     *
-     * @return string
      */
     protected function getEmailSenderAddress(array $config, ?string $userEmail = null): string
     {

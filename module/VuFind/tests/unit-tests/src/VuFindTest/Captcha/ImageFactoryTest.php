@@ -57,8 +57,6 @@ class ImageFactoryTest extends \PHPUnit\Framework\TestCase
      * Test that the factory behaves correctly.
      *
      * @param array $captchaConfig Captcha config
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('factoryDataProvider')]
     public function testFactory(array $captchaConfig): void
@@ -99,8 +97,6 @@ class ImageFactoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Provide data for testFactory().
-     *
-     * @return \Iterator
      */
     public static function factoryDataProvider(): \Iterator
     {

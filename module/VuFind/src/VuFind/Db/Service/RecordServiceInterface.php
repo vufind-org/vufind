@@ -49,8 +49,6 @@ interface RecordServiceInterface extends DbServiceInterface
      *
      * @param string $id     Record ID
      * @param string $source Record source
-     *
-     * @return ?RecordEntityInterface
      */
     public function getRecord(string $id, string $source): ?RecordEntityInterface;
 
@@ -70,8 +68,6 @@ interface RecordServiceInterface extends DbServiceInterface
      * @param string $id      Record ID
      * @param string $source  Data source
      * @param mixed  $rawData Raw data from source (must be serializable)
-     *
-     * @return RecordEntityInterface
      */
     public function updateRecord(string $id, string $source, $rawData): RecordEntityInterface;
 
@@ -89,15 +85,12 @@ interface RecordServiceInterface extends DbServiceInterface
      * @param string $id     Record ID
      * @param string $source Record source
      *
-     * @return bool
      * @throws Exception
      */
     public function deleteRecord(string $id, string $source): bool;
 
     /**
      * Create a record entity object.
-     *
-     * @return RecordEntityInterface
      */
     public function createEntity(): RecordEntityInterface;
 }

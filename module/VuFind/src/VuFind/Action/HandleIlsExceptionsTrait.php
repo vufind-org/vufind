@@ -56,8 +56,6 @@ trait HandleIlsExceptionsTrait
      * Handle an exception during action.
      *
      * @param Throwable $exception Exception
-     *
-     * @return ResponseInterface
      */
     protected function handleException(Throwable $exception): ResponseInterface
     {

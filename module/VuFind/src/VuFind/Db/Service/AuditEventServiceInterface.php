@@ -49,8 +49,6 @@ interface AuditEventServiceInterface extends DbServiceInterface
 {
     /**
      * Create an event entity object.
-     *
-     * @return AuditEventEntityInterface
      */
     public function createEntity(): AuditEventEntityInterface;
 
@@ -62,8 +60,6 @@ interface AuditEventServiceInterface extends DbServiceInterface
      * @param ?UserEntityInterface     $user    User
      * @param string                   $message Status message
      * @param array                    $data    Additional data
-     *
-     * @return void
      */
     public function addEvent(
         AuditEventType|string $type,
@@ -82,8 +78,6 @@ interface AuditEventServiceInterface extends DbServiceInterface
      * @param array                    $data                Additional data
      * @param int                      $intermediateMethods Number of intermediate methods between the actual method
      * adding the event and this method (used for determining the caller name)
-     *
-     * @return void
      */
     public function addPaymentEvent(
         PaymentEntityInterface $payment,

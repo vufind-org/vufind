@@ -636,8 +636,6 @@ class Backend extends AbstractBackend implements
      * @param int           $offset        Search offset
      * @param int           $limit         Search limit
      * @param ?ParamBag     $defaultParams Search backend parameters
-     *
-     * @return RecordCollectionInterface
      */
     protected function workKeysSearch(
         WorkKeysQuery $query,

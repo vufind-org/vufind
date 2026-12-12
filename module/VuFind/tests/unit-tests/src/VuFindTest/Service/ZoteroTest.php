@@ -84,8 +84,6 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test Zotero export.
-     *
-     * @return void
      */
     public function testExport(): void
     {
@@ -103,8 +101,6 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test authorization denied.
-     *
-     * @return void
      */
     public function testAuthorizationDenied(): void
     {
@@ -119,8 +115,6 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unexpected call to authorization callback.
-     *
-     * @return void
      */
     public function testUnexpectedAuthorization(): void
     {
@@ -135,8 +129,6 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool $expectCounts Expect normal call counts? (otherwise testing for failure situations)
      * @param bool $denyAuth     Deny authorization?
-     *
-     * @return ZoteroService
      */
     protected function getZoteroService(bool $expectCounts, bool $denyAuth = false): ZoteroService
     {
@@ -238,8 +230,6 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get user entity.
-     *
-     * @return MockObject&User
      */
     protected function getUser(): MockObject&User
     {

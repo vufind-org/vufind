@@ -49,8 +49,6 @@ class RandomCommandTest extends TestCase
 
     /**
      * Test Random with RandomInterface.
-     *
-     * @return void
      */
     public function testRandomInterface(): void
     {
@@ -72,8 +70,6 @@ class RandomCommandTest extends TestCase
 
     /**
      * Test Random (without RandomInterface).
-     *
-     * @return void
      */
     public function testRandomNoInterfaceWithNoResults(): void
     {
@@ -97,8 +93,6 @@ class RandomCommandTest extends TestCase
 
     /**
      * Test Random (without RandomInterface).
-     *
-     * @return void
      */
     public function testRandomNoInterfaceWithResultsLessThanLimit(): void
     {
@@ -143,8 +137,6 @@ class RandomCommandTest extends TestCase
 
     /**
      * Test Random (without RandomInterface).
-     *
-     * @return void
      */
     public function testRandomNoInterfaceWithResultsGreaterThanLimit(): void
     {
@@ -172,8 +164,6 @@ class RandomCommandTest extends TestCase
 
     /**
      * Test getting arguments.
-     *
-     * @return void
      */
     public function testgetArguments(): void
     {

@@ -53,8 +53,6 @@ class QueryAdapter extends \VuFind\Search\QueryAdapter
      * @param QueryGroup $query     Query to convert
      * @param callable   $translate Callback to translate strings
      * @param callable   $showName  Callback to translate field names
-     *
-     * @return string
      */
     protected function displayAdvanced(
         QueryGroup $query,

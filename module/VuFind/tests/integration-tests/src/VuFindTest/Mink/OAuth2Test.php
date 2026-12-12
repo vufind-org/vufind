@@ -60,8 +60,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -70,8 +68,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -84,8 +80,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
      * Get config.ini override settings for testing ILS functions.
      *
      * @param bool $disableLog Disable error logging?
-     *
-     * @return array
      */
     protected function getConfigIniOverrides(bool $disableLog): array
     {
@@ -104,8 +98,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
      * Get OAuth2Server.yaml overrides.
      *
      * @param string $redirectUri Redirect URI
-     *
-     * @return array
      */
     protected function getOauth2ConfigOverrides(string $redirectUri): array
     {
@@ -142,8 +134,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string $redirectUri Redirect URI
      * @param bool   $disableLog  Disable error logging due to expected exceptions?
-     *
-     * @return void
      */
     protected function setUpTest(string $redirectUri, bool $disableLog = false): void
     {
@@ -161,8 +151,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testOAuth2Authorization.
-     *
-     * @return \Iterator
      */
     public static function oauth2AuthorizationProvider(): \Iterator
     {
@@ -192,8 +180,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
      * @param string $clientId            Client ID
      * @param array  $expectedPermissions Expected permissions in the request
      * @param bool   $limited             Whether the permission set has been limited by the server
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('oauth2AuthorizationProvider')]
     public function testOAuth2Authorization(string $clientId, array $expectedPermissions, bool $limited): void
@@ -370,8 +356,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test OAuth2 denied authorization.
-     *
-     * @return void
      */
     public function testOAuth2Unauthorized(): void
     {
@@ -417,8 +401,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test OAuth2 authorization with invalid scope.
-     *
-     * @return void
      */
     public function testOAuth2InvalidScope(): void
     {
@@ -459,8 +441,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test OAuth2 authorization with invalid client.
-     *
-     * @return void
      */
     public function testOAuth2InvalidClient(): void
     {
@@ -507,8 +487,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test OpenID Connect Discovery.
-     *
-     * @return void
      */
     public function testOIDCDiscovery(): void
     {
@@ -593,8 +571,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Create a public/private key pair.
-     *
-     * @return void
      */
     protected function createOpenSSLKeyPair(): void
     {
@@ -660,8 +636,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Restore any previous public/private key pair.
-     *
-     * @return void
      */
     protected function restoreOpenSSLKeyPair(): void
     {
@@ -685,8 +659,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
     /**
      * Restore configurations to the state they were in prior to a call to
      * changeConfig().
-     *
-     * @return void
      */
     protected function restoreConfigs(): void
     {
@@ -698,8 +670,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

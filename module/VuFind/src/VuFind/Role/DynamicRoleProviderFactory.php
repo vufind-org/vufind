@@ -70,8 +70,6 @@ class DynamicRoleProviderFactory implements FactoryInterface
      *
      * @param ContainerInterface $container  Service container
      * @param array              $rbacConfig Authorization configuration
-     *
-     * @return array
      */
     protected function getPermissionConfiguration(
         ContainerInterface $container,
@@ -100,8 +98,6 @@ class DynamicRoleProviderFactory implements FactoryInterface
      *
      * @param \VuFind\Config\ConfigManagerInterface $configManager Config manager
      * @param array                                 $permissions   Permissions to update
-     *
-     * @return array
      */
     protected function addLegacySettings(
         \VuFind\Config\ConfigManagerInterface $configManager,
@@ -155,8 +151,6 @@ class DynamicRoleProviderFactory implements FactoryInterface
      *
      * @param array  $config     Configuration
      * @param string $permission Permission to check
-     *
-     * @return bool
      */
     protected function permissionDefined(array $config, string $permission): bool
     {

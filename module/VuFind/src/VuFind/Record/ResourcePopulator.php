@@ -65,8 +65,6 @@ class ResourcePopulator
      * it does not.
      *
      * @param RecordDriver $driver Record driver
-     *
-     * @return ResourceEntityInterface
      */
     public function getOrCreateResourceForDriver(RecordDriver $driver): ResourceEntityInterface
     {
@@ -81,8 +79,6 @@ class ResourcePopulator
      *
      * @param string $id     Record id
      * @param string $source Record source
-     *
-     * @return ResourceEntityInterface
      */
     public function getOrCreateResourceForRecordId(string $id, string $source): ResourceEntityInterface
     {
@@ -95,8 +91,6 @@ class ResourcePopulator
      * the provided record driver.
      *
      * @param RecordDriver $driver Record driver
-     *
-     * @return ResourceEntityInterface
      */
     public function createResourceForDriver(RecordDriver $driver): ResourceEntityInterface
     {
@@ -111,8 +105,6 @@ class ResourcePopulator
      *
      * @param string $id     Record id
      * @param string $source Record source
-     *
-     * @return ResourceEntityInterface
      */
     public function createResourceForRecordId(string $id, string $source): ResourceEntityInterface
     {
@@ -123,8 +115,6 @@ class ResourcePopulator
      * Create and a ResourceEntityInterface object populated with data from the provided record driver.
      *
      * @param RecordDriver $driver Record driver
-     *
-     * @return ResourceEntityInterface
      */
     public function createAndPersistResourceForDriver(RecordDriver $driver): ResourceEntityInterface
     {
@@ -139,8 +129,6 @@ class ResourcePopulator
      *
      * @param string $id     Record id
      * @param string $source Record source
-     *
-     * @return ResourceEntityInterface
      */
     public function createAndPersistResourceForRecordId(string $id, string $source): ResourceEntityInterface
     {
@@ -154,8 +142,6 @@ class ResourcePopulator
      *
      * @param ResourceEntityInterface $resource The resource to populate
      * @param RecordDriver            $driver   The record driver to populate from
-     *
-     * @return ResourceEntityInterface
      */
     public function assignMetadata(ResourceEntityInterface $resource, RecordDriver $driver): ResourceEntityInterface
     {

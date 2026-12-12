@@ -61,8 +61,6 @@ class BackendTest extends TestCase
 
     /**
      * Test retrieving a record.
-     *
-     * @return void
      */
     public function testRetrieve(): void
     {
@@ -85,8 +83,6 @@ class BackendTest extends TestCase
 
     /**
      * Test retrieving a batch of records.
-     *
-     * @return void
      */
     public function testRetrieveBatch(): void
     {
@@ -104,8 +100,6 @@ class BackendTest extends TestCase
      * to test two different versions of the same scenario.
      *
      * @param Backend $back Backend
-     *
-     * @return void
      */
     protected function runRetrieveBatchTests(Backend $back): void
     {
@@ -126,8 +120,6 @@ class BackendTest extends TestCase
 
     /**
      * Test retrieving a batch of records, using a non-default page size.
-     *
-     * @return void
      */
     public function testRetrieveBatchWithNonDefaultPageSize(): void
     {
@@ -146,8 +138,6 @@ class BackendTest extends TestCase
 
     /**
      * Test retrieving similar records.
-     *
-     * @return void
      */
     public function testSimilar(): void
     {
@@ -170,8 +160,6 @@ class BackendTest extends TestCase
 
     /**
      * Test terms component.
-     *
-     * @return void
      */
     public function testTerms(): void
     {
@@ -189,8 +177,6 @@ class BackendTest extends TestCase
 
     /**
      * Test facets.
-     *
-     * @return void
      */
     public function testFacets(): void
     {
@@ -219,8 +205,6 @@ class BackendTest extends TestCase
 
     /**
      * Test pivot facets.
-     *
-     * @return void
      */
     public function testPivotFacets(): void
     {
@@ -356,8 +340,6 @@ class BackendTest extends TestCase
 
     /**
      * Test query facets.
-     *
-     * @return void
      */
     public function testQueryFacets(): void
     {
@@ -381,8 +363,6 @@ class BackendTest extends TestCase
 
     /**
      * Test terms component (using ParamBag as first param).
-     *
-     * @return void
      */
     public function testTermsWithParamBagAsFirstParameter(): void
     {
@@ -404,8 +384,6 @@ class BackendTest extends TestCase
 
     /**
      * Test handling of a bad JSON response.
-     *
-     * @return void
      */
     public function testBadJson(): void
     {
@@ -422,8 +400,6 @@ class BackendTest extends TestCase
 
     /**
      * Test injectResponseWriter throws on incompatible response writer.
-     *
-     * @return void
      */
     public function testInjectResponseWriterThrownOnIncompabileResponseWriter(): void
     {
@@ -437,8 +413,6 @@ class BackendTest extends TestCase
 
     /**
      * Test injectResponseWriter throws on incompatible named list setting.
-     *
-     * @return void
      */
     public function testInjectResponseWriterThrownOnIncompabileNamedListSetting(): void
     {
@@ -452,8 +426,6 @@ class BackendTest extends TestCase
 
     /**
      * Test getting a connector.
-     *
-     * @return void
      */
     public function testGetConnector(): void
     {
@@ -464,8 +436,6 @@ class BackendTest extends TestCase
 
     /**
      * Test getting an identifier.
-     *
-     * @return void
      */
     public function testGetIdentifier(): void
     {
@@ -477,8 +447,6 @@ class BackendTest extends TestCase
 
     /**
      * Data provider for testGetIds.
-     *
-     * @return \Iterator
      */
     public static function getIdsProvider(): \Iterator
     {
@@ -491,8 +459,6 @@ class BackendTest extends TestCase
      *
      * @param ?string $flIn          Additional field list in input (null = none)
      * @param string  $expectedFlOut Expected field list in output
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getIdsProvider')]
     public function testGetIds(?string $flIn, string $expectedFlOut): void
@@ -534,8 +500,6 @@ class BackendTest extends TestCase
 
     /**
      * Test refining an alphabrowse exception (string 1).
-     *
-     * @return void
      */
     public function testRefineAlphaBrowseException(): void
     {
@@ -547,8 +511,6 @@ class BackendTest extends TestCase
 
     /**
      * Test refining an alphabrowse exception (string 2).
-     *
-     * @return void
      */
     public function testRefineAlphaBrowseExceptionWithAltString(): void
     {
@@ -560,8 +522,6 @@ class BackendTest extends TestCase
 
     /**
      * Test that we don't refine a non-alphabrowse-related exception.
-     *
-     * @return void
      */
     public function testRefineAlphaBrowseExceptionWithNonBrowseString(): void
     {
@@ -573,8 +533,6 @@ class BackendTest extends TestCase
 
     /**
      * Test random method.
-     *
-     * @return void
      */
     public function testRandom(): void
     {
@@ -598,8 +556,6 @@ class BackendTest extends TestCase
 
     /**
      * Test writeDocument.
-     *
-     * @return void
      */
     public function testWriteDocument(): void
     {
@@ -635,8 +591,6 @@ class BackendTest extends TestCase
 
     /**
      * Test extra request details.
-     *
-     * @return void
      */
     public function testExtraRequestDetails(): void
     {
@@ -652,8 +606,6 @@ class BackendTest extends TestCase
 
     /**
      * Test reset extra request details.
-     *
-     * @return void
      */
     public function testResetExtraRequestDetails(): void
     {
@@ -680,8 +632,6 @@ class BackendTest extends TestCase
      * Support method to run a "refine exception" test.
      *
      * @param string $msg Error message
-     *
-     * @return void
      */
     protected function runRefineExceptionCall($msg): void
     {
@@ -699,8 +649,6 @@ class BackendTest extends TestCase
      *
      * @param string $fixture Fixture file
      *
-     * @return Response
-     *
      * @throws InvalidArgumentException Fixture files does not exist
      */
     protected function loadResponse($fixture): Response
@@ -715,8 +663,6 @@ class BackendTest extends TestCase
      *
      * @param array      $mock   Functions to mock
      * @param HttpClient $client HTTP Client (optional)
-     *
-     * @return MockObject&Connector
      */
     protected function getConnectorMock(array $mock = [], $client = null): MockObject&Connector
     {

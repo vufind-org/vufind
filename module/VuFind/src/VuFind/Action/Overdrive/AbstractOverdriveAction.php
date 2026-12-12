@@ -67,8 +67,6 @@ abstract class AbstractOverdriveAction extends AbstractTemplateRenderingAction
      * Load an Overdrive record.
      *
      * @param string $recordId Record ID
-     *
-     * @return SolrOverdrive
      */
     protected function loadOverdriveRecord(string $recordId): SolrOverdrive
     {

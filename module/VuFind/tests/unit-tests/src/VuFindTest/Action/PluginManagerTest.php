@@ -46,8 +46,6 @@ class PluginManagerTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Create a plugin manager using VuFind's default action configuration.
-     *
-     * @return PluginManager
      */
     protected function getPluginManager(): PluginManager
     {
@@ -87,8 +85,6 @@ class PluginManagerTest extends \PHPUnit\Framework\TestCase
      * @param string  $category Category (controller) name
      * @param string  $action   Action name
      * @param ?string $expected Expected action handler name
-     *
-     * @return void
      */
     #[DataProvider('getActionHandlerNameProvider')]
     public function testGetActionHandlerName(string $category, string $action, ?string $expected): void

@@ -51,8 +51,6 @@ class ContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Setup method: establish Container.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -61,8 +59,6 @@ class ContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Teardown method: empty container.
-     *
-     * @return void
      */
     public function tearDown(): void
     {

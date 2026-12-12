@@ -84,8 +84,6 @@ class SelectCardAction extends AbstractTemplateRenderingAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -129,8 +127,6 @@ class SelectCardAction extends AbstractTemplateRenderingAction
      * sure it will work correctly.
      *
      * @param string $url URL to adjust
-     *
-     * @return string
      */
     protected function adjustCardRedirectUrl(string $url): string
     {

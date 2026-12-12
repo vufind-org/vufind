@@ -57,8 +57,6 @@ class StreamHandler extends MonologStreamHandler
      * Writes the record down to the log.
      *
      * @param LogRecord $record Log record to process
-     *
-     * @return void
      */
     protected function write(LogRecord $record): void
     {
@@ -79,8 +77,6 @@ class StreamHandler extends MonologStreamHandler
 
     /**
      * Get a standard LineFormatter for file logging.
-     *
-     * @return LineFormatter
      */
     protected function getStandardFileFormatter(): LineFormatter
     {

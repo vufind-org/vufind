@@ -50,8 +50,6 @@ class NormalizedSearchTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a results manager to test with.
-     *
-     * @return MockObject&ResultsManager
      */
     protected function getResultsManager(): MockObject&ResultsManager
     {
@@ -60,8 +58,6 @@ class NormalizedSearchTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a results object to test with.
-     *
-     * @return Results
      */
     protected function getResults(): Results
     {
@@ -78,8 +74,6 @@ class NormalizedSearchTest extends \PHPUnit\Framework\TestCase
      * Get a normalized search object to test with.
      *
      * @param ?Results $results Results to normalize (null to use defaults)
-     *
-     * @return NormalizedSearch
      */
     protected function getNormalizedSearch(?Results $results = null): NormalizedSearch
     {
@@ -97,8 +91,6 @@ class NormalizedSearchTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getRawResults.
-     *
-     * @return void
      */
     public function testGetRawResults(): void
     {
@@ -109,8 +101,6 @@ class NormalizedSearchTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getMinified.
-     *
-     * @return void
      */
     public function testGetMinified(): void
     {
@@ -121,8 +111,6 @@ class NormalizedSearchTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getNormalizedResults.
-     *
-     * @return void
      */
     public function testGetNormalizedResults(): void
     {
@@ -138,8 +126,6 @@ class NormalizedSearchTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getUrl.
-     *
-     * @return void
      */
     public function testGetUrl(): void
     {
@@ -148,8 +134,6 @@ class NormalizedSearchTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getChecksum.
-     *
-     * @return void
      */
     public function testGetChecksum(): void
     {
@@ -158,8 +142,6 @@ class NormalizedSearchTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test positive equivalence.
-     *
-     * @return void
      */
     public function testEquivalentSearches(): void
     {
@@ -170,8 +152,6 @@ class NormalizedSearchTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test negative equivalence.
-     *
-     * @return void
      */
     public function testNonEquivalentSearches(): void
     {
@@ -185,8 +165,6 @@ class NormalizedSearchTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test handling of non-deminifiable search in equivalence.
-     *
-     * @return void
      */
     public function testNonDeminifiableSearchComparison(): void
     {

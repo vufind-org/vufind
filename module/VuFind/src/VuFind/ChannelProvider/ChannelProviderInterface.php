@@ -50,8 +50,6 @@ interface ChannelProviderInterface
      *
      * @param Params      $params  Search parameters to adjust
      * @param HttpRequest $request Current HTTP request
-     *
-     * @return void
      */
     public function configureSearchParams(Params $params, HttpRequest $request): void;
 
@@ -63,8 +61,6 @@ interface ChannelProviderInterface
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      * @param string       $context      Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
      */
     public function getFromRecord(
         RecordDriver $driver,
@@ -78,8 +74,6 @@ interface ChannelProviderInterface
      * @param Results $results      Search results
      * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded)
-     *
-     * @return array
      */
     public function getFromSearch(Results $results, ?string $channelToken = null): array;
 

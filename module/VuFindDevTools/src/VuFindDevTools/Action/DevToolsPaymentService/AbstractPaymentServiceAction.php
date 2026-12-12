@@ -72,8 +72,6 @@ abstract class AbstractPaymentServiceAction extends AbstractTemplateRenderingAct
      * Not secure, just for testing.
      *
      * @param array $params Request parameters
-     *
-     * @return string
      */
     protected function calculateSignature(array $params): string
     {
@@ -85,8 +83,6 @@ abstract class AbstractPaymentServiceAction extends AbstractTemplateRenderingAct
      * Add signature to a URL.
      *
      * @param string $url URL
-     *
-     * @return string
      */
     protected function addSignature(string $url): string
     {
@@ -103,8 +99,6 @@ abstract class AbstractPaymentServiceAction extends AbstractTemplateRenderingAct
      * @param ?string           $suffix Optional suffix that will get appended to the
      * object class name calling getCacheKey()
      * @param ?StorageInterface $cache  Optional non-default cache
-     *
-     * @return string
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getCacheKey(?string $suffix = null, ?StorageInterface $cache = null): string

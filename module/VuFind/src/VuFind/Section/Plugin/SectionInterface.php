@@ -53,8 +53,6 @@ interface SectionInterface extends ConfigSettingPropertiesInterface
 
     /**
      * Return section key.
-     *
-     * @return string
      */
     public function getSectionKey(): string;
 
@@ -69,15 +67,11 @@ interface SectionInterface extends ConfigSettingPropertiesInterface
 
     /**
      * Return section configuration.
-     *
-     * @return array
      */
     public function getSectionConfig(): array;
 
     /**
      * Return context variables that can be used to render the section.
-     *
-     * @return array
      */
     public function getSectionContext(): array;
 }

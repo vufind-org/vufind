@@ -48,8 +48,6 @@ interface ActionInterface
      * Set helper plugin manager.
      *
      * @param HelperPluginManager $helperPluginManager Helper plugin manager
-     *
-     * @return static
      */
     public function setHelperPluginManager(HelperPluginManager $helperPluginManager): static;
 
@@ -57,8 +55,6 @@ interface ActionInterface
      * Set route helper.
      *
      * @param RouteHelper $routeHelper Route helper
-     *
-     * @return static
      */
     public function setRouteHelper(RouteHelper $routeHelper): static;
 
@@ -66,8 +62,6 @@ interface ActionInterface
      * Set session settings.
      *
      * @param SessionSettings $sessionSettings Session settings
-     *
-     * @return static
      */
     public function setSessionSettings(SessionSettings $sessionSettings): static;
 }

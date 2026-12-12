@@ -94,8 +94,6 @@ class PageLocator
      * @param string $pageName   Page name
      * @param string $pattern    Filesystem pattern
      * @param string $language   Language
-     *
-     * @return string
      */
     protected function generateTemplateFromPattern(
         string $pathPrefix,

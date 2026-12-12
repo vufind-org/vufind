@@ -122,8 +122,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      *
      * @param ?string $category Category name
      * @param ?string $action   Action name
-     *
-     * @return ?string
      */
     public function getActionHandlerName(?string $category, ?string $action): ?string
     {
@@ -158,8 +156,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      * Resolve alias using auto-discovery as required.
      *
      * @param string $alias Alias
-     *
-     * @return string
      */
     protected function resolveAlias(string $alias): string
     {

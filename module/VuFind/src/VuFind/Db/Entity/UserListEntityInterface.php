@@ -51,8 +51,6 @@ interface UserListEntityInterface extends EntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
@@ -60,15 +58,11 @@ interface UserListEntityInterface extends EntityInterface
      * Set title.
      *
      * @param string $title Title
-     *
-     * @return static
      */
     public function setTitle(string $title): static;
 
     /**
      * Get title.
-     *
-     * @return string
      */
     public function getTitle(): string;
 
@@ -76,22 +70,16 @@ interface UserListEntityInterface extends EntityInterface
      * Set description.
      *
      * @param ?string $description Description
-     *
-     * @return static
      */
     public function setDescription(?string $description): static;
 
     /**
      * Get description.
-     *
-     * @return ?string
      */
     public function getDescription(): ?string;
 
     /**
      * Get list type.
-     *
-     * @return string
      */
     public function getType(): string;
 
@@ -99,8 +87,6 @@ interface UserListEntityInterface extends EntityInterface
      * Set list type.
      *
      * @param string $type Type of the user list
-     *
-     * @return static
      */
     public function setType(string $type): static;
 
@@ -108,15 +94,11 @@ interface UserListEntityInterface extends EntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static;
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime;
 
@@ -124,15 +106,11 @@ interface UserListEntityInterface extends EntityInterface
      * Set whether the list is public.
      *
      * @param bool $public Is the list public?
-     *
-     * @return static
      */
     public function setPublic(bool $public): static;
 
     /**
      * Is this a public list?
-     *
-     * @return bool
      */
     public function isPublic(): bool;
 
@@ -140,15 +118,11 @@ interface UserListEntityInterface extends EntityInterface
      * Set user.
      *
      * @param UserEntityInterface $user User owning the list.
-     *
-     * @return static
      */
     public function setUser(UserEntityInterface $user): static;
 
     /**
      * Get user.
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface;
 }

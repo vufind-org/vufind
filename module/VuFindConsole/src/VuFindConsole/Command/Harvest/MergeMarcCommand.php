@@ -81,8 +81,6 @@ class MergeMarcCommand extends Command
      * are appropriately included.
      *
      * @param SimpleXMLElement $record Record to reformat
-     *
-     * @return string
      */
     protected function recordXmlToString(SimpleXMLElement $record): string
     {
@@ -128,7 +126,6 @@ class MergeMarcCommand extends Command
      * @param string $filePath File to load
      *
      * @throws \Exception
-     * @return SimpleXMLElement
      */
     protected function loadXmlContents(string $filePath): SimpleXMLElement
     {
@@ -158,8 +155,6 @@ class MergeMarcCommand extends Command
      *
      * @param string          $filePath XML filename
      * @param OutputInterface $output   Output stream
-     *
-     * @return void
      */
     protected function outputRecordsFromFile(
         string $filePath,

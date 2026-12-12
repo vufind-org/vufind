@@ -48,8 +48,6 @@ trait TranslatorTrait
      *
      * @param array  $translations Key => value translation map.
      * @param string $locale       Locale, default to 'en'
-     *
-     * @return MockObject&Translator
      */
     protected function getMockTranslator(array $translations, string $locale = 'en'): MockObject&Translator
     {

@@ -70,7 +70,6 @@ class Clickatell extends AbstractBase
      * @param string  $message  The message to send
      *
      * @throws \VuFind\Exception\Mail
-     * @return void
      */
     public function text(string $provider, string $to, ?string $from, string $message): void
     {
@@ -93,8 +92,6 @@ class Clickatell extends AbstractBase
      * Get a list of carriers supported by the module. Returned as an array of
      * associative arrays indexed by carrier ID and containing "name" and "domain"
      * keys.
-     *
-     * @return array
      */
     public function getCarriers(): array
     {
@@ -105,8 +102,6 @@ class Clickatell extends AbstractBase
 
     /**
      * Get API username.
-     *
-     * @return string
      */
     protected function getApiUsername(): string
     {
@@ -115,8 +110,6 @@ class Clickatell extends AbstractBase
 
     /**
      * Get API password.
-     *
-     * @return string
      */
     protected function getApiPassword(): string
     {
@@ -125,8 +118,6 @@ class Clickatell extends AbstractBase
 
     /**
      * Get API ID.
-     *
-     * @return string
      */
     protected function getApiId(): string
     {
@@ -138,8 +129,6 @@ class Clickatell extends AbstractBase
      *
      * @param string $to      The phone number at the provider
      * @param string $message The message to send
-     *
-     * @return string
      */
     protected function getApiUrl(string $to, string $message): string
     {
@@ -162,8 +151,6 @@ class Clickatell extends AbstractBase
      * Format message for texting.
      *
      * @param string $message Message to format
-     *
-     * @return string
      */
     protected function formatMessage(string $message): string
     {

@@ -50,8 +50,6 @@ trait ResourceSortTrait
      * @param string $sort  Field to use for sorting (may include
      *                      'desc' qualifier)
      * @param string $alias Alias to the resource table (defaults to 'r')
-     *
-     * @return array
      */
     protected function getResourceOrderByClause(string $sort, string $alias = 'r'): array
     {

@@ -55,8 +55,6 @@ class ClassMetadataFactory extends \Doctrine\ORM\Mapping\ClassMetadataFactory im
      *
      * @param string $alias  Name to be mapped.
      * @param string $target Target name.
-     *
-     * @return void
      */
     public function addAlias(string $alias, string $target): void
     {
@@ -67,8 +65,6 @@ class ClassMetadataFactory extends \Doctrine\ORM\Mapping\ClassMetadataFactory im
      * Set all aliases.
      *
      * @param array $aliases Aliases with names to map as keys and targets as values.
-     *
-     * @return void
      */
     public function setAliases(array $aliases): void
     {
@@ -79,8 +75,6 @@ class ClassMetadataFactory extends \Doctrine\ORM\Mapping\ClassMetadataFactory im
      * Gets the class metadata descriptor for a class.
      *
      * @param string $className The name of the class.
-     *
-     * @return ClassMetadata
      *
      * @throws ReflectionException
      * @throws MappingException
@@ -94,8 +88,6 @@ class ClassMetadataFactory extends \Doctrine\ORM\Mapping\ClassMetadataFactory im
      * Checks whether the factory has the metadata for a class loaded already.
      *
      * @param string $className Class name.
-     *
-     * @return bool
      */
     public function hasMetadataFor(string $className): bool
     {
@@ -109,8 +101,6 @@ class ClassMetadataFactory extends \Doctrine\ORM\Mapping\ClassMetadataFactory im
      *
      * @param string        $className Class name.
      * @param ClassMetadata $class     Metadata.
-     *
-     * @return void
      */
     public function setMetadataFor(string $className, ClassMetadata $class): void
     {
@@ -126,8 +116,6 @@ class ClassMetadataFactory extends \Doctrine\ORM\Mapping\ClassMetadataFactory im
      * the current class in the PHP class hierarchy.
      * @param array          $nonSuperclassParents All parent class names that are not marked as mapped superclasses,
      * with the direct parent class being the first and the root entity class the last element.
-     *
-     * @return void
      */
     protected function doLoadMetadata(
         $class,
@@ -157,8 +145,6 @@ class ClassMetadataFactory extends \Doctrine\ORM\Mapping\ClassMetadataFactory im
      * Maps any aliased class or interface name to the target entity.
      *
      * @param string $className Class name.
-     *
-     * @return string
      */
     protected function resolveClassName(string $className): string
     {

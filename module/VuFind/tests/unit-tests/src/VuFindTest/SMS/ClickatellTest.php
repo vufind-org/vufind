@@ -54,8 +54,6 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -67,8 +65,6 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test carrier list.
-     *
-     * @return void
      */
     public function testCarriers(): void
     {
@@ -81,8 +77,6 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unknown exception message error.
-     *
-     * @return void
      */
     public function testUnknownException(): void
     {
@@ -119,8 +113,6 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful query.
-     *
-     * @return void
      */
     public function testSuccessResponse(): void
     {
@@ -144,8 +136,6 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unexpected response.
-     *
-     * @return void
      */
     public function testUnexpectedResponse(): void
     {
@@ -174,8 +164,6 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unsuccessful query.
-     *
-     * @return void
      */
     public function testFailureResponse(): void
     {
@@ -203,8 +191,6 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an exception in the mail client.
-     *
-     * @return void
      */
     public function testClientException(): void
     {
@@ -233,8 +219,6 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?Client $client HTTP client (null for default)
      * @param ?array  $config Configuration (null for default)
-     *
-     * @return Clickatell
      */
     protected function getClickatell(?Client $client = null, ?array $config = null): Clickatell
     {
@@ -252,8 +236,6 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get default configuration.
-     *
-     * @return array
      */
     protected function getDefaultConfig(): array
     {
@@ -268,8 +250,6 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock HTTP client.
-     *
-     * @return Client&MockObject
      */
     protected function getMockClient(): Client&MockObject
     {

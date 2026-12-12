@@ -60,8 +60,6 @@ class HistoryLabel
      * Return a label for the specified class (if configured).
      *
      * @param string $class The search class ID of the active search
-     *
-     * @return string
      */
     public function __invoke($class): string
     {

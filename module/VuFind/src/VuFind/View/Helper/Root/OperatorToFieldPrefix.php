@@ -44,8 +44,6 @@ class OperatorToFieldPrefix
      * Given a Boolean operator from a filter, convert it into a VuFind URL field prefix.
      *
      * @param string $operator Boolean operator (AND/OR/NOT)
-     *
-     * @return string
      */
     public function __invoke(string $operator): string
     {

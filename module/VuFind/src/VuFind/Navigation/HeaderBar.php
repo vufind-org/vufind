@@ -111,8 +111,6 @@ class HeaderBar extends AbstractMenu
      * @param string               $setting    Setting key
      * @param array<string, mixed> $context    Setting keys and values to be used in evaluation (optional)
      * @param string               $contextKey Key identifying the context (optional)
-     *
-     * @return bool
      */
     public function isRequiredSetting(
         string $setting,
@@ -137,8 +135,6 @@ class HeaderBar extends AbstractMenu
 
     /**
      * Return context variables that can be used to render the section.
-     *
-     * @return array
      */
     public function getSectionContext(): array
     {
@@ -151,8 +147,6 @@ class HeaderBar extends AbstractMenu
 
     /**
      * Get default menu configuration.
-     *
-     * @return array
      */
     public static function getDefaultMenuConfig(): array
     {
@@ -189,8 +183,6 @@ class HeaderBar extends AbstractMenu
 
     /**
      * Check whether to show feedback item.
-     *
-     * @return bool
      */
     public function checkFeedback(): bool
     {
@@ -199,8 +191,6 @@ class HeaderBar extends AbstractMenu
 
     /**
      * Check whether to show cart item.
-     *
-     * @return bool
      */
     public function checkCart(): bool
     {
@@ -209,8 +199,6 @@ class HeaderBar extends AbstractMenu
 
     /**
      * Check whether to show account item.
-     *
-     * @return bool
      */
     public function checkAccount(): bool
     {
@@ -219,8 +207,6 @@ class HeaderBar extends AbstractMenu
 
     /**
      * Check whether to show theme options item.
-     *
-     * @return bool
      */
     public function checkThemeOptions(): bool
     {
@@ -230,8 +216,6 @@ class HeaderBar extends AbstractMenu
 
     /**
      * Check whether to show all languages item.
-     *
-     * @return bool
      */
     public function checkAllLangs(): bool
     {

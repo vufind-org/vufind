@@ -176,8 +176,6 @@ abstract class Results
 
     /**
      * Copy constructor.
-     *
-     * @return void
      */
     public function __clone(): void
     {
@@ -189,8 +187,6 @@ abstract class Results
 
     /**
      * Get the search parameters object.
-     *
-     * @return \VuFind\Search\Base\Params
      */
     public function getParams(): \VuFind\Search\Base\Params
     {
@@ -201,8 +197,6 @@ abstract class Results
      * Set the search parameters object.
      *
      * @param \VuFind\Search\Base\Params $params Parameters to set
-     *
-     * @return void
      */
     public function setParams(\VuFind\Search\Base\Params $params): void
     {
@@ -211,8 +205,6 @@ abstract class Results
 
     /**
      * Get the search options object.
-     *
-     * @return \VuFind\Search\Base\Options
      */
     public function getOptions(): \VuFind\Search\Base\Options
     {
@@ -221,8 +213,6 @@ abstract class Results
 
     /**
      * Options for UrlQueryHelper.
-     *
-     * @return array
      */
     protected function getUrlQueryHelperOptions(): array
     {
@@ -231,8 +221,6 @@ abstract class Results
 
     /**
      * Get the URL helper for this object.
-     *
-     * @return \VuFind\Search\UrlQueryHelper
      */
     public function getUrlQuery(): \VuFind\Search\UrlQueryHelper
     {
@@ -252,8 +240,6 @@ abstract class Results
      *
      * @param string $key   Name of helper to set
      * @param object $value Helper object
-     *
-     * @return void
      */
     public function setHelper(string $key, object $value): void
     {
@@ -264,8 +250,6 @@ abstract class Results
      * Store an empty response with an error message instead of performing a search.
      *
      * @param string|array $error Error message(s) to display to user.
-     *
-     * @return void
      */
     protected function storeErrorResponse(string|array $error): void
     {
@@ -276,8 +260,6 @@ abstract class Results
 
     /**
      * Actually execute the search.
-     *
-     * @return void
      */
     public function performAndProcessSearch(): void
     {
@@ -309,15 +291,11 @@ abstract class Results
      * Abstract support method for performAndProcessSearch -- perform a search based
      * on the parameters passed to the object. This method is responsible for
      * filling in all of the key class properties: results, resultTotal, etc.
-     *
-     * @return void
      */
     abstract protected function performSearch(): void;
 
     /**
      * Get spelling suggestion information.
-     *
-     * @return array
      */
     public function getSpellingSuggestions(): array
     {
@@ -327,8 +305,6 @@ abstract class Results
 
     /**
      * Get total count of records in the result set (not just current page).
-     *
-     * @return int
      */
     public function getResultTotal(): int
     {
@@ -340,8 +316,6 @@ abstract class Results
 
     /**
      * Get last available page.
-     *
-     * @return int
      */
     public function getLastAvailablePage(): int
     {
@@ -353,8 +327,6 @@ abstract class Results
      * Manually override the start record number.
      *
      * @param ?int $rec Record number to use.
-     *
-     * @return void
      */
     public function overrideStartRecord(?int $rec): void
     {
@@ -363,8 +335,6 @@ abstract class Results
 
     /**
      * Get record number for start of range represented by current result set.
-     *
-     * @return int
      */
     public function getStartRecord(): int
     {
@@ -383,8 +353,6 @@ abstract class Results
 
     /**
      * Get record number for end of range represented by current result set.
-     *
-     * @return int
      */
     public function getEndRecord(): int
     {
@@ -404,8 +372,6 @@ abstract class Results
 
     /**
      * Basic 'getter' for search results.
-     *
-     * @return array
      */
     public function getResults(): array
     {
@@ -417,8 +383,6 @@ abstract class Results
 
     /**
      * Get field stats.
-     *
-     * @return array
      */
     public function getFieldStats(): array
     {
@@ -427,8 +391,6 @@ abstract class Results
 
     /**
      * Basic 'getter' for errors.
-     *
-     * @return array
      */
     public function getErrors(): array
     {
@@ -440,8 +402,6 @@ abstract class Results
 
     /**
      * Basic 'getter' of search backend identifier.
-     *
-     * @return ?string
      */
     public function getBackendId(): ?string
     {
@@ -450,8 +410,6 @@ abstract class Results
 
     /**
      * Basic 'getter' for ID of saved search.
-     *
-     * @return ?int
      */
     public function getSearchId(): ?int
     {
@@ -460,8 +418,6 @@ abstract class Results
 
     /**
      * Is the current search saved in the database?
-     *
-     * @return bool
      */
     public function isSavedSearch(): bool
     {
@@ -479,7 +435,6 @@ abstract class Results
      * How frequently (in days) will the current user be notified about updates to
      * these search results (0 = never)?
      *
-     * @return int
      * @throws \Exception
      */
     public function getNotificationFrequency(): int
@@ -499,8 +454,6 @@ abstract class Results
      * mark whether this search is saved and what its database ID is.
      *
      * @param SearchEntityInterface $row Relevant database row.
-     *
-     * @return void
      */
     public function updateSaveStatus(SearchEntityInterface $row): void
     {
@@ -515,8 +468,6 @@ abstract class Results
     /**
      * Start the timer to figure out how long a query takes. Complements
      * stopQueryTimer().
-     *
-     * @return void
      */
     protected function startQueryTimer(): void
     {
@@ -528,8 +479,6 @@ abstract class Results
     /**
      * End the timer to figure out how long a query takes. Complements
      * startQueryTimer().
-     *
-     * @return void
      */
     protected function stopQueryTimer(): void
     {
@@ -540,8 +489,6 @@ abstract class Results
 
     /**
      * Basic 'getter' for query speed.
-     *
-     * @return float
      */
     public function getQuerySpeed(): float
     {
@@ -553,8 +500,6 @@ abstract class Results
 
     /**
      * Basic 'getter' for query start time.
-     *
-     * @return float
      */
     public function getStartTime(): float
     {
@@ -566,8 +511,6 @@ abstract class Results
 
     /**
      * Get a paginator for the result set.
-     *
-     * @return Paginator
      */
     public function getPaginator(): Paginator
     {
@@ -590,8 +533,6 @@ abstract class Results
 
     /**
      * Basic 'getter' for suggestion list.
-     *
-     * @return array
      */
     public function getRawSuggestions(): array
     {
@@ -603,8 +544,6 @@ abstract class Results
 
     /**
      * Get the scores of the results.
-     *
-     * @return array
      */
     public function getScores(): array
     {
@@ -614,8 +553,6 @@ abstract class Results
 
     /**
      * Getting the highest relevance of all the results.
-     *
-     * @return ?float
      */
     public function getMaxScore(): ?float
     {
@@ -629,8 +566,6 @@ abstract class Results
      * Extra data can be used to store local implementation-specific information.
      * Contents must be serializable. It is recommended to make the array as small
      * as possible.
-     *
-     * @return array
      */
     public function getExtraData(): array
     {
@@ -642,8 +577,6 @@ abstract class Results
      * Set extra data for the search.
      *
      * @param array $data Extra data
-     *
-     * @return void
      */
     public function setExtraData(array $data): void
     {
@@ -657,8 +590,6 @@ abstract class Results
      * Add settings to a minified object.
      *
      * @param \VuFind\Search\Minified $minified Minified Search Object
-     *
-     * @return void
      */
     public function minify(\VuFind\Search\Minified &$minified): void
     {
@@ -675,8 +606,6 @@ abstract class Results
      * Restore settings from a minified object found in the database.
      *
      * @param \VuFind\Search\Minified $minified Minified Search Object
-     *
-     * @return void
      */
     public function deminify(\VuFind\Search\Minified $minified): void
     {
@@ -694,8 +623,6 @@ abstract class Results
      *
      * @param string $location Name of location to use as a filter (null to get
      * associative array of all locations); legal non-null values: 'top', 'side'
-     *
-     * @return array
      */
     public function getRecommendations(string $location = 'top'): array
     {
@@ -709,8 +636,6 @@ abstract class Results
      * Set the recommendation objects (see \VuFind\Search\RecommendListener).
      *
      * @param array $recommend Recommendations
-     *
-     * @return void
      */
     public function setRecommendations(array $recommend): void
     {
@@ -719,8 +644,6 @@ abstract class Results
 
     /**
      * Return search service.
-     *
-     * @return SearchService
      *
      * @todo May better error handling, throw a custom exception if search service
      * not present
@@ -732,8 +655,6 @@ abstract class Results
 
     /**
      * Translate a string if a translator is available (proxies method in Options).
-     *
-     * @return string
      */
     public function translate(): string
     {
@@ -745,8 +666,6 @@ abstract class Results
 
     /**
      * Get URL query helper factory.
-     *
-     * @return UrlQueryHelperFactory
      */
     protected function getUrlQueryHelperFactory(): UrlQueryHelperFactory
     {
@@ -760,8 +679,6 @@ abstract class Results
      * Set URL query helper factory.
      *
      * @param UrlQueryHelperFactory $factory UrlQueryHelperFactory object
-     *
-     * @return void
      */
     public function setUrlQueryHelperFactory(UrlQueryHelperFactory $factory): void
     {
@@ -772,8 +689,6 @@ abstract class Results
      * Set hierarchical facet helper.
      *
      * @param HierarchicalFacetHelperInterface $helper Hierarchical facet helper
-     *
-     * @return void
      */
     public function setHierarchicalFacetHelper(
         HierarchicalFacetHelperInterface $helper
@@ -838,8 +753,6 @@ abstract class Results
 
     /**
      * Check if the results provide only a restricted view.
-     *
-     * @return bool
      */
     public function isRestrictedView(): bool
     {
@@ -848,8 +761,6 @@ abstract class Results
 
     /**
      * Get the extra search details.
-     *
-     * @return ?array
      */
     public function getExtraSearchBackendDetails(): ?array
     {
@@ -947,8 +858,6 @@ abstract class Results
      * @param array $filter             Array of field => on-screen description listing
      * all of the desired facet fields
      * @param array $hierarchicalFacets List of hierarchical facets
-     *
-     * @return void
      */
     protected function addExcludeFilters(array &$result, array $filter, array $hierarchicalFacets): void
     {
@@ -1010,8 +919,6 @@ abstract class Results
      * @param array                       $result             Facet data arrays (passed by reference)
      * @param array                       $hierarchicalFacets List of hierarchical facets
      * @param \VuFind\Search\Base\Options $options            Search options object
-     *
-     * @return void
      */
     protected function setDisplayTextForFacetValues(
         array &$result,
@@ -1053,8 +960,6 @@ abstract class Results
      * @param array                       $result             Facet data arrays (passed by reference)
      * @param array                       $hierarchicalFacets List of hierarchical facets
      * @param \VuFind\Search\Base\Options $options            Search options object
-     *
-     * @return void
      */
     protected function buildHierarchicalFacets(
         array &$result,

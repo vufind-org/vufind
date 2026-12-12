@@ -44,8 +44,6 @@ class AdminTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the admin module is disabled by default.
-     *
-     * @return void
      */
     public function testDisabledByDefault(): void
     {
@@ -70,8 +68,6 @@ class AdminTest extends \VuFindTest\Integration\MinkTestCase
      * Test that admin themes are applied correctly.
      *
      * @param bool $enabled Should we enable the admin theme?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('adminThemeProvider')]
     public function testAdminTheme(bool $enabled): void

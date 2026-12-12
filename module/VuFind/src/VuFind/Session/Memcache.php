@@ -70,8 +70,6 @@ class Memcache extends AbstractBase
      *
      * @param ?array                    $config Session configuration ([Session] section of config.ini)
      * @param \Memcache|\Memcached|null $client Optional Memcache client object
-     *
-     * @return void
      */
     protected function connect(?array $config, ?object $client): void
     {
@@ -116,8 +114,6 @@ class Memcache extends AbstractBase
      * expected. Return empty string if there is no data to read.
      *
      * @param string $sessId The session ID to read
-     *
-     * @return string
      */
     public function read($sessId): string
     {
@@ -136,8 +132,6 @@ class Memcache extends AbstractBase
      * session_destroy() and takes the session id as its only parameter.
      *
      * @param string $sessId The session ID to destroy
-     *
-     * @return bool
      */
     public function destroy($sessId): bool
     {
@@ -153,8 +147,6 @@ class Memcache extends AbstractBase
      *
      * @param string $sessId The current session ID
      * @param string $data   The session data to write
-     *
-     * @return bool
      */
     protected function saveSession($sessId, $data): bool
     {

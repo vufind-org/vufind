@@ -54,8 +54,6 @@ class CookieConsentTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test inactive helper.
-     *
-     * @return void
      */
     public function testHelperInactive(): void
     {
@@ -67,8 +65,6 @@ class CookieConsentTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test helper without consent.
-     *
-     * @return void
      */
     public function testHelperWithoutConsent(): void
     {
@@ -98,8 +94,6 @@ class CookieConsentTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test helper with consent.
-     *
-     * @return void
      */
     public function testHelperWithConsent(): void
     {
@@ -137,8 +131,6 @@ class CookieConsentTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test helper with non-matching consent revision.
-     *
-     * @return void
      */
     public function testHelperWithBadConsentRevision(): void
     {
@@ -176,8 +168,6 @@ class CookieConsentTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test helper with a bot.
-     *
-     * @return void
      */
     public function testHelperWithBot(): void
     {
@@ -187,8 +177,6 @@ class CookieConsentTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test rendering without position.
-     *
-     * @return void
      */
     public function testHelperWithoutPosition(): void
     {
@@ -203,8 +191,6 @@ class CookieConsentTest extends \PHPUnit\Framework\TestCase
      * @param array  $cookies      Cookies
      * @param bool   $expectRender Expect a call to view renderer?
      * @param string $userAgent    User agent string
-     *
-     * @return CookieConsent
      */
     protected function getCookieConsent(
         array $config,
@@ -249,8 +235,6 @@ class CookieConsentTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $config  Main config
      * @param array $cookies Cookies
-     *
-     * @return array
      */
     protected function getExpectedHelperMethodResults(array $config, array $cookies): array
     {
@@ -322,8 +306,6 @@ class CookieConsentTest extends \PHPUnit\Framework\TestCase
      * Get cookie consent configuration.
      *
      * @param string $filename Consent config fixture name
-     *
-     * @return array
      */
     protected function getConsentConfig(
         string $filename = 'CookieConsent.yaml'
@@ -338,8 +320,6 @@ class CookieConsentTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $config  Main configuration
      * @param array $cookies Cookies
-     *
-     * @return CookieManager
      */
     protected function getCookieManager(array $config, array $cookies): CookieManager
     {

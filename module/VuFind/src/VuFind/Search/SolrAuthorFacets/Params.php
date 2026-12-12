@@ -45,8 +45,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     public function initFromRequest(array $request): void
     {
@@ -92,8 +90,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initView(array $request): void
     {

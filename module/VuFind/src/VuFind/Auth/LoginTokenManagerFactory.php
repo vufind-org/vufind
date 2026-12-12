@@ -95,8 +95,6 @@ class LoginTokenManagerFactory implements \Laminas\ServiceManager\Factory\Factor
 
     /**
      * Create a Browscap instance.
-     *
-     * @return Browscap
      */
     public function getBrowscap(): Browscap
     {

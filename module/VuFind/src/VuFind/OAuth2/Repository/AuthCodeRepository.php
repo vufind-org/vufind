@@ -74,8 +74,6 @@ class AuthCodeRepository extends AbstractTokenRepository implements AuthCodeRepo
 
     /**
      * Create a new authentication code.
-     *
-     * @return AuthCodeEntityInterface
      */
     public function getNewAuthCode(): AuthCodeEntityInterface
     {
@@ -86,8 +84,6 @@ class AuthCodeRepository extends AbstractTokenRepository implements AuthCodeRepo
      * Persists a new authentication code to permanent storage.
      *
      * @param AuthCodeEntityInterface $entity Authentication code entity
-     *
-     * @return void
      *
      * @throws InvalidArgumentException
      */
@@ -100,8 +96,6 @@ class AuthCodeRepository extends AbstractTokenRepository implements AuthCodeRepo
      * Revoke an authentication code.
      *
      * @param string $tokenId Token ID
-     *
-     * @return void
      */
     public function revokeAuthCode($tokenId): void
     {

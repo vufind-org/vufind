@@ -49,8 +49,6 @@ class LoginTokenService extends AbstractDbService implements
 {
     /**
      * Create a new login token entity.
-     *
-     * @return LoginTokenEntityInterface
      */
     public function createEntity(): LoginTokenEntityInterface
     {
@@ -67,8 +65,6 @@ class LoginTokenService extends AbstractDbService implements
      * @param string              $platform  User platform
      * @param int                 $expires   Token expiration timestamp
      * @param string              $sessionId Session associated with the token
-     *
-     * @return LoginTokenEntityInterface
      */
     public function createAndPersistToken(
         UserEntityInterface $user,
@@ -97,7 +93,6 @@ class LoginTokenService extends AbstractDbService implements
      *
      * @param array $token array containing user id, token and series
      *
-     * @return ?LoginTokenEntityInterface
      * @throws LoginTokenException
      */
     public function matchToken(array $token): ?LoginTokenEntityInterface
@@ -123,8 +118,6 @@ class LoginTokenService extends AbstractDbService implements
      * Delete a token with given id.
      *
      * @param int $id id
-     *
-     * @return void
      */
     protected function deleteById(int $id): void
     {
@@ -140,8 +133,6 @@ class LoginTokenService extends AbstractDbService implements
      *
      * @param string $series         series
      * @param ?int   $currentTokenId Current token ID to keep
-     *
-     * @return void
      */
     public function deleteBySeries(string $series, ?int $currentTokenId = null): void
     {
@@ -161,8 +152,6 @@ class LoginTokenService extends AbstractDbService implements
      * Delete all tokens for a user.
      *
      * @param UserEntityInterface|int $userOrId User entity object or identifier
-     *
-     * @return void
      */
     public function deleteByUser(UserEntityInterface|int $userOrId): void
     {

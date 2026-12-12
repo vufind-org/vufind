@@ -115,8 +115,6 @@ abstract class AbstractBase implements
      * Initialize the handler.
      *
      * @param array $paymentConfig Online payment configuration
-     *
-     * @return void
      */
     public function init(array $paymentConfig): void
     {
@@ -141,8 +139,6 @@ abstract class AbstractBase implements
      * Generate the internal payment transaction identifier.
      *
      * @param array $patron Patron
-     *
-     * @return string
      */
     protected function generateLocalIdentifier(array $patron): string
     {
@@ -154,8 +150,6 @@ abstract class AbstractBase implements
      *
      * @param string $url    URL
      * @param array  $params Parameters to add
-     *
-     * @return string
      */
     protected function addQueryParams(string $url, array $params): string
     {
@@ -173,8 +167,6 @@ abstract class AbstractBase implements
      * @param array               $patron           Patron
      * @param int                 $amount           Amount (excluding service fee)
      * @param array               $fines            Fines data
-     *
-     * @return PaymentEntityInterface
      */
     protected function createPaymentEntity(
         string $localIdentifier,
@@ -201,8 +193,6 @@ abstract class AbstractBase implements
      *
      * @param string                 $url     URL
      * @param PaymentEntityInterface $payment Payment
-     *
-     * @return Response
      */
     protected function redirectToPayment(string $url, PaymentEntityInterface $payment): Response
     {
@@ -218,8 +208,6 @@ abstract class AbstractBase implements
      * Parse a mappings configuration to an array.
      *
      * @param string $mappings Mappings
-     *
-     * @return array
      */
     protected function parseMappings(string $mappings): array
     {
@@ -246,8 +234,6 @@ abstract class AbstractBase implements
      *
      * @param string $msg  Error message
      * @param array  $data Additional data to log
-     *
-     * @return void
      */
     protected function logPaymentError(string $msg, array $data = []): void
     {
@@ -263,8 +249,6 @@ abstract class AbstractBase implements
      *
      * @param array $data  Data array
      * @param int   $level Indentation level
-     *
-     * @return string
      */
     protected function dumpData(array $data, int $level = 0): string
     {
@@ -299,8 +283,6 @@ abstract class AbstractBase implements
 
     /**
      * Get user's locale string (e.g. 'en' or 'en-GB').
-     *
-     * @return string
      */
     protected function getCurrentLocale(): string
     {
@@ -310,8 +292,6 @@ abstract class AbstractBase implements
 
     /**
      * Get two character language code from user's current locale.
-     *
-     * @return string
      */
     protected function getCurrentLanguageCode(): string
     {
@@ -321,8 +301,6 @@ abstract class AbstractBase implements
 
     /**
      * Get the currency code.
-     *
-     * @return string
      */
     protected function getCurrencyCode(): string
     {
@@ -331,8 +309,6 @@ abstract class AbstractBase implements
 
     /**
      * Get service fee.
-     *
-     * @return int
      */
     protected function getServiceFee(): int
     {
@@ -341,8 +317,6 @@ abstract class AbstractBase implements
 
     /**
      * Get the default product code.
-     *
-     * @return ?string
      */
     protected function getDefaultProductCode(): ?string
     {
@@ -351,8 +325,6 @@ abstract class AbstractBase implements
 
     /**
      * Get the service fee product code.
-     *
-     * @return ?string
      */
     protected function getServiceFeeProductCode(): ?string
     {
@@ -373,8 +345,6 @@ abstract class AbstractBase implements
      * Get source ILS for patron.
      *
      * @param array $patron Patron
-     *
-     * @return string
      */
     protected function getSourceIls(array $patron): string
     {
@@ -385,8 +355,6 @@ abstract class AbstractBase implements
      * Get a product code for a fine.
      *
      * @param array $fine Fine
-     *
-     * @return ?string
      */
     protected function getFineProductCode(array $fine): ?string
     {
@@ -430,8 +398,6 @@ abstract class AbstractBase implements
      *
      * @param array $fine      Fine
      * @param int   $maxLength Maximum length of the description
-     *
-     * @return string
      */
     protected function getFineDescription(array $fine, int $maxLength): string
     {

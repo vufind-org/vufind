@@ -89,7 +89,6 @@ class TabManager
      *
      * @param string $context Context to initialize
      *
-     * @return void
      * @throws \Exception
      */
     public function setContext(string $context): void
@@ -103,8 +102,6 @@ class TabManager
 
     /**
      * Initialize the current context (if not already initialized).
-     *
-     * @return void
      */
     protected function initializeCurrentContext(): void
     {
@@ -121,8 +118,6 @@ class TabManager
      * @param AbstractRecordDriver $driver  Record driver
      * @param string               $setting Key to load from configuration
      * @param array|string|null    $default Default to use if no setting found
-     *
-     * @return array|string|null
      */
     protected function getConfigByClass(
         AbstractRecordDriver $driver,
@@ -147,8 +142,6 @@ class TabManager
      * the provided tab configuration array.
      *
      * @param AbstractRecordDriver $driver Record driver
-     *
-     * @return array
      */
     protected function getTabServiceNames(AbstractRecordDriver $driver): array
     {
@@ -159,8 +152,6 @@ class TabManager
      * Get an array of tabs names configured to load via AJAX in the background.
      *
      * @param AbstractRecordDriver $driver Record driver
-     *
-     * @return array
      */
     public function getBackgroundTabNames(AbstractRecordDriver $driver): array
     {
@@ -170,8 +161,6 @@ class TabManager
     /**
      * Get an array of extra JS scripts by looking up the provided record driver in
      * the provided tab configuration array.
-     *
-     * @return array
      */
     public function getExtraScripts(): array
     {
@@ -187,8 +176,6 @@ class TabManager
      * from getTabsForRecord()).
      * @param ?string              $fallback Fallback to use if no tab specified
      * or matched.
-     *
-     * @return string
      */
     public function getDefaultTabForRecord(
         AbstractRecordDriver $driver,
@@ -221,8 +208,6 @@ class TabManager
      * @param ?\Laminas\Http\Request $request  User request (optional)
      * @param ?string                $fallback Fallback default tab to use if no
      * tab specified or matched.
-     *
-     * @return array
      */
     public function getTabDetailsForRecord(
         AbstractRecordDriver $driver,

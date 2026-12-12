@@ -59,8 +59,6 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider describing OAI servers.
-     *
-     * @return \Iterator
      */
     public static function serverProvider(): \Iterator
     {
@@ -72,8 +70,6 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
      * Test that OAI-PMH is disabled by default.
      *
      * @param string $path URL path to OAI-PMH server.
-     *
-     * @return void
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     #[\PHPUnit\Framework\Attributes\DataProvider('serverProvider')]
@@ -92,8 +88,6 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
      * Test that a verb is required when enabled.
      *
      * @param string $path URL path to OAI-PMH server.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('serverProvider')]
     public function testVerbRequired(string $path): void
@@ -108,8 +102,6 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
      * Test that an identify response is provided and includes an appropriate repository name.
      *
      * @param string $path URL path to OAI-PMH server.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('serverProvider')]
     public function testIdentifyResponseRepositoryName(string $path): void
@@ -125,8 +117,6 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test the ListRecords verb.
-     *
-     * @return void
      */
     public function testListRecords(): void
     {

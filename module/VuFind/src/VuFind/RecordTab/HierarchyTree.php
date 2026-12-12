@@ -201,8 +201,6 @@ class HierarchyTree extends AbstractBase
 
     /**
      * Disable record preview when screen width is narrow.
-     *
-     * @return bool
      */
     public function hidePreviewInNarrowDisplays(): bool
     {
@@ -213,8 +211,6 @@ class HierarchyTree extends AbstractBase
     /**
      * Get the current active record. Returns record driver if there is an active
      * record or null otherwise.
-     *
-     * @return ?\VuFind\RecordDriver\AbstractBase
      */
     public function getActiveRecord(): ?\VuFind\RecordDriver\AbstractBase
     {

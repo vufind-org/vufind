@@ -53,8 +53,6 @@ class ByTitleActionTest extends AbstractCollectionsActionTestCase
      * Get a mock search service whose title lookup returns the given record drivers.
      *
      * @param array $records Record drivers to return
-     *
-     * @return \VuFindSearch\Service
      */
     protected function getSearchServiceReturningRecords(array $records): \VuFindSearch\Service
     {
@@ -65,8 +63,6 @@ class ByTitleActionTest extends AbstractCollectionsActionTestCase
 
     /**
      * Test that a single matching collection redirects straight to that collection.
-     *
-     * @return void
      */
     public function testSingleResultRedirectsToCollection(): void
     {
@@ -93,8 +89,6 @@ class ByTitleActionTest extends AbstractCollectionsActionTestCase
 
     /**
      * Test that multiple matches render the list of collections.
-     *
-     * @return void
      */
     public function testMultipleResultsRenderList(): void
     {
@@ -118,8 +112,6 @@ class ByTitleActionTest extends AbstractCollectionsActionTestCase
     /**
      * Test that the title input is turned into a hierachy_title search command with the configured browse limit,
      * and it escapes embedded quotes.
-     *
-     * @return void
      */
     public function testTitleBuildsExpectedSearchCommand(): void
     {
@@ -147,8 +139,6 @@ class ByTitleActionTest extends AbstractCollectionsActionTestCase
 
     /**
      * Test that no matches render the empty list rather than redirecting.
-     *
-     * @return void
      */
     public function testNoResultsRenderList(): void
     {

@@ -62,8 +62,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test setUp function, before every test.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -77,8 +75,6 @@ class GetThisLoaderTest extends TestCase
      * Getter for the loader.
      *
      * @param ?array $config Config to use instead of default
-     *
-     * @return GetThisLoader
      */
     public function getGetThis(?array $config = null): GetThisLoader
     {
@@ -90,8 +86,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Create a mock record driver for Solr.
-     *
-     * @return SolrDefault&MockObject
      */
     public function getMockRecordDriver(): SolrDefault&MockObject
     {
@@ -136,8 +130,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method areItemsSupported.
-     *
-     * @return void
      */
     public function testItemsSupported(): void
     {
@@ -148,8 +140,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method getItems, getItem, setItems, setItemById.
-     *
-     * @return void
      */
     public function testItems(): void
     {
@@ -291,7 +281,6 @@ class GetThisLoaderTest extends TestCase
      * @param array $items    Items for GetThis loader
      * @param array $expected Expected templates to display
      *
-     * @return void
      * @throws Exception
      */
     #[DataProvider('provideConfigConditionsFunctionsData')]
@@ -400,7 +389,6 @@ class GetThisLoaderTest extends TestCase
      * @param array $templateConfig Sub config for GetThis loader templates
      * @param array $expected       Expected templates to display
      *
-     * @return void
      * @throws Exception
      */
     #[DataProvider('provideAdvancedConfigConditionsFunctionsData')]
@@ -479,7 +467,6 @@ class GetThisLoaderTest extends TestCase
      * @param array $templateConfig Sub config for GetThis loader templates
      * @param array $expected       Expected templates to display
      *
-     * @return void
      * @throws Exception
      */
     #[DataProvider('provideRegexData')]
@@ -505,7 +492,6 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method getSubTemplates with error in config.
      *
-     * @return void
      * @throws Exception
      */
     public function testConfigFormattingError(): void
@@ -524,7 +510,6 @@ class GetThisLoaderTest extends TestCase
      * Test method getSubTemplates with error in config.
      * String instead of array for a condition block.
      *
-     * @return void
      * @throws Exception
      */
     public function testConfigErrorRandomErrorInConfig(): void
@@ -543,7 +528,6 @@ class GetThisLoaderTest extends TestCase
      * Test method getSubTemplates with error in config.
      * Wrong function name.
      *
-     * @return void
      * @throws Exception
      */
     public function testConfigErrorRandomErrorInConfig2(): void
@@ -601,7 +585,6 @@ class GetThisLoaderTest extends TestCase
      * @param array $templateConfig Sub config for GetThis loader templates
      * @param array $expected       Expected templates params
      *
-     * @return void
      * @throws Exception
      */
     #[DataProvider('provideSubTemplateParamsData')]
@@ -619,7 +602,6 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method setSubTemplateParam.
      *
-     * @return void
      * @throws ReflectionException
      */
     public function testSetSubTemplateParam(): void
@@ -631,8 +613,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method getItem, setItems, setItemById.
-     *
-     * @return void
      */
     public function testGetItemAndGetItemId(): void
     {
@@ -656,8 +636,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method getStatus.
-     *
-     * @return void
      */
     public function testStatus(): void
     {
@@ -678,8 +656,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test getLocation + getLocationCode.
-     *
-     * @return void
      */
     public function testGetLocationAndCode(): void
     {
@@ -695,7 +671,6 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method getLink.
      *
-     * @return void
      * @throws ReflectionException
      */
     public function testGetLink(): void
@@ -759,8 +734,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method getCallNumber.
-     *
-     * @return void
      */
     public function testGetCallNumber(): void
     {
@@ -828,8 +801,6 @@ class GetThisLoaderTest extends TestCase
      * @param bool|null $showCopyNumber Value for the config property of the same name
      * @param array     $holdings       Holdings available for the record
      * @param bool      $result         Expected result whether the copy number should be shown
-     *
-     * @return void
      */
     #[DataProvider('provideShowCopyNumberData')]
     public function testShowCopyNumber(?bool $showCopyNumber, array $holdings, bool $result): void
@@ -847,8 +818,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method getCopyNumber.
-     *
-     * @return void
      */
     public function testGetCopyNumber(): void
     {
@@ -864,7 +833,6 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method getSummary.
      *
-     * @return void
      * @throws ReflectionException
      */
     public function testGetSummary(): void
@@ -881,8 +849,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method isOnlineResource.
-     *
-     * @return void
      */
     public function testIsOnlineResource(): void
     {
@@ -913,7 +879,6 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method isSerial.
      *
-     * @return void
      * @throws ReflectionException
      */
     public function testIsSerial(): void
@@ -938,8 +903,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method isOut.
-     *
-     * @return void
      */
     public function testIsOut(): void
     {
@@ -984,8 +947,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method isAudioVideoMedia.
-     *
-     * @return void
      */
     public function testIsAudioVideoMedia(): void
     {
@@ -1018,8 +979,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method isLibUseOnly.
-     *
-     * @return void
      */
     public function testIsLibUseOnly(): void
     {
@@ -1033,8 +992,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method isUnavailable.
-     *
-     * @return void
      */
     public function testIsUnavailable(): void
     {
@@ -1050,7 +1007,6 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method setRecord.
      *
-     * @return void
      * @throws ReflectionException
      * @throws Exception
      */

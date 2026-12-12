@@ -138,8 +138,6 @@ class ListItems extends AbstractChannelProvider
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      * @param string       $context      Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
      */
     #[\Override]
     public function getFromRecord(
@@ -156,8 +154,6 @@ class ListItems extends AbstractChannelProvider
      * @param Results $results      Search results
      * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded)
-     *
-     * @return array
      */
     #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
@@ -263,8 +259,6 @@ class ListItems extends AbstractChannelProvider
      *
      * @param UserListEntityInterface $list      User list
      * @param bool                    $tokenOnly Return only token information?
-     *
-     * @return array
      */
     protected function getChannelFromList(UserListEntityInterface $list, bool $tokenOnly): array
     {

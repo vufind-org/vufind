@@ -72,8 +72,6 @@ class ExplainTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testResultList().
-     *
-     * @return \Iterator
      */
     public static function resultListTestProvider(): \Iterator
     {
@@ -108,8 +106,6 @@ class ExplainTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testExplanation().
-     *
-     * @return \Iterator
      */
     public static function explanationTestProvider(): \Iterator
     {

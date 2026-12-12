@@ -48,8 +48,6 @@ class WebhookTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test a successful webhook call.
-     *
-     * @return void
      */
     public function testSuccessfulCall(): void
     {
@@ -68,8 +66,6 @@ class WebhookTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an unsuccessful webhook call.
-     *
-     * @return void
      */
     public function testUnsuccessfulCall(): void
     {
@@ -89,8 +85,6 @@ class WebhookTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an exception during a webhook call.
-     *
-     * @return void
      */
     public function testExceptionDuringCall(): void
     {

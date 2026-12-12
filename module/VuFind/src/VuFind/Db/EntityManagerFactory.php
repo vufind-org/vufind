@@ -123,8 +123,6 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
      * Cache adapter post capabilities check handler that adds fake TTL support.
      *
      * @param PostEvent $event Event
-     *
-     * @return void
      */
     public function cacheCapabilitiesHandler(PostEvent $event): void
     {
@@ -145,8 +143,6 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
      * Get cache adapter.
      *
      * @param ContainerInterface $container Service manager
-     *
-     * @return CacheItemPoolInterface
      */
     protected function getCache(ContainerInterface $container): CacheItemPoolInterface
     {

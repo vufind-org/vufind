@@ -70,8 +70,6 @@ class SearchAndRecordActionsTest extends AbstractActionTestCase
 {
     /**
      * Data provider for testApiKeys functions.
-     *
-     * @return Generator
      */
     public static function getTestApiKeysData(): Generator
     {
@@ -171,8 +169,6 @@ class SearchAndRecordActionsTest extends AbstractActionTestCase
      *
      * @param bool  $recordAction Create record action instead of search action?
      * @param array $config       Main config
-     *
-     * @return SearchAction|RecordAction
      */
     protected function createAction(
         bool $recordAction,
@@ -287,8 +283,6 @@ class SearchAndRecordActionsTest extends AbstractActionTestCase
      * @param array $config        Main config
      * @param array $requestParams Users request as params array
      * @param array $expected      Expected results
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestApiKeysData')]
     public function testRecord(array $config, array $requestParams, array $expected): void
@@ -302,8 +296,6 @@ class SearchAndRecordActionsTest extends AbstractActionTestCase
      * @param array $config        Main config
      * @param array $requestParams Users request as params array
      * @param array $expected      Expected results
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestApiKeysData')]
     public function testSearch(array $config, array $requestParams, array $expected): void
@@ -318,8 +310,6 @@ class SearchAndRecordActionsTest extends AbstractActionTestCase
      * @param array $config        Main config
      * @param array $requestParams Users request as params array
      * @param array $expected      Expected results
-     *
-     * @return void
      */
     public function doTest(bool $recordAction, array $config, array $requestParams, array $expected): void
     {

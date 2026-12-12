@@ -47,8 +47,6 @@ class VuFindSitemapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test indexing a web page.
-     *
-     * @return void
      */
     public function testWebIndexing(): void
     {

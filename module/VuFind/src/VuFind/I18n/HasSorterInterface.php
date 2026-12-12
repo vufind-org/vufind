@@ -46,15 +46,11 @@ interface HasSorterInterface
      * Set the sorter.
      *
      * @param SorterInterface $sorter Sorter service
-     *
-     * @return void
      */
     public function setSorter(SorterInterface $sorter): void;
 
     /**
      * Get the sorter.
-     *
-     * @return SorterInterface
      */
     public function getSorter(): SorterInterface;
 }

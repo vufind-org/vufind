@@ -42,8 +42,6 @@ class AuthCodeRepositoryTest extends AbstractTokenRepositoryTestCase
 {
     /**
      * Test auth code repository.
-     *
-     * @return void
      */
     public function testAuthCodeRepository(): void
     {

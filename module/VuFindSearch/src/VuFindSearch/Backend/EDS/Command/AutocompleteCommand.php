@@ -84,8 +84,6 @@ class AutocompleteCommand extends CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {
@@ -97,8 +95,6 @@ class AutocompleteCommand extends CallMethodCommand
 
     /**
      * Return simple query string.
-     *
-     * @return string
      */
     public function getQuery(): string
     {
@@ -107,8 +103,6 @@ class AutocompleteCommand extends CallMethodCommand
 
     /**
      * Return autocomplete type.
-     *
-     * @return string
      */
     public function getDomain(): string
     {

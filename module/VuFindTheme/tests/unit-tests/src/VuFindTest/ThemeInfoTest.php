@@ -55,8 +55,6 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Generic setup function.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -336,8 +334,6 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test cases for mergeWithoutOverride.
-     *
-     * @return \Iterator
      */
     public static function mergeEdgeCasesProvider(): \Iterator
     {
@@ -403,8 +399,6 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that caching works correctly.
-     *
-     * @return void
      */
     public function testCaching(): void
     {

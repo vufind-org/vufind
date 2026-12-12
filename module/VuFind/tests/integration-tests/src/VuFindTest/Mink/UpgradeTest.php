@@ -51,8 +51,6 @@ final class UpgradeTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -63,8 +61,6 @@ final class UpgradeTest extends \VuFindTest\Integration\MinkTestCase
      * Move the current page to a record by direct URL access.
      *
      * @param string $id Record ID to load.
-     *
-     * @return Element
      */
     protected function goToRecord(string $id = 'testbug1'): Element
     {
@@ -75,8 +71,6 @@ final class UpgradeTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that we pick a reasonable default "from" version.
-     *
-     * @return void
      */
     public function testDefaultUpgradeFromVersion(): void
     {
@@ -93,8 +87,6 @@ final class UpgradeTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the upgrade controller deduplicates tags.
-     *
-     * @return void
      */
     public function testTagDeduplication(): void
     {
@@ -169,8 +161,6 @@ final class UpgradeTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

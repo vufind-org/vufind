@@ -116,8 +116,6 @@ class NewPasswordAction extends AbstractAccountAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -203,8 +201,6 @@ class NewPasswordAction extends AbstractAccountAction
      *
      * @param ?UserEntityInterface $userFromHash   User loaded from database, or null if none.
      * @param array                $templateParams Template params
-     *
-     * @return array
      */
     protected function resetNewPasswordForm(?UserEntityInterface $userFromHash, array $templateParams): array
     {

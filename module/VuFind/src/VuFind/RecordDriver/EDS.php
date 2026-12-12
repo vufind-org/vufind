@@ -327,8 +327,6 @@ class EDS extends DefaultRecord
 
     /**
      * Check whether access to the record is restricted.
-     *
-     * @return bool
      */
     public function isRestrictedView(): bool
     {
@@ -338,8 +336,6 @@ class EDS extends DefaultRecord
 
     /**
      * Check whether the record is a placeholder.
-     *
-     * @return bool
      */
     public function isPlaceholder(): bool
     {
@@ -440,8 +436,6 @@ class EDS extends DefaultRecord
      *
      * @param array $item   Item to check
      * @param array $filter Filters
-     *
-     * @return bool
      */
     protected function itemIsIncluded(array $item, array $filter): bool
     {
@@ -477,8 +471,6 @@ class EDS extends DefaultRecord
      *
      * @param string $itemKey   Key of item used for selection
      * @param string $itemValue Value to be selected
-     *
-     * @return array
      */
     public function getItem(string $itemKey, string $itemValue): array
     {
@@ -490,8 +482,6 @@ class EDS extends DefaultRecord
      * Get the items of the record.
      *
      * @param array $filter Filter (see itemIsIncluded)
-     *
-     * @return array
      */
     public function getItems(
         array $filter = []
@@ -1182,8 +1172,6 @@ class EDS extends DefaultRecord
 
     /**
      * Get the page count.
-     *
-     * @return string
      */
     public function getPageCount(): string
     {
@@ -1309,8 +1297,6 @@ class EDS extends DefaultRecord
 
     /**
      * Get class name for RecordDataFormatter spec.
-     *
-     * @return ?string
      */
     public function getRecordDataFormatterSpecClass(): ?string
     {

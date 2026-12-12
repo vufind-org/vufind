@@ -100,8 +100,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -110,8 +108,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Get PHP session id string.
-     *
-     * @return ?string
      */
     public function getSessionId(): ?string
     {
@@ -122,8 +118,6 @@ class AuthHash implements AuthHashEntityInterface
      * Set PHP session id string.
      *
      * @param ?string $sessionId PHP Session id string
-     *
-     * @return static
      */
     public function setSessionId(?string $sessionId): static
     {
@@ -133,8 +127,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Get hash value.
-     *
-     * @return string
      */
     public function getHash(): string
     {
@@ -145,8 +137,6 @@ class AuthHash implements AuthHashEntityInterface
      * Set hash value.
      *
      * @param string $hash Hash Value
-     *
-     * @return static
      */
     public function setHash(string $hash): static
     {
@@ -156,8 +146,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Get type of hash.
-     *
-     * @return ?string
      */
     public function getHashType(): ?string
     {
@@ -168,8 +156,6 @@ class AuthHash implements AuthHashEntityInterface
      * Set type of hash.
      *
      * @param ?string $type Hash Type
-     *
-     * @return static
      */
     public function setHashType(?string $type): static
     {
@@ -179,8 +165,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Get data.
-     *
-     * @return ?string
      */
     public function getData(): ?string
     {
@@ -191,8 +175,6 @@ class AuthHash implements AuthHashEntityInterface
      * Set data.
      *
      * @param ?string $data Data
-     *
-     * @return static
      */
     public function setData(?string $data): static
     {
@@ -202,8 +184,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -215,8 +195,6 @@ class AuthHash implements AuthHashEntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {

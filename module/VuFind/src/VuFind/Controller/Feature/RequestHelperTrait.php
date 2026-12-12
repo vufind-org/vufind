@@ -62,8 +62,6 @@ trait RequestHelperTrait
 
     /**
      * Get all parameters from post and query as an associative array.
-     *
-     * @return array
      */
     protected function getAllRequestParams(): array
     {
@@ -74,8 +72,6 @@ trait RequestHelperTrait
      * Get header field value.
      *
      * @param string $headerKey Header field key to get
-     *
-     * @return mixed
      */
     protected function getHeader(string $headerKey): mixed
     {

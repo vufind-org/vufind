@@ -44,8 +44,6 @@ class ConfigManagerIntegrationTest extends ConfigTestCase
 {
     /**
      * Test simple caching.
-     *
-     * @return void
      */
     public function testSimpleCaching(): void
     {
@@ -65,8 +63,6 @@ class ConfigManagerIntegrationTest extends ConfigTestCase
 
     /**
      * Test the userLocalConfig parameter.
-     *
-     * @return void
      */
     public function testUseLocalConfigParameter(): void
     {

@@ -44,8 +44,6 @@ interface ExternalSessionServiceInterface extends DbServiceInterface
 {
     /**
      * Create a new external session entity.
-     *
-     * @return ExternalSessionEntityInterface
      */
     public function createEntity(): ExternalSessionEntityInterface;
 
@@ -54,8 +52,6 @@ interface ExternalSessionServiceInterface extends DbServiceInterface
      *
      * @param string $localSessionId    Local (VuFind) session id
      * @param string $externalSessionId External session id
-     *
-     * @return ExternalSessionEntityInterface
      */
     public function addSessionMapping(
         string $localSessionId,
@@ -75,8 +71,6 @@ interface ExternalSessionServiceInterface extends DbServiceInterface
      * Destroy data for the given session ID.
      *
      * @param string $sid Session ID to erase
-     *
-     * @return void
      */
     public function destroySession(string $sid): void;
 }

@@ -96,8 +96,6 @@ class Bootstrapper
 
     /**
      * Bootstrap all necessary resources.
-     *
-     * @return void
      */
     public function bootstrap(): void
     {
@@ -126,8 +124,6 @@ class Bootstrapper
 
     /**
      * Set up cookie to flag test mode.
-     *
-     * @return void
      */
     protected function initTestMode(): void
     {
@@ -143,8 +139,6 @@ class Bootstrapper
 
     /**
      * If the system is offline, set up a handler to override the routing output.
-     *
-     * @return void
      */
     protected function initSystemStatus(): void
     {
@@ -165,8 +159,6 @@ class Bootstrapper
 
     /**
      * Initializes timezone value.
-     *
-     * @return void
      */
     protected function initTimeZone(): void
     {
@@ -175,8 +167,6 @@ class Bootstrapper
 
     /**
      * Set view variables representing the current context.
-     *
-     * @return void
      */
     protected function initContext(): void
     {
@@ -200,8 +190,6 @@ class Bootstrapper
 
     /**
      * Detect locale and update language in user account, as needed.
-     *
-     * @return void
      */
     protected function initUserLanguage(): void
     {
@@ -237,8 +225,6 @@ class Bootstrapper
 
     /**
      * Set up theme handling.
-     *
-     * @return void
      */
     protected function initTheme(): void
     {
@@ -265,8 +251,6 @@ class Bootstrapper
     /**
      * The login token manager needs to be informed after the theme has been initialized,
      * so that it can send warning emails if necessary.
-     *
-     * @return void
      */
     protected function initLoginTokenManager(): void
     {
@@ -283,8 +267,6 @@ class Bootstrapper
 
     /**
      * Set up custom HTTP status based on exception information.
-     *
-     * @return void
      */
     protected function initExceptionBasedHttpStatuses(): void
     {
@@ -309,8 +291,6 @@ class Bootstrapper
 
     /**
      * Set up search subsystem.
-     *
-     * @return void
      */
     protected function initSearch(): void
     {
@@ -325,8 +305,6 @@ class Bootstrapper
 
     /**
      * Set up logging.
-     *
-     * @return void
      */
     protected function initErrorLogging(): void
     {
@@ -352,8 +330,6 @@ class Bootstrapper
 
     /**
      * Set up handling for rendering problems.
-     *
-     * @return void
      */
     protected function initRenderErrorEvent(): void
     {
@@ -369,8 +345,6 @@ class Bootstrapper
 
     /**
      * Set up handling for rendering redirects.
-     *
-     * @return void
      */
     protected function initRenderRedirects(): void
     {
@@ -393,8 +367,6 @@ class Bootstrapper
 
     /**
      * Set up content security policy.
-     *
-     * @return void
      */
     protected function initContentSecurityPolicy(): void
     {
@@ -411,8 +383,6 @@ class Bootstrapper
 
     /**
      * Set up rate limiter.
-     *
-     * @return void
      */
     protected function initRateLimiter(): void
     {
@@ -447,8 +417,6 @@ class Bootstrapper
      * @param RateLimiterManager               $rateLimiterManager The RateLimiterManager
      * @param MvcEvent                         $event              The current Laminas event
      * @param Laminas\Stdlib\ResponseInterface $response           Response object to modify to present the challenge
-     *
-     * @return void
      */
     protected function presentTurnstileChallenge(
         RateLimiterManager $rateLimiterManager,

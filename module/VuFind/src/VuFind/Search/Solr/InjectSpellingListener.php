@@ -78,8 +78,6 @@ class InjectSpellingListener
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
     public function attach(SharedEventManagerInterface $manager): void
     {
@@ -99,8 +97,6 @@ class InjectSpellingListener
      * Set up spelling parameters.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPre(EventInterface $event): EventInterface
     {
@@ -142,8 +138,6 @@ class InjectSpellingListener
      * Inject additional spelling suggestions.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPost(EventInterface $event): EventInterface
     {
@@ -173,8 +167,6 @@ class InjectSpellingListener
      *
      * @param Spellcheck $spellcheck Aggregating spellcheck object
      * @param string     $query      Spellcheck query
-     *
-     * @return void
      */
     protected function aggregateSpellcheck(Spellcheck $spellcheck, string $query): void
     {

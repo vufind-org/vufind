@@ -78,8 +78,6 @@ class Auth implements DbServiceAwareInterface
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -125,8 +123,6 @@ class Auth implements DbServiceAwareInterface
 
     /**
      * Get the logged-in user's identity (null if not logged in).
-     *
-     * @return ?IdentityInterface
      */
     public function getIdentity(): ?IdentityInterface
     {
@@ -135,8 +131,6 @@ class Auth implements DbServiceAwareInterface
 
     /**
      * Check if session initiator is used.
-     *
-     * @return bool
      */
     public function hasSessionInitiator(): bool
     {
@@ -146,8 +140,6 @@ class Auth implements DbServiceAwareInterface
     /**
      * Get the URL to establish a session (needed when the internal VuFind login
      * form is inadequate). Returns false when no session initiator is needed.
-     *
-     * @return ?string
      */
     public function getSessionInitiator(): ?string
     {
@@ -232,8 +224,6 @@ class Auth implements DbServiceAwareInterface
      * Get login token data.
      *
      * @param int $userId user identifier
-     *
-     * @return array
      */
     public function getLoginTokens(int $userId): array
     {

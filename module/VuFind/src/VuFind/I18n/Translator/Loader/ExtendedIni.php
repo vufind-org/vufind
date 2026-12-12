@@ -258,7 +258,6 @@ class ExtendedIni implements FileLoaderInterface
      * @param string $locale        The locale currently being loaded
      * @param array  $breadcrumbs   Previously-resolved aliases (to prevent infinite loops)
      *
-     * @return ?string
      * @throws \Exception
      */
     protected function resolveAlias(
@@ -298,8 +297,6 @@ class ExtendedIni implements FileLoaderInterface
      * @param TextDomain $data          Text domain to update
      * @param string     $currentLocale The locale currently being loaded
      * @param string     $currentDomain The name of the text domain currently being loaded
-     *
-     * @return void
      */
     protected function applyAliases(TextDomain $data, string $currentLocale, string $currentDomain): void
     {
@@ -317,8 +314,6 @@ class ExtendedIni implements FileLoaderInterface
 
     /**
      * Reset all collected alias data.
-     *
-     * @return void
      */
     protected function resetAliases(): void
     {
@@ -327,8 +322,6 @@ class ExtendedIni implements FileLoaderInterface
 
     /**
      * Disable aliasing functionality.
-     *
-     * @return void
      */
     public function disableAliases(): void
     {
@@ -337,8 +330,6 @@ class ExtendedIni implements FileLoaderInterface
 
     /**
      * Enable aliasing functionality.
-     *
-     * @return void
      */
     public function enableAliases(): void
     {
@@ -362,8 +353,6 @@ class ExtendedIni implements FileLoaderInterface
      *
      * @param string $aliasDomain Domain for which aliases are being loaded
      * @param string $filename    Filename to load
-     *
-     * @return void
      */
     protected function markAndLoadAliases(string $aliasDomain, string $filename): void
     {

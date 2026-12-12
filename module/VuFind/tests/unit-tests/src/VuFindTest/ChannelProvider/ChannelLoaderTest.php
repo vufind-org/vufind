@@ -53,8 +53,6 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for testGetRecordContext().
-     *
-     * @return \Iterator
      */
     public static function getRecordContextProvider(): \Iterator
     {
@@ -116,8 +114,6 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
      * @param array $expectedChannelData The channel data we expect to retrieve
      * @param array $expectedTokenData   The token data we expect to retrieve
      * @param array $sections            Config sections to look at for provider settings
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getRecordContextProvider')]
     public function testGetRecordContext(
@@ -140,8 +136,6 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock record loader.
-     *
-     * @return MockObject&RecordLoader
      */
     protected function getMockRecordLoader(): MockObject&RecordLoader
     {
@@ -150,8 +144,6 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock plugin manager that creates fake providers that can be used for testing behavior.
-     *
-     * @return MockObject&PluginManager
      */
     protected function getMockPluginManager(): MockObject&PluginManager
     {
@@ -190,8 +182,6 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
                      * to load (if omitted, all channels will be loaded)
                      * @param string       $context      Context of channel load ('default' for normal
                      * Channels page, 'tab' for record tab)
-                     *
-                     * @return array
                      */
                     public function getFromRecord(
                         \VuFind\RecordDriver\AbstractBase $driver,
@@ -207,8 +197,6 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
                      * @param Results $results      Search results
                      * @param ?string $channelToken Token identifying a single specific channel
                      * to load (if omitted, all channels will be loaded)
-                     *
-                     * @return array
                      */
                     public function getFromSearch(Results $results, ?string $channelToken = null): array
                     {
@@ -225,8 +213,6 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
      *
      * @param array         $config       Configuration
      * @param ?RecordLoader $recordLoader Record loader (null to create default mock)
-     *
-     * @return ChannelLoader
      */
     protected function getChannelLoader(array $config = [], ?RecordLoader $recordLoader = null): ChannelLoader
     {

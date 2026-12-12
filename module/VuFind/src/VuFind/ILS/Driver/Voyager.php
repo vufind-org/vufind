@@ -2481,8 +2481,6 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Psr\Log
      * Convert string from ISO 8859-1 into UTF-8.
      *
      * @param string $iso88591 String to convert
-     *
-     * @return string
      */
     protected function utf8Encode(string $iso88591): string
     {

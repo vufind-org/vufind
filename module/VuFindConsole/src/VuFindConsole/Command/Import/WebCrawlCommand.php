@@ -148,8 +148,6 @@ class WebCrawlCommand extends Command
      * is disabled).
      *
      * @param string $url URL to cache
-     *
-     * @return ?string
      */
     protected function getTransformCachePath(string $url): ?string
     {
@@ -164,8 +162,6 @@ class WebCrawlCommand extends Command
      * time so reindexing cached documents works correctly.
      *
      * @param string $xml XML to update
-     *
-     * @return string
      */
     protected function updateLastIndexed(string $xml): string
     {
@@ -185,8 +181,6 @@ class WebCrawlCommand extends Command
      * @param string          $url     URL of sitemap to read.
      * @param string          $lastMod Last modification date of URL.
      * @param bool            $verbose Are we in verbose mode?
-     *
-     * @return ?string
      */
     protected function readFromTransformCache(
         OutputInterface $output,
@@ -259,8 +253,6 @@ class WebCrawlCommand extends Command
      *
      * @param string $url    URL to use for cache key
      * @param string $result Result of transforming the URL
-     *
-     * @return bool
      */
     protected function updateTransformCache(string $url, string $result): bool
     {

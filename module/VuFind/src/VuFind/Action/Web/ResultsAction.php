@@ -52,8 +52,6 @@ class ResultsAction extends \VuFind\Action\Search\ResultsAction
      *
      * @param \VuFind\RecordDriver\AbstractBase $record      Record driver
      * @param array                             $queryParams Any query parameters
-     *
-     * @return ?ResponseInterface
      */
     protected function getRedirectForRecord(
         \VuFind\RecordDriver\AbstractBase $record,

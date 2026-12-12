@@ -47,8 +47,6 @@ class UrlPathTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Get request mock.
-     *
-     * @return MockObject&Request
      */
     protected function getRequestMock(): MockObject&Request
     {
@@ -65,8 +63,6 @@ class UrlPathTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test true condition.
-     *
-     * @return void
      */
     public function testTrueMatching(): void
     {
@@ -80,8 +76,6 @@ class UrlPathTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test false condition.
-     *
-     * @return void
      */
     public function testFalseMatching(): void
     {

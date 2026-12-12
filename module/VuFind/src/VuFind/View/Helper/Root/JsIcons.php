@@ -62,8 +62,6 @@ class JsIcons extends AbstractJsStrings
      *
      * @param string $icon String to transform
      * @param string $key  JSON object key
-     *
-     * @return string
      */
     #[\Override]
     protected function mapValue($icon, string $key): string

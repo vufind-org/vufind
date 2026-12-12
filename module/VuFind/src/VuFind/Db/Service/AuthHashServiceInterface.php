@@ -65,8 +65,6 @@ interface AuthHashServiceInterface extends DbServiceInterface
 
     /**
      * Create an auth_hash entity object.
-     *
-     * @return AuthHashEntityInterface
      */
     public function createEntity(): AuthHashEntityInterface;
 
@@ -74,8 +72,6 @@ interface AuthHashServiceInterface extends DbServiceInterface
      * Delete an auth_hash entity object.
      *
      * @param AuthHashEntityInterface|int $authHashOrId Object or ID value representing auth_hash to delete
-     *
-     * @return void
      */
     public function deleteAuthHash(AuthHashEntityInterface|int $authHashOrId): void;
 
@@ -83,8 +79,6 @@ interface AuthHashServiceInterface extends DbServiceInterface
      * Retrieve an object from the database based on id.
      *
      * @param string $id Hash ID
-     *
-     * @return ?AuthHashEntityInterface
      */
     public function getById(string $id): ?AuthHashEntityInterface;
 
@@ -95,8 +89,6 @@ interface AuthHashServiceInterface extends DbServiceInterface
      * @param string $hash   Hash
      * @param string $type   Hash type
      * @param bool   $create Should we create rows that don't already exist?
-     *
-     * @return ?AuthHashEntityInterface
      */
     public function getByHashAndType(string $hash, string $type, bool $create = true): ?AuthHashEntityInterface;
 
@@ -104,8 +96,6 @@ interface AuthHashServiceInterface extends DbServiceInterface
      * Retrieve last object from the database based on session id.
      *
      * @param string $sessionId Session ID
-     *
-     * @return ?AuthHashEntityInterface
      */
     public function getLatestBySessionId(string $sessionId): ?AuthHashEntityInterface;
 }

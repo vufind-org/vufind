@@ -59,7 +59,6 @@ trait OAuth2TokenTrait
      * @param string $grantType     Grant type (usually 'client_credentials')
      * @param bool   $useHttpBasic  Use HTTP Basic authorization for getting token
      *
-     * @return AuthToken
      * @throws AuthTokenException
      */
     public function getNewOAuth2Token(

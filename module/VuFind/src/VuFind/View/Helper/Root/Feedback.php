@@ -67,8 +67,6 @@ class Feedback
 
     /**
      * Make the helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

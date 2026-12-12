@@ -77,8 +77,6 @@ class RecordFormatterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock ServerUrlHelper.
-     *
-     * @return ServerUrlHelper
      */
     protected function getServerUrlHelper(): ServerUrlHelper
     {
@@ -89,8 +87,6 @@ class RecordFormatterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a formatter to test with.
-     *
-     * @return RecordFormatter
      */
     protected function getFormatter(): RecordFormatter
     {
@@ -118,8 +114,6 @@ class RecordFormatterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a record driver to test with.
-     *
-     * @return \VuFindTest\RecordDriver\TestHarness
      */
     protected function getDriver(): \VuFindTest\RecordDriver\TestHarness
     {
@@ -143,8 +137,6 @@ class RecordFormatterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the record formatter.
-     *
-     * @return void
      */
     public function testFormatter(): void
     {
@@ -198,8 +190,6 @@ class RecordFormatterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting the field specs.
-     *
-     * @return void
      */
     public function testFieldSpecs(): void
     {

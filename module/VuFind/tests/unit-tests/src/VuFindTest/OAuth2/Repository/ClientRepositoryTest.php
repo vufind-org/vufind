@@ -46,8 +46,6 @@ class ClientRepositoryTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test client repository.
-     *
-     * @return void
      */
     public function testClientRepository(): void
     {
@@ -128,8 +126,6 @@ class ClientRepositoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test configuration missing attributes.
-     *
-     * @return void
      */
     public function testInvalidConfig(): void
     {
@@ -147,8 +143,6 @@ class ClientRepositoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test invalid client secret configuration.
-     *
-     * @return void
      */
     public function testInvalidClientSecretConfig(): void
     {

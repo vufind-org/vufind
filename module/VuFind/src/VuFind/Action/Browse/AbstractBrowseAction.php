@@ -74,8 +74,6 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
     /**
      * Determine which browse options to display, and in which order. Returns an
      * array of browse options in the configured order.
-     *
-     * @return array
      */
     protected function getActiveBrowseOptions(): array
     {
@@ -108,8 +106,6 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Given a list of active options, format them into details for the view.
-     *
-     * @return array
      */
     protected function buildBrowseOptions(): array
     {
@@ -162,8 +158,6 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
      *
      * @param string $action Current action
      * @param array  $params Parameters to pass to template renderer.
-     *
-     * @return array
      */
     protected function createTemplateParams(string $action, array $params = []): array
     {
@@ -182,8 +176,6 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
      *
      * @param string $action         Current action
      * @param array  $templateParams Template params
-     *
-     * @return ResponseInterface
      */
     protected function performSearch(string $action, array $templateParams): ResponseInterface
     {
@@ -245,8 +237,6 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
      * @param array  $categoryList  category options
      * @param string $facetPrefix   if this is true and we're looking
      * alphabetically, add a facet_prefix to the URL
-     *
-     * @return ResponseInterface
      */
     protected function performBrowse(string $currentAction, array $categoryList, string $facetPrefix): ResponseInterface
     {
@@ -270,8 +260,6 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
      *
      * @param string $action Action
      * @param string $facet  the facet we need the contents of
-     *
-     * @return array
      */
     protected function getSecondaryList(string $action, string $facet): array
     {
@@ -376,8 +364,6 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
      * Helper method that adds quotes around the values of an array.
      *
      * @param array $array Two-dimensional array where each entry has a value param
-     *
-     * @return array
      */
     protected function quoteValues(array $array): array
     {
@@ -395,8 +381,6 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
      *
      * @param string  $action Action to be translated
      * @param ?string $findby Field to find by
-     *
-     * @return string
      */
     protected function getCategory(string $action, ?string $findby = null): string
     {
@@ -425,8 +409,6 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
      * Get a list of letters to display in alphabetical mode.
      *
      * @param string $action Current action
-     *
-     * @return array
      */
     protected function getAlphabetList(string $action): array
     {
@@ -457,8 +439,6 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get disabled facets.
-     *
-     * @return array
      */
     protected function getDisabledFacets(): array
     {

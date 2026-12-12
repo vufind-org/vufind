@@ -231,8 +231,6 @@ class DownloadCommand extends Command
      * Configure the output formats for different verbosity levels.
      *
      * @param ProgressBar $progressBar Progress bar
-     *
-     * @return void
      */
     protected function configureProgressBarFormats(ProgressBar $progressBar): void
     {

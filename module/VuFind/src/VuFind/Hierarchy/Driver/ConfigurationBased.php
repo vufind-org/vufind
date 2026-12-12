@@ -134,8 +134,6 @@ class ConfigurationBased extends AbstractBase
      * Get the Solr field name used for grouping together collection contents.
      *
      * @param bool $hasSearch Is the user performing a search?
-     *
-     * @return string
      */
     public function getCollectionField(bool $hasSearch): string
     {

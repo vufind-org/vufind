@@ -61,8 +61,6 @@ class Dumb extends AbstractInputCaptcha
 
     /**
      * Get the captcha word.
-     *
-     * @return string
      */
     public function getWord(): string
     {
@@ -76,8 +74,6 @@ class Dumb extends AbstractInputCaptcha
      *
      * @param array $postParams  POST params
      * @param array $queryParams Query params
-     *
-     * @return bool
      */
     public function verify(array $postParams, array $queryParams): bool
     {

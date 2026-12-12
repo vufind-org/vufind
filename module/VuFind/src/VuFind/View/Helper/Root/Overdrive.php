@@ -82,8 +82,6 @@ class Overdrive
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

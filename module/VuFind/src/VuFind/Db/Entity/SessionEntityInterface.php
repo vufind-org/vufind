@@ -44,8 +44,6 @@ interface SessionEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
@@ -53,8 +51,6 @@ interface SessionEntityInterface extends EntityInterface
      * Session Id setter.
      *
      * @param ?string $sid Session Id.
-     *
-     * @return static
      */
     public function setSessionId(?string $sid): static;
 
@@ -62,8 +58,6 @@ interface SessionEntityInterface extends EntityInterface
      * Created setter.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static;
 
@@ -71,15 +65,11 @@ interface SessionEntityInterface extends EntityInterface
      * Set time the session is last used.
      *
      * @param int $lastUsed Time last used
-     *
-     * @return static
      */
     public function setLastUsed(int $lastUsed): static;
 
     /**
      * Get time when the session was last used.
-     *
-     * @return int
      */
     public function getLastUsed(): int;
 
@@ -87,15 +77,11 @@ interface SessionEntityInterface extends EntityInterface
      * Session data setter.
      *
      * @param ?string $data Session data.
-     *
-     * @return static
      */
     public function setData(?string $data): static;
 
     /**
      * Get session data.
-     *
-     * @return ?string
      */
     public function getData(): ?string;
 }

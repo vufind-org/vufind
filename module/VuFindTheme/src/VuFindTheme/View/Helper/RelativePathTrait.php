@@ -45,8 +45,6 @@ trait RelativePathTrait
      * within the local theme, or false if it is an absolute path or full URL.
      *
      * @param string $src Value to check
-     *
-     * @return bool
      */
     protected function isRelativePath(string $src): bool
     {

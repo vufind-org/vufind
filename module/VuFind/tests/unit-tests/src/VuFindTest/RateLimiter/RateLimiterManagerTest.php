@@ -51,8 +51,6 @@ class RateLimiterManagerTest extends \PHPUnit\Framework\TestCase
      * Create a rate limiter manager with the given policies.
      *
      * @param array $policies Policy configuration
-     *
-     * @return RateLimiterManager
      */
     protected function getManager(array $policies): RateLimiterManager
     {
@@ -70,8 +68,6 @@ class RateLimiterManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $routeParams Route match parameters
      * @param array $query       Query parameters
-     *
-     * @return MvcEvent
      */
     protected function getEvent(array $routeParams, array $query = []): MvcEvent
     {
@@ -107,8 +103,6 @@ class RateLimiterManagerTest extends \PHPUnit\Framework\TestCase
      * @param string $action     Action in route match
      * @param string $expected   Expected policy
      * @param array  $query      Query parameters
-     *
-     * @return void
      */
     #[DataProvider('controllerActionCaseProvider')]
     public function testGetPolicyIdForEventIgnoresControllerAndActionCase(
@@ -151,8 +145,6 @@ class RateLimiterManagerTest extends \PHPUnit\Framework\TestCase
      * Test that the Turnstile controller is exempt regardless of case.
      *
      * @param string $controller Controller in route match
-     *
-     * @return void
      */
     #[DataProvider('turnstileCaseProvider')]
     public function testGetPolicyIdForEventExemptsTurnstileIgnoringCase(string $controller): void

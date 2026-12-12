@@ -106,8 +106,6 @@ class ListAction extends AbstractHoldAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -268,8 +266,6 @@ class ListAction extends AbstractHoldAction
 
     /**
      * Grab the Container object for storing helper-specific session data.
-     *
-     * @return Container
      */
     protected function getSession(): Container
     {

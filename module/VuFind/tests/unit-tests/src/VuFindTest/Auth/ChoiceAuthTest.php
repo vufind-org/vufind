@@ -50,8 +50,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test config validation.
-     *
-     * @return void
      */
     public function testBadConfiguration(): void
     {
@@ -64,8 +62,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful login.
-     *
-     * @return void
      */
     public function testAuthenticate(): void
     {
@@ -85,8 +81,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test authentication failure.
-     *
-     * @return void
      */
     public function testAuthenticationFailure(): void
     {
@@ -111,8 +105,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful account creation.
-     *
-     * @return void
      */
     public function testCreate(): void
     {
@@ -129,8 +121,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getSelectableAuthOptions.
-     *
-     * @return void
      */
     public function testGetSelectableAuthOptions(): void
     {
@@ -139,8 +129,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getLogoutRedirectUrl.
-     *
-     * @return void
      */
     public function testGetLogoutRedirectUrl(): void
     {
@@ -157,8 +145,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test update password.
-     *
-     * @return void
      */
     public function testUpdatePassword(): void
     {
@@ -178,8 +164,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an illegal auth method.
-     *
-     * @return void
      */
     public function testIllegalMethod(): void
     {
@@ -194,8 +178,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that methods return null when no context is set.
-     *
-     * @return void
      */
     public function testContextFreeBehavior(): void
     {
@@ -208,8 +190,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
      * Get a dummy session container.
      *
      * @param ?string $method Auth method to set in container (null for none).
-     *
-     * @return MockObject&Container
      */
     protected function getSessionContainer(?string $method = null): MockObject&Container
     {
@@ -233,8 +213,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
      * @param ?PluginManager $pm         Plugin manager
      * @param ?Container     $session    Session container
      * @param string         $strategies Strategies setting
-     *
-     * @return ChoiceAuth
      */
     protected function getChoiceAuth(
         ?PluginManager $pm = null,
@@ -250,8 +228,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock plugin manager.
-     *
-     * @return PluginManager
      */
     protected function getMockPluginManager(): PluginManager
     {
@@ -280,8 +256,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock user object.
-     *
-     * @return MockObject&UserEntityInterface
      */
     protected function getMockUser(): MockObject&UserEntityInterface
     {
@@ -290,8 +264,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock request object.
-     *
-     * @return MockObject&PhpEnvironmentRequest
      */
     protected function getMockRequest(): MockObject&PhpEnvironmentRequest
     {

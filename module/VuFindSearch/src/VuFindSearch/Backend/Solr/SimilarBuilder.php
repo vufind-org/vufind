@@ -122,8 +122,6 @@ class SimilarBuilder implements SimilarBuilderInterface
 
     /**
      * Whether to use qt=morelikethis instead of direct handler path.
-     *
-     * @return bool
      */
     public function usesQtParam(): bool
     {
@@ -135,8 +133,6 @@ class SimilarBuilder implements SimilarBuilderInterface
      *
      * @param string    $id     Record Id
      * @param ?ParamBag $params Existing params
-     *
-     * @return ParamBag
      */
     public function build(string $id, ?ParamBag $params = null): ParamBag
     {

@@ -49,8 +49,6 @@ class LocaleSettingsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Confirm that an exception is thrown if no language is specified.
-     *
-     * @return void
      */
     public function testDefaultLocaleRequired(): void
     {
@@ -61,8 +59,6 @@ class LocaleSettingsTest extends \PHPUnit\Framework\TestCase
     /**
      * Confirm that an exception is thrown if a non-enabled language is set as
      * default.
-     *
-     * @return void
      */
     public function testDefaultMustBeEnabled(): void
     {
@@ -72,8 +68,6 @@ class LocaleSettingsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Confirm default settings for nearly-empty configuration.
-     *
-     * @return void
      */
     public function testDefaultConfigs(): void
     {
@@ -89,8 +83,6 @@ class LocaleSettingsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that browser detection can be disabled.
-     *
-     * @return void
      */
     public function testDisablingBrowserLanguageDetection(): void
     {
@@ -105,8 +97,6 @@ class LocaleSettingsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Confirm that right-to-left setting works as expected.
-     *
-     * @return void
      */
     public function testRightToLeft(): void
     {
@@ -123,8 +113,6 @@ class LocaleSettingsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test initialization status.
-     *
-     * @return void
      */
     public function testInitializationStatusFlagging(): void
     {
@@ -141,8 +129,6 @@ class LocaleSettingsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testFallbackLocalConfigs.
-     *
-     * @return \Iterator
      */
     public static function fallbackLocalConfigsProvider(): \Iterator
     {
@@ -189,8 +175,6 @@ class LocaleSettingsTest extends \PHPUnit\Framework\TestCase
      * @param array   $expected          Expected results
      * @param string  $language          Default language
      * @param ?string $fallbackLanguages Fallback languages or null for no setting
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('fallbackLocalConfigsProvider')]
     public function testFallbackLocaleConfigs(array $expected, string $language, ?string $fallbackLanguages): void
@@ -209,8 +193,6 @@ class LocaleSettingsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testDetectLocale.
-     *
-     * @return \Iterator
      */
     public static function detectLocaleProvider(): \Iterator
     {
@@ -344,8 +326,6 @@ class LocaleSettingsTest extends \PHPUnit\Framework\TestCase
      * @param array                   $enabled  Enabled locales
      * @param string                  $default  Default locale
      * @param string                  $expected Expected detection result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('detectLocaleProvider')]
     public function testDetectLocale(

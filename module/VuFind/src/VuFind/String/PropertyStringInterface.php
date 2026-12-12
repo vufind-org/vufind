@@ -44,15 +44,11 @@ interface PropertyStringInterface extends \ArrayAccess, \Stringable
      * Set string value.
      *
      * @param string $str String value
-     *
-     * @return static
      */
     public function setString(string $str): static;
 
     /**
      * Get string value.
-     *
-     * @return string
      */
     public function getString(): string;
 
@@ -60,8 +56,6 @@ interface PropertyStringInterface extends \ArrayAccess, \Stringable
      * Set HTML string.
      *
      * @param string $html HTML
-     *
-     * @return static
      */
     public function setHtml(string $html): static;
 
@@ -70,8 +64,6 @@ interface PropertyStringInterface extends \ArrayAccess, \Stringable
      *
      * Note: This could contain anything and must be sanitized for display unless marked trusted
      * (see setHtmlTrusted/isHtmlTrusted).
-     *
-     * @return ?string
      */
     public function getHtml(): ?string;
 
@@ -79,15 +71,11 @@ interface PropertyStringInterface extends \ArrayAccess, \Stringable
      * Set flag for trusted HTML.
      *
      * @param bool $trusted Is the HTML content trusted?
-     *
-     * @return static
      */
     public function setHtmlTrusted(bool $trusted): static;
 
     /**
      * Get flag for trusted HTML.
-     *
-     * @return ?bool
      */
     public function isHtmlTrusted(): ?bool;
 
@@ -95,8 +83,6 @@ interface PropertyStringInterface extends \ArrayAccess, \Stringable
      * Add an identifier.
      *
      * @param string $id Identifier
-     *
-     * @return static
      */
     public function addId(string $id): static;
 
@@ -104,15 +90,11 @@ interface PropertyStringInterface extends \ArrayAccess, \Stringable
      * Set identifiers.
      *
      * @param array $ids Identifiers
-     *
-     * @return static
      */
     public function setIds(array $ids): static;
 
     /**
      * Get identifiers.
-     *
-     * @return ?array
      */
     public function getIds(): ?array;
 }

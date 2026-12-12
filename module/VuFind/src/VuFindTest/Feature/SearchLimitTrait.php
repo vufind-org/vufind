@@ -92,8 +92,6 @@ trait SearchLimitTrait
      *
      * @param Element $page  Current page
      * @param int     $value Limit option value
-     *
-     * @return void
      */
     protected function setResultLimit(Element $page, int $value): void
     {

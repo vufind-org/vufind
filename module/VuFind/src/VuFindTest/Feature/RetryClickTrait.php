@@ -49,8 +49,6 @@ trait RetryClickTrait
      * @param Session $session  Mink session
      * @param Element $page     Current page element
      * @param string  $selector Selector to click
-     *
-     * @return void
      */
     protected function retryClickWithResizedWindow(Session $session, Element $page, string $selector): void
     {

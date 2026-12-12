@@ -48,8 +48,6 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
      * Get mock RouteHelper.
      *
      * @param string $expectedQuery Expected query
-     *
-     * @return MockObject&RouteHelper
      */
     protected function getMockRouteHelper($expectedQuery): MockObject&RouteHelper
     {
@@ -68,8 +66,6 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
      *
      * @param RouteHelper $routeHelper Route helper
      * @param array       $options     Extra options
-     *
-     * @return AlphaBrowse
      */
     protected function getHelper(RouteHelper $routeHelper, array $options = []): AlphaBrowse
     {
@@ -79,8 +75,6 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that get URL displays an appropriate link for multiple results with
      * default settings.
-     *
-     * @return void
      */
     public function testGetUrlWithMultipleRecordsAndDefaultSettings(): void
     {
@@ -99,8 +93,6 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that get URL displays an appropriate link for a single result with
      * default settings.
-     *
-     * @return void
      */
     public function testGetUrlWithSingleRecordAndDefaultSettings(): void
     {
@@ -119,8 +111,6 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that get URL properly escapes quotes in headings.
-     *
-     * @return void
      */
     public function testGetUrlEscapesQuotes(): void
     {
@@ -139,8 +129,6 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that get URL omits dfApplied when the bypass_default_filters option is
      * false.
-     *
-     * @return void
      */
     public function testGetUrlAppliesFilterBypassSetting(): void
     {

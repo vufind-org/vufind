@@ -171,8 +171,6 @@ class WorldCat2 extends DefaultRecord
      * Convert an author array into a string.
      *
      * @param array $data Author data
-     *
-     * @return string
      */
     protected function formatCreatorName(array $data): string
     {

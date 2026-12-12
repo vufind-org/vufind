@@ -44,8 +44,6 @@ class SummonBestBetsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting best bets results.
-     *
-     * @return void
      */
     public function testGetResults(): void
     {

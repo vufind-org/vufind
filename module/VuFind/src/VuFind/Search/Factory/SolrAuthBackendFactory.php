@@ -57,8 +57,6 @@ class SolrAuthBackendFactory extends AbstractSolrBackendFactory
      * Get the callback for creating a record.
      *
      * Returns a callable or null to use RecordCollectionFactory's default method.
-     *
-     * @return ?callable
      */
     protected function getCreateRecordCallback(): ?callable
     {

@@ -196,8 +196,6 @@ class Manager implements ContainerInterface, LoggerAwareInterface
      * It does however mean that `get($id)` will not throw a `NotFoundExceptionInterface`.
      *
      * @param string $id Identifier of the entry to look for.
-     *
-     * @return bool
      */
     public function has(string $id): bool
     {
@@ -272,8 +270,6 @@ class Manager implements ContainerInterface, LoggerAwareInterface
      * Get the path to a specific cache.
      *
      * @param string $name Name of the cache
-     *
-     * @return string
      */
     public function getNamedCacheDir(string $name): string
     {
@@ -302,8 +298,6 @@ class Manager implements ContainerInterface, LoggerAwareInterface
 
     /**
      * Get the names of all non-persistent caches (ones that can be cleared).
-     *
-     * @return array
      */
     public function getNonPersistentCacheList(): array
     {
@@ -365,8 +359,6 @@ class Manager implements ContainerInterface, LoggerAwareInterface
 
     /**
      * Get uncached config.
-     *
-     * @return array
      */
     public function getConfig(): array
     {
@@ -377,8 +369,6 @@ class Manager implements ContainerInterface, LoggerAwareInterface
      * Ensure that a file cache is properly set up.
      *
      * @param string $name Cache name
-     *
-     * @return void
      */
     protected function ensureFileCache(string $name): void
     {
@@ -479,8 +469,6 @@ class Manager implements ContainerInterface, LoggerAwareInterface
      * Create an in-memory cache.
      *
      * @param array $storageConfig See Storage in RateLimiter.yaml
-     *
-     * @return StorageInterface
      */
     public function createInMemoryCache(array $storageConfig): StorageInterface
     {

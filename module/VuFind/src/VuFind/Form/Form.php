@@ -118,7 +118,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * @param array  $params  Additional form parameters.
      * @param array  $prefill Prefill form with these values.
      *
-     * @return void
      * @throws \Exception
      */
     public function setFormId(string $formId, array $params = [], array $prefill = []): void
@@ -132,8 +131,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Get field data.
-     *
-     * @return array
      */
     public function getData(): array
     {
@@ -144,8 +141,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * Set field data using exposed values.
      *
      * @param array $requestParams Request parameters
-     *
-     * @return void
      */
     public function setData(array $requestParams): void
     {
@@ -159,8 +154,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * @param ?bool  $escape         Whether to escape the output.
      * Default behaviour is to escape when the translation key does
      * not end with '_html'.
-     *
-     * @return string
      */
     public function getDisplayString(string $translationKey, ?bool $escape = null): string
     {
@@ -171,8 +164,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Check if form enabled.
-     *
-     * @return bool
      */
     public function isEnabled(): bool
     {
@@ -182,8 +173,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Check if the form should use Captcha validation (if supported).
-     *
-     * @return bool
      */
     public function useCaptcha(): bool
     {
@@ -192,8 +181,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Check if the form should report referrer url.
-     *
-     * @return bool
      */
     public function reportReferrer(): bool
     {
@@ -202,8 +189,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Check if the form should report browser's user agent.
-     *
-     * @return bool
      */
     public function reportUserAgent(): bool
     {
@@ -212,8 +197,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Check if form is available only for logged users.
-     *
-     * @return bool
      */
     public function showOnlyForLoggedUsers(): bool
     {
@@ -222,8 +205,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Return form element configuration.
-     *
-     * @return array
      */
     public function getFormElementConfig(): array
     {
@@ -265,8 +246,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Return form title.
-     *
-     * @return ?string
      */
     public function getTitle(): ?string
     {
@@ -275,8 +254,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Return form help texts.
-     *
-     * @return ?array
      */
     public function getHelp(): ?array
     {
@@ -290,8 +267,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * values.
      *
      * @param array $postParams Posted form data
-     *
-     * @return string
      */
     public function getEmailSubject(array $postParams): string
     {
@@ -321,8 +296,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Return response that is shown after successful form submit.
-     *
-     * @return string
      */
     public function getSubmitResponse(): string
     {
@@ -333,8 +306,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Return response that is shown after unsuccessful form submit.
-     *
-     * @return string
      */
     public function getSubmitFailureResponse(): string
     {
@@ -345,8 +316,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Return email from address.
-     *
-     * @return string
      */
     public function getEmailFromAddress(): string
     {
@@ -357,8 +326,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Return email from name.
-     *
-     * @return string
      */
     public function getEmailFromName(): string
     {
@@ -388,8 +355,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * Map request parameters to actual field values.
      *
      * @param array $requestParams Request parameters
-     *
-     * @return array
      */
     public function mapRequestParamsToFieldValues(array $requestParams): array
     {
@@ -441,8 +406,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * Get configuration for an HTML element.
      *
      * @param array $el Element configuration
-     *
-     * @return array
      */
     public function getHtmlElementConfig(array $el): array
     {
@@ -511,8 +474,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Prepare the form for use.
-     *
-     * @return static
      */
     public function prepare(): static
     {
@@ -522,8 +483,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Check form validity.
-     *
-     * @return bool
      */
     public function isValid(): bool
     {
@@ -599,8 +558,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * @param string  $dateStr  Date
      * @param ?string $minValue Minimum value (strtotime compatible)
      * @param ?string $maxValue Maximum value (strtotime compatible)
-     *
-     * @return bool
      */
     protected function isValidDate(string $dateStr, ?string $minValue, ?string $maxValue): bool
     {
@@ -628,8 +585,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * Check email validity.
      *
      * @param string $email Email
-     *
-     * @return bool
      */
     protected function isValidEmail(string $email): bool
     {
@@ -640,8 +595,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * Check URI validity.
      *
      * @param string $uri URI
-     *
-     * @return bool
      */
     protected function isValidUri(string $uri): bool
     {
@@ -653,8 +606,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * Get valid option values for a checkbox, radio or select element.
      *
      * @param array $element Element
-     *
-     * @return array
      */
     protected function getValidOptions(array $element): array
     {
@@ -679,8 +630,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      *
      * @param string $fieldName Field name
      * @param string $message   Message to add
-     *
-     * @return void
      */
     protected function addMessage(string $fieldName, string $message): void
     {
@@ -693,7 +642,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      *
      * @param ?string $formId Form id
      *
-     * @return ?array
      * @throws \Exception
      */
     protected function getFormConfig(?string $formId = null): ?array
@@ -714,8 +662,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * @param array  $config  Configuration
      * @param array  $params  Additional form parameters.
      * @param array  $prefill Prefill form with these values.
-     *
-     * @return array
      */
     protected function parseConfig(string $formId, array $config, array $params, array $prefill): array
     {
@@ -876,8 +822,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * Parse field options.
      *
      * @param array $options Options
-     *
-     * @return array
      */
     protected function parseOptions(array $options): array
     {
@@ -899,8 +843,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * Parse field option groups.
      *
      * @param array $groups Option groups
-     *
-     * @return array
      */
     protected function parseOptionGroups(array $groups): array
     {
@@ -918,8 +860,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      *
      * @param array             $element      Element configuration
      * @param string|array|null $currentValue Field value(s) for checked/selected status (optional)
-     *
-     * @return array
      */
     protected function getElementOptions(array $element, string|array|null $currentValue = null): array
     {
@@ -962,8 +902,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      *
      * @param array             $element      Element configuration
      * @param string|array|null $currentValue Field value(s) for checked/selected status (optional)
-     *
-     * @return array
      */
     protected function getElementOptionGroups(array $element, string|array|null $currentValue = null): array
     {
@@ -998,8 +936,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Return a list of field names to read from settings file.
-     *
-     * @return array
      */
     protected function getFormSettingFields(): array
     {
@@ -1029,8 +965,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Return a list of field names to read from form element settings.
-     *
-     * @return array
      */
     protected function getFormElementSettingFields(): array
     {
@@ -1051,8 +985,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Return field names that should not be prefilled.
-     *
-     * @return array
      */
     protected function getProtectedFieldNames(): array
     {
@@ -1067,8 +999,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * Get form elements.
      *
      * @param array $config Form configuration
-     *
-     * @return array
      */
     protected function getFormElements(array $config): array
     {
@@ -1086,8 +1016,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * Get a complete id for an element.
      *
      * @param string $id Element ID
-     *
-     * @return string
      */
     protected function getElementId(string $id): string
     {
@@ -1096,8 +1024,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Get primary form handler.
-     *
-     * @return HandlerInterface
      */
     public function getPrimaryHandler(): HandlerInterface
     {
@@ -1118,8 +1044,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
 
     /**
      * Get current form id/name.
-     *
-     * @return string
      */
     public function getFormId(): string
     {
@@ -1130,8 +1054,6 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
      * Validates prefill data and returns only the prefill values for enabled fields.
      *
      * @param array $prefill Prefill data
-     *
-     * @return array
      */
     protected function sanitizePrefill(array $prefill): array
     {

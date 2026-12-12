@@ -92,8 +92,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param string|\Stringable $message Log message
      * @param mixed[]            $context Additional context data
-     *
-     * @return void
      */
     public function emergency(string|\Stringable $message, array $context = []): void
     {
@@ -105,8 +103,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param string|\Stringable $message Log message
      * @param mixed[]            $context Additional context data
-     *
-     * @return void
      */
     public function alert(string|\Stringable $message, array $context = []): void
     {
@@ -118,8 +114,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param string|\Stringable $message Log message
      * @param mixed[]            $context Additional context data
-     *
-     * @return void
      */
     public function critical(string|\Stringable $message, array $context = []): void
     {
@@ -132,8 +126,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param string|\Stringable $message Log message
      * @param mixed[]            $context Additional context data
-     *
-     * @return void
      */
     public function error(string|\Stringable $message, array $context = []): void
     {
@@ -145,8 +137,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param string|\Stringable $message Log message
      * @param mixed[]            $context Additional context data
-     *
-     * @return void
      */
     public function warning(string|\Stringable $message, array $context = []): void
     {
@@ -158,8 +148,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param string|\Stringable $message Log message
      * @param mixed[]            $context Additional context data
-     *
-     * @return void
      */
     public function notice(string|\Stringable $message, array $context = []): void
     {
@@ -171,8 +159,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param string|\Stringable $message Log message
      * @param mixed[]            $context Additional context data
-     *
-     * @return void
      */
     public function info(string|\Stringable $message, array $context = []): void
     {
@@ -184,8 +170,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param string|\Stringable $message Log message
      * @param mixed[]            $context Additional context data
-     *
-     * @return void
      */
     public function debug(string|\Stringable $message, array $context = []): void
     {
@@ -198,8 +182,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
      * @param mixed              $level   Log level
      * @param string|\Stringable $message Log message
      * @param mixed[]            $context Additional context data
-     *
-     * @return void
      *
      * @throws \Psr\Log\InvalidArgumentException
      */
@@ -287,8 +269,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
      * @param array      $server Server metadata
      * @param ?string    $level  Optional log level. Will determine from the
      * exception if not provided. (e.g., a \Psr\Log\LogLevel constant)
-     *
-     * @return void
      */
     public function logException(\Throwable $error, array $server = [], ?string $level = null): void
     {
@@ -307,8 +287,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param \Throwable $error  Exception to log
      * @param array      $server Server metadata
-     *
-     * @return array
      */
     protected function getDetailsFromException($error, $server): array
     {
@@ -374,8 +352,6 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
      * Given an exception, return a severity level for logging purposes.
      *
      * @param \Throwable $error Exception to analyze
-     *
-     * @return string
      */
     protected function getSeverityFromException(\Throwable $error): string
     {

@@ -80,8 +80,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that filters work as expected.
-     *
-     * @return void
      */
     public function testFilters(): void
     {
@@ -192,8 +190,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we get a mock search class ID while testing.
-     *
-     * @return void
      */
     public function testGetSearchClassId(): void
     {
@@ -202,8 +198,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get Params object.
-     *
-     * @return Params
      */
     protected function getParams(): Params
     {

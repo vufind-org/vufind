@@ -59,8 +59,6 @@ class PermissionHelperTest extends TestCase
 
     /**
      * Data provider for testCheck.
-     *
-     * @return \Iterator
      */
     public static function checkProvider(): \Iterator
     {
@@ -79,8 +77,6 @@ class PermissionHelperTest extends TestCase
      * @param bool   $expectAuthorized     Expect user to be authorized?
      * @param array  $permissions          Array of permissions
      * @param string $accessDeniedBehavior Behavior when access is denied
-     *
-     * @return void
      */
     #[DataProvider('checkProvider')]
     public function testCheck(

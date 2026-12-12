@@ -58,8 +58,6 @@ abstract class AbstractJsStrings
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -71,8 +69,6 @@ abstract class AbstractJsStrings
      *
      * @param string|array $str String to transform
      * @param string       $key JSON object key
-     *
-     * @return string
      */
     abstract protected function mapValue($str, string $key): string;
 
@@ -94,8 +90,6 @@ abstract class AbstractJsStrings
      * Generate JSON from an array.
      *
      * @param array $strings Strings to convey (key = js key, value = value to map)
-     *
-     * @return string
      */
     public function getJSONFromArray(array $strings): string
     {

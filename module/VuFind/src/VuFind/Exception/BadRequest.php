@@ -52,8 +52,6 @@ class BadRequest extends \Exception implements HttpStatusInterface, SeverityLeve
 
     /**
      * Get the logging severity level for this exception.
-     *
-     * @return string
      */
     public function getSeverityLevel(): string
     {

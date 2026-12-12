@@ -160,8 +160,6 @@ class RatingsService extends AbstractDbService implements
      * Deletes all ratings by a user.
      *
      * @param UserEntityInterface|int $userOrId User object or identifier
-     *
-     * @return void
      */
     public function deleteByUser(UserEntityInterface|int $userOrId): void
     {
@@ -175,8 +173,6 @@ class RatingsService extends AbstractDbService implements
 
     /**
      * Get statistics on use of Ratings.
-     *
-     * @return array
      */
     public function getStatistics(): array
     {
@@ -252,8 +248,6 @@ class RatingsService extends AbstractDbService implements
 
     /**
      * Create a ratings entity.
-     *
-     * @return RatingsEntityInterface
      */
     public function createEntity(): RatingsEntityInterface
     {
@@ -265,8 +259,6 @@ class RatingsService extends AbstractDbService implements
      *
      * @param array $ids    Array of rating ids
      * @param int   $userId User ID
-     *
-     * @return void
      */
     public function deleteByIdsAndUserId(array $ids, int $userId): void
     {
@@ -288,8 +280,6 @@ class RatingsService extends AbstractDbService implements
      * @param int    $limit  Limit
      * @param int    $page   Page
      * @param string $sort   Sort
-     *
-     * @return Paginator
      */
     public function getRatingsPaginator(
         int $userId,

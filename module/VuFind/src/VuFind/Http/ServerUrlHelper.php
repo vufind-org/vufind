@@ -85,8 +85,6 @@ class ServerUrlHelper
      * Set server context.
      *
      * @param array $context New server context
-     *
-     * @return static
      */
     public function setServerContext(array $context): static
     {
@@ -96,8 +94,6 @@ class ServerUrlHelper
 
     /**
      * Return the base URL of the current host.
-     *
-     * @return string
      */
     public function getBaseUrl(): string
     {
@@ -106,8 +102,6 @@ class ServerUrlHelper
 
     /**
      * Return the fully qualified request URL.
-     *
-     * @return string
      */
     public function getCurrentUrl(): string
     {
@@ -120,8 +114,6 @@ class ServerUrlHelper
      * Return the fully qualified URL for the given path on the current host.
      *
      * @param string $path A path beginning at the root, with starting slash.
-     *
-     * @return string
      */
     public function getUrlForPath(string $path): string
     {
@@ -130,8 +122,6 @@ class ServerUrlHelper
 
     /**
      * Get server host.
-     *
-     * @return ?string
      */
     public function getHost(): ?string
     {
@@ -145,8 +135,6 @@ class ServerUrlHelper
      * Set server host.
      *
      * @param string $host Host
-     *
-     * @return static
      */
     public function setHost(string $host): static
     {
@@ -167,8 +155,6 @@ class ServerUrlHelper
 
     /**
      * Get server port.
-     *
-     * @return ?int
      */
     public function getPort(): ?int
     {
@@ -183,8 +169,6 @@ class ServerUrlHelper
      * Set server port.
      *
      * @param int $port Post
-     *
-     * @return static
      */
     public function setPort(int $port): static
     {
@@ -194,8 +178,6 @@ class ServerUrlHelper
 
     /**
      * Returns scheme (typically http or https).
-     *
-     * @return string
      */
     public function getScheme(): string
     {
@@ -209,8 +191,6 @@ class ServerUrlHelper
      * Sets scheme (typically http or https).
      *
      * @param string $scheme Scheme
-     *
-     * @return static
      */
     public function setScheme(string $scheme): static
     {
@@ -220,8 +200,6 @@ class ServerUrlHelper
 
     /**
      * Detect the host based on headers.
-     *
-     * @return void
      */
     protected function detectHost(): void
     {
@@ -261,8 +239,6 @@ class ServerUrlHelper
 
     /**
      * Detect if a proxy is in use, and, if so, set the host based on it.
-     *
-     * @return bool
      */
     protected function setHostFromProxy(): bool
     {
@@ -288,8 +264,6 @@ class ServerUrlHelper
 
     /**
      * Detect the port.
-     *
-     * @return void
      */
     protected function detectPort(): void
     {
@@ -309,8 +283,6 @@ class ServerUrlHelper
 
     /**
      * Set port based on detected proxy headers.
-     *
-     * @return bool
      */
     protected function setPortFromProxy(): bool
     {
@@ -328,8 +300,6 @@ class ServerUrlHelper
 
     /**
      * Detect the scheme.
-     *
-     * @return void
      */
     protected function detectScheme(): void
     {
@@ -352,8 +322,6 @@ class ServerUrlHelper
 
     /**
      * Set the current scheme based on detected proxy headers.
-     *
-     * @return bool
      */
     protected function setSchemeFromProxy(): bool
     {
@@ -383,8 +351,6 @@ class ServerUrlHelper
 
     /**
      * Does the request come via a reverse proxy?
-     *
-     * @return bool
      */
     protected function isReverseProxy(): bool
     {
@@ -394,8 +360,6 @@ class ServerUrlHelper
 
     /**
      * Get server context.
-     *
-     * @return array
      */
     protected function getServerContext(): array
     {

@@ -48,8 +48,6 @@ trait SharedListenersTrait
      *
      * @param BackendInterface $backend Search backend
      * @param array            $facet   Configuration of facets
-     *
-     * @return ?HideFacetValueListener
      */
     protected function getHideFacetValueListener(
         BackendInterface $backend,

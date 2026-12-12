@@ -86,8 +86,6 @@ abstract class AbstractPaymentAction extends AbstractAdminAction
      * Converts wildcards and null and "ALL" params to null.
      *
      * @param string $param Parameter name
-     *
-     * @return ?string
      */
     protected function getStringFilter(string $param): ?string
     {
@@ -107,8 +105,6 @@ abstract class AbstractPaymentAction extends AbstractAdminAction
      * Get a date filter.
      *
      * @param string $param Parameter name
-     *
-     * @return ?DateTime
      */
     protected function getDateFilter(string $param): ?DateTime
     {
@@ -120,8 +116,6 @@ abstract class AbstractPaymentAction extends AbstractAdminAction
 
     /**
      * Get available payment statuses.
-     *
-     * @return array
      */
     protected function getStatuses(): array
     {
@@ -140,8 +134,6 @@ abstract class AbstractPaymentAction extends AbstractAdminAction
 
     /**
      * Get list of statuses to display by default.
-     *
-     * @return array
      */
     protected function getDefaultSelectedStatuses(): array
     {
@@ -154,8 +146,6 @@ abstract class AbstractPaymentAction extends AbstractAdminAction
 
     /**
      * Get list of statuses that can be marked as resolved.
-     *
-     * @return array
      */
     protected function getResolvableStatuses(): array
     {

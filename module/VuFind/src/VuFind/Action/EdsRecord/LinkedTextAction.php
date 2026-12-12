@@ -51,8 +51,6 @@ class LinkedTextAction extends AbstractRedirectToEBookAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,

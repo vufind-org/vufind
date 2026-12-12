@@ -59,8 +59,6 @@ class Ini extends AbstractBase
      *
      * @param ConfigLocationInterface $configLocation     Config location
      * @param bool                    $handleParentConfig If parent configuration should be handled
-     *
-     * @return array
      */
     public function parseConfig(ConfigLocationInterface $configLocation, bool $handleParentConfig = true): array
     {
@@ -107,8 +105,6 @@ class Ini extends AbstractBase
      * Load from file.
      *
      * @param string $path Config file path
-     *
-     * @return array
      */
     protected function loadFromFile(string $path): array
     {
@@ -124,8 +120,6 @@ class Ini extends AbstractBase
      *
      * @param array  $data     Config data
      * @param string $basePath Config file base path
-     *
-     * @return array
      */
     protected function handleIncludeStatements(array $data, string $basePath): array
     {
@@ -146,8 +140,6 @@ class Ini extends AbstractBase
      *
      * @param array $overrideFullSections Array with sections that should not be merged
      * @param bool  $mergeArraySettings   If arrays should be merged
-     *
-     * @return callable
      */
     protected function getMergeCallback(array $overrideFullSections, bool $mergeArraySettings): callable
     {
@@ -188,8 +180,6 @@ class Ini extends AbstractBase
      * @param array|string             $config              Config to write
      * @param ?ConfigLocationInterface $baseLocation        Location of a base configuration that can provide additional
      * structure (e.g. comments)
-     *
-     * @return void
      */
     public function writeConfig(
         ConfigLocationInterface $destinationLocation,
@@ -259,8 +249,6 @@ class Ini extends AbstractBase
      * Check if a config location is writable. Otherwise, throw an exception.
      *
      * @param ConfigLocationInterface $configLocation Config location
-     *
-     * @return void
      */
     protected function checkIfConfigIsWritable(ConfigLocationInterface $configLocation): void
     {

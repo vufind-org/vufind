@@ -95,8 +95,6 @@ class TranslatorFactory implements DelegatorFactoryInterface
      *
      * @param Translator         $translator Translator object
      * @param ContainerInterface $container  Service manager
-     *
-     * @return void
      */
     protected function enableCaching(
         Translator $translator,

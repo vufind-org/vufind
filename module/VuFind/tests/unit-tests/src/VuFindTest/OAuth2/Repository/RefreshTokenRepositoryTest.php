@@ -44,8 +44,6 @@ class RefreshTokenRepositoryTest extends AbstractTokenRepositoryTestCase
 {
     /**
      * Test refresh token repository.
-     *
-     * @return void
      */
     public function testRefreshTokenRepository(): void
     {

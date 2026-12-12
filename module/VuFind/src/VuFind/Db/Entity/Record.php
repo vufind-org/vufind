@@ -102,8 +102,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -112,8 +110,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Get record id.
-     *
-     * @return ?string
      */
     public function getRecordId(): ?string
     {
@@ -124,8 +120,6 @@ class Record implements RecordEntityInterface
      * Set record id.
      *
      * @param ?string $recordId Record id
-     *
-     * @return static
      */
     public function setRecordId(?string $recordId): static
     {
@@ -135,8 +129,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Get record source.
-     *
-     * @return ?string
      */
     public function getSource(): ?string
     {
@@ -147,8 +139,6 @@ class Record implements RecordEntityInterface
      * Set record source.
      *
      * @param ?string $source Record source
-     *
-     * @return static
      */
     public function setSource(?string $source): static
     {
@@ -158,8 +148,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Get record version.
-     *
-     * @return string
      */
     public function getVersion(): string
     {
@@ -170,8 +158,6 @@ class Record implements RecordEntityInterface
      * Set record version.
      *
      * @param string $recordVersion Record version
-     *
-     * @return static
      */
     public function setVersion(string $recordVersion): static
     {
@@ -181,8 +167,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Get record data.
-     *
-     * @return ?string
      */
     public function getData(): ?string
     {
@@ -193,8 +177,6 @@ class Record implements RecordEntityInterface
      * Set record data.
      *
      * @param ?string $recordData Record data
-     *
-     * @return static
      */
     public function setData(?string $recordData): static
     {
@@ -204,8 +186,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Get updated date.
-     *
-     * @return DateTime
      */
     public function getUpdated(): DateTime
     {
@@ -217,8 +197,6 @@ class Record implements RecordEntityInterface
      * Set updated date.
      *
      * @param DateTime $dateTime Updated date
-     *
-     * @return static
      */
     public function setUpdated(DateTime $dateTime): static
     {

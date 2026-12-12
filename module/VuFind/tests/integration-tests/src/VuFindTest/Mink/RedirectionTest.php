@@ -42,8 +42,6 @@ class RedirectionTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Test that a request for Search/History is properly redirected to SearchHistory/List.
-     *
-     * @return void
      */
     public function testSearchHistoryRedirect(): void
     {

@@ -202,7 +202,6 @@ class Backend extends AbstractBackend
      * @param array            $exceptions       Exceptions
      * @param bool             $haveResults      Whether any results are available
      *
-     * @return void
      * @throws \Exception
      */
     protected function processBackendFailures(
@@ -236,8 +235,6 @@ class Backend extends AbstractBackend
 
     /**
      * Create record collection.
-     *
-     * @return Response\Json\RecordCollection
      */
     protected function createRecordCollection(): Response\Json\RecordCollection
     {
@@ -259,8 +256,6 @@ class Backend extends AbstractBackend
      * @param array                     $backendRecords   Backend record buffers
      * @param int                       $limit            Record limit
      * @param int                       $blockSize        Block size
-     *
-     * @return void
      */
     protected function fillMergedCollection(
         RecordCollectionInterface $mergedCollection,
@@ -364,8 +359,6 @@ class Backend extends AbstractBackend
      *
      * @param ?ParamBag $params    Search backend parameters
      * @param string    $delimiter Delimiter for the blender_backend facet
-     *
-     * @return array
      */
     protected function getActiveBackends(?ParamBag $params, string $delimiter): array
     {
@@ -435,8 +428,6 @@ class Backend extends AbstractBackend
      * @param array $backendRecords Record buffer
      * @param int   $offset         Record offset
      * @param int   $blockSize      Blending block size
-     *
-     * @return RecordInterface|null
      */
     protected function getRecord(
         array $backendDetails,
@@ -460,8 +451,6 @@ class Backend extends AbstractBackend
      * Get the block size for the given result count.
      *
      * @param int $resultCount Result count
-     *
-     * @return int
      */
     protected function getBlockSize(int $resultCount): int
     {
@@ -488,8 +477,6 @@ class Backend extends AbstractBackend
      * Trigger pre-search events for all backends.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPre(EventInterface $event): EventInterface
     {
@@ -500,8 +487,6 @@ class Backend extends AbstractBackend
      * Trigger post-search events for all backends.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPost(EventInterface $event): EventInterface
     {
@@ -545,8 +530,6 @@ class Backend extends AbstractBackend
      * @param SearchCommand $command        Search command
      * @param SearchCommand $backendCommand Backend-specific command
      * @param string        $backendId      Backend identifier
-     *
-     * @return void
      */
     protected function collectEventResults(
         SearchCommand $command,
@@ -569,8 +552,6 @@ class Backend extends AbstractBackend
      * @param EventInterface   $event   Event
      * @param SearchCommand    $command Search command
      * @param BackendInterface $backend Target backend
-     *
-     * @return EventInterface
      */
     protected function convertSearchEvent(
         EventInterface $event,

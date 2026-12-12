@@ -93,8 +93,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
      * @param array                  $params         Template parameters
      * @param array[]                $childTemplates Any child templates; an array of associative array with keys
      * 'template' and 'params'
-     *
-     * @return ResponseInterface
      */
     public function renderTemplate(
         ServerRequestInterface $request,
@@ -113,8 +111,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response object
      * @param array                  $params   Template parameters
-     *
-     * @return ResponseInterface
      */
     public function renderErrorPage(
         ServerRequestInterface $request,
@@ -136,8 +132,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response object
      * @param array                  $params   Template parameters
-     *
-     * @return ResponseInterface
      */
     public function renderNotFoundPage(
         ServerRequestInterface $request,
@@ -162,8 +156,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
      *                                                'template' and 'params'
      * @param bool                    $useLayout      Render full page with the layout?
      * @param bool                    $rootContext    Include root context (main template variables)?
-     *
-     * @return string
      */
     public function renderTemplateAsString(
         ?ServerRequestInterface $request = null,
@@ -237,8 +229,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
      * @param ?ServerRequestInterface $request  Request
      * @param array                   $params   Parameters to pass to ViewModel constructor
      * @param ?string                 $template Template name, or null to use default for the action
-     *
-     * @return ViewModel
      */
     public function createViewModel(
         ?ServerRequestInterface $request,
@@ -259,8 +249,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
      *
      * @param ServerRequestInterface $request Request
      *
-     * @return ModelInterface
-     *
      * @throws InvalidArgumentException
      */
     public function getLayout(ServerRequestInterface $request): ModelInterface
@@ -276,8 +264,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
      * Are we currently in a lightbox context?
      *
      * @param ServerRequestInterface $request Request
-     *
-     * @return bool
      */
     public function inLightbox(ServerRequestInterface $request): bool
     {
@@ -289,8 +275,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
      * Get default template name for the action.
      *
      * @param ?ServerRequestInterface $request Request
-     *
-     * @return string
      */
     protected function getDefaultTemplateName(?ServerRequestInterface $request): string
     {
@@ -325,8 +309,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
      *
      * @param ServerRequestInterface $request Request
      * @param ModelInterface         $layout  Layout
-     *
-     * @return void
      */
     protected function setupRenderingInLightbox(ServerRequestInterface $request, ModelInterface $layout): void
     {

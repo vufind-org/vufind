@@ -42,22 +42,16 @@ interface DateRangeOptionsInterface
 {
     /**
      * Get date range facets.
-     *
-     * @return array
      */
     public function getDateRangeFacets(): array;
 
     /**
      * Get full (day/month/year, rather than just year) date range facets.
-     *
-     * @return array
      */
     public function getFullDateRangeFacets(): array;
 
     /**
      * Get date range field types in the search index.
-     *
-     * @return array
      */
     public function getDateRangeFieldTypes(): array;
 }

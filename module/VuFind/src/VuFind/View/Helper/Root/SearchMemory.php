@@ -67,8 +67,6 @@ class SearchMemory
 
     /**
      * Invoke the helper.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -95,8 +93,6 @@ class SearchMemory
 
     /**
      * If a previous search is recorded in the session, return its URL.
-     *
-     * @return string|null
      */
     public function getLastSearchUrl(): ?string
     {
@@ -216,8 +212,6 @@ class SearchMemory
 
     /**
      * Get current search id.
-     *
-     * @return ?int
      */
     public function getCurrentSearchId(): ?int
     {
@@ -226,8 +220,6 @@ class SearchMemory
 
     /**
      * Get current search.
-     *
-     * @return ?\VuFind\Search\Base\Results
      */
     public function getCurrentSearch(): ?\VuFind\Search\Base\Results
     {
@@ -236,8 +228,6 @@ class SearchMemory
 
     /**
      * Get last search id.
-     *
-     * @return ?int
      */
     public function getLastSearchId(): ?int
     {
@@ -246,8 +236,6 @@ class SearchMemory
 
     /**
      * Get last search.
-     *
-     * @return ?\VuFind\Search\Base\Results
      */
     public function getLastSearch(): ?\VuFind\Search\Base\Results
     {

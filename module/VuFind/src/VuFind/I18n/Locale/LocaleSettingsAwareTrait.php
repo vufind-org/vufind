@@ -51,8 +51,6 @@ trait LocaleSettingsAwareTrait
      * Set locale settings.
      *
      * @param LocaleSettings $localeSettings Locale Settings
-     *
-     * @return LocaleSettingsAwareInterface
      */
     public function setLocaleSettings(LocaleSettings $localeSettings): LocaleSettingsAwareInterface
     {
@@ -66,8 +64,6 @@ trait LocaleSettingsAwareTrait
      * @param array $translations      Associative array of translations (key = locale, value = translation)
      * @param bool  $ignoreMissingKeys If translation should fall back to other locale when user locale does not
      * exist in keys.
-     *
-     * @return ?string
      */
     public function getActiveTranslation(array $translations, bool $ignoreMissingKeys = false): ?string
     {

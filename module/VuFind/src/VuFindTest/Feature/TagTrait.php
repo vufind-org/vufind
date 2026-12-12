@@ -49,8 +49,6 @@ trait TagTrait
      * @param string  $tags Tag(s) to add (space delimited string formatted for the tag input box)
      * @param ?string $user Username to log in with (null if already logged in)
      * @param ?string $pass Password to log in with (null if already logged in)
-     *
-     * @return void
      */
     protected function addTagsToRecord(
         Element $page,
@@ -94,8 +92,6 @@ trait TagTrait
      * Set up and access the Tag Admin page.
      *
      * @param string $subPage The tag admin sub-page (optional)
-     *
-     * @return Element
      */
     protected function goToTagAdmin(string $subPage = ''): Element
     {

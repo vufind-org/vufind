@@ -49,8 +49,6 @@ class WorldCat2SimilarTest extends \PHPUnit\Framework\TestCase
      * Create a mock record driver object.
      *
      * @param string $id ID of mock object.
-     *
-     * @return MockObject&WorldCat2
      */
     protected function getMockRecordDriver(string $id): MockObject&WorldCat2
     {
@@ -79,8 +77,6 @@ class WorldCat2SimilarTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetResults().
-     *
-     * @return \Iterator
      */
     public static function getResultsProvider(): \Iterator
     {
@@ -95,8 +91,6 @@ class WorldCat2SimilarTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $expectedTerms Terms expected in generated query
      * @param ?int   $termLimit     Term limit setting (null = default)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getResultsProvider')]
     public function testGetResults(string $expectedTerms, ?int $termLimit): void

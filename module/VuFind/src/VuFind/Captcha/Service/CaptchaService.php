@@ -110,8 +110,6 @@ class CaptchaService implements TranslatorAwareInterface
      * Flash messages ('flash') or throw exceptions ('throw').
      *
      * @param string $mode 'flash' or 'throw'
-     *
-     * @return bool
      */
     public function setErrorMode($mode): bool
     {
@@ -127,8 +125,6 @@ class CaptchaService implements TranslatorAwareInterface
      *
      * @param array $postParams  POST params
      * @param array $queryParams Query params
-     *
-     * @return bool
      */
     public function verify(array $postParams, array $queryParams): bool
     {
@@ -162,8 +158,6 @@ class CaptchaService implements TranslatorAwareInterface
      * Return whether a specific form is set for Captcha in the config.
      *
      * @param bool|string $domain The specific config term are we checking; ie. "sms"
-     *
-     * @return bool
      */
     public function active($domain = false): bool
     {

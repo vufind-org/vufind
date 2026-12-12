@@ -55,8 +55,6 @@ trait FacetRestrictionsTrait
      * Initialize facet prefix and matches from a Config object.
      *
      * @param ?array $config Configuration
-     *
-     * @return void
      */
     protected function initFacetRestrictionsFromConfig(?array $config = null): void
     {
@@ -72,8 +70,6 @@ trait FacetRestrictionsTrait
      * Set Facet Prefix by Field.
      *
      * @param array $new Associative array of $field name => $limit
-     *
-     * @return void
      */
     public function setFacetPrefixByField(array $new): void
     {
@@ -84,8 +80,6 @@ trait FacetRestrictionsTrait
      * Set Facet Matches by Field.
      *
      * @param array $new Associative array of $field name => $limit
-     *
-     * @return void
      */
     public function setFacetMatchesByField(array $new): void
     {
@@ -96,8 +90,6 @@ trait FacetRestrictionsTrait
      * Get the facet prefix for the specified field.
      *
      * @param string $field Field to look up
-     *
-     * @return string
      */
     protected function getFacetPrefixForField(string $field): string
     {
@@ -109,8 +101,6 @@ trait FacetRestrictionsTrait
      * Get the facet matches for the specified field.
      *
      * @param string $field Field to look up
-     *
-     * @return string
      */
     protected function getFacetMatchesForField(string $field): string
     {

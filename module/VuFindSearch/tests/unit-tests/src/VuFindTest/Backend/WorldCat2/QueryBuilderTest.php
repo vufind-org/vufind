@@ -47,8 +47,6 @@ class QueryBuilderTest extends TestCase
 {
     /**
      * Test advanced query building.
-     *
-     * @return void
      */
     public function testAdvancedBuild(): void
     {
@@ -65,8 +63,6 @@ class QueryBuilderTest extends TestCase
 
     /**
      * Test the "exclude code" feature.
-     *
-     * @return void
      */
     public function testExclude(): void
     {

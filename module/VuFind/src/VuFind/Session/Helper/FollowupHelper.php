@@ -116,8 +116,6 @@ class FollowupHelper
      * @param array  $extras      Associative array of extra fields to store.
      * @param string $overrideUrl URL to store in place of current server URL (null
      * for no override)
-     *
-     * @return void
      */
     public function store(array $extras = [], ?string $overrideUrl = null): void
     {

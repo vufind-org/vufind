@@ -54,8 +54,6 @@ class AssetPipelineTest extends \PHPUnit\Framework\TestCase
      * @param string      $baseUrlPath    Path part of the base url (omit for default)
      * @param array       $methods        Pipeline methods to mock (omit for all)
      * @param ?int        $maxImportSize  Maximum imported file size (null for no limit)
-     *
-     * @return MockObject&AssetPipeline
      */
     protected function getMockPipeline(
         string|bool $pipelineConfig = '*',
@@ -74,8 +72,6 @@ class AssetPipelineTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsPipelineEnabledForType().
-     *
-     * @return \Iterator
      */
     public static function isPipelineEnabledForTypeProvider(): \Iterator
     {
@@ -140,8 +136,6 @@ class AssetPipelineTest extends \PHPUnit\Framework\TestCase
      * @param string      $type          Asset type
      * @param bool        $available     Is the pipeline available?
      * @param bool        $expectGrouped Do we expect the pipeline to be applied (true) or not (false)?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isPipelineEnabledForTypeProvider')]
     public function testIsPipelineEnabledForType(
@@ -164,8 +158,6 @@ class AssetPipelineTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGroupAssets().
-     *
-     * @return \Iterator
      */
     public static function groupAssetsProvider(): \Iterator
     {
@@ -264,8 +256,6 @@ class AssetPipelineTest extends \PHPUnit\Framework\TestCase
      * @param array  $assets                Assets to process
      * @param string $type                  Asset type
      * @param array  $expectedGroupedAssets Expected processed assets
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('groupAssetsProvider')]
     public function testGroupAssets(array $assets, string $type, array $expectedGroupedAssets): void
@@ -289,8 +279,6 @@ class AssetPipelineTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testProcessGroupedAssets().
-     *
-     * @return \Iterator
      */
     public static function processGroupedAssetsProvider(): \Iterator
     {
@@ -385,8 +373,6 @@ class AssetPipelineTest extends \PHPUnit\Framework\TestCase
      * @param array  $groupedAssets  Grouped assets to process
      * @param string $type           Asset type
      * @param array  $expectedResult Expected final result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('processGroupedAssetsProvider')]
     public function testProcessGroupedAssets(array $groupedAssets, string $type, array $expectedResult): void

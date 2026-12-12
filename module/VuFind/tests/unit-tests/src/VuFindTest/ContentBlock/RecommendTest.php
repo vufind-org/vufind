@@ -42,8 +42,6 @@ class RecommendTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test the normal workflow of the block.
-     *
-     * @return void
      */
     public function testNormalBehavior(): void
     {

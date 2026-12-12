@@ -42,8 +42,6 @@ class CspTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test disablePolicy when the CSP is enabled.
-     *
-     * @return void
      */
     public function testDisablePolicyWithCspEnabled(): void
     {
@@ -84,8 +82,6 @@ class CspTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test disablePolicy when the CSP is in "report only" mode.
-     *
-     * @return void
      */
     public function testDisablePolicyWithCspReportOnly(): void
     {
@@ -124,8 +120,6 @@ class CspTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test disablePolicy when the CSP is disabled.
-     *
-     * @return void
      */
     public function testDisablePolicyWithCspDisabled(): void
     {

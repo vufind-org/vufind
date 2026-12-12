@@ -119,8 +119,6 @@ class Notice implements NoticeEntityInterface
 
     /**
      * Get id.
-     *
-     * @return int
      */
     public function getId(): int
     {
@@ -129,8 +127,6 @@ class Notice implements NoticeEntityInterface
 
     /**
      * Is notice enabled?
-     *
-     * @return bool
      */
     public function isEnabled(): bool
     {
@@ -141,8 +137,6 @@ class Notice implements NoticeEntityInterface
      * Set if enabled.
      *
      * @param bool $enabled If enabled
-     *
-     * @return static
      */
     public function setEnabled(bool $enabled): static
     {
@@ -152,8 +146,6 @@ class Notice implements NoticeEntityInterface
 
     /**
      * Get display order.
-     *
-     * @return int
      */
     public function getDisplayOrder(): int
     {
@@ -164,8 +156,6 @@ class Notice implements NoticeEntityInterface
      * Set display order.
      *
      * @param int $displayOrder Display order
-     *
-     * @return static
      */
     public function setDisplayOrder(int $displayOrder): static
     {
@@ -175,8 +165,6 @@ class Notice implements NoticeEntityInterface
 
     /**
      * Get position.
-     *
-     * @return ?string
      */
     public function getPosition(): ?string
     {
@@ -187,8 +175,6 @@ class Notice implements NoticeEntityInterface
      * Set position.
      *
      * @param ?string $position Position
-     *
-     * @return static
      */
     public function setPosition(?string $position): static
     {
@@ -198,8 +184,6 @@ class Notice implements NoticeEntityInterface
 
     /**
      * Get style.
-     *
-     * @return ?string
      */
     public function getStyle(): ?string
     {
@@ -210,8 +194,6 @@ class Notice implements NoticeEntityInterface
      * Set style.
      *
      * @param ?string $style Style
-     *
-     * @return static
      */
     public function setStyle(?string $style): static
     {
@@ -221,8 +203,6 @@ class Notice implements NoticeEntityInterface
 
     /**
      * Get content type.
-     *
-     * @return string
      */
     public function getContentType(): string
     {
@@ -233,8 +213,6 @@ class Notice implements NoticeEntityInterface
      * Set content type.
      *
      * @param string $contentType Position
-     *
-     * @return static
      */
     public function setContentType(string $contentType): static
     {
@@ -244,8 +222,6 @@ class Notice implements NoticeEntityInterface
 
     /**
      * Get conditions.
-     *
-     * @return ?array
      */
     public function getConditions(): ?array
     {
@@ -256,8 +232,6 @@ class Notice implements NoticeEntityInterface
      * Set conditions.
      *
      * @param ?array $conditions Conditions
-     *
-     * @return static
      */
     public function setConditions(?array $conditions): static
     {
@@ -267,8 +241,6 @@ class Notice implements NoticeEntityInterface
 
     /**
      * Get created.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -279,8 +251,6 @@ class Notice implements NoticeEntityInterface
      * Set created.
      *
      * @param DateTime $created Create date
-     *
-     * @return static
      */
     public function setCreated(DateTime $created): static
     {
@@ -292,8 +262,6 @@ class Notice implements NoticeEntityInterface
      * Add translations.
      *
      * @param Collection<int, NoticeTranslationEntityInterface> $translations Translations
-     *
-     * @return void
      */
     public function addTranslations(Collection $translations): void
     {
@@ -307,8 +275,6 @@ class Notice implements NoticeEntityInterface
      * Remove translations.
      *
      * @param Collection<int, NoticeTranslationEntityInterface> $translations Translations
-     *
-     * @return void
      */
     public function removeTranslations(Collection $translations): void
     {

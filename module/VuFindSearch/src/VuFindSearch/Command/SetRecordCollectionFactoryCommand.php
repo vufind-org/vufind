@@ -70,8 +70,6 @@ class SetRecordCollectionFactoryCommand extends CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {
@@ -80,8 +78,6 @@ class SetRecordCollectionFactoryCommand extends CallMethodCommand
 
     /**
      * Return factory to set.
-     *
-     * @return RecordCollectionFactoryInterface
      */
     public function getFactory(): RecordCollectionFactoryInterface
     {

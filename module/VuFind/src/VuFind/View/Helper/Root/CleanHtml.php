@@ -64,8 +64,6 @@ class CleanHtml
      * @param string $html        HTML
      * @param bool   $targetBlank Whether to add target=_blank to outgoing links
      * @param string $context     Display context (e.g. 'heading')
-     *
-     * @return string
      */
     public function __invoke(string $html, bool $targetBlank = false, string $context = 'default'): string
     {

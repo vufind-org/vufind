@@ -129,8 +129,6 @@ abstract class AbstractFile
 
     /**
      * Check if the sitemap is empty.
-     *
-     * @return bool
      */
     public function isEmpty(): bool
     {
@@ -139,8 +137,6 @@ abstract class AbstractFile
 
     /**
      * Get the count of items.
-     *
-     * @return int
      */
     public function getCount(): int
     {
@@ -149,8 +145,6 @@ abstract class AbstractFile
 
     /**
      * Remove all entries.
-     *
-     * @return void
      */
     public function clear(): void
     {

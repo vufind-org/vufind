@@ -44,8 +44,6 @@ class VarDumperTraitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test varDump method data provider.
-     *
-     * @return \Iterator
      */
     public static function varDumpProvider(): \Iterator
     {
@@ -88,8 +86,6 @@ class VarDumperTraitTest extends \PHPUnit\Framework\TestCase
      *
      * @param mixed  $var      Variable to dump
      * @param string $expected Expected dumped string
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('varDumpProvider')]
     public function testVarDump(mixed $var, string $expected): void

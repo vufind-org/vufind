@@ -115,8 +115,6 @@ class MigrationManager
 
     /**
      * Use the database to determine the most likely source version based on past migrations.
-     *
-     * @return string
      */
     public function determineOldVersion(): string
     {
@@ -185,7 +183,6 @@ class MigrationManager
      * @param string          $name       Short name of migration being applied
      * @param string          $status     Status message
      *
-     * @return string
      * @throws Exception
      */
     protected function logMigrationEvent(?Connection $connection, string $name, string $status): string
@@ -227,7 +224,6 @@ class MigrationManager
      * (if null, the method returns the SQL to apply without actually writing to the database)
      * @param string          $name       Short name of migration being applied
      *
-     * @return string
      * @throws Exception
      */
     protected function cleanUpMigrationEvents(?Connection $connection, string $name): string
@@ -249,8 +245,6 @@ class MigrationManager
      * Get a short migration name from a full migration path.
      *
      * @param string $migration Full migration file path
-     *
-     * @return string
      */
     public function getShortMigrationName(string $migration): string
     {
@@ -300,8 +294,6 @@ class MigrationManager
      * @param string      $migration  Migration file to apply
      * @param ?Connection $connection Database connection to use for applying migrations
      * (if null, the method returns the SQL to apply without actually writing to the database)
-     *
-     * @return string
      */
     public function markMigrationApplied(string $migration, ?Connection $connection): string
     {

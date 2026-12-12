@@ -71,8 +71,6 @@ class Session extends \Behat\Mink\Session
      *
      * @param string $testName    Test name
      * @param string $coverageDir Coverage data directory
-     *
-     * @return void
      */
     public function setRemoteCoverageConfig(
         string $testName,
@@ -109,8 +107,6 @@ class Session extends \Behat\Mink\Session
      * Toggle HTTP header that disables Whoops.
      *
      * @param bool $disable Whether to disable Whoops
-     *
-     * @return void
      */
     public function setWhoopsDisabled(bool $disable): void
     {
@@ -121,8 +117,6 @@ class Session extends \Behat\Mink\Session
      * Set API key token to request header.
      *
      * @param string $token API key token
-     *
-     * @return static
      */
     public function setApiKeyToken(string $token): static
     {

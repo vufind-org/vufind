@@ -55,8 +55,6 @@ class NewItemsHelper
 
     /**
      * Get default setting (null to use regular default).
-     *
-     * @return ?string
      */
     public function getDefaultSort(): ?string
     {
@@ -65,8 +63,6 @@ class NewItemsHelper
 
     /**
      * Should we include facets in the new items search page?
-     *
-     * @return bool
      */
     public function includeFacets(): bool
     {
@@ -75,8 +71,6 @@ class NewItemsHelper
 
     /**
      * Get the hidden filter settings.
-     *
-     * @return array
      */
     public function getHiddenFilters(): array
     {
@@ -85,8 +79,6 @@ class NewItemsHelper
 
     /**
      * Get the maximum range setting (or return 0 for no limit).
-     *
-     * @return int
      */
     public function getMaxAge(): int
     {
@@ -95,8 +87,6 @@ class NewItemsHelper
 
     /**
      * Get method setting.
-     *
-     * @return string
      */
     public function getMethod(): string
     {
@@ -105,8 +95,6 @@ class NewItemsHelper
 
     /**
      * Get range settings.
-     *
-     * @return array
      */
     public function getRanges(): array
     {
@@ -130,8 +118,6 @@ class NewItemsHelper
 
     /**
      * Get the result pages setting.
-     *
-     * @return int
      */
     public function getResultPages(): int
     {
@@ -150,8 +136,6 @@ class NewItemsHelper
      * Get a Solr filter to limit to the specified number of days.
      *
      * @param int $range Days to search
-     *
-     * @return string
      */
     public function getSolrFilter(int $range): string
     {

@@ -72,8 +72,6 @@ class RecommendTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      * Get a mock results object.
      *
      * @param \VuFind\Search\Solr\Params $params Params to include in container.
-     *
-     * @return Results
      */
     protected function getMockResults($params = null): Results
     {

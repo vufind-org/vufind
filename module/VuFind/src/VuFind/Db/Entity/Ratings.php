@@ -101,8 +101,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -111,8 +109,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface
     {
@@ -123,8 +119,6 @@ class Ratings implements RatingsEntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static
     {
@@ -134,8 +128,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Get resource.
-     *
-     * @return ResourceEntityInterface
      */
     public function getResource(): ResourceEntityInterface
     {
@@ -146,8 +138,6 @@ class Ratings implements RatingsEntityInterface
      * Set resource.
      *
      * @param ResourceEntityInterface $resource Resource
-     *
-     * @return static
      */
     public function setResource(ResourceEntityInterface $resource): static
     {
@@ -157,8 +147,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Get rating.
-     *
-     * @return int
      */
     public function getRating(): int
     {
@@ -169,8 +157,6 @@ class Ratings implements RatingsEntityInterface
      * Set rating.
      *
      * @param int $rating Rating
-     *
-     * @return static
      */
     public function setRating(int $rating): static
     {
@@ -180,8 +166,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -193,8 +177,6 @@ class Ratings implements RatingsEntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {

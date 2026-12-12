@@ -47,8 +47,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the Options object returns correct data .
-     *
-     * @return void
      */
     public function testOptions(): void
     {

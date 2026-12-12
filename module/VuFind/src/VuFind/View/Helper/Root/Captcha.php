@@ -70,8 +70,6 @@ class Captcha
 
     /**
      * Return this object.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -82,8 +80,6 @@ class Captcha
      * Generate HTML of a single CAPTCHA (redirect to template).
      *
      * @param \VuFind\Captcha\AbstractBase $captcha Captcha
-     *
-     * @return string
      */
     public function getHtmlForCaptcha(\VuFind\Captcha\AbstractBase $captcha): string
     {
@@ -99,8 +95,6 @@ class Captcha
      *
      * @param bool $useCaptcha Boolean of active state, for compact templating
      * @param bool $wrapHtml   Wrap in a form-group?
-     *
-     * @return string
      */
     public function html(bool $useCaptcha = true, bool $wrapHtml = true): string
     {
@@ -119,8 +113,6 @@ class Captcha
 
     /**
      * Get list of URLs with JS dependencies to load for the active CAPTCHA type.
-     *
-     * @return array
      */
     public function js(): array
     {
@@ -133,8 +125,6 @@ class Captcha
 
     /**
      * Return whether Captcha is active in the config.
-     *
-     * @return bool
      */
     protected function active(): bool
     {

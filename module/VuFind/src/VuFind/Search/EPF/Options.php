@@ -65,8 +65,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
     public function getSearchAction(): string
     {
@@ -76,8 +74,6 @@ class Options extends AbstractEDSOptions
     /**
      * Return the route name of the action used for performing advanced searches.
      * Returns null if the feature is not supported.
-     *
-     * @return ?string
      */
     public function getAdvancedSearchAction(): ?string
     {
@@ -86,8 +82,6 @@ class Options extends AbstractEDSOptions
 
     /**
      * Load options from the configuration file.
-     *
-     * @return void
      */
     protected function setOptionsFromConfig(): void
     {

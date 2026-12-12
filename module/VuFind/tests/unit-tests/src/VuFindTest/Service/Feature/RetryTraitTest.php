@@ -175,8 +175,6 @@ class RetryTraitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testBackoff.
-     *
-     * @return \Iterator
      */
     public static function backoffDataProvider(): \Iterator
     {
