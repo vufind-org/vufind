@@ -45,6 +45,9 @@ trait RemoteCoverageTrait
      */
     public function getRemoteCoverageDirectory(): ?string
     {
-        return getenv('VUFIND_REMOTE_COVERAGE_DIR') ?: null;
+        return $_SERVER['VUFIND_REMOTE_COVERAGE_DIR']
+            ?? $_ENV['VUFIND_REMOTE_COVERAGE_DIR']
+            ?? getenv('VUFIND_REMOTE_COVERAGE_DIR')
+            ?: null;
     }
 }
