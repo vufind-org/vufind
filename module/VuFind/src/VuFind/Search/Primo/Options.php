@@ -44,8 +44,6 @@ class Options extends \VuFind\Search\Base\Options
 {
     /**
      * Advanced search operators.
-     *
-     * @var array
      */
     protected array $advancedOperators = [];
 
@@ -64,7 +62,7 @@ class Options extends \VuFind\Search\Base\Options
 
         parent::__construct($configManager);
 
-        $this->highlight = !empty($this->searchSettings->General->highlighting);
+        $this->highlight = !empty($this->searchSettings['General']['highlighting']);
 
         // Advanced operators:
         $this->advancedOperators = $this->searchSettings['Advanced_Operators'] ?? [];
@@ -72,8 +70,6 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
     public function getSearchAction(): string
     {
@@ -83,8 +79,6 @@ class Options extends \VuFind\Search\Base\Options
     /**
      * Return the route name of the action used for performing advanced searches.
      * Returns null if the feature is not supported.
-     *
-     * @return ?string
      */
     public function getAdvancedSearchAction(): ?string
     {
@@ -94,8 +88,6 @@ class Options extends \VuFind\Search\Base\Options
     /**
      * Return the route name for the "cites" search action. Returns null to cover
      * unimplemented support.
-     *
-     * @return ?string
      */
     public function getCitesAction(): ?string
     {
@@ -105,8 +97,6 @@ class Options extends \VuFind\Search\Base\Options
     /**
      * Return the route name for the "cited by" search action. Returns null to cover
      * unimplemented support.
-     *
-     * @return ?string
      */
     public function getCitedByAction(): ?string
     {
@@ -115,8 +105,6 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Basic 'getter' for Primo advanced search operators.
-     *
-     * @return array
      */
     public function getAdvancedOperators(): array
     {

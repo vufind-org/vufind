@@ -45,7 +45,6 @@ use VuFind\Db\Service\TagServiceInterface;
 use VuFind\Db\Service\UserListServiceInterface;
 use VuFind\Db\Service\UserService;
 use VuFind\DeveloperSettings\DeveloperSettingsService;
-use VuFind\DeveloperSettings\DeveloperSettingsServiceFactory;
 use VuFind\Favorites\FavoritesService;
 use VuFind\Record\ResourcePopulator;
 use VuFind\Session\SessionContainerRegistry;
@@ -67,22 +66,16 @@ trait LiveDatabaseTrait
     /**
      * Flag to allow other traits to test for the presence of this one (to enforce
      * dependencies).
-     *
-     * @var bool
      */
     public bool $hasLiveDatabaseTrait = true;
 
     /**
      * Plugin manager for database services.
-     *
-     * @var ?DbServiceManager
      */
     protected ?DbServiceManager $liveDatabaseServiceManager = null;
 
     /**
      * Container with database-related services configured.
-     *
-     * @var ?MockContainer
      */
     protected ?MockContainer $liveDatabaseContainer = null;
 
@@ -90,8 +83,6 @@ trait LiveDatabaseTrait
      * Set up minimum Doctrine dependencies in the provided container.
      *
      * @param object $container Container to populate
-     *
-     * @return void
      */
     protected function addDoctrineDependenciesToContainer($container): void
     {
@@ -150,8 +141,6 @@ trait LiveDatabaseTrait
      * Get a container with database-related services configured.
      *
      * NOTE: Make sure to call tearDownLiveDatabaseContainer when done to avoid dangling database connections.
-     *
-     * @return MockContainer
      */
     public function getLiveDatabaseContainer(): MockContainer
     {
@@ -173,11 +162,10 @@ trait LiveDatabaseTrait
             $apiKeyService = $dbServiceFactory($container, ApiKeyService::class);
             $container->set(ApiKeyServiceInterface::class, $apiKeyService);
 
-            $developerSettingsServiceFactory = new DeveloperSettingsServiceFactory();
-            $developerSettingsService = $developerSettingsServiceFactory($container, DeveloperSettingsService::class);
+            $factory = new \VuFind\ServiceManager\Factory\AutowiringFactory();
+            $developerSettingsService = $factory($container, DeveloperSettingsService::class);
             $container->set(DeveloperSettingsService::class, $developerSettingsService);
 
-            $factory = new \VuFind\ServiceManager\Factory\AutowiringFactory();
             $favoritesService = $factory($container, FavoritesService::class);
             $container->set(FavoritesService::class, $favoritesService);
             $this->liveDatabaseContainer = $container;
@@ -187,8 +175,6 @@ trait LiveDatabaseTrait
 
     /**
      * Get a real, working database service manager.
-     *
-     * @return DbServiceManager
      */
     public function getLiveDbServiceManager(): DbServiceManager
     {
@@ -199,8 +185,6 @@ trait LiveDatabaseTrait
      * Get a database service.
      *
      * @param string $service Name of service to load
-     *
-     * @return DbServiceInterface
      */
     public function getDbService(string $service): DbServiceInterface
     {
@@ -209,8 +193,6 @@ trait LiveDatabaseTrait
 
     /**
      * Get the favorites service.
-     *
-     * @return FavoritesService
      */
     public function getFavoritesService(): FavoritesService
     {
@@ -222,8 +204,6 @@ trait LiveDatabaseTrait
      * database. We want to ensure a clean state for each test!
      *
      * @param ?string $failMessage Failure message to display if data exists (null for default).
-     *
-     * @return void
      */
     protected static function failIfDataExists(?string $failMessage = null): void
     {
@@ -271,8 +251,6 @@ trait LiveDatabaseTrait
      *
      * @param string[]|string $users User(s) to delete
      *
-     * @return void
-     *
      * @throws \Exception
      */
     protected static function removeUsers(array|string $users): void
@@ -307,8 +285,6 @@ trait LiveDatabaseTrait
 
     /**
      * Tear down the live database container and database connection to avoid dangling connections.
-     *
-     * @return void
      */
     protected function tearDownLiveDatabaseContainer(): void
     {

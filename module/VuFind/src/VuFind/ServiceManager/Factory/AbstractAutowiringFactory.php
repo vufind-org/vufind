@@ -53,7 +53,7 @@ class AbstractAutowiringFactory extends AutowiringFactory implements AbstractFac
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function canCreate(ContainerInterface $container, $requestedName)
     {
         return $this->isAutowireable($requestedName);

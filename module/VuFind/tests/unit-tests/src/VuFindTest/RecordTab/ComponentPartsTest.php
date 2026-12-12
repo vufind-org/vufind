@@ -44,8 +44,6 @@ class ComponentPartsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
@@ -57,8 +55,6 @@ class ComponentPartsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test Maxresults.
-     *
-     * @return void
      */
     public function testGetMaxResults(): void
     {
@@ -69,8 +65,6 @@ class ComponentPartsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsActive.
-     *
-     * @return \Iterator
      */
     public static function isActiveProvider(): \Iterator
     {
@@ -83,8 +77,6 @@ class ComponentPartsTest extends \PHPUnit\Framework\TestCase
      *
      * @param int  $childCount     Child count for record driver to report
      * @param bool $expectedResult Expected return value from isActive
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isActiveProvider')]
     public function testIsActive(int $childCount, bool $expectedResult): void
@@ -101,8 +93,6 @@ class ComponentPartsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting contents for display.
-     *
-     * @return void
      */
     public function testGetResults(): void
     {

@@ -116,8 +116,6 @@ class EmailAction extends AbstractRecordAction implements TranslatorAwareInterfa
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -183,8 +181,6 @@ class EmailAction extends AbstractRecordAction implements TranslatorAwareInterfa
      * @param AbstractRecord $driver  Record being emailed
      * @param ?string        $subject Subject for email (optional)
      * @param ?string        $cc      CC recipient(s) (null for none)
-     *
-     * @return void
      */
     protected function sendRecord(
         string $to,
@@ -206,8 +202,6 @@ class EmailAction extends AbstractRecordAction implements TranslatorAwareInterfa
      * Get the default subject line for sendRecord().
      *
      * @param AbstractRecord $driver Record being emailed
-     *
-     * @return string
      */
     public function getDefaultRecordSubject(AbstractRecord $driver): string
     {

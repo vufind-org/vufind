@@ -55,6 +55,7 @@ class Guardian extends \VuFind\Content\AbstractBase
      * @return array     Returns array with review data.
      * @author Eoghan Ó Carragáin <eoghan.ocarragain@gmail.com>
      */
+    #[\Override]
     public function loadByIsbn($key, \VuFindCode\ISBN $isbnObj)
     {
         // Base request URL:

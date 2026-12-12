@@ -54,8 +54,6 @@ class Search extends \VuFind\View\Helper\AbstractSearch
      * Render an expand link.
      *
      * @param string $url Link href
-     *
-     * @return string
      */
     protected function renderExpandLink(string $url): string
     {

@@ -77,8 +77,6 @@ class GuzzleConnector extends \SerialsSolutions_Summon_Base implements LoggerAwa
      * Sets the logger instance.
      *
      * @param LoggerInterface $logger The logger instance to set.
-     *
-     * @return void
      */
     public function setLogger(LoggerInterface $logger): void
     {

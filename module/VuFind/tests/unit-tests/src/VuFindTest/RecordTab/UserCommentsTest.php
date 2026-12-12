@@ -44,8 +44,6 @@ class UserCommentsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
@@ -55,8 +53,6 @@ class UserCommentsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsActive.
-     *
-     * @return \Iterator
      */
     public static function isActiveProvider(): \Iterator
     {
@@ -69,8 +65,6 @@ class UserCommentsTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool $enable         is this tab enabled
      * @param bool $expectedResult Expected return value from isActive
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isActiveProvider')]
     public function testIsActive(bool $enable, bool $expectedResult): void
@@ -81,8 +75,6 @@ class UserCommentsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsCaptchaActive.
-     *
-     * @return \Iterator
      */
     public static function isCaptchaActiveProvider(): \Iterator
     {
@@ -95,8 +87,6 @@ class UserCommentsTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool $captcha        is captcha active
      * @param bool $expectedResult Expected return value from isActive
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isCaptchaActiveProvider')]
     public function testIsCaptchaActive(bool $captcha, bool $expectedResult): void

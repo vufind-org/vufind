@@ -47,8 +47,6 @@ class PluginManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the "shared by default" setting is correctly configured.
-     *
-     * @return void
      */
     public function testSharedByDefault(): void
     {

@@ -42,8 +42,6 @@ interface DefaultTabInterface extends ActionConfigInterface
 {
     /**
      * Get default tab.
-     *
-     * @return ?string
      */
     public function getDefaultTab(): ?string;
 
@@ -51,15 +49,11 @@ interface DefaultTabInterface extends ActionConfigInterface
      * Set default tab.
      *
      * @param ?string $tab Default tab
-     *
-     * @return static
      */
     public function setDefaultTab(?string $tab): static;
 
     /**
      * Get fallback default tab.
-     *
-     * @return ?string
      */
     public function getFallbackDefaultTab(): ?string;
 
@@ -67,8 +61,6 @@ interface DefaultTabInterface extends ActionConfigInterface
      * Set fallback default tab.
      *
      * @param ?string $tab Fallback default tab
-     *
-     * @return static
      */
     public function setFallbackDefaultTab(?string $tab): static;
 }

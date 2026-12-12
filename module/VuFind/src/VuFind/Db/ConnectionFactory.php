@@ -55,15 +55,11 @@ class ConnectionFactory implements \Laminas\ServiceManager\Factory\FactoryInterf
 
     /**
      * Configuration file name when used as a factory.
-     *
-     * @var string
      */
     protected string $configName = 'config';
 
     /**
      * Connection wrapper class.
-     *
-     * @var string
      */
     protected string $wrapperClass = \VuFind\Db\Connection::class;
 
@@ -96,7 +92,7 @@ class ConnectionFactory implements \Laminas\ServiceManager\Factory\FactoryInterf
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
@@ -272,8 +268,6 @@ class ConnectionFactory implements \Laminas\ServiceManager\Factory\FactoryInterf
      * from connection string)
      * @param ?string $overridePass     Password override (leave null to use password
      * from connection string)
-     *
-     * @return array
      */
     public function getOptionsFromConnectionString(
         string $connectionString,

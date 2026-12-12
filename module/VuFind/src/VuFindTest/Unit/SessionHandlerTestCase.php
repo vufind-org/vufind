@@ -81,8 +81,6 @@ abstract class SessionHandlerTestCase extends \PHPUnit\Framework\TestCase
      * Set up expectations for the standard abstract handler's destroy behavior.
      *
      * @param string $sessId Session ID that we expect will be destroyed.
-     *
-     * @return void
      */
     protected function setUpDestroyExpectations($sessId): void
     {

@@ -45,8 +45,6 @@ class StaticContentTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Data provider for testMarkdownContentRendering() to confirm that the initial part
      * of the content URL is case-insensitive.
-     *
-     * @return \Iterator
      */
     public static function basePathProvider(): \Iterator
     {
@@ -58,8 +56,6 @@ class StaticContentTest extends \VuFindTest\Integration\MinkTestCase
      * Test that Markdown static content rendering is working.
      *
      * @param string $basePath Base path of content route
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('basePathProvider')]
     public function testMarkdownContentRendering(string $basePath): void
@@ -91,8 +87,6 @@ class StaticContentTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testDirectoryHandling().
-     *
-     * @return \Iterator
      */
     public static function requestPathProvider(): \Iterator
     {
@@ -159,8 +153,6 @@ class StaticContentTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $path     Path to request
      * @param string $expected Expected heading
      * @param string $pageType Page type (html, md or error)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('requestPathProvider')]
     public function testDirectoryHandling(string $language, string $path, string $expected, string $pageType): void

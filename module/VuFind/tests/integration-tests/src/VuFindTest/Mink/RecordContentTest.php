@@ -49,8 +49,6 @@ class RecordContentTest extends \VuFindTest\Integration\MinkTestCase
      * Load a record page for testing.
      *
      * @param string $id ID of record to load.
-     *
-     * @return Element
      */
     protected function goToRecord(string $id = '0001732009-0'): Element
     {
@@ -79,8 +77,6 @@ class RecordContentTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $contentType Type of content to test (key in Content config)
      * @param string $tab         Tab to click on to find embedded content
      * @param string $expected    Text expected in tab
-     *
-     * @return void
      */
     #[DataProvider('contentProvider')]
     public function testContent(string $contentType, string $tab, string $expected): void

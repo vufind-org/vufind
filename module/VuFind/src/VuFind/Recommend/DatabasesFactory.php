@@ -59,6 +59,7 @@ class DatabasesFactory implements \Laminas\ServiceManager\Factory\FactoryInterfa
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,

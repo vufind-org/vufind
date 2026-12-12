@@ -194,8 +194,6 @@ class Initializer
 
     /**
      * Get a map of theme aliases to theme names.
-     *
-     * @return array
      */
     protected function getThemeAliasMap(): array
     {
@@ -228,8 +226,6 @@ class Initializer
      * minimum a 'standard' key)
      * @param Request $request Request object (for obtaining user parameters);
      * set to null if no request context is available.
-     *
-     * @return string
      */
     protected function getSelectedUI(array $themes, ?Request $request): string
     {
@@ -278,8 +274,6 @@ class Initializer
      *
      * @param string $selectedUI   Current UI setting
      * @param string $currentTheme Active theme
-     *
-     * @return void
      */
     protected function sendThemeOptionsToView(string $selectedUI, string $currentTheme): void
     {
@@ -296,8 +290,6 @@ class Initializer
      *
      * @param string $selectedUI   Current UI setting
      * @param string $currentTheme Active theme
-     *
-     * @return array
      */
     protected function getThemeOptions(string $selectedUI, string $currentTheme): array
     {

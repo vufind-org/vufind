@@ -100,13 +100,13 @@ return [
     'favicon' => 'vufind-favicon.ico',
     'helpers' => [
         'aliases' => [
-            'bulkAction' => 'VuFind\View\Helper\Bootstrap5\BulkAction',
-            'copyToClipboardButton' => 'VuFind\View\Helper\Bootstrap5\CopyToClipboardButton',
-            'flashmessages' => 'VuFind\View\Helper\Bootstrap5\Flashmessages',
-            'highlight' => 'VuFind\View\Helper\Bootstrap5\Highlight',
-            'layoutClass' => 'VuFind\View\Helper\Bootstrap5\LayoutClass',
-            'notices' => VuFind\View\Helper\Bootstrap5\Notices::class,
-            'search' => 'VuFind\View\Helper\Bootstrap5\Search',
+            'bulkAction' => \VuFind\View\Helper\Bootstrap5\BulkAction::class,
+            'copyToClipboardButton' => \VuFind\View\Helper\Bootstrap5\CopyToClipboardButton::class,
+            'flashmessages' => \VuFind\View\Helper\Bootstrap5\Flashmessages::class,
+            'highlight' => \VuFind\View\Helper\Bootstrap5\Highlight::class,
+            'layoutClass' => \VuFind\View\Helper\Bootstrap5\LayoutClass::class,
+            'notices' => \VuFind\View\Helper\Bootstrap5\Notices::class,
+            'search' => \VuFind\View\Helper\Bootstrap5\Search::class,
         ],
     ],
     'icons' => [

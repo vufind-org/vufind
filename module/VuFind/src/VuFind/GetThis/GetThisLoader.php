@@ -58,36 +58,26 @@ class GetThisLoader implements LoggerAwareInterface
 
     /**
      * Items.
-     *
-     * @var ?array
      */
     protected ?array $items;
 
     /**
      * Holding item id to use when none is passed.
-     *
-     * @var ?string
      */
     protected ?string $defaultItemId;
 
     /**
      * Sub-templates to display.
-     *
-     * @var ?array
      */
     protected ?array $subTemplates;
 
     /**
      * Sub-templates params from config.
-     *
-     * @var ?array
      */
     protected ?array $subTemplatesParams;
 
     /**
      * Record driver.
-     *
-     * @var RecordDriver
      */
     protected RecordDriver $recordDriver;
 
@@ -109,7 +99,6 @@ class GetThisLoader implements LoggerAwareInterface
      *
      * @param string $function The function to test
      *
-     * @return bool
      * @throws Exception
      */
     protected function isConditionFunctionFilled(string $function): bool
@@ -135,7 +124,6 @@ class GetThisLoader implements LoggerAwareInterface
      * @param array{name: string, itemKey?: string, function?: string} $config The config containing the regex name
      * and the value to match against
      *
-     * @return bool
      * @throws Exception
      */
     protected function isRegexMatching(array $config): bool
@@ -185,7 +173,6 @@ class GetThisLoader implements LoggerAwareInterface
      *
      * @param array $conditions Array of conditions to determine the result
      *
-     * @return bool
      * @throws Exception
      */
     protected function doConditionsContainAnd(array $conditions): bool
@@ -203,7 +190,6 @@ class GetThisLoader implements LoggerAwareInterface
      *
      * @param array $conditions Array of conditions to determine the result
      *
-     * @return bool
      * @throws Exception
      */
     protected function loopThroughConditionBlock(array $conditions): bool
@@ -233,7 +219,6 @@ class GetThisLoader implements LoggerAwareInterface
      *
      * @param array $condition Array of conditions to determine the result
      *
-     * @return bool
      * @throws Exception
      */
     protected function areConditionsFilled(array $condition): bool
@@ -256,8 +241,6 @@ class GetThisLoader implements LoggerAwareInterface
      *
      * @param string $templateName   Template name
      * @param array  $templateConfig Template config
-     *
-     * @return void
      */
     protected function addSubTemplates(string $templateName, array $templateConfig): void
     {
@@ -272,8 +255,6 @@ class GetThisLoader implements LoggerAwareInterface
      *
      * @param string $templateName Template name
      * @param mixed  $value        Parameter to add
-     *
-     * @return void
      */
     protected function setSubTemplateParams(string $templateName, $value): void
     {
@@ -286,8 +267,6 @@ class GetThisLoader implements LoggerAwareInterface
      * @param string $templateName Template name
      * @param string $key          Key value of the parameter
      * @param mixed  $value        Parameter to add
-     *
-     * @return void
      */
     protected function setSubTemplateParam(string $templateName, string $key, mixed $value): void
     {
@@ -297,7 +276,6 @@ class GetThisLoader implements LoggerAwareInterface
     /**
      * Get the templates to display according to the config file.
      *
-     * @return array
      * @throws Exception
      */
     public function getSubTemplates(): array
@@ -337,8 +315,6 @@ class GetThisLoader implements LoggerAwareInterface
 
     /**
      * Sort the sub templates to match the order in the config.
-     *
-     * @return void
      */
     public function sortSubTemplateParams(): void
     {
@@ -353,8 +329,6 @@ class GetThisLoader implements LoggerAwareInterface
 
     /**
      * Apply the exclusive flag from the config.
-     *
-     * @return void
      */
     public function applyExclusiveFlag(): void
     {
@@ -381,8 +355,6 @@ class GetThisLoader implements LoggerAwareInterface
      * Return the template parameters in the config for the given template or all of them if none passed.
      *
      * @param ?string $templateName Template name you want the params for
-     *
-     * @return array
      */
     public function getSubTemplateParams(?string $templateName = null): array
     {
@@ -415,8 +387,6 @@ class GetThisLoader implements LoggerAwareInterface
      * @param string       $regexName Regex name matching the config file
      * @param string|array $haystack  Subject to match the regex against
      * @param bool         $default   Return if no matches
-     *
-     * @return mixed
      */
     public function matches(string $regexName, string|array $haystack, bool $default = false): bool
     {
@@ -670,8 +640,6 @@ class GetThisLoader implements LoggerAwareInterface
 
     /**
      * Whether to display the copy number (next to the call number), default false.
-     *
-     * @return bool
      */
     protected function showCopyNumber(): bool
     {
@@ -680,8 +648,6 @@ class GetThisLoader implements LoggerAwareInterface
 
     /**
      * Determine if to show holdings.
-     *
-     * @return bool
      */
     public function showHoldings(): bool
     {
@@ -773,8 +739,6 @@ class GetThisLoader implements LoggerAwareInterface
      * Setter for record.
      *
      * @param RecordDriver $driver Record driver object
-     *
-     * @return void
      */
     public function setRecordDriver(RecordDriver $driver): void
     {
@@ -784,8 +748,6 @@ class GetThisLoader implements LoggerAwareInterface
 
     /**
      * Getter for items.
-     *
-     * @return array
      */
     public function getItems(): array
     {
@@ -796,8 +758,6 @@ class GetThisLoader implements LoggerAwareInterface
      * Setter for items.
      *
      * @param array $items Array of holding items
-     *
-     * @return void
      */
     public function setItems(array $items): void
     {
@@ -856,8 +816,6 @@ class GetThisLoader implements LoggerAwareInterface
      * Setter for defaultItemId, the default will be set only if the item_id exists.
      *
      * @param ?string $defaultItemId Item id of the holding for the record
-     *
-     * @return void
      */
     public function setDefaultItemId(?string $defaultItemId): void
     {
@@ -870,8 +828,6 @@ class GetThisLoader implements LoggerAwareInterface
      * Given holdings, return whether the holdings are compatible with the get this feature.
      *
      * @param array $items Holdings
-     *
-     * @return bool
      */
     public function areItemsSupported(array $items): bool
     {
@@ -891,8 +847,6 @@ class GetThisLoader implements LoggerAwareInterface
     /**
      * Whether to comment in the HTML code the displayed template name for
      * troubleshooting/debugging, default false.
-     *
-     * @return bool
      */
     public function commentTemplateName(): bool
     {
@@ -901,8 +855,6 @@ class GetThisLoader implements LoggerAwareInterface
 
     /**
      * Whether to make the holding list a dropdown.
-     *
-     * @return bool
      */
     public function makeHoldingsDropdown(): bool
     {
@@ -911,8 +863,6 @@ class GetThisLoader implements LoggerAwareInterface
 
     /**
      * Return the value of the config for truncateTitle.
-     *
-     * @return int
      */
     public function getTruncateTitleLength(): int
     {

@@ -67,29 +67,21 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
 
     /**
      * Request token.
-     *
-     * @var array
      */
     protected array $requestTokens = [];
 
     /**
      * OpenID Connect provider settings.
-     *
-     * @var object
      */
     protected object $provider;
 
     /**
      * Open Id connect JWKs.
-     *
-     * @var array
      */
     protected array $jwks = [];
 
     /**
      * Default attributes mappings.
-     *
-     * @var array
      */
     protected array $defaultAttributesMappings = [
         'firstname' => 'given_name',
@@ -122,7 +114,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      * @param string $key Configuration key
      *
      * @throws AuthException
-     * @return null|string|array
      */
     public function getConfig(string $key = ''): null|string|array
     {
@@ -136,7 +127,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
     /**
      * Get provider configuration.
      *
-     * @return object
      * @throws AuthException
      */
     protected function getProvider(): object
@@ -166,8 +156,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
 
     /**
      * Get provider configuration from config.
-     *
-     * @return object
      */
     protected function getProviderFromConfig(): object
     {
@@ -193,7 +181,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      *
      * @param object $provider Provider metadata
      *
-     * @return bool
      * @throws AuthException
      */
     protected function validateProviderMetadata(object $provider): bool
@@ -217,7 +204,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      * accessed using $this->oidcConfig; do not call $this->getConfig() from within this method!
      *
      * @throws AuthException
-     * @return void
      */
     protected function validateConfig(): void
     {
@@ -288,7 +274,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      *
      * @param object $userInfo User info claim object
      *
-     * @return UserEntityInterface
      * @throws AuthException
      * @throws PasswordSecurityException
      * @throws \Exception
@@ -346,7 +331,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      * @param string $target Full URL where external authentication method should send user after login (some drivers
      * may override this).
      *
-     * @return ?string
      * @throws AuthException
      */
     public function getSessionInitiator(string $target): ?string
@@ -418,7 +402,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      *
      * @param string $code Code to look up.
      *
-     * @return object
      * @throws AuthException
      */
     protected function getRequestToken(string $code): object
@@ -481,7 +464,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      *
      * @param string $accessToken Access token
      *
-     * @return object
      * @throws AuthException
      */
     protected function getUserInfo(string $accessToken): object
@@ -513,7 +495,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      *
      * @param string $jwt JWT string
      *
-     * @return object
      * @throws AuthException
      * @throws InvalidArgumentException
      * @throws UnexpectedValueException
@@ -535,7 +516,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      *
      * @param string $iss Issuer
      *
-     * @return bool
      * @throws AuthException
      */
     protected function validateIssuer(string $iss): bool
@@ -548,7 +528,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      *
      * @param object $claims Claims from authentication response
      *
-     * @return bool
      * @throws AuthException
      */
     protected function verifyJwtClaims(object $claims): bool
@@ -564,7 +543,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
     /**
      * Get attributes mappings.
      *
-     * @return array
      * @throws AuthException
      */
     protected function getAttributesMappings(): array
@@ -578,8 +556,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      *
      * @param object $userInfo  User info claim from OIDC server
      * @param string $attribute Attribute to get value for
-     *
-     * @return string
      */
     protected function getAttributeValue(object $userInfo, string $attribute): string
     {
@@ -590,7 +566,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
     /**
      * Get signature JWKs from provider.
      *
-     * @return array
      * @throws AuthException
      */
     protected function getSignatureJwks(): array
@@ -622,7 +597,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      *
      * @param ?string $kid Key id or null for first (default)
      *
-     * @return array
      * @throws AuthException
      */
     protected function getSignatureJwk(?string $kid): array
@@ -642,8 +616,6 @@ class OpenIDConnect extends AbstractBase implements \VuFindHttp\HttpServiceAware
      * Initialize OIDC state and nonce.
      *
      * @param bool $resetState Reset existing state?
-     *
-     * @return void
      */
     protected function initState(bool $resetState = false): void
     {

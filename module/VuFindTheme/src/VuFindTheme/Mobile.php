@@ -51,8 +51,6 @@ class Mobile
 {
     /**
      * Mobile detection object.
-     *
-     * @var MobileDetect
      */
     protected MobileDetect $detector;
 
@@ -69,8 +67,6 @@ class Mobile
 
     /**
      * Function to detect if a mobile device is being used.
-     *
-     * @return bool
      */
     public function detect(): bool
     {

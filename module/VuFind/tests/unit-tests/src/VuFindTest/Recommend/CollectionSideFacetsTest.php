@@ -63,8 +63,6 @@ class CollectionSideFacetsTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?\VuFind\Search\Solr\Results $results  results object
      * @param string                       $settings settings
-     *
-     * @return CollectionSideFacets
      */
     protected function getSideFacets(
         ?\VuFind\Search\Solr\Results $results = null,

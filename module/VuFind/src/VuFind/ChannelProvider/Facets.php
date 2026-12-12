@@ -36,6 +36,7 @@ use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Params;
 use VuFind\Search\Base\Results;
 use VuFind\Search\Results\PluginManager as ResultsManager;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 
@@ -81,6 +82,7 @@ class Facets extends AbstractChannelProvider implements TranslatorAwareInterface
      * @param RouteHelper    $routeHelper    Route helper
      * @param array          $options        Settings (optional)
      */
+    #[Autowire]
     public function __construct(
         protected ResultsManager $resultsManager,
         protected RouteHelper $routeHelper,
@@ -109,8 +111,6 @@ class Facets extends AbstractChannelProvider implements TranslatorAwareInterface
      *
      * @param Params      $params  Search parameters to adjust
      * @param HttpRequest $request Current HTTP request
-     *
-     * @return void
      */
     public function configureSearchParams(Params $params, HttpRequest $request): void
     {
@@ -131,9 +131,8 @@ class Facets extends AbstractChannelProvider implements TranslatorAwareInterface
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      * @param string       $context      Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
      */
+    #[\Override]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -177,9 +176,8 @@ class Facets extends AbstractChannelProvider implements TranslatorAwareInterface
      * @param Results $results      Search results
      * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded)
-     *
-     * @return array
      */
+    #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         if (null !== $channelToken) {

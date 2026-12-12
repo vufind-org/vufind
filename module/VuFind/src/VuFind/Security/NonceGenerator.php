@@ -43,15 +43,12 @@ class NonceGenerator
 {
     /**
      * Generated nonce (number used once).
-     *
-     * @var string
      */
     protected string $nonce = '';
 
     /**
      * Generates a random nonce parameter.
      *
-     * @return string
      * @throws \Exception
      */
     public function getNonce(): string

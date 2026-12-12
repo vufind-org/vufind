@@ -58,8 +58,6 @@ class InstallTest extends \VuFindTest\Integration\MinkTestCase
      * Test that the installer respects the autoConfigure setting.
      *
      * @param bool $autoConfigure Should we enable or disable the autoConfigure setting?
-     *
-     * @return void
      */
     #[DataProvider('autoconfigureProvider')]
     public function testAutoConfigureSetting(bool $autoConfigure): void

@@ -54,8 +54,6 @@ class UpdateResourceMetadataCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testUpdate.
-     *
-     * @return \Iterator
      */
     public static function updateProvider(): \Iterator
     {
