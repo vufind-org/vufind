@@ -42,7 +42,7 @@ use VuFind\Action\SearchClassIdInterface;
 use VuFind\ActionHelper\FlashMessagesHelper;
 use VuFind\ActionHelper\RedirectHelper;
 use VuFind\Application\CurrentContext;
-use VuFind\Config\ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\ContentBlock\BlockLoader;
 use VuFind\Db\Entity\SearchEntityInterface;
 use VuFind\Db\Entity\UserEntityInterface;
@@ -121,7 +121,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param RecommendPluginManager     $recommendPluginManager     Recommendation plugin manager
      * @param SearchMemory               $searchMemory               Search memoy
      * @param BlockLoader                $blockLoader                Content block loader
-     * @param ConfigManager              $configManager              Configuration manager
+     * @param ConfigManagerInterface     $configManager              Configuration manager
      * @param RecordRouter               $recordRouter               Record router
      * @param string                     $sessionId                  Session ID
      * @param SearchServiceInterface     $searchService              Search service
@@ -139,7 +139,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         protected RecommendPluginManager $recommendPluginManager,
         protected SearchMemory $searchMemory,
         protected BlockLoader $blockLoader,
-        protected ConfigManager $configManager,
+        protected ConfigManagerInterface $configManager,
         protected RecordRouter $recordRouter,
         #[Autowire(container: CurrentContext::class, service: 'SessionId')]
         protected string $sessionId,
