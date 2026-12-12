@@ -34,7 +34,7 @@ use Laminas\Session\ManagerInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\ActionHelper\PluginManager as HelperPluginManager;
-use VuFind\Config\ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\Export;
 use VuFind\Feature\BulkActionTrait;
 use VuFind\Http\RouteHelper;
@@ -63,7 +63,7 @@ class BulkActionHelper implements HelperInterface
      * @param ManagerInterface        $sessionManager Session manager
      * @param RouteHelper             $routeHelper    Route helper
      * @param Export                  $export         Export handler
-     * @param ConfigManager           $configManager  Config manager
+     * @param ConfigManagerInterface  $configManager  Config manager
      * @param ContextHelper           $contextHelper  Context helper
      * @param UrlHelper               $urlHelper      URL helper
      * @param RedirectHelper          $redirectHelper Redirect helper
@@ -73,7 +73,7 @@ class BulkActionHelper implements HelperInterface
         protected ManagerInterface $sessionManager,
         protected RouteHelper $routeHelper,
         protected Export $export,
-        protected ConfigManager $configManager,
+        protected ConfigManagerInterface $configManager,
         #[Autowire(container: HelperPluginManager::class)]
         protected ContextHelper $contextHelper,
         #[Autowire(container: HelperPluginManager::class)]
