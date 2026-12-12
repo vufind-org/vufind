@@ -47,8 +47,6 @@ class SimilarCommandTest extends TestCase
 {
     /**
      * Test that the command works as expected.
-     *
-     * @return void
      */
     public function testCommand(): void
     {
@@ -112,8 +110,6 @@ class SimilarCommandTest extends TestCase
 
     /**
      * Test that the command throws an exception results are requested before execute.
-     *
-     * @return void
      */
     public function testTooEarlyResults(): void
     {
@@ -124,8 +120,6 @@ class SimilarCommandTest extends TestCase
 
     /**
      * Test for getArguments method.
-     *
-     * @return void
      */
     public function testgetArguments(): void
     {

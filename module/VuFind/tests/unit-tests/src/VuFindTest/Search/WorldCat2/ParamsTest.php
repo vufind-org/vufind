@@ -48,8 +48,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that appropriate default backend parameters are created.
-     *
-     * @return void
      */
     public function testDefaultGetBackendParameters(): void
     {
@@ -65,8 +63,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that configured backend parameters are passed through as expected.
-     *
-     * @return void
      */
     public function testNonDefaultGetBackendParameters(): void
     {
@@ -92,8 +88,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?Options                $options           Options object (null to create)
      * @param ?ConfigManagerInterface $mockConfigManager Mock ConfigManager (null to create)
-     *
-     * @return Params
      */
     protected function getParams(
         ?Options $options = null,

@@ -92,8 +92,6 @@ class BulkActionHelper implements HelperInterface
      * 'error', or null for none)
      * @param string|array|null      $flashMsg           Flash message to set (ignored if namespace null)
      * @param bool                   $redirectInLightbox If the redirects are performed even if in lightbox
-     *
-     * @return ?ResponseInterface
      */
     public function redirectToSource(
         ServerRequestInterface $request,
@@ -136,8 +134,6 @@ class BulkActionHelper implements HelperInterface
 
     /**
      * Get cart followup session container.
-     *
-     * @return Container
      */
     public function getCartFollowupSession(): Container
     {
@@ -148,8 +144,6 @@ class BulkActionHelper implements HelperInterface
      * Get selected ids.
      *
      * @param ServerRequestInterface $request Request
-     *
-     * @return array
      */
     public function getSelectedIds(ServerRequestInterface $request): array
     {

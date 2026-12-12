@@ -58,15 +58,11 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
 {
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * WorldCat v2 configuration.
-     *
-     * @var array
      */
     protected array $wcConfig;
 
@@ -105,8 +101,6 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
      * Create the WorldCat backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
@@ -120,8 +114,6 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
      * Create the OAuth2 provider for the connector.
      *
      * @param array $options Configuration options
-     *
-     * @return GenericProvider
      */
     protected function createAuthProvider(array $options): GenericProvider
     {
@@ -147,8 +139,6 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the WorldCat connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
@@ -165,8 +155,6 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the WorldCat query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -176,8 +164,6 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {

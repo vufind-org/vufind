@@ -63,8 +63,6 @@ class VoyagerRestfulTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -73,8 +71,6 @@ class VoyagerRestfulTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test encoding conversion in getPickupLocations().
-     *
-     * @return void
      */
     public function testGetPickupLocationsConversion(): void
     {
@@ -109,8 +105,6 @@ class VoyagerRestfulTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test that request groups are disabled by default.
-     *
-     * @return void
      */
     public function testGetRequestGroupsDefaultBehavior(): void
     {
@@ -119,8 +113,6 @@ class VoyagerRestfulTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test encoding conversion in getRequestGroups().
-     *
-     * @return void
      */
     public function testGetRequestGroupsConversion(): void
     {
@@ -162,8 +154,6 @@ class VoyagerRestfulTest extends \VuFindTest\Unit\ILSDriverTestCase
      * Get a VoyagerRestful driver customized to return a mock SQL response.
      *
      * @param MockObject&PDOStatement $mockResult Mock result to return from executeSQL
-     *
-     * @return VoyagerRestful
      */
     protected function getDriverWithMockSqlResponse(MockObject&PDOStatement $mockResult): VoyagerRestful
     {

@@ -44,8 +44,6 @@ class ConfigDirectory extends AbstractConfigLocation
 {
     /**
      * Get the name of the configuration handler to be used for this location.
-     *
-     * @return string
      */
     public function getHandler(): string
     {

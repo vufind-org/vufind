@@ -74,8 +74,6 @@ class ClearCacheAction extends AbstractApiAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -98,8 +96,6 @@ class ClearCacheAction extends AbstractApiAction
 
     /**
      * Initialize the action.
-     *
-     * @return void
      */
     protected function init(): void
     {
@@ -108,8 +104,6 @@ class ClearCacheAction extends AbstractApiAction
 
     /**
      * Get API specification fragment for services provided by the action.
-     *
-     * @return array
      */
     public function getApiSpecFragment(): array
     {
@@ -166,8 +160,6 @@ class ClearCacheAction extends AbstractApiAction
 
     /**
      * Get an array of caches to clear by default.
-     *
-     * @return array
      */
     protected function getDefaultCachesToClear(): array
     {

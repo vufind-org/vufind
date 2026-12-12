@@ -121,7 +121,6 @@ class SwitchDbHashCommand extends Command
      * @param ?BlockCipher                                $oldcipher Old cipher (null for none)
      * @param BlockCipher                                 $newcipher New cipher
      *
-     * @return void
      * @throws InvalidArgumentException
      */
     protected function fixEntity(

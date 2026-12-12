@@ -85,7 +85,6 @@ class Connector implements LoggerAwareInterface
     /**
      * Get an OAuth2 token.
      *
-     * @return string
      * @throws IdentityProviderException
      */
     protected function getToken(): string
@@ -98,7 +97,6 @@ class Connector implements LoggerAwareInterface
      *
      * @param string $path Path to query (including GET parameters)
      *
-     * @return Response
      * @throws IdentityProviderException
      * @throws InvalidArgumentException
      * @throws RuntimeException
@@ -128,8 +126,6 @@ class Connector implements LoggerAwareInterface
      * Return user-readable error messages based on the HTTP response.
      *
      * @param Response $response HTTP response object
-     *
-     * @return array
      */
     protected function getErrorsFromResponse(Response $response): array
     {

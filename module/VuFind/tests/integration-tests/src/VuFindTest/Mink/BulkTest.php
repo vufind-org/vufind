@@ -50,8 +50,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -60,8 +58,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get a reference to a standard search results page.
-     *
-     * @return Element
      */
     protected function getSearchResultsPage(): Element
     {
@@ -80,8 +76,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      * and then running a search.
      *
      * @param array $extraConfig Extra config settings
-     *
-     * @return Element
      */
     protected function setUpGenericBulkTest($extraConfig = []): Element
     {
@@ -98,8 +92,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param Element $page           Page element
      * @param string  $buttonSelector CSS selector for the element to click
-     *
-     * @return void
      */
     protected function openLightboxAndCheckForNonSelectedMessage(Element $page, string $buttonSelector): void
     {
@@ -118,8 +110,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      * @param Element $page  Page element
      * @param int     $count Number of selected items
      * @param int     $limit Action limit
-     *
-     * @return void
      */
     protected function checkForLimitExceededMessage(Element $page, $count, $limit): void
     {
@@ -134,8 +124,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      * Assert that the "login required" message is visible in the lightbox.
      *
      * @param Element $page Page element
-     *
-     * @return void
      */
     protected function checkForLoginMessage(Element $page): void
     {
@@ -149,8 +137,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the email control works.
-     *
-     * @return void
      */
     public function testBulkEmail(): void
     {
@@ -189,8 +175,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the save control works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testBulkEmail')]
     public function testBulkSave(): void
@@ -231,8 +215,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that we can bulk-delete records from a favorites list.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testBulkSave')]
     public function testBulkDeleteFromList(): void
@@ -279,8 +261,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider to allow testing of top or bottom controls.
-     *
-     * @return \Iterator
      */
     public static function topOrBottomProvider(): \Iterator
     {
@@ -292,8 +272,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      * Test that the cite control works.
      *
      * @param string $idPrefix Prefix for bulk control IDs.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('topOrBottomProvider')]
     public function testBulkCite(string $idPrefix): void
@@ -360,8 +338,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      * Test that the export control works.
      *
      * @param string $idPrefix Prefix for bulk control IDs.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('topOrBottomProvider')]
     public function testBulkExport(string $idPrefix): void
@@ -402,8 +378,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      * Test that the print control works.
      *
      * @param string $idPrefix Prefix for bulk control IDs.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('topOrBottomProvider')]
     public function testBulkPrint(string $idPrefix): void
@@ -433,8 +407,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the print control works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testBulkEmail')]
     public function testBulkActionLimits(): void
@@ -550,8 +522,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

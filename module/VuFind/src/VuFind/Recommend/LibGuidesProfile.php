@@ -31,6 +31,7 @@ namespace VuFind\Recommend;
 
 use Laminas\Cache\Storage\StorageInterface as CacheAdapter;
 use VuFind\Connection\LibGuides;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function is_string;
 use function strlen;
@@ -107,7 +108,9 @@ class LibGuidesProfile implements RecommendInterface
      */
     public function __construct(
         LibGuides $libGuides,
+        #[Autowire(config: 'LibGuidesAPI')]
         array $config,
+        #[Autowire(container: \VuFind\Cache\Manager::class, service: 'object')]
         CacheAdapter $cache
     ) {
         $this->libGuides = $libGuides;
@@ -149,8 +152,6 @@ class LibGuidesProfile implements RecommendInterface
      * @param \VuFind\Search\Base\Params $params  Search parameter object
      * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     #[\Override]
     public function init(\VuFind\Search\Base\Params $params, array $request): void

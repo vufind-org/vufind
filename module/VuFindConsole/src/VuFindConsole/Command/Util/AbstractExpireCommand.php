@@ -202,8 +202,6 @@ abstract class AbstractExpireCommand extends Command
      * Convert days to a date threshold.
      *
      * @param float $daysOld Days before now
-     *
-     * @return DateTime
      */
     protected function getDateThreshold(float $daysOld): DateTime
     {

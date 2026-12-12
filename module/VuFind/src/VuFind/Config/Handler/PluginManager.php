@@ -57,8 +57,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      * Check if there is a configuration handler for a specific location.
      *
      * @param ConfigLocationInterface $configLocation Config location
-     *
-     * @return bool
      */
     public function hasForLocation(ConfigLocationInterface $configLocation): bool
     {
@@ -69,8 +67,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      * Get the configuration handler for a specific location.
      *
      * @param ConfigLocationInterface $configLocation Config location
-     *
-     * @return HandlerInterface
      */
     public function getForLocation(ConfigLocationInterface $configLocation): HandlerInterface
     {

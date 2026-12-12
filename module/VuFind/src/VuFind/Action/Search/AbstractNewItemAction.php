@@ -142,8 +142,6 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
 
     /**
      * Get new item parameters from the query and configuration.
-     *
-     * @return array
      */
     protected function getNewItemParameters(): array
     {
@@ -168,8 +166,6 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
      *
      * @param ServerRequestInterface $request       Server request
      * @param array                  $newItemParams Parameters retrieved from getNewItemParameters()
-     *
-     * @return ServerRequestInterface
      */
     protected function setUpNewItemRequestParams(
         ServerRequestInterface $request,
@@ -196,8 +192,6 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
      * @param ServerRequestInterface $request       Server request
      * @param string                 $searchClassId Search class id
      * @param ?callable              $setupCallback Optional setup callback that overrides the default one
-     *
-     * @return array
      */
     protected function getSearchResultsTemplateParams(
         ServerRequestInterface $request,

@@ -57,8 +57,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -67,8 +65,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test creating an account.
-     *
-     * @return void
      */
     public function testCreateAccount(): void
     {
@@ -88,8 +84,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testLogin().
-     *
-     * @return \Iterator
      */
     public static function loginTestProvider(): \Iterator
     {
@@ -102,8 +96,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Test login.
      *
      * @param ?bool $sendUserToAccount Send user to account after login (null for default behavior)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testCreateAccount')]
     #[\PHPUnit\Framework\Attributes\DataProvider('loginTestProvider')]
@@ -152,8 +144,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test changing a password.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testCreateAccount')]
     public function testChangePassword(): void
@@ -209,8 +199,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test username case-insensitivity.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testChangePassword')]
     public function testCaseInsensitiveUsername(): void
@@ -233,8 +221,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testLoginWithSessionSettings().
-     *
-     * @return \Iterator
      */
     public static function sessionSettingsProvider(): \Iterator
     {
@@ -249,8 +235,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string $type   Session handler to use
      * @param bool   $secure Should we enable secure session mode?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testChangePassword')]
     #[\PHPUnit\Framework\Attributes\DataProvider('sessionSettingsProvider')]
@@ -282,8 +266,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that changing email is disabled by default.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testChangePassword')]
     public function testChangeEmailDisabledByDefault(): void
@@ -306,8 +288,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test changing an email.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testChangePassword')]
     public function testChangeEmail(): void
@@ -357,8 +337,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test default pick up location.
-     *
-     * @return void
      */
     public function testDefaultPickUpLocation(): void
     {
@@ -456,8 +434,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test ILS authentication.
-     *
-     * @return void
      */
     public function testILSAuthentication(): void
     {
@@ -491,8 +467,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test account deletion.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testDefaultPickUpLocation')]
     public function testAccountDeletion(): void
@@ -529,8 +503,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testRecoverPasswordByUsername().
-     *
-     * @return \Iterator
      */
     public static function honestyProvider(): \Iterator
     {
@@ -542,8 +514,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Test attempting to recover a password with an invalid username.
      *
      * @param bool $beHonest Should the recovery error message be honest?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testChangePassword')]
     #[\PHPUnit\Framework\Attributes\DataProvider('honestyProvider')]
@@ -591,8 +561,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test recovering a password by username.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testChangePassword')]
     public function testRecoverPasswordByUsername(): void
@@ -656,8 +624,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testRecoverILSPassword.
-     *
-     * @return \Iterator
      */
     public static function recoverILSPasswordProvider(): \Iterator
     {
@@ -672,8 +638,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool $multiBackend Test with MultiBackend driver?
      * @param bool $choiceAuth   Test with ChoiceAuth?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('recoverILSPasswordProvider')]
     public function testRecoverILSPassword(bool $multiBackend, bool $choiceAuth): void
@@ -834,8 +798,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

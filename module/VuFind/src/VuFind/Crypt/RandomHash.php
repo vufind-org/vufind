@@ -42,8 +42,6 @@ class RandomHash
 {
     /**
      * Get a random hash.
-     *
-     * @return string
      */
     public function getHash(): string
     {

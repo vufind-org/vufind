@@ -46,8 +46,6 @@ interface UserServiceInterface extends DbServiceInterface
      * Create an entity for the specified username.
      *
      * @param string $username Username
-     *
-     * @return UserEntityInterface
      */
     public function createEntityForUsername(string $username): UserEntityInterface;
 
@@ -55,8 +53,6 @@ interface UserServiceInterface extends DbServiceInterface
      * Delete a user entity.
      *
      * @param UserEntityInterface|int $userOrId User entity object or ID to delete
-     *
-     * @return void
      */
     public function deleteUser(UserEntityInterface|int $userOrId): void;
 
@@ -64,8 +60,6 @@ interface UserServiceInterface extends DbServiceInterface
      * Retrieve a user object from the database based on ID.
      *
      * @param int $id ID.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserById(int $id): ?UserEntityInterface;
 
@@ -75,8 +69,6 @@ interface UserServiceInterface extends DbServiceInterface
      *
      * @param string          $fieldName  Field name
      * @param int|string|null $fieldValue Field value
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserByField(string $fieldName, int|string|null $fieldValue): ?UserEntityInterface;
 
@@ -84,8 +76,6 @@ interface UserServiceInterface extends DbServiceInterface
      * Retrieve a user object by catalog ID. Returns null if no match is found.
      *
      * @param string $catId Catalog ID
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserByCatId(string $catId): ?UserEntityInterface;
 
@@ -93,8 +83,6 @@ interface UserServiceInterface extends DbServiceInterface
      * Retrieve a user object by email address. Returns null if no match is found.
      *
      * @param string $email Email address
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserByEmail(string $email): ?UserEntityInterface;
 
@@ -102,8 +90,6 @@ interface UserServiceInterface extends DbServiceInterface
      * Retrieve a user object by username. Returns null if no match is found.
      *
      * @param string $username Username
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserByUsername(string $username): ?UserEntityInterface;
 
@@ -111,8 +97,6 @@ interface UserServiceInterface extends DbServiceInterface
      * Retrieve a user object by verify hash. Returns null if no match is found.
      *
      * @param string $hash Verify hash
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserByVerifyHash(string $hash): ?UserEntityInterface;
 
@@ -125,8 +109,6 @@ interface UserServiceInterface extends DbServiceInterface
      * @param string              $email        New email address
      * @param bool                $userProvided Was this email provided by the user (true) or
      * an automated lookup (false)?
-     *
-     * @return void
      */
     public function updateUserEmail(
         UserEntityInterface $user,
@@ -150,8 +132,6 @@ interface UserServiceInterface extends DbServiceInterface
 
     /**
      * Create a new user entity.
-     *
-     * @return UserEntityInterface
      */
     public function createEntity(): UserEntityInterface;
 }

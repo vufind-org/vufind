@@ -45,8 +45,6 @@ interface AuthorizationServiceInterface
 {
     /**
      * Get user's identity.
-     *
-     * @return ?IdentityInterface
      */
     public function getIdentity(): ?IdentityInterface;
 
@@ -54,8 +52,6 @@ interface AuthorizationServiceInterface
      * Check if the permission is granted to the current identity.
      *
      * @param string $permission Permission
-     *
-     * @return bool
      */
     public function isGranted(string $permission): bool;
 
@@ -64,8 +60,6 @@ interface AuthorizationServiceInterface
      *
      * @param string                             $permission Permission
      * @param AssertionInterface|callable|string $assertion  Assertion
-     *
-     * @return void
      */
     public function setAssertion(
         string $permission,

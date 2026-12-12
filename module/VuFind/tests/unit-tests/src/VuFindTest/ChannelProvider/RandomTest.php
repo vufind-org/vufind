@@ -47,8 +47,6 @@ class RandomTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test deriving channel information from a record driver object.
-     *
-     * @return void
      */
     public function testGetFromRecord(): void
     {
@@ -61,8 +59,6 @@ class RandomTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test deriving channel information from a search results object.
-     *
-     * @return void
      */
     public function testGetFromSearch(): void
     {

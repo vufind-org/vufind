@@ -65,8 +65,6 @@ class Test extends AbstractBase
      * @param array               $fines         Fines data
      * @param string              $paymentParam  Payment status URL parameter
      *
-     * @return Response
-     *
      * @throws PaymentException
      */
     public function startPayment(
@@ -203,8 +201,6 @@ class Test extends AbstractBase
      * Not secure, just for testing.
      *
      * @param array $params Request parameters
-     *
-     * @return string
      */
     protected function calculateSignature(array $params): string
     {

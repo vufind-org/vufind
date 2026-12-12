@@ -46,8 +46,6 @@ class SlackTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test writer functionality.
-     *
-     * @return void
      */
     public function testHandler(): void
     {

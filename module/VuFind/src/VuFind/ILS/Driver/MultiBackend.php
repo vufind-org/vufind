@@ -31,6 +31,7 @@
 namespace VuFind\ILS\Driver;
 
 use VuFind\Exception\ILS as ILSException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function call_user_func_array;
 use function func_get_args;
@@ -114,6 +115,7 @@ class MultiBackend extends AbstractMultiDriver
      * @param \VuFind\Auth\ILSAuthenticator         $ilsAuth       ILS authenticator
      * @param PluginManager                         $driverManager ILS driver manager
      */
+    #[Autowire]
     public function __construct(
         \VuFind\Config\ConfigManagerInterface $configManager,
         protected \VuFind\Auth\ILSAuthenticator $ilsAuth,
@@ -1094,8 +1096,6 @@ class MultiBackend extends AbstractMultiDriver
      *
      * @param string $method Method
      * @param array  $params Parameters
-     *
-     * @return string
      */
     protected function getSourceForMethod(string $method, array $params): string
     {
@@ -1262,8 +1262,6 @@ class MultiBackend extends AbstractMultiDriver
      *
      * @param string $driverSource Driver's source identifier
      * @param string $id           Prefixed identifier to compare with
-     *
-     * @return bool
      */
     protected function driverSupportsSource(string $driverSource, string $id): bool
     {

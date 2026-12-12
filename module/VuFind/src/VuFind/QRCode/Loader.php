@@ -135,8 +135,6 @@ class Loader extends \VuFind\ImageLoader
      * Map an incoming error correction level parameter to a valid constant.
      *
      * @param string $level Error correction level parameter
-     *
-     * @return ErrorCorrectionLevel
      */
     protected function mapErrorLevel($level): ErrorCorrectionLevel
     {

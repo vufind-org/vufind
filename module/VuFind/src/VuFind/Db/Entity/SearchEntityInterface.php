@@ -44,15 +44,11 @@ interface SearchEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface;
 
@@ -60,15 +56,11 @@ interface SearchEntityInterface extends EntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static;
 
     /**
      * Get session identifier.
-     *
-     * @return ?string
      */
     public function getSessionId(): ?string;
 
@@ -76,15 +68,11 @@ interface SearchEntityInterface extends EntityInterface
      * Set session identifier.
      *
      * @param ?string $sessionId Session id
-     *
-     * @return static
      */
     public function setSessionId(?string $sessionId): static;
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime;
 
@@ -92,15 +80,11 @@ interface SearchEntityInterface extends EntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static;
 
     /**
      * Get title.
-     *
-     * @return ?string
      */
     public function getTitle(): ?string;
 
@@ -108,15 +92,11 @@ interface SearchEntityInterface extends EntityInterface
      * Set title.
      *
      * @param ?string $title Title
-     *
-     * @return static
      */
     public function setTitle(?string $title): static;
 
     /**
      * Get saved.
-     *
-     * @return bool
      */
     public function getSaved(): bool;
 
@@ -124,15 +104,11 @@ interface SearchEntityInterface extends EntityInterface
      * Set saved.
      *
      * @param bool $saved Saved
-     *
-     * @return static
      */
     public function setSaved(bool $saved): static;
 
     /**
      * Get the search object from the row.
-     *
-     * @return ?\VuFind\Search\Minified
      */
     public function getSearchObject(): ?\VuFind\Search\Minified;
 
@@ -140,15 +116,11 @@ interface SearchEntityInterface extends EntityInterface
      * Set search object.
      *
      * @param ?\VuFind\Search\Minified $searchObject Search object
-     *
-     * @return static
      */
     public function setSearchObject(?\VuFind\Search\Minified $searchObject): static;
 
     /**
      * Get checksum.
-     *
-     * @return ?int
      */
     public function getChecksum(): ?int;
 
@@ -156,15 +128,11 @@ interface SearchEntityInterface extends EntityInterface
      * Set checksum.
      *
      * @param ?int $checksum Checksum
-     *
-     * @return static
      */
     public function setChecksum(?int $checksum): static;
 
     /**
      * Get notification frequency.
-     *
-     * @return int
      */
     public function getNotificationFrequency(): int;
 
@@ -172,15 +140,11 @@ interface SearchEntityInterface extends EntityInterface
      * Set notification frequency.
      *
      * @param int $notificationFrequency Notification frequency
-     *
-     * @return static
      */
     public function setNotificationFrequency(int $notificationFrequency): static;
 
     /**
      * When was the last notification sent?
-     *
-     * @return DateTime
      */
     public function getLastNotificationSent(): DateTime;
 
@@ -188,15 +152,11 @@ interface SearchEntityInterface extends EntityInterface
      * Set when last notification was sent.
      *
      * @param DateTime $lastNotificationSent Time when last notification was sent
-     *
-     * @return static
      */
     public function setLastNotificationSent(DateTime $lastNotificationSent): static;
 
     /**
      * Get notification base URL.
-     *
-     * @return string
      */
     public function getNotificationBaseUrl(): string;
 
@@ -204,8 +164,6 @@ interface SearchEntityInterface extends EntityInterface
      * Set notification base URL.
      *
      * @param string $notificationBaseUrl Notification base URL
-     *
-     * @return static
      */
     public function setNotificationBaseUrl(string $notificationBaseUrl): static;
 }

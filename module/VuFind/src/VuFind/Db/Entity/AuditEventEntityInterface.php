@@ -46,8 +46,6 @@ interface AuditEventEntityInterface extends EntityInterface
 {
     /**
      * Get date.
-     *
-     * @return DateTime
      */
     public function getDate(): DateTime;
 
@@ -55,15 +53,11 @@ interface AuditEventEntityInterface extends EntityInterface
      * Set date.
      *
      * @param DateTime $dateTime Date
-     *
-     * @return static
      */
     public function setDate(DateTime $dateTime): static;
 
     /**
      * Get type.
-     *
-     * @return ?string
      */
     public function getType(): ?string;
 
@@ -71,15 +65,11 @@ interface AuditEventEntityInterface extends EntityInterface
      * Set type.
      *
      * @param AuditEventType|string $type Type
-     *
-     * @return static
      */
     public function setType(AuditEventType|string $type): static;
 
     /**
      * Get subtype.
-     *
-     * @return ?string
      */
     public function getSubtype(): ?string;
 
@@ -87,15 +77,11 @@ interface AuditEventEntityInterface extends EntityInterface
      * Set subtype.
      *
      * @param AuditEventSubtype|string $subtype Subtype
-     *
-     * @return static
      */
     public function setSubtype(AuditEventSubtype|string $subtype): static;
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface;
 
@@ -103,15 +89,11 @@ interface AuditEventEntityInterface extends EntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static;
 
     /**
      * Get payment.
-     *
-     * @return ?PaymentEntityInterface
      */
     public function getPayment(): ?PaymentEntityInterface;
 
@@ -119,22 +101,16 @@ interface AuditEventEntityInterface extends EntityInterface
      * Set payment.
      *
      * @param ?PaymentEntityInterface $payment Payment
-     *
-     * @return static
      */
     public function setPayment(?PaymentEntityInterface $payment): static;
 
     /**
      * Get username.
-     *
-     * @return ?string
      */
     public function getUsername(): ?string;
 
     /**
      * Get session ID.
-     *
-     * @return ?string
      */
     public function getSessionId(): ?string;
 
@@ -142,15 +118,11 @@ interface AuditEventEntityInterface extends EntityInterface
      * Set session ID.
      *
      * @param ?string $sessionId Session ID
-     *
-     * @return static
      */
     public function setSessionId(?string $sessionId): static;
 
     /**
      * Get client IP address.
-     *
-     * @return ?string
      */
     public function getClientIp(): ?string;
 
@@ -158,15 +130,11 @@ interface AuditEventEntityInterface extends EntityInterface
      * Set client IP address.
      *
      * @param ?string $clientIp Client IP address
-     *
-     * @return static
      */
     public function setClientIp(?string $clientIp): static;
 
     /**
      * Get server name.
-     *
-     * @return ?string
      */
     public function getServerName(): ?string;
 
@@ -174,15 +142,11 @@ interface AuditEventEntityInterface extends EntityInterface
      * Set server name.
      *
      * @param ?string $serverName Server name
-     *
-     * @return static
      */
     public function setServerName(?string $serverName): static;
 
     /**
      * Get server IP address.
-     *
-     * @return ?string
      */
     public function getServerIp(): ?string;
 
@@ -190,15 +154,11 @@ interface AuditEventEntityInterface extends EntityInterface
      * Set server IP address.
      *
      * @param ?string $serverIp Server IP address
-     *
-     * @return static
      */
     public function setServerIp(?string $serverIp): static;
 
     /**
      * Get message.
-     *
-     * @return ?string
      */
     public function getMessage(): ?string;
 
@@ -206,15 +166,11 @@ interface AuditEventEntityInterface extends EntityInterface
      * Set message.
      *
      * @param ?string $message Message
-     *
-     * @return static
      */
     public function setMessage(?string $message): static;
 
     /**
      * Get additional data.
-     *
-     * @return ?array
      */
     public function getData(): ?array;
 
@@ -222,8 +178,6 @@ interface AuditEventEntityInterface extends EntityInterface
      * Set additional data.
      *
      * @param ?array $data Data
-     *
-     * @return static
      */
     public function setData(?array $data): static;
 }

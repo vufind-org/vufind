@@ -97,8 +97,6 @@ class FooterMenu extends AbstractMenu
      * @param string               $setting    Setting key
      * @param array<string, mixed> $context    Setting keys and values to be used in evaluation (optional)
      * @param string               $contextKey Key identifying the context (optional)
-     *
-     * @return bool
      */
     public function isRequiredSetting(
         string $setting,
@@ -119,8 +117,6 @@ class FooterMenu extends AbstractMenu
 
     /**
      * Get default menu configuration.
-     *
-     * @return array
      */
     public static function getDefaultMenuConfig(): array
     {
@@ -190,8 +186,6 @@ class FooterMenu extends AbstractMenu
 
     /**
      * Check whether to show cookie settings item.
-     *
-     * @return bool
      */
     public function checkCookieSettings(): bool
     {
@@ -200,8 +194,6 @@ class FooterMenu extends AbstractMenu
 
     /**
      * Check whether to show new items entry.
-     *
-     * @return bool
      */
     public function checkNewItemsSettings(): bool
     {
