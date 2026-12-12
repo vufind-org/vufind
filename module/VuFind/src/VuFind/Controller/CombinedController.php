@@ -290,15 +290,15 @@ class CombinedController extends AbstractSearch implements \Psr\Log\LoggerAwareI
 
                 // If we are using a filtered section, apply appropriate filters:
                 if ($fullSearchClassId !== $searchClassId) {
-                    // Try to find matching filter settings first in [SearchTabsFilters] in config.ini, and then
-                    // in the combined.ini filters setting.
-                    $hiddenFilters = $this->getConfigArray()['SearchTabsFilters'][$fullSearchClassId]
-                        ?? $this->getConfigArray('combined')[$fullSearchClassId]['filter']
-                        ?? [];
-                    // Account for all possible configuration formats -- a Config object, an array, or a string:
-                    $params['hiddenFilters']
-                        = (array)($hiddenFilters instanceof Config ? $hiddenFilters->toArray() : $hiddenFilters);
-                } else {
+                    $params['hiddenFilters'] = $this->getHiddenFiltersForTarget($fullSearchClassId);
+                } elseif (
+                    $activeClass !== $searchClassId
+                    || $this->hiddenFiltersMatchCombinedTarget($searchClassId, (array)($params['hiddenFilters'] ?? []))
+                ) {
+                    // Clear hidden filters if we are switching classes, or if the user has
+                    // explicitly chosen the unfiltered option over a matching filtered one.
+                    // Otherwise, the hidden filters came from something the drop-down has no
+                    // option for (e.g. a filtered search tab), so we should retain them.
                     unset($params['hiddenFilters']);
                 }
                 $route = $this->getService(\VuFind\Search\Options\PluginManager::class)
@@ -324,6 +324,69 @@ class CombinedController extends AbstractSearch implements \Psr\Log\LoggerAwareI
                     'Unexpected search type: "' . $type . '".'
                 );
         }
+    }
+
+    /**
+     * Get the hidden filters configured for a filtered search target (e.g. Solr:books).
+     *
+     * @param string $fullSearchClassId Search class ID with filter suffix
+     *
+     * @return string[]
+     */
+    protected function getHiddenFiltersForTarget(string $fullSearchClassId): array
+    {
+        // Try to find matching filter settings first in [SearchTabsFilters] in config.ini, and then
+        // in the combined.ini filters setting.
+        $hiddenFilters = $this->getConfigArray()['SearchTabsFilters'][$fullSearchClassId]
+            ?? $this->getConfigArray('combined')[$fullSearchClassId]['filter']
+            ?? [];
+        // Account for all possible configuration formats -- a Config object, an array, or a string:
+        return (array)($hiddenFilters instanceof Config ? $hiddenFilters->toArray() : $hiddenFilters);
+    }
+
+    /**
+     * Normalize a field:value filter string so that quoted and unquoted values compare equal.
+     *
+     * @param string $filter Filter string
+     *
+     * @return string
+     */
+    protected function normalizeHiddenFilter(string $filter): string
+    {
+        [$field, $value] = explode(':', $filter, 2) + [1 => ''];
+        return $field . ':' . trim($value, '"');
+    }
+
+    /**
+     * Does the combined search drop-down contain a filtered option for the specified search class
+     * whose filters are all present in the provided hidden filters? (When this is true, the matching
+     * option will have been pre-selected in the drop-down, so a submission of the unfiltered option
+     * represents a deliberate choice to remove the filters.) This mirrors the matching logic in
+     * \VuFind\View\Helper\Root\SearchBox::getFilteredActiveSearchClass().
+     *
+     * @param string   $searchClassId Search class ID (without filter suffix)
+     * @param string[] $hiddenFilters Hidden filters submitted with the search
+     *
+     * @return bool
+     */
+    protected function hiddenFiltersMatchCombinedTarget(string $searchClassId, array $hiddenFilters): bool
+    {
+        if (empty($hiddenFilters)) {
+            return false;
+        }
+        $submitted = array_map($this->normalizeHiddenFilter(...), $hiddenFilters);
+        $settings = $this->getConfigArray('searchbox')['CombinedHandlers'] ?? [];
+        foreach ($settings['type'] ?? [] as $i => $type) {
+            $target = $settings['target'][$i] ?? '';
+            if ($type !== 'VuFind' || !str_starts_with($target, $searchClassId . ':')) {
+                continue;
+            }
+            $configured = array_map($this->normalizeHiddenFilter(...), $this->getHiddenFiltersForTarget($target));
+            if (!array_diff($configured, $submitted)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
