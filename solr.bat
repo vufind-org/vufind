@@ -92,7 +92,57 @@ if not "!%SOLR_SECURITY_MANAGER_ENABLED%!"=="!!" goto solrsecmanset
 set SOLR_SECURITY_MANAGER_ENABLED=false
 :solrsecmanset
 
-call %SOLR_BIN%\solr.cmd %1 %SOLR_ADDITIONAL_START_OPTIONS% --port %SOLR_PORT% --solr-home %SOLR_HOME% -m %SOLR_HEAP% --user-managed --jvm-opts "-Ddisable.configEdit=true -Dsolr.log=%SOLR_LOGS_DIR% -Dsolr.config.lib.enabled=true %SOLR_ADDITIONAL_JVM_OPTIONS%"
+rem The biblio core needs several jars on its classpath. Solr 10 no longer
+rem supports lib entries in solrconfig.xml, and the core lib directory only
+rem picks up jar files directly inside it (not subdirectories). We therefore
+rem copy the jars there before Solr is started (solr.sh uses symbolic links
+rem for the same purpose, but those need special privileges on Windows), from:
+rem   - the stable jars checked into the VuFind repo, and
+rem   - the "analysis-extras" module (e.g. ICU4J for the browse normalizers) of
+rem     the Solr installation which is started.
+rem Only the commands which start Solr need the jars.
+if /i "%1"=="start" goto preparebibliolib
+if /i "%1"=="restart" goto preparebibliolib
+goto bibliolibready
+:preparebibliolib
+rem Nothing to do for a Solr home without a biblio core.
+if not exist "%SOLR_HOME%\biblio\" goto bibliolibready
+set BIBLIO_LIB=%SOLR_HOME%\biblio\lib
+rem The names of the copied jars are kept in a list. This allows removing jars
+rem which are no longer needed (e.g. after a Solr upgrade) without touching
+rem jars which were added by the site.
+set BIBLIO_LIB_LIST=%SOLR_HOME%\biblio\lib-vufind.txt
+rem Use the modules of the Solr installation which is started (SOLR_BIN may
+rem point outside of VuFind); fall back to the one bundled with VuFind.
+set ANALYSIS_EXTRAS_LIB=%SOLR_BIN%\..\modules\analysis-extras\lib
+if not exist "%ANALYSIS_EXTRAS_LIB%\*.jar" set ANALYSIS_EXTRAS_LIB=%VUFIND_HOME%\solr\vendor\modules\analysis-extras\lib
+if exist "%ANALYSIS_EXTRAS_LIB%\*.jar" goto analysisextrasfound
+echo WARNING: No analysis-extras jars found for Solr in %SOLR_BIN%.
+echo The biblio core needs them (ICU) and will probably fail to load.
+:analysisextrasfound
+if not exist "%BIBLIO_LIB%\" mkdir "%BIBLIO_LIB%"
+if exist "%BIBLIO_LIB%\" goto bibliolibexists
+echo ERROR: Cannot create %BIBLIO_LIB%.
+goto end
+:bibliolibexists
+rem Copy only the jars which are missing or different: a running Solr
+rem (restart) locks the jars which it uses.
+type nul > "%BIBLIO_LIB_LIST%.new"
+for %%f in ("%SOLR_HOME%\jars\*.jar" "%VUFIND_HOME%\import\solrmarc_core_*.jar" "%VUFIND_HOME%\import\lib\marc4j-*.jar" "%ANALYSIS_EXTRAS_LIB%\*.jar") do (
+  fc /b "%%~ff" "%BIBLIO_LIB%\%%~nxf" > nul 2>&1 || copy /y "%%~ff" "%BIBLIO_LIB%" > nul || echo ERROR: Cannot copy %%~nxf to the biblio lib directory.
+  >> "%BIBLIO_LIB_LIST%.new" echo %%~nxf
+)
+rem Remove the jars from an earlier run which are no longer needed.
+if not exist "%BIBLIO_LIB_LIST%" goto bibliolibcleaned
+for /f "usebackq delims=" %%f in ("%BIBLIO_LIB_LIST%") do (
+  findstr /i /x /l /c:"%%f" "%BIBLIO_LIB_LIST%.new" > nul || if exist "%BIBLIO_LIB%\%%f" del /q "%BIBLIO_LIB%\%%f"
+)
+:bibliolibcleaned
+move /y "%BIBLIO_LIB_LIST%.new" "%BIBLIO_LIB_LIST%" > nul
+:bibliolibready
+
+rem Note: Solr 10 ignores the former option -Ddisable.configEdit=true.
+call %SOLR_BIN%\solr.cmd %1 %SOLR_ADDITIONAL_START_OPTIONS% --port %SOLR_PORT% --solr-home %SOLR_HOME% -m %SOLR_HEAP% --user-managed --jvm-opts "-Dsolr.api.config.edit.enabled=false -Dsolr.log=%SOLR_LOGS_DIR% %SOLR_ADDITIONAL_JVM_OPTIONS%"
 goto end
 
 :usage
