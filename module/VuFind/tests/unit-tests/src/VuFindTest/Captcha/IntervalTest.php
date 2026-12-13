@@ -45,8 +45,6 @@ class IntervalTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test Interval captchas.
-     *
-     * @return void
      */
     public function testIntervalCaptcha(): void
     {

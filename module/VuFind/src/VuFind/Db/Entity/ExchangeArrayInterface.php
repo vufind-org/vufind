@@ -44,15 +44,11 @@ interface ExchangeArrayInterface extends EntityInterface
      * Populate entity data from an associative array.
      *
      * @param array $data Key-value pairs representing entity properties.
-     *
-     * @return void
      */
     public function exchangeArray(array $data): void;
 
     /**
      * Get an array representation of the entity.
-     *
-     * @return array
      */
     public function toArray(): array;
 }

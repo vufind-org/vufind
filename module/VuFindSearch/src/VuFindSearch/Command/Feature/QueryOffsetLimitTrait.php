@@ -65,8 +65,6 @@ trait QueryOffsetLimitTrait
 
     /**
      * Return search query.
-     *
-     * @return QueryInterface
      */
     public function getQuery(): QueryInterface
     {
@@ -77,8 +75,6 @@ trait QueryOffsetLimitTrait
      * Set search query.
      *
      * @param QueryInterface $query Query
-     *
-     * @return void
      */
     public function setQuery(QueryInterface $query): void
     {
@@ -87,8 +83,6 @@ trait QueryOffsetLimitTrait
 
     /**
      * Return search offset.
-     *
-     * @return int
      */
     public function getOffset(): int
     {
@@ -99,8 +93,6 @@ trait QueryOffsetLimitTrait
      * Set search offset.
      *
      * @param int $offset Offset
-     *
-     * @return void
      */
     public function setOffset($offset): void
     {
@@ -109,8 +101,6 @@ trait QueryOffsetLimitTrait
 
     /**
      * Return search limit.
-     *
-     * @return int
      */
     public function getLimit(): int
     {
@@ -121,8 +111,6 @@ trait QueryOffsetLimitTrait
      * Set search limit.
      *
      * @param int $limit Limit
-     *
-     * @return void
      */
     public function setLimit($limit): void
     {

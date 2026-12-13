@@ -56,8 +56,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
      * Note: while Bug2 below is named for consistency with VuFind 1.x, this is
      * named Bug1 simply to fill the gap. It's related to a problem that was
      * discovered later. See VUFIND-1034 in JIRA.
-     *
-     * @return void
      */
     public function testBug1(): void
     {
@@ -88,8 +86,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
     /**
      * Test a record that used to be known to cause problems because of the way
      * series name was handled (the old "Bug2" test from VuFind 1.x).
-     *
-     * @return void
      */
     public function testBug2(): void
     {
@@ -115,8 +111,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test regular and extended subject heading support.
-     *
-     * @return void
      */
     public function testSubjectHeadings(): void
     {
@@ -148,8 +142,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
      * $this->mainConfig->Record->marcSubjectHeadingsSort
      * @param array   $expectedResults               Array of the expected values returned from
      * $record->getAllSubjectHeadings()
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('marcSubjectHeadingsSortOptionsProvider')]
     public function testSubjectHeadingsOrder(?string $marcSubjectHeadingsSortConfig, array $expectedResults): void
@@ -167,8 +159,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Config and data for assertion of Subject Headings Order (testSubjectHeadingsOrder).
-     *
-     * @return \Iterator
      */
     public static function marcSubjectHeadingsSortOptionsProvider(): \Iterator
     {
@@ -220,8 +210,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test table of contents support.
-     *
-     * @return void
      */
     public function testTOC(): void
     {
@@ -278,8 +266,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetSchemaOrgFormatsArray().
-     *
-     * @return \Iterator
      */
     public static function getSchemaOrgFormatsArrayProvider(): \Iterator
     {
@@ -292,8 +278,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool  $useIls          Should we attach an ILS to the record driver?
      * @param array $expectedFormats The expected method output
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getSchemaOrgFormatsArrayProvider')]
     public function testGetSchemaOrgFormatsArray(bool $useIls, array $expectedFormats): void
@@ -321,8 +305,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFormattedMarcDetails() method.
-     *
-     * @return void
      */
     public function testGetFormattedMarcDetails(): void
     {
@@ -360,8 +342,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test methods in MarcReaderTrait.
-     *
-     * @return void
      */
     public function testMarcReaderTrait(): void
     {

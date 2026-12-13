@@ -68,8 +68,6 @@ class EditAction extends AbstractHoldAction implements TranslatorAwareInterface
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -175,8 +173,6 @@ class EditAction extends AbstractHoldAction implements TranslatorAwareInterface
      *
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     protected function getRefreshOrRedirectToListResponse(
         ServerRequestInterface $request,

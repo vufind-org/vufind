@@ -46,8 +46,6 @@ class SorterTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data Provider for compare tests.
-     *
-     * @return \Iterator
      */
     public static function compareProvider(): \Iterator
     {
@@ -165,8 +163,6 @@ class SorterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data Provider for sort tests.
-     *
-     * @return \Iterator
      */
     public static function sortProvider(): \Iterator
     {
@@ -255,8 +251,6 @@ class SorterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data Provider for asort tests.
-     *
-     * @return \Iterator
      */
     public static function asortProvider(): \Iterator
     {
@@ -330,8 +324,6 @@ class SorterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testNatsort().
-     *
-     * @return \Iterator
      */
     public static function natsortProvider(): \Iterator
     {
@@ -376,8 +368,6 @@ class SorterTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $locale        Locale
      * @param bool   $respectLocale Does respect locale
-     *
-     * @return Sorter
      */
     protected function createSorter(
         string $locale,
@@ -392,8 +382,6 @@ class SorterTest extends \PHPUnit\Framework\TestCase
      * Get sorter for current test.
      *
      * @param array $testCase Test definition
-     *
-     * @return Sorter
      */
     protected function getSorterForTest(array $testCase): Sorter
     {

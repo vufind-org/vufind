@@ -45,8 +45,6 @@ class Notices extends \VuFind\View\Helper\Root\Notices
 {
     /**
      * Default style classes.
-     *
-     * @var array
      */
     protected array $defaultStyleClasses = [
         'success' => 'alert alert-success',

@@ -45,8 +45,6 @@ class ExternalSearchTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for.
-     *
-     * @return Generator
      */
     public static function dataProvider(): Generator
     {
@@ -79,8 +77,6 @@ class ExternalSearchTest extends \PHPUnit\Framework\TestCase
      * @param string  $lookfor      Search query
      * @param string  $expectedUrl  Expected URL
      * @param ?string $lookforParam Name of query parameter holding $lookfor value (null for default)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProvider')]
     public function testRecommend(

@@ -46,8 +46,6 @@ class AdminMenu extends AbstractMenu
 {
     /**
      * Show Overdrive admin menu item?
-     *
-     * @var bool
      */
     protected bool $showOverdriveAdminMenu;
 
@@ -82,8 +80,6 @@ class AdminMenu extends AbstractMenu
 
     /**
      * Return context variables that can be used to render the section.
-     *
-     * @return array
      */
     public function getSectionContext(): array
     {
@@ -94,8 +90,6 @@ class AdminMenu extends AbstractMenu
 
     /**
      * Get default menu configuration.
-     *
-     * @return array
      */
     public static function getDefaultMenuConfig(): array
     {
@@ -144,8 +138,6 @@ class AdminMenu extends AbstractMenu
 
     /**
      * Check whether to show Overdrive admin menu item.
-     *
-     * @return bool
      */
     public function checkShowOverdrive(): bool
     {

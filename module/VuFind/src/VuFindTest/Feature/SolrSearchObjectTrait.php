@@ -48,8 +48,6 @@ trait SolrSearchObjectTrait
 
     /**
      * Get Solr options.
-     *
-     * @return Options
      */
     public function getSolrOptions(): Options
     {
@@ -62,8 +60,6 @@ trait SolrSearchObjectTrait
      * Get Solr params.
      *
      * @param ?Options $options Solr options to inject (null for default)
-     *
-     * @return Params
      */
     public function getSolrParams(?Options $options = null): Params
     {
@@ -77,8 +73,6 @@ trait SolrSearchObjectTrait
      * Get Solr results.
      *
      * @param ?Params $params Solr parameters to inject (null for default)
-     *
-     * @return Results
      */
     public function getSolrResults(?Params $params = null): Results
     {

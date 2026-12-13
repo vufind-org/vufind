@@ -91,8 +91,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?Options                $options           Options object (null to create)
      * @param ?ConfigManagerInterface $mockConfigManager Mock ConfigManager (null to create)
-     *
-     * @return Params
      */
     protected function getParams(
         ?Options $options = null,

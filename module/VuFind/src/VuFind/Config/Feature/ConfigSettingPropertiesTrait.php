@@ -93,8 +93,6 @@ trait ConfigSettingPropertiesTrait
      * @param string               $setting    Setting key
      * @param array<string, mixed> $context    Setting keys and values to be used in evaluation (optional)
      * @param string               $contextKey Key identifying the context (optional)
-     *
-     * @return bool
      */
     #[\Override]
     public function isRequiredSetting(
@@ -131,8 +129,6 @@ trait ConfigSettingPropertiesTrait
      *
      * @param string $setting    Setting key
      * @param string $contextKey Key identifying the context (optional)
-     *
-     * @return bool
      */
     public function isLocalizableSetting(
         string $setting,
@@ -147,7 +143,6 @@ trait ConfigSettingPropertiesTrait
      * @param array<string, mixed> $settings   Setting keys and values
      * @param string               $contextKey Key identifying the context (optional)
      *
-     * @return array
      * @throws BadConfig
      */
     public function validateSettings(
@@ -209,8 +204,6 @@ trait ConfigSettingPropertiesTrait
      * @param array  $fallbackLocales Fallback locale(s) (optional)
      * @param string $contextKey      Key identifying the context (optional)
      * @param bool   $useFirst        Use first array item if item matching locale(s) was not found (optional)
-     *
-     * @return array|string
      */
     public function localizeSetting(
         string $key,
@@ -238,8 +231,6 @@ trait ConfigSettingPropertiesTrait
      *
      * @param array<string> $settings   Setting keys to add
      * @param string        $contextKey Key identifying the context (optional)
-     *
-     * @return void
      */
     protected function addRequiredSettings(
         array $settings,
@@ -256,8 +247,6 @@ trait ConfigSettingPropertiesTrait
      *
      * @param array<string> $settings   Setting keys to add
      * @param string        $contextKey Key identifying the context (optional)
-     *
-     * @return void
      */
     protected function addLocalizableSettings(
         array $settings,

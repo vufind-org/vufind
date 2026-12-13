@@ -249,8 +249,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we get the correct search class ID.
-     *
-     * @return void
      */
     public function testGetSearchClassId(): void
     {
@@ -259,8 +257,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that facets and filters work as expected.
-     *
-     * @return void
      */
     public function testFacetsAndFilters(): void
     {
@@ -592,8 +588,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that hidden filters work as expected.
-     *
-     * @return void
      */
     public function testHiddenFilters(): void
     {
@@ -638,8 +632,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that special blender_backend filters work as expected.
-     *
-     * @return void
      */
     public function testBlenderFilters(): void
     {
@@ -678,8 +670,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that special blender_backend checkbox facets work as expected.
-     *
-     * @return void
      */
     public function testBlenderFacets(): void
     {
@@ -717,8 +707,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that ignoring filters works as expected.
-     *
-     * @return void
      */
     public function testIgnoredFilters(): void
     {
@@ -793,8 +781,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      *
      * Note: This just makes sure that things look the same as with Base\Params
      * without exercising Blender-specific functionality.
-     *
-     * @return void
      */
     public function testGetFacetLabel(): void
     {
@@ -820,8 +806,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that facet mappings work as expected.
-     *
-     * @return void
      */
     public function testFacetMappings(): void
     {
@@ -909,8 +893,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that search type mappings work as expected.
-     *
-     * @return void
      */
     public function testSearchTypeMappings(): void
     {
@@ -949,8 +931,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that sort mappings work as expected.
-     *
-     * @return void
      */
     public function testSortMappings(): void
     {
@@ -972,8 +952,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that initFromRequest works as expected.
-     *
-     * @return void
      */
     public function testInitFromRequest(): void
     {
@@ -1032,8 +1010,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that an invalid backend in configuration is handled properly.
-     *
-     * @return void
      */
     public function testInvalidBackend(): void
     {
@@ -1060,8 +1036,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get params classes for an array of backends.
-     *
-     * @return array
      */
     protected function getParamsClassesArray(): array
     {
@@ -1092,8 +1066,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      * Get Params class.
      *
      * @param array $mappings Blender mappings, overrides defaults
-     *
-     * @return Params
      */
     protected function getParams($mappings = null): Params
     {

@@ -55,8 +55,6 @@ class ResponseHelper implements HelperInterface, TranslatorAwareInterface
      * @param bool              $forceGet If true, sends a custom header indicating that the page should be reloaded
      * with a GET request. This can be useful when it is known that the current page only receives transient params in
      * a POST request (such as canceling of holds).
-     *
-     * @return ResponseInterface
      */
     public function getRefreshResponse(ResponseInterface $response, bool $forceGet = false): ResponseInterface
     {
@@ -77,7 +75,6 @@ class ResponseHelper implements HelperInterface, TranslatorAwareInterface
      * @param bool              $allowCaching Allow the response to be cached (defaults to false)?
      * @param int               $jsonFlags    Additional flags for json_encode
      *
-     * @return ResponseInterface
      * @throws \Exception
      */
     public function getAjaxResponse(
@@ -109,7 +106,6 @@ class ResponseHelper implements HelperInterface, TranslatorAwareInterface
      * @param bool              $allowCaching Allow the response to be cached (defaults to false)?
      * @param int               $jsonFlags    Additional flags for json_encode
      *
-     * @return ResponseInterface
      * @throws \Exception
      */
     public function getJsonResponse(
@@ -135,8 +131,6 @@ class ResponseHelper implements HelperInterface, TranslatorAwareInterface
      * @param ResponseInterface $response Response
      * @param string            $type     Content type to output
      * @param \Exception        $e        Exception to output
-     *
-     * @return ResponseInterface
      */
     public function getExceptionResponse(ResponseInterface $response, string $type, \Exception $e): ResponseInterface
     {
@@ -161,8 +155,6 @@ class ResponseHelper implements HelperInterface, TranslatorAwareInterface
      * @param bool              $allowCredentials Whether credentials are allowed
      * @param int               $maxAge           Maximum time in seconds the information from a preflight request
      * can be cached
-     *
-     * @return ResponseInterface
      */
     public function addCorsHeaders(
         ResponseInterface $response,
@@ -198,7 +190,6 @@ class ResponseHelper implements HelperInterface, TranslatorAwareInterface
      * @param ?int   $httpCode  A custom HTTP Status Code
      * @param int    $jsonFlags Additional flags for json_encode
      *
-     * @return string
      * @throws \Exception
      */
     protected function formatContent(

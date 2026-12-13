@@ -45,8 +45,6 @@ class RouteHelperTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Shallowly test helper's getUrlFromRoute method.
-     *
-     * @return void
      */
     public function testShallowGetUrlFromRoute(): void
     {

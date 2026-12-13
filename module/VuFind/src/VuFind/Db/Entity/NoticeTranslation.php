@@ -47,8 +47,6 @@ class NoticeTranslation implements NoticeTranslationEntityInterface
 {
     /**
      * Notice.
-     *
-     * @var NoticeEntityInterface
      */
     #[ORM\JoinColumn(name: 'notice_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     #[ORM\Id]
@@ -57,8 +55,6 @@ class NoticeTranslation implements NoticeTranslationEntityInterface
 
     /**
      * Language.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'language', type: 'string', length: 50, nullable: false)]
     #[ORM\Id]
@@ -66,16 +62,12 @@ class NoticeTranslation implements NoticeTranslationEntityInterface
 
     /**
      * Content.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'content', type: 'text', length: 65535, nullable: true, options: ['default' => null])]
     protected ?string $content = null;
 
     /**
      * Get notice.
-     *
-     * @return NoticeEntityInterface
      */
     public function getNotice(): NoticeEntityInterface
     {
@@ -86,8 +78,6 @@ class NoticeTranslation implements NoticeTranslationEntityInterface
      * Set notice.
      *
      * @param NoticeEntityInterface $notice Notice
-     *
-     * @return static
      */
     public function setNotice(NoticeEntityInterface $notice): static
     {
@@ -97,8 +87,6 @@ class NoticeTranslation implements NoticeTranslationEntityInterface
 
     /**
      * Get language.
-     *
-     * @return string
      */
     public function getLanguage(): string
     {
@@ -109,8 +97,6 @@ class NoticeTranslation implements NoticeTranslationEntityInterface
      * Set language.
      *
      * @param string $language Language
-     *
-     * @return static
      */
     public function setLanguage(string $language): static
     {
@@ -120,8 +106,6 @@ class NoticeTranslation implements NoticeTranslationEntityInterface
 
     /**
      * Get content.
-     *
-     * @return ?string
      */
     public function getContent(): ?string
     {
@@ -132,8 +116,6 @@ class NoticeTranslation implements NoticeTranslationEntityInterface
      * Set content.
      *
      * @param ?string $content Content
-     *
-     * @return static
      */
     public function setContent(?string $content): static
     {

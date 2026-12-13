@@ -59,8 +59,6 @@ class Render
      *
      * @param string $template Template
      * @param array  $params   Additional parameters
-     *
-     * @return string
      */
     public function __invoke(string $template, array $params = []): string
     {

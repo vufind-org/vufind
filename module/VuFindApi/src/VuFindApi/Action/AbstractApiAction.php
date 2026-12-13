@@ -57,36 +57,26 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
 
     /**
      * Callback function in JSONP mode.
-     *
-     * @var ?string
      */
     protected ?string $jsonpCallback = null;
 
     /**
      * Whether to pretty-print JSON.
-     *
-     * @var bool
      */
     protected bool $jsonPrettyPrint = false;
 
     /**
      * Type of output to use.
-     *
-     * @var string
      */
     protected string $outputMode = 'json';
 
     /**
      * Whether unicode should be returned or encoded in the output.
-     *
-     * @var bool
      */
     protected bool $returnUnicode = false;
 
     /**
      * Name of HTTP header.
-     *
-     * @var string
      */
     protected string $apiKeyHeaderField = VUFIND_API_KEY_DEFAULT_HEADER_FIELD;
 
@@ -117,8 +107,6 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
      *
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
-     *
-     * @return ?ResponseInterface
      */
     protected function validateActionConfig(
         ServerRequestInterface $request,
@@ -156,8 +144,6 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
      *
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
-     *
-     * @return ?ResponseInterface
      */
     protected function preprocessRequest(
         ServerRequestInterface $request,
@@ -173,8 +159,6 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
 
     /**
      * Determine the correct output mode based on content negotiation or the view parameter.
-     *
-     * @return void
      */
     protected function determineOutputMode(): void
     {
@@ -197,8 +181,6 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
      * Check whether access is denied and return the appropriate message or false.
      *
      * @param string $permission Permission to check
-     *
-     * @return bool
      */
     protected function isAccessDenied($permission): bool
     {
@@ -209,8 +191,6 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
      * Check whether access is denied and return the appropriate message or false.
      *
      * @param string $permission Permission to check
-     *
-     * @return ResponseInterface|false
      */
     protected function getResponseIfAccessDenied($permission): ResponseInterface|false
     {
@@ -234,7 +214,6 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
      * @param ?int   $httpCode A custom HTTP Status Code
      * @param string $message  Status message
      *
-     * @return ResponseInterface
      * @throws Exception
      */
     protected function output($data, $status, $httpCode = null, $message = ''): ResponseInterface
@@ -280,8 +259,6 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
      * Handle an exception during action.
      *
      * @param Throwable $exception Exception
-     *
-     * @return ResponseInterface
      */
     protected function handleException(Throwable $exception): ResponseInterface
     {
@@ -296,8 +273,6 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
      * Init API key settings.
      *
      * @param array $settings API key settings from config.ini
-     *
-     * @return void
      */
     protected function initApiKeySettings(array $settings): void
     {
@@ -309,7 +284,6 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
     /**
      * Check request for API key if mode is not set to disabled.
      *
-     * @return bool
      * @throws \Exception
      */
     protected function checkRequestForApiKey(): bool
@@ -321,7 +295,6 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
     /**
      * Return output if request is missing an API key and API keys are enforced.
      *
-     * @return ResponseInterface
      * @throws \Exception
      */
     protected function outputMissingApiKey(): ResponseInterface
@@ -336,8 +309,6 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
 
     /**
      * Get shared template params for OpenAPI templates.
-     *
-     * @return array
      */
     protected function getOpenApiTemplateParams(): array
     {

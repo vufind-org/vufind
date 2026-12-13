@@ -57,8 +57,6 @@ class PaymentService extends AbstractDbService implements PaymentServiceInterfac
 
     /**
      * Create a Payment entity object.
-     *
-     * @return PaymentEntityInterface
      */
     public function createEntity(): PaymentEntityInterface
     {
@@ -67,8 +65,6 @@ class PaymentService extends AbstractDbService implements PaymentServiceInterfac
 
     /**
      * Create a Payment entity object with "in progress" status.
-     *
-     * @return PaymentEntityInterface
      */
     public function createInProgressPayment(): PaymentEntityInterface
     {
@@ -82,8 +78,6 @@ class PaymentService extends AbstractDbService implements PaymentServiceInterfac
      * Retrieve a payment object.
      *
      * @param int $id Numeric ID for existing payment.
-     *
-     * @return ?PaymentEntityInterface
      */
     public function getPaymentById(int $id): ?PaymentEntityInterface
     {
@@ -94,8 +88,6 @@ class PaymentService extends AbstractDbService implements PaymentServiceInterfac
      * Get payment by local identifier.
      *
      * @param string $localIdentifier Payment identifier
-     *
-     * @return ?PaymentEntityInterface
      */
     public function getPaymentByLocalIdentifier(string $localIdentifier): ?PaymentEntityInterface
     {
@@ -113,8 +105,6 @@ class PaymentService extends AbstractDbService implements PaymentServiceInterfac
      * Get last paid payment for a patron.
      *
      * @param string $catUsername Patron's catalog username
-     *
-     * @return ?PaymentEntityInterface
      */
     public function getLastPaidPaymentForPatron(string $catUsername): ?PaymentEntityInterface
     {
@@ -141,8 +131,6 @@ class PaymentService extends AbstractDbService implements PaymentServiceInterfac
      * Get latest paid payment that requires registration for the patron.
      *
      * @param string $catUsername Patron's catalog username
-     *
-     * @return ?PaymentEntityInterface
      */
     public function getPaidPaymentInProgressForPatron(string $catUsername): ?PaymentEntityInterface
     {
@@ -168,8 +156,6 @@ class PaymentService extends AbstractDbService implements PaymentServiceInterfac
      *
      * @param string $catUsername        Patron's catalog username
      * @param int    $paymentMaxDuration Max duration for a payment in minutes
-     *
-     * @return ?PaymentEntityInterface
      */
     public function getStartedPaymentForPatron(
         string $catUsername,
@@ -267,8 +253,6 @@ class PaymentService extends AbstractDbService implements PaymentServiceInterfac
      * @param ?DateTime       $paidUntil        End of payment date range (optional filter)
      * @param ?int            $page             Current page (optional)
      * @param int             $limit            Limit per page (optional)
-     *
-     * @return Paginator
      */
     public function getPaymentPaginator(
         array $statuses = [],
@@ -345,8 +329,6 @@ class PaymentService extends AbstractDbService implements PaymentServiceInterfac
 
     /**
      * Get a list of unique source ILS values.
-     *
-     * @return array
      */
     public function getUniqueSourceIlsList(): array
     {
@@ -360,8 +342,6 @@ class PaymentService extends AbstractDbService implements PaymentServiceInterfac
      * Refresh an entity from the database.
      *
      * @param PaymentEntityInterface $entity Entity to refresh.
-     *
-     * @return void
      */
     public function refreshEntity(PaymentEntityInterface $entity): void
     {
