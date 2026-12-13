@@ -42,8 +42,6 @@ class Results extends \VuFind\Search\Solr\Results
 {
     /**
      * Backend ID.
-     *
-     * @var ?string
      */
     protected ?string $backendId = 'GVI';
 }

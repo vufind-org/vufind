@@ -287,8 +287,6 @@ class GVIDefault extends SolrMarc
      * Subfield codes are mapped to descriptive keys:
      *   a => local_idn, b => isil, c => region, d => ill_indicator,
      *   g => call_number, k => url, l => url_label, z => issue.
-     *
-     * @return array
      */
     public function getField924(): array
     {
@@ -326,8 +324,6 @@ class GVIDefault extends SolrMarc
      * First checks the current record's MARC 924 against local ISILs.
      * If not found, searches the GVI index for other records with the same
      * ISBN/ISSN that have local ISILs.
-     *
-     * @return bool
      */
     public function hasLocalHoldings(): bool
     {
@@ -345,8 +341,6 @@ class GVIDefault extends SolrMarc
      * Check whether MARC 924 of the current record contains a local ISIL.
      *
      * @param array $localIsils List of local ISILs
-     *
-     * @return bool
      */
     private function hasLocalIsilInField924(array $localIsils): bool
     {
@@ -366,8 +360,6 @@ class GVIDefault extends SolrMarc
      * that have local ISILs in their MARC 924 field.
      *
      * @param array $localIsils List of local ISILs
-     *
-     * @return bool
      */
     private function searchLocalHoldingsByIsxn(array $localIsils): bool
     {
@@ -415,8 +407,6 @@ class GVIDefault extends SolrMarc
     /**
      * Get the translation key for the local holdings message, or null
      * if the record is not locally held.
-     *
-     * @return ?string
      */
     public function getLocalHoldingsMessage(): ?string
     {
@@ -425,8 +415,6 @@ class GVIDefault extends SolrMarc
 
     /**
      * Get the PPN (field 001) of the record.
-     *
-     * @return string
      */
     public function getPPN(): string
     {
@@ -436,8 +424,6 @@ class GVIDefault extends SolrMarc
 
     /**
      * Get the first ISIL from MARC 924 subfield b.
-     *
-     * @return string
      */
     public function getFirstIsil(): string
     {
@@ -453,8 +439,6 @@ class GVIDefault extends SolrMarc
      * Construct the ILL form URL.
      *
      * @param string $baseUrl The base URL for the ILL form
-     *
-     * @return string
      */
     public function getIllUrl(string $baseUrl): string
     {
@@ -485,8 +469,6 @@ class GVIDefault extends SolrMarc
 
     /**
      * Read the list of local ISILs from the [ILL] section of GVI.ini.
-     *
-     * @return array
      */
     private function getLocalIsilsFromConfig(): array
     {

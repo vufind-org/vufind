@@ -45,8 +45,6 @@ class Params extends \VuFind\Search\Solr\Params
     /**
      * Config sections to search for facet labels if no override configuration
      * is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelSections = [
         'Advanced_Facets', 'HomePage_Facets', 'ResultsTop', 'Results',
@@ -55,8 +53,6 @@ class Params extends \VuFind\Search\Solr\Params
 
     /**
      * Initialize facet settings for the advanced search screen.
-     *
-     * @return void
      */
     public function initAdvancedFacets(): void
     {
@@ -65,8 +61,6 @@ class Params extends \VuFind\Search\Solr\Params
 
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
     public function getBackendParameters(): ParamBag
     {
@@ -83,8 +77,6 @@ class Params extends \VuFind\Search\Solr\Params
 
     /**
      * Initialize facet settings for the home page.
-     *
-     * @return void
      */
     public function initHomePageFacets(): void
     {

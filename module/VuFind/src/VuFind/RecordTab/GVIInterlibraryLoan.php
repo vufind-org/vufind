@@ -76,8 +76,6 @@ class GVIInterlibraryLoan extends AbstractBase
 
     /**
      * Get tab content for the template.
-     *
-     * @return array
      */
     public function getContent(): array
     {
