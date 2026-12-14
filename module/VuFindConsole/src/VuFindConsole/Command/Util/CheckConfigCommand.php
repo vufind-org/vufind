@@ -44,7 +44,7 @@ use VuFind\ServiceManager\Factory\Autowire;
 use function in_array;
 
 /**
- * Copyright (C) The National Library of Finland 2026.
+ * Console command: check configuration.
  *
  * @category VuFind
  * @package  Console
