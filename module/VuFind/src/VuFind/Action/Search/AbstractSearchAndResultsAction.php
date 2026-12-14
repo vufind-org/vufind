@@ -126,8 +126,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
 
     /**
      * Session data.
-     *
-     * @var Container
      */
     protected Container $session;
 
@@ -1119,8 +1117,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Create a new temporary search id, save it into the session, and return it to be used as a parameter.
      *
      * @param int $searchId search id or 0
-     *
-     * @return string
      */
     protected function createTempSearchId(int $searchId): string
     {
@@ -1144,8 +1140,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Return a new temporary search id if none is found.
      *
      * @param int $searchId search id or 0
-     *
-     * @return string
      */
     protected function getTempSearchId(int $searchId): string
     {
