@@ -87,7 +87,7 @@ class HomeAction extends AbstractTemplateRenderingAction
             return $patron;
         }
 
-        // barcode is echoed back only when one was rejected, so the user can
+        // Barcode is echoed back only when one was rejected, so the user can
         // correct it rather than rescan a label that will misread the same
         // way again.
         $barcodePattern = $this->config['Catalog']['checkout_item_barcode_pattern'] ?? '^\d{14}$';
