@@ -2498,7 +2498,7 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
      *
      * @return \VuFind\Auth\ILSAuthenticator
      */
-    protected function getMockILSAuthenticator($userSource = '')
+    protected function getMockILSAuthenticator($userSource = ''): \PHPUnit\Framework\MockObject\MockObject
     {
         $mockAuth = $this->createMock(\VuFind\Auth\ILSAuthenticator::class);
         if ($userSource) {

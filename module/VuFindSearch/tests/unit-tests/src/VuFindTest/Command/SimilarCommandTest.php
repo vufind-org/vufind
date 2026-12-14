@@ -149,7 +149,7 @@ class SimilarCommandTest extends TestCase
      *
      * @return Backend
      */
-    public function getBackend()
+    public function getBackend(): \PHPUnit\Framework\MockObject\MockObject
     {
         $backend = $this->createMock(Backend::class);
         return $backend;

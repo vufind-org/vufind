@@ -160,7 +160,7 @@ class ExtendClassCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return GeneratorTools
      */
-    protected function getMockGeneratorTools($methods = [])
+    protected function getMockGeneratorTools($methods = []): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->getMockBuilder(GeneratorTools::class)
             ->disableOriginalConstructor()
@@ -175,7 +175,7 @@ class ExtendClassCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return ContainerInterface
      */
-    protected function getMockContainer($methods = [])
+    protected function getMockContainer($methods = []): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->getMockBuilder(ContainerInterface::class)
             ->disableOriginalConstructor()

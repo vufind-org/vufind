@@ -88,7 +88,7 @@ class FacetCloudTest extends \PHPUnit\Framework\TestCase
      *
      * @return \VuFind\Search\Solr\Results
      */
-    protected function getMockResults($params = null)
+    protected function getMockResults($params = null): \PHPUnit\Framework\MockObject\MockObject
     {
         if (null === $params) {
             $params = $this->getMockParams();
@@ -105,7 +105,7 @@ class FacetCloudTest extends \PHPUnit\Framework\TestCase
      *
      * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($query = null)
+    protected function getMockParams($query = null): \PHPUnit\Framework\MockObject\MockObject
     {
         if (null === $query) {
             $query = new \VuFindSearch\Query\Query('foo', 'bar');

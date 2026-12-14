@@ -50,7 +50,7 @@ class DeletesCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return \VuFind\Solr\Writer
      */
-    protected function getMockWriter()
+    protected function getMockWriter(): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->createMock(\VuFind\Solr\Writer::class);
     }

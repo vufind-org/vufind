@@ -54,9 +54,9 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
     /**
      * ExternalVuFind connection object.
      *
-     * @var ExternalVuFind
+     * @var \PHPUnit\Framework\MockObject\MockObject&\VuFind\Connection\ExternalVuFind
      */
-    protected $connector;
+    protected \PHPUnit\Framework\MockObject\MockObject $connector;
 
     /**
      * ConsortialVuFind object.

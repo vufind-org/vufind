@@ -240,7 +240,7 @@ class RouterTest extends \PHPUnit\Framework\TestCase
      *
      * @return RecordDriver
      */
-    protected function getDriver($id = 'test', $source = 'Solr')
+    protected function getDriver($id = 'test', $source = 'Solr'): \PHPUnit\Framework\MockObject\MockObject
     {
         $driver = $this->createMock(\VuFind\RecordDriver\AbstractBase::class);
         $driver->method('getUniqueId')->willReturn($id);

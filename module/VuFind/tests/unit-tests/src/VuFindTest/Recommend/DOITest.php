@@ -153,7 +153,7 @@ class DOITest extends \PHPUnit\Framework\TestCase
      *
      * @return \VuFind\Search\Solr\Results
      */
-    protected function getMockResults($query = '', $type = 'basic')
+    protected function getMockResults($query = '', $type = 'basic'): \PHPUnit\Framework\MockObject\MockObject
     {
         $params = $this->getMockParams($query, $type);
         $results = $this->createMock(\VuFind\Search\Solr\Results::class);
@@ -169,7 +169,7 @@ class DOITest extends \PHPUnit\Framework\TestCase
      *
      * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($query = '', $type = 'basic')
+    protected function getMockParams($query = '', $type = 'basic'): \PHPUnit\Framework\MockObject\MockObject
     {
         $params = $this->createMock(\VuFind\Search\Solr\Params::class);
         $params->method('getDisplayQuery')->willReturn($query);

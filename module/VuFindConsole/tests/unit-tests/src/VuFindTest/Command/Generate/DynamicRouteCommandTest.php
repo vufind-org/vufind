@@ -120,7 +120,7 @@ class DynamicRouteCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return GeneratorTools
      */
-    protected function getMockGeneratorTools($methods = [])
+    protected function getMockGeneratorTools($methods = []): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->getMockBuilder(GeneratorTools::class)
             ->disableOriginalConstructor()
@@ -135,7 +135,7 @@ class DynamicRouteCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return ContainerInterface
      */
-    protected function getMockRouteGenerator($methods = [])
+    protected function getMockRouteGenerator($methods = []): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->getMockBuilder(RouteGenerator::class)
             ->disableOriginalConstructor()

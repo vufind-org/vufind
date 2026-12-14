@@ -208,7 +208,7 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
         ?ExtendedIniReader $reader = null,
         $languageDir = null,
         array $methods = ['addLineToFile']
-    ) {
+    ): \PHPUnit\Framework\MockObject\MockObject {
         return $this->getMockBuilder(CopyStringCommand::class)
             ->setConstructorArgs(
                 [
@@ -227,7 +227,7 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return ExtendedIniNormalizer
      */
-    protected function getMockNormalizer($methods = [])
+    protected function getMockNormalizer($methods = []): \PHPUnit\Framework\MockObject\MockObject
     {
         $builder = $this->getMockBuilder(ExtendedIniNormalizer::class)
             ->disableOriginalConstructor();
@@ -244,7 +244,7 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return ExtendedIniReader
      */
-    protected function getMockReader($methods = [])
+    protected function getMockReader($methods = []): \PHPUnit\Framework\MockObject\MockObject
     {
         $builder = $this->getMockBuilder(ExtendedIniReader::class)
             ->disableOriginalConstructor();

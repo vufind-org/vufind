@@ -329,7 +329,7 @@ class ConnectorTest extends TestCase
      *
      * @return Connector
      */
-    protected function getConnectorMock(array $mock = [], $client = null)
+    protected function getConnectorMock(array $mock = [], $client = null): \PHPUnit\Framework\MockObject\MockObject
     {
         $map = new HandlerMap(['select' => ['fallback' => true]]);
         return $this->getMockBuilder(\VuFindSearch\Backend\Solr\Connector::class)

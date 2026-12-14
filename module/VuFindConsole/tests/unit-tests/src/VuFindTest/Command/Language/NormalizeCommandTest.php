@@ -179,7 +179,7 @@ class NormalizeCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return ExtendedIniNormalizer
      */
-    protected function getMockNormalizer($methods = [])
+    protected function getMockNormalizer($methods = []): \PHPUnit\Framework\MockObject\MockObject
     {
         $builder = $this->getMockBuilder(ExtendedIniNormalizer::class)
             ->disableOriginalConstructor();
@@ -196,7 +196,7 @@ class NormalizeCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return ExtendedIniReader
      */
-    protected function getMockReader($methods = [])
+    protected function getMockReader($methods = []): \PHPUnit\Framework\MockObject\MockObject
     {
         $builder = $this->getMockBuilder(ExtendedIniReader::class)
             ->disableOriginalConstructor();

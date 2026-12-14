@@ -231,7 +231,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
      *
      * @return \VuFind\View\Helper\Root\Context
      */
-    protected function getMockContext()
+    protected function getMockContext(): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->createMock(\VuFind\View\Helper\Root\Context::class);
     }
@@ -251,7 +251,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
         $class = \VuFind\RecordDriver\SolrDefault::class,
         $formats = ['ElectronicArticle', 'Article'],
         $issn = '1234-5678'
-    ) {
+    ): \PHPUnit\Framework\MockObject\MockObject {
         $driver = $this->createMock($class);
         $driver->method('getOpenUrl')->willReturn($openUrl);
         $driver->method('getCleanISSN')->willReturn($issn);

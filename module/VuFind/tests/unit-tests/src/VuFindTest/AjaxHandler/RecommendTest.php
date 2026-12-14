@@ -58,7 +58,7 @@ class RecommendTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      *
      * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($query = null)
+    protected function getMockParams($query = null): \PHPUnit\Framework\MockObject\MockObject
     {
         if (null === $query) {
             $query = new \VuFindSearch\Query\Query('foo', 'bar');

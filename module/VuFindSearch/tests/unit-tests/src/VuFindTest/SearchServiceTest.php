@@ -137,7 +137,7 @@ class SearchServiceTest extends TestCase
     protected function createMockBackend(
         $class = \VuFindSearch\Backend\BackendInterface::class,
         $identifier = 'foo'
-    ) {
+    ): \PHPUnit\Framework\MockObject\MockObject {
         $backend = $this->createMock($class);
         $backend->method('getIdentifier')->willReturn($identifier);
         return $backend;
@@ -161,7 +161,7 @@ class SearchServiceTest extends TestCase
      *
      * @return Service
      */
-    protected function getService()
+    protected function getService(): \PHPUnit\Framework\MockObject\MockObject
     {
         $em = $this->createMock(\Laminas\EventManager\EventManagerInterface::class);
         $service = $this->getMockBuilder(Service::class)

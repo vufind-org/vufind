@@ -47,7 +47,7 @@ class NoILSTest extends \PHPUnit\Framework\TestCase
      *
      * @var \VuFind\Record\Loader
      */
-    protected $loader;
+    protected \PHPUnit\Framework\MockObject\MockObject $loader;
 
     /**
      * Driver object.

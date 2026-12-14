@@ -50,7 +50,7 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return Connection
      */
-    protected function getMockIlsConnection()
+    protected function getMockIlsConnection(): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->createMock(Connection::class);
     }
@@ -60,7 +60,7 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return Writer
      */
-    protected function getMockSolrWriter()
+    protected function getMockSolrWriter(): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->createMock(Writer::class);
     }
@@ -73,7 +73,7 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return SuppressedCommand
      */
-    protected function getCommand(?Writer $solr = null, ?Connection $ils = null)
+    protected function getCommand(?Writer $solr = null, ?Connection $ils = null): \PHPUnit\Framework\MockObject\MockObject
     {
         $args = [
             $solr ?? $this->getMockSolrWriter(),

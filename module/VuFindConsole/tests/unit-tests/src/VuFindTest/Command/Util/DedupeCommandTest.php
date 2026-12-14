@@ -53,7 +53,7 @@ class DedupeCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return DedupeCommand
      */
-    protected function getMockCommand()
+    protected function getMockCommand(): \PHPUnit\Framework\MockObject\MockObject
     {
         $mockMethods = [
             'getInput',

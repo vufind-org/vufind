@@ -204,7 +204,7 @@ class PermissionTest extends \PHPUnit\Framework\TestCase
      *
      * @return PermissionManager
      */
-    protected function getMockPm($isAuthorized = false)
+    protected function getMockPm($isAuthorized = false): \PHPUnit\Framework\MockObject\MockObject
     {
         $mockPm = $this->createMock(PermissionManager::class);
         $mockPm->method('isAuthorized')->willReturn($isAuthorized);
@@ -218,7 +218,7 @@ class PermissionTest extends \PHPUnit\Framework\TestCase
      *
      * @return \VuFind\View\Helper\Root\Context
      */
-    protected function getMockContext()
+    protected function getMockContext(): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->createMock(\VuFind\View\Helper\Root\Context::class);
     }

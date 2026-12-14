@@ -72,7 +72,7 @@ class Shortlinks implements ShortlinksEntityInterface
     /**
      * Creation timestamp.
      */
-    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => new \Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp()])]
     protected DateTime $created;
 
     /**

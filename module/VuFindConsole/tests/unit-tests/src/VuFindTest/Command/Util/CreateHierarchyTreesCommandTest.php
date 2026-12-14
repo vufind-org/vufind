@@ -53,7 +53,7 @@ class CreateHierarchyTreesCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return HierarchyDriver
      */
-    protected function getMockHierarchyDriver()
+    protected function getMockHierarchyDriver(): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->createMock(HierarchyDriver::class);
     }
@@ -63,7 +63,7 @@ class CreateHierarchyTreesCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return TreeSource
      */
-    protected function getMockTreeSource()
+    protected function getMockTreeSource(): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->createMock(TreeSource::class);
     }
@@ -94,7 +94,7 @@ class CreateHierarchyTreesCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return Loader
      */
-    protected function getMockRecordLoader($record = null)
+    protected function getMockRecordLoader($record = null): \PHPUnit\Framework\MockObject\MockObject
     {
         $loader = $this->createMock(Loader::class);
         $loader->expects($this->once())->method('load')
@@ -108,7 +108,7 @@ class CreateHierarchyTreesCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return Results
      */
-    protected function getMockResults()
+    protected function getMockResults(): \PHPUnit\Framework\MockObject\MockObject
     {
         $results = $this->createMock(Results::class);
         $output = [
@@ -136,7 +136,7 @@ class CreateHierarchyTreesCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return PluginManager
      */
-    protected function getMockResultsManager($results = null)
+    protected function getMockResultsManager($results = null): \PHPUnit\Framework\MockObject\MockObject
     {
         $manager = $this->createMock(PluginManager::class);
         $manager->expects($this->once())->method('get')

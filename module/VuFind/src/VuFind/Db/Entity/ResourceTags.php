@@ -63,7 +63,7 @@ class ResourceTags implements ResourceTagsEntityInterface
     /**
      * Posted time.
      */
-    #[ORM\Column(name: 'posted', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'posted', type: 'datetime', nullable: false, options: ['default' => new \Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp()])]
     protected DateTime $posted;
 
     /**

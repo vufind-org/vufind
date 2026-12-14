@@ -134,7 +134,7 @@ class ImportCsvCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return Importer
      */
-    protected function getMockImporter($methods = [])
+    protected function getMockImporter($methods = []): \PHPUnit\Framework\MockObject\MockObject
     {
         $builder = $this->getMockBuilder(Importer::class)
             ->disableOriginalConstructor();

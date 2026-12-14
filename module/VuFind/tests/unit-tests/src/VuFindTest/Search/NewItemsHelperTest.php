@@ -143,7 +143,7 @@ class NewItemsHelperTest extends \PHPUnit\Framework\TestCase
      *
      * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($idLimit = 1024)
+    protected function getMockParams($idLimit = 1024): \PHPUnit\Framework\MockObject\MockObject
     {
         $params = $this->createMock(\VuFind\Search\Solr\Params::class);
         $params->expects($this->once())->method('getLimit')

@@ -128,7 +128,7 @@ class NewSearchItemsTest extends \PHPUnit\Framework\TestCase
      *
      * @return MockObject
      */
-    protected function getConfiguredCoverRouterMock($recordDriver)
+    protected function getConfiguredCoverRouterMock($recordDriver): \PHPUnit\Framework\MockObject\MockObject
     {
         $coverRouter = $this->createMock(\VuFind\Cover\Router::class);
         $coverRouter->expects($this->once())->method('getUrl')
@@ -145,7 +145,7 @@ class NewSearchItemsTest extends \PHPUnit\Framework\TestCase
      *
      * @return MockObject
      */
-    protected function getConfiguredRecordRouterMock($recordDriver)
+    protected function getConfiguredRecordRouterMock($recordDriver): \PHPUnit\Framework\MockObject\MockObject
     {
         $recordRouter = $this->createMock(\VuFind\Record\Router::class);
         $recordRouter->expects($this->once())->method('getTabRouteDetails')
@@ -186,7 +186,7 @@ class NewSearchItemsTest extends \PHPUnit\Framework\TestCase
      *
      * @return MockObject
      */
-    protected function getConfiguredParamsMock($query, $paramBag)
+    protected function getConfiguredParamsMock($query, $paramBag): \PHPUnit\Framework\MockObject\MockObject
     {
         $params = $this->createMock(\VuFind\Search\Solr\Params::class);
         $params->expects($this->once())->method('getQuery')->willReturn($query);

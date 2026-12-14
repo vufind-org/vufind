@@ -129,7 +129,7 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @return User
      */
-    protected function getMockUser()
+    protected function getMockUser(): \PHPUnit\Framework\MockObject\MockObject
     {
         $user = $this->createMock(UserEntityInterface::class);
         $user->method('getId')->willReturn(0);
@@ -155,7 +155,7 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @return LoginTokenServiceInterface
      */
-    protected function getMockLoginTokenService()
+    protected function getMockLoginTokenService(): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->createMock(LoginTokenServiceInterface::class);
     }

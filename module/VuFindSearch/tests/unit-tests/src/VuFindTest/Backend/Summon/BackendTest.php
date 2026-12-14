@@ -256,7 +256,7 @@ class BackendTest extends TestCase
      *
      * @return array
      */
-    protected function getConnectorMock(array $mock = [])
+    protected function getConnectorMock(array $mock = []): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->getMockBuilder(\VuFindSearch\Backend\Summon\GuzzleConnector::class)
             ->onlyMethods($mock)

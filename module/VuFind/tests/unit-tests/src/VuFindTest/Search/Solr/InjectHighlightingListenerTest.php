@@ -52,9 +52,9 @@ class InjectHighlightingListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Backend.
      *
-     * @var BackendInterface
+     * @var \PHPUnit\Framework\MockObject\MockObject&\VuFindSearch\Backend\Solr\Backend
      */
-    protected $backend;
+    protected \PHPUnit\Framework\MockObject\MockObject $backend;
 
     /**
      * Prepare listener.

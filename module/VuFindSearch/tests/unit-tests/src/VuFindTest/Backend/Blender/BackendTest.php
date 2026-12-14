@@ -981,7 +981,7 @@ class BackendTest extends TestCase
      *
      * @return object
      */
-    protected function getBackendForFacetsAndErrors($facets, $errors)
+    protected function getBackendForFacetsAndErrors($facets, $errors): \PHPUnit\Framework\MockObject\MockObject
     {
         $collection = $this->createMock(SolrRecordCollection::class);
         $collection->expects($this->once())
@@ -1059,7 +1059,7 @@ class BackendTest extends TestCase
      */
     protected function getSolrConnector(
         $fixture = null
-    ) {
+    ): \PHPUnit\Framework\MockObject\MockObject {
         $callback = function (
             $handler,
             ParamBag $params,
@@ -1152,7 +1152,7 @@ class BackendTest extends TestCase
      * @return object
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
-    protected function getEDSBackendMock($fixture = null)
+    protected function getEDSBackendMock($fixture = null): \PHPUnit\Framework\MockObject\MockObject
     {
         $callback = function (
             $baseUrl,

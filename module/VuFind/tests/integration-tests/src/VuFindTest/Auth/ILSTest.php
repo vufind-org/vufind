@@ -80,7 +80,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @return \VuFind\ILS\Driver\Sample
      */
-    protected function getMockDriver($type = 'Sample', $methods = ['patronLogin'])
+    protected function getMockDriver($type = 'Sample', $methods = ['patronLogin']): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->getMockBuilder('VuFind\ILS\Driver\\' . $type)
             ->disableOriginalConstructor()
@@ -366,7 +366,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @return \VuFind\Auth\ILSAuthenticator
      */
-    protected function getMockILSAuthenticator($patron = null)
+    protected function getMockILSAuthenticator($patron = null): \PHPUnit\Framework\MockObject\MockObject
     {
         $mock = $this->getMockBuilder(\VuFind\Auth\ILSAuthenticator::class)
             ->disableOriginalConstructor()

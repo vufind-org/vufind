@@ -65,7 +65,7 @@ class MetadataTest extends \PHPUnit\Framework\TestCase
      *
      * @return HeadMeta
      */
-    protected function getMetaHelper()
+    protected function getMetaHelper(): \PHPUnit\Framework\MockObject\MockObject
     {
         $mock = $this->createMock(HeadMeta::class);
         $mock->expects($this->once())->method('__call')
@@ -87,7 +87,7 @@ class MetadataTest extends \PHPUnit\Framework\TestCase
      *
      * @return PluginManager
      */
-    protected function getPluginManager()
+    protected function getPluginManager(): \PHPUnit\Framework\MockObject\MockObject
     {
         $mock = $this->getMockBuilder(PluginManager::class)
             ->disableOriginalConstructor()

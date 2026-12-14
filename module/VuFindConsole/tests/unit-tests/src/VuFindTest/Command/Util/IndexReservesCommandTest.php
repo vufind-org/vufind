@@ -55,7 +55,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return Connection
      */
-    protected function getMockIlsConnection()
+    protected function getMockIlsConnection(): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->createMock(Connection::class);
     }
@@ -123,7 +123,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return Writer
      */
-    protected function getMockSolrWriter()
+    protected function getMockSolrWriter(): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->createMock(Writer::class);
     }

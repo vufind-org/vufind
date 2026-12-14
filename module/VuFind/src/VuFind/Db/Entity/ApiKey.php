@@ -68,13 +68,13 @@ class ApiKey implements ApiKeyEntityInterface
     /**
      * Creation date.
      */
-    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => new \Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp()])]
     protected DateTime $created;
 
     /**
      * Last used date.
      */
-    #[ORM\Column(name: 'last_used', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'last_used', type: 'datetime', nullable: false, options: ['default' => new \Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp()])]
     protected DateTime $lastUsed;
 
     /**

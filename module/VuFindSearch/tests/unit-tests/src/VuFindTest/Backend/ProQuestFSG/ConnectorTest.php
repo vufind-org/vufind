@@ -123,7 +123,7 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
      *
      * @return MockObject&Client
      */
-    protected function getMockClient(string $responseBody, bool $toBeUsed = true)
+    protected function getMockClient(string $responseBody, bool $toBeUsed = true): \PHPUnit\Framework\MockObject\MockObject
     {
         $client = $this->createMock(\Laminas\Http\Client::class);
         $response = $this->createMock(\Laminas\Http\Response::class);

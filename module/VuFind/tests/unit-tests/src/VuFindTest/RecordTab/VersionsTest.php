@@ -111,7 +111,7 @@ class VersionsTest extends \PHPUnit\Framework\TestCase
      *
      * @return PluginManager
      */
-    protected function getMockPluginManager()
+    protected function getMockPluginManager(): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->createMock(\VuFind\Search\Options\PluginManager::class);
     }

@@ -52,7 +52,7 @@ class EdsTest extends \PHPUnit\Framework\TestCase
      *
      * @return Backend
      */
-    protected function getMockBackend()
+    protected function getMockBackend(): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->getMockBuilder(\VuFindSearch\Backend\EDS\Backend::class)
             ->onlyMethods(['autocomplete'])

@@ -50,7 +50,7 @@ class CartTest extends \PHPUnit\Framework\TestCase
      *
      * @var MockObject&\VuFind\Record\Loader
      */
-    protected $loader;
+    protected \PHPUnit\Framework\MockObject\MockObject $loader;
 
     /**
      * Standard setup method.
@@ -84,7 +84,7 @@ class CartTest extends \PHPUnit\Framework\TestCase
         $domain = null,
         $secure = false,
         $httpOnly = false
-    ) {
+    ): \PHPUnit\Framework\MockObject\MockObject {
         return $this->getMockBuilder(\VuFind\Cookie\CookieManager::class)
             ->onlyMethods(['set'])
             ->setConstructorArgs([$cookies, $path, $domain, $secure, $httpOnly])

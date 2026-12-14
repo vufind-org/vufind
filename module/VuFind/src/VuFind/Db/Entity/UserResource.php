@@ -68,7 +68,7 @@ class UserResource implements UserResourceEntityInterface
     /**
      * Date saved.
      */
-    #[ORM\Column(name: 'saved', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'saved', type: 'datetime', nullable: false, options: ['default' => new \Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp()])]
     protected DateTime $saved;
 
     /**

@@ -95,7 +95,7 @@ class ThemeMixinCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return ThemeGenerator
      */
-    protected function getMockGenerator()
+    protected function getMockGenerator(): \PHPUnit\Framework\MockObject\MockObject
     {
         return $this->createMock(MixinGenerator::class);
     }

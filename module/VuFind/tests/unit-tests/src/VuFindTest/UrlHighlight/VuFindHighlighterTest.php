@@ -50,7 +50,7 @@ class VuFindHighlighterTest extends \PHPUnit\Framework\TestCase
      *
      * @var ProxyUrl&MockObject
      */
-    protected $proxyUrl;
+    protected \PHPUnit\Framework\MockObject\MockObject $proxyUrl;
 
     /**
      * VuFind highlighter object.

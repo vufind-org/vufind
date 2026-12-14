@@ -648,7 +648,7 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
      *
      * @throws InvalidArgumentException Fixture file does not exist
      */
-    protected function createMockConnector($fixture = null)
+    protected function createMockConnector($fixture = null): \PHPUnit\Framework\MockObject\MockObject
     {
         $service = $this->getHttpService($fixture);
         $dateConverter = new \VuFind\Date\Converter();

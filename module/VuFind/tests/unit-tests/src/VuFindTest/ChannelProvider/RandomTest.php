@@ -127,7 +127,7 @@ class RandomTest extends \PHPUnit\Framework\TestCase
      *
      * @return MockObject
      */
-    protected function getConfiguredCoverRouterMock($recordDriver)
+    protected function getConfiguredCoverRouterMock($recordDriver): \PHPUnit\Framework\MockObject\MockObject
     {
         $coverRouter = $this->createMock(\VuFind\Cover\Router::class);
         $coverRouter->expects($this->once())->method('getUrl')
@@ -144,7 +144,7 @@ class RandomTest extends \PHPUnit\Framework\TestCase
      *
      * @return MockObject
      */
-    protected function getConfiguredRecordRouterMock($recordDriver)
+    protected function getConfiguredRecordRouterMock($recordDriver): \PHPUnit\Framework\MockObject\MockObject
     {
         $recordRouter = $this->createMock(\VuFind\Record\Router::class);
         $recordRouter->expects($this->once())->method('getTabRouteDetails')
@@ -185,7 +185,7 @@ class RandomTest extends \PHPUnit\Framework\TestCase
      *
      * @return MockObject
      */
-    protected function getConfiguredParamsMock($query, $paramBag)
+    protected function getConfiguredParamsMock($query, $paramBag): \PHPUnit\Framework\MockObject\MockObject
     {
         // Use Solr instead of Base to ensure we can mock getBackendParameters:
         $params = $this->createMock(\VuFind\Search\Solr\Params::class);
