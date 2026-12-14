@@ -41,6 +41,8 @@ use VuFind\Config\Feature\ExplodeSettingTrait;
 use VuFind\Search\BackendManager;
 use VuFind\ServiceManager\Factory\Autowire;
 
+use function in_array;
+
 /**
  * Copyright (C) The National Library of Finland 2026.
  *
