@@ -111,9 +111,9 @@ class HomeAction extends AbstractTemplateRenderingAction
             return $this->renderTemplate($request, $response, $templateParams, 'checkout/home');
         }
 
-        // The D modifier so that $ cannot be satisfied by a trailing newline.
         $barcode = trim($this->getPostParam('barcode', ''));
         $matches = function ($candidate) use ($barcodePattern) {
+            // The D modifier so that $ cannot be satisfied by a trailing newline.
             return preg_match('/' . $barcodePattern . '/D', $candidate) === 1;
         };
         // The prefix is already in the field, so someone typing the whole
