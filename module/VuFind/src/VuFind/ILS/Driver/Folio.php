@@ -2477,6 +2477,7 @@ class Folio extends AbstractAPI implements
                 $excludeLocationNames
             )
         );
+        // The leading space here is important, since this will be combined with a larger query:
         return ' not (' . $locationQuery . ')';
     }
 
