@@ -152,8 +152,6 @@ class ThemeCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock compiler object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ThemeCompiler
      */
     protected function getMockCompiler($methods = []): MockObject&ThemeCompiler
     {
