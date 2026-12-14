@@ -27,13 +27,16 @@
  * @link     https://vufind.org
  */
 
-namespace VuFindSearch\Backend\Summon;
+namespace VuFindTest\Backend\Summon;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use SerialsSolutions_Summon_Exception as SummonException;
 use SerialsSolutions_Summon_Query as SummonQuery;
+use VuFindSearch\Backend\Summon\Backend;
+use VuFindSearch\Backend\Summon\GuzzleConnector;
+use VuFindSearch\Backend\Summon\QueryBuilder;
 use VuFindSearch\ParamBag;
 use VuFindSearch\Query\Query;
 
