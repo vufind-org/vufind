@@ -45,8 +45,6 @@ class MetadataTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Data provider for testMetadata.
-     *
-     * @return \Generator
      */
     public static function metadataProvider(): \Generator
     {
@@ -76,8 +74,6 @@ class MetadataTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string $format           Metadata format to test
      * @param array  $expectedMetadata Expected metadata (name => content format)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('metadataProvider')]
     public function testMetadata(string $format, array $expectedMetadata): void
@@ -97,8 +93,6 @@ class MetadataTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public function tearDown(): void
     {
