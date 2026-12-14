@@ -29,10 +29,9 @@
 
 namespace VuFind\MetadataVocabulary;
 
-use Laminas\View\HelperPluginManager;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Helper\Root\RecordLinker;
 
-use function array_key_exists;
 use function in_array;
 use function is_array;
 use function is_string;
@@ -83,18 +82,18 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
      *
      * Make sure plugins are properly initialized.
      *
-     * @param array               $config            Config
-     * @param array               $openGraphConfig   OpenGraph-specific config
-     * @param HelperPluginManager $viewHelperManager View Helper Manager
-     * @param string              $absoluteBaseUrl   Absolute Base Url
+     * @param array        $config          Config
+     * @param array        $openGraphConfig OpenGraph-specific config
+     * @param RecordLinker $recordLinker    Record Linker Helper
+     * @param string       $absoluteBaseUrl Absolute Base Url
      */
     public function __construct(
         #[Autowire(config: 'config')]
         protected array $config,
         #[Autowire(config: 'OpenGraph')]
         array $openGraphConfig,
-        #[Autowire(container: HelperPluginManager::class)]
-        protected HelperPluginManager $viewHelperManager,
+        #[Autowire(container: RecordLinker::class)]
+        protected RecordLinker $recordLinker,
         #[Autowire(container: \VuFind\Application\CurrentContext::class, service: 'AbsoluteBaseUrl')]
         protected string $absoluteBaseUrl
     ) {
@@ -122,7 +121,7 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
             $mappedFormats = [];
             foreach ($formats as $format) {
                 $formatLower = strtolower($format);
-                if (array_key_exists($this->mappedFormats, $formatLower)) {
+                if (isset($this->mappedFormats[$formatLower])) {
                     $formatLower = $this->mappedFormats[$formatLower];
                 }
                 if (in_array($formatLower, $this->allowedFormats)) {
@@ -141,9 +140,8 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
         }
 
         // Return the current canonical URL via View helper.
-        $recordLinker = $this->viewHelperManager->get('recordLinker');
         $genericData['canonicalUrl'] =
-            $this->absoluteBaseUrl . $recordLinker->getUrl($driver, ['excludeSearchId' => true]);
+            $this->absoluteBaseUrl . $this->recordLinker->getUrl($driver, ['excludeSearchId' => true]);
 
         // Add site_name from config
         $genericData['site_name'] = $this->config['Site']['title'];
