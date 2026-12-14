@@ -46,8 +46,6 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 {
     /**
      * Test reading a session from the database.
-     *
-     * @return void
      */
     public function testRead(): void
     {
@@ -61,8 +59,6 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test reading a session from the database with a non-default lifetime config.
-     *
-     * @return void
      */
     public function testReadWithNonDefaultLifetime(): void
     {
@@ -76,8 +72,6 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test garbage collection.
-     *
-     * @return void
      */
     public function testGc(): void
     {
@@ -91,8 +85,6 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test writing a session.
-     *
-     * @return void
      */
     public function testWrite(): void
     {
@@ -106,8 +98,6 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test destroying a session.
-     *
-     * @return void
      */
     public function testDestroy(): void
     {
@@ -123,8 +113,6 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
      * Get the session handler to test.
      *
      * @param ?array $config Optional configuration
-     *
-     * @return Database
      */
     protected function getHandler(?array $config = null): Database
     {
@@ -135,8 +123,6 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Get a mock session service.
-     *
-     * @return MockObject&SessionServiceInterface
      */
     protected function getMockSessionService(): MockObject&SessionServiceInterface
     {

@@ -120,8 +120,6 @@ class EPF extends EDS
 
     /**
      * Get class name for RecordDataFormatter spec.
-     *
-     * @return ?string
      */
     public function getRecordDataFormatterSpecClass(): ?string
     {

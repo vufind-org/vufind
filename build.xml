@@ -938,6 +938,10 @@ return [
         <exec executable="php" passthru="true" checkreturn="true">
           <arg line="${srcdir}/public/index.php install/database --dbHost=${mysqlhost}:${mysqlport} --vufindHost=% --rootUser=${mysqlrootuser} --rootPass=${mysqlrootpass} ${vufinddb} ${vufinddbuser} ${vufinddbpass}" />
         </exec>
+        <!-- prime MySQL server RSA public key cache for the vufinddbuser -->
+        <exec executable="mysql" passthru="true" checkreturn="true">
+          <arg line="-h ${mysqlhost} -P ${mysqlport} -u ${vufinddbuser} -p${vufinddbpass} ${vufinddb} -e &quot;SELECT 1;&quot;" />
+        </exec>
       </else>
     </if>
   </target>

@@ -63,8 +63,6 @@ class UserList
      * Get lists with counts for the provided user.
      *
      * @param UserEntityInterface $user User owning lists
-     *
-     * @return array
      */
     public function getUserListsAndCountsByUser(UserEntityInterface $user): array
     {
@@ -96,8 +94,6 @@ class UserList
      *
      * @param ?UserEntityInterface    $user Logged-in user (null if none)
      * @param UserListEntityInterface $list List to check
-     *
-     * @return bool
      */
     public function userCanEditList(?UserEntityInterface $user, UserListEntityInterface $list): bool
     {
@@ -106,8 +102,6 @@ class UserList
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

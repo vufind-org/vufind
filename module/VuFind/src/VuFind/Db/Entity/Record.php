@@ -55,8 +55,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -65,40 +63,30 @@ class Record implements RecordEntityInterface
 
     /**
      * Record ID.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'record_id', type: 'string', length: 255, nullable: true)]
     protected ?string $recordId = null;
 
     /**
      * Record source.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'source', type: 'string', length: 50, nullable: true)]
     protected ?string $source = null;
 
     /**
      * Record version.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'version', type: 'string', length: 20, nullable: false)]
     protected string $version;
 
     /**
      * Record Data.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'data', type: 'text', length: 0, nullable: true)]
     protected ?string $data = null;
 
     /**
      * Updated date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'updated', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $updated;
@@ -114,8 +102,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -124,8 +110,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Get record id.
-     *
-     * @return ?string
      */
     public function getRecordId(): ?string
     {
@@ -136,8 +120,6 @@ class Record implements RecordEntityInterface
      * Set record id.
      *
      * @param ?string $recordId Record id
-     *
-     * @return static
      */
     public function setRecordId(?string $recordId): static
     {
@@ -147,8 +129,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Get record source.
-     *
-     * @return ?string
      */
     public function getSource(): ?string
     {
@@ -159,8 +139,6 @@ class Record implements RecordEntityInterface
      * Set record source.
      *
      * @param ?string $source Record source
-     *
-     * @return static
      */
     public function setSource(?string $source): static
     {
@@ -170,8 +148,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Get record version.
-     *
-     * @return string
      */
     public function getVersion(): string
     {
@@ -182,8 +158,6 @@ class Record implements RecordEntityInterface
      * Set record version.
      *
      * @param string $recordVersion Record version
-     *
-     * @return static
      */
     public function setVersion(string $recordVersion): static
     {
@@ -193,8 +167,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Get record data.
-     *
-     * @return ?string
      */
     public function getData(): ?string
     {
@@ -205,8 +177,6 @@ class Record implements RecordEntityInterface
      * Set record data.
      *
      * @param ?string $recordData Record data
-     *
-     * @return static
      */
     public function setData(?string $recordData): static
     {
@@ -216,8 +186,6 @@ class Record implements RecordEntityInterface
 
     /**
      * Get updated date.
-     *
-     * @return DateTime
      */
     public function getUpdated(): DateTime
     {
@@ -229,8 +197,6 @@ class Record implements RecordEntityInterface
      * Set updated date.
      *
      * @param DateTime $dateTime Updated date
-     *
-     * @return static
      */
     public function setUpdated(DateTime $dateTime): static
     {

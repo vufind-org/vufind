@@ -133,8 +133,6 @@ class SwitchQuery implements RecommendInterface
      * @param \VuFind\Search\Base\Params $params  Search parameter object
      * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
@@ -233,8 +231,9 @@ class SwitchQuery implements RecommendInterface
         }
 
         // Try to capitalize booleans, return new query if a change is found:
-        $newQuery = $lh->capitalizeBooleans($query);
-        return ($query == $newQuery) ? false : $newQuery;
+        $trimmedQuery = trim($query); // trim first for consistency
+        $newQuery = $lh->capitalizeBooleans($trimmedQuery);
+        return ($trimmedQuery == $newQuery) ? false : $newQuery;
     }
 
     /**

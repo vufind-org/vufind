@@ -140,8 +140,6 @@ class Database extends AbstractBase
      *
      * @param UserEntityInterface $user User to update
      * @param string              $pass Password to store
-     *
-     * @return void
      */
     protected function setUserPassword(UserEntityInterface $user, string $pass): void
     {
@@ -362,8 +360,6 @@ class Database extends AbstractBase
 
     /**
      * Does this authentication method support password changing.
-     *
-     * @return bool
      */
     public function supportsPasswordChange(): bool
     {
@@ -374,9 +370,8 @@ class Database extends AbstractBase
      * Does this authentication method support password recovery.
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return bool
      */
+    #[\Override]
     public function supportsPasswordRecovery(?string $target = null): bool
     {
         return true;
@@ -451,9 +446,8 @@ class Database extends AbstractBase
      * Password policy for a new password (e.g. minLength, maxLength).
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return array
      */
+    #[\Override]
     public function getPasswordPolicy(?string $target = null): array
     {
         $policy = parent::getPasswordPolicy();
@@ -493,8 +487,6 @@ class Database extends AbstractBase
      * @param UserServiceInterface $userService User service
      *
      * @throws AuthException
-     *
-     * @return void
      */
     protected function validateParams(array $params, UserServiceInterface $userService): void
     {

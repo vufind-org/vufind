@@ -45,8 +45,6 @@ class ExtendedIniReaderTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test quote-stripping functionality.
-     *
-     * @return void
      */
     public function testQuoteStripping(): void
     {
@@ -74,8 +72,6 @@ class ExtendedIniReaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test non-joiner functionality.
-     *
-     * @return void
      */
     public function testNonJoinerOptions(): void
     {

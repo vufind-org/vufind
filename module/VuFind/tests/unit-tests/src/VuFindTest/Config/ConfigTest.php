@@ -66,8 +66,6 @@ class ConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -76,8 +74,6 @@ class ConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that toArray returns original array.
-     *
-     * @return void
      */
     public function testToArray(): void
     {
@@ -86,8 +82,6 @@ class ConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that undefined values do not exist.
-     *
-     * @return void
      */
     public function testUnsetValue(): void
     {
@@ -96,8 +90,6 @@ class ConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that object notation works for access.
-     *
-     * @return void
      */
     public function testObjectNotation(): void
     {
@@ -106,8 +98,6 @@ class ConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that array notation works for access.
-     *
-     * @return void
      */
     public function testArrayNotation(): void
     {
@@ -116,8 +106,6 @@ class ConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that nested arrays can be retrieved.
-     *
-     * @return void
      */
     public function testNestedArray(): void
     {

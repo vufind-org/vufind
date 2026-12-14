@@ -64,8 +64,6 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -76,8 +74,6 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get an Importer configured for testing.
-     *
-     * @return Importer
      */
     protected function getImporter(): Importer
     {
@@ -92,8 +88,6 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
      * Run a test in test mode.
      *
      * @param array $options Options to override.
-     *
-     * @return void
      */
     protected function runTestModeTest($options = []): void
     {
@@ -111,8 +105,6 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test importer functionality (in test mode).
-     *
-     * @return void
      */
     public function testImportInTestMode(): void
     {
@@ -122,8 +114,6 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that importer injects dependencies into static callback classes
      * when appropriate.
-     *
-     * @return void
      */
     public function testCallbackDependencyInjection(): void
     {
@@ -149,8 +139,6 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test skipping the header row in the CSV.
-     *
-     * @return void
      */
     public function testSkipHeader(): void
     {
@@ -163,8 +151,6 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test importing a CSV with no header row.
-     *
-     * @return void
      */
     public function testNoHeader(): void
     {
@@ -178,8 +164,6 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test importing a CSV with extra callbacks using advanced features.
-     *
-     * @return void
      */
     public function testAdvancedCallbacks(): void
     {
@@ -194,8 +178,6 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
     /**
      * Test importer functionality with non-default ISO-8859-1 encoding (in test
      * mode).
-     *
-     * @return void
      */
     public function testImportIsoEncoding(): void
     {
@@ -209,8 +191,6 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test importer functionality with multiline CSV values (in test mode).
-     *
-     * @return void
      */
     public function testMultilineValues(): void
     {
@@ -224,8 +204,6 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test behavior when the actual encoding and configured encoding are mismatched.
-     *
-     * @return void
      */
     public function testEncodingMismatch(): void
     {
@@ -243,8 +221,6 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test importer functionality (in non-test mode).
-     *
-     * @return void
      */
     public function testImportInLiveMode(): void
     {
@@ -277,8 +253,6 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test importer functionality (with small batch size set).
-     *
-     * @return void
      */
     public function testImportInSmallBatches(): void
     {

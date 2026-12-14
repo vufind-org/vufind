@@ -67,7 +67,7 @@ class TranslatorFactory implements DelegatorFactoryInterface
      *     creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $name,
@@ -95,8 +95,6 @@ class TranslatorFactory implements DelegatorFactoryInterface
      *
      * @param Translator         $translator Translator object
      * @param ContainerInterface $container  Service manager
-     *
-     * @return void
      */
     protected function enableCaching(
         Translator $translator,

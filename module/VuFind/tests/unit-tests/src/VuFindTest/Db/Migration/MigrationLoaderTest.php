@@ -47,8 +47,6 @@ class MigrationLoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetMigrationDirForPlatform().
-     *
-     * @return \Iterator
      */
     public static function getMigrationDirForPlatformProvider(): \Iterator
     {
@@ -64,8 +62,6 @@ class MigrationLoaderTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $platform    Platform to test
      * @param string $expectedDir Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getMigrationDirForPlatformProvider')]
     public function testGetMigrationDirForPlatform(string $platform, string $expectedDir): void
@@ -76,8 +72,6 @@ class MigrationLoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetMigrationSubdirectoriesMatchingVersion().
-     *
-     * @return \Iterator
      */
     public static function getMigrationSubdirectoriesMatchingVersionProvider(): \Iterator
     {
@@ -92,8 +86,6 @@ class MigrationLoaderTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $version      Version to test
      * @param array  $expectedDirs Expected matching versions
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getMigrationSubdirectoriesMatchingVersionProvider')]
     public function testGetMigrationSubdirectoriesMatchingVersion(string $version, array $expectedDirs): void
@@ -108,8 +100,6 @@ class MigrationLoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getMigrationSubdirectoriesMatchingVersion().
-     *
-     * @return void
      */
     public function testGetMigrationsFromDir(): void
     {
@@ -124,8 +114,6 @@ class MigrationLoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test splitSqlIntoStatements().
-     *
-     * @return void
      */
     public function testSplitSqlIntoStatements(): void
     {

@@ -53,8 +53,6 @@ class FileTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Generic setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -65,8 +63,6 @@ class FileTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Generic teardown method.
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -75,8 +71,6 @@ class FileTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test the standard default session life cycle.
-     *
-     * @return void
      */
     public function testWriteReadAndDestroy(): void
     {
@@ -90,8 +84,6 @@ class FileTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test disabling writes.
-     *
-     * @return void
      */
     public function testDisabledWrites(): void
     {
@@ -113,8 +105,6 @@ class FileTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test the session garbage collector.
-     *
-     * @return void
      */
     public function testGarbageCollector(): void
     {
@@ -131,8 +121,6 @@ class FileTest extends \VuFindTest\Unit\SessionHandlerTestCase
      * Get the session handler to test.
      *
      * @param ?array $config Optional configuration
-     *
-     * @return File
      */
     protected function getHandler(?array $config = null): File
     {

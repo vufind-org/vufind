@@ -197,8 +197,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * Set cache lifetime settings.
      *
      * @param array $settings Lifetime settings
-     *
-     * @return void
      */
     public function setCacheLifeTime(array $settings): void
     {
@@ -341,8 +339,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param string $function The name of the function to check.
      * @param array  $params   (optional) An array of function-specific parameters
-     *
-     * @return array
      */
     public function checkFunction(string $function, array $params = []): array
     {
@@ -382,8 +378,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The Hold configuration values
      * @param array $params         An array of function-specific params
-     *
-     * @return array
      */
     protected function checkMethodHolds(array $functionConfig, array $params): array
     {
@@ -439,8 +433,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The Cancel Hold configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodcancelHolds(array $functionConfig, array $params): array
@@ -472,8 +464,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The Renewal configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodRenewals(array $functionConfig, array $params): array
@@ -506,8 +496,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The storage retrieval request configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     protected function checkMethodStorageRetrievalRequests(array $functionConfig, array $params): array
     {
@@ -540,8 +528,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The Cancel function configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodcancelStorageRetrievalRequests(
@@ -587,8 +573,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The ILL request configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     protected function checkMethodILLRequests(array $functionConfig, array $params): array
     {
@@ -624,8 +608,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The Cancel function configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodcancelILLRequests(array $functionConfig, array $params): array
@@ -669,8 +651,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The password change configuration values
      * @param array $params         Patron data
-     *
-     * @return array
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodchangePassword(array $functionConfig, array $params): array
@@ -686,8 +666,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     protected function checkMethodgetPasswordRecoveryData(array $functionConfig, array $params): array
     {
@@ -702,8 +680,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     protected function checkMethodresetPassword(array $functionConfig, array $params): array
     {
@@ -722,8 +698,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration
      * @param array $params         Patron data
-     *
-     * @return array
      */
     protected function checkMethodgetMyTransactions(array $functionConfig, array $params): array
     {
@@ -742,8 +716,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration
      * @param array $params         Patron data
-     *
-     * @return array
      */
     protected function checkMethodgetMyTransactionHistory(array $functionConfig, array $params): array
     {
@@ -762,8 +734,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration
      * @param array $params         Patron data
-     *
-     * @return array
      */
     protected function checkMethodpurgeTransactionHistory(array $functionConfig, array $params): array
     {
@@ -782,8 +752,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration
      * @param array $params         Patron data
-     *
-     * @return array
      */
     protected function checkMethodgetMyHolds(array $functionConfig, array $params): array
     {
@@ -802,8 +770,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The patronLogin configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodpatronLogin(array $functionConfig, array $params): array
@@ -816,8 +782,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodregisterPayment(array $functionConfig, array $params): array
@@ -1415,8 +1379,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * Get data for an ILS method from shared or session cache.
      *
      * @param array $cacheSettings Cache settings
-     *
-     * @return ?array
      */
     protected function getCachedData(array $cacheSettings): ?array
     {
@@ -1438,8 +1400,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $cacheSettings Cache settings
      * @param array $data          Data to cache
-     *
-     * @return void
      */
     protected function putCachedData(array $cacheSettings, array $data): void
     {
@@ -1460,8 +1420,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * Clear session cache if the given method requires it.
      *
      * @param string $methodName Method name
-     *
-     * @return void
      */
     protected function clearSessionCacheIfRequired($methodName): void
     {
@@ -1475,8 +1433,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param string $methodName The name of the called method.
      * @param array  $params     Array of passed parameters.
-     *
-     * @return ?array
      */
     protected function getCacheSettings($methodName, $params): ?array
     {

@@ -59,15 +59,11 @@ abstract class AbstractUpgradeAction extends AbstractInstallOrUpgradeAction
 {
     /**
      * Cookie container.
-     *
-     * @var CookieContainer
      */
     protected CookieContainer $cookie;
 
     /**
      * Session container.
-     *
-     * @var SessionContainer
      */
     protected SessionContainer $session;
 
@@ -123,8 +119,6 @@ abstract class AbstractUpgradeAction extends AbstractInstallOrUpgradeAction
 
     /**
      * Clear Doctrine's metadata cache to ensure the schema information is up to date.
-     *
-     * @return void
      */
     protected function clearDoctrineMetadataCache(): void
     {

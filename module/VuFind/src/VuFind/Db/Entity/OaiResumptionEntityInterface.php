@@ -44,8 +44,6 @@ interface OaiResumptionEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
@@ -53,15 +51,11 @@ interface OaiResumptionEntityInterface extends EntityInterface
      * Resumption parameters setter.
      *
      * @param ?string $params Resumption parameters.
-     *
-     * @return static
      */
     public function setResumptionParameters(?string $params): static;
 
     /**
      * Get resumption parameters.
-     *
-     * @return ?string
      */
     public function getResumptionParameters(): ?string;
 
@@ -69,15 +63,11 @@ interface OaiResumptionEntityInterface extends EntityInterface
      * Set token used for identifying.
      *
      * @param string $token Generated token.
-     *
-     * @return static
      */
     public function setToken(string $token): static;
 
     /**
      * Get token used for identifying.
-     *
-     * @return ?string
      */
     public function getToken(): ?string;
 
@@ -85,15 +75,11 @@ interface OaiResumptionEntityInterface extends EntityInterface
      * Expiry date setter.
      *
      * @param DateTime $dateTime Expiration date
-     *
-     * @return static
      */
     public function setExpiry(DateTime $dateTime): static;
 
     /**
      * Get expiry date.
-     *
-     * @return DateTime
      */
     public function getExpiry(): DateTime;
 }

@@ -48,14 +48,22 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
      * Get an authentication object.
      *
      * @param ?array $config Configuration to use (null for default)
-     *
-     * @return MultiAuth
      */
     public function getAuthObject(?array $config = null): MultiAuth
     {
         $container = new \VuFindTest\Container\MockContainer($this);
         $container->set(\VuFind\Log\Logger::class, $this->createMock(\Psr\Log\LoggerInterface::class));
-        $manager = new \VuFind\Auth\PluginManager($container);
+        $manager = new \VuFind\Auth\PluginManager(
+            $container,
+            [
+                'abstract_factories' => [
+                    \VuFind\Auth\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+            ]
+        );
         $obj = $manager->get('MultiAuth');
         $obj->setPluginManager($manager);
         $obj->setConfig($config ?? $this->getAuthConfig());
@@ -64,8 +72,6 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a working configuration for the auth object.
-     *
-     * @return array
      */
     public function getAuthConfig(): array
     {
@@ -77,8 +83,6 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Verify that missing host causes failure.
-     *
-     * @return void
      */
     public function testWithMissingMethodOrder(): void
     {
@@ -97,8 +101,6 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
      * individual parameters so we can test different scenarios).
      *
      * @param array $overrides Associative array of parameters to override.
-     *
-     * @return \Laminas\Http\Request
      */
     protected function getLoginRequest(array $overrides = []): \Laminas\Http\Request
     {
@@ -112,8 +114,6 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with handler configured to load a service which does not exist.
-     *
-     * @return void
      */
     public function testLoginWithBadService(): void
     {
@@ -134,8 +134,6 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
      * Test login with handler configured to load a class which does not conform
      * to the appropriate authentication interface. (We'll use the factory class
      * as an arbitrary inappropriate class).
-     *
-     * @return void
      */
     public function testLoginWithBadClass(): void
     {
@@ -154,8 +152,6 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank username.
-     *
-     * @return void
      */
     public function testLoginWithBlankUsername(): void
     {
@@ -168,8 +164,6 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank password.
-     *
-     * @return void
      */
     public function testLoginWithBlankPassword(): void
     {

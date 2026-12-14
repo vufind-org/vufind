@@ -52,8 +52,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Id]
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
@@ -62,8 +60,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * User.
-     *
-     * @var UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -71,40 +67,30 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     protected DateTime $created;
 
     /**
      * Last used date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'last_used', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     protected DateTime $lastUsed;
 
     /**
      * Data.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'token', type: 'string', length: 255, nullable: false)]
     protected string $token;
 
     /**
      * Flag indicating status of the token.
-     *
-     * @var bool
      */
     #[ORM\Column(name: 'revoked', type: 'boolean', nullable: false, options: ['default' => false])]
     protected bool $revoked = false;
 
     /**
      * Token title.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'title', type: 'string', length: 255, nullable: false)]
     protected string $title = '';
@@ -122,8 +108,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set API key identifier.
      *
      * @param string $id API Key Identifier
-     *
-     * @return static
      */
     public function setId(string $id): static
     {
@@ -133,8 +117,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?string
      */
     public function getId(): ?string
     {
@@ -143,8 +125,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Get title.
-     *
-     * @return string
      */
     public function getTitle(): string
     {
@@ -155,8 +135,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set title.
      *
      * @param string $title Title
-     *
-     * @return static
      */
     public function setTitle(string $title): static
     {
@@ -168,8 +146,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set user.
      *
      * @param UserEntityInterface $user User owning token
-     *
-     * @return static
      */
     public function setUser(UserEntityInterface $user): static
     {
@@ -179,8 +155,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Get user.
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface
     {
@@ -189,8 +163,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -202,8 +174,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {
@@ -213,8 +183,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Get last used date.
-     *
-     * @return DateTime
      */
     public function getLastUsed(): DateTime
     {
@@ -226,8 +194,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set last used date.
      *
      * @param DateTime $dateTime Last used date
-     *
-     * @return static
      */
     public function setLastUsed(DateTime $dateTime): static
     {
@@ -237,8 +203,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Get token.
-     *
-     * @return string
      */
     public function getToken(): string
     {
@@ -249,8 +213,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set token.
      *
      * @param string $token Token
-     *
-     * @return static
      */
     public function setToken(string $token): static
     {
@@ -260,8 +222,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Is the API key revoked?
-     *
-     * @return bool
      */
     public function isRevoked(): bool
     {
@@ -272,8 +232,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set revoked status.
      *
      * @param bool $revoked Revoked
-     *
-     * @return static
      */
     public function setRevoked(bool $revoked): static
     {

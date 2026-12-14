@@ -171,8 +171,6 @@ class Matomo
      * Returns Matomo code (if active) or empty string if not.
      *
      * @param array $params Parameters
-     *
-     * @return string
      */
     public function __invoke(array $params = []): string
     {
@@ -486,8 +484,6 @@ class Matomo
 
     /**
      * Get the URL for the current page.
-     *
-     * @return string
      */
     protected function getPageUrl(): string
     {
@@ -675,8 +671,6 @@ class Matomo
 
     /**
      * Get Matomo tracker URL.
-     *
-     * @return string
      */
     protected function getTrackerUrl(): string
     {
@@ -685,8 +679,6 @@ class Matomo
 
     /**
      * Get Matomo tracker JS URL.
-     *
-     * @return string
      */
     protected function getTrackerJsUrl(): string
     {
@@ -695,8 +687,6 @@ class Matomo
 
     /**
      * Get name of JS init function.
-     *
-     * @return string
      */
     protected function getInitFunctionName(): string
     {

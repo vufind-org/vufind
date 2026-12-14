@@ -193,6 +193,7 @@ class NoILS extends AbstractBase implements TranslatorAwareInterface
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $useHoldings = $this->config['settings']['useHoldings'] ?? 'none';
@@ -287,6 +288,7 @@ class NoILS extends AbstractBase implements TranslatorAwareInterface
      *
      * @return array
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         return [];

@@ -243,8 +243,6 @@ class GetItemStatuses extends AbstractBase implements
      * @param ServerRequestInterface $request           Request
      * @param string                 $callnumberSetting The callnumber mode setting
      * @param array                  $callnumbers       Callnumbers to render
-     *
-     * @return string
      */
     protected function renderCallnumbers(
         ServerRequestInterface $request,
@@ -479,8 +477,6 @@ class GetItemStatuses extends AbstractBase implements
      *
      * @param ServerRequestInterface      $request      Request
      * @param AvailabilityStatusInterface $availability Availability Status
-     *
-     * @return string
      */
     protected function getAvailabilityMessage(
         ServerRequestInterface $request,

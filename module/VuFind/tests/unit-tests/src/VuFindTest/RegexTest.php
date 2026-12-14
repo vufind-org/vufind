@@ -53,7 +53,6 @@ class RegexTest extends TestCase
     /**
      * Test for Regex class.
      *
-     * @return void
      * @throws Exception
      */
     public function testRegex(): void

@@ -34,7 +34,7 @@ namespace VuFind\Action\Search;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Application\CurrentContext;
-use VuFind\Config\ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\ContentBlock\BlockLoader;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\PluginManager as DbServicePluginManager;
@@ -76,7 +76,7 @@ class ReservesSearchAction extends AbstractSearchAndResultsAction
      * @param RecommendPluginManager     $recommendPluginManager     Recommendation plugin manager
      * @param SearchMemory               $searchMemory               Search memoy
      * @param BlockLoader                $blockLoader                Content block loader
-     * @param ConfigManager              $configManager              Configuration manager
+     * @param ConfigManagerInterface     $configManager              Configuration manager
      * @param RecordRouter               $recordRouter               Record router
      * @param string                     $sessionId                  Session ID
      * @param SearchServiceInterface     $searchService              Search service
@@ -97,7 +97,7 @@ class ReservesSearchAction extends AbstractSearchAndResultsAction
         RecommendPluginManager $recommendPluginManager,
         SearchMemory $searchMemory,
         BlockLoader $blockLoader,
-        ConfigManager $configManager,
+        ConfigManagerInterface $configManager,
         RecordRouter $recordRouter,
         #[Autowire(container: CurrentContext::class, service: 'SessionId')]
         string $sessionId,
@@ -141,8 +141,6 @@ class ReservesSearchAction extends AbstractSearchAndResultsAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
