@@ -30,6 +30,7 @@
 namespace VuFind\Db\Entity;
 
 use DateTime;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Feature\DateTimeTrait;
 
@@ -63,7 +64,7 @@ class ResourceTags implements ResourceTagsEntityInterface
     /**
      * Posted time.
      */
-    #[ORM\Column(name: 'posted', type: 'datetime', nullable: false, options: ['default' => new \Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp()])]
+    #[ORM\Column(name: 'posted', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
     protected DateTime $posted;
 
     /**

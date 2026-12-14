@@ -30,6 +30,7 @@
 namespace VuFind\Db\Entity;
 
 use DateTime;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Feature\DateTimeTrait;
 
@@ -97,7 +98,7 @@ class UserCard implements UserCardEntityInterface
     /**
      * Saved timestamp.
      */
-    #[ORM\Column(name: 'saved', type: 'datetime', nullable: false, options: ['default' => new \Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp()])]
+    #[ORM\Column(name: 'saved', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
     protected DateTime $saved;
 
     /**
