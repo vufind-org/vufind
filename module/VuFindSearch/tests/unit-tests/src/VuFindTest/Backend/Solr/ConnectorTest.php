@@ -33,6 +33,7 @@ namespace VuFindTest\Backend\Solr;
 use InvalidArgumentException;
 use Laminas\Http\Client\Adapter\Test as TestAdapter;
 use Laminas\Http\Client as HttpClient;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use VuFindSearch\Backend\Solr\Connector;
 use VuFindSearch\Backend\Solr\HandlerMap;
@@ -326,13 +327,11 @@ class ConnectorTest extends TestCase
      *
      * @param array      $mock   Functions to mock
      * @param HttpClient $client HTTP Client (optional)
-     *
-     * @return Connector
      */
-    protected function getConnectorMock(array $mock = [], $client = null): \PHPUnit\Framework\MockObject\MockObject
+    protected function getConnectorMock(array $mock = [], $client = null): MockObject&Connector
     {
         $map = new HandlerMap(['select' => ['fallback' => true]]);
-        return $this->getMockBuilder(\VuFindSearch\Backend\Solr\Connector::class)
+        return $this->getMockBuilder(Connector::class)
             ->onlyMethods($mock)
             ->setConstructorArgs(
                 [

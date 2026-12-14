@@ -30,6 +30,7 @@
 namespace VuFindTest\Backend\ProQuestFSG;
 
 use Laminas\Http\Client;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFindSearch\Backend\ProQuestFSG\Connector;
 use VuFindSearch\ParamBag;
 
@@ -120,12 +121,10 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $responseBody Response body returned by client.
      * @param bool   $toBeUsed     Whether the client will actually be used.
-     *
-     * @return MockObject&Client
      */
-    protected function getMockClient(string $responseBody, bool $toBeUsed = true): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockClient(string $responseBody, bool $toBeUsed = true): MockObject&Client
     {
-        $client = $this->createMock(\Laminas\Http\Client::class);
+        $client = $this->createMock(Client::class);
         $response = $this->createMock(\Laminas\Http\Response::class);
         if ($toBeUsed) {
             $response->expects($this->once())->method('isSuccess')

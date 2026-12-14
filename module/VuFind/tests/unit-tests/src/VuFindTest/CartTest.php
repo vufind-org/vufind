@@ -75,8 +75,6 @@ class CartTest extends \PHPUnit\Framework\TestCase
      * @param string $domain   Cookie domain
      * @param bool   $secure   Are cookies secure only? (default = false)
      * @param bool   $httpOnly Are cookies HTTP only? (default = false)
-     *
-     * @return CookieManager
      */
     protected function getMockCookieManager(
         $cookies = [],
@@ -84,8 +82,8 @@ class CartTest extends \PHPUnit\Framework\TestCase
         $domain = null,
         $secure = false,
         $httpOnly = false
-    ): \PHPUnit\Framework\MockObject\MockObject {
-        return $this->getMockBuilder(\VuFind\Cookie\CookieManager::class)
+    ): CookieManager&MockObject {
+        return $this->getMockBuilder(CookieManager::class)
             ->onlyMethods(['set'])
             ->setConstructorArgs([$cookies, $path, $domain, $secure, $httpOnly])
             ->getMock();

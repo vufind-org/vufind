@@ -29,6 +29,10 @@
 
 namespace VuFindTest\Auth;
 
+use PHPUnit\Framework\MockObject\MockObject;
+use VuFind\Auth\ILSAuthenticator;
+use VuFind\ILS\Driver\AbstractBase;
+
 /**
  * ILS authentication test class.
  *
@@ -77,10 +81,8 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $type    Driver type to mock (default = Sample)
      * @param array  $methods Methods to mock
-     *
-     * @return \VuFind\ILS\Driver\Sample
      */
-    protected function getMockDriver($type = 'Sample', $methods = ['patronLogin']): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockDriver($type = 'Sample', $methods = ['patronLogin']): AbstractBase&MockObject
     {
         return $this->getMockBuilder('VuFind\ILS\Driver\\' . $type)
             ->disableOriginalConstructor()
@@ -363,12 +365,10 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      * Get mock ILS authenticator.
      *
      * @param array $patron Logged in patron to simulate (null for none).
-     *
-     * @return \VuFind\Auth\ILSAuthenticator
      */
-    protected function getMockILSAuthenticator($patron = null): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockILSAuthenticator($patron = null): ILSAuthenticator&MockObject
     {
-        $mock = $this->getMockBuilder(\VuFind\Auth\ILSAuthenticator::class)
+        $mock = $this->getMockBuilder(ILSAuthenticator::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['storedCatalogLogin'])
             ->getMock();

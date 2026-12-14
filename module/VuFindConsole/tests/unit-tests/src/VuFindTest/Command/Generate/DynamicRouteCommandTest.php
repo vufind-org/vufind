@@ -29,7 +29,7 @@
 
 namespace VuFindTest\Command\Generate;
 
-use Psr\Container\ContainerInterface;
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFind\Route\RouteGenerator;
 use VuFindConsole\Command\Generate\DynamicRouteCommand;
@@ -117,10 +117,8 @@ class DynamicRouteCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock generator tools object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return GeneratorTools
      */
-    protected function getMockGeneratorTools($methods = []): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockGeneratorTools($methods = []): MockObject&GeneratorTools
     {
         return $this->getMockBuilder(GeneratorTools::class)
             ->disableOriginalConstructor()
@@ -132,10 +130,8 @@ class DynamicRouteCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock container object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ContainerInterface
      */
-    protected function getMockRouteGenerator($methods = []): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockRouteGenerator($methods = []): MockObject&RouteGenerator
     {
         return $this->getMockBuilder(RouteGenerator::class)
             ->disableOriginalConstructor()

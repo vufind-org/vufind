@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Recommend;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Recommend\CollectionSideFacets;
 
 /**
@@ -82,10 +83,8 @@ class CollectionSideFacetsTest extends \PHPUnit\Framework\TestCase
      * Get a mock params object.
      *
      * @param \VuFindSearch\Query\Query $query Query to include in container.
-     *
-     * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($query = null): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockParams($query = null): MockObject&\VuFind\Search\Solr\Params
     {
         if (null === $query) {
             $query = new \VuFindSearch\Query\Query('foo', 'bar');

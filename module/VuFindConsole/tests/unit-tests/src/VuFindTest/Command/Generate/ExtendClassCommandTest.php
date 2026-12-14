@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Generate;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFindConsole\Command\Generate\ExtendClassCommand;
@@ -157,10 +158,8 @@ class ExtendClassCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock generator tools object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return GeneratorTools
      */
-    protected function getMockGeneratorTools($methods = []): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockGeneratorTools($methods = []): MockObject&GeneratorTools
     {
         return $this->getMockBuilder(GeneratorTools::class)
             ->disableOriginalConstructor()
@@ -172,10 +171,8 @@ class ExtendClassCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock container object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ContainerInterface
      */
-    protected function getMockContainer($methods = []): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockContainer($methods = []): MockObject&ContainerInterface
     {
         return $this->getMockBuilder(ContainerInterface::class)
             ->disableOriginalConstructor()

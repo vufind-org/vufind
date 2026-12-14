@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Language;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFind\I18n\ExtendedIniNormalizer;
 use VuFind\I18n\Translator\Loader\ExtendedIniReader;
@@ -120,15 +121,13 @@ class AddUsingTemplateCommandTest extends \PHPUnit\Framework\TestCase
      * @param ?ExtendedIniReader     $reader      Reader for .ini files
      * @param string                 $languageDir Base language file directory
      * @param array                  $methods     Methods to mock
-     *
-     * @return AddUsingTemplateCommand
      */
     protected function getMockCommand(
         ?ExtendedIniNormalizer $normalizer = null,
         ?ExtendedIniReader $reader = null,
         $languageDir = null,
         array $methods = ['addLineToFile']
-    ): \PHPUnit\Framework\MockObject\MockObject {
+    ): MockObject&AddUsingTemplateCommand {
         return $this->getMockBuilder(AddUsingTemplateCommand::class)
             ->setConstructorArgs(
                 [
@@ -144,10 +143,8 @@ class AddUsingTemplateCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock normalizer object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ExtendedIniNormalizer
      */
-    protected function getMockNormalizer($methods = []): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockNormalizer($methods = []): MockObject&ExtendedIniNormalizer
     {
         $builder = $this->getMockBuilder(ExtendedIniNormalizer::class)
             ->disableOriginalConstructor();
@@ -161,10 +158,8 @@ class AddUsingTemplateCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock reader object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ExtendedIniReader
      */
-    protected function getMockReader($methods = []): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockReader($methods = []): MockObject&ExtendedIniReader
     {
         $builder = $this->getMockBuilder(ExtendedIniReader::class)
             ->disableOriginalConstructor();

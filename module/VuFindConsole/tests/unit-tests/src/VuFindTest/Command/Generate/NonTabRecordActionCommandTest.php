@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Generate;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFindConsole\Command\Generate\NonTabRecordActionCommand;
 use VuFindConsole\Generator\GeneratorTools;
@@ -144,10 +145,8 @@ class NonTabRecordActionCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock generator tools object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return GeneratorTools
      */
-    protected function getMockGeneratorTools($methods = []): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockGeneratorTools($methods = []): MockObject&GeneratorTools
     {
         return $this->getMockBuilder(GeneratorTools::class)
             ->disableOriginalConstructor()

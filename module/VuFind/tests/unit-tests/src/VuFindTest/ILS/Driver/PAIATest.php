@@ -33,6 +33,7 @@ namespace VuFindTest\ILS\Driver;
 use InvalidArgumentException;
 use Laminas\Http\Client\Adapter\Test as TestAdapter;
 use Laminas\Http\Response as HttpResponse;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\ILS\Driver\PAIA;
 
 /**
@@ -644,16 +645,14 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
      *
      * @param string $fixture Fixture file
      *
-     * @return Connector
-     *
      * @throws InvalidArgumentException Fixture file does not exist
      */
-    protected function createMockConnector($fixture = null): \PHPUnit\Framework\MockObject\MockObject
+    protected function createMockConnector($fixture = null): MockObject&PAIA
     {
         $service = $this->getHttpService($fixture);
         $dateConverter = new \VuFind\Date\Converter();
         $sessionManager = new \Laminas\Session\SessionManager();
-        $conn = $this->getMockBuilder(\VuFind\ILS\Driver\PAIA::class)
+        $conn = $this->getMockBuilder(PAIA::class)
             ->setConstructorArgs([$dateConverter, $sessionManager])
             ->onlyMethods(['getScope'])
             ->getMock();

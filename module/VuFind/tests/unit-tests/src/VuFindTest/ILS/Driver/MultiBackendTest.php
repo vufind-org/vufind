@@ -31,7 +31,9 @@
 
 namespace VuFindTest\ILS\Driver;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use RuntimeException;
+use VuFind\Auth\ILSAuthenticator;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\ILS\Driver\MultiBackend;
 
@@ -2495,12 +2497,10 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
      * @param string $userSource Source id, if the authenticator should emulate a
      * situation where a user has logged in. Set to null for the attempt to cause an
      * exception.
-     *
-     * @return \VuFind\Auth\ILSAuthenticator
      */
-    protected function getMockILSAuthenticator($userSource = ''): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockILSAuthenticator($userSource = ''): MockObject&ILSAuthenticator
     {
-        $mockAuth = $this->createMock(\VuFind\Auth\ILSAuthenticator::class);
+        $mockAuth = $this->createMock(ILSAuthenticator::class);
         if ($userSource) {
             $mockAuth->method('storedCatalogLogin')
                 ->willReturn(

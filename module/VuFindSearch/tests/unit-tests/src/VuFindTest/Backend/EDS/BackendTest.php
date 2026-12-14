@@ -30,6 +30,7 @@
 namespace VuFindTest\Backend\EDS;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFindSearch\Backend\EDS\Backend;
 use VuFindSearch\Query\Query;
 
@@ -275,10 +276,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      * Return connector mock.
      *
      * @param array $mock Functions to mock
-     *
-     * @return array
      */
-    protected function getConnectorMock(array $mock = []): \PHPUnit\Framework\MockObject\MockObject
+    protected function getConnectorMock(array $mock = []): MockObject&\VuFindSearch\Backend\EDS\Connector
     {
         $client = $this->createMock(\Laminas\Http\Client::class);
         return $this->getMockBuilder(\VuFindSearch\Backend\EDS\Connector::class)

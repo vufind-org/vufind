@@ -32,6 +32,7 @@ namespace VuFindTest\View\Helper\Root;
 
 use Laminas\View\Helper\EscapeHtml;
 use Laminas\View\View;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Escaper\Escaper;
 use VuFind\Role\PermissionDeniedManager;
 use VuFind\Role\PermissionManager;
@@ -201,10 +202,8 @@ class PermissionTest extends \PHPUnit\Framework\TestCase
      * Get mock permission manager.
      *
      * @param array $isAuthorized isAuthorized value to return
-     *
-     * @return PermissionManager
      */
-    protected function getMockPm($isAuthorized = false): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockPm($isAuthorized = false): MockObject&PermissionManager
     {
         $mockPm = $this->createMock(PermissionManager::class);
         $mockPm->method('isAuthorized')->willReturn($isAuthorized);
@@ -215,11 +214,9 @@ class PermissionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock context helper.
-     *
-     * @return \VuFind\View\Helper\Root\Context
      */
-    protected function getMockContext(): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockContext(): MockObject&Context
     {
-        return $this->createMock(\VuFind\View\Helper\Root\Context::class);
+        return $this->createMock(Context::class);
     }
 }

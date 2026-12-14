@@ -31,6 +31,7 @@ namespace VuFindTest\Backend\BrowZine;
 
 use Laminas\Http\Client\Adapter\Test as TestAdapter;
 use Laminas\Http\Client as HttpClient;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFindSearch\Backend\BrowZine\Backend;
 use VuFindSearch\Backend\BrowZine\Connector;
 use VuFindSearch\Backend\BrowZine\QueryBuilder;
@@ -167,10 +168,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      * Return connector mock.
      *
      * @param array $mock Functions to mock
-     *
-     * @return array
      */
-    protected function getConnectorMock(array $mock = []): \PHPUnit\Framework\MockObject\MockObject
+    protected function getConnectorMock(array $mock = []): MockObject&\VuFindSearch\Backend\BrowZine\Connector
     {
         $client = $this->createMock(\Laminas\Http\Client::class);
         return $this->getMockBuilder(\VuFindSearch\Backend\BrowZine\Connector::class)

@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Util;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Tester\CommandTester;
@@ -50,10 +51,8 @@ class DedupeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mocked-out command object.
-     *
-     * @return DedupeCommand
      */
-    protected function getMockCommand(): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockCommand(): MockObject&DedupeCommand
     {
         $mockMethods = [
             'getInput',

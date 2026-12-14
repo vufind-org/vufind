@@ -32,6 +32,7 @@ namespace VuFindTest\Backend\Blender;
 use Laminas\EventManager\EventInterface;
 use Laminas\EventManager\EventManager;
 use Laminas\EventManager\SharedEventManager;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use VuFind\RecordDriver\EDS as EDSRecord;
@@ -978,10 +979,8 @@ class BackendTest extends TestCase
      *
      * @param array $facets Facet data
      * @param array $errors Error data
-     *
-     * @return object
      */
-    protected function getBackendForFacetsAndErrors($facets, $errors): \PHPUnit\Framework\MockObject\MockObject
+    protected function getBackendForFacetsAndErrors($facets, $errors): MockObject&\VuFindSearch\Backend\EDS\Backend
     {
         $collection = $this->createMock(SolrRecordCollection::class);
         $collection->expects($this->once())
@@ -1054,12 +1053,10 @@ class BackendTest extends TestCase
      *
      * @param string $fixture Fixture to use for results, overrides default. Use
      * empty string for failure.
-     *
-     * @return object
      */
     protected function getSolrConnector(
         $fixture = null
-    ): \PHPUnit\Framework\MockObject\MockObject {
+    ): MockObject&\VuFindSearch\Backend\Solr\Connector {
         $callback = function (
             $handler,
             ParamBag $params,
@@ -1148,11 +1145,9 @@ class BackendTest extends TestCase
      *
      * @param string $fixture Fixture to use for results, overrides default. Use
      * empty string for failure.
-     *
-     * @return object
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
-    protected function getEDSBackendMock($fixture = null): \PHPUnit\Framework\MockObject\MockObject
+    protected function getEDSBackendMock($fixture = null): MockObject&\VuFindSearch\Backend\EDS\Backend
     {
         $callback = function (
             $baseUrl,

@@ -30,6 +30,7 @@
 namespace VuFindSearch\Backend\Summon;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use SerialsSolutions_Summon_Exception as SummonException;
 use SerialsSolutions_Summon_Query as SummonQuery;
@@ -253,12 +254,10 @@ class BackendTest extends TestCase
      * Return connector mock.
      *
      * @param array $mock Functions to mock
-     *
-     * @return array
      */
-    protected function getConnectorMock(array $mock = []): \PHPUnit\Framework\MockObject\MockObject
+    protected function getConnectorMock(array $mock = []): MockObject&GuzzleConnector
     {
-        return $this->getMockBuilder(\VuFindSearch\Backend\Summon\GuzzleConnector::class)
+        return $this->getMockBuilder(GuzzleConnector::class)
             ->onlyMethods($mock)
             ->setConstructorArgs(['id', 'key'])
             ->getMock();
