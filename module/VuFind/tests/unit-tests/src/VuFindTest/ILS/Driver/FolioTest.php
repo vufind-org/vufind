@@ -866,9 +866,9 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Data provider for testGetMyHoldsExcludeLocations.
      *
-     * @return \Iterator<(int | string), array<mixed>>
+     * @return \Generator<string, array<mixed>>
      */
-    public static function getMyHoldsExcludeLocationsProvider(): \Iterator
+    public static function getMyHoldsExcludeLocationsProvider(): \Generator
     {
         yield 'no locations' => [[], 'get-my-holds-single'];
         yield 'one location' => [['ILL_SERVICE_1_PSEUDO_LOCATION'], 'get-my-holds-exclude-one-location'];
