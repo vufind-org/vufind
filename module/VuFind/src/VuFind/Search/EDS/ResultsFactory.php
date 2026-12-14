@@ -48,8 +48,6 @@ class ResultsFactory extends \VuFind\Search\Results\ResultsFactory
 {
     /**
      * Config filename.
-     *
-     * @var string
      */
     protected string $configName = 'EDS';
 

@@ -32,6 +32,7 @@
 namespace VuFind\Search\Combined;
 
 use VuFind\Config\ConfigManagerInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Combined search model.
@@ -51,6 +52,7 @@ class Options extends \VuFind\Search\Base\Options
      * @param ConfigManagerInterface               $configManager  Config loader
      * @param \VuFind\Search\Options\PluginManager $optionsManager Options plugin manager
      */
+    #[Autowire]
     public function __construct(
         ConfigManagerInterface $configManager,
         protected \VuFind\Search\Options\PluginManager $optionsManager
@@ -62,8 +64,6 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
     public function getSearchAction(): string
     {
@@ -80,6 +80,7 @@ class Options extends \VuFind\Search\Base\Options
      *
      * @return array associative: location (top/side/etc.) => search settings
      */
+    #[\Override]
     public function getRecommendationSettings(?string $handler = null): array
     {
         $recommend = [];
@@ -95,8 +96,6 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Get tab configuration based on the full combined results configuration.
-     *
-     * @return array
      */
     public function getTabConfig(): array
     {
@@ -113,8 +112,6 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Does this search option support the cart/book bag?
-     *
-     * @return bool
      */
     public function supportsCart(): bool
     {

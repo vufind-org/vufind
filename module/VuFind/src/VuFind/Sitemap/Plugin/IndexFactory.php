@@ -82,8 +82,6 @@ class IndexFactory implements FactoryInterface
      * Process backend configuration into a convenient array.
      *
      * @param array $config Sitemap config
-     *
-     * @return array
      */
     protected function getBackendSettings(array $config): array
     {
@@ -104,8 +102,6 @@ class IndexFactory implements FactoryInterface
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $retrievalMode Retrieval mode ('terms' or 'search')
-     *
-     * @return Index\AbstractIdFetcher
      */
     protected function getIdFetcher(
         ContainerInterface $container,

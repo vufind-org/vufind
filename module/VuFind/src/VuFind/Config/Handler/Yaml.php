@@ -57,8 +57,6 @@ class Yaml extends AbstractBase
      *
      * @param ConfigLocationInterface $configLocation     Config location
      * @param bool                    $handleParentConfig If parent configuration should be handled
-     *
-     * @return array
      */
     public function parseConfig(ConfigLocationInterface $configLocation, bool $handleParentConfig = true): array
     {
@@ -114,8 +112,6 @@ class Yaml extends AbstractBase
      * Return a method that specifies how to merge parent configuration.
      *
      * @param array $mergedSections Array with sections that should be merged
-     *
-     * @return callable
      */
     protected function getMergeCallback(array $mergedSections): callable
     {

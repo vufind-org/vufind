@@ -50,9 +50,8 @@ class Env extends AbstractBase
      *
      * @param ConfigLocationInterface $configLocation     Config location
      * @param bool                    $handleParentConfig If parent configuration should be handled
-     *
-     * @return array
      */
+    #[\Override]
     public function parseConfig(ConfigLocationInterface $configLocation, bool $handleParentConfig = true): array
     {
         // This handler primarily exists to provide handleInclude functionality (see below), but if used to load a
@@ -66,8 +65,6 @@ class Env extends AbstractBase
      *
      * @param string $includeSetting Settings of the include statement
      * @param string $basePath       Base path used for relative includes
-     *
-     * @return mixed
      */
     public function handleInclude(string $includeSetting, string $basePath): mixed
     {
@@ -78,8 +75,6 @@ class Env extends AbstractBase
      * Get environment variable or throw exception if it does not exist.
      *
      * @param string $name Environemnt variable name
-     *
-     * @return string
      */
     protected function getEnvVar(string $name): string
     {

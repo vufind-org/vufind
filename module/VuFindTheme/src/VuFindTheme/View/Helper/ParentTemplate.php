@@ -33,6 +33,8 @@ use Exception;
 use Laminas\View\Resolver\TemplatePathStack;
 use VuFind\ServiceManager\Factory\Autowire;
 
+use function in_array;
+
 /**
  * Helper to get path to a parent template (for including).
  *
@@ -55,7 +57,7 @@ class ParentTemplate
     }
 
     /**
-     * Returns an template path according the configured theme.
+     * Returns a template path according the configured theme.
      *
      * @param string $template    template name like 'footer.phtml'
      * @param string $targetTheme specific parent to inherit from
@@ -65,6 +67,12 @@ class ParentTemplate
      */
     public function __invoke($template, $targetTheme = null)
     {
+        // We need to know where we are running, so we don't get stuck in a loop
+        // if invoked from a subtheme:
+        $context = array_column(
+            debug_backtrace(~DEBUG_BACKTRACE_PROVIDE_OBJECT | DEBUG_BACKTRACE_IGNORE_ARGS, 10),
+            'file'
+        );
         $paths = $this->templatePathStack->getPaths();
 
         // rewind to fix problems with multiple invokes
@@ -74,8 +82,14 @@ class ParentTemplate
 
         while (
             $paths->current() &&
-            (!file_exists($paths->current() . $template) ||
-            (!empty($targetTheme) && !strstr($paths->current(), $targetTheme)))
+            (
+                // Skip the file if it doesn't exist:
+                !file_exists($paths->current() . $template) ||
+                // Skip the file if it was used to call this helper (no infinite loops!):
+                in_array($paths->current() . $template, $context) ||
+                // Skip the file if i tis not part of the target theme:
+                (!empty($targetTheme) && !str_ends_with($paths->current(), "$targetTheme/templates/"))
+            )
         ) {
             $paths->next();
         }

@@ -351,6 +351,7 @@ class Horizon extends AbstractBase implements LoggerAwareInterface
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $sqlArray = $this->getHoldingSQL($id);
@@ -508,6 +509,7 @@ class Horizon extends AbstractBase implements LoggerAwareInterface
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         return [];

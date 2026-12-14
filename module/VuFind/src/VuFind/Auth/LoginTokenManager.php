@@ -183,7 +183,6 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
      * @param string              $sessionId Session identifier
      *
      * @throws AuthException
-     * @return void
      */
     public function createToken(UserEntityInterface $user, string $sessionId = ''): void
     {
@@ -192,8 +191,6 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
 
     /**
      * Event hook -- called after the theme has initialized.
-     *
-     * @return void
      */
     public function themeIsReady(): void
     {
@@ -207,8 +204,6 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
 
     /**
      * Event hook -- called after the request has been processed.
-     *
-     * @return void
      */
     public function requestIsFinished(): void
     {
@@ -267,8 +262,6 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
 
     /**
      * Get login token cookie lifetime (days).
-     *
-     * @return int
      */
     public function getCookieLifetime(): int
     {
@@ -277,8 +270,6 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
 
     /**
      * Get login token cookie name.
-     *
-     * @return string
      */
     public function getCookieName(): string
     {
@@ -309,7 +300,6 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
      * @param ?int                $currentTokenId ID of current token to keep intact
      *
      * @throws AuthException
-     * @return void
      */
     protected function createOrRotateToken(
         UserEntityInterface $user,
@@ -394,8 +384,6 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
      * @param string $token   Login token
      * @param string $series  Series the token belongs to
      * @param int    $expires Token expiration timestamp
-     *
-     * @return void
      */
     protected function setLoginTokenCookie(string $token, string $series, int $expires): void
     {
@@ -410,8 +398,6 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
 
     /**
      * Get login token cookie in array format.
-     *
-     * @return array
      */
     protected function getLoginTokenCookie(): array
     {
@@ -434,8 +420,6 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
 
     /**
      * Get Browscap.
-     *
-     * @return BrowscapInterface
      */
     protected function getBrowscap(): BrowscapInterface
     {

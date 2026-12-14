@@ -64,8 +64,6 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
 {
     /**
      * Cache storage.
-     *
-     * @var ?StorageInterface
      */
     protected ?StorageInterface $cacheStorage = null;
 
@@ -83,7 +81,7 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function __invoke(ContainerInterface $container, $requestedName, array|null $options = null)
     {
         $connection = $container->get(Connection::class);
@@ -125,8 +123,6 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
      * Cache adapter post capabilities check handler that adds fake TTL support.
      *
      * @param PostEvent $event Event
-     *
-     * @return void
      */
     public function cacheCapabilitiesHandler(PostEvent $event): void
     {
@@ -147,8 +143,6 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
      * Get cache adapter.
      *
      * @param ContainerInterface $container Service manager
-     *
-     * @return CacheItemPoolInterface
      */
     protected function getCache(ContainerInterface $container): CacheItemPoolInterface
     {

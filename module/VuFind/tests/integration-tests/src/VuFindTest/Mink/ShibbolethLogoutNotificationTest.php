@@ -51,8 +51,6 @@ final class ShibbolethLogoutNotificationTest extends \VuFindTest\Integration\Min
 
     /**
      * Test missing permission for Shibboleth logout notification.
-     *
-     * @return void
      */
     public function testMissingPermission(): void
     {
@@ -71,8 +69,6 @@ final class ShibbolethLogoutNotificationTest extends \VuFindTest\Integration\Min
 
     /**
      * Test Shibboleth logout notification.
-     *
-     * @return void
      */
     public function testLogoutNotification(): void
     {

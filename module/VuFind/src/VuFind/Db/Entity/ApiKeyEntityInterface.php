@@ -46,22 +46,16 @@ interface ApiKeyEntityInterface extends EntityInterface
      * Set API key identifier.
      *
      * @param string $id API Key Identifier
-     *
-     * @return static
      */
     public function setId(string $id): static;
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?string
      */
     public function getId(): ?string;
 
     /**
      * Get title.
-     *
-     * @return string
      */
     public function getTitle(): string;
 
@@ -78,22 +72,16 @@ interface ApiKeyEntityInterface extends EntityInterface
      * Set user.
      *
      * @param UserEntityInterface $user User owning token
-     *
-     * @return static
      */
     public function setUser(UserEntityInterface $user): static;
 
     /**
      * Get user.
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface;
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime;
 
@@ -101,15 +89,11 @@ interface ApiKeyEntityInterface extends EntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static;
 
     /**
      * Get token.
-     *
-     * @return string
      */
     public function getToken(): string;
 
@@ -117,15 +101,11 @@ interface ApiKeyEntityInterface extends EntityInterface
      * Set token.
      *
      * @param string $token Token
-     *
-     * @return static
      */
     public function setToken(string $token): static;
 
     /**
      * Is the API key revoked?
-     *
-     * @return bool
      */
     public function isRevoked(): bool;
 
@@ -133,15 +113,11 @@ interface ApiKeyEntityInterface extends EntityInterface
      * Set revoked status.
      *
      * @param bool $revoked Revoked
-     *
-     * @return static
      */
     public function setRevoked(bool $revoked): static;
 
     /**
      * Get last used date.
-     *
-     * @return DateTime
      */
     public function getLastUsed(): DateTime;
 
@@ -149,8 +125,6 @@ interface ApiKeyEntityInterface extends EntityInterface
      * Set last used date.
      *
      * @param DateTime $dateTime Last used date
-     *
-     * @return static
      */
     public function setLastUsed(DateTime $dateTime): static;
 }

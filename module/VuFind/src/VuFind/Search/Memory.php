@@ -205,8 +205,6 @@ class Memory
 
     /**
      * Get current search id.
-     *
-     * @return ?int
      */
     public function getCurrentSearchId(): ?int
     {
@@ -217,8 +215,6 @@ class Memory
 
     /**
      * Get current search.
-     *
-     * @return ?\VuFind\Search\Base\Results
      */
     public function getCurrentSearch(): ?\VuFind\Search\Base\Results
     {
@@ -230,8 +226,6 @@ class Memory
 
     /**
      * Get latest search id from current request or session.
-     *
-     * @return ?int
      */
     public function getLastSearchId(): ?int
     {
@@ -241,8 +235,6 @@ class Memory
 
     /**
      * Get latest search from current request or session.
-     *
-     * @return ?\VuFind\Search\Base\Results
      */
     public function getLastSearch(): ?\VuFind\Search\Base\Results
     {
@@ -257,8 +249,6 @@ class Memory
      *
      * @param int                  $id   Search ID
      * @param ?UserEntityInterface $user Currently logged-in user to also check saved searches
-     *
-     * @return ?\VuFind\Search\Base\Results
      */
     public function getSearchById(int $id, ?UserEntityInterface $user = null): ?\VuFind\Search\Base\Results
     {

@@ -54,8 +54,6 @@ trait HttpRequestTrait
 
     /**
      * Get extra HTTP headers to support testing.
-     *
-     * @return array
      */
     protected function getExtraVuFindHttpRequestHeaders(): array
     {
@@ -73,8 +71,6 @@ trait HttpRequestTrait
 
     /**
      * Get HTTP service.
-     *
-     * @return GuzzleService
      */
     protected function getHttpService(): GuzzleService
     {
@@ -91,8 +87,6 @@ trait HttpRequestTrait
      * @param array  $params  Request parameters
      * @param float  $timeout Request timeout in seconds
      * @param array  $headers Request headers
-     *
-     * @return ResponseInterface
      */
     protected function httpGet(
         $url,
@@ -116,8 +110,6 @@ trait HttpRequestTrait
      * @param string $type    Request body content type
      * @param float  $timeout Request timeout in seconds
      * @param array  $headers Request http-headers
-     *
-     * @return ResponseInterface
      */
     protected function httpPost(
         $url,

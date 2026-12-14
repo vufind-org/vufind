@@ -54,7 +54,6 @@ interface ConditionHandlerInterface
      *
      * @param array $condition Condition
      *
-     * @return bool
      * @throws ConditionException
      */
     public function checkCondition(array $condition): bool;

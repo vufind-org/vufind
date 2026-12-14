@@ -66,22 +66,16 @@ class AbstractPluginFactory implements AbstractFactoryInterface
 
     /**
      * Default factory to use when autodetection fails (null for none).
-     *
-     * @var ?string
      */
     protected ?string $defaultFactory = null;
 
     /**
      * Factory detector.
-     *
-     * @var FactoryDetector
      */
     protected ?FactoryDetector $factoryDetector = null;
 
     /**
      * Get factory detector.
-     *
-     * @return FactoryDetector
      */
     protected function getFactoryDetector(): FactoryDetector
     {
@@ -114,8 +108,6 @@ class AbstractPluginFactory implements AbstractFactoryInterface
      * Given a class name, find the best matching factory. Return null if none can be found.
      *
      * @param string $class Class name
-     *
-     * @return ?string
      */
     protected function getFactoryForClass(string $class): ?string
     {
@@ -134,7 +126,7 @@ class AbstractPluginFactory implements AbstractFactoryInterface
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function canCreate(ContainerInterface $container, $requestedName)
     {
         $className = $this->getClassName($requestedName);

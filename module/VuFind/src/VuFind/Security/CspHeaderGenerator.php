@@ -32,6 +32,7 @@ namespace VuFind\Security;
 use Laminas\Http\Header\ContentSecurityPolicy;
 use Laminas\Http\Header\ContentSecurityPolicyReportOnly;
 use Laminas\Http\Header\GenericHeader;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function in_array;
 
@@ -71,8 +72,11 @@ class CspHeaderGenerator implements
      * @param array                           $config         Configuration
      * @param \VuFind\Security\NonceGenerator $nonceGenerator Nonce generator
      */
-    public function __construct(protected array $config, $nonceGenerator)
-    {
+    public function __construct(
+        #[Autowire(config: 'contentsecuritypolicy')]
+        protected array $config,
+        NonceGenerator $nonceGenerator
+    ) {
         $this->nonce = $nonceGenerator->getNonce();
     }
 

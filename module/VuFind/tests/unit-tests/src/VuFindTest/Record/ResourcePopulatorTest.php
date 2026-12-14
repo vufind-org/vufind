@@ -48,8 +48,6 @@ class ResourcePopulatorTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for testCreateAndPersistResourceForRecordId.
-     *
-     * @return \Iterator
      */
     public static function createAndPersistResourceForRecordIdProvider(): \Iterator
     {
@@ -75,8 +73,6 @@ class ResourcePopulatorTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $pubDates     Publication dates
      * @param int   $expectedYear Expected parsed year
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('createAndPersistResourceForRecordIdProvider')]
     public function testCreateAndPersistResourceForRecordId(array $pubDates, int $expectedYear): void

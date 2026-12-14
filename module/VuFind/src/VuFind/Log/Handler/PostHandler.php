@@ -97,8 +97,6 @@ class PostHandler extends AbstractProcessingHandler
      * Writes the record down to the log.
      *
      * @param LogRecord $record LogRecord
-     *
-     * @return void
      */
     protected function write(LogRecord $record): void
     {

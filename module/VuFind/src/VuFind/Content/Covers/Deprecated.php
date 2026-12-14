@@ -49,6 +49,7 @@ class Deprecated extends \VuFind\Content\AbstractCover
      *
      * @return bool
      */
+    #[\Override]
     public function supports($ids)
     {
         error_log('Deprecated cover provider called; check configuration.');
@@ -65,6 +66,7 @@ class Deprecated extends \VuFind\Content\AbstractCover
      *
      * @return string|bool
      */
+    #[\Override]
     public function getUrl($key, $size, $ids)
     {
         return false;

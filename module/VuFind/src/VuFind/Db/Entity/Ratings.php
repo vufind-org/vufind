@@ -52,8 +52,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -62,8 +60,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * User ID.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -71,8 +67,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Resource ID.
-     *
-     * @var ResourceEntityInterface
      */
     #[ORM\JoinColumn(
         name: 'resource_id',
@@ -86,16 +80,12 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Rating.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'rating', type: 'integer', nullable: false)]
     protected int $rating;
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $created;
@@ -111,8 +101,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -121,8 +109,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface
     {
@@ -133,8 +119,6 @@ class Ratings implements RatingsEntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static
     {
@@ -144,8 +128,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Get resource.
-     *
-     * @return ResourceEntityInterface
      */
     public function getResource(): ResourceEntityInterface
     {
@@ -156,8 +138,6 @@ class Ratings implements RatingsEntityInterface
      * Set resource.
      *
      * @param ResourceEntityInterface $resource Resource
-     *
-     * @return static
      */
     public function setResource(ResourceEntityInterface $resource): static
     {
@@ -167,8 +147,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Get rating.
-     *
-     * @return int
      */
     public function getRating(): int
     {
@@ -179,8 +157,6 @@ class Ratings implements RatingsEntityInterface
      * Set rating.
      *
      * @param int $rating Rating
-     *
-     * @return static
      */
     public function setRating(int $rating): static
     {
@@ -190,8 +166,6 @@ class Ratings implements RatingsEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -203,8 +177,6 @@ class Ratings implements RatingsEntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {

@@ -60,29 +60,21 @@ class Results extends BaseResults implements AuthorizationServiceAwareInterface
 
     /**
      * Object if user is logged in, null otherwise.
-     *
-     * @var ?UserEntityInterface
      */
     protected ?UserEntityInterface $user = null;
 
     /**
      * Active user list (false if we haven't tried to load yet; null if inapplicable).
-     *
-     * @var UserListEntityInterface|null|false
      */
     protected UserListEntityInterface|null|false $list = false;
 
     /**
      * Facet list.
-     *
-     * @var array
      */
     protected array $facets;
 
     /**
      * All ids.
-     *
-     * @var array
      */
     protected array $allIds;
 
@@ -167,8 +159,6 @@ class Results extends BaseResults implements AuthorizationServiceAwareInterface
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
     protected function performSearch(): void
     {
@@ -228,8 +218,6 @@ class Results extends BaseResults implements AuthorizationServiceAwareInterface
 
     /**
      * Get an array of tags being applied as filters.
-     *
-     * @return array
      */
     protected function getTagFilters(): array
     {
@@ -240,8 +228,6 @@ class Results extends BaseResults implements AuthorizationServiceAwareInterface
     /**
      * Get the list object associated with the current search (null if no list
      * selected).
-     *
-     * @return ?UserListEntityInterface
      */
     public function getListObject(): ?UserListEntityInterface
     {
@@ -258,8 +244,6 @@ class Results extends BaseResults implements AuthorizationServiceAwareInterface
 
     /**
      * Get all ids.
-     *
-     * @return array
      */
     public function getAllIds(): array
     {

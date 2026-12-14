@@ -45,8 +45,6 @@ class Channels extends AbstractBase
 {
     /**
      * Config sections in channels.ini to use for loading channel settings.
-     *
-     * @var array
      */
     protected array $configSections = ['recordTab', 'record'];
 

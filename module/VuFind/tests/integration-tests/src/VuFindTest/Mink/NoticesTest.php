@@ -53,8 +53,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -63,8 +61,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that no messages are displayed by default.
-     *
-     * @return void
      */
     public function testDisabledByDefault(): void
     {
@@ -76,8 +72,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test configured notices.
-     *
-     * @return void
      */
     public function testConfiguredNotices(): void
     {
@@ -114,8 +108,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test configured notices with translations.
-     *
-     * @return void
      */
     public function testConfiguredNoticesWithTranslations(): void
     {
@@ -176,8 +168,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test content types for notices.
-     *
-     * @return void
      */
     public function testContentTypesForConfiguredNotices(): void
     {
@@ -225,8 +215,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test configured notices with configured class in style.
-     *
-     * @return void
      */
     public function testConfiguredNoticesWithConfiguredClass(): void
     {
@@ -262,8 +250,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test configured notices with conditions.
-     *
-     * @return void
      */
     public function testConfiguredNoticesWithConditions(): void
     {
@@ -335,8 +321,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test adding notices in admin module.
-     *
-     * @return void
      */
     public function testAddingNoticesInAdminModule(): void
     {
@@ -423,8 +407,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test editing notices in admin module.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddingNoticesInAdminModule')]
     public function testEditingNoticesInAdminModule(): void
@@ -510,8 +492,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test deleting notices in admin module.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testEditingNoticesInAdminModule')]
     public function testDeletingNoticesInAdminModule(): void
@@ -566,11 +546,127 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test notices with date or time restriction in admin module.
-     *
-     * @return void
+     * Test disabling and enabling notices in admin module.
      */
     #[\PHPUnit\Framework\Attributes\Depends('testDeletingNoticesInAdminModule')]
+    public function testDisablingAndEnablingNoticesInAdminModule(): void
+    {
+        $this->changeConfigs($this->getAdminPermissionConfig() + ['config' => ['Site' => ['admin_enabled' => 1]]]);
+        $session = $this->getMinkSession();
+        $session->visit($this->getVuFindUrl() . '/Admin/Notices');
+        $page = $session->getPage();
+        $this->waitForPageLoad($page);
+
+        // add disabled notice
+        $this->clickCss($page, 'a[href*="Notices/Add"]');
+        $this->waitForPageLoad($page);
+
+        $this->clickCss($page, '#enabled-checkbox');
+
+        $this->findCssAndSetValue(
+            $page,
+            'textarea[name="translations[en]"]',
+            'Test'
+        );
+
+        $this->clickCss($page, 'button[name="submit"]');
+        $this->waitForPageLoad($page);
+
+        // check notice is disabled
+        $this->unFindCss($page, '#content > .notices .alert-success');
+        $this->checkToggleButtonDisabled($page);
+
+        // enable in list
+        $this->clickCss($page, '.notice-list .notice-enabled-toggle');
+
+        // wait for processing
+        $this->waitStatement('!VuFind.notices.hasOpenRequest()');
+        $this->checkToggleButtonEnabled($page);
+
+        // reload page and check that the notice is enabled
+        $session->reload();
+        $this->assertSame(
+            'Test',
+            $this->findCssAndGetText($page, '#content > .notices .alert-success')
+        );
+        $this->checkToggleButtonEnabled($page);
+
+        // disable in list
+        $this->clickCss($page, '.notice-list .notice-enabled-toggle');
+
+        // wait for processing
+        $this->waitStatement('!VuFind.notices.hasOpenRequest()');
+        $this->checkToggleButtonDisabled($page);
+
+        // reload page and check that the notice is disabled
+        $session->reload();
+        $this->unFindCss($page, '#content > .notices .alert-success');
+        $this->checkToggleButtonDisabled($page);
+
+        // enable in edit form
+        $this->clickCss($page, '.notice-list a[title="Edit"]');
+        $this->waitForPageLoad($page);
+
+        $this->assertFalse(
+            $this->findCss($page, '#enabled-checkbox')->isChecked(),
+            'Enabled checkbox should not be checked'
+        );
+        $this->clickCss($page, '#enabled-checkbox');
+
+        $this->clickCss($page, 'button[name="submit"]');
+        $this->waitForPageLoad($page);
+
+        // check notice is enabled
+        $this->assertSame(
+            'Test',
+            $this->findCssAndGetText($page, '#content > .notices .alert-success')
+        );
+        $this->checkToggleButtonEnabled($page);
+
+        // Delete notice
+        $this->clickCss($page, '.notice-list a[title="Delete"]');
+        $this->waitForPageLoad($page);
+        $this->clickCss($page, 'button[name="confirm"]');
+        $this->waitForPageLoad($page);
+        $this->unFindCss($page, '.notice-row');
+    }
+
+    /**
+     * Check that the toggle button is in disabled state.
+     *
+     * @param Element $page Page element
+     */
+    protected function checkToggleButtonDisabled(Element $page): void
+    {
+        $this->findCss($page, '.notice-list .disabled-icon');
+        $this->unFindCss($page, '.notice-list .disabled-icon.hidden');
+        $this->findCss($page, '.notice-list .enabled-icon.hidden');
+        $this->assertSame(
+            'Enable',
+            $this->findCss($page, '.notice-list .notice-enabled-toggle')->getAttribute('title'),
+        );
+    }
+
+    /**
+     * Check that the toggle button is in enabled state.
+     *
+     * @param Element $page Page element
+     */
+    protected function checkToggleButtonEnabled(Element $page): void
+    {
+        $this->findCss($page, '.notice-list .enabled-icon');
+        $this->unFindCss($page, '.notice-list .enabled-icon.hidden');
+        $this->findCss($page, '.notice-list .disabled-icon.hidden');
+        $this->assertSame(
+            'Disable',
+            $this->findCss($page, '.notice-list .notice-enabled-toggle')->getAttribute('title'),
+        );
+    }
+
+    /**
+     * Test notices with date or time restriction in admin module.
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testDisablingAndEnablingNoticesInAdminModule')]
     public function testNoticesWithDateOrTimeRestrictionsInAdminModule(): void
     {
         $this->changeConfigs($this->getAdminPermissionConfig() + ['config' => ['Site' => ['admin_enabled' => 1]]]);
@@ -691,8 +787,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test notices date or time restriction are disabled for contexts with date or time conditions in admin module.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testNoticesWithDateOrTimeRestrictionsInAdminModule')]
     public function testNoticesWithDateOrTimeContextsInAdminModule(): void
@@ -804,8 +898,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
      * @param Element $page   Page element
      * @param string  $text   Text of restriction hint
      * @param bool    $active If time window should be shown active
-     *
-     * @return void
      */
     protected function checkTimeRestriction(Element $page, string $text, bool $active = true): void
     {
@@ -828,8 +920,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

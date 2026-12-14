@@ -56,8 +56,6 @@ class HoldsTest extends \PHPUnit\Framework\TestCase
      * @param ?ILSConnection                 $catalog A catalog connection (null for mock)
      * @param ?\VuFind\Crypt\HMAC            $hmac    HMAC generator (null for mock)
      * @param ?array                         $config  Configuration array (empty by default)
-     *
-     * @return Holds
      */
     protected function getHoldsLogic(
         ?ILSAuthenticator $ilsAuth = null,
@@ -75,8 +73,6 @@ class HoldsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetSuppressedLocations().
-     *
-     * @return \Iterator
      */
     public static function suppressedLocationsProvider(): \Iterator
     {
@@ -89,8 +85,6 @@ class HoldsTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $configArray  Configuration array
      * @param array $expectedList Expected suppressed locations list
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('suppressedLocationsProvider')]
     public function testGetSuppressedLocations(array $configArray, array $expectedList): void
@@ -101,8 +95,6 @@ class HoldsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test formatHoldings method.
-     *
-     * @return void
      */
     public function testFormatHoldings(): void
     {
@@ -159,8 +151,6 @@ class HoldsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generateHoldings method with different hold types.
-     *
-     * @return void
      */
     public function testGenerateHoldings(): void
     {
@@ -208,8 +198,6 @@ class HoldsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getRequestDetails method.
-     *
-     * @return void
      */
     public function testGetRequestDetails(): void
     {
@@ -245,8 +233,6 @@ class HoldsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHoldingsGroupKey method.
-     *
-     * @return void
      */
     public function testGetHoldingsGroupKey(): void
     {
@@ -279,8 +265,6 @@ class HoldsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHoldings with ILS exception.
-     *
-     * @return void
      */
     public function testGetHoldingsWithILSException(): void
     {
@@ -306,8 +290,6 @@ class HoldsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHoldings with other mode.
-     *
-     * @return void
      */
     public function testGetHoldingsOther(): void
     {

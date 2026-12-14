@@ -125,8 +125,6 @@ class BasicSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testDefaultTopPagination.
-     *
-     * @return \Iterator
      */
     public static function topPaginationProvider(): \Iterator
     {
@@ -138,8 +136,6 @@ class BasicSearchTest extends \VuFindTest\Integration\MinkTestCase
      * Test default top pagination.
      *
      * @param bool $jsResults Whether to update search results with JS
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('topPaginationProvider')]
     public function testDefaultTopPagination(bool $jsResults): void
@@ -175,8 +171,6 @@ class BasicSearchTest extends \VuFindTest\Integration\MinkTestCase
      * Test simple top pagination.
      *
      * @param bool $jsResults Whether to update search results with JS
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('topPaginationProvider')]
     public function testSimpleTopPagination(bool $jsResults): void
@@ -229,8 +223,6 @@ class BasicSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test full top pagination.
-     *
-     * @return void
      */
     public function testFullTopPagination(): void
     {
@@ -272,8 +264,6 @@ class BasicSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test bottom pagination.
-     *
-     * @return void
      */
     public function testBottomPagination(): void
     {
@@ -300,8 +290,6 @@ class BasicSearchTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param Element $page    Page
      * @param string  $results Result range (e.g. '1 - 20')
-     *
-     * @return void
      */
     protected function assertShowingResults(Element $page, string $results): void
     {
@@ -315,8 +303,6 @@ class BasicSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Scroll to results immediately to avoid elements from moving around while we click them.
-     *
-     * @return void
      */
     protected function scrollToResults(): void
     {
@@ -327,8 +313,6 @@ class BasicSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the single cite control works.
-     *
-     * @return void
      */
     public function testSingleCite(): void
     {

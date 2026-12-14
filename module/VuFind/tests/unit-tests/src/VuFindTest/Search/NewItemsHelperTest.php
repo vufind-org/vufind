@@ -46,8 +46,6 @@ class NewItemsHelperTest extends \PHPUnit\Framework\TestCase
      * Get a NewItemsHelper instance for testing.
      *
      * @param array $config Configuration array
-     *
-     * @return NewItemsHelper
      */
     protected function getNewItemsHelper(array $config = []): NewItemsHelper
     {
