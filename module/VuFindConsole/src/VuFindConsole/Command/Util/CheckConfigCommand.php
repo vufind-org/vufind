@@ -38,6 +38,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Config\ConfigSettingCaseChecker;
 use VuFind\Config\Feature\ExplodeSettingTrait;
+use VuFind\Search\BackendManager;
 use VuFind\ServiceManager\Factory\Autowire;
 
 /**
@@ -110,7 +111,13 @@ class CheckConfigCommand extends Command
                             continue;
                         }
                         try {
-                            $pluginManager = $this->serviceManager->get($pluginManagerClass);
+                            // Special case for BackendRegistry:
+                            if (in_array('BackendRegistry', $rule['special'] ?? [])) {
+                                $backendManager = $this->serviceManager->get(BackendManager::class);
+                                $pluginManager = $backendManager->getBackendRegistry();
+                            } else {
+                                $pluginManager = $this->serviceManager->get($pluginManagerClass);
+                            }
                             if ($delimiter = $rule['delimiter'] ?? null) {
                                 $values = $this->explodeSetting($values, 'trim', $delimiter);
                             }
