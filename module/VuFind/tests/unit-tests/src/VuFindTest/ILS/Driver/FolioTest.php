@@ -827,8 +827,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
      *
      * @param string[] $excludeCodes Value of the list_exclude_location_codes setting
      * @param string   $fixture      Fixture asserting on the expected requests query
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     #[\PHPUnit\Framework\Attributes\DataProvider('getMyHoldsExcludeLocationsProvider')]
