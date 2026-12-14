@@ -2982,7 +2982,7 @@ class Folio extends AbstractAPI implements
         }
 
         // Optionally, respect a maximum number of self-checkout items
-        $selfCheckoutLimit = intval($this->config['Checkout']['limit'] ?? 0);
+        $selfCheckoutLimit = (int)($this->config['Checkout']['limit'] ?? 0);
         if ($selfCheckoutLimit > 0) {
             $servicePointsQueryString = implode(' OR ', $allowedServicePointIds);
             $query =
