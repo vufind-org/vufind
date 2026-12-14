@@ -29,6 +29,7 @@
 
 namespace VuFindTest\ILS\Driver;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\ILS\Driver\NoILS;
 
 /**
@@ -44,10 +45,8 @@ class NoILSTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Mock record loader.
-     *
-     * @var \VuFind\Record\Loader
      */
-    protected \PHPUnit\Framework\MockObject\MockObject $loader;
+    protected MockObject&\VuFind\Record\Loader $loader;
 
     /**
      * Driver object.

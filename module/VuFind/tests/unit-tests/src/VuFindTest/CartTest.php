@@ -47,10 +47,8 @@ class CartTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Mock record loader.
-     *
-     * @var MockObject&\VuFind\Record\Loader
      */
-    protected \PHPUnit\Framework\MockObject\MockObject $loader;
+    protected MockObject&\VuFind\Record\Loader $loader;
 
     /**
      * Standard setup method.
