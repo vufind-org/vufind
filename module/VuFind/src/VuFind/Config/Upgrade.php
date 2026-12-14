@@ -91,9 +91,12 @@ class Upgrade implements LoggerAwareInterface
     protected bool $writeMode = true;
 
     /**
-     * Track which configs have already been written.
+     * Track which configs have already been processed.
+     *
+     * This is used to prevent duplicate processing, and files will be added to this list whether or not their contents
+     * have changed; see $upgradedConfigs below for a property tracking files that have actually changed.
      */
-    protected array $writtenConfig = [];
+    protected array $processedConfigs = [];
 
     /**
      * Track which configs have actually been upgraded.
@@ -134,7 +137,8 @@ class Upgrade implements LoggerAwareInterface
     {
         // Reset upgrading state
         $this->permissionsModified = false;
-        $this->writtenConfig = [];
+        $this->processedConfigs = [];
+        $this->upgradedConfigs = [];
 
         // Move RecordDataFormatter.ini to RecordDataFormatter/DefaultRecord.ini
         $this->moveRenamedConfig('RecordDataFormatter.ini', 'RecordDataFormatter/DefaultRecord.ini');
@@ -162,12 +166,13 @@ class Upgrade implements LoggerAwareInterface
         $this->upgradeHierarchyConfigs();
         $this->upgradeSitemap();
         $this->upgradeChannels();
+        $this->upgradeMetadata();
         // The previous upgrade routines may have added values to permissions.ini, so we should process it last.
         $this->upgradePermissions();
 
         // Make sure to update any remaining configurations that were not explicitly updated above.
         foreach (array_keys($this->newConfigs) as $configName) {
-            if (!in_array($configName, $this->writtenConfig)) {
+            if (!in_array($configName, $this->processedConfigs)) {
                 $this->applyOldSettings($configName);
                 $this->saveModifiedConfig($configName);
             }
@@ -331,7 +336,7 @@ class Upgrade implements LoggerAwareInterface
      */
     protected function saveModifiedConfig(string $configName, bool $forceCreation = false): void
     {
-        $this->writtenConfig[] = $configName;
+        $this->processedConfigs[] = $configName;
 
         // If the source config is empty, there is usually no point in upgrading anything (the config doesn't exist).
         if (
@@ -1359,5 +1364,22 @@ class Upgrade implements LoggerAwareInterface
 
         // Save the configuration
         $this->saveModifiedConfig('channels');
+    }
+
+    /**
+     * Upgrade metadata.ini.
+     *
+     * @throws FileAccessException
+     */
+    protected function upgradeMetadata(): void
+    {
+        // Carry over old settings
+        $this->applyOldSettings('metadata');
+
+        $this->newConfigs['metadata']
+            = $this->configSettingCaseChecker->normalizeMetadataSettingCase($this->newConfigs['metadata']);
+
+        // Save the configuration
+        $this->saveModifiedConfig('metadata');
     }
 }

@@ -925,6 +925,11 @@ return [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
         'aliases' => [
+            'BEPress' => \VuFind\MetadataVocabulary\BEPress::class,
+            'DublinCore' => \VuFind\MetadataVocabulary\DublinCore::class,
+            'Eprints' => \VuFind\MetadataVocabulary\Eprints::class,
+            'HighwirePress' => \VuFind\MetadataVocabulary\HighwirePress::class,
+            'PRISM' => \VuFind\MetadataVocabulary\PRISM::class,
         ],
     ],
 

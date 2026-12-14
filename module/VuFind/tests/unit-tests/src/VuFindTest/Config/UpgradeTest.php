@@ -903,5 +903,13 @@ class UpgradeTest extends \PHPUnit\Framework\TestCase
 
         $this->assertArrayHasKey('provider.Facets.Summon.home', $channels);
         $this->assertArrayNotHasKey('provider.facets.Summon.home', $channels);
+
+        // metadata.ini
+        $this->assertSame(
+            [
+                'VuFind\RecordDriver\SolrMarc' => ['BEPress', 'DublinCore'],
+            ],
+            $results['metadata']['Vocabularies'] ?? null
+        );
     }
 }

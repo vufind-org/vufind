@@ -592,6 +592,24 @@ class ConfigSettingCaseChecker
     ];
 
     /**
+     * Mappings for case normalization of metadata settings.
+     *
+     * Structure follows $configSettingCaseMap above.
+     */
+    protected array $metadataSettingCaseMap = [
+        'settings' => [
+            'Vocabularies' => [
+                '*' => [
+                    [
+                        'pluginManager' => \VuFind\MetadataVocabulary\PluginManager::class,
+                        'pluginManagerSection' => 'metadatavocabulary',
+                    ],
+                ],
+            ],
+        ],
+    ];
+
+    /**
      * Constructor.
      *
      * @param array $appConfig Application configuration
@@ -617,6 +635,7 @@ class ConfigSettingCaseChecker
             'EPF' => $this->contentBlockSettingCaseMap + $this->searchSettingCaseMap,
             'HierarchyDefault' => $this->hierarchySettingCaseMap,
             'HierarchyFlat' => $this->hierarchySettingCaseMap,
+            'metadata' => $this->metadataSettingCaseMap,
             'permissions' => $this->permissionSettingCaseMap,
             'RecordTabs' => $this->recordTabsSettingCaseMap,
             'reserves' => $this->searchSettingCaseMap,
@@ -722,6 +741,18 @@ class ConfigSettingCaseChecker
     public function normalizeChannelsSettingCase(array $config): array
     {
         return $this->normalizeSettingCase($config, $this->channelsSettingCaseMap);
+    }
+
+    /**
+     * Update the case of metadata settings.
+     *
+     * @param array $config Configuration
+     *
+     * @return array Modified configuration
+     */
+    public function normalizeMetadataSettingCase(array $config): array
+    {
+        return $this->normalizeSettingCase($config, $this->metadataSettingCaseMap);
     }
 
     /**
