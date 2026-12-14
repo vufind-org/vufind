@@ -33,7 +33,6 @@ use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\View\Helper\Root\RecordLinker;
 
 use function in_array;
-use function is_array;
 use function is_string;
 
 /**
@@ -99,7 +98,7 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
     ) {
         $this->mappedFormats = [];
         foreach ($openGraphConfig['MappedFormats'] as $key => $value) {
-            $this->mappedFormats[strtolower($key)] = is_array($value) ? $value : [$value];
+            $this->mappedFormats[strtolower($key)] = (array)$value;
         }
     }
 
