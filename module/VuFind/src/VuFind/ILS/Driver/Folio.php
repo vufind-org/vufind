@@ -900,12 +900,13 @@ class Folio extends AbstractAPI implements
      *
      * @param string $locationId UUID of item location
      *
-     * @return array with the display name and code of location
+     * @return array with the display name, FOLIO name, and code of location
      */
     protected function getLocationData($locationId)
     {
         $locationMap = $this->getLocations();
         $name = '';
+        $folioName = '';
         $code = '';
         $isActive = true;
         $servicePointIds = [];
@@ -921,13 +922,14 @@ class Folio extends AbstractAPI implements
             if ($locationResponse->isSuccess()) {
                 $location = json_decode($locationResponse->getBody());
                 $name = $location->discoveryDisplayName ?? $location->name;
+                $folioName = $location->name;
                 $code = $location->code;
                 $isActive = $location->isActive ?? $isActive;
                 $servicePointIds = $location->servicePointIds;
             }
         }
 
-        return compact('name', 'code', 'isActive', 'servicePointIds');
+        return compact('name', 'folioName', 'code', 'isActive', 'servicePointIds');
     }
 
     /**
