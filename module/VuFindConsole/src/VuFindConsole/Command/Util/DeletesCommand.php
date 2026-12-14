@@ -96,8 +96,6 @@ class DeletesCommand extends AbstractSolrCommand
      * Load IDs from a flat file.
      *
      * @param string $filename Filename to load from
-     *
-     * @return array
      */
     protected function getIdsFromFlatFile(string $filename): array
     {
@@ -115,8 +113,6 @@ class DeletesCommand extends AbstractSolrCommand
      *
      * @param string          $filename MARC file
      * @param OutputInterface $output   Output object
-     *
-     * @return array
      */
     protected function getIdsFromMarcFile(
         string $filename,

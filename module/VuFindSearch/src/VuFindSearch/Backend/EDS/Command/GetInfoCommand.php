@@ -66,8 +66,6 @@ class GetInfoCommand extends CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {

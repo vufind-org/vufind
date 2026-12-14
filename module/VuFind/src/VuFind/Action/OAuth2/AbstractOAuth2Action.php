@@ -69,8 +69,6 @@ abstract class AbstractOAuth2Action extends AbstractTemplateRenderingAction
      *
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
-     *
-     * @return ?ResponseInterface
      */
     protected function preprocessRequest(
         ServerRequestInterface $request,
@@ -90,8 +88,6 @@ abstract class AbstractOAuth2Action extends AbstractTemplateRenderingAction
      * @param ResponseInterface $response Response
      * @param string            $function Function description
      * @param \Exception        $e        Exception
-     *
-     * @return ResponseInterface
      */
     protected function handleOAuth2Exception(
         ResponseInterface $response,
@@ -110,8 +106,6 @@ abstract class AbstractOAuth2Action extends AbstractTemplateRenderingAction
      *
      * @param ResponseInterface    $response  Response
      * @param OAuthServerException $exception Exception
-     *
-     * @return ResponseInterface
      */
     protected function convertOAuthServerExceptionToResponse(
         ResponseInterface $response,

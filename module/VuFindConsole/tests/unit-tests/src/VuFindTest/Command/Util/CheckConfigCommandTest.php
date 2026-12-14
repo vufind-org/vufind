@@ -53,8 +53,6 @@ class CheckConfigCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for testChecker.
-     *
-     * @return Generator
      */
     public static function checkerProvider(): Generator
     {
@@ -66,8 +64,6 @@ class CheckConfigCommandTest extends \PHPUnit\Framework\TestCase
      * Test the checker.
      *
      * @param bool $success Test successful check?
-     *
-     * @return void
      */
     #[DataProvider('checkerProvider')]
     public function testChecker(bool $success): void
@@ -122,8 +118,6 @@ class CheckConfigCommandTest extends \PHPUnit\Framework\TestCase
      * Get the command class.
      *
      * @param PluginManagerInterface $authPluginManager Preconfigured authentication plugin manager
-     *
-     * @return CheckConfigCommand
      */
     protected function getCommand(PluginManagerInterface $authPluginManager): CheckConfigCommand
     {

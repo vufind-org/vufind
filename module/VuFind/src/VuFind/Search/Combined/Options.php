@@ -64,8 +64,6 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
     public function getSearchAction(): string
     {
@@ -98,8 +96,6 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Get tab configuration based on the full combined results configuration.
-     *
-     * @return array
      */
     public function getTabConfig(): array
     {
@@ -116,8 +112,6 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Does this search option support the cart/book bag?
-     *
-     * @return bool
      */
     public function supportsCart(): bool
     {

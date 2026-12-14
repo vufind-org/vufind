@@ -54,8 +54,6 @@ class LocalFileTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -64,8 +62,6 @@ class LocalFileTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testValidCoverLoading().
-     *
-     * @return \Iterator
      */
     public static function validCoverProvider(): \Iterator
     {
@@ -121,8 +117,6 @@ class LocalFileTest extends \PHPUnit\Framework\TestCase
      * @param array  $imageParams        Image parameters
      * @param string $size               Size value to use
      * @param bool   $includeFixturePath Include fixture path in key pattern?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('validCoverProvider')]
     public function testValidCoverLoading(
@@ -140,8 +134,6 @@ class LocalFileTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testInvalidCover().
-     *
-     * @return \Iterator
      */
     public static function invalidCoverProvider(): \Iterator
     {
@@ -157,8 +149,6 @@ class LocalFileTest extends \PHPUnit\Framework\TestCase
      * @param array  $imageParams        Image parameters
      * @param string $size               Size value to use
      * @param bool   $includeFixturePath Include fixture path in key pattern?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('invalidCoverProvider')]
     public function testInvalidCover(

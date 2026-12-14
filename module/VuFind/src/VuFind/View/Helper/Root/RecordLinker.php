@@ -112,8 +112,6 @@ class RecordLinker
 
     /**
      * Reset any stored Results object.
-     *
-     * @return void
      */
     public function resetStoredResults(): void
     {
@@ -273,8 +271,6 @@ class RecordLinker
      * a breadcrumb helper method ([text, href]).
      *
      * @param AbstractRecord $driver Record to link to.
-     *
-     * @return array
      */
     public function getBreadcrumbParams(AbstractRecord $driver): array
     {
@@ -343,8 +339,6 @@ class RecordLinker
      * backend.
      *
      * @param string $source Record source identifier.
-     *
-     * @return ?string
      */
     protected function getVersionsActionForSource($source): ?string
     {
@@ -356,8 +350,6 @@ class RecordLinker
      *
      * @param array $options Any additional options:
      * - excludeSearchId (default: false)
-     *
-     * @return array
      */
     protected function getRecordUrlParams(array $options = []): array
     {

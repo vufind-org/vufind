@@ -102,8 +102,6 @@ class Results extends \VuFind\Search\Base\Results
      * Abstract support method for performAndProcessSearch -- perform a search based
      * on the parameters passed to the object. This method is responsible for
      * filling in all of the key class properties: results, resultTotal, etc.
-     *
-     * @return void
      */
     protected function performSearch(): void
     {
@@ -126,8 +124,6 @@ class Results extends \VuFind\Search\Base\Results
      * Get a fake record driver.
      *
      * @param string $id ID to use
-     *
-     * @return RecordDriver
      */
     public function getMockRecordDriver(string $id): RecordDriver
     {

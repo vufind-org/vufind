@@ -50,8 +50,6 @@ enum DeveloperSettingsStatus: string
      * Helper method to get from setting value or disabled if not found.
      *
      * @param string $setting Setting value obtained from configuration file.
-     *
-     * @return static
      */
     public static function fromSetting(string $setting): static
     {
@@ -63,8 +61,6 @@ enum DeveloperSettingsStatus: string
 
     /**
      * Helper method to get proper unauthorized error message using DeveloperSettingsStatus.
-     *
-     * @return string
      */
     public function getUnauthorizedMessage(): string
     {
@@ -79,8 +75,6 @@ enum DeveloperSettingsStatus: string
      * Helper method to check if given setting value from config is considered being enabled.
      *
      * @param string $setting Setting value usually obtained from a configuration file.
-     *
-     * @return bool
      */
     public static function settingEnabled(string $setting): bool
     {

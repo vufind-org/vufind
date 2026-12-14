@@ -85,8 +85,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     public function initFromRequest(array $request): void
     {
@@ -120,8 +118,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initSearch(array $request): void
     {
@@ -156,8 +152,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param string  $lookfor The search query
      * @param ?string $handler The search handler (null for default)
-     *
-     * @return void
      */
     public function setBasicSearch(string $lookfor, ?string $handler = null): void
     {
@@ -178,8 +172,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initSort(array $request): void
     {
@@ -202,8 +194,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param ?string $sort  New sort value (null for default)
      * @param bool    $force Set sort value without validating it?
-     *
-     * @return void
      */
     public function setSort(?string $sort, bool $force = false): void
     {
@@ -222,8 +212,6 @@ class Params extends \VuFind\Search\Solr\Params
      *   array checking for duplicates.
      *
      * @param string $newFilter A filter string from url : "field:value"
-     *
-     * @return void
      */
     public function addFilter(string $newFilter): void
     {
@@ -252,8 +240,6 @@ class Params extends \VuFind\Search\Solr\Params
      *   array checking for duplicates.
      *
      * @param string $newFilter A filter string from url : "field:value"
-     *
-     * @return void
      */
     public function addHiddenFilter(string $newFilter): void
     {
@@ -281,8 +267,6 @@ class Params extends \VuFind\Search\Solr\Params
      * Remove a filter from the list.
      *
      * @param string $oldFilter A filter string from url : "field:value"
-     *
-     * @return void
      */
     public function removeFilter(string $oldFilter): void
     {
@@ -320,8 +304,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param ?string $field Name of field to remove filters from (null to remove
      * all filters from all fields)
-     *
-     * @return void
      */
     public function removeAllFilters(?string $field = null): void
     {
@@ -346,8 +328,6 @@ class Params extends \VuFind\Search\Solr\Params
      * @param string  $newField Field name
      * @param ?string $newAlias Optional on-screen display label
      * @param bool    $ored     Should we treat this as an ORed facet?
-     *
-     * @return void
      */
     public function addFacet(string $newField, ?string $newAlias = null, bool $ored = false): void
     {
@@ -369,8 +349,6 @@ class Params extends \VuFind\Search\Solr\Params
      * @param string $desc    Description to associate with the checkbox
      * @param bool   $dynamic Is this being added dynamically (true) or in response
      * to a user configuration (false)?
-     *
-     * @return void
      */
     public function addCheckboxFacet(string $filter, string $desc, bool $dynamic = false): void
     {
@@ -392,8 +370,6 @@ class Params extends \VuFind\Search\Solr\Params
 
     /**
      * Reset the current facet configuration.
-     *
-     * @return void
      */
     public function resetFacetConfig(): void
     {
@@ -402,8 +378,6 @@ class Params extends \VuFind\Search\Solr\Params
 
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
     public function getBackendParameters(): ParamBag
     {
@@ -443,8 +417,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param BaseParams $params    Params
      * @param string     $backendId Backend ID
-     *
-     * @return void
      */
     protected function addDefaultFilters(BaseParams $params, string $backendId): void
     {
@@ -477,8 +449,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param string $method Method
      * @param array  $params Method parameters
-     *
-     * @return mixed
      */
     protected function proxyMethod(string $method, array $params): mixed
     {
@@ -494,8 +464,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param string $field     Facet field
      * @param string $backendId Backend ID
-     *
-     * @return string
      */
     protected function translateFacetName(string $field, string $backendId): string
     {
@@ -507,8 +475,6 @@ class Params extends \VuFind\Search\Solr\Params
      * Check if the filter is a special Blender filter.
      *
      * @param string $filter Filter
-     *
-     * @return bool
      */
     protected function isBlenderFilter(string $filter): bool
     {
@@ -521,8 +487,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param string $filter    Filter
      * @param string $backendId Backend ID
-     *
-     * @return array
      */
     protected function translateFilter(string $filter, string $backendId): array
     {
@@ -632,8 +596,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param string $type      Search type
      * @param string $backendId Backend ID
-     *
-     * @return string
      */
     protected function translateSearchType(string $type, string $backendId): string
     {
@@ -646,8 +608,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param string $sort      Sort option
      * @param string $backendId Backend ID
-     *
-     * @return string
      */
     protected function translateSort(string $sort, string $backendId): string
     {

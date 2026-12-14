@@ -49,8 +49,6 @@ class AdvancedAction extends AbstractSearchAndResultsFacetingAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -63,8 +61,6 @@ class AdvancedAction extends AbstractSearchAndResultsFacetingAction
      * Create an array of template parameters.
      *
      * @param array $params Parameters to pass to template renderer.
-     *
-     * @return array
      */
     protected function createTemplateParams(array $params = []): array
     {

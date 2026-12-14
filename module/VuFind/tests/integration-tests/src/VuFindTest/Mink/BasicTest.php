@@ -42,8 +42,6 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Test that the home page is available.
-     *
-     * @return void
      */
     public function testHomePage(): void
     {
@@ -56,8 +54,6 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the home page can be made unavailable.
-     *
-     * @return void
      */
     public function testUnavailableHomePage(): void
     {
@@ -68,8 +64,6 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that AJAX availability status is working.
-     *
-     * @return void
      */
     public function testAjaxStatus(): void
     {
@@ -96,8 +90,6 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test language switching by checking a link in the footer.
-     *
-     * @return void
      */
     public function testLanguage(): void
     {
@@ -125,8 +117,6 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test theme switching by checking for a phrase from the example theme.
-     *
-     * @return void
      */
     public function testThemeSwitcher(): void
     {
@@ -168,8 +158,6 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
      * Note that HTML validation is disabled on this test because an improperly initialized
      * theme will not generate a fully-formed page; but we still want to confirm that it
      * at least outputs a human-readable error message.
-     *
-     * @return void
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     public function testBadThemeConfig(): void
@@ -189,8 +177,6 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test graceful handling of failed search handler in the search tabs.
-     *
-     * @return void
      */
     public function testBadSearchTabConfig(): void
     {
@@ -220,8 +206,6 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test graceful handling of failed search handler in the combined search box.
-     *
-     * @return void
      */
     public function testBadSearchBoxConfig(): void
     {
@@ -261,8 +245,6 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test lightbox jump links.
-     *
-     * @return void
      */
     public function testLightboxJumps(): void
     {

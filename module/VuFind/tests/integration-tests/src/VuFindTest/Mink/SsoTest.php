@@ -48,8 +48,6 @@ final class SsoTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing SSO login.
-     *
-     * @return array
      */
     public function getConfigIniOverrides(): array
     {
@@ -69,8 +67,6 @@ final class SsoTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testLogin().
-     *
-     * @return \Iterator
      */
     public static function loginConfigProvider(): \Iterator
     {
@@ -103,8 +99,6 @@ final class SsoTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool  $sendUserToAccount Send user to account after login
      * @param array $extraSsoConfigs   Extra configurations for SimulatedSSO.ini
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('loginConfigProvider')]
     public function testLogin(bool $sendUserToAccount = false, array $extraSsoConfigs = []): void
@@ -143,8 +137,6 @@ final class SsoTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * SSO login in lightbox.
-     *
-     * @return void
      */
     public function testLightboxLogin(): void
     {
@@ -180,8 +172,6 @@ final class SsoTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test SSO external logout.
-     *
-     * @return void
      */
     public function testExternalLogout(): void
     {
@@ -226,8 +216,6 @@ final class SsoTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Logs out on the current page and checks if logout was successful.
-     *
-     * @return void
      */
     protected function logoutAndAssertSuccess(): void
     {
@@ -243,8 +231,6 @@ final class SsoTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

@@ -46,8 +46,6 @@ class GoogleTagManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHeadCode().
-     *
-     * @return void
      */
     public function testHeadCode(): void
     {
@@ -58,8 +56,6 @@ class GoogleTagManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getBodyCode().
-     *
-     * @return void
      */
     public function testBodyCode(): void
     {
@@ -70,8 +66,6 @@ class GoogleTagManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the helper (disabled mode).
-     *
-     * @return void
      */
     public function testDisabled(): void
     {
@@ -83,8 +77,6 @@ class GoogleTagManagerTest extends \PHPUnit\Framework\TestCase
      * Render the GTM Head element code.
      *
      * @param string $gtmContainerId GTM Container ID (false for disabled)
-     *
-     * @return string
      */
     protected function renderGTMHeadCode(string $gtmContainerId): string
     {
@@ -96,8 +88,6 @@ class GoogleTagManagerTest extends \PHPUnit\Framework\TestCase
      * Render the GTM Body element code.
      *
      * @param string $gtmContainerId GTM Container ID (false for disabled)
-     *
-     * @return string
      */
     protected function renderGTMBodyCode(string $gtmContainerId): string
     {

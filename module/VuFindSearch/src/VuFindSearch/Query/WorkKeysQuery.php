@@ -77,8 +77,6 @@ class WorkKeysQuery extends AbstractQuery
 
     /**
      * Return record id.
-     *
-     * @return ?string
      */
     public function getId(): ?string
     {
@@ -99,8 +97,6 @@ class WorkKeysQuery extends AbstractQuery
 
     /**
      * Return "include self" setting.
-     *
-     * @return bool
      */
     public function getIncludeSelf(): bool
     {
@@ -111,8 +107,6 @@ class WorkKeysQuery extends AbstractQuery
      * Set "include self" setting.
      *
      * @param bool $includeSelf New value
-     *
-     * @return void
      */
     public function setIncludeSelf(bool $includeSelf): void
     {
@@ -121,8 +115,6 @@ class WorkKeysQuery extends AbstractQuery
 
     /**
      * Return work keys.
-     *
-     * @return array
      */
     public function getWorkKeys(): array
     {
@@ -133,8 +125,6 @@ class WorkKeysQuery extends AbstractQuery
      * Set work keys.
      *
      * @param array $workKeys Work keys
-     *
-     * @return void
      */
     public function setWorkKeys(array $workKeys): void
     {

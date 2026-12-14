@@ -78,8 +78,6 @@ class DeveloperSettingsService
      * Generate a new api key token.
      *
      * @param UserEntityInterface $user User to create salt for
-     *
-     * @return string
      */
     protected function createNewToken(UserEntityInterface $user): string
     {
@@ -99,8 +97,6 @@ class DeveloperSettingsService
 
     /**
      * Get current API key mode as a developer setting status enum.
-     *
-     * @return DeveloperSettingsStatus
      */
     public function getApiKeyMode(): DeveloperSettingsStatus
     {
@@ -149,8 +145,6 @@ class DeveloperSettingsService
      * Set the last used value to the API key. By default this will be only updated once every hour.
      *
      * @param ApiKeyEntityInterface $apiKey API key
-     *
-     * @return void
      */
     protected function updateLastUsed(ApiKeyEntityInterface $apiKey): void
     {
@@ -164,8 +158,6 @@ class DeveloperSettingsService
      * Is the user blocked from generating new API keys?
      *
      * @param ApiKeyEntityInterface[] $keys Users keys
-     *
-     * @return bool
      */
     public function apiKeysBlocked(array $keys): bool
     {
@@ -182,8 +174,6 @@ class DeveloperSettingsService
      *
      * @param UserEntityInterface $user User
      * @param int                 $id   API key id
-     *
-     * @return bool
      */
     public function deleteApiKeyForUser(UserEntityInterface $user, int $id): bool
     {
@@ -200,8 +190,6 @@ class DeveloperSettingsService
 
     /**
      * Check if API keys are enabled.
-     *
-     * @return bool
      */
     public function apiKeysEnabled(): bool
     {
@@ -217,8 +205,6 @@ class DeveloperSettingsService
      * Enforced mode returns true only for tokens which are for allowed API keys.
      *
      * @param ?string $token Token to search for API key
-     *
-     * @return bool
      */
     public function isApiKeyAllowed(?string $token): bool
     {

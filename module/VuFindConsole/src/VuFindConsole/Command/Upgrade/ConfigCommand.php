@@ -124,8 +124,6 @@ class ConfigCommand extends Command
      * Output a report of changes to configurations.
      *
      * @param OutputInterface $output Output object
-     *
-     * @return void
      */
     protected function reportChanges(OutputInterface $output): void
     {

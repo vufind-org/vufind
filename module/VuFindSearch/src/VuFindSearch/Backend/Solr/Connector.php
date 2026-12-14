@@ -458,8 +458,6 @@ class Connector implements \Psr\Log\LoggerAwareInterface
 
     /**
      * Extract the Solr core from the connector's URL.
-     *
-     * @return string
      */
     public function getCore(): string
     {

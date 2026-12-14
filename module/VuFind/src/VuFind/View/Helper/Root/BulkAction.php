@@ -101,8 +101,6 @@ class BulkAction
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

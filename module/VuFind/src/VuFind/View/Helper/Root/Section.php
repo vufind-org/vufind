@@ -106,8 +106,6 @@ class Section
      * @param string       $key      Section key
      * @param array|string $config   Configuration or configuration path (optional)
      * @param ?string      $template File name of template used to render section (optional)
-     *
-     * @return static
      */
     public function __invoke(
         string $key,
@@ -149,8 +147,6 @@ class Section
      * Render a section.
      *
      * @param array $context Additional context to be merged with section context (optional)
-     *
-     * @return string
      */
     public function render(array $context = []): string
     {

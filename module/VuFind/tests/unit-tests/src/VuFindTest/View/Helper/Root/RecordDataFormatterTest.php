@@ -70,8 +70,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock record router.
-     *
-     * @return MockObject&\VuFind\Record\Router
      */
     protected function getMockRecordRouter(): MockObject&\VuFind\Record\Router
     {
@@ -92,8 +90,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
      * @param HelperPluginManager $helperPluginManager View helper plugin manager
      * @param ResolverInterface   $resolver            View resolver
      * @param Url                 $url                 Url view helper
-     *
-     * @return array
      */
     protected function getViewHelpers(
         ContainerInterface $container,
@@ -235,8 +231,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
      * Get a record driver with fake data.
      *
      * @param array $overrides Fixture fields to override.
-     *
-     * @return AbstractBase
      */
     protected function getDriver($overrides = []): AbstractBase
     {
@@ -339,8 +333,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $additionalConfig Additional RecordDataFormatter config
      * @param array $additionalSpecs  Additional specs
-     *
-     * @return RecordDataFormatter
      */
     protected function getFormatter(array $additionalConfig = [], array $additionalSpecs = []): RecordDataFormatter
     {
@@ -436,8 +428,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $needle   Result to look up.
      * @param array  $haystack Result set.
-     *
-     * @return mixed
      */
     protected function findResult(string $needle, array $haystack): mixed
     {
@@ -453,8 +443,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
      * Extract labels from a results array.
      *
      * @param array $results Results to process.
-     *
-     * @return array
      */
     protected function getLabels(array $results): array
     {
@@ -466,8 +454,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data Provider for testFormatting().
-     *
-     * @return array
      */
     public static function getFormattingData(): array
     {
@@ -485,8 +471,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
      * Test formatting.
      *
      * @param string $function Function to test the formatting with.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getFormattingData')]
     public function testFormatting(string $function): void
@@ -767,8 +751,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data Provider for testFormattingWithGlobalOptions().
-     *
-     * @return array
      */
     public static function getFormattingDataWithGlobalOptions(): array
     {
@@ -784,8 +766,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get global options for testFormattingWithGlobalOptions.
-     *
-     * @return array
      */
     public function getGlobalTestConfig(): array
     {
@@ -811,8 +791,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
      * Test formatting with global options.
      *
      * @param string $function Function to test the formatting with.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getFormattingDataWithGlobalOptions')]
     public function testFormattingWithGlobalOptions(string $function): void

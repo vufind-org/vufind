@@ -199,8 +199,6 @@ class User implements UserEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -211,8 +209,6 @@ class User implements UserEntityInterface
      * Username setter.
      *
      * @param string $username Username
-     *
-     * @return static
      */
     public function setUsername(string $username): static
     {
@@ -222,8 +218,6 @@ class User implements UserEntityInterface
 
     /**
      * Get username.
-     *
-     * @return string
      */
     public function getUsername(): string
     {
@@ -234,8 +228,6 @@ class User implements UserEntityInterface
      * Set raw (unhashed) password (if available). This should only be used when hashing is disabled.
      *
      * @param string $password Password
-     *
-     * @return static
      */
     public function setRawPassword(string $password): static
     {
@@ -245,8 +237,6 @@ class User implements UserEntityInterface
 
     /**
      * Get raw (unhashed) password (if available). This should only be used when hashing is disabled.
-     *
-     * @return string
      */
     public function getRawPassword(): string
     {
@@ -257,8 +247,6 @@ class User implements UserEntityInterface
      * Set hashed password. This should only be used when hashing is enabled.
      *
      * @param ?string $hash Password hash
-     *
-     * @return static
      */
     public function setPasswordHash(?string $hash): static
     {
@@ -268,8 +256,6 @@ class User implements UserEntityInterface
 
     /**
      * Get hashed password. This should only be used when hashing is enabled.
-     *
-     * @return ?string
      */
     public function getPasswordHash(): ?string
     {
@@ -280,8 +266,6 @@ class User implements UserEntityInterface
      * Set firstname.
      *
      * @param string $firstName New first name
-     *
-     * @return static
      */
     public function setFirstname(string $firstName): static
     {
@@ -291,8 +275,6 @@ class User implements UserEntityInterface
 
     /**
      * Get firstname.
-     *
-     * @return string
      */
     public function getFirstname(): string
     {
@@ -303,8 +285,6 @@ class User implements UserEntityInterface
      * Set lastname.
      *
      * @param string $lastName New last name
-     *
-     * @return static
      */
     public function setLastname(string $lastName): static
     {
@@ -314,8 +294,6 @@ class User implements UserEntityInterface
 
     /**
      * Get lastname.
-     *
-     * @return string
      */
     public function getLastname(): string
     {
@@ -326,8 +304,6 @@ class User implements UserEntityInterface
      * Set email.
      *
      * @param string $email Email address
-     *
-     * @return static
      */
     public function setEmail(string $email): static
     {
@@ -337,8 +313,6 @@ class User implements UserEntityInterface
 
     /**
      * Get email.
-     *
-     * @return string
      */
     public function getEmail(): string
     {
@@ -349,8 +323,6 @@ class User implements UserEntityInterface
      * Set pending email.
      *
      * @param string $email New pending email
-     *
-     * @return static
      */
     public function setPendingEmail(string $email): static
     {
@@ -360,8 +332,6 @@ class User implements UserEntityInterface
 
     /**
      * Get pending email.
-     *
-     * @return string
      */
     public function getPendingEmail(): string
     {
@@ -372,8 +342,6 @@ class User implements UserEntityInterface
      * Catalog id setter.
      *
      * @param ?string $catId Catalog id
-     *
-     * @return static
      */
     public function setCatId(?string $catId): static
     {
@@ -383,8 +351,6 @@ class User implements UserEntityInterface
 
     /**
      * Get catalog id.
-     *
-     * @return ?string
      */
     public function getCatId(): ?string
     {
@@ -395,8 +361,6 @@ class User implements UserEntityInterface
      * Catalog username setter.
      *
      * @param ?string $catUsername Catalog username
-     *
-     * @return static
      */
     public function setCatUsername(?string $catUsername): static
     {
@@ -406,8 +370,6 @@ class User implements UserEntityInterface
 
     /**
      * Get catalog username.
-     *
-     * @return ?string
      */
     public function getCatUsername(): ?string
     {
@@ -418,8 +380,6 @@ class User implements UserEntityInterface
      * Home library setter.
      *
      * @param ?string $homeLibrary Home library
-     *
-     * @return static
      */
     public function setHomeLibrary(?string $homeLibrary): static
     {
@@ -429,8 +389,6 @@ class User implements UserEntityInterface
 
     /**
      * Get home library.
-     *
-     * @return ?string
      */
     public function getHomeLibrary(): ?string
     {
@@ -441,8 +399,6 @@ class User implements UserEntityInterface
      * Raw catalog password setter.
      *
      * @param ?string $catPassword Cat password
-     *
-     * @return static
      */
     public function setRawCatPassword(?string $catPassword): static
     {
@@ -452,8 +408,6 @@ class User implements UserEntityInterface
 
     /**
      * Get raw catalog password.
-     *
-     * @return ?string
      */
     public function getRawCatPassword(): ?string
     {
@@ -464,8 +418,6 @@ class User implements UserEntityInterface
      * Encrypted catalog password setter.
      *
      * @param ?string $passEnc Encrypted password
-     *
-     * @return static
      */
     public function setCatPassEnc(?string $passEnc): static
     {
@@ -475,8 +427,6 @@ class User implements UserEntityInterface
 
     /**
      * Get encrypted catalog password.
-     *
-     * @return ?string
      */
     public function getCatPassEnc(): ?string
     {
@@ -487,8 +437,6 @@ class User implements UserEntityInterface
      * Set college.
      *
      * @param string $college College
-     *
-     * @return static
      */
     public function setCollege(string $college): static
     {
@@ -498,8 +446,6 @@ class User implements UserEntityInterface
 
     /**
      * Get college.
-     *
-     * @return string
      */
     public function getCollege(): string
     {
@@ -510,8 +456,6 @@ class User implements UserEntityInterface
      * Set major.
      *
      * @param string $major Major
-     *
-     * @return static
      */
     public function setMajor(string $major): static
     {
@@ -521,8 +465,6 @@ class User implements UserEntityInterface
 
     /**
      * Get major.
-     *
-     * @return string
      */
     public function getMajor(): string
     {
@@ -533,8 +475,6 @@ class User implements UserEntityInterface
      * Set verification hash for recovery.
      *
      * @param string $hash Hash value to save
-     *
-     * @return static
      */
     public function setVerifyHash(string $hash): static
     {
@@ -544,8 +484,6 @@ class User implements UserEntityInterface
 
     /**
      * Get verification hash for recovery.
-     *
-     * @return string
      */
     public function getVerifyHash(): string
     {
@@ -556,8 +494,6 @@ class User implements UserEntityInterface
      * Set active authentication method (if any).
      *
      * @param ?string $authMethod New value (null for none)
-     *
-     * @return static
      */
     public function setAuthMethod(?string $authMethod): static
     {
@@ -567,8 +503,6 @@ class User implements UserEntityInterface
 
     /**
      * Get active authentication method (if any).
-     *
-     * @return ?string
      */
     public function getAuthMethod(): ?string
     {
@@ -579,8 +513,6 @@ class User implements UserEntityInterface
      * Set last language.
      *
      * @param string $lang Last language
-     *
-     * @return static
      */
     public function setLastLanguage(string $lang): static
     {
@@ -590,8 +522,6 @@ class User implements UserEntityInterface
 
     /**
      * Get last language.
-     *
-     * @return string
      */
     public function getLastLanguage(): string
     {
@@ -600,8 +530,6 @@ class User implements UserEntityInterface
 
     /**
      * Does the user have a user-provided (true) vs. automatically looked up (false) email address?
-     *
-     * @return bool
      */
     public function hasUserProvidedEmail(): bool
     {
@@ -612,8 +540,6 @@ class User implements UserEntityInterface
      * Set the flag indicating whether the email address is user-provided.
      *
      * @param bool $userProvided New value
-     *
-     * @return static
      */
     public function setHasUserProvidedEmail(bool $userProvided): static
     {
@@ -625,8 +551,6 @@ class User implements UserEntityInterface
      * Last login setter.
      *
      * @param ?DateTime $dateTime Last login date
-     *
-     * @return static
      */
     public function setLastLogin(?DateTime $dateTime): static
     {
@@ -636,8 +560,6 @@ class User implements UserEntityInterface
 
     /**
      * Last login getter.
-     *
-     * @return ?DateTime
      */
     public function getLastLogin(): ?DateTime
     {
@@ -648,8 +570,6 @@ class User implements UserEntityInterface
      * Created setter.
      *
      * @param DateTime $dateTime Last login date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {
@@ -659,8 +579,6 @@ class User implements UserEntityInterface
 
     /**
      * Created getter.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -672,8 +590,6 @@ class User implements UserEntityInterface
      * Set email verification date (or null for unverified).
      *
      * @param ?DateTime $dateTime Verification date (or null)
-     *
-     * @return static
      */
     public function setEmailVerified(?DateTime $dateTime): static
     {
@@ -683,8 +599,6 @@ class User implements UserEntityInterface
 
     /**
      * Get email verification date (or null for unverified).
-     *
-     * @return ?DateTime
      */
     public function getEmailVerified(): ?DateTime
     {

@@ -93,8 +93,6 @@ abstract class AbstractInstallAction extends AbstractInstallOrUpgradeAction
 
     /**
      * Copy the basic configuration file into position and report success or failure.
-     *
-     * @return bool
      */
     protected function installBasicConfig(): bool
     {
@@ -139,8 +137,6 @@ abstract class AbstractInstallAction extends AbstractInstallOrUpgradeAction
      *
      * @param string $configName Config name
      * @param array  $config     Config to change
-     *
-     * @return void
      */
     protected function changeConfig(string $configName, array $config): void
     {
@@ -164,8 +160,6 @@ abstract class AbstractInstallAction extends AbstractInstallOrUpgradeAction
     /**
      * Support method for check/fix dependencies code -- do we have a new enough
      * version of PHP?
-     *
-     * @return bool
      */
     protected function phpVersionIsNewEnough(): bool
     {
@@ -180,8 +174,6 @@ abstract class AbstractInstallAction extends AbstractInstallOrUpgradeAction
 
     /**
      * Get minimal PHP version required for VuFind to run.
-     *
-     * @return string
      */
     protected function getMinimalPhpVersion(): string
     {
@@ -203,8 +195,6 @@ abstract class AbstractInstallAction extends AbstractInstallOrUpgradeAction
 
     /**
      * Get minimal PHP version ID required for VuFind to run.
-     *
-     * @return int
      */
     protected function getMinimalPhpVersionId(): int
     {
@@ -214,8 +204,6 @@ abstract class AbstractInstallAction extends AbstractInstallOrUpgradeAction
 
     /**
      * Get composer.json data as array.
-     *
-     * @return array
      */
     protected function getComposerJson(): array
     {
@@ -232,8 +220,6 @@ abstract class AbstractInstallAction extends AbstractInstallOrUpgradeAction
 
     /**
      * Try to establish a secure connection using HTTPS.
-     *
-     * @return bool
      */
     protected function testSslConnection(): bool
     {
@@ -250,7 +236,6 @@ abstract class AbstractInstallAction extends AbstractInstallOrUpgradeAction
     /**
      * Support method to test the search service.
      *
-     * @return void
      * @throws \Exception
      */
     protected function testSearchService(): void
@@ -262,8 +247,6 @@ abstract class AbstractInstallAction extends AbstractInstallOrUpgradeAction
 
     /**
      * Get a list of missing extensions required for proper operation.
-     *
-     * @return array
      */
     protected function getMissingExtensions(): array
     {
@@ -298,8 +281,6 @@ abstract class AbstractInstallAction extends AbstractInstallOrUpgradeAction
 
     /**
      * Get effective user name for the current process.
-     *
-     * @return ?string
      */
     protected function getProcessUserName(): ?string
     {

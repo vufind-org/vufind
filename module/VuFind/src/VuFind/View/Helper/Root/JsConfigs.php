@@ -50,8 +50,6 @@ class JsConfigs
      *
      * @param string $key   Config key
      * @param mixed  $value Config value
-     *
-     * @return void
      */
     public function add(string $key, mixed $value): void
     {
@@ -60,8 +58,6 @@ class JsConfigs
 
     /**
      * Generate JSON from the internal array.
-     *
-     * @return string
      */
     public function getJSON(): string
     {
@@ -73,8 +69,6 @@ class JsConfigs
 
     /**
      * Return this helper instance.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

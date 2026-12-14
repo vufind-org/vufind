@@ -53,8 +53,6 @@ abstract class AbstractBase implements SMSInterface
      * Filter bad characters from a phone number.
      *
      * @param string $num Phone number to filter
-     *
-     * @return string
      */
     protected function filterPhoneNumber(string $num): string
     {
@@ -64,8 +62,6 @@ abstract class AbstractBase implements SMSInterface
 
     /**
      * Get validation type for phone numbers.
-     *
-     * @return string
      */
     public function getValidationType(): string
     {

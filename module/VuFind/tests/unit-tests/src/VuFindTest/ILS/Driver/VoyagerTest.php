@@ -50,8 +50,6 @@ class VoyagerTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -60,8 +58,6 @@ class VoyagerTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test MARC holdings parsing.
-     *
-     * @return void
      */
     public function testMarcParsing(): void
     {
@@ -116,8 +112,6 @@ class VoyagerTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test that patron usernames are correctly encoded during login.
-     *
-     * @return void
      */
     public function testUsernameEncodingDuringLogin(): void
     {
@@ -141,8 +135,6 @@ class VoyagerTest extends \VuFindTest\Unit\ILSDriverTestCase
      * Get a Voyager driver customized to return a mock SQL response.
      *
      * @param MockObject&PDOStatement $mockResult Mock result to return from executeSQL
-     *
-     * @return Voyager
      */
     protected function getDriverWithMockSqlResponse(MockObject&PDOStatement $mockResult): Voyager
     {

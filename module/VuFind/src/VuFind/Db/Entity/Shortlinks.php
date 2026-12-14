@@ -86,8 +86,6 @@ class Shortlinks implements ShortlinksEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -96,8 +94,6 @@ class Shortlinks implements ShortlinksEntityInterface
 
     /**
      * Get the path of the URL.
-     *
-     * @return string
      */
     public function getPath(): string
     {
@@ -109,8 +105,6 @@ class Shortlinks implements ShortlinksEntityInterface
      * shortened URLs are always assumed to be within the hostname where VuFind is running.
      *
      * @param string $path Path
-     *
-     * @return static
      */
     public function setPath(string $path): static
     {
@@ -120,8 +114,6 @@ class Shortlinks implements ShortlinksEntityInterface
 
     /**
      * Get shortlinks hash.
-     *
-     * @return ?string
      */
     public function getHash(): ?string
     {
@@ -132,8 +124,6 @@ class Shortlinks implements ShortlinksEntityInterface
      * Set shortlinks hash.
      *
      * @param ?string $hash Shortlinks hash
-     *
-     * @return static
      */
     public function setHash(?string $hash): static
     {
@@ -143,8 +133,6 @@ class Shortlinks implements ShortlinksEntityInterface
 
     /**
      * Get creation timestamp.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -156,8 +144,6 @@ class Shortlinks implements ShortlinksEntityInterface
      * Set creation timestamp.
      *
      * @param DateTime $dateTime Creation timestamp
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {

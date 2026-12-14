@@ -141,8 +141,6 @@ class Spellcheck implements IteratorAggregate, Countable
 
     /**
      * Return aggregated iterator.
-     *
-     * @return Traversable
      */
     public function getIterator(): Traversable
     {
@@ -153,8 +151,6 @@ class Spellcheck implements IteratorAggregate, Countable
 
     /**
      * Return number of terms.
-     *
-     * @return int
      */
     public function count(): int
     {

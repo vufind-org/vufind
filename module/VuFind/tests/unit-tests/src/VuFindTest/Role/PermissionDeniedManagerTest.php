@@ -76,8 +76,6 @@ class PermissionDeniedManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a correctly configured template.
-     *
-     * @return void
      */
     public function testTemplateConfig(): void
     {
@@ -101,8 +99,6 @@ class PermissionDeniedManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a correctly configured exception.
-     *
-     * @return void
      */
     public function testExceptionConfig(): void
     {
@@ -121,8 +117,6 @@ class PermissionDeniedManagerTest extends \PHPUnit\Framework\TestCase
      * Test an empty permission section.
      *
      * The getDeniedActionBehavior method should return false as the PermissionDeniedManager has nothing to do.
-     *
-     * @return void
      */
     public function testEmptyConfig(): void
     {
@@ -140,8 +134,6 @@ class PermissionDeniedManagerTest extends \PHPUnit\Framework\TestCase
      * Test a non existent permission section.
      *
      * The getDeniedActionBehavior method should return false as the PermissionDeniedManager has nothing to do.
-     *
-     * @return void
      */
     public function testNonExistentConfig(): void
     {
@@ -157,8 +149,6 @@ class PermissionDeniedManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that legacy default controller behavior configuration throws an exception.
-     *
-     * @return void
      */
     public function testLegacyDefaultConfigException(): void
     {
@@ -175,8 +165,6 @@ class PermissionDeniedManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that legacy permission-specific controller behavior configuration throws an exception.
-     *
-     * @return void
      */
     public function testLegacyPermissionSpecificConfigException(): void
     {

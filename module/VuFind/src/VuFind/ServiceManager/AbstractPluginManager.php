@@ -71,7 +71,6 @@ abstract class AbstractPluginManager extends Base
      * @param mixed $instance Plugin to validate
      *
      * @throws InvalidServiceException if invalid
-     * @return void
      */
     public function validate(mixed $instance): void
     {

@@ -79,8 +79,6 @@ class Results extends \VuFind\Search\Base\Results
      * Store an empty response with an error message instead of performing a search.
      *
      * @param string|array $error Error message(s) to display to user.
-     *
-     * @return void
      */
     protected function storeErrorResponse(string|array $error): void
     {
@@ -91,8 +89,6 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
     protected function performSearch(): void
     {
@@ -151,8 +147,6 @@ class Results extends \VuFind\Search\Base\Results
      * of results.  EDS "filters" can also include expanders.
      *
      * @param ParamBag $params The params
-     *
-     * @return bool
      */
     public function paramsIncludeLimiter(ParamBag $params): bool
     {
@@ -180,8 +174,6 @@ class Results extends \VuFind\Search\Base\Results
 
     /**
      * Get an array of the record ID mapped to its score.
-     *
-     * @return array
      */
     public function getScores(): array
     {
@@ -194,8 +186,6 @@ class Results extends \VuFind\Search\Base\Results
 
     /**
      * Getting the highest relevance of all the results.
-     *
-     * @return ?float
      */
     public function getMaxScore(): ?float
     {

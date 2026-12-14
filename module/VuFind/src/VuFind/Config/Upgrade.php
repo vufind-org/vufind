@@ -119,8 +119,6 @@ class Upgrade implements LoggerAwareInterface
      * Set write mode.
      *
      * @param bool $writeMode Write mode (true for enabling and false for disabling writing)
-     *
-     * @return void
      */
     public function setWriteMode(bool $writeMode): void
     {
@@ -131,8 +129,6 @@ class Upgrade implements LoggerAwareInterface
      * Run through all of the necessary upgrading.
      *
      * @param string $newVersion Version to upgrade to
-     *
-     * @return void
      */
     public function run(string $newVersion): void
     {
@@ -180,8 +176,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Get unprocessed configurations.
-     *
-     * @return array
      */
     public function getOldConfigs(): array
     {
@@ -190,8 +184,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Get processed configurations.
-     *
-     * @return array
      */
     public function getNewConfigs(): array
     {
@@ -200,8 +192,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Get upgraded configurations.
-     *
-     * @return array
      */
     public function getUpgradedConfigs(): array
     {
@@ -210,8 +200,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Get warning strings generated during upgrade process.
-     *
-     * @return array
      */
     public function getWarnings(): array
     {
@@ -222,8 +210,6 @@ class Upgrade implements LoggerAwareInterface
      * Add a warning message.
      *
      * @param string $msg Warning message.
-     *
-     * @return void
      */
     protected function addWarning(string $msg): void
     {
@@ -235,8 +221,6 @@ class Upgrade implements LoggerAwareInterface
      *
      * @param string $from Relative path of source
      * @param string $to   Relative path of destination
-     *
-     * @return void
      */
     protected function moveRenamedConfig(string $from, string $to): void
     {
@@ -262,8 +246,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Load all of the user's existing configurations.
-     *
-     * @return void
      */
     protected function loadConfigs(): void
     {
@@ -301,8 +283,6 @@ class Upgrade implements LoggerAwareInterface
      * @param string                   $name        Identifier for the configuration
      * @param ConfigLocationInterface  $newLocation Location of new configuration
      * @param ?ConfigLocationInterface $oldLocation Optional location of old configuration
-     *
-     * @return void
      */
     protected function registerConfigToUpgrade(
         string $name,
@@ -326,8 +306,6 @@ class Upgrade implements LoggerAwareInterface
      * @param string $configName   Name of the configuration being updated.
      * @param ?array $fullSections Array of section names that need to be fully
      * overridden (as opposed to overridden on a setting-by-setting basis).
-     *
-     * @return void
      */
     protected function applyOldSettings(string $configName, ?array $fullSections = null): void
     {
@@ -350,7 +328,6 @@ class Upgrade implements LoggerAwareInterface
      * @param bool   $forceCreation Force the creation of the config even if it does not exist yet.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function saveModifiedConfig(string $configName, bool $forceCreation = false): void
     {
@@ -393,8 +370,6 @@ class Upgrade implements LoggerAwareInterface
      *
      * @param string  $setting Name of setting in [Site] section to check.
      * @param ?string $default Default value to use if invalid option was found.
-     *
-     * @return void
      */
     protected function checkTheme(string $setting, ?string $default = null): void
     {
@@ -434,8 +409,6 @@ class Upgrade implements LoggerAwareInterface
      *
      * @param array  $config Configuration to check
      * @param string $site   Site name to check
-     *
-     * @return void
      */
     protected function checkObsoleteCoverOrReviewConfig(array $config, string $site): void
     {
@@ -457,7 +430,6 @@ class Upgrade implements LoggerAwareInterface
      * @param string $newVersion Version to upgrade to
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeConfig(string $newVersion): void
     {
@@ -740,8 +712,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Translate obsolete permission settings.
-     *
-     * @return void
      */
     protected function upgradeAdminPermissions(): void
     {
@@ -777,8 +747,6 @@ class Upgrade implements LoggerAwareInterface
      * @param array  $array Array to rewrite
      * @param string $old   Old key name
      * @param string $new   New key name
-     *
-     * @return array
      */
     protected function changeArrayKey(array $array, string $old, string $new): array
     {
@@ -798,8 +766,6 @@ class Upgrade implements LoggerAwareInterface
      *
      * @param string $old Old field name
      * @param string $new New field name
-     *
-     * @return void
      */
     protected function renameFacet(string $old, string $new): void
     {
@@ -829,7 +795,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade facets.ini and Collection.ini (since these are tied together).
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeFacetsAndCollection(): void
     {
@@ -856,7 +821,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade searches.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeSearches(): void
     {
@@ -896,7 +860,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade sms.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeSms(): void
     {
@@ -908,7 +871,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade EDS.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeEDS(): void
     {
@@ -919,7 +881,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade EPF.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeEPF(): void
     {
@@ -932,7 +893,6 @@ class Upgrade implements LoggerAwareInterface
      * @param string $configName Config name
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeEbsco(string $configName): void
     {
@@ -1018,8 +978,6 @@ class Upgrade implements LoggerAwareInterface
      * @param string $section                      Section to change
      * @param string $lineIdentifierKey            Identifier key to filter
      * @param string $lineIdentifierValue          Identifier value to filter
-     *
-     * @return void
      */
     protected function setEbscoItemFilter(
         array &$newRecordDataFormatterConfig,
@@ -1040,7 +998,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade Summon.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeSummon(): void
     {
@@ -1068,8 +1025,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Translate obsolete permission settings.
-     *
-     * @return void
      */
     protected function upgradeSummonPermissions(): void
     {
@@ -1105,7 +1060,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade Primo.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradePrimo(): void
     {
@@ -1125,8 +1079,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Translate obsolete permission settings.
-     *
-     * @return void
      */
     protected function upgradePrimoPermissions(): void
     {
@@ -1178,8 +1130,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Translate obsolete server settings.
-     *
-     * @return void
      */
     protected function upgradePrimoServerSettings(): void
     {
@@ -1213,8 +1163,6 @@ class Upgrade implements LoggerAwareInterface
      * being worked on and will be written to disk shortly), but we need to
      * modify the searches.ini/facets.ini settings in the oldConfigs property
      * (because they have not been processed yet).
-     *
-     * @return void
      */
     protected function upgradeShardSettings(): void
     {
@@ -1256,7 +1204,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade permissionBehavior.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradePermissionBehavior(): void
     {
@@ -1298,7 +1245,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade Search2.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeSearch2(): void
     {
@@ -1318,7 +1264,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade combined.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeCombined(): void
     {
@@ -1336,7 +1281,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade RecordTabs.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeRecordTabs(): void
     {
@@ -1354,7 +1298,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade HierarchyDefault.ini and HierarchyFlat.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeHierarchyConfigs(): void
     {
@@ -1376,7 +1319,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade permissions.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradePermissions(): void
     {
@@ -1389,7 +1331,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade sitemap.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeSitemap(): void
     {
@@ -1407,7 +1348,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade channels.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeChannels(): void
     {

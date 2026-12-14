@@ -604,8 +604,6 @@ class ConfigSettingCaseChecker
 
     /**
      * Get mappings for all configuration files.
-     *
-     * @return array
      */
     public function getMappings(): array
     {
@@ -818,8 +816,6 @@ class ConfigSettingCaseChecker
      * Get a value map for a rule.
      *
      * @param array $rule Rule
-     *
-     * @return array
      */
     protected function getValueMap(array $rule): array
     {
@@ -839,8 +835,6 @@ class ConfigSettingCaseChecker
      *
      * @param string $name   Section or setting name
      * @param string $filter Filter
-     *
-     * @return bool
      */
     protected function nameMatchesFilter(string $name, string $filter): bool
     {
@@ -860,8 +854,6 @@ class ConfigSettingCaseChecker
      * @param array   $valueMap Value map
      * @param ?String $split    Character to split the value on, or null for no splitting
      * @param ?int    $index    Index to process with split value, or null for 0
-     *
-     * @return mixed
      */
     protected function processValue(mixed $value, array $valueMap, ?string $split, ?int $index): mixed
     {

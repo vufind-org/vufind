@@ -124,8 +124,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Return this object.
-     *
-     * @return \VuFind\View\Helper\Root\CookieConsent
      */
     public function __invoke(): \VuFind\View\Helper\Root\CookieConsent
     {
@@ -136,8 +134,6 @@ class CookieConsent implements TranslatorAwareInterface
      * Render cookie consent.
      *
      * @param ?string $type Dialog type (only valid option is 'bottom'; null value will disable cookie consent)
-     *
-     * @return string
      */
     public function render(?string $type = null): string
     {
@@ -164,8 +160,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Check if the cookie consent mechanism is enabled.
-     *
-     * @return bool
      */
     public function isEnabled(): bool
     {
@@ -174,8 +168,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Get controlled VuFind services (services integrated into VuFind).
-     *
-     * @return array
      */
     public function getControlledVuFindServices(): array
     {
@@ -196,8 +188,6 @@ class CookieConsent implements TranslatorAwareInterface
      * Checks the consent cookie for accepted category information
      *
      * @param string $category Category
-     *
-     * @return bool
      */
     public function isCategoryAccepted(string $category): bool
     {
@@ -214,8 +204,6 @@ class CookieConsent implements TranslatorAwareInterface
      * Check if a VuFind service is allowed.
      *
      * @param string $service Service
-     *
-     * @return bool
      */
     public function isServiceAllowed(string $service): bool
     {
@@ -279,8 +267,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Check for consent given for another revision.
-     *
-     * @return bool
      */
     public function isInvalidConsentRevision(): bool
     {
@@ -292,8 +278,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Get the enabled cookie categories.
-     *
-     * @return array
      */
     public function getEnabledCategories(): array
     {
@@ -303,8 +287,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Get consent category configuration.
-     *
-     * @return array
      */
     public function getCategoryConfig(): array
     {
@@ -330,8 +312,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Check if non-essential categories are available.
-     *
-     * @return bool
      */
     public function hasNonEssentialCategories(): bool
     {
@@ -345,8 +325,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Get cookie consent configuration.
-     *
-     * @return array
      */
     public function getConsentConfig(): array
     {
@@ -368,8 +346,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Get placeholders for strings.
-     *
-     * @return array
      */
     protected function getPlaceholders(): array
     {
@@ -387,8 +363,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Get current host name.
-     *
-     * @return string
      */
     protected function getHostName(): string
     {
@@ -400,8 +374,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Get current consent revision.
-     *
-     * @return int
      */
     protected function getConsentRevision(): int
     {
@@ -412,8 +384,6 @@ class CookieConsent implements TranslatorAwareInterface
      * Get current consent data.
      *
      * @param bool $ignoreRevision Ignore revision mismatch?
-     *
-     * @return array
      */
     protected function getCurrentConsent(bool $ignoreRevision = false): array
     {

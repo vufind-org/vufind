@@ -71,8 +71,6 @@ class DeminifyAction extends AbstractTemplateRenderingAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -104,8 +102,6 @@ class DeminifyAction extends AbstractTemplateRenderingAction
      * Fetch the query builder for the specified search backend. Return null if unavailable.
      *
      * @param string $id Backend ID
-     *
-     * @return ?object
      */
     protected function getQueryBuilder(string $id): ?object
     {

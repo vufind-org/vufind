@@ -46,8 +46,6 @@ trait ExplodeSettingTrait
      * @param string    $value               Setting value
      * @param ?callable $formatValueCallback Optional callback to format values
      * @param string    $separator           Separator
-     *
-     * @return array
      */
     protected function explodeSetting(
         string $value,
@@ -69,8 +67,6 @@ trait ExplodeSettingTrait
      *
      * @param string    $value               Setting value
      * @param ?callable $formatValueCallback Optional callback to format values
-     *
-     * @return array
      */
     protected function explodeListSetting(string $value, ?callable $formatValueCallback = null): array
     {
