@@ -90,7 +90,7 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return CopyStringCommand
      */
-    protected function getSuccessfulMockCommand($expectedString = 'baz')
+    protected function getSuccessfulMockCommand($expectedString = 'baz'): \PHPUnit\Framework\MockObject\MockObject
     {
         $expectedPath = realpath($this->languageFixtureDir) . '/foo/en.ini';
         $normalizer = $this->getMockNormalizer();
