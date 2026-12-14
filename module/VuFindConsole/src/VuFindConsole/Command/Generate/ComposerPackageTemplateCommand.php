@@ -54,22 +54,16 @@ class ComposerPackageTemplateCommand extends AbstractCommand
 {
     /**
      * InputInterface for re-use in certain methods.
-     *
-     * @var InputInterface
      */
     protected InputInterface $input;
 
     /**
      * OutputInterface for re-use in certain methods.
-     *
-     * @var OutputInterface
      */
     protected OutputInterface $output;
 
     /**
      * Filesystem for re-use in certain methods.
-     *
-     * @var Filesystem
      */
     protected Filesystem $filesystem;
 
@@ -143,8 +137,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
 
     /**
      * Configure the command.
-     *
-     * @return void
      */
     protected function configure(): void
     {
@@ -249,8 +241,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
 
     /**
      * Generate composer.json.
-     *
-     * @return void
      */
     protected function generateComposerJson(): void
     {
@@ -312,8 +302,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
 
     /**
      * Generate sample module.
-     *
-     * @return void
      */
     protected function generateModule(): void
     {
@@ -339,8 +327,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
      * Rewrite namespace in a PHP code file.
      *
      * @param string $path Path to PHP file
-     *
-     * @return void
      */
     protected function rewriteNamespace(string $path): void
     {
@@ -351,8 +337,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
 
     /**
      * Generate build.xml.
-     *
-     * @return void
      */
     protected function generateBuildXml(): void
     {
@@ -373,8 +357,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
      * This method so far only creates a sample config folder with a mymodule.ini file.
      * - How will the file be accessed from the module, themes, ...?
      * - Should we also add a sample config reader to the module? (is adding a module a prerequisite)?
-     *
-     * @return void
      */
     protected function generateConfigIni(): void
     {
@@ -398,8 +380,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
 
     /**
      * Generate sample mixin.
-     *
-     * @return void
      */
     protected function generateMixin(): void
     {
@@ -415,8 +395,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
 
     /**
      * Generate QA tool configs (copy from VuFind & adjust paths).
-     *
-     * @return void
      */
     protected function generateQAToolConfig(): void
     {
@@ -444,8 +422,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
      * Rewrite paths in a PHP-CS related file (phpcs.xml).
      *
      * @param array $pathsToInsert Paths that PHP-CS should check in this configuration.
-     *
-     * @return void
      */
     protected function rewritePhpCsPaths(array $pathsToInsert): void
     {
@@ -491,8 +467,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
      *
      * @param string $configFilename Name of the config file
      * @param array  $pathsToInsert  Paths that PHP-CS-Fixer should check in this configuration.
-     *
-     * @return void
      */
     protected function rewritePhpCsFixerPaths(string $configFilename, array $pathsToInsert): void
     {
@@ -519,8 +493,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
      * Rewrite paths in a PHPstan related file.
      *
      * @param string $configFilename Name of the config file
-     *
-     * @return void
      */
     protected function rewritePhpStanPaths(string $configFilename): void
     {
@@ -556,8 +528,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
      * Rewrite paths in a Rector related file.
      *
      * @param array $pathsToInsert Paths that Rector should check in this configuration.
-     *
-     * @return void
      */
     protected function rewriteRectorPaths(array $pathsToInsert): void
     {
@@ -578,8 +548,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
 
     /**
      * Generate .github directory with workflows.
-     *
-     * @return void
      */
     protected function generateGitHubWorkflows(): void
     {
@@ -598,8 +566,6 @@ class ComposerPackageTemplateCommand extends AbstractCommand
      * https://symfony.com/doc/current/components/filesystem.html
      *
      * @param string $path Path for file_get_contents
-     *
-     * @return string
      */
     protected function readFile(string $path): string
     {
