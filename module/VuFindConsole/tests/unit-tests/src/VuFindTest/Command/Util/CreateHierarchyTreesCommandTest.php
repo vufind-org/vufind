@@ -168,7 +168,7 @@ class CreateHierarchyTreesCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testPopulatingEverything()
+    public function testPopulatingEverything(): void
     {
         $tree = $this->getMockTreeSource();
         $tree->expects($this->once())->method('getJSON')

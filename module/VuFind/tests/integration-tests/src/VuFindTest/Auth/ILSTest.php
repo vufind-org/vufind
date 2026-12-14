@@ -132,7 +132,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testCreateIsDisallowed()
+    public function testCreateIsDisallowed(): void
     {
         $this->assertFalse($this->getAuth()->supportsCreation());
     }
@@ -160,7 +160,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testLoginWithBlankUsername()
+    public function testLoginWithBlankUsername(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
 
@@ -173,7 +173,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testLoginWithBlankPassword()
+    public function testLoginWithBlankPassword(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
 
@@ -186,7 +186,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testBadLoginResponse()
+    public function testBadLoginResponse(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
 
@@ -205,7 +205,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testLogin()
+    public function testLogin(): void
     {
         $response = [
             'cat_username' => 'testuser', 'cat_password' => 'testpass',
@@ -225,7 +225,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testLoginWithMissingCatId()
+    public function testLoginWithMissingCatId(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
         $this->expectExceptionMessage('authentication_error_technical');
@@ -251,7 +251,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testUpdateUserPasswordWithEmptyValue()
+    public function testUpdateUserPasswordWithEmptyValue(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
         $this->expectExceptionMessage('Password cannot be blank');
@@ -272,7 +272,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testUpdateUserPasswordWithoutLoggedInUser()
+    public function testUpdateUserPasswordWithoutLoggedInUser(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
         $this->expectExceptionMessage('authentication_error_technical');
@@ -292,7 +292,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testUpdateUserPasswordWithMismatch()
+    public function testUpdateUserPasswordWithMismatch(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
         $this->expectExceptionMessage('Passwords do not match');
@@ -313,7 +313,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testUpdateUserPassword()
+    public function testUpdateUserPassword(): void
     {
         $request = $this->getLoginRequest(
             [
@@ -336,7 +336,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testUpdateUserPasswordUsingCatIdField()
+    public function testUpdateUserPasswordUsingCatIdField(): void
     {
         $request = $this->getLoginRequest(
             [

@@ -78,7 +78,7 @@ class EdsTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testGetSuggestions()
+    public function testGetSuggestions(): void
     {
         $backend = $this->getMockBackend();
         $manager = $this->getMockBackendManager($backend);
@@ -95,7 +95,7 @@ class EdsTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testGetSuggestionsWithNonDefaultConfiguration()
+    public function testGetSuggestionsWithNonDefaultConfiguration(): void
     {
         $backend = $this->getMockBackend();
         $manager = $this->getMockBackendManager($backend);

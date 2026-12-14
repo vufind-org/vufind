@@ -48,7 +48,7 @@ class DynamicRoleProviderTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testConfiguration()
+    public function testConfiguration(): void
     {
         $config = [
             'testRequireAny' => [

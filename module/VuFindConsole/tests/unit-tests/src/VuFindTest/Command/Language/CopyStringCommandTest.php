@@ -69,7 +69,7 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testWithoutParameters()
+    public function testWithoutParameters(): void
     {
         $this->expectException(
             \Symfony\Component\Console\Exception\RuntimeException::class
@@ -117,7 +117,7 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testSuccessWithMinimalParameters()
+    public function testSuccessWithMinimalParameters(): void
     {
         $command = $this->getSuccessfulMockCommand();
         $commandTester = new CommandTester($command);
@@ -134,7 +134,7 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testSuccessWithReplaceOptionAndDefaultDelimiter()
+    public function testSuccessWithReplaceOptionAndDefaultDelimiter(): void
     {
         $command = $this->getSuccessfulMockCommand('transformed');
         $commandTester = new CommandTester($command);
@@ -157,7 +157,7 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testSuccessWithReplaceOptionAndCustomDelimiter()
+    public function testSuccessWithReplaceOptionAndCustomDelimiter(): void
     {
         $command = $this->getSuccessfulMockCommand('transformed');
         $commandTester = new CommandTester($command);
@@ -181,7 +181,7 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testFailureWithMissingTextDomain()
+    public function testFailureWithMissingTextDomain(): void
     {
         $command = $this->getMockCommand();
         $commandTester = new CommandTester($command);

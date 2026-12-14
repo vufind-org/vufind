@@ -273,7 +273,7 @@ class WorldCat2Test extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('methodTests')]
-    public function testMethod(string $method, $expected, ?string $fixture = null, array $config = [])
+    public function testMethod(string $method, $expected, ?string $fixture = null, array $config = []): void
     {
         $driver = new WorldCat2($config, $config, $config);
         if ($fixture) {

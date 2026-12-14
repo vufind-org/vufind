@@ -51,7 +51,7 @@ class Base62Test extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('exampleProvider')]
-    public function testEncode($input, $expected)
+    public function testEncode($input, $expected): void
     {
         $base62 = new Base62();
         $this->assertEquals($expected, $base62->encode($input));
@@ -66,7 +66,7 @@ class Base62Test extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('exampleProvider')]
-    public function testDecode($expected, $input)
+    public function testDecode($expected, $input): void
     {
         $base62 = new Base62();
         $this->assertEquals($expected, $base62->decode($input));

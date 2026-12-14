@@ -354,7 +354,7 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testSaveSearch')]
-    public function testNotificationsInSearchToolbar()
+    public function testNotificationsInSearchToolbar(): void
     {
         // Add a search to history...
         $page = $this->performSearch('employment');
@@ -394,7 +394,7 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testNotificationsInSearchToolbar')]
-    public function testNotificationsInSearchToolbarDeduplication()
+    public function testNotificationsInSearchToolbarDeduplication(): void
     {
         // Perform the same search as the previous test, and turn on notifications.
         $this->performSearch('employment');
@@ -426,7 +426,7 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testNotificationsInSearchToolbar')]
-    public function testNotificationsInSearchHistoryDeduplication()
+    public function testNotificationsInSearchHistoryDeduplication(): void
     {
         // Perform the same search as the previous test, and turn on notifications.
         $this->performSearch('employment');

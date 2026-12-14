@@ -59,7 +59,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testCheckContextDefaults()
+    public function testCheckContextDefaults(): void
     {
         $config = [
             'url' => 'http://foo/bar',
@@ -76,7 +76,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testCheckContextWithOverrides()
+    public function testCheckContextWithOverrides(): void
     {
         $config = [
             'url' => 'http://foo/bar',
@@ -95,7 +95,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testCheckContextNoUrl()
+    public function testCheckContextNoUrl(): void
     {
         $driver = $this->getMockDriver();
         $openUrl = ($this->getOpenUrl())($driver, 'results');
@@ -110,7 +110,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testCheckExcludedRecordsRulesFalse()
+    public function testCheckExcludedRecordsRulesFalse(): void
     {
         $fixture = $this->getJsonFixture('openurlrules/rule1.json');
         $helper = $this->getOpenUrl($fixture, $this->rulesConfig);
@@ -124,7 +124,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testCheckExcludedRecordsRulesTrue()
+    public function testCheckExcludedRecordsRulesTrue(): void
     {
         $fixture = $this->getJsonFixture('openurlrules/rule2.json');
         $helper = $this->getOpenUrl($fixture, $this->rulesConfig);
@@ -139,7 +139,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testCheckExcludedRecordsRulesFalseDueToWildcardFailure()
+    public function testCheckExcludedRecordsRulesFalseDueToWildcardFailure(): void
     {
         $driver = $this->getMockDriver(
             'fake-data',
@@ -159,7 +159,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testCheckSupportedRecordsRulesFalse()
+    public function testCheckSupportedRecordsRulesFalse(): void
     {
         $fixture = $this->getJsonFixture('openurlrules/rule3.json');
         $helper = $this->getOpenUrl($fixture, $this->rulesConfig);
@@ -174,7 +174,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testCheckSupportedRecordsRulesWithWildcardStillFalse()
+    public function testCheckSupportedRecordsRulesWithWildcardStillFalse(): void
     {
         $driver = $this->getMockDriver(
             'fake-openurl',
@@ -193,7 +193,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testCheckSupportedRecordsRulesTrue()
+    public function testCheckSupportedRecordsRulesTrue(): void
     {
         $fixture = $this->getJsonFixture('openurlrules/rule4.json');
         $helper = $this->getOpenUrl($fixture, $this->rulesConfig);
@@ -207,7 +207,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testRecordDriverClassInRules()
+    public function testRecordDriverClassInRules(): void
     {
         $formats = ['Article'];
         $defaultDriver = $this->getMockDriver(

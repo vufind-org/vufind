@@ -49,7 +49,7 @@ class FavoriteFacetsTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testFacetInitWithDisabledTags()
+    public function testFacetInitWithDisabledTags(): void
     {
         $results = $this->getMockResults();
         $params = $results->getParams();
@@ -62,7 +62,7 @@ class FavoriteFacetsTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testFacetInitWithEnabledTags()
+    public function testFacetInitWithEnabledTags(): void
     {
         $results = $this->getMockResults();
         $params = $results->getParams();

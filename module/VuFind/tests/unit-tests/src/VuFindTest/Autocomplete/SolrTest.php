@@ -50,7 +50,7 @@ class SolrTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testSetConfigDefaults()
+    public function testSetConfigDefaults(): void
     {
         $solr = new Solr($this->getMockResultsPluginManager(allowDefaultFallback: true));
         $solr->setConfig('');
@@ -85,7 +85,7 @@ class SolrTest extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('setConfigProvider')]
-    public function testSetConfig(string $config, array $expectedFilters, ?int $expectedLimit)
+    public function testSetConfig(string $config, array $expectedFilters, ?int $expectedLimit): void
     {
         $solr = new Solr($this->getMockResultsPluginManager(allowDefaultFallback: true));
         $solr->setConfig($config);

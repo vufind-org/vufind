@@ -13,6 +13,7 @@ use Rector\PHPUnit\PHPUnit120\Rector\CallLike\CreateStubOverCreateMockArgRector;
 use Rector\PHPUnit\PHPUnit120\Rector\ClassMethod\ExpressionCreateMockToCreateStubRector;
 use Rector\PHPUnit\Set\PHPUnitSetList;
 use Rector\Privatization\Rector\Class_\FinalizeTestCaseClassRector;
+use Rector\TypeDeclaration\Rector\Class_\AddTestsVoidReturnTypeWhereNoReturnRector;
 
 return RectorConfig::configure()
     ->withCache(
@@ -39,10 +40,12 @@ return RectorConfig::configure()
         ExpressionCreateMockToCreateStubRector::class, // buggy, replaces method on wrong classes as of 2.4.3
         DeclareStrictTypesTestsRector::class,
         FinalizeTestCaseClassRector::class,
+        AddTestsVoidReturnTypeWhereNoReturnRector::class,
+
     ])
     ->withRules([
         UseIdenticalOverEqualWithSameTypeRector::class,
     ])
-    ->withTypeCoverageLevel(1)
+    ->withTypeCoverageLevel(2)
     ->withDeadCodeLevel(6)
     ->withCodeQualityLevel(23);

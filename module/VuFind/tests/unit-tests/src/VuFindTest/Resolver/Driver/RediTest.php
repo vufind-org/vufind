@@ -74,7 +74,7 @@ class RediTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testParseLinks()
+    public function testParseLinks(): void
     {
         $conn = $this->createConnector('redi.xhtml');
         $openUrl = $this->getFixture('openurl/redi');

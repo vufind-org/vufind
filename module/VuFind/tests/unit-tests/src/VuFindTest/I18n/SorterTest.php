@@ -150,7 +150,7 @@ class SorterTest extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('compareProvider')]
-    public function testCompare($test, $expected)
+    public function testCompare($test, $expected): void
     {
         $sorter = $this->getSorterForTest($test);
         $result =  $sorter->compare($test['strings'][0], $test['strings'][1]);
@@ -245,7 +245,7 @@ class SorterTest extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('sortProvider')]
-    public function testSort($test, $expected)
+    public function testSort($test, $expected): void
     {
         $sorter = $this->getSorterForTest($test);
         $result = $sorter->sort($test['input']);
@@ -319,7 +319,7 @@ class SorterTest extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('asortProvider')]
-    public function testAsort($test, $expected)
+    public function testAsort($test, $expected): void
     {
         $sorter = $this->getSorterForTest($test);
         $result = $sorter->asort($test['input']);
@@ -362,7 +362,7 @@ class SorterTest extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('natsortProvider')]
-    public function testNatsort($test, $expected)
+    public function testNatsort($test, $expected): void
     {
         $sorter = $this->getSorterForTest($test);
         $result = $sorter->natsort($test['input']);

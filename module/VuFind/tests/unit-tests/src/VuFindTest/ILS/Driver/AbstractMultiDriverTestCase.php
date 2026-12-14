@@ -61,7 +61,7 @@ abstract class AbstractMultiDriverTestCase extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testInitialization()
+    public function testInitialization(): void
     {
         $driver = $this->initDriver();
         $driverList = $this->getProperty($driver, 'drivers');
@@ -73,7 +73,7 @@ abstract class AbstractMultiDriverTestCase extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testMissingConfiguration()
+    public function testMissingConfiguration(): void
     {
         $this->expectException(\VuFind\Exception\ILS::class);
 
@@ -91,7 +91,7 @@ abstract class AbstractMultiDriverTestCase extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testILSConfigurationPathWithoutDriverConfigPath()
+    public function testILSConfigurationPathWithoutDriverConfigPath(): void
     {
         $mockConfigManager = $this->getMockConfigManager(
             ['d1' => ['config' => 'values']],
@@ -116,7 +116,7 @@ abstract class AbstractMultiDriverTestCase extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testILSConfigurationPathWithDriverConfigPath()
+    public function testILSConfigurationPathWithDriverConfigPath(): void
     {
         $mockConfigManager = $this->getMockConfigManager(
             ['configpath/d1' => ['config' => 'values']],
@@ -169,7 +169,7 @@ abstract class AbstractMultiDriverTestCase extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testGetDriver()
+    public function testGetDriver(): void
     {
         //Set up the mock driver to be retrieved
         $ILS = $this->getMockILS('Voyager', ['init', 'setConfig']);
@@ -200,7 +200,7 @@ abstract class AbstractMultiDriverTestCase extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testGetDriverConfig()
+    public function testGetDriverConfig(): void
     {
         $configData = ['config' => 'values'];
         $driver = $this->initDriver();

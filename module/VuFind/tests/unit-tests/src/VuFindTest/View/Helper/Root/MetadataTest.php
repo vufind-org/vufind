@@ -104,7 +104,7 @@ class MetadataTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testMetadata()
+    public function testMetadata(): void
     {
         $helper = new Metadata(
             $this->getPluginManager(),

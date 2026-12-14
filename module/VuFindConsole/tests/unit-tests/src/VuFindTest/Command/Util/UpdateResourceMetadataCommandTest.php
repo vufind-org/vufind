@@ -78,7 +78,7 @@ class UpdateResourceMetadataCommandTest extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('updateProvider')]
-    public function testUpdate(array $commandParams, array $expectedFindParams)
+    public function testUpdate(array $commandParams, array $expectedFindParams): void
     {
         $resource = $this->createMock(ResourceEntityInterface::class);
         $resource->expects($this->once())

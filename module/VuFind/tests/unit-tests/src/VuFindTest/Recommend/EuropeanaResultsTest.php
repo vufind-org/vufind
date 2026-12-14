@@ -55,7 +55,7 @@ class EuropeanaResultsTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testResponseParsing()
+    public function testResponseParsing(): void
     {
         $europeana = new EuropeanaResults('fakekey');
         $europeana->setHttpService($this->getHttpService());

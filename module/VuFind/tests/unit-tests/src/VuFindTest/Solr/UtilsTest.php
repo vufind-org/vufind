@@ -47,7 +47,7 @@ class UtilsTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testParseRange()
+    public function testParseRange(): void
     {
         // basic range test:
         $result = Utils::parseRange('[1 TO 100]');
@@ -117,7 +117,7 @@ class UtilsTest extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('sanitizeDateProvider')]
-    public function testSanitizeDate($date, $rangeEnd, $expected)
+    public function testSanitizeDate($date, $rangeEnd, $expected): void
     {
         $this->assertEquals($expected, Utils::sanitizeDate($date, $rangeEnd));
     }

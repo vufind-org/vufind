@@ -49,7 +49,7 @@ class FacetCloudTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testGetFacetLimit()
+    public function testGetFacetLimit(): void
     {
         $results = $this->getMockResults();
         $results->getParams()->expects($this->once())->method('getFacetSettings')

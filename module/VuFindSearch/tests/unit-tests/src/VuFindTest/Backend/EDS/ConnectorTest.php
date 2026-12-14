@@ -60,7 +60,7 @@ class ConnectorTest extends TestCase
      *
      * @return void
      */
-    public function testCaching()
+    public function testCaching(): void
     {
         $conn = $this->createConnector('retrieveEdsItem');
 

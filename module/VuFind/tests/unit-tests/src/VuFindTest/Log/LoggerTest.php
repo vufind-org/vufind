@@ -49,7 +49,7 @@ class LoggerTest extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
-    public function testLogException()
+    public function testLogException(): void
     {
         $callback = function ($level, $message, $context = []): bool {
             $expectedContext = <<<CONTEXT
@@ -139,7 +139,7 @@ class LoggerTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testFillInMissingDetails()
+    public function testFillInMissingDetails(): void
     {
         $mockIpReader = $this->createMock(\VuFind\Net\UserIpReader::class);
         $logger = $this->getMockBuilder(\VuFind\Log\Logger::class)

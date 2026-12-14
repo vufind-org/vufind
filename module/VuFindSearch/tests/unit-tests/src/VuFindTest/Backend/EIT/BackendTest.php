@@ -52,7 +52,7 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testRetrieve()
+    public function testRetrieve(): void
     {
         $conn = $this->getConnectorMock(['call']);
         $conn->expects($this->once())
@@ -76,7 +76,7 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testSearch()
+    public function testSearch(): void
     {
         $conn = $this->getConnectorMock(['call']);
         $conn->expects($this->once())
@@ -107,7 +107,7 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testSetQueryBuilder()
+    public function testSetQueryBuilder(): void
     {
         $qb = new QueryBuilder();
         $back = new Backend($this->getConnectorMock(), $this->getRCFactory());
@@ -120,7 +120,7 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testDefaultQueryBuilder()
+    public function testDefaultQueryBuilder(): void
     {
         $back = new Backend($this->getConnectorMock(), $this->getRCFactory());
         $this->assertInstanceOf(QueryBuilder::class, $back->getQueryBuilder());
@@ -131,7 +131,7 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testConstructorSetters()
+    public function testConstructorSetters(): void
     {
         $fact = $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
         $conn = $this->getConnectorMock();

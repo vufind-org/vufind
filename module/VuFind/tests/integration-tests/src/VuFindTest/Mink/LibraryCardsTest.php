@@ -249,7 +249,7 @@ final class LibraryCardsTest extends \VuFindTest\Integration\MinkTestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddCards')]
-    public function testAllowUserLoginDisablesButton()
+    public function testAllowUserLoginDisablesButton(): void
     {
         $this->setUpLibraryCardConfigs(true, ['allowUserLogin' => false]);
         $session = $this->getMinkSession();

@@ -499,7 +499,7 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('unquotedNormalizationProvider')]
-    public function testUnquotedNormalization(string $input, string $expected)
+    public function testUnquotedNormalization(string $input, string $expected): void
     {
         $lh = new LuceneSyntaxHelper(false, false);
         $this->assertEquals(

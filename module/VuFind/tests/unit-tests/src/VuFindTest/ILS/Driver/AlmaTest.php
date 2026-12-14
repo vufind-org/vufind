@@ -197,7 +197,7 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
      *
      * @return void
      */
-    public function testGetCourses()
+    public function testGetCourses(): void
     {
         $this->createConnector('get-courses');
         $result = $this->driver->getCourses();

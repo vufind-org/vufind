@@ -92,7 +92,7 @@ class RetryTraitTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testRetrySuccess()
+    public function testRetrySuccess(): void
     {
         $testClass = $this->getMockRetryTestClass();
 
@@ -114,7 +114,7 @@ class RetryTraitTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testRetryFail()
+    public function testRetryFail(): void
     {
         $testClass = $this->getMockRetryTestClass();
 
@@ -141,7 +141,7 @@ class RetryTraitTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testRetryableExceptionCallback()
+    public function testRetryableExceptionCallback(): void
     {
         $testClass = $this->getMockRetryTestClass();
 
@@ -205,7 +205,7 @@ class RetryTraitTest extends \PHPUnit\Framework\TestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('backoffDataProvider')]
-    public function testBackoff(int $expected, int $attempt, array $options = [])
+    public function testBackoff(int $expected, int $attempt, array $options = []): void
     {
         $testClass = $this->getMockRetryTestClass();
 

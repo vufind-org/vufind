@@ -263,7 +263,7 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      *
      * @return void
      */
-    public function testFirstDefaultLookup()
+    public function testFirstDefaultLookup(): void
     {
         // Set up config manager:
         $this->setupConfig(['IdentifierLinks' => ['resolver' => 'foo,foo2']]);
@@ -301,7 +301,7 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      *
      * @return void
      */
-    public function testFirstExplicitLookup()
+    public function testFirstExplicitLookup(): void
     {
         // Set up config manager:
         $this->setupConfig(
@@ -342,7 +342,7 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      *
      * @return void
      */
-    public function testFirstExplicitLookupMultipleDOIs()
+    public function testFirstExplicitLookupMultipleDOIs(): void
     {
         // Set up config manager:
         $this->setupConfig(
@@ -395,7 +395,7 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      *
      * @return void
      */
-    public function testMergeLookup()
+    public function testMergeLookup(): void
     {
         // Set up config manager:
         $this->setupConfig(

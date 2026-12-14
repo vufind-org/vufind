@@ -58,7 +58,7 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testTokenLoginException()
+    public function testTokenLoginException(): void
     {
         $cookieManager = $this->getCookieManager(
             [
@@ -83,7 +83,7 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testTokenLoginInvalidToken()
+    public function testTokenLoginInvalidToken(): void
     {
         $cookieManager = $this->getCookieManager(
             [
@@ -109,7 +109,7 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testTokenLoginFail()
+    public function testTokenLoginFail(): void
     {
         $userService = $this->createMock(UserServiceInterface::class);
         $cookieManager = $this->getCookieManager(

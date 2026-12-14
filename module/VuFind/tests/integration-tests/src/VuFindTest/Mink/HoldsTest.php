@@ -867,7 +867,7 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPlaceHold')]
-    public function testEditingDifferentPickupLocations()
+    public function testEditingDifferentPickupLocations(): void
     {
         $demoConfig = $this->getDemoIniOverrides();
         $demoConfig['Holds'] = ['updateFields' => 'frozen:frozenThrough:pickUpLocation'];

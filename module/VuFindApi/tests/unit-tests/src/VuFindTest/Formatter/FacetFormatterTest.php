@@ -206,7 +206,7 @@ class FacetFormatterTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testFormatter()
+    public function testFormatter(): void
     {
         $formatter = new \VuFindApi\Formatter\FacetFormatter();
         $request = [
@@ -265,7 +265,7 @@ class FacetFormatterTest extends \PHPUnit\Framework\TestCase
      *
      * @return void
      */
-    public function testFormatterWithFiltering()
+    public function testFormatterWithFiltering(): void
     {
         $formatter = new \VuFindApi\Formatter\FacetFormatter();
         $request = [

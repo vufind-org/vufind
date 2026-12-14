@@ -51,7 +51,7 @@ class HomePageFacetsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @return void
      */
-    public function testNormalFacets()
+    public function testNormalFacets(): void
     {
         $page = $this->getSearchHomePage();
         $this->waitForPageLoad($page);
@@ -118,7 +118,7 @@ class HomePageFacetsTest extends \VuFindTest\Integration\MinkTestCase
      * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('hierarchicalFacetsProvider')]
-    public function testHierarchicalFacets(?string $sort, ?string $defaultSort, string $expectedSort)
+    public function testHierarchicalFacets(?string $sort, ?string $defaultSort, string $expectedSort): void
     {
         $config = [
             'facets' => [
