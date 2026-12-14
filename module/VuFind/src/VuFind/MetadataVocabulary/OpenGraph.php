@@ -29,10 +29,12 @@
 
 namespace VuFind\MetadataVocabulary;
 
+use VuFind\Http\RouteHelper;
 use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\View\Helper\Root\RecordLinker;
 
 use function in_array;
+use function is_array;
 use function is_string;
 
 /**
@@ -62,8 +64,6 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
 
     /**
      * List of allowed formats in OpenGraph.
-     *
-     * @var array
      */
     protected array $allowedFormats = ['article', 'book', 'profile', 'website',
                            'video.movie', 'video.episode', 'video.tv_show', 'video.other',
@@ -71,8 +71,6 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
 
     /**
      * Mapping format strings from the index to legal OpenGraph formats.
-     *
-     * @var array
      */
     protected array $mappedFormats;
 
@@ -84,6 +82,7 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
      * @param array        $config          Config
      * @param array        $openGraphConfig OpenGraph-specific config
      * @param RecordLinker $recordLinker    Record Linker Helper
+     * @param RouteHelper  $routeHelper     Route helper
      * @param string       $absoluteBaseUrl Absolute Base Url
      */
     public function __construct(
@@ -93,6 +92,8 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
         array $openGraphConfig,
         #[Autowire(container: RecordLinker::class)]
         protected RecordLinker $recordLinker,
+        #[Autowire(container: RouteHelper::class)]
+        protected RouteHelper $routeHelper,
         #[Autowire(container: \VuFind\Application\CurrentContext::class, service: 'AbsoluteBaseUrl')]
         protected string $absoluteBaseUrl
     ) {
@@ -130,12 +131,12 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
             $genericData['type'] = $mappedFormats;
         }
 
-        // Image (based on thumbnail):
-        // Pass URL only if the RecordDriver returns a string.
-        // TODO: Pass to CoverGenerator if an array is returned?
+        // Image (directly use URL if given, else generate URL to Cover/Show action)
         $thumbnail = $driver->tryMethod('getThumbnail');
         if (is_string($thumbnail)) {
             $genericData['thumbnail'] = $thumbnail;
+        } elseif (is_array($thumbnail)) {
+            $genericData['thumbnail'] = $this->routeHelper->getUrlFromRoute('cover/show', queryParams: $thumbnail);
         }
 
         // Return the current canonical URL via View helper.
