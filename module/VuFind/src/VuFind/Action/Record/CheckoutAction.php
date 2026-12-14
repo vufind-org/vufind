@@ -179,13 +179,13 @@ class CheckoutAction extends AbstractRecordAction
         $gatheredDetails['barcode'] = $barcode;
 
         // Block invalid checkouts:
-        $flashMessagesHelper = $this->getHelper(FlashMessagesHelper::class);
         $validCheckout = $this->ilsConnection->checkCheckoutIsValid(
             $id,
             $gatheredDetails,
             $patron
         );
         if ((is_array($validCheckout) && !$validCheckout['valid']) || !$validCheckout) {
+            $flashMessagesHelper = $this->getHelper(FlashMessagesHelper::class);
             $flashMessagesHelper->addErrorMessage(
                 is_array($validCheckout) ? $validCheckout['status'] : 'checkout_error_blocked'
             );
@@ -221,52 +221,90 @@ class CheckoutAction extends AbstractRecordAction
         $function = (string)$checkCheckout['function'];
         $results = $this->ilsConnection->$function($checkoutDetails);
 
-        // Success: Go to Display Checkouts
         if ($results['success'] ?? false) {
-            $checkedOutUrl = $this->routeHelper->getUrlFromRoute('checkouts-list');
-            $dueDate = $results['dueDate'] ?? null;
-            $msg = [
-                'html' => true,
-                'msg' => 'checkout_place_success_html',
-                'tokens' => [
-                    '%%url%%' => $checkedOutUrl,
-                ],
-                // Keeps the lightbox from collapsing the response down to this
-                // message alone, which would discard the link out to the user's
-                // checked out items.
-                'dataset' => ['lightbox-ignore' => '1'],
-            ];
-            $flashMessagesHelper->addSuccessMessage($msg);
-            if (!empty($results['warningMessage'])) {
-                $flashMessagesHelper->addWarningMessage($results['warningMessage']);
-            }
-            $this->globalsContainer['reset_account_status'] = true;
-
-            $this->auditEventService->addEvent(
-                AuditEventType::ILS,
-                AuditEventSubtype::PlaceCheckout,
-                $this->currentUser,
-                data: [
-                    'username' => $patron['cat_username'],
-                    'details' => $checkoutDetails,
-                ]
-            );
-            return $this->renderTemplate(
-                $request,
-                $response,
-                compact('checkedOutUrl', 'dueDate'),
-                'record/checkout-success'
-            );
+            return $this->buildSuccessResponse($request, $response, $results, $patron, $checkoutDetails);
         } else {
-            // Failure: use flash messenger to display messages, stay on
-            // the current form.
-            if (isset($results['status'])) {
-                $flashMessagesHelper->addErrorMessage($results['status']);
-            }
-            if (isset($results['sysMessage'])) {
-                $flashMessagesHelper->addErrorMessage($results['sysMessage']);
-            }
-            return $this->renderTemplate($request, $response, $templateParams, 'record/checkout');
+            return $this->buildFailureResponse($request, $response, $results, $templateParams);
         }
+    }
+
+    /**
+     * Respond to a successful checkout.
+     *
+     * @param ServerRequestInterface $request         Server request
+     * @param ResponseInterface      $response        Response
+     * @param array                  $results         Results of checkout attempt
+     * @param array                  $patron          Patron details
+     * @param array                  $checkoutDetails Checkout details
+     */
+    protected function buildSuccessResponse(
+        ServerRequestInterface $request,
+        ResponseInterface $response,
+        array $results,
+        array $patron,
+        array $checkoutDetails,
+    ): ResponseInterface {
+        // Success: Go to Display Checkouts
+        $checkedOutUrl = $this->routeHelper->getUrlFromRoute('checkouts-list');
+        $dueDate = $results['dueDate'] ?? null;
+        $msg = [
+            'html' => true,
+            'msg' => 'checkout_place_success_html',
+            'tokens' => [
+                '%%url%%' => $checkedOutUrl,
+            ],
+            // Keeps the lightbox from collapsing the response down to this
+            // message alone, which would discard the link out to the user's
+            // checked out items.
+            'dataset' => ['lightbox-ignore' => '1'],
+        ];
+        $flashMessagesHelper = $this->getHelper(FlashMessagesHelper::class);
+        $flashMessagesHelper->addSuccessMessage($msg);
+        if (!empty($results['warningMessage'])) {
+            $flashMessagesHelper->addWarningMessage($results['warningMessage']);
+        }
+        $this->globalsContainer['reset_account_status'] = true;
+
+        $this->auditEventService->addEvent(
+            AuditEventType::ILS,
+            AuditEventSubtype::PlaceCheckout,
+            $this->currentUser,
+            data: [
+                'username' => $patron['cat_username'],
+                'details' => $checkoutDetails,
+            ]
+        );
+        return $this->renderTemplate(
+            $request,
+            $response,
+            compact('checkedOutUrl', 'dueDate'),
+            'record/checkout-success'
+        );
+    }
+
+    /**
+     * Respond to a failed checkout.
+     *
+     * @param ServerRequestInterface $request        Server request
+     * @param ResponseInterface      $response       Response
+     * @param array                  $results        Results of checkout attempt
+     * @param array                  $templateParams Template params
+     */
+    protected function buildFailureResponse(
+        ServerRequestInterface $request,
+        ResponseInterface $response,
+        array $results,
+        array $templateParams,
+    ): ResponseInterface {
+        // Failure: use flash messenger to display messages, stay on
+        // the current form.
+        $flashMessagesHelper = $this->getHelper(FlashMessagesHelper::class);
+        if (isset($results['status'])) {
+            $flashMessagesHelper->addErrorMessage($results['status']);
+        }
+        if (isset($results['sysMessage'])) {
+            $flashMessagesHelper->addErrorMessage($results['sysMessage']);
+        }
+        return $this->renderTemplate($request, $response, $templateParams, 'record/checkout');
     }
 }
