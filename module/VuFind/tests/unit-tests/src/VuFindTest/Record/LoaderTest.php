@@ -56,8 +56,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test exception for missing record.
-     *
-     * @return void
      */
     public function testMissingRecord(): void
     {
@@ -79,8 +77,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the fallback loader gets called successfully for a missing record.
-     *
-     * @return void
      */
     public function testMissingRecordWithFallback(): void
     {
@@ -105,8 +101,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test "tolerate missing records" feature.
-     *
-     * @return void
      */
     public function testToleratedMissingRecord(): void
     {
@@ -130,8 +124,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test single record.
-     *
-     * @return void
      */
     public function testSingleRecord(): void
     {
@@ -151,8 +143,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test single record with backend parameters.
-     *
-     * @return void
      */
     public function testSingleRecordWithBackendParameters(): void
     {
@@ -175,8 +165,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test batch load.
-     *
-     * @return void
      */
     public function testBatchLoad(): void
     {
@@ -239,8 +227,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test batch load with fallback loader.
-     *
-     * @return void
      */
     public function testBatchLoadWithFallback(): void
     {
@@ -295,8 +281,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
      * @param array  $args   Command arguments
      * @param string $class  Command class
      * @param string $target Target identifier
-     *
-     * @return callable
      */
     protected function getCommandChecker(
         array $args = [],
@@ -315,8 +299,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $id     Record ID
      * @param string $source Record source
-     *
-     * @return MockObject&RecordDriver
      */
     protected function getDriver(string $id = 'test', string $source = 'Solr'): MockObject&RecordDriver
     {
@@ -333,8 +315,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
      * @param ?RecordFactory  $factory        Record factory (optional)
      * @param ?Cache          $recordCache    Record Cache (optional)
      * @param ?FallbackLoader $fallbackLoader Fallback record loader (optional)
-     *
-     * @return Loader
      */
     protected function getLoader(
         SearchService $service,
@@ -352,8 +332,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
      * Get a fallback loader (currently assumes Summon plugin will be used).
      *
      * @param array $records Records to return from the fallback plugin
-     *
-     * @return MockObject&FallbackLoader
      */
     protected function getFallbackLoader($records): MockObject&FallbackLoader
     {

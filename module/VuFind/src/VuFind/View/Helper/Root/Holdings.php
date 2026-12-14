@@ -60,8 +60,6 @@ class Holdings
      * suitable for display to the end user?
      *
      * @param array $holding Holding to evaluate
-     *
-     * @return bool
      */
     public function holdingIsVisible(array $holding): bool
     {
@@ -74,8 +72,6 @@ class Holdings
 
     /**
      * Make the helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

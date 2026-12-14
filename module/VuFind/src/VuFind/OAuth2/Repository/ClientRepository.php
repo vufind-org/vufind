@@ -60,8 +60,6 @@ class ClientRepository implements ClientRepositoryInterface
      * Get a client.
      *
      * @param string $clientIdentifier The client's identifier
-     *
-     * @return ?ClientEntityInterface
      */
     public function getClientEntity($clientIdentifier): ?ClientEntityInterface
     {
@@ -78,8 +76,6 @@ class ClientRepository implements ClientRepositoryInterface
      * @param string  $clientIdentifier The client's identifier
      * @param ?string $clientSecret     The client's secret (if sent)
      * @param ?string $grantType        The type of grant the client is using (if sent)
-     *
-     * @return bool
      */
     #[\Override]
     public function validateClient($clientIdentifier, $clientSecret, $grantType): bool

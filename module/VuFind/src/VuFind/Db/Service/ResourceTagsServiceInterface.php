@@ -58,8 +58,6 @@ interface ResourceTagsServiceInterface extends DbServiceInterface
      * @param ?int    $page              The page number to select
      * @param int     $limit             The number of items to fetch
      * @param bool    $caseSensitiveTags Should we treat tags as case-sensitive?
-     *
-     * @return Paginator
      */
     public function getResourceTagsPaginator(
         ?int $userId = null,
@@ -73,8 +71,6 @@ interface ResourceTagsServiceInterface extends DbServiceInterface
 
     /**
      * Create a ResourceTagsEntityInterface object.
-     *
-     * @return ResourceTagsEntityInterface
      */
     public function createEntity(): ResourceTagsEntityInterface;
 
@@ -115,8 +111,6 @@ interface ResourceTagsServiceInterface extends DbServiceInterface
      * @param UserListEntityInterface|int|null $listOrId   ID of list to unlink (null for ALL matching tags)
      * @param int|int[]|null                   $tagId      ID or array of IDs of tag(s) to unlink (null
      * for ALL matching tags)
-     *
-     * @return void
      */
     public function destroyResourceTagsLinksForUser(
         int|array|null $resourceId,
@@ -132,8 +126,6 @@ interface ResourceTagsServiceInterface extends DbServiceInterface
      * resources)
      * @param UserEntityInterface|int $userOrId   ID or entity representing user
      * @param int|int[]|null          $tagId      ID or array of IDs of tag(s) to unlink (null for ALL matching tags)
-     *
-     * @return void
      */
     public function destroyNonListResourceTagsLinksForUser(
         int|array|null $resourceId,
@@ -149,8 +141,6 @@ interface ResourceTagsServiceInterface extends DbServiceInterface
      * resources)
      * @param UserEntityInterface|int $userOrId   ID or entity representing user
      * @param int|int[]|null          $tagId      ID or array of IDs of tag(s) to unlink (null for ALL matching tags)
-     *
-     * @return void
      */
     public function destroyAllListResourceTagsLinksForUser(
         int|array|null $resourceId,
@@ -165,8 +155,6 @@ interface ResourceTagsServiceInterface extends DbServiceInterface
      * @param UserListEntityInterface|int $listOrId ID or entity representing list
      * @param UserEntityInterface|int     $userOrId ID or entity representing user
      * @param int|int[]|null              $tagId    ID or array of IDs of tag(s) to unlink (null for ALL matching tags)
-     *
-     * @return void
      */
     public function destroyUserListLinks(
         UserListEntityInterface|int $listOrId,
@@ -227,8 +215,6 @@ interface ResourceTagsServiceInterface extends DbServiceInterface
      * @param ?int $userId     ID of user (null for any)
      * @param ?int $resourceId ID of the resource (null for any)
      * @param ?int $tagId      ID of the tag (null for any)
-     *
-     * @return int
      */
     public function deleteResourceTags(
         ?int $userId = null,
@@ -247,8 +233,6 @@ interface ResourceTagsServiceInterface extends DbServiceInterface
      * Assign anonymous tags to the specified user.
      *
      * @param UserEntityInterface|int $userOrId User entity or ID to own anonymous tags.
-     *
-     * @return void
      */
     public function assignAnonymousTags(UserEntityInterface|int $userOrId): void;
 
@@ -257,15 +241,11 @@ interface ResourceTagsServiceInterface extends DbServiceInterface
      *
      * @param int $old Original resource ID
      * @param int $new New resource ID
-     *
-     * @return void
      */
     public function changeResourceId(int $old, int $new): void;
 
     /**
      * Deduplicate rows (sometimes necessary after merging foreign key IDs).
-     *
-     * @return void
      */
     public function deduplicate(): void;
 }

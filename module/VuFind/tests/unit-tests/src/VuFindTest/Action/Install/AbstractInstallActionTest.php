@@ -65,8 +65,6 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getMinimalPhpVersion with actual composer.json file.
-     *
-     * @return void
      */
     public function testGetMinimalPhpVersionWithActualData(): void
     {
@@ -80,8 +78,6 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Simulate missing composer.json file.
-     *
-     * @return void
      */
     public function testGetMinimalPhpVersionWithMissingFile(): void
     {
@@ -93,8 +89,6 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Simulate no PHP version defined in composer.json file.
-     *
-     * @return void
      */
     public function testGetMinimalPhpVersionWithMissingPhpVersion(): void
     {
@@ -106,8 +100,6 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test data for getMinimalPhpVersion.
-     *
-     * @return \Iterator
      */
     public static function getMinimalPhpVersionProvider(): \Iterator
     {
@@ -199,8 +191,6 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $json     JSON data
      * @param string $expected Expected version number
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getMinimalPhpVersionProvider')]
     public function testGetMinimalPhpVersion($json, $expected): void
@@ -214,8 +204,6 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that an insecure configuration is repaired with hashing/encryption settings and a fresh 32-character key.
-     *
-     * @return void
      */
     public function testGetFixedSecurityConfigurationForInsecureConfig(): void
     {
@@ -230,8 +218,6 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that a secure configuration missing only an encryption key gets a key without rewriting the
      * hashing/encryption flags.
-     *
-     * @return void
      */
     public function testGetFixedSecurityConfigurationAddsMissingKeyOnly(): void
     {
@@ -245,8 +231,6 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that a fully secure configuration needs no changes.
-     *
-     * @return void
      */
     public function testGetFixedSecurityConfigurationForSecureConfig(): void
     {
@@ -263,8 +247,6 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testHasSecureDatabase().
-     *
-     * @return \Iterator
      */
     public static function hasSecureDatabaseProvider(): \Iterator
     {
@@ -281,8 +263,6 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
      * @param bool $secureConfig Whether hashing/encryption are enabled in the configuration
      * @param int  $insecureRows Number of insecure rows reported by the user database service
      * @param bool $expected     Expected result
-     *
-     * @return void
      */
     #[DataProvider('hasSecureDatabaseProvider')]
     public function testHasSecureDatabase(bool $secureConfig, int $insecureRows, bool $expected): void
@@ -309,8 +289,6 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that a database error while checking security is treated as insecure.
-     *
-     * @return void
      */
     public function testHasSecureDatabaseTreatsErrorsAsInsecure(): void
     {

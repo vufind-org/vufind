@@ -30,6 +30,7 @@
 namespace VuFind\Db\Entity;
 
 use DateTime;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Feature\DateTimeTrait;
 
@@ -53,8 +54,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Id]
     #[ORM\Column(name: 'id', type: 'bigint', nullable: false, options: ['unsigned' => true])]
@@ -63,42 +62,32 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Session ID.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'session_id', type: 'string', length: 128, nullable: true)]
     protected ?string $sessionId = null;
 
     /**
      * Hash value.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'hash', type: 'string', length: 255, nullable: false, options: ['default' => ''])]
     protected string $hash = '';
 
     /**
      * Type of the hash.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'type', type: 'string', length: 50, nullable: true)]
     protected ?string $type = null;
 
     /**
      * Data.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'data', type: 'text', length: 16777215, nullable: true)]
     protected ?string $data = null;
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
-    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
     protected DateTime $created;
 
     /**
@@ -112,8 +101,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -122,8 +109,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Get PHP session id string.
-     *
-     * @return ?string
      */
     public function getSessionId(): ?string
     {
@@ -134,8 +119,6 @@ class AuthHash implements AuthHashEntityInterface
      * Set PHP session id string.
      *
      * @param ?string $sessionId PHP Session id string
-     *
-     * @return static
      */
     public function setSessionId(?string $sessionId): static
     {
@@ -145,8 +128,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Get hash value.
-     *
-     * @return string
      */
     public function getHash(): string
     {
@@ -157,8 +138,6 @@ class AuthHash implements AuthHashEntityInterface
      * Set hash value.
      *
      * @param string $hash Hash Value
-     *
-     * @return static
      */
     public function setHash(string $hash): static
     {
@@ -168,8 +147,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Get type of hash.
-     *
-     * @return ?string
      */
     public function getHashType(): ?string
     {
@@ -180,8 +157,6 @@ class AuthHash implements AuthHashEntityInterface
      * Set type of hash.
      *
      * @param ?string $type Hash Type
-     *
-     * @return static
      */
     public function setHashType(?string $type): static
     {
@@ -191,8 +166,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Get data.
-     *
-     * @return ?string
      */
     public function getData(): ?string
     {
@@ -203,8 +176,6 @@ class AuthHash implements AuthHashEntityInterface
      * Set data.
      *
      * @param ?string $data Data
-     *
-     * @return static
      */
     public function setData(?string $data): static
     {
@@ -214,8 +185,6 @@ class AuthHash implements AuthHashEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -227,8 +196,6 @@ class AuthHash implements AuthHashEntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {

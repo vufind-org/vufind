@@ -77,8 +77,6 @@ class Database implements HandlerInterface, LoggerAwareInterface
      * @param \VuFind\Form\Form      $form    Submitted form
      * @param ServerRequestInterface $request Request
      * @param ?UserEntityInterface   $user    Authenticated user
-     *
-     * @return bool
      */
     public function handle(
         \VuFind\Form\Form $form,

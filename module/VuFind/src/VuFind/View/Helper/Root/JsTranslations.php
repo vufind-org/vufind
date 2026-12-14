@@ -64,8 +64,6 @@ class JsTranslations extends AbstractJsStrings
      *
      * @param string|array $translation String to translate
      * @param string       $key         JSON object key
-     *
-     * @return string
      */
     protected function mapValue($translation, string $key): string
     {

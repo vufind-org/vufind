@@ -70,8 +70,6 @@ class MultiIndexListener
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
     public function attach(SharedEventManagerInterface $manager): void
     {
@@ -86,8 +84,6 @@ class MultiIndexListener
      * VuFindSearch.pre().
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPre(EventInterface $event): EventInterface
     {
@@ -127,8 +123,6 @@ class MultiIndexListener
      * Return array of fields to strip.
      *
      * @param array $shards Active shards
-     *
-     * @return array
      */
     protected function getFields(array $shards): array
     {
@@ -148,8 +142,6 @@ class MultiIndexListener
      * Strip fields from base search specs.
      *
      * @param array $fields Fields to strip
-     *
-     * @return array
      */
     protected function getSearchSpecs(array $fields): array
     {
@@ -185,8 +177,6 @@ class MultiIndexListener
      *
      * @param array $settings QueryField section
      * @param array $fields   Fields to strip
-     *
-     * @return array
      */
     protected function stripSpecsQueryFields(array $settings, array $fields): array
     {

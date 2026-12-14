@@ -53,15 +53,11 @@ class WorldCat2Similar extends Similar
 {
     /**
      * Maximum number of recommendations to return.
-     *
-     * @var int
      */
     protected int $maxRecommendations = 5;
 
     /**
      * Maximum term count in query.
-     *
-     * @var int
      */
     protected int $termLimit = 30;
 
@@ -88,8 +84,6 @@ class WorldCat2Similar extends Similar
      * @param QueryGroup $queryObj Query object being updated
      * @param string     $phrase   Query phrase
      * @param string     $type     Search type
-     *
-     * @return void
      */
     protected function addPhraseToQuery(QueryGroup $queryObj, string $phrase, string $type): void
     {
@@ -158,8 +152,6 @@ class WorldCat2Similar extends Similar
      * Set the term limit.
      *
      * @param int $limit Term limit
-     *
-     * @return void
      */
     public function setTermLimit(int $limit): void
     {

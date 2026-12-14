@@ -52,8 +52,6 @@ class AlephTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -62,8 +60,6 @@ class AlephTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test the getMyFines() method.
-     *
-     * @return void
      */
     public function testGetMyFines(): void
     {
@@ -154,8 +150,6 @@ class AlephTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Data provider for testing getMyProfile.
-     *
-     * @return Generator
      */
     public static function getTestGetMyProfileData(): \Generator
     {
@@ -218,8 +212,6 @@ class AlephTest extends \VuFindTest\Unit\ILSDriverTestCase
      * @param string $fixture         Fixture file name located in aleph fixtures folder
      * @param bool   $xserver_enabled Use xserver
      * @param array  $expected        Expected results for the test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestGetMyProfileData')]
     public function testGetMyProfile(string $fixture, bool $xserver_enabled, array $expected): void

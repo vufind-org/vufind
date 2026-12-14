@@ -84,8 +84,6 @@ class RejectAll implements LimiterInterface
      * Resets the limit.
      *
      * No-op in this implementation.
-     *
-     * @return void
      */
     public function reset(): void
     {

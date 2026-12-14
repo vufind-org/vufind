@@ -81,8 +81,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function emergency(Stringable|string $message, array $context = []): void
     {
@@ -94,8 +92,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function alert(Stringable|string $message, array $context = []): void
     {
@@ -107,8 +103,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function critical(Stringable|string $message, array $context = []): void
     {
@@ -120,8 +114,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function error(Stringable|string $message, array $context = []): void
     {
@@ -133,8 +125,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function warning(Stringable|string $message, array $context = []): void
     {
@@ -146,8 +136,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function notice(Stringable|string $message, array $context = []): void
     {
@@ -159,8 +147,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function info(Stringable|string $message, array $context = []): void
     {
@@ -172,8 +158,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function debug(Stringable|string $message, array $context = []): void
     {
@@ -186,8 +170,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      * @param mixed             $level   PSR-3 log level (LogLevel constant or string)
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function log($level, Stringable|string $message, array $context = []): void
     {
@@ -201,8 +183,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      * @param \Throwable $error  Exception to log
      * @param array      $server Server metadata
      * @param ?string    $level  Optional log level
-     *
-     * @return void
      */
     public function logException(\Throwable $error, array $server = [], ?string $level = null): void
     {
@@ -224,8 +204,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
 
     /**
      * Get logger.
-     *
-     * @return Logger
      */
     protected function getLogger(): Logger
     {

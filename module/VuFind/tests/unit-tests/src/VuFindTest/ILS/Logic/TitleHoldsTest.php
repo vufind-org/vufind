@@ -74,8 +74,6 @@ class TitleHoldsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetSuppressedLocations().
-     *
-     * @return \Iterator
      */
     public static function suppressedLocationsProvider(): \Iterator
     {
@@ -88,8 +86,6 @@ class TitleHoldsTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $configArray  Configuration array
      * @param array $expectedList Expected suppressed locations list
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('suppressedLocationsProvider')]
     public function testHideHoldingsBehavior(array $configArray, array $expectedList): void
@@ -100,8 +96,6 @@ class TitleHoldsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that title holds can be disabled.
-     *
-     * @return void
      */
     public function testDisabledMode(): void
     {
@@ -113,8 +107,6 @@ class TitleHoldsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a failed catalog login.
-     *
-     * @return void
      */
     public function testFailedCatalogLogin(): void
     {

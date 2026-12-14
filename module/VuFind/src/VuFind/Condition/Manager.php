@@ -66,8 +66,6 @@ class Manager implements LoggerAwareInterface
      * Evaluate a set of conditions.
      *
      * @param array $conditions Conditions
-     *
-     * @return bool
      */
     public function evaluateConditions(array $conditions): bool
     {

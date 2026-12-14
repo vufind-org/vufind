@@ -70,8 +70,6 @@ class Options extends \VuFind\Search\Solr\Options
     /**
      * Return the route name for the facet list action. Returns null to cover
      * unimplemented support.
-     *
-     * @return ?string
      */
     public function getFacetListAction(): ?string
     {
@@ -97,8 +95,6 @@ class Options extends \VuFind\Search\Solr\Options
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
     public function getSearchAction(): string
     {

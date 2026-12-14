@@ -76,8 +76,6 @@ class Email implements HandlerInterface, LoggerAwareInterface
      * @param \VuFind\Form\Form      $form    Submitted form
      * @param ServerRequestInterface $request Request
      * @param ?UserEntityInterface   $user    Authenticated user
-     *
-     * @return bool
      */
     public function handle(
         \VuFind\Form\Form $form,
@@ -150,8 +148,6 @@ class Email implements HandlerInterface, LoggerAwareInterface
      * @param string  $replyToEmail   Reply-to email
      * @param string  $emailSubject   Email subject
      * @param string  $emailMessage   Email message
-     *
-     * @return bool
      */
     protected function sendEmail(
         $recipientName,
