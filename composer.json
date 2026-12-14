@@ -126,12 +126,12 @@
         "dmore/chrome-mink-driver": "2.11.2",
         "friendsofphp/php-cs-fixer": "3.95.27",
         "phpmd/phpmd": "3.0.0",
-        "phpstan/phpstan": "2.3.7",
+        "phpstan/phpstan": "2.4.0",
         "phpunit/php-code-coverage": "^11",
         "phpunit/phpcov": "^10",
         "phpunit/phpunit": "11.5.56",
         "pietercolpaert/hardf": "0.6.3",
-        "rector/rector": "2.9.2",
+        "rector/rector": "2.9.5",
         "squizlabs/php_codesniffer": "4.0.4"
     },
     "extra": {

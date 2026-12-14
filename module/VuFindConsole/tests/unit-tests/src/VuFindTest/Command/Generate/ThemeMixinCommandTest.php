@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Generate;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFindConsole\Command\Generate\ThemeMixinCommand;
 use VuFindTheme\MixinGenerator;
@@ -92,10 +93,8 @@ class ThemeMixinCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Create a mock generator object.
-     *
-     * @return ThemeGenerator
      */
-    protected function getMockGenerator()
+    protected function getMockGenerator(): MockObject&MixinGenerator
     {
         return $this->createMock(MixinGenerator::class);
     }

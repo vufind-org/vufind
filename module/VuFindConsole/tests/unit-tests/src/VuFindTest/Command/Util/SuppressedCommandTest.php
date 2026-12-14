@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Util;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFind\ILS\Connection;
 use VuFind\Solr\Writer;
@@ -47,20 +48,16 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Get mock ILS connection.
-     *
-     * @return Connection
      */
-    protected function getMockIlsConnection()
+    protected function getMockIlsConnection(): MockObject&Connection
     {
         return $this->createMock(Connection::class);
     }
 
     /**
      * Get mock Solr writer.
-     *
-     * @return Writer
      */
-    protected function getMockSolrWriter()
+    protected function getMockSolrWriter(): MockObject&Writer
     {
         return $this->createMock(Writer::class);
     }
@@ -70,10 +67,8 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?Writer     $solr Solr writer
      * @param ?Connection $ils  ILS connection
-     *
-     * @return SuppressedCommand
      */
-    protected function getCommand(?Writer $solr = null, ?Connection $ils = null)
+    protected function getCommand(?Writer $solr = null, ?Connection $ils = null): MockObject&SuppressedCommand
     {
         $args = [
             $solr ?? $this->getMockSolrWriter(),

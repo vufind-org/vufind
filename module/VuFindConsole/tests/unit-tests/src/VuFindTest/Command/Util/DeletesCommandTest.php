@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Util;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFindConsole\Command\Util\DeletesCommand;
 
@@ -47,10 +48,8 @@ class DeletesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock Solr writer.
-     *
-     * @return \VuFind\Solr\Writer
      */
-    protected function getMockWriter()
+    protected function getMockWriter(): MockObject&\VuFind\Solr\Writer
     {
         return $this->createMock(\VuFind\Solr\Writer::class);
     }

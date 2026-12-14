@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Import;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFind\XSLT\Importer;
 use VuFindConsole\Command\Import\ImportXslCommand;
@@ -131,10 +132,8 @@ class ImportXslCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock importer object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return Importer
      */
-    protected function getMockImporter($methods = [])
+    protected function getMockImporter($methods = []): MockObject&Importer
     {
         $builder = $this->getMockBuilder(Importer::class)
             ->disableOriginalConstructor();

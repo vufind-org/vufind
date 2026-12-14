@@ -29,7 +29,9 @@
 
 namespace VuFindTest\RecordTab;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\RecordTab\ComponentParts;
+use VuFindSearch\Service;
 
 /**
  * ComponentParts Test Class.
@@ -125,12 +127,9 @@ class ComponentPartsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a Service object.
-     *
-     * @return Service
      */
-    public function getService()
+    public function getService(): MockObject&Service
     {
-        $searchObj = $this->createMock(\VuFindSearch\Service::class);
-        return $searchObj;
+        return $this->createMock(Service::class);
     }
 }

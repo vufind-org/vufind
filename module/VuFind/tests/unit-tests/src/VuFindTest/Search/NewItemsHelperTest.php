@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Search;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Search\NewItemsHelper;
 
 /**
@@ -140,10 +141,8 @@ class NewItemsHelperTest extends \PHPUnit\Framework\TestCase
      * Get a mock params object.
      *
      * @param int $idLimit Mock ID limit value
-     *
-     * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($idLimit = 1024)
+    protected function getMockParams($idLimit = 1024): MockObject&\VuFind\Search\Solr\Params
     {
         $params = $this->createMock(\VuFind\Search\Solr\Params::class);
         $params->expects($this->once())->method('getLimit')

@@ -30,6 +30,7 @@
 
 namespace VuFindTest\Recommend;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Connection\ExternalVuFind;
 use VuFind\Recommend\ConsortialVuFind;
@@ -53,10 +54,8 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * ExternalVuFind connection object.
-     *
-     * @var ExternalVuFind
      */
-    protected $connector;
+    protected MockObject&ExternalVuFind $connector;
 
     /**
      * ConsortialVuFind object.
