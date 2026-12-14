@@ -49,8 +49,6 @@ class CollectionsTest extends \VuFindTest\Integration\MinkTestCase
      * Go to a collection page.
      *
      * @param string $basePath Record base path to use
-     *
-     * @return Element
      */
     protected function goToCollection(string $basePath = '/Collection'): Element
     {
@@ -64,8 +62,6 @@ class CollectionsTest extends \VuFindTest\Integration\MinkTestCase
      * Go to a collection's hierarchy tab.
      *
      * @param string $basePath Record base path to use
-     *
-     * @return Element
      */
     protected function goToCollectionHierarchy(string $basePath = '/Collection'): Element
     {
@@ -90,8 +86,6 @@ class CollectionsTest extends \VuFindTest\Integration\MinkTestCase
      * Test that a collection contains records.
      *
      * @param string $basePath Base path
-     *
-     * @return void
      */
     #[DataProvider('basePathProvider')]
     public function testBasic(string $basePath): void
@@ -117,8 +111,6 @@ class CollectionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testPubDateVisAjax.
-     *
-     * @return \Iterator
      */
     public static function recommendationPositionProvider(): \Iterator
     {
@@ -132,8 +124,6 @@ class CollectionsTest extends \VuFindTest\Integration\MinkTestCase
      * Test that a collection can use the PubDateVisAjax recommendation module.
      *
      * @param string $recommendationPosition Position of PubDateVisAjax recommendation
-     *
-     * @return void
      */
     #[DataProvider('recommendationPositionProvider')]
     public function testPubDateVisAjax(string $recommendationPosition): void
@@ -166,8 +156,6 @@ class CollectionsTest extends \VuFindTest\Integration\MinkTestCase
      * Test that the keyword filter feature works correctly.
      *
      * @param string $basePath Base path
-     *
-     * @return void
      */
     #[DataProvider('basePathProvider')]
     public function testKeywordFilter(string $basePath): void
@@ -198,8 +186,6 @@ class CollectionsTest extends \VuFindTest\Integration\MinkTestCase
      * Test that the collection hierarchy tab interface works.
      *
      * @param string $basePath Base path
-     *
-     * @return void
      */
     #[DataProvider('basePathProvider')]
     public function testContextLinks(string $basePath): void
@@ -245,8 +231,6 @@ class CollectionsTest extends \VuFindTest\Integration\MinkTestCase
      * Test that bulk actions open in a lightbox when enabled.
      *
      * @param string $basePath Base path
-     *
-     * @return void
      */
     #[DataProvider('basePathProvider')]
     public function testBulkExportLightbox(string $basePath): void

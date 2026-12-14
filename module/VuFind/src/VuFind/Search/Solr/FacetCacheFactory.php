@@ -48,8 +48,6 @@ class FacetCacheFactory extends \VuFind\Search\Base\FacetCacheFactory
      * @param ContainerInterface $container Service manager
      * @param string             $name      Name of results object to load (based
      * on name of FacetCache service name)
-     *
-     * @return \VuFind\Search\Base\Results
      */
     protected function getResults(ContainerInterface $container, string $name): \VuFind\Search\Base\Results
     {

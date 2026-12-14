@@ -80,8 +80,6 @@ class ConditionalFilterListenerTest extends \PHPUnit\Framework\TestCase
      *
      * @param ParamBag $params    Search backend parameters
      * @param string   $backendId Backend identifier
-     *
-     * @return Event
      */
     protected function getMockPreEvent(ParamBag $params, string $backendId = 'Solr'): Event
     {
@@ -95,8 +93,6 @@ class ConditionalFilterListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Setup.
-     *
-     * @return void
      */
     protected function setUp(): void
     {

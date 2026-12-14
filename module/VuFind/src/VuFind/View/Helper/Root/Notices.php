@@ -52,8 +52,6 @@ class Notices implements TranslatorAwareInterface
 
     /**
      * Default style classes.
-     *
-     * @var array
      */
     protected array $defaultStyleClasses = [];
 
@@ -75,8 +73,6 @@ class Notices implements TranslatorAwareInterface
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -85,8 +81,6 @@ class Notices implements TranslatorAwareInterface
 
     /**
      * Get notice manager.
-     *
-     * @return NoticeManager
      */
     public function getManager(): NoticeManager
     {
@@ -97,8 +91,6 @@ class Notices implements TranslatorAwareInterface
      * Render notices for given position.
      *
      * @param string $position Position
-     *
-     * @return string
      */
     public function renderNoticesForPosition(string $position): string
     {
@@ -112,8 +104,6 @@ class Notices implements TranslatorAwareInterface
      * Get style classes.
      *
      * @param string $style Style
-     *
-     * @return string
      */
     public function getStyleClasses(string $style): string
     {
@@ -126,8 +116,6 @@ class Notices implements TranslatorAwareInterface
      * Render notice.
      *
      * @param array $notice Notice
-     *
-     * @return string
      */
     public function renderNotice(array $notice): string
     {

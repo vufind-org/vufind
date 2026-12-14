@@ -54,8 +54,6 @@ class OaiResumption implements OaiResumptionEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -64,24 +62,18 @@ class OaiResumption implements OaiResumptionEntityInterface
 
     /**
      * Resumption parameters.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'params', type: 'text', length: 65535, nullable: true)]
     protected ?string $params = null;
 
     /**
      * Expiry date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'expires', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $expires;
 
     /**
      * Token.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'token', type: 'string', length: 255, nullable: true)]
     protected ?string $token = null;
@@ -97,8 +89,6 @@ class OaiResumption implements OaiResumptionEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -109,8 +99,6 @@ class OaiResumption implements OaiResumptionEntityInterface
      * Resumption parameters setter.
      *
      * @param ?string $params Resumption parameters.
-     *
-     * @return static
      */
     public function setResumptionParameters(?string $params): static
     {
@@ -120,8 +108,6 @@ class OaiResumption implements OaiResumptionEntityInterface
 
     /**
      * Get resumption parameters.
-     *
-     * @return ?string
      */
     public function getResumptionParameters(): ?string
     {
@@ -132,8 +118,6 @@ class OaiResumption implements OaiResumptionEntityInterface
      * Set token used for identifying.
      *
      * @param string $token Generated token.
-     *
-     * @return static
      */
     public function setToken(string $token): static
     {
@@ -143,8 +127,6 @@ class OaiResumption implements OaiResumptionEntityInterface
 
     /**
      * Get token used for identifying.
-     *
-     * @return ?string
      */
     public function getToken(): ?string
     {
@@ -155,8 +137,6 @@ class OaiResumption implements OaiResumptionEntityInterface
      * Expiry date setter.
      *
      * @param DateTime $dateTime Expiration date
-     *
-     * @return static
      */
     public function setExpiry(DateTime $dateTime): static
     {
@@ -166,8 +146,6 @@ class OaiResumption implements OaiResumptionEntityInterface
 
     /**
      * Get expiry date.
-     *
-     * @return DateTime
      */
     public function getExpiry(): DateTime
     {

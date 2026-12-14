@@ -232,8 +232,6 @@ class IndexReservesCommand extends AbstractSolrAndIlsCommand
      * @param string       $template  Template showing field positions within
      * file(s). Comma-separated list containing BIB_ID, INSTRUCTOR, COURSE,
      * DEPARTMENT and/or SKIP. Default = BIB_ID,COURSE,INSTRUCTOR,DEPARTMENT
-     *
-     * @return CsvReader
      */
     protected function getCsvReader(
         $files,

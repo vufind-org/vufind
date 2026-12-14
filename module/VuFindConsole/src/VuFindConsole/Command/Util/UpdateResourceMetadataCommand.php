@@ -42,6 +42,7 @@ use VuFind\Record\Cache;
 use VuFind\Record\Loader;
 use VuFind\Record\ResourcePopulator;
 use VuFind\RecordDriver\Missing as MissingRecord;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Command for updating metadata in the resource table.
@@ -69,6 +70,7 @@ class UpdateResourceMetadataCommand extends Command
      * it must be set in configure()
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ResourceServiceInterface $resourceService,
         protected Loader $recordLoader,
         protected ResourcePopulator $resourcePopulator,

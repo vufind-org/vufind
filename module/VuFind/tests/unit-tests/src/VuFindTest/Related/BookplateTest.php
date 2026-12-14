@@ -49,8 +49,6 @@ class BookplateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test default behavior (no bookplates).
-     *
-     * @return void
      */
     public function testDefaultsWithNoConfig(): void
     {
@@ -63,8 +61,6 @@ class BookplateTest extends \PHPUnit\Framework\TestCase
     /**
      * Test bookplate display with default config location, title display on,
      * and single-valued index fields.
-     *
-     * @return void
      */
     public function testBookplateWithDefaultConfigLocation(): void
     {
@@ -102,8 +98,6 @@ class BookplateTest extends \PHPUnit\Framework\TestCase
     /**
      * Test bookplate display with non-default config location, title display off,
      * and multi-valued index fields.
-     *
-     * @return void
      */
     public function testBookplateWithNonDefaultConfigLocation(): void
     {
@@ -148,8 +142,6 @@ class BookplateTest extends \PHPUnit\Framework\TestCase
      * Get the test subject.
      *
      * @param ?MockContainer $container Container with dependencies for Bookplate
-     *
-     * @return Bookplate
      */
     protected function getBookplate(?MockContainer $container = null): Bookplate
     {
@@ -162,8 +154,6 @@ class BookplateTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $expectedConfig Name of config that will be used
      * @param array  $config         Config to return
-     *
-     * @return MockContainer
      */
     protected function getContainer(
         string $expectedConfig = 'config',
@@ -181,8 +171,6 @@ class BookplateTest extends \PHPUnit\Framework\TestCase
      * Get a record driver to test with.
      *
      * @param array $rawData Data to load into the driver
-     *
-     * @return RecordDriver
      */
     protected function getTestRecord($rawData = []): RecordDriver
     {

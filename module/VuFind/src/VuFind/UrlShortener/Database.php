@@ -83,8 +83,6 @@ class Database implements UrlShortenerInterface
      * database).
      *
      * @param string $path Path to store in database
-     *
-     * @return string
      */
     protected function getBase62Hash(string $path): string
     {
@@ -143,8 +141,6 @@ class Database implements UrlShortenerInterface
      * database if the link is new).
      *
      * @param string $path Path to store in database
-     *
-     * @return string
      */
     protected function getGenericHash(string $path): string
     {
@@ -167,8 +163,6 @@ class Database implements UrlShortenerInterface
      * value for inclusion in the short URL.
      *
      * @param string $url URL
-     *
-     * @return string
      */
     protected function getShortHash(string $url): string
     {

@@ -94,8 +94,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Supplemental data provider for testItemStatusFull().
-     *
-     * @return \Iterator
      */
     public static function itemStatusAndHoldingsCustomTemplateProvider(): \Iterator
     {
@@ -112,8 +110,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $multipleLocations  Configuration setting for multiple locations
      * @param bool   $loadBatchWise      If status should be loaded batch wise
      * @param bool   $loadObservableOnly If status of only observable records should be loaded
-     *
-     * @return void
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     #[\PHPUnit\Framework\Attributes\DataProvider('itemStatusAndHoldingsProvider')]
@@ -220,8 +216,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool   $loadBatchWise      If status should be loaded batch wise
      * @param bool   $loadObservableOnly If status of only observable records should be loaded
      * @param string $customTemplate     Include extra steps to test custom template?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('itemStatusAndHoldingsProvider')]
     #[\PHPUnit\Framework\Attributes\DataProvider('itemStatusAndHoldingsCustomTemplateProvider')]
@@ -276,8 +270,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test item status failure display in search results.
-     *
-     * @return void
      */
     public function testItemStatusFailure(): void
     {
@@ -303,8 +295,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $expected          Expected availability display status
      * @param string $expectedType      Expected status type (e.g. 'success')
      * @param string $multipleLocations Configuration setting for multiple locations
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('itemStatusAndHoldingsProvider')]
     public function testHoldings(
@@ -327,8 +317,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testCallNoDisplay().
-     *
-     * @return \Iterator
      */
     public static function callNoDisplayProvider(): \Iterator
     {
@@ -342,8 +330,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string $mode           Call number mode to configure
      * @param string $expectedCallNo Expected call number output
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('callNoDisplayProvider')]
     public function testCallNoDisplay(string $mode, string $expectedCallNo): void
@@ -381,8 +367,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool   $loadBatchWise      If status should be loaded batch wise
      * @param bool   $loadObservableOnly If status of only observable records should be loaded
      * @param string $multipleCallNos    Setting to use for multiple call numbers
-     *
-     * @return array
      */
     protected function getConfigIniOverrides(
         bool $fullStatus,
@@ -413,8 +397,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool   $addExtraItems      Whether to add extra items to ensure the
      * status logic works properly
      * @param int    $failureProbability Failure probability
-     *
-     * @return array
      */
     protected function getDemoIniOverrides(
         $availability,
@@ -489,8 +471,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get search results page.
-     *
-     * @return DocumentElement
      */
     protected function goToSearchResults(): DocumentElement
     {
@@ -508,8 +488,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get record page.
-     *
-     * @return DocumentElement
      */
     protected function goToRecord(): DocumentElement
     {

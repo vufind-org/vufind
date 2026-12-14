@@ -75,8 +75,6 @@ class Related
      * Given a record source ID, return the appropriate related record configuration.
      *
      * @param string $source Source identifier
-     *
-     * @return array
      */
     protected function getConfigForSource(string $source): array
     {
@@ -94,8 +92,6 @@ class Related
      * Get a list of related records modules.
      *
      * @param \VuFind\RecordDriver\AbstractBase $driver Record driver
-     *
-     * @return array
      */
     public function getList(\VuFind\RecordDriver\AbstractBase $driver): array
     {
@@ -121,8 +117,6 @@ class Related
      *
      * @param \VuFind\Related\RelatedInterface $related The related records object to
      * render
-     *
-     * @return string
      */
     public function render(\VuFind\Related\RelatedInterface $related): string
     {
@@ -134,8 +128,6 @@ class Related
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

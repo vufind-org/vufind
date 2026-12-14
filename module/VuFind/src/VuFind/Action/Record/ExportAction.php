@@ -109,8 +109,6 @@ class ExportAction extends AbstractRecordAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -126,8 +124,6 @@ class ExportAction extends AbstractRecordAction
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
      * @param string                 $format   Export format
-     *
-     * @return ResponseInterface
      */
     protected function doExport(
         ServerRequestInterface $request,

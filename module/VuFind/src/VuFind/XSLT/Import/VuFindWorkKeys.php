@@ -142,8 +142,6 @@ class VuFindWorkKeys
      * Force a value to a string, even if it's a DOMElement.
      *
      * @param string|DOMElement $string String to normalize
-     *
-     * @return string
      */
     protected static function deDom($string): string
     {

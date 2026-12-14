@@ -60,8 +60,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
      * @param ?SearchService           $searchService  Search service
      * @param ?Connection              $ilsConnection  ILS connection
      * @param bool                     $accessGranted  If access is granted
-     *
-     * @return SystemStatus
      */
     protected function getHandler(
         ?ManagerInterface $sessionManager = null,
@@ -95,8 +93,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's response if access is denied.
-     *
-     * @return void
      */
     public function testAccessDenied(): void
     {
@@ -108,8 +104,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's "health check file" response.
-     *
-     * @return void
      */
     public function testHealthCheckFile(): void
     {
@@ -121,8 +115,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's Solr failure response.
-     *
-     * @return void
      */
     public function testSolrFailure(): void
     {
@@ -143,8 +135,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's EDS failure response.
-     *
-     * @return void
      */
     public function testEDSFailure(): void
     {
@@ -161,8 +151,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's database failure response.
-     *
-     * @return void
      */
     public function testDatabaseFailure(): void
     {
@@ -179,8 +167,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's ILS failure response.
-     *
-     * @return void
      */
     public function testILSFailure(): void
     {
@@ -197,8 +183,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's successful response.
-     *
-     * @return void
      */
     public function testSuccessfulResponse(): void
     {
@@ -234,8 +218,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's does not check a component if disabled.
-     *
-     * @return void
      */
     public function testDisabledSettings(): void
     {

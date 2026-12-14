@@ -55,8 +55,6 @@ abstract class AjaxHandlerTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -65,8 +63,6 @@ abstract class AjaxHandlerTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Create mock user object.
-     *
-     * @return MockObject&UserEntityInterface
      */
     protected function getMockUser(): MockObject&UserEntityInterface
     {
@@ -77,8 +73,6 @@ abstract class AjaxHandlerTestCase extends \PHPUnit\Framework\TestCase
      * Get an auth manager with a value set for getUserObject.
      *
      * @param ?UserEntityInterface $user Return value for getUserObject()
-     *
-     * @return MockObject&AuthManager
      */
     protected function getMockAuthManager(?UserEntityInterface $user = null): MockObject&AuthManager
     {
@@ -97,8 +91,6 @@ abstract class AjaxHandlerTestCase extends \PHPUnit\Framework\TestCase
      * @param array   $get     GET parameters
      * @param array   $post    POST parameters
      * @param ?string $content Body content
-     *
-     * @return ServerRequestInterface
      */
     protected function getRequest(array $get = [], array $post = [], ?string $content = null): ServerRequestInterface
     {

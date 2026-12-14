@@ -47,8 +47,6 @@ class AccountMenuTest extends AbstractSectionTestCase
     /**
      * Test that the default configuration file matches the default
      * configuration returned by the section class.
-     *
-     * @return void
      */
     public function testDefaultConfiguration(): void
     {
@@ -61,8 +59,6 @@ class AccountMenuTest extends AbstractSectionTestCase
 
     /**
      * Test that the menu is the default menu if configuration is missing.
-     *
-     * @return void
      */
     public function testMissingConfiguration(): void
     {
@@ -75,8 +71,6 @@ class AccountMenuTest extends AbstractSectionTestCase
 
     /**
      * Test the default menu when all check methods return false.
-     *
-     * @return void
      */
     public function testDefaultMenuAllCheckMethodsReturnFalse(): void
     {
@@ -96,8 +90,6 @@ class AccountMenuTest extends AbstractSectionTestCase
 
     /**
      * Test backward compatibility for old configurations.
-     *
-     * @return void
      */
     public function testBackwardCompatibilityForOldConfigurations(): void
     {
@@ -108,8 +100,6 @@ class AccountMenuTest extends AbstractSectionTestCase
 
     /**
      * Get old default menu configuration.
-     *
-     * @return array
      */
     protected function getOldDefaultMenuConfig(): array
     {
@@ -241,8 +231,6 @@ class AccountMenuTest extends AbstractSectionTestCase
      * @param array   $config                 Account menu configuration
      * @param string  $expectedExceptionClass Expected exception class
      * @param ?string $expectedExceptionMsg   Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('requiredConfigurationProvider')]
     public function testRequiredConfiguration(

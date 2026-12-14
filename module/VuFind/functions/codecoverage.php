@@ -36,8 +36,6 @@ use SebastianBergmann\CodeCoverage\Report\PHP as PHPReport;
  * Setup remote code coverage support if requested.
  *
  * @param array $modules Active modules
- *
- * @return void
  */
 function setupVuFindRemoteCodeCoverage(array $modules): void
 {

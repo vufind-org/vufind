@@ -46,8 +46,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Standard setup method that runs before each test.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -68,8 +66,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Apply a non-default SiteMap.yaml configuration that includes submenu items.
-     *
-     * @return void
      */
     protected function applySiteMapConfigWithSubmenuItems(): void
     {
@@ -161,8 +157,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Apply a non-default HeaderBar.yaml configuration with excluded groups and items.
-     *
-     * @return void
      */
     protected function applyHeaderBarConfigWithExcludedGroupsAndItems(): void
     {
@@ -207,8 +201,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
      * Load Site Map page.
      *
      * @param ?Session $session Mink session (will be automatically established if not provided).
-     *
-     * @return Element
      */
     protected function getSiteMapPage(?Session $session = null): Element
     {
@@ -219,8 +211,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the page is working with default settings.
-     *
-     * @return void
      */
     public function testPageWorks(): void
     {
@@ -257,8 +247,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test that when disabled a 'Page not found' message is shown and status
      * code 404 is returned.
-     *
-     * @return void
      */
     public function testDisabledPage(): void
     {
@@ -285,8 +273,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test rendering of group labels, menu items and submenu items.
-     *
-     * @return void
      */
     public function testLabelAndItemRendering(): void
     {
@@ -356,8 +342,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test nested submenu items with linked and unlinked parents and with
      * failing checkMethods.
-     *
-     * @return void
      */
     public function testNestedSubmenuItems(): void
     {
@@ -408,8 +392,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test groups and items excluded from site map page.
-     *
-     * @return void
      */
     public function testExcludedGroupsAndItems(): void
     {

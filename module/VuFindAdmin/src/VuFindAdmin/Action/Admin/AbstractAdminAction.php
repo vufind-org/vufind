@@ -50,8 +50,6 @@ abstract class AbstractAdminAction extends AbstractTemplateRenderingAction
 {
     /**
      * Should we check if the admin_enabled setting is true in config?
-     *
-     * @var bool
      */
     protected bool $checkAdminEnabled = true;
 
@@ -71,8 +69,6 @@ abstract class AbstractAdminAction extends AbstractTemplateRenderingAction
 
     /**
      * Initialize the action.
-     *
-     * @return void
      */
     protected function init(): void
     {

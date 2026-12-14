@@ -49,8 +49,6 @@ class LinkIq extends AbstractBase implements TranslatorAwareInterface
 
     /**
      * Service type map.
-     *
-     * @var array
      */
     protected array $serviceTypeMap = [
         'FullText' => 'getFullTxt',
@@ -165,8 +163,6 @@ class LinkIq extends AbstractBase implements TranslatorAwareInterface
      * Get link text.
      *
      * @param array $link Link
-     *
-     * @return ?array
      */
     protected function parseTargetLink(array $link): ?array
     {
@@ -198,8 +194,6 @@ class LinkIq extends AbstractBase implements TranslatorAwareInterface
      * Get link text.
      *
      * @param array $link Link
-     *
-     * @return string
      */
     protected function getLinkText(array $link): string
     {
@@ -210,8 +204,6 @@ class LinkIq extends AbstractBase implements TranslatorAwareInterface
      * Get link URL.
      *
      * @param array $link Link
-     *
-     * @return string
      */
     protected function getLinkUrl(array $link): string
     {
@@ -222,8 +214,6 @@ class LinkIq extends AbstractBase implements TranslatorAwareInterface
      * Get coverage description for a link.
      *
      * @param array $link Link
-     *
-     * @return string
      */
     protected function getCoverage(array $link): string
     {
@@ -263,8 +253,6 @@ class LinkIq extends AbstractBase implements TranslatorAwareInterface
      * Get embargo description for a link.
      *
      * @param array $link Link
-     *
-     * @return string
      */
     protected function getEmbargo(array $link): string
     {

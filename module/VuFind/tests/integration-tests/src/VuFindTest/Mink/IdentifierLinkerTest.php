@@ -42,8 +42,6 @@ class IdentifierLinkerTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Test identifier linker also works if first used on second page loaded via JS.
-     *
-     * @return void
      */
     public function testIdentifierLinksViaJS(): void
     {

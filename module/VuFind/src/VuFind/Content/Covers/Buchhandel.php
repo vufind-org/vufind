@@ -80,6 +80,7 @@ class Buchhandel extends \VuFind\Content\AbstractCover
      *
      * @return string|bool
      */
+    #[\Override]
     public function getUrl($key, $size, $ids)
     {
         if (!isset($ids['isbn'])) {

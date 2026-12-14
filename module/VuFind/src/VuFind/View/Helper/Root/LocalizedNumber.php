@@ -78,8 +78,6 @@ class LocalizedNumber
      * @param int|float $number     Number to format
      * @param int       $decimals   How many decimal places?
      * @param bool      $escapeHtml Should we escape the resulting text as HTML?
-     *
-     * @return string
      */
     public function __invoke($number, $decimals = 0, $escapeHtml = true): string
     {

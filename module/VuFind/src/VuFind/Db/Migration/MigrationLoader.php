@@ -46,8 +46,6 @@ class MigrationLoader
      * Get the migration directory for a specific database platform.
      *
      * @param string $platform Database platform name (can be a Doctrine driver class or a config.ini setting)
-     *
-     * @return string
      */
     public function getMigrationDirForPlatform(string $platform): string
     {

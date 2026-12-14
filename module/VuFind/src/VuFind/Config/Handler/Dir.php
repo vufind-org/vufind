@@ -68,8 +68,6 @@ class Dir extends AbstractBase
      *
      * @param ConfigLocationInterface $configLocation     Config location
      * @param bool                    $handleParentConfig If parent configuration should be handled
-     *
-     * @return array
      */
     public function parseConfig(ConfigLocationInterface $configLocation, bool $handleParentConfig = true): array
     {
@@ -135,8 +133,6 @@ class Dir extends AbstractBase
      * @param ConfigLocationInterface $subsectionLocation Subsection config location
      * @param ConfigLocationInterface $baseConfigLocation Base config location
      * @param string                  $subsectionPath     Path of the subsection
-     *
-     * @return void
      */
     protected function setSubsectionLocationParent(
         ConfigLocationInterface $subsectionLocation,
@@ -163,8 +159,6 @@ class Dir extends AbstractBase
      * Get parent location for current location.
      *
      * @param ConfigLocationInterface $configLocation Config location
-     *
-     * @return ?ConfigLocationInterface
      */
     protected function getParentLocation(ConfigLocationInterface $configLocation): ?ConfigLocationInterface
     {
@@ -185,8 +179,6 @@ class Dir extends AbstractBase
      * @param array|string             $config              Config to write
      * @param ?ConfigLocationInterface $baseLocation        Location of a base configuration that can provide additional
      * structure (e.g. comments)
-     *
-     * @return void
      */
     public function writeConfig(
         ConfigLocationInterface $destinationLocation,

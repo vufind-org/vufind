@@ -83,8 +83,6 @@ class DeleteAction extends AbstractAdminAction implements TranslatorAwareInterfa
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -139,8 +137,6 @@ class DeleteAction extends AbstractAdminAction implements TranslatorAwareInterfa
      * @param array                  $ids       IDs of feedback messages to delete
      * @param string                 $originUrl URL to redirect to after cancel
      * @param string                 $newUrl    URL to redirect to after confirm
-     *
-     * @return mixed
      */
     protected function confirmDelete(
         ServerRequestInterface $request,

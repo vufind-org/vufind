@@ -61,9 +61,8 @@ class UrlPath extends AbstractBase
      * Get base value to check.
      *
      * @param array $condition Optionally used for handler specific parameters
-     *
-     * @return string
      */
+    #[\Override]
     protected function getBaseValue(array $condition): string
     {
         return $this->request->getUri()->getPath();

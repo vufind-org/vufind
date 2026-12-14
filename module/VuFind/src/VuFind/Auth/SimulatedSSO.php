@@ -100,6 +100,12 @@ class SimulatedSSO extends AbstractBase
      */
     public function authenticate($request)
     {
+        // We expect to have gotten here using the target URL from getSessionInitiator below.
+        // If the auth_method set there is missing, we're not in a normal authentication workflow.
+        if ($request->getQuery('auth_method') !== 'SimulatedSSO') {
+            throw new AuthException('Simulated failure');
+        }
+
         // If we made it this far, we should log in the user!
         $username = $this->simulatedSSOConfig['General']['username'] ?? 'fakeuser1';
         if (!$username) {
@@ -137,8 +143,6 @@ class SimulatedSSO extends AbstractBase
      *
      * @param string $target Full URL where external authentication method should
      * send user after login (some drivers may override this).
-     *
-     * @return ?string
      */
     public function getSessionInitiator(string $target): ?string
     {
@@ -150,8 +154,6 @@ class SimulatedSSO extends AbstractBase
      * Add session id mapping to external_session table for single logout support.
      *
      * Using 'EXTERNAL_SESSION_ID' as the id -- for testing only.
-     *
-     * @return void
      */
     protected function storeExternalSession(): void
     {

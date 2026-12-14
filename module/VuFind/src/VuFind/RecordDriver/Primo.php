@@ -296,8 +296,6 @@ class Primo extends DefaultRecord
 
     /**
      * Get citation references.
-     *
-     * @return array
      */
     public function getCitations(): array
     {

@@ -33,6 +33,8 @@
 
 namespace VuFind\ILS;
 
+use VuFind\ServiceManager\Factory\Autowire;
+
 /**
  * ILS Hold Settings Class.
  *
@@ -54,8 +56,10 @@ class HoldSettings
      * @param array $config Configuration representing the [Catalog]
      * section of config.ini
      */
-    public function __construct(protected array $config)
-    {
+    public function __construct(
+        #[Autowire(config: 'config', path: 'Catalog', default: [])]
+        protected array $config
+    ) {
     }
 
     /**

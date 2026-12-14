@@ -114,8 +114,6 @@ class AlphabeticBrowseCommand extends CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {
@@ -131,8 +129,6 @@ class AlphabeticBrowseCommand extends CallMethodCommand
 
     /**
      * Return name of index to search.
-     *
-     * @return string
      */
     public function getSource(): string
     {
@@ -141,8 +137,6 @@ class AlphabeticBrowseCommand extends CallMethodCommand
 
     /**
      * Return starting point for browse results.
-     *
-     * @return string
      */
     public function getFrom(): string
     {
@@ -151,8 +145,6 @@ class AlphabeticBrowseCommand extends CallMethodCommand
 
     /**
      * Return result page to return.
-     *
-     * @return int
      */
     public function getPage(): int
     {
@@ -163,8 +155,6 @@ class AlphabeticBrowseCommand extends CallMethodCommand
      * Set result page to return.
      *
      * @param int $page New result page
-     *
-     * @return static
      */
     public function setPage(int $page): static
     {
@@ -174,8 +164,6 @@ class AlphabeticBrowseCommand extends CallMethodCommand
 
     /**
      * Return number of results to return on each page.
-     *
-     * @return int
      */
     public function getLimit(): int
     {
@@ -184,8 +172,6 @@ class AlphabeticBrowseCommand extends CallMethodCommand
 
     /**
      * Return delta to use when calculating page offset.
-     *
-     * @return int
      */
     public function getOffsetDelta(): int
     {
@@ -196,8 +182,6 @@ class AlphabeticBrowseCommand extends CallMethodCommand
      * Set delta to use when calculating page offset.
      *
      * @param int $delta New offset delta
-     *
-     * @return static
      */
     public function setOffsetDelta(int $delta): static
     {
