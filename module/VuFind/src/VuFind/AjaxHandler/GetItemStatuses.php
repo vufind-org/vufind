@@ -729,7 +729,7 @@ class GetItemStatuses extends AbstractBase implements
             }
             if (!empty($status['locationList'])) {
                 foreach ($status['locationList'] as $location => $value) {
-                    $statuses[$i]['locationList'][$location]['callnumberHtml'] = $this->renderCallnumbers(
+                    $status['locationList'][$location]['callnumberHtml'] = $this->renderCallnumbers(
                         $request,
                         $callnumberSetting,
                         $status['locationList'][$location]['locationCallnumbers']
@@ -738,7 +738,7 @@ class GetItemStatuses extends AbstractBase implements
                 $statuses[$i]['locationList'] = $this->renderer->renderTemplateAsString(
                     $request,
                     'ajax/itemLocationList',
-                    ['locationList' => $statuses[$i]['locationList']]
+                    ['locationList' => $status['locationList']]
                 );
             }
             $statuses[$i]['callnumberHtml'] = empty($status['callnumber'])
