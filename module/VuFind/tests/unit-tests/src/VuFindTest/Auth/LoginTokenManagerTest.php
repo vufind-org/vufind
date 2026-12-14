@@ -66,7 +66,7 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
             ]
         );
         $mockToken = $this->getMockLoginToken();
-        $userService = $this->createMock(UserServiceInterface::class);
+        $userService = $this->createStub(UserServiceInterface::class);
         $tokenTable = $this->getMockLoginTokenService();
         $tokenTable->expects($this->once())->method('matchToken')
             ->willReturn($mockToken);
@@ -111,7 +111,7 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
      */
     public function testTokenLoginFail(): void
     {
-        $userService = $this->createMock(UserServiceInterface::class);
+        $userService = $this->createStub(UserServiceInterface::class);
         $cookieManager = $this->getCookieManager(
             [
               'loginToken' => '222;0;111',

@@ -79,7 +79,7 @@ class ForwardHelperTest extends TestCase
     {
         $request = $this->createMock(ServerRequestInterface::class);
         $request->expects($this->once())->method('withAttribute')->with('action-id', 'foo')->willReturn($request);
-        $response = $this->createMock(ResponseInterface::class);
+        $response = $this->createStub(ResponseInterface::class);
         $action = new class ($request, $response, $this) implements ActionInterface {
             /**
              * Constructor.

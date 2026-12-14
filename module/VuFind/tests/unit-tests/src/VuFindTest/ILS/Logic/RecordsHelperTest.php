@@ -212,7 +212,7 @@ class RecordsHelperTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('ajaxConfigProvider')]
     public function testCollectRequestStatsWithAjaxEnabled(array $config): void
     {
-        $loader = $this->createMock(Loader::class);
+        $loader = $this->createStub(Loader::class);
 
         $ilsDetails1 = ['id' => 'record1', 'status' => 'available'];
         $ilsDetails2 = ['id' => 'record2', 'status' => 'pending'];
@@ -252,7 +252,7 @@ class RecordsHelperTest extends TestCase
     public function testCollectRequestStatsWithAjaxDisabled(): void
     {
         $config = ['Authentication' => ['enableAjax' => false]];
-        $loader = $this->createMock(Loader::class);
+        $loader = $this->createStub(Loader::class);
 
         $driver = $this->createMock(AbstractBase::class);
         $driver->expects($this->never())
@@ -274,7 +274,7 @@ class RecordsHelperTest extends TestCase
     public function testCollectRequestStatsWithEmptyRecords(): void
     {
         $config = ['Authentication' => ['enableAjax' => true]];
-        $loader = $this->createMock(Loader::class);
+        $loader = $this->createStub(Loader::class);
 
         $helper = new RecordsHelper($config, $loader);
         $result = $helper->collectRequestStats([]);

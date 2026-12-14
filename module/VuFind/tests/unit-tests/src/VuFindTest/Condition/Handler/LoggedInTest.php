@@ -51,7 +51,7 @@ class LoggedInTest extends \PHPUnit\Framework\TestCase
      */
     public function testTrueMatching(): void
     {
-        $user = $this->createMock(User::class);
+        $user = $this->createStub(User::class);
         $authManagerMock = $this->createMock(Manager::class);
         $authManagerMock->expects($this->once())->method('getIdentity')
             ->willReturn($user);

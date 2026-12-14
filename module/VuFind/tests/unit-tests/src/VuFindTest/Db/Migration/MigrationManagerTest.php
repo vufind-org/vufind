@@ -132,7 +132,7 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
      */
     public function testApplyMigrations(): void
     {
-        $connection = $this->createMock(Connection::class);
+        $connection = $this->createStub(Connection::class);
         $manager = $this->getMockMigrationManager(['applyMigration']);
         $manager->expects($this->exactly(3))->method('applyMigration')->willReturnCallback(
             function (string $migration, ?Connection $incomingConnection) use ($connection): string {

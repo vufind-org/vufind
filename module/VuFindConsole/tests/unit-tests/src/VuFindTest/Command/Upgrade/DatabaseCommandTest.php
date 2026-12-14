@@ -69,7 +69,7 @@ class DatabaseCommandTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('sqlOnlyProvider')]
     public function testSimpleSuccess(bool $sqlOnly): void
     {
-        $connection = $this->createMock(Connection::class);
+        $connection = $this->createStub(Connection::class);
         $migrations = ['1', '2', '3'];
         $manager = $this->createMock(MigrationManager::class);
         $manager->expects($this->once())->method('determineOldVersion')->willReturn('10.0');
@@ -112,9 +112,9 @@ class DatabaseCommandTest extends \PHPUnit\Framework\TestCase
      */
     public function testNothingToDo(): void
     {
-        $manager = $this->createMock(MigrationManager::class);
-        $factory = $this->createMock(ConnectionFactory::class);
-        $cacheManager = $this->createMock(CacheManager::class);
+        $manager = $this->createStub(MigrationManager::class);
+        $factory = $this->createStub(ConnectionFactory::class);
+        $cacheManager = $this->createStub(CacheManager::class);
         $command = new DatabaseCommand(Closure::fromCallable(fn () => $manager), $factory, $cacheManager);
         $commandTester = new CommandTester($command);
         $commandTester->execute([]);

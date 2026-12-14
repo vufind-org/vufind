@@ -400,7 +400,7 @@ class LoginHelperTest extends TestCase
             );
 
         $response = new Response();
-        $user = $this->createMock(User::class);
+        $user = $this->createStub(User::class);
 
         $emailAuthenticator = $this->createMock(EmailAuthenticator::class);
         $emailAuthenticator->expects($this->once())

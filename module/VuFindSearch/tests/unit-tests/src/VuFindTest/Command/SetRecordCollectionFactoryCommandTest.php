@@ -51,7 +51,7 @@ class SetRecordCollectionFactoryCommandTest extends TestCase
      */
     public function testCommand(): void
     {
-        $factory = $this->createMock(RecordCollectionFactoryInterface::class);
+        $factory = $this->createStub(RecordCollectionFactoryInterface::class);
         $backendId = 'bar';
         $backend = $this->createMock(\VuFindSearch\Backend\Solr\Backend::class);
         $backend->expects($this->once())->method('getIdentifier')
@@ -69,7 +69,7 @@ class SetRecordCollectionFactoryCommandTest extends TestCase
      */
     public function testgetArguments(): void
     {
-        $factory = $this->createMock(RecordCollectionFactoryInterface::class);
+        $factory = $this->createStub(RecordCollectionFactoryInterface::class);
         $backendId = 'bar';
         $command = new SetRecordCollectionFactoryCommand($backendId, $factory);
         $this->assertSame([$factory], $command->getArguments());

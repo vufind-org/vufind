@@ -57,7 +57,7 @@ class FacetsTest extends \PHPUnit\Framework\TestCase
     {
         $resultsManager = $this->createMock(PluginManager::class);
         $resultsManager->method('get')->willReturn($this->getMockResults());
-        $routeHelper = $this->createMock(RouteHelper::class);
+        $routeHelper = $this->createStub(RouteHelper::class);
         $facets = new Facets($resultsManager, $routeHelper, ['maxFieldsToSuggest' => 0]);
         $this->assertEquals(
             [

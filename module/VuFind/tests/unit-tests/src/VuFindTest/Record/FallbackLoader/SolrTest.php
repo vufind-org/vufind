@@ -90,8 +90,8 @@ class SolrTest extends \PHPUnit\Framework\TestCase
      */
     public function testDisabledLoader(): void
     {
-        $search = $this->createMock(\VuFindSearch\Service::class);
-        $updater = $this->createMock(RecordIdUpdater::class);
+        $search = $this->createStub(\VuFindSearch\Service::class);
+        $updater = $this->createStub(RecordIdUpdater::class);
         $loader = new Solr($this->createMock(ResourceServiceInterface::class), $updater, $search, null);
         $this->assertCount(0, $loader->load(['oldId']));
     }

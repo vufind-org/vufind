@@ -126,7 +126,7 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
         array $expectedTokenData,
         array $sections
     ): void {
-        $mockRecord = $this->createMock(DefaultRecord::class);
+        $mockRecord = $this->createStub(DefaultRecord::class);
         $recordLoader = $this->getMockRecordLoader();
         $recordLoader->expects($this->once())->method('load')->with('foo', 'Solr')->willReturn($mockRecord);
         $loader = $this->getChannelLoader($config, $recordLoader);

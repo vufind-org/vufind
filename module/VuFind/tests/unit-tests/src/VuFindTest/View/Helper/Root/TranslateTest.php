@@ -469,7 +469,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     public function testGetTranslator(): void
     {
         $translate = new Translate();
-        $translator = $this->createMock(\Laminas\Translator\TranslatorInterface::class);
+        $translator = $this->createStub(\Laminas\Translator\TranslatorInterface::class);
         $translate->setTranslator($translator);
         $this->assertEquals($translator, $translate->getTranslator());
     }

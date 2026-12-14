@@ -146,7 +146,7 @@ class RandomRecommendTest extends \PHPUnit\Framework\TestCase
     public function testCanInitialise(): void
     {
         $service = $this->createMock(\VuFindSearch\Service::class);
-        $paramManager = $this->createMock(\VuFind\Search\Params\PluginManager::class);
+        $paramManager = $this->createStub(\VuFind\Search\Params\PluginManager::class);
         $recommend = new Random($service, $paramManager);
 
         // Use Solr since some Base components are abstract:

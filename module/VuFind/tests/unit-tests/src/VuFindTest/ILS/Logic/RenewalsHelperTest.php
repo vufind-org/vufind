@@ -107,7 +107,7 @@ class RenewalsHelperTest extends TestCase
      */
     public function testAddRenewDetailsRenewalsDisabled(): void
     {
-        $catalog = $this->createMock(Connection::class);
+        $catalog = $this->createStub(Connection::class);
         $ilsDetails = ['id' => 'item789', 'title' => 'Disabled Item'];
         $renewStatus = false;
 

@@ -80,7 +80,7 @@ class GetLuceneHelperCommandTest extends TestCase
      */
     public function testSupportedBackend(): void
     {
-        $helper = $this->createMock(\VuFindSearch\Backend\Solr\LuceneSyntaxHelper::class);
+        $helper = $this->createStub(\VuFindSearch\Backend\Solr\LuceneSyntaxHelper::class);
         $qb = $this->createMock(\VuFindSearch\Backend\Solr\QueryBuilder::class);
         $qb->expects($this->once())->method('GetLuceneHelper')
             ->willReturn($helper);

@@ -126,7 +126,7 @@ class BackendTest extends TestCase
     {
         $this->expectException(\VuFindSearch\Backend\Exception\BackendException::class);
 
-        $fact = $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
+        $fact = $this->createStub(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
         $conn = $this->getConnectorMock(['getRecord']);
         $conn->expects($this->once())
             ->method('getRecord')
@@ -179,7 +179,7 @@ class BackendTest extends TestCase
     {
         $this->expectException(\VuFindSearch\Backend\Exception\BackendException::class);
 
-        $fact = $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
+        $fact = $this->createStub(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
         $conn = $this->getConnectorMock(['query']);
         $conn->expects($this->once())
             ->method('query')
@@ -213,7 +213,7 @@ class BackendTest extends TestCase
      */
     public function testConstructorSetters(): void
     {
-        $fact = $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
+        $fact = $this->createStub(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
         $conn = $this->getConnectorMock();
         $back = new Backend($conn, $fact);
         $this->assertEquals($fact, $back->getRecordCollectionFactory());

@@ -1037,7 +1037,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      */
     public function testInvalidBackend(): void
     {
-        $mockConfigManager = $this->createMock(ConfigManagerInterface::class);
+        $mockConfigManager = $this->createStub(ConfigManagerInterface::class);
         $baseParams = new \VuFind\Search\EmptySet\Params(
             new \VuFind\Search\EmptySet\Options($mockConfigManager),
             $mockConfigManager

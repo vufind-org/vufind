@@ -183,7 +183,7 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
         $entityManager->expects($this->once())->method('createQuery')
             ->with($queryStmt)
             ->willReturn($query);
-        $oaiResumption = $this->createMock(\VuFind\Db\Entity\OaiResumption::class);
+        $oaiResumption = $this->createStub(\VuFind\Db\Entity\OaiResumption::class);
         $query->expects($this->once())->method('getOneOrNullResult')
             ->willReturn($oaiResumption);
         $query->expects($this->once())->method('setParameters')

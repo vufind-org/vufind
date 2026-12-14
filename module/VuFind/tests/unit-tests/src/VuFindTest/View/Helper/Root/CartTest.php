@@ -48,7 +48,7 @@ class CartTest extends \PHPUnit\Framework\TestCase
     public function testCart(): void
     {
         // Create a mock cart object:
-        $cart = $this->createMock(\VuFind\Cart::class);
+        $cart = $this->createStub(\VuFind\Cart::class);
 
         // Create a helper object:
         $helper = new \VuFind\View\Helper\Root\Cart($cart);

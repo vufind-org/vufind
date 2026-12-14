@@ -134,7 +134,7 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
      */
     public function testGetSessionById(): void
     {
-        $session = $this->createMock(Session::class);
+        $session = $this->createStub(Session::class);
         $entityManager = $this->getEntityManager($session);
         $pluginManager = $this->getPluginManager();
         $persistenceManager = $this->getPersistenceManager();

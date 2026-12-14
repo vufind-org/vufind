@@ -54,7 +54,7 @@ class RetrieveCommandTest extends TestCase
         $params = new ParamBag(['foo' => 'bar']);
         $backendId = 'bar';
         $backend = $this->createMock(\VuFindSearch\Backend\Solr\Backend::class);
-        $result = $this->createMock(\VuFindSearch\Response\RecordCollectionInterface::class);
+        $result = $this->createStub(\VuFindSearch\Response\RecordCollectionInterface::class);
         $command = new RetrieveCommand($backendId, 'id', $params);
         $backend->expects($this->once())->method('getIdentifier')
             ->willReturn($backendId);

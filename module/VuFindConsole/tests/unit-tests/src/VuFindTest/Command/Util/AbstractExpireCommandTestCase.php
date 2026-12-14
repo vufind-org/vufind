@@ -97,7 +97,7 @@ abstract class AbstractExpireCommandTestCase extends \PHPUnit\Framework\TestCase
      */
     public function testIllegalAgeInput(): void
     {
-        $service = $this->createMock($this->validServiceClass);
+        $service = $this->createStub($this->validServiceClass);
         $command = new $this->targetClass($service, 'foo');
         $commandTester = new CommandTester($command);
         if (null === $this->expectedMinAge) {

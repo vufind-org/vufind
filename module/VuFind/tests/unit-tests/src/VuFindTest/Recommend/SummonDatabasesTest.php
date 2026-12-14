@@ -49,7 +49,7 @@ class SummonDatabasesTest extends \PHPUnit\Framework\TestCase
      */
     public function testGetResults(): void
     {
-        $pm = $this->createMock(\VuFind\Search\Results\PluginManager::class);
+        $pm = $this->createStub(\VuFind\Search\Results\PluginManager::class);
         $obj = new SummonDatabases($pm);
         $results = $this->createMock(\VuFind\Search\Summon\Results::class);
         $parms = $this->createMock(\VuFind\Search\Base\Params::class);

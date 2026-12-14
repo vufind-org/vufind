@@ -69,8 +69,8 @@ class ReservesHelperTest extends TestCase
      */
     public function testConstructorSucceedsWithSearchService(): void
     {
-        $searchService = $this->createMock(Service::class);
-        $catalog = $this->createMock(Connection::class);
+        $searchService = $this->createStub(Service::class);
+        $catalog = $this->createStub(Connection::class);
 
         $helper = new ReservesHelper(true, $searchService, $catalog);
 
@@ -84,7 +84,7 @@ class ReservesHelperTest extends TestCase
      */
     public function testConstructorSucceedsWithoutSearchService(): void
     {
-        $catalog = $this->createMock(Connection::class);
+        $catalog = $this->createStub(Connection::class);
 
         $helper = new ReservesHelper(false, null, $catalog);
 
@@ -98,8 +98,8 @@ class ReservesHelperTest extends TestCase
      */
     public function testUseIndexReturnsTrue(): void
     {
-        $searchService = $this->createMock(Service::class);
-        $catalog = $this->createMock(Connection::class);
+        $searchService = $this->createStub(Service::class);
+        $catalog = $this->createStub(Connection::class);
 
         $helper = new ReservesHelper(true, $searchService, $catalog);
 
@@ -113,7 +113,7 @@ class ReservesHelperTest extends TestCase
      */
     public function testUseIndexReturnsFalse(): void
     {
-        $catalog = $this->createMock(Connection::class);
+        $catalog = $this->createStub(Connection::class);
 
         $helper = new ReservesHelper(false, null, $catalog);
 
@@ -153,7 +153,7 @@ class ReservesHelperTest extends TestCase
     public function testFindReservesUsingSolrIndexWithResults(): void
     {
         $searchService = $this->createMock(Service::class);
-        $catalog = $this->createMock(Connection::class);
+        $catalog = $this->createStub(Connection::class);
 
         $reserveRecord = $this->createMock(SolrReserves::class);
 
@@ -228,7 +228,7 @@ class ReservesHelperTest extends TestCase
     public function testFindReservesUsingSolrIndexWithNoResults(): void
     {
         $searchService = $this->createMock(Service::class);
-        $catalog = $this->createMock(Connection::class);
+        $catalog = $this->createStub(Connection::class);
 
         $recordCollection = $this->createMock(RecordCollectionInterface::class);
 

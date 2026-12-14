@@ -51,7 +51,7 @@ class GlobalsHelperTest extends TestCase
      */
     public function testGetContainer(): void
     {
-        $container = $this->createMock(GlobalsContainer::class);
+        $container = $this->createStub(GlobalsContainer::class);
         $helper = new GlobalsHelper($container);
         $this->assertSame($container, $helper->getContainer());
     }

@@ -143,7 +143,7 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
     {
         $user = $this->createMock(UserEntityInterface::class);
         $user->method('getId')->willReturn(1);
-        $resource = $this->createMock(ResourceEntityInterface::class);
+        $resource = $this->createStub(ResourceEntityInterface::class);
         $this->container->get(ResourcePopulator::class)->expects($this->once())
             ->method('getOrCreateResourceForRecordId')
             ->with('foo', 'Solr')

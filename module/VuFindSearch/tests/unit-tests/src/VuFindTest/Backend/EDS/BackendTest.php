@@ -235,7 +235,7 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      */
     public function testConstructorSetters(): void
     {
-        $fact = $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
+        $fact = $this->createStub(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
         $conn = $this->getConnectorMock();
         $config = [
             'EBSCO_Account' => [

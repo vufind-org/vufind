@@ -55,7 +55,7 @@ class CollectionHierarchyTreeTest extends \PHPUnit\Framework\TestCase
         $request->expects($this->once())->method('getQuery')
             ->with('recordID', false)
             ->willReturn('foo');
-        $recordDriver = $this->createMock(\VuFind\RecordDriver\AbstractBase::class);
+        $recordDriver = $this->createStub(\VuFind\RecordDriver\AbstractBase::class);
         $load->expects($this->once())->method('load')
             ->with('foo')
             ->willReturn($recordDriver);

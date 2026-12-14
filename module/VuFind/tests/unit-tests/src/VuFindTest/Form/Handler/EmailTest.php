@@ -58,7 +58,7 @@ class EmailTest extends \PHPUnit\Framework\TestCase
     public function testDefaultEmailBehaviorNoConfig(): void
     {
         $handler = $this->getHandler();
-        $form = $this->createMock(Form::class);
+        $form = $this->createStub(Form::class);
         $this->assertEquals(
             ['VuFind Feedback', 'noreply@vufind.org'],
             $this->callMethod($handler, 'getSender', [$form])
@@ -80,7 +80,7 @@ class EmailTest extends \PHPUnit\Framework\TestCase
                 ],
             ]
         );
-        $form = $this->createMock(Form::class);
+        $form = $this->createStub(Form::class);
         $this->assertEquals(
             ['Bar', 'foo@example.com'],
             $this->callMethod($handler, 'getSender', [$form])
@@ -167,7 +167,7 @@ class EmailTest extends \PHPUnit\Framework\TestCase
             ]);
         $form->expects($this->once())->method('getEmailSubject')
             ->willReturn('Subject');
-        $user = $this->createMock(UserEntityInterface::class);
+        $user = $this->createStub(UserEntityInterface::class);
         $request = (new ServerRequest('POST', 'http://localhost'))->withParsedBody([
             'name' => 'Sender',
             'email' => 'sender@example.com',

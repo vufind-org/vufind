@@ -52,7 +52,7 @@ class FlashMessagesHelperTest extends TestCase
      */
     public function testGetFlashMessenger(): void
     {
-        $messenger = $this->createMock(FlashMessenger::class);
+        $messenger = $this->createStub(FlashMessenger::class);
         $helper = new FlashMessagesHelper($messenger);
         $this->assertSame($messenger, $helper->getFlashMessenger());
     }

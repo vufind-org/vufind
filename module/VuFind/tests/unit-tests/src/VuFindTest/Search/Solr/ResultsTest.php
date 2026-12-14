@@ -130,7 +130,7 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
                 ],
             ]
         );
-        $mockConfig = $this->createMock(ConfigManagerInterface::class);
+        $mockConfig = $this->createStub(ConfigManagerInterface::class);
         $options = new Options($mockConfig);
         $options->setTranslator($mockTranslator);
         $options->setTranslatedFacets(
@@ -183,7 +183,7 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
             $defaultProcessor,
             'default spelling processor was created'
         );
-        $mockProcessor = $this->createMock(SpellingProcessor::class);
+        $mockProcessor = $this->createStub(SpellingProcessor::class);
         $results->setSpellingProcessor($mockProcessor);
         $this->assertEquals($mockProcessor, $results->getSpellingProcessor());
         $this->assertNotEquals($defaultProcessor, $mockProcessor);

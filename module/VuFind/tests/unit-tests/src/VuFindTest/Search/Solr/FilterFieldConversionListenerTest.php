@@ -88,7 +88,7 @@ class FilterFieldConversionListenerTest extends \PHPUnit\Framework\TestCase
             ['foo' => 'bar', 'baz' => 'boo']
         );
 
-        $backend = $this->createMock(\VuFindSearch\Backend\Solr\Backend::class);
+        $backend = $this->createStub(\VuFindSearch\Backend\Solr\Backend::class);
         $command = $this->getMockSearchCommand($params);
         $event = new Event(
             Service::EVENT_PRE,

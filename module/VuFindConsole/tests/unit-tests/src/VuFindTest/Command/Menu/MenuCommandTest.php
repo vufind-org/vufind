@@ -68,8 +68,8 @@ class MenuCommandTest extends \PHPUnit\Framework\TestCase
         ];
         $commandManager = $this->createMock(\VuFindConsole\Command\PluginManager::class);
         $importCsvCommand = new ImportCsvCommand($this->createMock(Importer::class));
-        $input = $this->createMock(InputInterface::class);
-        $output = $this->createMock(OutputInterface::class);
+        $input = $this->createStub(InputInterface::class);
+        $output = $this->createStub(OutputInterface::class);
         $commandManager->expects($this->once())->method('get')->with('install/install')->willReturn($importCsvCommand);
         $command = $this->getMockBuilder(MenuCommand::class)
             ->setConstructorArgs([$config, $commandManager])
@@ -144,7 +144,7 @@ class MenuCommandTest extends \PHPUnit\Framework\TestCase
                 'command' => 'foo',
             ],
         ];
-        $commandManager = $this->createMock(\VuFindConsole\Command\PluginManager::class);
+        $commandManager = $this->createStub(\VuFindConsole\Command\PluginManager::class);
         $command = $this->getMockBuilder(MenuCommand::class)
             ->setConstructorArgs([$config, $commandManager])
             ->onlyMethods(['runCommand', 'getHelper'])
@@ -188,7 +188,7 @@ class MenuCommandTest extends \PHPUnit\Framework\TestCase
                 ],
             ],
         ];
-        $commandManager = $this->createMock(\VuFindConsole\Command\PluginManager::class);
+        $commandManager = $this->createStub(\VuFindConsole\Command\PluginManager::class);
         $command = $this->getMockBuilder(MenuCommand::class)
             ->setConstructorArgs([$config, $commandManager, 'menu/menu'])
             ->onlyMethods(['runCommand'])

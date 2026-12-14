@@ -107,7 +107,7 @@ class ComponentPartsTest extends \PHPUnit\Framework\TestCase
     public function testGetResults(): void
     {
         $service = $this->createMock(\VuFindSearch\Service::class);
-        $rci = $this->createMock(\VuFindSearch\Response\RecordCollectionInterface::class);
+        $rci = $this->createStub(\VuFindSearch\Response\RecordCollectionInterface::class);
         $recordDriver = $this->createMock(\VuFind\RecordDriver\DefaultRecord::class);
         $recordDriver->method('getUniqueID')->willReturn('foo');
         $recordDriver->method('getSourceIdentifier')->willReturn('bar');

@@ -222,7 +222,7 @@ class RecordCollectionTest extends TestCase
                 'response' => ['numFound' => 10, 'start' => 5],
             ]
         );
-        $record = $this->createMock(\VuFindSearch\Response\RecordInterface::class);
+        $record = $this->createStub(\VuFindSearch\Response\RecordInterface::class);
         $coll->add($record);
         for ($i = 0; $i < 4; $i++) {
             $coll->add($this->createMock(\VuFindSearch\Response\RecordInterface::class));

@@ -146,7 +146,7 @@ class BackendTest extends TestCase
      */
     public function testSetQueryBuilder(): void
     {
-        $qb = $this->createMock(QueryBuilder::class);
+        $qb = $this->createStub(QueryBuilder::class);
         $back = new Backend($this->createMock(Connector::class));
         $this->assertNotEquals($qb, $back->getQueryBuilder());
         $back->setQueryBuilder($qb);
@@ -160,8 +160,8 @@ class BackendTest extends TestCase
      */
     public function testConstructorSetters(): void
     {
-        $fact = $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
-        $conn = $this->createMock(Connector::class);
+        $fact = $this->createStub(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
+        $conn = $this->createStub(Connector::class);
         $back = new Backend($conn, $fact);
         $this->assertEquals($fact, $back->getRecordCollectionFactory());
         $this->assertEquals($conn, $back->getConnector());

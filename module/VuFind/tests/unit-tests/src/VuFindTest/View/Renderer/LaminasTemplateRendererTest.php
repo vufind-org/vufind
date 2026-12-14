@@ -146,7 +146,7 @@ class LaminasTemplateRendererTest extends TestCase
      */
     public function testMissingActionIdAttribute(): void
     {
-        $layout = $this->createMock(ViewModel::class);
+        $layout = $this->createStub(ViewModel::class);
         $renderer = $this->getRenderer($layout, null);
         $request = (new ServerRequest())
             ->withAttribute('view-model', $layout);
@@ -163,7 +163,7 @@ class LaminasTemplateRendererTest extends TestCase
      */
     public function testMissingViewModelAttribute(): void
     {
-        $layout = $this->createMock(ViewModel::class);
+        $layout = $this->createStub(ViewModel::class);
         $renderer = $this->getRenderer($layout, null);
         $request = (new ServerRequest())
             ->withAttribute('action-id', 'Test/Action');
@@ -196,7 +196,7 @@ class LaminasTemplateRendererTest extends TestCase
      */
     public function testMissingRequest(): void
     {
-        $layout = $this->createMock(ViewModel::class);
+        $layout = $this->createStub(ViewModel::class);
         $renderer = $this->getRenderer($layout, null);
 
         $this->expectException(InvalidArgumentException::class);

@@ -148,7 +148,7 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
      */
     public function testScriptListManipulation(): void
     {
-        $themeInfo = $this->createMock(ThemeInfo::class);
+        $themeInfo = $this->createStub(ThemeInfo::class);
         $pipeline = $this->createMock(AssetPipeline::class);
         $pipeline->method('process')->willReturnCallback(function (array $scripts, string $type): array {
             $this->assertSame('js', $type);
@@ -205,7 +205,7 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
      */
     public function testStyleListManipulation(): void
     {
-        $themeInfo = $this->createMock(ThemeInfo::class);
+        $themeInfo = $this->createStub(ThemeInfo::class);
         $pipeline = $this->createMock(AssetPipeline::class);
         $pipeline->method('process')->willReturnCallback(function (array $styles, string $type): array {
             $this->assertSame('css', $type);

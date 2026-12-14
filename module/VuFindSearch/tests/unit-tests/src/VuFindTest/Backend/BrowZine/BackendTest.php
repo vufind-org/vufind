@@ -123,7 +123,7 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      */
     public function testConstructorSetters(): void
     {
-        $fact = $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
+        $fact = $this->createStub(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
         $conn = $this->getConnector();
         $back = new Backend($conn, $fact);
         $this->assertEquals($fact, $back->getRecordCollectionFactory());

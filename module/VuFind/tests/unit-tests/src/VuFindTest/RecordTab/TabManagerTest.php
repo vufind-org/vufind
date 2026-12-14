@@ -121,11 +121,11 @@ class TabManagerTest extends \PHPUnit\Framework\TestCase
     public function testGetTabDetailsForRecord(): void
     {
         $tabManager = $this->getTabManager();
-        $driver1 = $this->createMock(\VuFind\RecordDriver\EDS::class);
+        $driver1 = $this->createStub(\VuFind\RecordDriver\EDS::class);
         $details1 = $tabManager->getTabDetailsForRecord($driver1);
         $this->assertEquals('zip', $details1['default']);
         $this->assertSame(['xyzzy', 'zip'], array_keys($details1['tabs']));
-        $driver2 = $this->createMock(\VuFind\RecordDriver\SolrDefault::class);
+        $driver2 = $this->createStub(\VuFind\RecordDriver\SolrDefault::class);
         $details2 = $tabManager->getTabDetailsForRecord($driver2);
         $this->assertEquals('foo', $details2['default']);
         $this->assertSame(['foo'], array_keys($details2['tabs']));
@@ -144,9 +144,9 @@ class TabManagerTest extends \PHPUnit\Framework\TestCase
     public function testGetBackgroundTabNames(): void
     {
         $tabManager = $this->getTabManager();
-        $driver1 = $this->createMock(\VuFind\RecordDriver\EDS::class);
+        $driver1 = $this->createStub(\VuFind\RecordDriver\EDS::class);
         $this->assertSame(['xyzzy'], $tabManager->getBackgroundTabNames($driver1));
-        $driver2 = $this->createMock(\VuFind\RecordDriver\SolrDefault::class);
+        $driver2 = $this->createStub(\VuFind\RecordDriver\SolrDefault::class);
         $this->assertSame([], $tabManager->getBackgroundTabNames($driver2));
     }
 }

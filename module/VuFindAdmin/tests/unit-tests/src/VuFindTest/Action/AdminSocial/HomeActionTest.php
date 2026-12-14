@@ -88,7 +88,7 @@ class HomeActionTest extends \PHPUnit\Framework\TestCase
         $tagService->expects($this->once())->method('getStatistics')
             ->willReturn($mockTagStats);
 
-        $permissionHelper = $this->createMock(PermissionHelper::class);
+        $permissionHelper = $this->createStub(PermissionHelper::class);
         $helperManager = $this->createMock(HelperPluginManager::class);
         $helperManager->method('get')->willReturnCallback(
             fn ($name) => match ($name) {

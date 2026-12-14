@@ -272,7 +272,7 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
     {
         $request = new Request();
         $request->getPost()->set('hash', 'foo-hash');
-        $row = $this->createMock(AuthHashEntityInterface::class);
+        $row = $this->createStub(AuthHashEntityInterface::class);
         $authHashService = $this->createMock(AuthHashServiceInterface::class);
         $authHashService->expects($this->once())->method('getByHashAndType')->with('foo-hash', 'email')
             ->willReturn($row);

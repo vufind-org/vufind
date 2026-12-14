@@ -66,7 +66,7 @@ class GetQueryBuilderCommandTest extends TestCase
      */
     public function testSupportedBackend(): void
     {
-        $builder = $this->createMock(\VuFindSearch\Backend\Solr\QueryBuilder::class);
+        $builder = $this->createStub(\VuFindSearch\Backend\Solr\QueryBuilder::class);
         $backend = $this->createMock(\VuFindSearch\Backend\Solr\Backend::class);
         $backend->expects($this->once())->method('getIdentifier')
             ->willReturn('bar');

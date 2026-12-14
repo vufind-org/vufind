@@ -81,8 +81,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
      */
     public function testDisabled(): void
     {
-        $mockManager = $this->createMock(\VuFind\Search\Results\PluginManager::class);
-        $mockMemory = $this->createMock(\VuFind\Search\Memory::class);
+        $mockManager = $this->createStub(\VuFind\Search\Results\PluginManager::class);
+        $mockMemory = $this->createStub(\VuFind\Search\Memory::class);
         $plugin = new ResultScroller(
             new Container('test'),
             $mockManager,

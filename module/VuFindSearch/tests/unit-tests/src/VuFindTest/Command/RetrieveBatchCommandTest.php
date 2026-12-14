@@ -81,7 +81,7 @@ class RetrieveBatchCommandTest extends TestCase
         $command = new RetrieveBatchCommand($backendId, $ids, $params);
         $backend = $this->createMock(\VuFindSearch\Backend\BackendInterface::class);
         $rci = $this->createMock(\VuFindSearch\Response\RecordCollectionInterface::class);
-        $record = $this->createMock(\VuFindSearch\Response\RecordInterface::class);
+        $record = $this->createStub(\VuFindSearch\Response\RecordInterface::class);
         $this->expectConsecutiveCalls(
             $backend,
             'retrieve',

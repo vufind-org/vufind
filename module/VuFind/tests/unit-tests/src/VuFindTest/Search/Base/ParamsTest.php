@@ -323,7 +323,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
         $params->setQuery(new Query('foo'));
         $params->setLimit(50);
 
-        $minified = $this->createMock(minSO::class);
+        $minified = $this->createStub(minSO::class);
         $params->minify($minified);
         $this->assertEquals(
             [

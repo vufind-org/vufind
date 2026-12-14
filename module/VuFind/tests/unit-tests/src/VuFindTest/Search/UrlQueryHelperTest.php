@@ -220,7 +220,7 @@ class UrlQueryHelperTest extends \PHPUnit\Framework\TestCase
     public function testFactory(): void
     {
         $factory = new UrlQueryHelperFactory();
-        $config = $this->createMock(ConfigManagerInterface::class);
+        $config = $this->createStub(ConfigManagerInterface::class);
         $params = new \VuFindTest\Search\TestHarness\Params(
             new \VuFindTest\Search\TestHarness\Options($config),
             $config

@@ -164,7 +164,7 @@ class RandomCommandTest extends TestCase
             $outputs[] = $rci;
         }
         $this->expectConsecutiveCalls($backend, 'search', $inputs, $outputs);
-        $record = $this->createMock(\VuFindSearch\Response\RecordInterface::class);
+        $record = $this->createStub(\VuFindSearch\Response\RecordInterface::class);
         $rci->expects($this->exactly(9))->method('first')->willReturn($record);
         $rci->expects($this->exactly(9))->method('add')->with($record);
         $this->assertEquals($rci, $command->execute($backend)->getResult());

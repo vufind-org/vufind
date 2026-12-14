@@ -224,7 +224,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
         $driver = $this->createMock(RecordDriver::class);
         $driver->method('getUniqueID')->willReturn('foo');
         $driver->method('getSourceIdentifier')->willReturn('bar');
-        $user = $this->createMock(UserEntityInterface::class);
+        $user = $this->createStub(UserEntityInterface::class);
         $listService = $this->createMock(UserListServiceInterface::class);
         $listService->expects($this->once())->method('getListsContainingRecord')
             ->with('foo', 'bar', $user)

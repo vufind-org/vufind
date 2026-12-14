@@ -95,7 +95,7 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
         $searchService->expects($this->once())
             ->method('invoke')
             ->willReturnCallback($callback);
-        $recordLoader = $this->createMock(\VuFind\Record\Loader::class);
+        $recordLoader = $this->createStub(\VuFind\Record\Loader::class);
         $results = new Results($params, $searchService, $recordLoader);
         $results->performAndProcessSearch();
 

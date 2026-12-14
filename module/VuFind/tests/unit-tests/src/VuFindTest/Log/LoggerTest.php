@@ -141,7 +141,7 @@ class LoggerTest extends \PHPUnit\Framework\TestCase
      */
     public function testFillInMissingDetails(): void
     {
-        $mockIpReader = $this->createMock(\VuFind\Net\UserIpReader::class);
+        $mockIpReader = $this->createStub(\VuFind\Net\UserIpReader::class);
         $logger = $this->getMockBuilder(\VuFind\Log\Logger::class)
             ->setConstructorArgs([$mockIpReader, new \Monolog\Logger('test')])
             ->onlyMethods(['log'])

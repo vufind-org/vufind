@@ -170,7 +170,7 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
     {
         $memory = $this->createMock(Memory::class);
         $memory->expects($this->once())->method('getLastSearch')->willReturn(null);
-        $solrParams = $this->createMock(Params::class);
+        $solrParams = $this->createStub(Params::class);
         $helper = $this->getConfiguredHelper($solrParams, $memory);
         $this->assertNull($helper->getLastSearchUrl());
     }
@@ -201,7 +201,7 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
     {
         $memory = $this->createMock(Memory::class);
         $memory->expects($this->once())->method('getLastSearch')->willReturn(null);
-        $solrParams = $this->createMock(Params::class);
+        $solrParams = $this->createStub(Params::class);
         $helper = $this->getConfiguredHelper($solrParams, $memory);
         $this->assertEquals('', $helper->getLastSearchLink('Solr', 'prefix', 'suffix'));
     }

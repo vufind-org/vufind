@@ -47,7 +47,7 @@ class RecommendTest extends \PHPUnit\Framework\TestCase
      */
     public function testNormalBehavior(): void
     {
-        $params = $this->createMock(\VuFind\Search\Base\Params::class);
+        $params = $this->createStub(\VuFind\Search\Base\Params::class);
         $request = [];
         $recommend = $this->createMock(\VuFind\Recommend\RecommendInterface::class);
         $recommend->expects($this->once())->method('setConfig')->with('baz:xyzzy');

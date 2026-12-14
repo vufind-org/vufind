@@ -122,7 +122,7 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
      */
     public function testInitRunsSearchWithExpectedClassId(): void
     {
-        $mockResults = $this->createMock(Results::class);
+        $mockResults = $this->createStub(Results::class);
         $runner = $this->createMock(SearchRunner::class);
         $runner->expects($this->once())->method('run')
             ->with([], $this->getExpectedSearchClassId(), $this->isCallable())
@@ -131,7 +131,7 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
         $recommend = $this->getRecommend($runner);
         $recommend->setConfig('');
 
-        $params = $this->createMock(Params::class);
+        $params = $this->createStub(Params::class);
         $request = ['lookfor' => 'test query'];
         $recommend->init($params, $request);
 
@@ -163,7 +163,7 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
         $recommend = $this->getRecommend($runner, $configManager);
         $recommend->setConfig('lookfor:5:Heading:MyFilterSection');
 
-        $outerParams = $this->createMock(Params::class);
+        $outerParams = $this->createStub(Params::class);
         $request = ['lookfor' => 'test query'];
         $recommend->init($outerParams, $request);
         $this->assertIsCallable($capturedCallback);
@@ -190,7 +190,7 @@ abstract class AbstractSearchObjectTestCase extends \PHPUnit\Framework\TestCase
      */
     public function testProcessDoesNotAlterResults(): void
     {
-        $mockResults = $this->createMock(Results::class);
+        $mockResults = $this->createStub(Results::class);
         $runner = $this->createStub(SearchRunner::class);
         $runner->method('run')->willReturn($mockResults);
 

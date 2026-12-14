@@ -85,8 +85,8 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('portHandlingProvider')]
     public function testPortHandling(string $host, string $expectedHost, ?string $expectedPort): void
     {
-        $mockConnectionFactory = $this->createMock(ConnectionFactory::class);
-        $mockLoader = $this->createMock(MigrationLoader::class);
+        $mockConnectionFactory = $this->createStub(ConnectionFactory::class);
+        $mockLoader = $this->createStub(MigrationLoader::class);
         $builder = $this->getMockBuilder(DbBuilder::class)->onlyMethods(['getRootDatabaseConnection'])
             ->setConstructorArgs([$mockConnectionFactory, $mockLoader])
             ->getMock();
