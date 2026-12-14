@@ -2473,7 +2473,7 @@ class Folio extends AbstractAPI implements
         $locationQuery = implode(
             ' or ',
             array_map(
-                fn ($locationName) => 'item.itemEffectiveLocationName == "' . $locationName . '"',
+                fn ($locationName) => 'item.itemEffectiveLocationName == "' . $this->escapeCql($locationName) . '"',
                 $excludeLocationNames
             )
         );
