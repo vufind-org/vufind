@@ -28,15 +28,12 @@
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:record_drivers Wiki
  */
-
 /**
  * Enable profiler (XHProf or Tideways).
  *
  * @param string $profilerBaseUrl Profiler base url to display
- *
- * @return void
  */
-function enableVuFindProfiling($profilerBaseUrl)
+function enableVuFindProfiling($profilerBaseUrl): void
 {
     $profilerEnableFunc = false;
     $profilerDisableFunc = false;

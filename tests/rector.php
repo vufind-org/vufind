@@ -47,6 +47,6 @@ return RectorConfig::configure()
         RemoveUselessVarTagRector::class,
         UseIdenticalOverEqualWithSameTypeRector::class,
     ])
-    ->withTypeCoverageLevel(0)
+    ->withTypeCoverageLevel(1)
     ->withDeadCodeLevel(6)
     ->withCodeQualityLevel(23);
