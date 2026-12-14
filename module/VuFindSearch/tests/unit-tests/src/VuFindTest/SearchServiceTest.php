@@ -132,8 +132,6 @@ class SearchServiceTest extends TestCase
      *
      * @param string $class      Class to build
      * @param string $identifier Backend ID to use
-     *
-     * @return object
      */
     protected function createMockBackend(
         $class = BackendInterface::class,
