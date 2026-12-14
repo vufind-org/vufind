@@ -340,7 +340,8 @@ class ComposerPackageTemplateCommand extends AbstractCommand
      */
     protected function generateBuildXml(): void
     {
-        $buildXmlTemplateFileAbsolute = $this->vuFindHomeDirAbsolute . DIRECTORY_SEPARATOR . 'build.xml.module-template';
+        $buildXmlTemplateFileAbsolute =
+            $this->vuFindHomeDirAbsolute . DIRECTORY_SEPARATOR . 'build.xml.module-template';
         $buildXmlTargetFileAbsolute = $this->targetDirAbsolute . DIRECTORY_SEPARATOR . 'build.xml';
         $this->output->writeln('Generating build.xml...');
         $dom = new \DOMDocument();
