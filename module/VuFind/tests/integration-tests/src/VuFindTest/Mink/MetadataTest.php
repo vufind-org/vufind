@@ -66,6 +66,10 @@ class MetadataTest extends \VuFindTest\Integration\MinkTestCase
             'HighwirePress',
             ['citation_journal_title' => $jtitle, 'citation_language' => 'English', 'citation_title' => $atitle],
         ];
+        yield 'OpenGraph' => [
+            'OpenGraph',
+            ['og:title' => $atitle, 'og:type' => 'article'],
+        ];
         yield 'PRISM' => ['PRISM', ['prism.title' => $atitle]];
     }
 
