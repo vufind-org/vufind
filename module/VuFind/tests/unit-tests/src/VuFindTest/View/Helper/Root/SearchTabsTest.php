@@ -54,8 +54,6 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetCurrentHiddenFilterParams.
-     *
-     * @return \Iterator
      */
     public static function getCurrentHiddenFilterParamsProvider(): \Iterator
     {
@@ -94,8 +92,6 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
      * @param array  $lastFilters      Hidden filters for last search
      * @param int    $lastFiltersCalls Number of expected calls to get last filters
      * @param string $expected         Expected results
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getCurrentHiddenFilterParamsProvider')]
     public function testGetCurrentHiddenFilterParams(
@@ -122,8 +118,6 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getTabConfig method.
-     *
-     * @return void
      */
     public function testGetTabConfig(): void
     {
@@ -187,8 +181,6 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHiddenFilters method.
-     *
-     * @return void
      */
     public function testGetHiddenFilters(): void
     {
@@ -237,8 +229,6 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
      * @param int   $lastFiltersCalls Number of expected calls to get last filters
      * @param array $tabConfig        Tab configuration
      * @param array $tabFilterConfig  Tab filter configuration
-     *
-     * @return SearchTabs
      */
     protected function getHelper(
         array $filters,
@@ -284,8 +274,6 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a Solr Params object.
-     *
-     * @return Params
      */
     protected function getSolrParams(): Params
     {

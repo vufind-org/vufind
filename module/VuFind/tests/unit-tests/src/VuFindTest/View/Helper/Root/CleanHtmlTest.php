@@ -46,8 +46,6 @@ class CleanHtmlTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testCleanHtml.
-     *
-     * @return \Iterator
      */
     public static function cleanHtmlProvider(): \Iterator
     {
@@ -73,8 +71,6 @@ class CleanHtmlTest extends \PHPUnit\Framework\TestCase
      * @param ?bool   $targetBlank Add target="_blank" to external links?
      * @param ?string $context     Rendering context or null for default
      * @param string  $expected    Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('cleanHtmlProvider')]
     public function testCleanHtml(string $input, ?bool $targetBlank, ?string $context, $expected): void

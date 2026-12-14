@@ -79,8 +79,6 @@ class DeduplicationListener
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
     public function attach(
         SharedEventManagerInterface $manager
@@ -101,8 +99,6 @@ class DeduplicationListener
      * Set up filter for excluding merge children.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPre(EventInterface $event): EventInterface
     {
@@ -136,8 +132,6 @@ class DeduplicationListener
      * Check search parameters for child records filter.
      *
      * @param ParamBag $params Search parameters
-     *
-     * @return bool
      */
     public function hasChildFilter(ParamBag $params): bool
     {
@@ -149,8 +143,6 @@ class DeduplicationListener
      * Fetch appropriate dedup child.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPost(EventInterface $event): EventInterface
     {
@@ -172,8 +164,6 @@ class DeduplicationListener
      * Fetch local records for all the found dedup records.
      *
      * @param EventInterface $event Event
-     *
-     * @return void
      */
     protected function fetchLocalRecords(EventInterface $event): void
     {
@@ -290,8 +280,6 @@ class DeduplicationListener
      * Get currently active record sources.
      *
      * @param EventInterface $event Event
-     *
-     * @return array
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getActiveRecordSources(EventInterface $event): array

@@ -51,8 +51,6 @@ class UrlHelperTest extends TestCase
 
     /**
      * Test the isLocalUrl method.
-     *
-     * @return void
      */
     public function testIsLocalUrl(): void
     {

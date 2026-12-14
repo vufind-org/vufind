@@ -69,8 +69,6 @@ class LoginAction extends AbstractAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -105,8 +103,6 @@ class LoginAction extends AbstractAction
      * Given patron data from the catalogLogin() method, return the appropriate identifier for use with Relais.
      *
      * @param array $patron Patron details
-     *
-     * @return string
      */
     protected function getRelaisUserIdentifier(array $patron): string
     {

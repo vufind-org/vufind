@@ -52,15 +52,11 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
 {
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * VuFind configuration.
-     *
-     * @var array
      */
     protected array $config;
 
@@ -78,7 +74,7 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
@@ -99,8 +95,6 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
      * Create the Pazpar2 backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
@@ -120,8 +114,6 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Pazpar2 connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
@@ -135,8 +127,6 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Pazpar2 query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -145,8 +135,6 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {

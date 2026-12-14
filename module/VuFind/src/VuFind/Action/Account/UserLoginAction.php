@@ -75,8 +75,6 @@ class UserLoginAction extends AbstractTemplateRenderingAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -90,8 +88,11 @@ class UserLoginAction extends AbstractTemplateRenderingAction
         }
         $loginHelper = $this->getHelper(LoginHelper::class);
         $loginHelper->clearFollowupUrl();
-        // Set followup with the isReferrer flag so that the post-login process can decide whether to use it:
-        $loginHelper->setFollowupUrlToReferrer($request, true, ['isReferrer' => true]);
+
+        if ($request->getQueryParams()['set_referrer'] ?? true) {
+            // Set followup with the isReferrer flag so that the post-login process can decide whether to use it:
+            $loginHelper->setFollowupUrlToReferrer($request, true, ['isReferrer' => true]);
+        }
 
         if ($sessionInitiator = $this->authManager->getSessionInitiator()) {
             return $this->getHelper(RedirectHelper::class)->redirectToUrl($response, $sessionInitiator);

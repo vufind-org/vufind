@@ -55,8 +55,6 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -65,8 +63,6 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test audit events disabled.
-     *
-     * @return void
      */
     public function testEventsDisabled(): void
     {
@@ -110,8 +106,6 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test login events.
-     *
-     * @return void
      */
     public function testLoginEvents(): void
     {
@@ -291,8 +285,6 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test custom events.
-     *
-     * @return void
      */
     public function testCustomEvents(): void
     {
@@ -356,8 +348,6 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

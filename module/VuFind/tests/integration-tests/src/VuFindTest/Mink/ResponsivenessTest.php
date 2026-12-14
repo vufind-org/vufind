@@ -48,8 +48,6 @@ final class ResponsivenessTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Data provider for testing elements that should be hidden in mobile, visible
      * on desktop.
-     *
-     * @return \Iterator
      */
     public static function windowDimensionProvider(): \Iterator
     {
@@ -63,8 +61,6 @@ final class ResponsivenessTest extends \VuFindTest\Integration\MinkTestCase
      * @param int   $windowWidth       Window width
      * @param int   $windowHeight      Window height
      * @param array $controlVisibility Expected visibility of controls
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('windowDimensionProvider')]
     public function testBulkControls(int $windowWidth, int $windowHeight, array $controlVisibility): void
@@ -120,8 +116,6 @@ final class ResponsivenessTest extends \VuFindTest\Integration\MinkTestCase
      * @param int   $windowWidth       Window width
      * @param int   $windowHeight      Window height
      * @param array $controlVisibility Expected visibility of controls
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('windowDimensionProvider')]
     public function testOffcanvas(int $windowWidth, int $windowHeight, array $controlVisibility): void
@@ -171,8 +165,6 @@ final class ResponsivenessTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

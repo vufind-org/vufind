@@ -33,6 +33,7 @@ use DateTime;
 use VuFind\Db\Entity\ApiKeyEntityInterface;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\ApiKeyServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 use function strlen;
@@ -50,15 +51,11 @@ class DeveloperSettingsService
 {
     /**
      * Limit for how many API keys can a user have. Default is 10.
-     *
-     * @var int
      */
     protected int $keyLimitPerUser;
 
     /**
      * Update interval to update last_used values in minutes.
-     *
-     * @var int
      */
     protected int $updateInterval = 60;
 
@@ -69,7 +66,9 @@ class DeveloperSettingsService
      * @param array                  $apiKeySettings Section API_Keys from main configuration.
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ApiKeyServiceInterface $apiKeyService,
+        #[Autowire(config: 'config', path: 'API_Keys', default: [])]
         protected array $apiKeySettings
     ) {
         $this->keyLimitPerUser = $apiKeySettings['key_limit'] ?? 5;
@@ -79,8 +78,6 @@ class DeveloperSettingsService
      * Generate a new api key token.
      *
      * @param UserEntityInterface $user User to create salt for
-     *
-     * @return string
      */
     protected function createNewToken(UserEntityInterface $user): string
     {
@@ -100,8 +97,6 @@ class DeveloperSettingsService
 
     /**
      * Get current API key mode as a developer setting status enum.
-     *
-     * @return DeveloperSettingsStatus
      */
     public function getApiKeyMode(): DeveloperSettingsStatus
     {
@@ -150,8 +145,6 @@ class DeveloperSettingsService
      * Set the last used value to the API key. By default this will be only updated once every hour.
      *
      * @param ApiKeyEntityInterface $apiKey API key
-     *
-     * @return void
      */
     protected function updateLastUsed(ApiKeyEntityInterface $apiKey): void
     {
@@ -165,8 +158,6 @@ class DeveloperSettingsService
      * Is the user blocked from generating new API keys?
      *
      * @param ApiKeyEntityInterface[] $keys Users keys
-     *
-     * @return bool
      */
     public function apiKeysBlocked(array $keys): bool
     {
@@ -183,8 +174,6 @@ class DeveloperSettingsService
      *
      * @param UserEntityInterface $user User
      * @param int                 $id   API key id
-     *
-     * @return bool
      */
     public function deleteApiKeyForUser(UserEntityInterface $user, int $id): bool
     {
@@ -201,8 +190,6 @@ class DeveloperSettingsService
 
     /**
      * Check if API keys are enabled.
-     *
-     * @return bool
      */
     public function apiKeysEnabled(): bool
     {
@@ -218,8 +205,6 @@ class DeveloperSettingsService
      * Enforced mode returns true only for tokens which are for allowed API keys.
      *
      * @param ?string $token Token to search for API key
-     *
-     * @return bool
      */
     public function isApiKeyAllowed(?string $token): bool
     {

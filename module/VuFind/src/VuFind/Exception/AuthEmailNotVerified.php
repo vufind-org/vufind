@@ -62,8 +62,6 @@ class AuthEmailNotVerified extends \VuFind\Exception\Auth
 
     /**
      * Get the User object with an unverified email.
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface
     {

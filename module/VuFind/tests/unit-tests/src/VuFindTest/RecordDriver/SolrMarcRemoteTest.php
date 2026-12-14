@@ -49,8 +49,6 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test config validation.
-     *
-     * @return void
      */
     public function testRequiredConfigException(): void
     {
@@ -61,8 +59,6 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test record ID validation (a record with no ID cannot be resolved).
-     *
-     * @return void
      */
     public function testMissingRecordId(): void
     {
@@ -73,8 +69,6 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test actually retrieving a record.
-     *
-     * @return void
      */
     public function testRecordRetrieval(): void
     {
@@ -86,8 +80,6 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a SolrMarcRemote driver preconfigured to load a record.
-     *
-     * @return SolrMarcRemote
      */
     protected function getDriver(): SolrMarcRemote
     {
@@ -99,8 +91,6 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock HttpService for testing.
-     *
-     * @return HttpServiceInterface
      */
     protected function getMockHttpService(): HttpServiceInterface
     {

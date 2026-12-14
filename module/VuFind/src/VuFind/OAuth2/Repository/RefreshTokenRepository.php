@@ -74,8 +74,6 @@ class RefreshTokenRepository extends AbstractTokenRepository implements RefreshT
 
     /**
      * Create a new refresh token.
-     *
-     * @return RefreshTokenEntityInterface
      */
     public function getNewRefreshToken(): RefreshTokenEntityInterface
     {
@@ -86,8 +84,6 @@ class RefreshTokenRepository extends AbstractTokenRepository implements RefreshT
      * Persists a new refresh token to permanent storage.
      *
      * @param RefreshTokenEntityInterface $entity Refresh token entity
-     *
-     * @return void
      *
      * @throws InvalidArgumentException
      */
@@ -100,8 +96,6 @@ class RefreshTokenRepository extends AbstractTokenRepository implements RefreshT
      * Revoke a refresh token.
      *
      * @param string $tokenId Token ID
-     *
-     * @return void
      */
     public function revokeRefreshToken($tokenId): void
     {

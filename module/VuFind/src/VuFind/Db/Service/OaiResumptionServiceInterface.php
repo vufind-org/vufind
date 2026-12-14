@@ -47,8 +47,6 @@ interface OaiResumptionServiceInterface extends DbServiceInterface
 {
     /**
      * Remove all expired tokens from the database.
-     *
-     * @return void
      */
     public function removeExpired(): void;
 
@@ -57,8 +55,6 @@ interface OaiResumptionServiceInterface extends DbServiceInterface
      * is not found.
      *
      * @param string $id Id to use for the search.
-     *
-     * @return ?OaiResumptionEntityInterface
      */
     public function findWithId(string $id): ?OaiResumptionEntityInterface;
 
@@ -67,8 +63,6 @@ interface OaiResumptionServiceInterface extends DbServiceInterface
      * is not found.
      *
      * @param string $token Token used for the search.
-     *
-     * @return ?OaiResumptionEntityInterface
      */
     public function findWithToken(string $token): ?OaiResumptionEntityInterface;
 
@@ -77,8 +71,7 @@ interface OaiResumptionServiceInterface extends DbServiceInterface
      *
      * @param string $tokenOrId Token or id
      *
-     * @return ?OaiResumptionEntityInterface
-     * @todo   In future, we should migrate data to prevent null token fields, which will make this method obsolete.
+     * @todo In future, we should migrate data to prevent null token fields, which will make this method obsolete.
      */
     public function findWithTokenOrLegacyIdToken(string $tokenOrId): ?OaiResumptionEntityInterface;
 
@@ -88,15 +81,12 @@ interface OaiResumptionServiceInterface extends DbServiceInterface
      * @param array    $params Parameters associated with the token.
      * @param DateTime $expiry Expiration time for the token.
      *
-     * @return OaiResumptionEntityInterface
      * @throws \Exception
      */
     public function createAndPersistToken(array $params, DateTime $expiry): OaiResumptionEntityInterface;
 
     /**
      * Create a OaiResumption entity object.
-     *
-     * @return OaiResumptionEntityInterface
      */
     public function createEntity(): OaiResumptionEntityInterface;
 }

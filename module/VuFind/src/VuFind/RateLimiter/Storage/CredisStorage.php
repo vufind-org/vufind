@@ -74,8 +74,6 @@ class CredisStorage implements StorageInterface
      * Save limiter state.
      *
      * @param LimiterStateInterface $limiterState Limiter state
-     *
-     * @return void
      */
     public function save(LimiterStateInterface $limiterState): void
     {
@@ -90,8 +88,6 @@ class CredisStorage implements StorageInterface
      * Get limiter state by ID.
      *
      * @param string $limiterStateId Limiter state ID
-     *
-     * @return ?LimiterStateInterface
      */
     public function fetch(string $limiterStateId): ?LimiterStateInterface
     {
@@ -103,8 +99,6 @@ class CredisStorage implements StorageInterface
      * Delete limiter state by ID.
      *
      * @param string $limiterStateId Limiter state ID
-     *
-     * @return void
      */
     public function delete(string $limiterStateId): void
     {
@@ -117,8 +111,6 @@ class CredisStorage implements StorageInterface
      * Create a Redis key from a Limiter state ID.
      *
      * @param string $id Limiter state ID
-     *
-     * @return string
      */
     protected function createRedisKey(string $id): string
     {

@@ -135,8 +135,6 @@ class Facebook extends AbstractBase implements
      *
      * @param string $target Full URL where external authentication method should
      * send user after login (some drivers may override this).
-     *
-     * @return ?string
      */
     public function getSessionInitiator(string $target): ?string
     {

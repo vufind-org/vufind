@@ -45,8 +45,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test basic search handler behavior.
-     *
-     * @return void
      */
     public function testBasicHandlers(): void
     {

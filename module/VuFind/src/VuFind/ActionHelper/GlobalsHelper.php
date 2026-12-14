@@ -56,8 +56,6 @@ class GlobalsHelper implements HelperInterface
 
     /**
      * Return the container.
-     *
-     * @return GlobalsContainer
      */
     public function getContainer(): GlobalsContainer
     {

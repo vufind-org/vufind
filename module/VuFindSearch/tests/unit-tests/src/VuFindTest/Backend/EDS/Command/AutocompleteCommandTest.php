@@ -45,8 +45,6 @@ class AutocompleteCommandTest extends TestCase
 {
     /**
      * Test that the command works as expected.
-     *
-     * @return void
      */
     public function testCommand(): void
     {

@@ -99,8 +99,6 @@ class LanguageHelper
 
     /**
      * Get a list of languages supported by VuFind:
-     *
-     * @return array
      */
     protected function getLanguages(): array
     {
@@ -123,8 +121,6 @@ class LanguageHelper
      *
      * @param TextDomain $lang1 Left side of comparison
      * @param TextDomain $lang2 Right side of comparison
-     *
-     * @return array
      */
     protected function findMissingLanguageStrings(TextDomain $lang1, TextDomain $lang2): array
     {
@@ -141,8 +137,6 @@ class LanguageHelper
      * @param TextDomain $lang2          Right side of comparison
      * @param TextDomain $lang1NoAliases Left side of comparison (with aliases disabled)
      * @param TextDomain $lang2NoAliases Right side of comparison (with aliases disabled)
-     *
-     * @return array
      */
     public function compareLanguages(
         TextDomain $lang1,
@@ -246,8 +240,6 @@ class LanguageHelper
      * Find duplicated values within the language.
      *
      * @param TextDomain $lang Language to analyze.
-     *
-     * @return array
      */
     protected function findDuplicatedValues(TextDomain $lang): array
     {
@@ -268,8 +260,6 @@ class LanguageHelper
      * @param TextDomain $mainNoAliases   The main language (with aliases disabled)
      * @param string     $langCode        The code of a language to compare against $main
      * @param bool       $includeOptional Include optional translations (e.g. DDC23)
-     *
-     * @return array
      */
     protected function getLanguageDetails(
         TextDomain $main,
@@ -293,8 +283,6 @@ class LanguageHelper
      * @param TextDomain $main            The main language (full details)
      * @param TextDomain $mainNoAliases   The main language (with aliases disabled)
      * @param bool       $includeOptional Include optional translations (e.g. DDC23)
-     *
-     * @return array
      */
     protected function getAllLanguageDetails(TextDomain $main, TextDomain $mainNoAliases, bool $includeOptional): array
     {

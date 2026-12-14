@@ -68,8 +68,6 @@ class StreamHandlerTest extends TestCase
 
     /**
      * Set up test environment.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -90,8 +88,6 @@ class StreamHandlerTest extends TestCase
 
     /**
      * Clean up test environment.
-     *
-     * @return void
      */
     protected function tearDown(): void
     {
@@ -103,8 +99,6 @@ class StreamHandlerTest extends TestCase
 
     /**
      * Test that the handler can be instantiated.
-     *
-     * @return void
      */
     public function testHandlerInstantiation(): void
     {
@@ -114,8 +108,6 @@ class StreamHandlerTest extends TestCase
 
     /**
      * Test basic log writing functionality.
-     *
-     * @return void
      */
     public function testBasicLogWriting(): void
     {
@@ -130,8 +122,6 @@ class StreamHandlerTest extends TestCase
 
     /**
      * Test all log levels are handled correctly.
-     *
-     * @return void
      */
     public function testAllLogLevels(): void
     {
@@ -160,8 +150,6 @@ class StreamHandlerTest extends TestCase
 
     /**
      * Test log level filtering.
-     *
-     * @return void
      */
     public function testLogLevelFiltering(): void
     {
@@ -198,8 +186,6 @@ class StreamHandlerTest extends TestCase
 
     /**
      * Test logging with context data.
-     *
-     * @return void
      */
     public function testLoggingWithContext(): void
     {
@@ -223,8 +209,6 @@ class StreamHandlerTest extends TestCase
 
     /**
      * Test concurrent logging.
-     *
-     * @return void
      */
     public function testConcurrentLogging(): void
     {
@@ -246,8 +230,6 @@ class StreamHandlerTest extends TestCase
 
     /**
      * Test file permissions and accessibility.
-     *
-     * @return void
      */
     public function testFilePermissions(): void
     {
@@ -260,8 +242,6 @@ class StreamHandlerTest extends TestCase
 
     /**
      * Test that the handler properly closes resources.
-     *
-     * @return void
      */
     public function testResourceCleanup(): void
     {

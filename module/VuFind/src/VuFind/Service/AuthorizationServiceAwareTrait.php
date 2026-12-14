@@ -42,15 +42,11 @@ trait AuthorizationServiceAwareTrait
 {
     /**
      * Authorization service.
-     *
-     * @var ?AuthorizationServiceInterface
      */
     protected ?AuthorizationServiceInterface $authorizationService = null;
 
     /**
      * Get the authorization service.
-     *
-     * @return ?AuthorizationServiceInterface
      */
     public function getAuthorizationService(): ?AuthorizationServiceInterface
     {
@@ -61,8 +57,6 @@ trait AuthorizationServiceAwareTrait
      * Set the authorization service.
      *
      * @param AuthorizationServiceInterface $service Authorization service
-     *
-     * @return void
      */
     public function setAuthorizationService(AuthorizationServiceInterface $service): void
     {

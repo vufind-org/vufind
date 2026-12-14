@@ -49,8 +49,6 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test deriving channel information from a record driver object.
-     *
-     * @return void
      */
     public function testGetFromRecord(): void
     {
@@ -62,8 +60,6 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
     /**
      * Test deriving channel information from a record driver object when we
      * have a token that does not match record driver.
-     *
-     * @return void
      */
     public function testGetFromRecordWhenChannelTokenIsSet(): void
     {
@@ -74,8 +70,6 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test deriving channel information from a search results object.
-     *
-     * @return void
      */
     public function testGetFromSearch(): void
     {
@@ -90,8 +84,6 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
     /**
      * Test deriving channel information from a search results object when
      * maxRecordsToExamine is lessthan channels.
-     *
-     * @return void
      */
     public function testGetFromSearchWhenMaxRecordsIsLessthanChannels(): void
     {
@@ -115,8 +107,6 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
     /**
      * Test deriving channel information from a search results object with
      * a specific single channel to load.
-     *
-     * @return void
      */
     public function testGetFromSearchWhenChannelsIsEmpty(): void
     {

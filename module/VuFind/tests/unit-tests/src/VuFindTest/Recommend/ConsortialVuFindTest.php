@@ -67,8 +67,6 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Set up mocks for tests.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -81,8 +79,6 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the getResults function.
-     *
-     * @return void
      */
     public function testGetResults(): void
     {
@@ -106,8 +102,6 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the getMoreResultsUrl function.
-     *
-     * @return void
      */
     public function testGetMoreResultsUrl(): void
     {
@@ -120,8 +114,6 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Build an object representing an ExternalVuFind.ini configuration file.
-     *
-     * @return array
      */
     protected function buildConfig(): array
     {
@@ -138,8 +130,6 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
      * Build and pre-process a ConsortialVuFind object.
      *
      * @param array $config The config array
-     *
-     * @return ConsortialVuFind
      */
     protected function buildConsortialVuFind(array $config): ConsortialVuFind
     {
