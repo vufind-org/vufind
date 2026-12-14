@@ -29,6 +29,7 @@
 
 namespace VuFindTest;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use VuFindSearch\Backend\BackendInterface;
 use VuFindSearch\Backend\Exception\BackendException;
@@ -131,13 +132,11 @@ class SearchServiceTest extends TestCase
      *
      * @param string $class      Class to build
      * @param string $identifier Backend ID to use
-     *
-     * @return object
      */
     protected function createMockBackend(
-        $class = \VuFindSearch\Backend\BackendInterface::class,
+        $class = BackendInterface::class,
         $identifier = 'foo'
-    ) {
+    ): MockObject&BackendInterface {
         $backend = $this->createMock($class);
         $backend->method('getIdentifier')->willReturn($identifier);
         return $backend;
@@ -158,10 +157,8 @@ class SearchServiceTest extends TestCase
 
     /**
      * Generate a fake service.
-     *
-     * @return Service
      */
-    protected function getService()
+    protected function getService(): MockObject&Service
     {
         $em = $this->createMock(\Laminas\EventManager\EventManagerInterface::class);
         $service = $this->getMockBuilder(Service::class)

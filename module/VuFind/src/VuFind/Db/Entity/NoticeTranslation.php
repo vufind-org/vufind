@@ -48,7 +48,7 @@ class NoticeTranslation implements NoticeTranslationEntityInterface
     /**
      * Notice.
      */
-    #[ORM\JoinColumn(name: 'notice_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'notice_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     #[ORM\Id]
     #[ORM\ManyToOne(targetEntity: NoticeEntityInterface::class, inversedBy: 'translations')]
     protected NoticeEntityInterface $notice;
