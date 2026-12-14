@@ -770,8 +770,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * @param array $functionConfig Function configuration
      * @param array $params         Patron data
      *
-     * @return array
-     *
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function checkMethodCheckout(array $functionConfig, array $params): array

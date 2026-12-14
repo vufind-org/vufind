@@ -3067,7 +3067,6 @@ class Folio extends AbstractAPI implements
      *
      * @param array $requestBody Request body
      *
-     * @return array
      * @throws ILSException
      */
     protected function performCheckoutRequest(array $requestBody): array
