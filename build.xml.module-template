@@ -35,8 +35,6 @@
     </else>
   </if>
   <property name="phpmd_cache_params" value="--cache" />
-  <property name="composer_version" value="2.7.7" />
-  <property name="composer_extra_params" value="" />
   <property name="default_test_timeout" value="5000" /><!-- default timeout (in ms) for Mink tests; increase when tests fail on slow systems -->
   <property name="default_test_retry_delay" value="1000" /><!-- default retry delay (in ms) for Mink tests; increase when tests fail on slow systems -->
   <property name="default_test_retry_count" value="5" /><!-- default retry count for Mink tests; increase when tests fail on slow systems -->
