@@ -893,7 +893,7 @@ class Server
                 $params,
                 $currentCursor,
                 $listSize,
-                $nextCursorMark
+                $nextCursorMark ?? ''
             );
         } elseif ($params['cursor'] > 0) {
             // If we reached the end of the list but there is more than one page, we
