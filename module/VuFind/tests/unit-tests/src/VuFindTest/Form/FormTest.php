@@ -415,8 +415,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testCommonFields.
-     *
-     * @return \Iterator
      */
     public static function commonFieldsProvider(): \Iterator
     {
@@ -492,8 +490,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $formId   Form identifier
      * @param array  $expected Expected form element config
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('commonFieldsProvider')]
     public function testCommonFields(string $formId, array $expected): void
@@ -504,8 +500,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that validation respects inherited and overridden commonFields settings.
-     *
-     * @return void
      */
     public function testCommonFieldsValidation(): void
     {
