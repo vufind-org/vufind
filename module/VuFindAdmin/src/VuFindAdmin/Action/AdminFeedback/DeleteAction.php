@@ -83,8 +83,6 @@ class DeleteAction extends AbstractAdminAction implements TranslatorAwareInterfa
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -118,7 +116,7 @@ class DeleteAction extends AbstractAdminAction implements TranslatorAwareInterfa
             return $this->confirmDelete($request, $response, $ids, $originUrl, $newUrl);
         }
         $delete = $this->feedbackService->deleteByIdArray($ids);
-        if (0 == $delete) {
+        if (0 === $delete) {
             $flashMessagesHelper->addErrorMessage('feedback_delete_failure');
             return $redirectHelper->redirectToUrl($response, $originUrl);
         }
@@ -139,8 +137,6 @@ class DeleteAction extends AbstractAdminAction implements TranslatorAwareInterfa
      * @param array                  $ids       IDs of feedback messages to delete
      * @param string                 $originUrl URL to redirect to after cancel
      * @param string                 $newUrl    URL to redirect to after confirm
-     *
-     * @return mixed
      */
     protected function confirmDelete(
         ServerRequestInterface $request,

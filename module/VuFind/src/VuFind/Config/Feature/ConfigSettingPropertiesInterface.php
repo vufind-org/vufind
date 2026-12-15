@@ -75,8 +75,6 @@ interface ConfigSettingPropertiesInterface
      * @param string               $setting    Setting key
      * @param array<string, mixed> $context    Setting keys and values to be used in evaluation (optional)
      * @param string               $contextKey Key identifying the context (optional)
-     *
-     * @return bool
      */
     public function isRequiredSetting(
         string $setting,
@@ -104,8 +102,6 @@ interface ConfigSettingPropertiesInterface
      *
      * @param string $setting    Setting key
      * @param string $contextKey Key identifying the context (optional)
-     *
-     * @return bool
      */
     public function isLocalizableSetting(
         string $setting,

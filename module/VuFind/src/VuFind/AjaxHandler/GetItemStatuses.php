@@ -173,9 +173,9 @@ class GetItemStatuses extends AbstractBase implements
         $list = array_map('unserialize', array_unique(array_map('serialize', $rawList)));
 
         // If we're in "first" mode, reduce list to first list value:
-        if ($mode == 'first' && count($list) > 0) {
+        if ($mode === 'first' && count($list) > 0) {
             $list = [$list[0]];
-        } elseif ($mode == 'msg' && count($list) > 1) {
+        } elseif ($mode === 'msg' && count($list) > 1) {
             // Message mode?  Return the specified message, translated to the
             // appropriate language.
             return [$this->translate($msg)];
@@ -188,12 +188,10 @@ class GetItemStatuses extends AbstractBase implements
      * Based on settings and the number of callnumbers, return callnumber handler
      * Use callnumbers before pickValue is run.
      *
-     * @param array  $list           Array of callnumbers.
-     * @param string $displaySetting config.ini setting -- first, all or msg
-     *
-     * @return string
+     * @param ?array  $list           Array of callnumbers.
+     * @param ?string $displaySetting config.ini setting -- first, all or msg
      */
-    protected function getCallnumberHandler($list = null, $displaySetting = null)
+    protected function getCallnumberHandler(?array $list = null, ?string $displaySetting = null): string
     {
         if ($displaySetting == 'msg' && count($list) > 1) {
             return false;
@@ -314,7 +312,7 @@ class GetItemStatuses extends AbstractBase implements
      * } Summarized availability information
      */
     protected function getItemStatus(
-        $record,
+        array $record,
         string $locationSetting,
         string $callnumberSetting
     ): array {
@@ -399,7 +397,7 @@ class GetItemStatuses extends AbstractBase implements
      *      callnumber: bool,
      *  } Summarized availability information
      */
-    protected function getItemStatusGroup($record, string $callnumberSetting): array
+    protected function getItemStatusGroup(array $record, string $callnumberSetting): array
     {
         // Summarize call number, location and availability info across all items:
         $locations = [];
@@ -451,7 +449,7 @@ class GetItemStatuses extends AbstractBase implements
      *       callnumber: bool,
      *   } Summarized availability information
      */
-    protected function getItemStatusError($record): array
+    protected function getItemStatusError(array $record): array
     {
         return [
             'id' => $record[0]['id'],
@@ -474,7 +472,7 @@ class GetItemStatuses extends AbstractBase implements
      *
      * @return array
      */
-    protected function getFullStatusData($record, $simpleStatus, array $values = []): array
+    protected function getFullStatusData(array $record, array $simpleStatus, array $values = []): array
     {
         // Default case: no extra holdings fields are shown
         $holdingsTextFieldsToShow = [];
@@ -643,17 +641,15 @@ class GetItemStatuses extends AbstractBase implements
      *
      * @param array  $ids               Ids from the request
      * @param array  $records           Records from the ILS
-     * @param mixed  $locationSetting   Setting for location
      * @param string $callnumberSetting Setting for callnumber
+     * @param mixed  $locationSetting   Setting for location
      * @param bool   $attachRecord      Whether to attach the record in the array
-     *
-     * @return array
      */
     public function parseRecordsStatusesFromIlsData(
         array $ids,
         array $records,
-        string $locationSetting,
         string $callnumberSetting,
+        string $locationSetting,
         bool $attachRecord = false
     ): array {
         // In order to detect IDs missing from the status response, create an
@@ -795,7 +791,7 @@ class GetItemStatuses extends AbstractBase implements
             }
             if (!empty($status['locationList'])) {
                 foreach ($status['locationList'] as $location => $value) {
-                    $statuses[$i]['locationList'][$location]['callnumberHtml'] = $this->renderCallnumbers(
+                    $status['locationList'][$location]['callnumberHtml'] = $this->renderCallnumbers(
                         $request,
                         $callnumberSetting,
                         $status['locationList'][$location]['locationCallnumbers']

@@ -36,9 +36,9 @@ use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Params;
 use VuFind\Search\Base\Results;
 use VuFind\Search\Results\PluginManager as ResultsManager;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
-use function intval;
 
 /**
  * Facet-driven channel provider.
@@ -76,33 +76,19 @@ class Facets extends AbstractChannelProvider implements TranslatorAwareInterface
     protected $maxValuesToSuggestPerField;
 
     /**
-     * Page of results to retrieve.
-     *
-     * @var int
-     */
-    protected $page = 1;
-
-    /**
-     * Page size for retrieved results.
-     *
-     * @var int
-     */
-    protected $limit;
-
-    /**
      * Constructor.
      *
      * @param ResultsManager $resultsManager Results manager
      * @param RouteHelper    $routeHelper    Route helper
      * @param array          $options        Settings (optional)
      */
+    #[Autowire]
     public function __construct(
         protected ResultsManager $resultsManager,
         protected RouteHelper $routeHelper,
         array $options = []
     ) {
         $this->setOptions($options);
-        $this->limit = $this->batchSize;
     }
 
     /**
@@ -125,22 +111,16 @@ class Facets extends AbstractChannelProvider implements TranslatorAwareInterface
      *
      * @param Params      $params  Search parameters to adjust
      * @param HttpRequest $request Current HTTP request
-     *
-     * @return void
      */
     public function configureSearchParams(Params $params, HttpRequest $request): void
     {
+        $this->applyPaginationFromRequest($request);
         foreach ($this->fields as $field => $desc) {
             $params->addFacet($field, $desc);
         }
 
-        // Add pagination params
-        $this->page = intval($request->getQuery('page', 1));
-        $this->limit = intval($request->getQuery('limit', $this->batchSize));
         $params->setPage($this->page);
-        if ($this->limit) {
-            $params->setLimit(min($this->limit, $this->maxBatchSize));
-        }
+        $params->setLimit($this->limit ?? $this->batchSize);
     }
 
     /**
@@ -151,11 +131,8 @@ class Facets extends AbstractChannelProvider implements TranslatorAwareInterface
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      * @param string       $context      Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -199,9 +176,8 @@ class Facets extends AbstractChannelProvider implements TranslatorAwareInterface
      * @param Results $results      Search results
      * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded)
-     *
-     * @return array
      */
+    #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         if (null !== $channelToken) {
@@ -303,9 +279,7 @@ class Facets extends AbstractChannelProvider implements TranslatorAwareInterface
         // Add pagination
         $pagedParams = $newResults->getParams();
         $pagedParams->setPage($this->page);
-        if ($this->limit) {
-            $pagedParams->setLimit(min($this->limit, $this->maxBatchSize));
-        }
+        $pagedParams->setLimit($this->limit ?? $this->batchSize);
         $newResults->setParams($pagedParams);
 
         // Run the search and convert the results into a channel:

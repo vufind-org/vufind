@@ -33,6 +33,7 @@ use VuFind\Http\RouteHelper;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Results;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\RetrieveCommand;
 use VuFindSearch\Command\SimilarCommand;
 
@@ -67,6 +68,7 @@ class SimilarItems extends AbstractChannelProvider implements TranslatorAwareInt
      * @param RouteHelper           $routeHelper   Route helper
      * @param array                 $options       Settings (optional)
      */
+    #[Autowire]
     public function __construct(
         protected \VuFindSearch\Service $searchService,
         protected RouteHelper $routeHelper,
@@ -96,8 +98,6 @@ class SimilarItems extends AbstractChannelProvider implements TranslatorAwareInt
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      * @param string       $context      Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
      */
     public function getFromRecord(
         RecordDriver $driver,
@@ -119,8 +119,6 @@ class SimilarItems extends AbstractChannelProvider implements TranslatorAwareInt
      * @param Results $results      Search results
      * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded)
-     *
-     * @return array
      */
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
@@ -172,8 +170,6 @@ class SimilarItems extends AbstractChannelProvider implements TranslatorAwareInt
      * token for future loading (true)?
      * @param string       $context   Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
      */
     protected function buildChannelFromRecord(
         RecordDriver $driver,
@@ -192,8 +188,8 @@ class SimilarItems extends AbstractChannelProvider implements TranslatorAwareInt
             return $retVal;
         }
 
-        $retVal['limit'] = $this->batchSize;
-        $params = new \VuFindSearch\ParamBag(['rows' => $this->batchSize]);
+        $retVal['limit'] = $limit = $this->limit ?? $this->batchSize;
+        $params = new \VuFindSearch\ParamBag(['rows' => $limit, 'start' => ($this->page - 1) * $limit]);
         $command = new SimilarCommand(
             $driver->getSourceIdentifier(),
             $driver->getUniqueID(),

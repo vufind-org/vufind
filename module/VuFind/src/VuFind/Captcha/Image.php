@@ -49,8 +49,6 @@ class Image extends AbstractInputCaptcha
 {
     /**
      * Has the captcha image been built?
-     *
-     * @var bool
      */
     protected bool $built = false;
 
@@ -75,8 +73,6 @@ class Image extends AbstractInputCaptcha
 
     /**
      * Return a captcha image as a Base64 encoded string.
-     *
-     * @return string
      */
     public function generateImage(): string
     {
@@ -93,8 +89,6 @@ class Image extends AbstractInputCaptcha
      *
      * @param array $postParams  POST params
      * @param array $queryParams Query params
-     *
-     * @return bool
      */
     public function verify(array $postParams, array $queryParams): bool
     {

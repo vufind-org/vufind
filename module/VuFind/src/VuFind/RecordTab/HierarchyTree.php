@@ -108,7 +108,7 @@ class HierarchyTree extends AbstractBase
         $hierarchySetting = ($request = $this->getRequest())
             ? $request->getPost('hierarchy', $request->getQuery('hierarchy', false))
             : false;
-        if (count($treeList) == 1 || !$hierarchySetting) {
+        if (count($treeList) === 1 || !$hierarchySetting) {
             $keys = array_keys($treeList);
             return $keys[0];
         } else {
@@ -201,8 +201,6 @@ class HierarchyTree extends AbstractBase
 
     /**
      * Disable record preview when screen width is narrow.
-     *
-     * @return bool
      */
     public function hidePreviewInNarrowDisplays(): bool
     {
@@ -213,8 +211,6 @@ class HierarchyTree extends AbstractBase
     /**
      * Get the current active record. Returns record driver if there is an active
      * record or null otherwise.
-     *
-     * @return ?\VuFind\RecordDriver\AbstractBase
      */
     public function getActiveRecord(): ?\VuFind\RecordDriver\AbstractBase
     {

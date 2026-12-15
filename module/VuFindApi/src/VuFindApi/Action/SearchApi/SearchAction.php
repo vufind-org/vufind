@@ -68,8 +68,6 @@ class SearchAction extends AbstractApiSearchAndRecordAction
 
     /**
      * Search access permission.
-     *
-     * @var ?string
      */
     protected ?string $searchAccessPermission = null;
 
@@ -118,8 +116,6 @@ class SearchAction extends AbstractApiSearchAndRecordAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -161,8 +157,6 @@ class SearchAction extends AbstractApiSearchAndRecordAction
 
     /**
      * Get API specification fragment for services provided by the action.
-     *
-     * @return array
      */
     public function getApiSpecFragment(): array
     {
@@ -198,8 +192,6 @@ class SearchAction extends AbstractApiSearchAndRecordAction
 
     /**
      * Apply API settings.
-     *
-     * @return void
      */
     protected function applyApiSettings(): void
     {
@@ -227,6 +219,7 @@ class SearchAction extends AbstractApiSearchAndRecordAction
      *               - resultCount: Total result count
      *               - facets: array containing facets for the result
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function doDefaultSearch(array $request): array
     {
         if (
@@ -301,6 +294,7 @@ class SearchAction extends AbstractApiSearchAndRecordAction
      *               - resumptionToken: Array containing info about resumption token
      *                  - token
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function doCursorSearch(array $request): array
     {
         unset($request['page']);
@@ -371,8 +365,6 @@ class SearchAction extends AbstractApiSearchAndRecordAction
      *
      * @param Results $results Results
      * @param array   $facets  Facet fields
-     *
-     * @return array
      */
     protected function getHierarchicalFacetData(Results $results, array $facets): array
     {

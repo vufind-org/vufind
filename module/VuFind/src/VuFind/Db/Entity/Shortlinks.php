@@ -30,6 +30,7 @@
 namespace VuFind\Db\Entity;
 
 use DateTime;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Feature\DateTimeTrait;
 
@@ -51,8 +52,6 @@ class Shortlinks implements ShortlinksEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -61,26 +60,20 @@ class Shortlinks implements ShortlinksEntityInterface
 
     /**
      * Path (minus hostname) from shortened URL.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'path', type: 'text', length: 16777215, nullable: false)]
     protected string $path;
 
     /**
      * Shortlinks hash.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'hash', type: 'string', length: 32, nullable: true)]
     protected ?string $hash = null;
 
     /**
      * Creation timestamp.
-     *
-     * @var DateTime
      */
-    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
     protected DateTime $created;
 
     /**
@@ -94,8 +87,6 @@ class Shortlinks implements ShortlinksEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -104,8 +95,6 @@ class Shortlinks implements ShortlinksEntityInterface
 
     /**
      * Get the path of the URL.
-     *
-     * @return string
      */
     public function getPath(): string
     {
@@ -117,8 +106,6 @@ class Shortlinks implements ShortlinksEntityInterface
      * shortened URLs are always assumed to be within the hostname where VuFind is running.
      *
      * @param string $path Path
-     *
-     * @return static
      */
     public function setPath(string $path): static
     {
@@ -128,8 +115,6 @@ class Shortlinks implements ShortlinksEntityInterface
 
     /**
      * Get shortlinks hash.
-     *
-     * @return ?string
      */
     public function getHash(): ?string
     {
@@ -140,8 +125,6 @@ class Shortlinks implements ShortlinksEntityInterface
      * Set shortlinks hash.
      *
      * @param ?string $hash Shortlinks hash
-     *
-     * @return static
      */
     public function setHash(?string $hash): static
     {
@@ -151,8 +134,6 @@ class Shortlinks implements ShortlinksEntityInterface
 
     /**
      * Get creation timestamp.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -164,8 +145,6 @@ class Shortlinks implements ShortlinksEntityInterface
      * Set creation timestamp.
      *
      * @param DateTime $dateTime Creation timestamp
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {

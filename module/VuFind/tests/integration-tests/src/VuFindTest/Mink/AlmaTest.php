@@ -52,8 +52,6 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Required configuration.
-     *
-     * @var array
      */
     protected array $configs = [
         'Alma' => [
@@ -82,8 +80,6 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -92,14 +88,15 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test webhook with invalid credentials.
-     *
-     * @return void
      */
     public function testBadCredentials(): void
     {
         $configs = $this->configs;
         $configs['Alma']['Webhook']['secret'] = 'strawberry';
+        // Disable logging of known exception:
+        $configs['config']['Logging']['file'] = null;
         $this->changeConfigs($configs);
+
         $url = $this->getVuFindUrl(path: '/Alma/Webhook') . '?challenge=foo';
         $request = json_encode(['action' => 'FOO']);
         $result = $this->httpPost($url, $request);
@@ -110,12 +107,14 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test webhook with unsupported request.
-     *
-     * @return void
      */
     public function testUnsupportedRequest(): void
     {
-        $this->changeConfigs($this->configs);
+        $configs = $this->configs;
+        // Disable logging of known exception:
+        $configs['config']['Logging']['file'] = null;
+        $this->changeConfigs($configs);
+
         $url = $this->getVuFindUrl('/Alma/Webhook') . '?challenge=foo';
         $request = json_encode([
             'action' => 'FOO',
@@ -127,12 +126,14 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test webhook USER request.
-     *
-     * @return void
      */
     public function testUserRequest(): void
     {
-        $this->changeConfigs($this->configs);
+        $configs = $this->configs;
+        // Disable logging of known exception:
+        $configs['config']['Logging']['file'] = null;
+        $this->changeConfigs($configs);
+
         $url = $this->getVuFindUrl('/Alma/Webhook') . '?challenge=foo';
         $request = json_encode([
             'action' => 'USER',
@@ -171,8 +172,6 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {
@@ -187,8 +186,6 @@ class AlmaTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $type    Request body content type
      * @param float  $timeout Request timeout in seconds
      * @param array  $headers Request http-headers
-     *
-     * @return ResponseInterface
      */
     protected function httpPostWithSignature(
         $url,

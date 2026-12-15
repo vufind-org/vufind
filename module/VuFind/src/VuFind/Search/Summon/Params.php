@@ -49,23 +49,17 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Settings for all the facets.
-     *
-     * @var array
      */
     protected array $fullFacetSettings = [];
 
     /**
      * Settings for the date facet only.
-     *
-     * @var array
      */
     protected array $dateFacetSettings = [];
 
     /**
      * Config sections to search for facet labels if no override configuration
      * is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelSections
         = ['Advanced_Facets', 'HomePage_Facets', 'FacetsTop', 'Facets'];
@@ -73,8 +67,6 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Config sections to search for checkbox facet labels if no override
      * configuration is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelCheckboxSections = ['CheckboxFacets'];
 
@@ -98,8 +90,6 @@ class Params extends \VuFind\Search\Base\Params
      * @param string  $newField Field name
      * @param ?string $newAlias Optional on-screen display label
      * @param bool    $ored     Should we treat this as an ORed facet?
-     *
-     * @return void
      */
     public function addFacet(string $newField, ?string $newAlias = null, bool $ored = false): void
     {
@@ -121,8 +111,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Reset the current facet configuration.
-     *
-     * @return void
      */
     public function resetFacetConfig(): void
     {
@@ -134,8 +122,6 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Get the full facet settings stored by addFacet -- these may include extra
      * parameters needed by the search results class.
-     *
-     * @return array
      */
     public function getFullFacetSettings(): array
     {
@@ -144,8 +130,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Get the date facet settings stored by addFacet.
-     *
-     * @return array
      */
     public function getDateFacetSettings(): array
     {
@@ -180,8 +164,6 @@ class Params extends \VuFind\Search\Base\Params
      * @param ?array $include        List of checkbox filters to return (null for all)
      * @param bool   $includeDynamic Should we include dynamically-generated
      * checkboxes that are not part of the include list above?
-     *
-     * @return array
      */
     public function getCheckboxFacets(
         ?array $include = null,
@@ -195,7 +177,7 @@ class Params extends \VuFind\Search\Base\Params
         // setting this facet actually EXPANDS rather than reduces the result set.
         foreach ($facets as $i => $facet) {
             [$field] = explode(':', $facet['filter']);
-            if ($field == 'holdingsOnly' || $field == 'queryExpansion') {
+            if ($field === 'holdingsOnly' || $field === 'queryExpansion') {
                 $facets[$i]['alwaysVisible'] = true;
             }
         }
@@ -206,8 +188,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
     public function getBackendParameters(): ParamBag
     {
@@ -220,7 +200,7 @@ class Params extends \VuFind\Search\Base\Params
             // If we have an empty search with relevance sort, see if there is
             // an override configured:
             if (
-                $sort == 'relevance' && $this->getQuery()->getAllTerms() == ''
+                $sort === 'relevance' && $this->getQuery()->getAllTerms() == ''
                 && ($relOv = $this->getOptions()->getEmptySearchRelevanceOverride())
             ) {
                 $sort = $relOv;
@@ -254,8 +234,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Set up facets based on VuFind settings.
-     *
-     * @return array
      */
     protected function getBackendFacetParameters(): array
     {
@@ -265,7 +243,7 @@ class Params extends \VuFind\Search\Base\Params
             // if not, override them with defaults.
             $parts = explode(',', $facet);
             $facetName = $parts[0];
-            $defaultMode = ($this->getFacetOperator($facet) == 'OR') ? 'or' : 'and';
+            $defaultMode = ($this->getFacetOperator($facet) === 'OR') ? 'or' : 'and';
             $facetMode = $parts[1] ?? $defaultMode;
             $facetPage = $parts[2] ?? 1;
             $facetLimit = $parts[3] ?? $this->getFacetLimitForField($facetName);
@@ -279,8 +257,6 @@ class Params extends \VuFind\Search\Base\Params
      * Set up filters based on VuFind settings.
      *
      * @param ParamBag $params Parameter collection to update
-     *
-     * @return void
      */
     public function createBackendFilterParameters(ParamBag $params): void
     {
@@ -298,21 +274,21 @@ class Params extends \VuFind\Search\Base\Params
                     if ($filt['field'] == 'holdingsOnly') {
                         $params->set(
                             'holdings',
-                            strtolower(trim($safeValue)) == 'true'
+                            strtolower(trim($safeValue)) === 'true'
                         );
                     } elseif ($filt['field'] == 'queryExpansion') {
                         // Special case -- "query expansion" is a separate parameter
                         // from other facets.
                         $params->set(
                             'expand',
-                            strtolower(trim($safeValue)) == 'true'
+                            strtolower(trim($safeValue)) === 'true'
                         );
                     } elseif ($filt['field'] == 'openAccessFilter') {
                         // Special case -- "open access filter" is a separate
                         // parameter from other facets.
                         $params->set(
                             'openAccessFilter',
-                            strtolower(trim($safeValue)) == 'true'
+                            strtolower(trim($safeValue)) === 'true'
                         );
                     } elseif ($filt['field'] == 'excludeNewspapers') {
                         // Special case -- support a checkbox for excluding
@@ -357,8 +333,6 @@ class Params extends \VuFind\Search\Base\Params
      * @param string $value     Field value
      * @param string $operator  Operator (AND/OR/NOT)
      * @param bool   $translate Should we translate the label?
-     *
-     * @return array
      */
     protected function formatFilterListEntry(string $field, string $value, string $operator, bool $translate): array
     {
@@ -378,8 +352,8 @@ class Params extends \VuFind\Search\Base\Params
             // Case insensitive case: [x TO y] OR [X TO Y]; convert
             // only if values in both ranges match up!
             if (
-                strtolower($matches[3]) == strtolower($matches[1])
-                && strtolower($matches[4]) == strtolower($matches[2])
+                strtolower($matches[3]) === strtolower($matches[1])
+                && strtolower($matches[4]) === strtolower($matches[2])
             ) {
                 $filter['displayText'] = $matches[1] . '-' . $matches[2];
             }
@@ -413,8 +387,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Initialize facet settings for the advanced search screen.
-     *
-     * @return void
      */
     public function initAdvancedFacets(): void
     {
@@ -429,8 +401,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Initialize facet settings for the home page.
-     *
-     * @return void
      */
     public function initHomePageFacets(): void
     {

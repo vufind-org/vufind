@@ -46,8 +46,6 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config settings for combined.ini.
-     *
-     * @return array
      */
     protected function getCombinedIniOverrides(): array
     {
@@ -67,8 +65,6 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
      * Start a session, perform a combined search, and return the resulting page.
      *
      * @param string $query Combined search query to perform.
-     *
-     * @return Element
      */
     protected function performCombinedSearch(string $query): Element
     {
@@ -87,8 +83,6 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
      * standard set of assertions against the final results.
      *
      * @param Element $page Page element.
-     *
-     * @return void
      */
     protected function assertResultsForDefaultQuery(Element $page): void
     {
@@ -119,8 +113,6 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that combined results work in non-AJAX mode.
-     *
-     * @return void
      */
     public function testCombinedSearchResults(): void
     {
@@ -134,9 +126,55 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Test that bulk cite options open in a lightbox.
+     */
+    public function testCombinedSearchBulkCiteLightbox(): void
+    {
+        $this->changeConfigs(
+            [
+                'combined' => $this->getCombinedIniOverrides(),
+                'config' => [
+                    'Site' => ['showBulkOptions' => true],
+                    'Citation' => ['search_bulk' => true],
+                ],
+            ],
+            ['combined']
+        );
+        $page = $this->performCombinedSearch('id:"testsample1" OR id:"theplus+andtheminus-"');
+        $this->unFindCss($page, '.fa-spinner.icon--spin');
+        $this->assertResultsForDefaultQuery($page);
+
+        // Confirm that an appropriate message appears if no items are checked:
+        $buttonSelector = '#ribbon-cite';
+        $alert = $this->openLightboxAndFindCss($page, $buttonSelector, '.modal-body .alert-danger');
+        $this->assertSame(
+            'No items were selected. '
+            . 'Please click on a checkbox next to an item and try again.',
+            $alert->getText()
+        );
+
+        // Now do it for real -- we should get a lightbox prompt.
+        $page->find('css', '#addFormCheckboxSelectAll')->check();
+        $this->waitStatement('$("input.checkbox-select-item:checked").length === 2');
+        $this->clickCss($page, $buttonSelector);
+
+        // Check that citations are rendered:
+        $this->waitForPageLoad($page);
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->findCss($page, '#modal #tab-button-' . $format);
+            $this->assertStringContainsString(
+                'Institute for Rational-Emotive Therapy',
+                $this->findCssAndGetText($page, '#modal .tab-pane #citation-' . $format . '-0')
+            );
+            $this->assertStringContainsString(
+                'Mathematibob',
+                $this->findCssAndGetText($page, '#modal .tab-pane #citation-' . $format . '-1')
+            );
+        }
+    }
+
+    /**
      * Test that bulk export options open in a lightbox.
-     *
-     * @return void
      */
     public function testCombinedSearchBulkExportLightbox(): void
     {
@@ -186,8 +224,6 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that combined results work with an invalid search heandler.
-     *
-     * @return void
      */
     public function testCombinedSearchResultsInvalidHandler(): void
     {
@@ -223,8 +259,6 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for different combinations of AJAX columns.
-     *
-     * @return \Iterator
      */
     public static function ajaxCombinationsProvider(): \Iterator
     {
@@ -239,8 +273,6 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool $leftAjax  Should left column load via AJAX?
      * @param bool $rightAjax Should right column load via AJAX?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('ajaxCombinationsProvider')]
     public function testCombinedSearchResultsAuthorLinks(bool $leftAjax, bool $rightAjax): void
@@ -276,8 +308,6 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that combined results work in AJAX mode.
-     *
-     * @return void
      */
     public function testCombinedSearchResultsAllAjax(): void
     {
@@ -294,8 +324,6 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that combined results work in mixed AJAX mode when Explain is turned on.
-     *
-     * @return void
      */
     public function testCombinedSearchResultsMixedAjaxWithExplain(): void
     {
@@ -311,8 +339,6 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that combined results work in mixed AJAX/non-AJAX mode.
-     *
-     * @return void
      */
     public function testCombinedSearchResultsMixedAjax(): void
     {
@@ -328,8 +354,6 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testJumpMenu().
-     *
-     * @return \Iterator
      */
     public static function jumpMenuProvider(): \Iterator
     {
@@ -341,8 +365,6 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
      * Test that the jump menu can be enabled.
      *
      * @param string $linkMode Linking mode to activate
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('jumpMenuProvider')]
     public function testJumpMenu(string $linkMode): void
@@ -383,8 +405,6 @@ class CombinedSearchTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool $leftAjax  Should left column load via AJAX?
      * @param bool $rightAjax Should right column load via AJAX?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('ajaxCombinationsProvider')]
     public function testCombinedSearchResultsMixedAjaxDOIs(bool $leftAjax, bool $rightAjax): void

@@ -119,7 +119,7 @@ class OpenLibrarySubjects implements
             ? (int)($params[1]) : 5;
         $this->pubFilter = (!isset($params[2]) || empty($params[2])) ?
             'publishDate' : $params[2];
-        if (strtolower(trim($this->pubFilter)) == 'false') {
+        if (strtolower(trim($this->pubFilter)) === 'false') {
             $this->pubFilter = false;
         }
 
@@ -143,8 +143,6 @@ class OpenLibrarySubjects implements
      * @param \VuFind\Search\Base\Params $params  Search parameter object
      * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {

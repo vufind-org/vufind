@@ -32,6 +32,7 @@ namespace VuFindTest\View\Helper\Root;
 use Generator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\View\Helper\Root\Citation;
+use VuFindTest\Feature\ViewTrait;
 
 /**
  * CitationBuilder Test Class.
@@ -44,12 +45,10 @@ use VuFind\View\Helper\Root\Citation;
  */
 class CitationTest extends \PHPUnit\Framework\TestCase
 {
-    use \VuFindTest\Feature\ViewTrait;
+    use ViewTrait;
 
     /**
      * Data provider returning raw data and expected citations.
-     *
-     * @return Generator
      */
     public static function citationsProvider(): Generator
     {
@@ -367,15 +366,13 @@ class CitationTest extends \PHPUnit\Framework\TestCase
      * Get a populated Citation helper.
      *
      * @param array $raw Raw record driver data
-     *
-     * @return Citation
      */
     protected function getHelper(array $raw): Citation
     {
-        $view = $this->getPhpRenderer();
+        $helperPluginManager = $this->getHelperPluginManager();
         $citation = new Citation(
             new \VuFind\Date\Converter(),
-            $view->plugin('partial')
+            $this->getTemplateRenderer($helperPluginManager)
         );
         $driver = new \VuFindTest\RecordDriver\TestHarness();
         $driver->setRawData($raw);
@@ -389,8 +386,6 @@ class CitationTest extends \PHPUnit\Framework\TestCase
      * @param string $apa     Expected APA citation
      * @param string $mla     Expected MLA citation
      * @param string $chicago Expected Chicago style citation
-     *
-     * @return void
      */
     #[DataProvider('citationsProvider')]
     public function testCitations(array $raw, string $apa, string $mla, string $chicago): void
@@ -412,8 +407,6 @@ class CitationTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a couple of illegal citation formats:
-     *
-     * @return void
      */
     public function testIllegalFormats(): void
     {

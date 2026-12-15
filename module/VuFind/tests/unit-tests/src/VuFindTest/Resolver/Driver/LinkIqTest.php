@@ -53,15 +53,11 @@ class LinkIqTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Resolver base URL.
-     *
-     * @var string
      */
     protected string $baseUrl = 'https://localhost/ftf/ftfaccount/ns123456.main.ftf/openurl';
 
     /**
      * Data provider for testLinkIq.
-     *
-     * @return \Iterator
      */
     public static function linkIqProvider(): \Iterator
     {
@@ -74,8 +70,6 @@ class LinkIqTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?string $moreOptionsBaseUrl     Base URL for "More options" link
      * @param string  $moreOptionsExpectedUrl Expected "More options" link in results
-     *
-     * @return void
      */
     #[DataProvider('linkIqProvider')]
     public function testLinkIq(?string $moreOptionsBaseUrl, string $moreOptionsExpectedUrl): void
@@ -120,8 +114,6 @@ class LinkIqTest extends \PHPUnit\Framework\TestCase
      *
      * @param string  $fixture            Fixture file
      * @param ?string $moreOptionsBaseUrl More options base URL
-     *
-     * @return LinkIq
      *
      * @throws InvalidArgumentException Fixture file does not exist
      */

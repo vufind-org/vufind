@@ -34,7 +34,6 @@ namespace VuFind\Action\Search;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\ActionHelper\ForwardHelper;
-use VuFind\Search\Base\Results;
 
 use function in_array;
 
@@ -55,8 +54,6 @@ class NewItemAction extends AbstractNewItemAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,

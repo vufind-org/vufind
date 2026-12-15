@@ -45,8 +45,6 @@ class RelaisInfoTest extends AjaxHandlerTestCase
 {
     /**
      * Test authorization failure.
-     *
-     * @return void
      */
     public function testAuthorizationFailure(): void
     {
@@ -60,8 +58,6 @@ class RelaisInfoTest extends AjaxHandlerTestCase
 
     /**
      * Data provider for testSearchResponse().
-     *
-     * @return \Iterator
      */
     public static function authenticatedBehaviorProvider(): \Iterator
     {
@@ -81,8 +77,6 @@ class RelaisInfoTest extends AjaxHandlerTestCase
      *
      * @param ?object $response Relais authenticate response
      * @param array   $expected Expected handler response
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('authenticatedBehaviorProvider')]
     public function testAuthenticatedBehavior(?object $response, array $expected): void

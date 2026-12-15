@@ -3,7 +3,10 @@
 declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
+use Rector\CodeQuality\Rector\Equal\UseIdenticalOverEqualWithSameTypeRector;
 use Rector\Config\RectorConfig;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
+use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
 use Rector\PHPUnit\CodeQuality\Rector\ClassMethod\BareCreateMockAssignToDirectUseRector;
 use Rector\PHPUnit\CodeQuality\Rector\Expression\AssertArrayCastedObjectToAssertSameRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertIssetToSpecificMethodRector;
@@ -39,6 +42,11 @@ return RectorConfig::configure()
         DeclareStrictTypesTestsRector::class,
         FinalizeTestCaseClassRector::class,
     ])
-    ->withTypeCoverageLevel(0)
+    ->withRules([
+        RemoveUselessReturnTagRector::class,
+        RemoveUselessVarTagRector::class,
+        UseIdenticalOverEqualWithSameTypeRector::class,
+    ])
+    ->withTypeCoverageLevel(1)
     ->withDeadCodeLevel(6)
     ->withCodeQualityLevel(23);

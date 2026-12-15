@@ -32,6 +32,7 @@ namespace VuFindTest\Backend\Blender;
 use Laminas\EventManager\EventInterface;
 use Laminas\EventManager\EventManager;
 use Laminas\EventManager\SharedEventManager;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use VuFind\RecordDriver\EDS as EDSRecord;
@@ -226,8 +227,6 @@ class BackendTest extends TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -236,8 +235,6 @@ class BackendTest extends TestCase
 
     /**
      * Data provider for testSearch.
-     *
-     * @return array
      */
     public static function getSearchTestData(): array
     {
@@ -476,8 +473,6 @@ class BackendTest extends TestCase
      * @param int    $expectedSolr    Expected Solr count
      * @param int    $expectedEDS     Expected EDS count
      * @param Query  $query           Override query
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getSearchTestData')]
     public function testSearch(
@@ -591,8 +586,6 @@ class BackendTest extends TestCase
 
     /**
      * Test limits used for search requests.
-     *
-     * @return void
      */
     public function testSearchLimit(): void
     {
@@ -636,8 +629,6 @@ class BackendTest extends TestCase
 
     /**
      * Test non-delimited blender_backend facet field.
-     *
-     * @return void
      */
     public function testNonDelimitedBlenderBackendFacet(): void
     {
@@ -674,8 +665,6 @@ class BackendTest extends TestCase
 
     /**
      * Test search with a partial failure.
-     *
-     * @return void
      */
     public function testSearchPartialFailure(): void
     {
@@ -731,8 +720,6 @@ class BackendTest extends TestCase
 
     /**
      * Test search with a error returned in a collection.
-     *
-     * @return void
      */
     public function testSearchCollectionError(): void
     {
@@ -765,8 +752,6 @@ class BackendTest extends TestCase
 
     /**
      * Test search with array facet format.
-     *
-     * @return void
      */
     public function testArrayFacetFormat(): void
     {
@@ -787,8 +772,6 @@ class BackendTest extends TestCase
 
     /**
      * Test retrieve.
-     *
-     * @return void
      */
     public function testRetrieve(): void
     {
@@ -800,8 +783,6 @@ class BackendTest extends TestCase
 
     /**
      * Test invalid backend filter.
-     *
-     * @return void
      */
     public function testInvalidFilter(): void
     {
@@ -823,8 +804,6 @@ class BackendTest extends TestCase
 
     /**
      * Data provider for testInvalidAdaptiveBlockSize.
-     *
-     * @return array
      */
     public static function getInvalidBlockSizes(): array
     {
@@ -845,8 +824,6 @@ class BackendTest extends TestCase
      * Test invalid adaptive block size configuration.
      *
      * @param array $blockSizes Adaptive block size configuration
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getInvalidBlockSizes')]
     public function testInvalidAdaptiveBlockSize($blockSizes): void
@@ -864,8 +841,6 @@ class BackendTest extends TestCase
 
     /**
      * Test event handling.
-     *
-     * @return void
      */
     public function testEvents(): void
     {
@@ -989,8 +964,6 @@ class BackendTest extends TestCase
 
     /**
      * Test initialization of an empty collection array.
-     *
-     * @return void
      */
     public function testEmptyCollectionArray(): void
     {
@@ -1006,10 +979,8 @@ class BackendTest extends TestCase
      *
      * @param array $facets Facet data
      * @param array $errors Error data
-     *
-     * @return object
      */
-    protected function getBackendForFacetsAndErrors($facets, $errors)
+    protected function getBackendForFacetsAndErrors($facets, $errors): MockObject&\VuFindSearch\Backend\EDS\Backend
     {
         $collection = $this->createMock(SolrRecordCollection::class);
         $collection->expects($this->once())
@@ -1032,8 +1003,6 @@ class BackendTest extends TestCase
      *
      * @param array  $filters Blender filters
      * @param ?Query $query   Query
-     *
-     * @return ParamBag
      */
     protected function getSearchParams(
         array $filters,
@@ -1056,8 +1025,6 @@ class BackendTest extends TestCase
      * @param array $config   Blender configuration, overrides defaults
      * @param array $mappings Blender mappings, overrides defaults
      * @param array $backends Actual backends, overrides defaults
-     *
-     * @return Backend
      */
     protected function getBackend(
         $config = null,
@@ -1086,12 +1053,10 @@ class BackendTest extends TestCase
      *
      * @param string $fixture Fixture to use for results, overrides default. Use
      * empty string for failure.
-     *
-     * @return object
      */
     protected function getSolrConnector(
         $fixture = null
-    ) {
+    ): MockObject&\VuFindSearch\Backend\Solr\Connector {
         $callback = function (
             $handler,
             ParamBag $params,
@@ -1144,8 +1109,6 @@ class BackendTest extends TestCase
      *
      * @param string $fixture Fixture to use for results, overrides default. Use
      * empty string for failure.
-     *
-     * @return \VuFindSearch\Backend\Solr\Backend
      */
     protected function getSolrBackend(
         $fixture = null
@@ -1182,10 +1145,9 @@ class BackendTest extends TestCase
      *
      * @param string $fixture Fixture to use for results, overrides default. Use
      * empty string for failure.
-     *
-     * @return object
      */
-    protected function getEDSBackendMock($fixture = null)
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    protected function getEDSBackendMock($fixture = null): MockObject&\VuFindSearch\Backend\EDS\Backend
     {
         $callback = function (
             $baseUrl,

@@ -125,8 +125,6 @@ class DatabaseCommand extends Command
      * @param Connection       $connection       Active database connection
      * @param InputInterface   $input            Input object
      * @param OutputInterface  $output           Output object
-     *
-     * @return void
      */
     protected function applyMigrationsInteractively(
         MigrationManager $migrationManager,

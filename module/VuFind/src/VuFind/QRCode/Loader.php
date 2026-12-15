@@ -135,8 +135,6 @@ class Loader extends \VuFind\ImageLoader
      * Map an incoming error correction level parameter to a valid constant.
      *
      * @param string $level Error correction level parameter
-     *
-     * @return ErrorCorrectionLevel
      */
     protected function mapErrorLevel($level): ErrorCorrectionLevel
     {
@@ -169,7 +167,7 @@ class Loader extends \VuFind\ImageLoader
      */
     protected function fetchQRCode($text, $size, $margin, $level)
     {
-        if (strlen(trim($text)) == 0) {
+        if (strlen(trim($text)) === 0) {
             return false;
         }
 

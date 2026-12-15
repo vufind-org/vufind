@@ -229,11 +229,8 @@ class Databases implements RecommendInterface, \Psr\Log\LoggerAwareInterface
      * @param \VuFind\Search\Base\Params $params  Search parameter object
      * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         // No action needed.

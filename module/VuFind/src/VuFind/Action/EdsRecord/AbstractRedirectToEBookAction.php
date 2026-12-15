@@ -60,8 +60,6 @@ abstract class AbstractRedirectToEBookAction extends AbstractRecordAction
      * @param ResponseInterface      $response Response
      * @param ?string                $format   Format of eBook to request from API.
      * @param string                 $method   Record driver method to use to obtain target URL.
-     *
-     * @return ResponseInterface
      */
     protected function redirectToEbook(
         ServerRequestInterface $request,
@@ -74,7 +72,7 @@ abstract class AbstractRedirectToEBookAction extends AbstractRecordAction
         $driver = $this->loadRecord($params, true);
         // If the user is a guest, redirect them to the login screen.
         if (!$this->getHelper(PermissionHelper::class)->isAuthorized('access.EDSExtendedResults')) {
-            if (!$this->getUser()) {
+            if (!$this->currentUser) {
                 return $this->getHelper(LoginHelper::class)->forceLogin($request, $response);
             }
             throw new ForbiddenException('Access denied.');

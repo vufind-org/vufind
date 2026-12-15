@@ -73,8 +73,6 @@ class HomeAction extends AbstractAdminAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -110,8 +108,6 @@ class HomeAction extends AbstractAdminAction
 
     /**
      * Get available feedback statuses.
-     *
-     * @return array
      */
     protected function getStatuses(): array
     {

@@ -35,8 +35,8 @@
 namespace VuFind\View\Helper\Root;
 
 use Laminas\View\Exception\RuntimeException;
-use Laminas\View\Renderer\RendererInterface;
 use Laminas\View\Resolver\ResolverInterface;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function sprintf;
 
@@ -60,41 +60,35 @@ trait ClassBasedTemplateRendererTrait
     protected $templateCache = [];
 
     /**
-     * View renderer.
-     *
-     * @var ?RendererInterface
+     * Template renderer.
      */
-    protected ?RendererInterface $viewRenderer = null;
+    protected ?TemplateRendererInterface $templateRenderer = null;
 
     /**
      * View resolver.
-     *
-     * @var ?ResolverInterface
      */
     protected ?ResolverInterface $viewResolver = null;
 
     /**
      * Context helper.
-     *
-     * @var ?Context
      */
     protected ?Context $contextHelper = null;
 
     /**
      * Helper setter function for required dependencies.
      *
-     * @param RendererInterface $viewRenderer  View renderer
-     * @param ResolverInterface $viewResolver  View resolver
-     * @param Context           $contextHelper Context helper
+     * @param TemplateRendererInterface $templateRenderer Template renderer
+     * @param ResolverInterface         $viewResolver     View resolver
+     * @param Context                   $contextHelper    Context helper
      *
      * @return void
      */
     protected function setClassBasedTemplateRendererDependencies(
-        RendererInterface $viewRenderer,
+        TemplateRendererInterface $templateRenderer,
         ResolverInterface $viewResolver,
         Context $contextHelper
     ) {
-        $this->viewRenderer = $viewRenderer;
+        $this->templateRenderer = $templateRenderer;
         $this->viewResolver = $viewResolver;
         $this->contextHelper = $contextHelper;
     }
@@ -144,7 +138,6 @@ trait ClassBasedTemplateRendererTrait
      * Get the context helper.
      *
      * @throws RuntimeException If context helper is not set
-     * @return Context
      */
     protected function getContextHelper(): Context
     {
@@ -155,24 +148,22 @@ trait ClassBasedTemplateRendererTrait
     }
 
     /**
-     * Get the view renderer.
+     * Get the template renderer.
      *
      * @throws RuntimeException If view renderer is not set
-     * @return RendererInterface
      */
-    public function getViewRenderer(): RendererInterface
+    public function getTemplateRenderer(): TemplateRendererInterface
     {
-        if (null === $this->viewRenderer) {
-            throw new RuntimeException('View renderer not set in ' . __CLASS__);
+        if (null === $this->templateRenderer) {
+            throw new RuntimeException('Template renderer not set in ' . __CLASS__);
         }
-        return $this->viewRenderer;
+        return $this->templateRenderer;
     }
 
     /**
      * Get the view resolver.
      *
      * @throws RuntimeException If view resolver is not set
-     * @return ResolverInterface
      */
     public function getViewResolver(): ResolverInterface
     {
@@ -201,10 +192,6 @@ trait ClassBasedTemplateRendererTrait
         $context = [],
         $throw = true
     ) {
-        $viewRenderer = $this->getViewRenderer();
-        $contextHelper = $this->getContextHelper();
-        $oldContext = $contextHelper($viewRenderer)->apply($context);
-
         // Find and render the template:
         $classTemplate = $this->getCachedClassTemplate($template, $className);
         if (!$classTemplate && $throw) {
@@ -215,10 +202,13 @@ trait ClassBasedTemplateRendererTrait
             );
         }
 
-        $html = $classTemplate ? $viewRenderer->render($classTemplate) : '';
+        $html = $classTemplate
+            ? $this->getTemplateRenderer()->renderTemplateAsString(
+                template: $classTemplate,
+                params: $context,
+                rootContext: true
+            ) : '';
 
-        // Restore the original context before returning the result:
-        $contextHelper($viewRenderer)->restore($oldContext);
         return $html;
     }
 
@@ -266,8 +256,6 @@ trait ClassBasedTemplateRendererTrait
      *
      * @param string $template  Template path (with %s as class name placeholder)
      * @param string $className Class name to abbreviate
-     *
-     * @return string
      */
     protected function getTemplateWithClass(
         string $template,

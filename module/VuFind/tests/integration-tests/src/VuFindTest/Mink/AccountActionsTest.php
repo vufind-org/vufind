@@ -57,8 +57,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -66,11 +64,9 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test changing a password.
-     *
-     * @return void
+     * Test creating an account.
      */
-    public function testChangePassword(): void
+    public function testCreateAccount(): void
     {
         $session = $this->getMinkSession();
         $session->visit($this->getVuFindUrl());
@@ -84,11 +80,80 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Log out
         $this->clickCss($page, '.logoutOptions a.logout');
+    }
 
+    /**
+     * Data provider for testLogin().
+     */
+    public static function loginTestProvider(): \Iterator
+    {
+        yield 'default behavior' => [];
+        yield 'send to account' => [true];
+        yield 'do not send to account' => [false];
+    }
+
+    /**
+     * Test login.
+     *
+     * @param ?bool $sendUserToAccount Send user to account after login (null for default behavior)
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testCreateAccount')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('loginTestProvider')]
+    public function testLogin(?bool $sendUserToAccount = null): void
+    {
+        // If $sendUserToAccount is null, we won't change any configurations, but since the default
+        // expected behavior is "do not send," subsequent checks will work equivalently whether the
+        // variable is set to false or null.
+        if ($sendUserToAccount !== null) {
+            $this->changeConfigs(
+                [
+                    'config' => [
+                        'Site' => ['logInToAccount' => $sendUserToAccount],
+                    ],
+                ]
+            );
+        }
+
+        $session = $this->getMinkSession();
+        $session->visit($this->getVuFindUrl() . '/Record/testsample1');
+        $page = $session->getPage();
+
+        // Log in
+        $this->clickCss($page, '#loginOptions a');
+        $this->fillInLoginForm($page, 'username1', 'test', !$sendUserToAccount);
+        $this->submitLoginForm($page, !$sendUserToAccount);
+        $this->waitForPageLoad($page);
+
+        $currentUrl = $session->getCurrentUrl();
+        if ($sendUserToAccount) {
+            // Check that user is sent to account
+            $this->assertStringContainsString('Account/Home', $currentUrl);
+            $this->assertSame('Saved Items', $page->find('css', '.mainbody h1')->getText());
+        } else {
+            // Check that user is sent back to referrer.
+            $this->assertStringContainsString('/Record/testsample1', $currentUrl);
+            $this->assertStringContainsString(
+                'Journal of rational emotive therapy',
+                $page->find('css', '.mainbody h1')->getText()
+            );
+        }
+
+        // Log out
+        $this->clickCss($page, '.logoutOptions a.logout');
+    }
+
+    /**
+     * Test changing a password.
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testCreateAccount')]
+    public function testChangePassword(): void
+    {
         // Go to profile page:
+        $session = $this->getMinkSession();
         $session->visit($this->getVuFindUrl('/Account/Profile'));
+        $page = $session->getPage();
 
-        // Log back in
+        // Log in
         $this->clickCss($page, '#loginOptions a');
         $this->fillInLoginForm($page, 'username1', 'test');
         $this->clickCss($page, '.modal-body .btn.btn-primary');
@@ -134,8 +199,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test username case-insensitivity.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testChangePassword')]
     public function testCaseInsensitiveUsername(): void
@@ -158,8 +221,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testLoginWithSessionSettings().
-     *
-     * @return \Iterator
      */
     public static function sessionSettingsProvider(): \Iterator
     {
@@ -174,8 +235,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string $type   Session handler to use
      * @param bool   $secure Should we enable secure session mode?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testChangePassword')]
     #[\PHPUnit\Framework\Attributes\DataProvider('sessionSettingsProvider')]
@@ -207,8 +266,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that changing email is disabled by default.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testChangePassword')]
     public function testChangeEmailDisabledByDefault(): void
@@ -231,8 +288,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test changing an email.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testChangePassword')]
     public function testChangeEmail(): void
@@ -282,8 +337,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test default pick up location.
-     *
-     * @return void
      */
     public function testDefaultPickUpLocation(): void
     {
@@ -381,8 +434,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test ILS authentication.
-     *
-     * @return void
      */
     public function testILSAuthentication(): void
     {
@@ -416,8 +467,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test account deletion.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testDefaultPickUpLocation')]
     public function testAccountDeletion(): void
@@ -454,8 +503,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testRecoverPasswordByUsername().
-     *
-     * @return \Iterator
      */
     public static function honestyProvider(): \Iterator
     {
@@ -467,8 +514,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Test attempting to recover a password with an invalid username.
      *
      * @param bool $beHonest Should the recovery error message be honest?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testChangePassword')]
     #[\PHPUnit\Framework\Attributes\DataProvider('honestyProvider')]
@@ -516,8 +561,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test recovering a password by username.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testChangePassword')]
     public function testRecoverPasswordByUsername(): void
@@ -581,8 +624,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testRecoverILSPassword.
-     *
-     * @return \Iterator
      */
     public static function recoverILSPasswordProvider(): \Iterator
     {
@@ -597,8 +638,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool $multiBackend Test with MultiBackend driver?
      * @param bool $choiceAuth   Test with ChoiceAuth?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('recoverILSPasswordProvider')]
     public function testRecoverILSPassword(bool $multiBackend, bool $choiceAuth): void
@@ -759,8 +798,6 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

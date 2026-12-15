@@ -55,15 +55,11 @@ class BrowZineBackendFactory extends AbstractBackendFactory
 
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * BrowZine configuration.
-     *
-     * @var array
      */
     protected array $browzineConfig;
 
@@ -80,9 +76,8 @@ class BrowZineBackendFactory extends AbstractBackendFactory
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
@@ -105,8 +100,6 @@ class BrowZineBackendFactory extends AbstractBackendFactory
      * Create the Primo Central backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
@@ -118,8 +111,6 @@ class BrowZineBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Primo Central connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
@@ -144,8 +135,6 @@ class BrowZineBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Primo query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -154,8 +143,6 @@ class BrowZineBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {

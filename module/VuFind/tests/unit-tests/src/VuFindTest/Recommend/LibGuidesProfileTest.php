@@ -55,17 +55,13 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
 
     /**
      * LibGuides connection object.
-     *
-     * @var LibGuides
      */
-    protected $connector;
+    protected MockObject&LibGuides $connector;
 
     /**
      * Cache adapter object.
-     *
-     * @var CacheAdapter
      */
-    protected $cacheAdapter;
+    protected null|(MockObject&CacheAdapter) $cacheAdapter = null;
 
     /**
      * LibGuidesProfile object.
@@ -76,8 +72,6 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Set up mocks for tests.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -90,8 +84,6 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search term that is an exact match for a subject specialty.
-     *
-     * @return void
      */
     public function testSubjectExactMatch(): void
     {
@@ -107,8 +99,6 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search term that is a substring of a subject specialty.
-     *
-     * @return void
      */
     public function testSubjectSubstring(): void
     {
@@ -125,8 +115,6 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search term that is a loose match for a subject specialty.
-     *
-     * @return void
      */
     public function testSubjectLooseMatch(): void
     {
@@ -143,8 +131,6 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test call number match.
-     *
-     * @return void
      */
     public function testCallNumberMatch(): void
     {
@@ -189,8 +175,6 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
      * Build a partially mocked LibGuidesProfile object.
      *
      * @param array $config The config object
-     *
-     * @return LibGuidesProfile&MockObject
      */
     protected function buildProfile(array $config): LibGuidesProfile&MockObject
     {

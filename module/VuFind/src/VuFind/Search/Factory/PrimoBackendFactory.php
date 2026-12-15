@@ -60,36 +60,26 @@ class PrimoBackendFactory extends AbstractBackendFactory
 
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * Primo configuration.
-     *
-     * @var array
      */
     protected array $primoConfig;
 
     /**
      * Primo backend class.
-     *
-     * @var string
      */
     protected string $backendClass = Backend::class;
 
     /**
      * Primo REST API connector class.
-     *
-     * @var string
      */
     protected string $restConnectorClass = RestConnector::class;
 
     /**
      * CDI attribute mappings.
-     *
-     * @var array
      */
     protected array $attributeLabelTypeMappings = [
         'review_article' => [
@@ -135,9 +125,8 @@ class PrimoBackendFactory extends AbstractBackendFactory
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
@@ -161,8 +150,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
      * Create the Primo Central backend.
      *
      * @param ConnectorInterface $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(ConnectorInterface $connector): Backend
     {
@@ -179,8 +166,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
      * Create listeners.
      *
      * @param Backend $backend Backend
-     *
-     * @return void
      */
     protected function createListeners(Backend $backend): void
     {
@@ -198,8 +183,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Primo Central REST connector.
-     *
-     * @return RestConnector
      */
     protected function createRestConnector(): RestConnector
     {
@@ -243,8 +226,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Primo query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -253,8 +234,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {
@@ -276,8 +255,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
 
     /**
      * Get a OnCampus Listener.
-     *
-     * @return InjectOnCampusListener
      */
     protected function getInjectOnCampusListener(): InjectOnCampusListener
     {
@@ -286,8 +263,6 @@ class PrimoBackendFactory extends AbstractBackendFactory
 
     /**
      * Get a PrimoPermissionHandler.
-     *
-     * @return ?PrimoPermissionHandler
      */
     protected function getPermissionHandler(): ?PrimoPermissionHandler
     {
@@ -307,11 +282,8 @@ class PrimoBackendFactory extends AbstractBackendFactory
      * Get HTTP options for the client.
      *
      * @param string $url URL being requested
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getHttpOptions(string $url): array
     {
         return [];

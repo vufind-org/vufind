@@ -100,8 +100,6 @@ class TopFacets extends AbstractFacets
      * @param \VuFind\Search\Base\Params $params  Search parameter object
      * @param array                      $request Parameter object representing user
      * request.
-     *
-     * @return void
      */
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {

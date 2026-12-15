@@ -78,8 +78,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
 
     /**
      * Redirect to notices admin overview.
-     *
-     * @return ResponseInterface
      */
     protected function returnToNoticesAdminHome(): ResponseInterface
     {
@@ -88,8 +86,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
 
     /**
      * Get notice by the query parameter "notice_id".
-     *
-     * @return array
      */
     protected function getNoticeByQueryParam(): array
     {
@@ -109,14 +105,14 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
      * Get form data optionally based on existing notice.
      *
      * @param ?array $notice Notice data (optional)
-     *
-     * @return array
      */
     protected function getFormData(?array $notice = null): array
     {
         $noticeConfig = $this->noticeManager->getNoticeConfig();
         $noticeFormConfig = $noticeConfig['adminForm'] ?? [];
         $formData = [];
+
+        $formData['enabled'] = $notice['enabled'] ?? true;
 
         $contexts = $noticeFormConfig['contexts'] ?? [];
         $formData['contexts'] = array_keys($contexts);
@@ -171,8 +167,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
      *
      * @param array $notice   Notice data
      * @param array $contexts Contexts
-     *
-     * @return ?string
      */
     protected function getBestMatchingContext(array $notice, array $contexts): ?string
     {
@@ -230,8 +224,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
 
     /**
      * Get contexts with date or time related conditions.
-     *
-     * @return array
      */
     protected function getDateTimeContexts(): array
     {
@@ -251,8 +243,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
      * Get date and time related restrictions.
      *
      * @param array $notice Notice data
-     *
-     * @return array
      */
     protected function getDateTimeRestrictions(array $notice): array
     {
@@ -277,13 +267,14 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
 
     /**
      * Map form data to notice array format.
-     *
-     * @return array
      */
     protected function formDataToNotice(): array
     {
         $notice = $this->noticeManager->getDefaults();
         $noticeFormConfig = $this->noticeManager->getNoticeConfig()['adminForm'] ?? [];
+
+        $notice['enabled'] = $this->getPostParam('enabled') !== null;
+
         $useDateTimeInput = true;
         if ($context = $this->getPostParam('context_fieldset')['context'] ?? null) {
             if (in_array($context, $this->getDateTimeContexts())) {
@@ -342,8 +333,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
      *
      * @param ?string $input        Input
      * @param string  $dateTimeType Date and time type
-     *
-     * @return ?string
      */
     protected function inputToDateTime(?string $input, string $dateTimeType): ?string
     {
@@ -368,8 +357,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
      *
      * @param ?string $value        Value
      * @param string  $dateTimeType Date and time type
-     *
-     * @return ?string
      */
     protected function dateTimeToInput(?string $value, string $dateTimeType): ?string
     {
@@ -388,8 +375,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
 
     /**
      * Get languages enabled for the form.
-     *
-     * @return array
      */
     public function getFormLanguages(): array
     {

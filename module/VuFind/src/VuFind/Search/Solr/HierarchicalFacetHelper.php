@@ -103,8 +103,6 @@ class HierarchicalFacetHelper implements
 
     /**
      * View renderer.
-     *
-     * @var ?RendererInterface
      */
     protected ?RendererInterface $viewRenderer = null;
 
@@ -132,8 +130,6 @@ class HierarchicalFacetHelper implements
      * Set view renderer.
      *
      * @param RendererInterface $renderer View renderer
-     *
-     * @return void
      */
     public function setViewRenderer(RendererInterface $renderer): void
     {
@@ -151,8 +147,6 @@ class HierarchicalFacetHelper implements
      * - true|top   sort top level alphabetically and the rest by count
      * - false|all  sort all levels alphabetically
      * - null|count sort all levels by count
-     *
-     * @return void
      */
     public function sortFacetList(array &$facetList, bool|string|null $order = null): void
     {
@@ -335,8 +329,6 @@ class HierarchicalFacetHelper implements
      * Format a filter string in parts suitable for displaying or translation.
      *
      * @param string $filter Filter value
-     *
-     * @return array
      */
     public function getFilterStringParts(string $filter): array
     {
@@ -360,8 +352,6 @@ class HierarchicalFacetHelper implements
      *
      * @param array  $facetList Facet list
      * @param string $value     Facet value
-     *
-     * @return bool
      */
     public function isDeepestFacetLevel(array $facetList, string $value): bool
     {
@@ -485,8 +475,6 @@ class HierarchicalFacetHelper implements
      * @param string  $name    Facet name
      * @param array   $facets  Facet list
      * @param Options $options Options
-     *
-     * @return array
      */
     public function filterFacets(string $name, array $facets, Options $options): array
     {
@@ -508,7 +496,7 @@ class HierarchicalFacetHelper implements
                     if ($level === $filterLevel) {
                         $levelSpecified = true;
                     }
-                    if (strncmp($value, $filterItem, strlen($filterItem)) == 0) {
+                    if (strncmp($value, $filterItem, strlen($filterItem)) === 0) {
                         $match = true;
                     }
                 }
@@ -528,7 +516,7 @@ class HierarchicalFacetHelper implements
             foreach ($facets as $key => &$facet) {
                 $value = $facet['value'];
                 foreach ($excludeFilters as $filterItem) {
-                    if (strncmp($value, $filterItem, strlen($filterItem)) == 0) {
+                    if (strncmp($value, $filterItem, strlen($filterItem)) === 0) {
                         unset($facets[$key]);
                         continue 2;
                     }

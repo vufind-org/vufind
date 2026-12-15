@@ -52,6 +52,7 @@ use VuFindTest\ServiceManager\Factory\TestHarness\InvalidAutowiredClass2;
 use VuFindTest\ServiceManager\Factory\TestHarness\InvalidAutowiredClass3;
 use VuFindTest\ServiceManager\Factory\TestHarness\InvalidAutowiredClass4;
 use VuFindTest\ServiceManager\Factory\TestHarness\InvalidConfigType;
+use VuFindTest\ServiceManager\Factory\TestHarness\LazyAutowiredClass;
 
 /**
  * AutowiringFactory Test Class.
@@ -90,6 +91,7 @@ class AutowiringFactoryTest extends \PHPUnit\Framework\TestCase
             'Unable to autowire parameter "param" of type string; unexpected path attribute set',
         ];
         yield 'invalid config type' => [InvalidConfigType::class, 'Invalid configType yummy'];
+        yield 'lazy autowired class' => [LazyAutowiredClass::class];
     }
 
     /**
@@ -97,8 +99,6 @@ class AutowiringFactoryTest extends \PHPUnit\Framework\TestCase
      *
      * @param string  $className         Class name
      * @param ?string $expectedException Expected exception, if any
-     *
-     * @return void
      */
     #[DataProvider('autowiringProvider')]
     public function testAutoWiring(string $className, ?string $expectedException = null): void
@@ -114,8 +114,6 @@ class AutowiringFactoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test factory options (invalid).
-     *
-     * @return void
      */
     public function testFactoryOptions(): void
     {
@@ -125,8 +123,6 @@ class AutowiringFactoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock container.
-     *
-     * @return ContainerInterface
      */
     protected function getContainer(): ContainerInterface
     {
@@ -158,8 +154,6 @@ class AutowiringFactoryTest extends \PHPUnit\Framework\TestCase
              *
              * @param mixed $offset Offset
              * @param mixed $value  Value
-             *
-             * @return void
              */
             public function offsetSet($offset, $value): void
             {
@@ -169,8 +163,6 @@ class AutowiringFactoryTest extends \PHPUnit\Framework\TestCase
              * Check offset.
              *
              * @param mixed $offset Offset
-             *
-             * @return bool
              */
             public function offsetExists($offset): bool
             {
@@ -181,8 +173,6 @@ class AutowiringFactoryTest extends \PHPUnit\Framework\TestCase
              * Unset by offset.
              *
              * @param mixed $offset Offset
-             *
-             * @return void
              */
             public function offsetUnset($offset): void
             {
@@ -192,8 +182,6 @@ class AutowiringFactoryTest extends \PHPUnit\Framework\TestCase
              * Get by offset.
              *
              * @param mixed $offset Offset
-             *
-             * @return mixed
              */
             public function offsetGet($offset): mixed
             {

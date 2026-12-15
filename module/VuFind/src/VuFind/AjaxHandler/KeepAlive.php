@@ -64,9 +64,8 @@ class KeepAlive extends AbstractBase
      * @param ServerRequestInterface $request Request
      *
      * @return array [response data, HTTP status code]
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function handleRequest(ServerRequestInterface $request): array
     {
         // Request ID from session to mark it active

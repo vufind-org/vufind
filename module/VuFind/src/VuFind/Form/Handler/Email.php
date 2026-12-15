@@ -31,7 +31,6 @@ declare(strict_types=1);
 
 namespace VuFind\Form\Handler;
 
-use Laminas\View\Renderer\RendererInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerAwareInterface;
 use Symfony\Component\Mime\Address;
@@ -40,6 +39,8 @@ use VuFind\Exception\Mail as MailException;
 use VuFind\Form\Form;
 use VuFind\Log\LoggerAwareTrait;
 use VuFind\Mailer\Mailer;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
  * Class Email.
@@ -57,12 +58,13 @@ class Email implements HandlerInterface, LoggerAwareInterface
     /**
      * Constructor.
      *
-     * @param RendererInterface $viewRenderer View renderer
-     * @param array             $mainConfig   Main config
-     * @param Mailer            $mailer       Mailer
+     * @param TemplateRendererInterface $templateRenderer Template renderer
+     * @param array                     $mainConfig       Main config
+     * @param Mailer                    $mailer           Mailer
      */
     public function __construct(
-        protected RendererInterface $viewRenderer,
+        protected TemplateRendererInterface $templateRenderer,
+        #[Autowire(config: 'config')]
         protected array $mainConfig,
         protected Mailer $mailer
     ) {
@@ -74,8 +76,6 @@ class Email implements HandlerInterface, LoggerAwareInterface
      * @param \VuFind\Form\Form      $form    Submitted form
      * @param ServerRequestInterface $request Request
      * @param ?UserEntityInterface   $user    Authenticated user
-     *
-     * @return bool
      */
     public function handle(
         \VuFind\Form\Form $form,
@@ -84,9 +84,9 @@ class Email implements HandlerInterface, LoggerAwareInterface
     ): bool {
         $postParams = $request->getParsedBody();
         $fields = $form->mapRequestParamsToFieldValues($postParams);
-        $emailMessage = $this->viewRenderer->render(
-            'Email/form.phtml',
-            compact('fields')
+        $emailMessage = $this->templateRenderer->renderTemplateAsString(
+            template: 'Email/form.phtml',
+            params: compact('fields')
         );
 
         [$senderName, $senderEmail] = $this->getSender($form);
@@ -148,8 +148,6 @@ class Email implements HandlerInterface, LoggerAwareInterface
      * @param string  $replyToEmail   Reply-to email
      * @param string  $emailSubject   Email subject
      * @param string  $emailMessage   Email message
-     *
-     * @return bool
      */
     protected function sendEmail(
         $recipientName,

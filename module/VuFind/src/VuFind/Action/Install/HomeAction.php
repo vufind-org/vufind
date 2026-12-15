@@ -40,7 +40,6 @@ use VuFind\Db\Service\PluginManager as DbServicePluginManager;
 use VuFind\Db\Service\TagServiceInterface;
 use VuFind\Db\Service\UserCardServiceInterface;
 use VuFind\Db\Service\UserServiceInterface;
-use VuFind\Http\ServerUrlHelper;
 use VuFind\ILS\Connection;
 use VuFind\ServiceManager\Factory\Autowire;
 use VuFindHttp\HttpService;
@@ -70,7 +69,6 @@ class HomeAction extends AbstractInstallAction
      * @param array                    $config          VuFind configuration
      * @param Connection               $ilsConnection   ILS connection
      * @param SearchService            $searchService   Search service
-     * @param ServerUrlHelper          $serverUrlHelper Server URL helper
      * @param HttpService              $httpService     HTTP service
      * @param TagServiceInterface      $tagService      Tags database service
      * @param CacheManager             $cacheManager    Cache manager
@@ -86,7 +84,6 @@ class HomeAction extends AbstractInstallAction
         array $config,
         Connection $ilsConnection,
         SearchService $searchService,
-        ServerUrlHelper $serverUrlHelper,
         HttpService $httpService,
         #[Autowire(container: DbServicePluginManager::class)]
         TagServiceInterface $tagService,
@@ -100,7 +97,6 @@ class HomeAction extends AbstractInstallAction
             $config,
             $ilsConnection,
             $searchService,
-            $serverUrlHelper,
             $httpService,
             $tagService
         );
@@ -111,8 +107,6 @@ class HomeAction extends AbstractInstallAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -131,8 +125,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if basic configuration is taken care of.
-     *
-     * @return array
      */
     protected function checkMethodBasicConfig(): array
     {
@@ -156,8 +148,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if the cache directory is writable.
-     *
-     * @return array
      */
     protected function checkMethodCache(): array
     {
@@ -170,8 +160,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if the database is accessible.
-     *
-     * @return array
      */
     protected function checkMethodDatabase(): array
     {
@@ -191,8 +179,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check for missing dependencies.
-     *
-     * @return array
      */
     protected function checkMethodDependencies(): array
     {
@@ -205,8 +191,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if ILS configuration is appropriate.
-     *
-     * @return array
      */
     protected function checkMethodILS(): array
     {
@@ -229,8 +213,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if Security configuration is set.
-     *
-     * @return array
      */
     protected function checkMethodSecurity(): array
     {
@@ -248,8 +230,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if the Solr index is working.
-     *
-     * @return array
      */
     protected function checkMethodSolr(): array
     {
@@ -268,8 +248,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if SSL configuration is set properly.
-     *
-     * @return array
      */
     public function checkMethodSslCerts(): array
     {

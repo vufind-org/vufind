@@ -42,22 +42,16 @@ class Blender2BackendFactory extends BlenderBackendFactory
 {
     /**
      * Search configuration file identifier.
-     *
-     * @var string
      */
     protected string $searchConfig = 'Blender2';
 
     /**
      * Facet configuration file identifier.
-     *
-     * @var string
      */
     protected string $facetConfig = 'Blender2';
 
     /**
      * Mappings YAML configuration file identifier.
-     *
-     * @var string
      */
     protected string $mappingsConfig = 'Blender2Mappings';
 }

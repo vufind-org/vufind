@@ -32,6 +32,8 @@
 
 namespace VuFind\ILS;
 
+use Laminas\Paginator\Paginator;
+
 use function in_array;
 
 /**
@@ -54,8 +56,6 @@ class PaginationHelper
      *
      * @param array   $functionConfig Function config returned from the ILS
      * @param ?string $sort           The unvalidated user sort parameter (or null for none)
-     *
-     * @return string|bool
      */
     protected function validateSort(array $functionConfig, ?string $sort): string|bool
     {
@@ -80,8 +80,6 @@ class PaginationHelper
      *
      * @param array  $functionConfig Function config returned from the ILS
      * @param string $sort           Currently active sort option
-     *
-     * @return array
      */
     protected function getSortList(array $functionConfig, string $sort): array
     {
@@ -145,10 +143,8 @@ class PaginationHelper
      * @param array $pageOptions Paging options and parameters (returned by the getOptions method)
      * @param int   $count       Result count
      * @param array $records     Result records
-     *
-     * @return false|\Laminas\Paginator\Paginator
      */
-    public function getPaginator($pageOptions, $count, $records)
+    public function getPaginator(array $pageOptions, int $count, array $records): ?Paginator
     {
         $limit = (int)$pageOptions['limit'];
         $page = (int)$pageOptions['page'];
@@ -160,7 +156,7 @@ class PaginationHelper
         } elseif ($limit > 0 && $limit < $count) {
             $adapter = new \Laminas\Paginator\Adapter\ArrayAdapter($records);
         } else {
-            return false;
+            return null;
         }
         $paginator = new \Laminas\Paginator\Paginator($adapter);
         $paginator->setItemCountPerPage($limit);

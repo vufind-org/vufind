@@ -55,30 +55,22 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Logger.
-     *
-     * @var ?LoggerInterface
      */
     protected ?LoggerInterface $logger = null;
 
     /**
      * EDS configuration.
-     *
-     * @var array
      */
     protected array $edsConfig;
 
     /**
      * Default URL for the EDS Backend.  Set here for the EDS API.
-     *
-     * @var string
      */
     protected string $defaultApiUrl = 'https://eds-api.ebscohost.com/edsapi/rest';
 
     /**
      * Get the service name. This is used for both configuration
      * and record driver retrieval.
-     *
-     * @return string
      */
     protected function getServiceName(): string
     {
@@ -98,9 +90,8 @@ class EdsBackendFactory extends AbstractBackendFactory
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
@@ -122,8 +113,6 @@ class EdsBackendFactory extends AbstractBackendFactory
      * Create the EDS backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
@@ -153,8 +142,6 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the EDS connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
@@ -179,8 +166,6 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the options array for the EDS connector.
-     *
-     * @return array
      */
     protected function createConnectorOptions(): array
     {
@@ -218,8 +203,6 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the EDS query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -228,8 +211,6 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {
@@ -246,8 +227,6 @@ class EdsBackendFactory extends AbstractBackendFactory
      * Create listeners.
      *
      * @param Backend $backend Backend
-     *
-     * @return void
      */
     protected function createListeners(Backend $backend): void
     {

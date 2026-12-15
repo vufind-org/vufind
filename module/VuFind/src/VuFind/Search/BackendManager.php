@@ -34,6 +34,7 @@ use Laminas\EventManager\SharedEventManagerInterface;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use SplObjectStorage;
 use UnexpectedValueException;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Backend\BackendInterface;
 use VuFindSearch\Service;
 
@@ -73,8 +74,10 @@ class BackendManager
      *
      * @return void
      */
-    public function __construct(ServiceLocatorInterface $registry)
-    {
+    public function __construct(
+        #[Autowire(service: BackendRegistry::class)]
+        ServiceLocatorInterface $registry
+    ) {
         $this->registry  = $registry;
         $this->listeners = new SplObjectStorage();
     }

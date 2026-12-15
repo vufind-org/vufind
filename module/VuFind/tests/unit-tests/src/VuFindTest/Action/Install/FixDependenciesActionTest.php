@@ -46,8 +46,6 @@ class FixDependenciesActionTest extends AbstractInstallActionTestCase
 {
     /**
      * Test that a healthy environment reports no problems.
-     *
-     * @return void
      */
     public function testReportsNoProblemsWhenEnvironmentIsHealthy(): void
     {
@@ -66,8 +64,6 @@ class FixDependenciesActionTest extends AbstractInstallActionTestCase
 
     /**
      * Test that an outdated PHP version and missing extensions are both counted and the PHP problem is flashed.
-     *
-     * @return void
      */
     public function testReportsProblemsAndFlashesPhpVersionError(): void
     {

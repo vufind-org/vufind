@@ -150,11 +150,8 @@ class AuthorityRecommend implements RecommendInterface
      * @param \VuFind\Search\Base\Params $params  Search parameter object
      * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         // Save user search query:
@@ -198,7 +195,7 @@ class AuthorityRecommend implements RecommendInterface
         $normalize = function ($str) {
             return trim(strtolower(preg_replace('/\W/', '', $str)));
         };
-        return $normalize($a) == $normalize($b);
+        return $normalize($a) === $normalize($b);
     }
 
     /**

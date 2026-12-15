@@ -44,8 +44,6 @@ interface NoticeServiceInterface extends DbServiceInterface
 {
     /**
      * Create a notice entity object.
-     *
-     * @return NoticeEntityInterface
      */
     public function createEntity(): NoticeEntityInterface;
 
@@ -53,8 +51,6 @@ interface NoticeServiceInterface extends DbServiceInterface
      * Get a notice from the database based on id.
      *
      * @param int $id Notice id
-     *
-     * @return ?NoticeEntityInterface
      */
     public function getById(int $id): ?NoticeEntityInterface;
 
@@ -69,8 +65,6 @@ interface NoticeServiceInterface extends DbServiceInterface
      * Insert a new notice into the database.
      *
      * @param array $data Notice data
-     *
-     * @return NoticeEntityInterface
      */
     public function insert(array $data): NoticeEntityInterface;
 
@@ -79,8 +73,6 @@ interface NoticeServiceInterface extends DbServiceInterface
      *
      * @param int   $id   Notice id
      * @param array $data Notice data
-     *
-     * @return NoticeEntityInterface
      */
     public function update(int $id, array $data): NoticeEntityInterface;
 
@@ -88,8 +80,6 @@ interface NoticeServiceInterface extends DbServiceInterface
      * Delete an existing notice.
      *
      * @param int $id Notice id
-     *
-     * @return void
      */
     public function delete(int $id): void;
 }

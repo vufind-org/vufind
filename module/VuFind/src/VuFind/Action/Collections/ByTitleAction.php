@@ -56,15 +56,13 @@ class ByTitleAction extends AbstractCollectionsAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
         ResponseInterface $response,
     ): ResponseInterface {
         $collections = $this->getCollectionsFromTitle($this->getQueryParam('title', ''));
-        if (count($collections) != 1) {
+        if (count($collections) !== 1) {
             return $this->renderTemplate($request, $response, compact('collections'));
         }
         return $this->getHelper(RedirectHelper::class)
@@ -75,8 +73,6 @@ class ByTitleAction extends AbstractCollectionsAction
      * Get collection information matching a given title:
      *
      * @param string $title Title to search for
-     *
-     * @return array
      */
     protected function getCollectionsFromTitle(string $title): array
     {

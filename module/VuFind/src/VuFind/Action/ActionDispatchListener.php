@@ -85,8 +85,6 @@ class ActionDispatchListener
      *
      * @param EventManagerInterface $eventManager Event manager
      * @param int                   $priority     Event priority
-     *
-     * @return void
      */
     public function attach(EventManagerInterface $eventManager, int $priority = 1): void
     {
@@ -154,8 +152,6 @@ class ActionDispatchListener
      * Return a redirect for actions that should be redirected.
      *
      * @param MvcEvent $e Event
-     *
-     * @return ?LaminasResponse
      */
     protected function getRedirectResponse(MvcEvent $e): ?LaminasResponse
     {
@@ -195,8 +191,6 @@ class ActionDispatchListener
      *
      * @param LaminasResponse   $laminasResponse Laminas response
      * @param ResponseInterface $psr7Response    PSR-7 response
-     *
-     * @return LaminasResponse
      */
     protected function updateLaminasResponse(
         LaminasResponse $laminasResponse,

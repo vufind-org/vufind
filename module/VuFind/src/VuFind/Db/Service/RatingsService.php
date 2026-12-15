@@ -160,8 +160,6 @@ class RatingsService extends AbstractDbService implements
      * Deletes all ratings by a user.
      *
      * @param UserEntityInterface|int $userOrId User object or identifier
-     *
-     * @return void
      */
     public function deleteByUser(UserEntityInterface|int $userOrId): void
     {
@@ -175,8 +173,6 @@ class RatingsService extends AbstractDbService implements
 
     /**
      * Get statistics on use of Ratings.
-     *
-     * @return array
      */
     public function getStatistics(): array
     {
@@ -196,13 +192,13 @@ class RatingsService extends AbstractDbService implements
      * @param ?int                        $rating       Rating (null to delete)
      *
      * @throws \Exception
-     * @return int ID of rating added, deleted or updated
+     * @return ?RatingsEntityInterface Entity of rating added, deleted or updated (or null if nothing was done)
      */
     public function addOrUpdateRating(
         ResourceEntityInterface|int $resourceOrId,
         UserEntityInterface|int $userOrId,
         ?int $rating
-    ): int {
+    ): ?RatingsEntityInterface {
         if (null !== $rating && ($rating < 0 || $rating > 100)) {
             throw new \Exception('Rating value out of range');
         }
@@ -223,18 +219,17 @@ class RatingsService extends AbstractDbService implements
             } else {
                 $existing->setRating($rating);
             }
-            $updatedRatingId = $existing->getId();
             try {
                 $this->entityManager->flush();
             } catch (\Exception $e) {
                 $this->logError('Rating update failed: ' . $e->getMessage());
                 throw $e;
             }
-            return $updatedRatingId;
+            return $existing;
         }
 
         if (null === $rating) {
-            return 0;
+            return $existing;
         }
 
         $row = $this->createEntity()
@@ -246,15 +241,13 @@ class RatingsService extends AbstractDbService implements
             $this->persistEntity($row);
         } catch (\Exception $e) {
             $this->logError('Could not save rating: ' . $e->getMessage());
-            return 0;
+            return null;
         }
-        return $row->getId();
+        return $row;
     }
 
     /**
      * Create a ratings entity.
-     *
-     * @return RatingsEntityInterface
      */
     public function createEntity(): RatingsEntityInterface
     {
@@ -266,8 +259,6 @@ class RatingsService extends AbstractDbService implements
      *
      * @param array $ids    Array of rating ids
      * @param int   $userId User ID
-     *
-     * @return void
      */
     public function deleteByIdsAndUserId(array $ids, int $userId): void
     {
@@ -289,8 +280,6 @@ class RatingsService extends AbstractDbService implements
      * @param int    $limit  Limit
      * @param int    $page   Page
      * @param string $sort   Sort
-     *
-     * @return Paginator
      */
     public function getRatingsPaginator(
         int $userId,

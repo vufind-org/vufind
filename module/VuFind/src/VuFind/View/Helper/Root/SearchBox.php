@@ -60,15 +60,11 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
 
     /**
      * Array of placeholders keyed by backend.
-     *
-     * @var array
      */
     protected array $placeholders;
 
     /**
      * Source => label config for alphabrowse options to display in combined box (empty for none).
-     *
-     * @var array
      */
     protected array $alphabrowseConfig;
 
@@ -100,8 +96,6 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
 
     /**
      * Make the helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -113,8 +107,6 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
      * colon-delimited filter identifier as part of its name).
      *
      * @param string $target Target
-     *
-     * @return Options
      */
     protected function getOptionsForTarget(string $target): Options
     {
@@ -157,8 +149,6 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
      * Is autocomplete configured to apply active filters for the current context?
      *
      * @param string $activeSearchClass Active search class ID
-     *
-     * @return bool
      */
     public function autocompleteApplyActiveFilters(string $activeSearchClass): bool
     {
@@ -182,8 +172,6 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
      * Get JSON-encoded configuration for autocomplete query formatting.
      *
      * @param string $activeSearchClass Active search class ID
-     *
-     * @return string
      */
     public function autocompleteFormattingRulesJson($activeSearchClass): string
     {
@@ -410,8 +398,8 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
             }
             $typeCount = count($settings['type']);
             if (
-                $typeCount != count($settings['target'])
-                || $typeCount != count($settings['label'])
+                $typeCount !== count($settings['target'])
+                || $typeCount !== count($settings['label'])
             ) {
                 throw new \Exception('CombinedHandlers configuration incomplete.');
             }
@@ -470,8 +458,6 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
      * @param array  $handlerConfig     Settings from getCombinedHandlerConfig()
      * @param string $activeSearchClass Current active backend
      * @param array  $hiddenFilters     Current applied hidden filters
-     *
-     * @return string
      */
     protected function getFilteredActiveSearchClass(
         array $handlerConfig,
@@ -567,8 +553,8 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
                         $finalLabel = $searchDesc;
                         $indent = false;
                     } else {
-                        $finalLabel = $j == 1 ? $label : $searchDesc;
-                        $indent = $j != 1;
+                        $finalLabel = $j === 1 ? $label : $searchDesc;
+                        $indent = $j !== 1;
                     }
                     $handlers[] = [
                         'value' => $type . ':' . $target . '|' . $searchVal,

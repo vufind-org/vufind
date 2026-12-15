@@ -29,7 +29,6 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Renderer\RendererInterface;
 use Laminas\View\Resolver\ResolverInterface;
 use Lmc\Rbac\Identity\IdentityInterface;
 use RuntimeException;
@@ -41,6 +40,7 @@ use VuFind\Db\Service\DbServiceAwareTrait;
 use VuFind\Db\Service\LoginTokenServiceInterface;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
  * Authentication view helper.
@@ -59,27 +59,25 @@ class Auth implements DbServiceAwareInterface
     /**
      * Constructor.
      *
-     * @param Manager           $manager          Authentication manager
-     * @param ILSAuthenticator  $ilsAuthenticator ILS Authenticator
-     * @param RendererInterface $viewRenderer     View renderer
-     * @param ResolverInterface $viewResolver     View resolver
-     * @param Context           $context          Context helper
+     * @param Manager                   $manager          Authentication manager
+     * @param ILSAuthenticator          $ilsAuthenticator ILS Authenticator
+     * @param TemplateRendererInterface $templateRenderer Template renderer
+     * @param ResolverInterface         $viewResolver     View resolver
+     * @param Context                   $context          Context helper
      */
     public function __construct(
         protected Manager $manager,
         protected ILSAuthenticator $ilsAuthenticator,
-        RendererInterface $viewRenderer,
+        TemplateRendererInterface $templateRenderer,
         ResolverInterface $viewResolver,
         #[Autowire(container: 'ViewHelperManager')]
         Context $context,
     ) {
-        $this->setClassBasedTemplateRendererDependencies($viewRenderer, $viewResolver, $context);
+        $this->setClassBasedTemplateRendererDependencies($templateRenderer, $viewResolver, $context);
     }
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -125,8 +123,6 @@ class Auth implements DbServiceAwareInterface
 
     /**
      * Get the logged-in user's identity (null if not logged in).
-     *
-     * @return ?IdentityInterface
      */
     public function getIdentity(): ?IdentityInterface
     {
@@ -135,8 +131,6 @@ class Auth implements DbServiceAwareInterface
 
     /**
      * Check if session initiator is used.
-     *
-     * @return bool
      */
     public function hasSessionInitiator(): bool
     {
@@ -146,8 +140,6 @@ class Auth implements DbServiceAwareInterface
     /**
      * Get the URL to establish a session (needed when the internal VuFind login
      * form is inadequate). Returns false when no session initiator is needed.
-     *
-     * @return ?string
      */
     public function getSessionInitiator(): ?string
     {
@@ -232,8 +224,6 @@ class Auth implements DbServiceAwareInterface
      * Get login token data.
      *
      * @param int $userId user identifier
-     *
-     * @return array
      */
     public function getLoginTokens(int $userId): array
     {
