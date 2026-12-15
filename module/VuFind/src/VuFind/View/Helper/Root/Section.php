@@ -76,8 +76,6 @@ class Section
 
     /**
      * Key.
-     *
-     * @var string
      */
     protected string $key;
 
@@ -93,8 +91,6 @@ class Section
 
     /**
      * Cache of resolve results.
-     *
-     * @var array
      */
     protected array $resolveCache = [];
 

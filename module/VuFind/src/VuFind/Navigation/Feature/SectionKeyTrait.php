@@ -52,8 +52,6 @@ trait SectionKeyTrait
      * Process and filter groups.
      *
      * @param array $groups Groups to process and filter
-     *
-     * @return array
      */
     protected function processGroups(array $groups): array
     {
@@ -82,7 +80,6 @@ trait SectionKeyTrait
      *
      * @param array $groups Groups
      *
-     * @return array
      * @throws BadConfig
      */
     protected function processGroupSectionKey(array $groups): array

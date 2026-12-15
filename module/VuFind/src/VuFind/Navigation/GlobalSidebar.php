@@ -64,15 +64,11 @@ class GlobalSidebar extends AbstractMenu implements
 
     /**
      * Default collapsed state from configuration if a user cookie is not found.
-     *
-     * @var bool
      */
     protected bool $defaultCollapsedState;
 
     /**
      * Default icon to use if missing from configuration.
-     *
-     * @var string
      */
     protected string $defaultIcon;
 
@@ -123,8 +119,6 @@ class GlobalSidebar extends AbstractMenu implements
      *
      * An inactive section does not need to be rendered. An active section may
      * be rendered, but may still not be visible.
-     *
-     * @return bool
      */
     public function isActive(): bool
     {
@@ -180,8 +174,6 @@ class GlobalSidebar extends AbstractMenu implements
 
     /**
      * Get default menu configuration.
-     *
-     * @return array
      */
     public static function getDefaultMenuConfig(): array
     {

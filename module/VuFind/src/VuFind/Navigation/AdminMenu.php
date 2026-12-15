@@ -108,8 +108,6 @@ class AdminMenu extends AbstractMenu
      *
      * An inactive section does not need to be rendered. An active section may
      * be rendered, but may still not be visible.
-     *
-     * @return bool
      */
     public function isActive(): bool
     {

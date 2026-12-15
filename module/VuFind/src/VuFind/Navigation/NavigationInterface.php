@@ -45,8 +45,6 @@ interface NavigationInterface extends SectionInterface
     /**
      * Get processed and filtered menu configuration with groups and items to
      * display.
-     *
-     * @return array
      */
     public function getMenu(): array;
 

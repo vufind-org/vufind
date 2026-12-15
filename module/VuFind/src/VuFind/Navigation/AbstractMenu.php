@@ -62,8 +62,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Route match.
-     *
-     * @var ?RouteMatch $routeMatch
      */
     protected ?RouteMatch $routeMatch;
 
@@ -74,15 +72,11 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Tabs for the current request.
-     *
-     * @var array
      */
     protected array $currentTabs;
 
     /**
      * Parent path for the currently active item.
-     *
-     * @var array
      */
     protected array $activeItemParentPath;
 
@@ -260,8 +254,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
      * Will the menu render items in the specified region?
      *
      * @param PageRegion $pageRegion Page region
-     *
-     * @return bool
      */
     public function hasPageRegion(PageRegion $pageRegion): bool
     {
@@ -270,8 +262,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Helper method for global sidebar.
-     *
-     * @return bool
      */
     public function hasGlobalSidebar(): bool
     {
@@ -280,8 +270,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Helper method for menu tabs.
-     *
-     * @return bool
      */
     public function hasMenuTabs(): bool
     {
@@ -290,8 +278,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Helper method for sidebar.
-     *
-     * @return bool
      */
     public function hasSidebar(): bool
     {
@@ -381,8 +367,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Check whether the global sidebar is enabled.
-     *
-     * @return bool
      */
     public function checkGlobalSidebarEnabled(): bool
     {
@@ -391,8 +375,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Check whether Admin module is enabled and user has admin module permission.
-     *
-     * @return bool
      */
     public function checkAdminEnabled(): bool
     {
@@ -402,8 +384,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Check whether on an admin route.
-     *
-     * @return bool
      */
     public function checkAdminRoute(): bool
     {
@@ -412,8 +392,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Check whether admin menu should be shown on all pages.
-     *
-     * @return bool
      */
     public function checkAdminMenuOnAllPages(): bool
     {
