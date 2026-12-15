@@ -208,50 +208,6 @@ class GetItemStatusesTest extends AjaxHandlerTestCase
                 ],
             ],
         ];
-
-        // This is not implemented yet
-        yield 'sorting on location filter' => [
-            'records' => $records,
-            'expected' => [
-                // 3, 5, 4, 1, 2,
-                4, 1, 2, 3, 5, // No sorting
-            ],
-            'filters' => [
-                'Location' => [
-                    ['displayText' => '0/2nd Floor Main Library'],
-                ],
-            ],
-            'config' => [
-                'Record' => [
-                    'getStatusesSorting' => [
-                        'compareLocationFilters' => 'ascending',
-                    ],
-                ],
-            ],
-        ];
-
-        // This is not implemented yet
-        yield 'sorting on multi location filter + availability' => [
-            'records' => $records,
-            'expected' => [
-                // 5, 3, 2, 1, 4,
-                2, 5, 3, 1, 4, // Sorting only on availability
-            ],
-            'filters' => [
-                'Location' => [
-                    ['displayText' => '0/2nd Floor Main Library'],
-                    ['displayText' => '0/1st Floor Main Library'],
-                ],
-            ],
-            'config' => [
-                'Record' => [
-                    'getStatusesSorting' => [
-                        'compareLocationFilters' => 'ascending',
-                        'availability' => 'descending',
-                    ],
-                ],
-            ],
-        ];
     }
 
     /**

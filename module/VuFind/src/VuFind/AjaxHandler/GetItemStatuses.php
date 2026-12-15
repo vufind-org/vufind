@@ -394,7 +394,7 @@ class GetItemStatuses extends AbstractBase implements
      *      locationList: bool,
      *      reserve: string,
      *      reserve_message: string,
-     *      callnumber: bool,//TODO
+     *      callnumber: null,
      *  } Summarized availability information
      */
     protected function getItemStatusGroup(array $record, string $callnumberSetting): array
@@ -429,7 +429,7 @@ class GetItemStatuses extends AbstractBase implements
             'reserve' => $reserve ? 'true' : 'false',
             'reserve_message'
                 => $this->translate($reserve ? 'on_reserve' : 'Not On Reserve'),
-            'callnumber' => false,
+            'callnumber' => null,
         ];
     }
 
@@ -446,7 +446,7 @@ class GetItemStatuses extends AbstractBase implements
      *       locationList: bool,
      *       reserve: string,
      *       reserve_message: string,
-     *       callnumber: bool,
+     *       callnumber: null,
      *   } Summarized availability information
      */
     protected function getItemStatusError(array $record): array
@@ -459,7 +459,7 @@ class GetItemStatuses extends AbstractBase implements
             'locationList' => [],
             'reserve' => false,
             'reserve_message' => '',
-            'callnumber' => false,
+            'callnumber' => null,
         ];
     }
 

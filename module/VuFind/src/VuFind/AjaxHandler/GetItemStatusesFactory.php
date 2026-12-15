@@ -71,7 +71,6 @@ class GetItemStatusesFactory implements \Laminas\ServiceManager\Factory\FactoryI
         $config = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('config');
         $getThisEnabled = ($config['Record']['getThisEnabled'] ?? null) == true;
         $getThis = $getThisEnabled ? $container->get(\VuFind\GetThis\GetThisLoader::class) : null;
-
         $handler = new $requestedName(
             $container->get(\VuFind\Session\Settings::class),
             $config,
@@ -80,7 +79,7 @@ class GetItemStatusesFactory implements \Laminas\ServiceManager\Factory\FactoryI
             $container->get(\VuFind\ILS\Logic\Holds::class),
             $container->get(\VuFind\ILS\Logic\AvailabilityStatusManager::class),
             $getThis,
-            $container->get(\VuFind\Http\RouteHelper::class),
+            $container->get(\VuFind\Http\RouteHelper::class)
         );
         $handler->setSorter($container->get(\VuFind\I18n\Sorter::class));
         return $handler;
