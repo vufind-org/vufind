@@ -30,12 +30,12 @@
 namespace VuFindConsole\Command\Util;
 
 use Symfony\Component\Console\Attribute\AsCommand;
-use VuFind\Db\Service\Feature\DeleteExpiredInterface;
-use VuFind\Db\Service\SessionServiceInterface;
-use VuFind\ServiceManager\Factory\Autowire;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use VuFind\Db\Service\Feature\DeleteExpiredInterface;
 use VuFind\Db\Service\PluginManager as ServiceManager;
+use VuFind\Db\Service\SessionServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Session\SessionRelatedTablesTrait;
 
 /**
@@ -104,8 +104,6 @@ class ExpireSessionsCommand extends AbstractExpireCommand
      *
      * @param InputInterface  $input  Input object
      * @param OutputInterface $output Output object
-     *
-     * @return void
      */
     protected function postProcess(InputInterface $input, OutputInterface $output): void
     {

@@ -206,8 +206,6 @@ abstract class AbstractExpireCommand extends Command
      *
      * @param InputInterface  $input  Input object
      * @param OutputInterface $output Output object
-     *
-     * @return void
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function postProcess(InputInterface $input, OutputInterface $output): void

@@ -42,15 +42,11 @@ interface SessionDataEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get session identifier.
-     *
-     * @return string
      */
     public function getSessionId(): string;
 
@@ -58,15 +54,11 @@ interface SessionDataEntityInterface extends EntityInterface
      * Set session identifier.
      *
      * @param string $sessionId Session id
-     *
-     * @return static
      */
     public function setSessionId(string $sessionId): static;
 
     /**
      * Get type.
-     *
-     * @return string
      */
     public function getType(): string;
 
@@ -74,8 +66,6 @@ interface SessionDataEntityInterface extends EntityInterface
      * Set type.
      *
      * @param string $type Type
-     *
-     * @return static
      */
     public function setType(string $type): static;
 
@@ -83,15 +73,11 @@ interface SessionDataEntityInterface extends EntityInterface
      * Data setter.
      *
      * @param array $data Data.
-     *
-     * @return static
      */
     public function setData(array $data): static;
 
     /**
      * Get data.
-     *
-     * @return array
      */
     public function getData(): array;
 }

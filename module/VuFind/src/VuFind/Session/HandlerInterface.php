@@ -63,8 +63,6 @@ interface HandlerInterface extends SaveHandlerInterface
      * Check which sessions expired based on an array of IDs.
      *
      * @param array $sessionIds Session IDs to check.
-     *
-     * @return array
      */
     public function expiredSessionIds(array $sessionIds): array;
 }

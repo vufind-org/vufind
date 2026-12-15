@@ -49,15 +49,11 @@ class SearchService extends AbstractSessionRelatedDataService implements
 {
     /**
      * Additional conditions when deleting sessions.
-     *
-     * @var string
      */
     protected string $additionalDeleteConditions = ' AND e.saved = false';
 
     /**
      * Get class name of entity managed by the service.
-     *
-     * @return string
      */
     protected function getEntityClass(): string
     {

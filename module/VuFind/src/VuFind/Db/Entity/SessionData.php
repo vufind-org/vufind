@@ -48,8 +48,6 @@ class SessionData implements SessionDataEntityInterface
 {
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'bigint', nullable: false, options: ['unsigned' => true])]
     #[ORM\Id]
@@ -58,32 +56,24 @@ class SessionData implements SessionDataEntityInterface
 
     /**
      * Session ID.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'session_id', type: 'string', length: 128, nullable: false)]
     protected string $sessionId;
 
     /**
      * Type.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'type', type: 'string', length: 50, nullable: false)]
     protected string $type;
 
     /**
      * Data.
-     *
-     * @var array
      */
     #[ORM\Column(name: 'data', type: 'json', nullable: false)]
     protected array $data = [];
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -92,8 +82,6 @@ class SessionData implements SessionDataEntityInterface
 
     /**
      * Get session identifier.
-     *
-     * @return string
      */
     public function getSessionId(): string
     {
@@ -104,8 +92,6 @@ class SessionData implements SessionDataEntityInterface
      * Set session identifier.
      *
      * @param string $sessionId Session id
-     *
-     * @return static
      */
     public function setSessionId(string $sessionId): static
     {
@@ -115,8 +101,6 @@ class SessionData implements SessionDataEntityInterface
 
     /**
      * Get type.
-     *
-     * @return string
      */
     public function getType(): string
     {
@@ -127,8 +111,6 @@ class SessionData implements SessionDataEntityInterface
      * Set type.
      *
      * @param string $type Type
-     *
-     * @return static
      */
     public function setType(string $type): static
     {
@@ -140,8 +122,6 @@ class SessionData implements SessionDataEntityInterface
      * Data setter.
      *
      * @param array $data Data.
-     *
-     * @return static
      */
     public function setData(array $data): static
     {
@@ -151,8 +131,6 @@ class SessionData implements SessionDataEntityInterface
 
     /**
      * Get data.
-     *
-     * @return array
      */
     public function getData(): array
     {

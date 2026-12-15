@@ -47,8 +47,6 @@ class ExternalSessionService extends AbstractSessionRelatedDataService implement
 {
     /**
      * Get class name of entity managed by the service.
-     *
-     * @return string
      */
     protected function getEntityClass(): string
     {

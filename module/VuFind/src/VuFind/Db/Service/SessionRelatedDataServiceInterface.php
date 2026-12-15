@@ -44,8 +44,6 @@ interface SessionRelatedDataServiceInterface extends DbServiceInterface
      * Destroy data for a given session.
      *
      * @param string $sessionId Session ID.
-     *
-     * @return void
      */
     public function destroySession(string $sessionId): void;
 

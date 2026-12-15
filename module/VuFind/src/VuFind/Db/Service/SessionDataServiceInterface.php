@@ -44,8 +44,6 @@ interface SessionDataServiceInterface extends SessionRelatedDataServiceInterface
 {
     /**
      * Create an entity.
-     *
-     * @return SessionDataEntityInterface
      */
     public function createEntity(): SessionDataEntityInterface;
 
@@ -53,8 +51,6 @@ interface SessionDataServiceInterface extends SessionRelatedDataServiceInterface
      * Get by type and current session.
      *
      * @param string $type Type
-     *
-     * @return ?SessionDataEntityInterface
      */
     public function getByType(string $type): ?SessionDataEntityInterface;
 }

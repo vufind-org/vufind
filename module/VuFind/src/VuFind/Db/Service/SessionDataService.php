@@ -45,8 +45,6 @@ class SessionDataService extends AbstractSessionRelatedDataService implements Se
 {
     /**
      * Get class name of entity managed by the service.
-     *
-     * @return string
      */
     protected function getEntityClass(): string
     {
@@ -55,8 +53,6 @@ class SessionDataService extends AbstractSessionRelatedDataService implements Se
 
     /**
      * Create an entity.
-     *
-     * @return SessionDataEntityInterface
      */
     public function createEntity(): SessionDataEntityInterface
     {
@@ -67,8 +63,6 @@ class SessionDataService extends AbstractSessionRelatedDataService implements Se
      * Persist an entity.
      *
      * @param EntityInterface $entity Entity to persist.
-     *
-     * @return void
      */
     public function persistEntity(EntityInterface $entity): void
     {
@@ -82,8 +76,6 @@ class SessionDataService extends AbstractSessionRelatedDataService implements Se
      * Get by type and current session.
      *
      * @param string $type Type
-     *
-     * @return ?SessionDataEntityInterface
      */
     public function getByType(string $type): ?SessionDataEntityInterface
     {

@@ -50,8 +50,6 @@ abstract class AbstractSessionRelatedDataService extends AbstractDbService imple
 {
     /**
      * Additional conditions when deleting sessions.
-     *
-     * @var string
      */
     protected string $additionalDeleteConditions = '';
 
@@ -76,8 +74,6 @@ abstract class AbstractSessionRelatedDataService extends AbstractDbService imple
 
     /**
      * Get class name of entity managed by the service.
-     *
-     * @return string
      */
     abstract protected function getEntityClass(): string;
 
@@ -85,8 +81,6 @@ abstract class AbstractSessionRelatedDataService extends AbstractDbService imple
      * Destroy data for a given session.
      *
      * @param string $sessionId Session ID.
-     *
-     * @return void
      */
     public function destroySession(string $sessionId): void
     {

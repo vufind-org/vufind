@@ -116,8 +116,6 @@ abstract class AbstractExpireCommandTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get extra expected lines.
-     *
-     * @return array
      */
     protected function getExtraExpectedLines(): array
     {
@@ -206,11 +204,11 @@ abstract class AbstractExpireCommandTestCase extends \PHPUnit\Framework\TestCase
     /**
      * Get the command constructor arguments.
      *
-     * @return array
+     * @param DeleteExpiredInterface $service Table to process
      */
-    protected function getExtraCommandConstructorArgs(): array
+    protected function getCommandConstructorArgs(DeleteExpiredInterface $service): array
     {
-        return [];
+        return [$service, 'foo'];
     }
 
     /**
@@ -228,7 +226,7 @@ abstract class AbstractExpireCommandTestCase extends \PHPUnit\Framework\TestCase
             $methods = ['getDateThreshold'];
         }
         $command = $this->getMockBuilder($this->targetClass)
-            ->setConstructorArgs(array_merge([$service, 'foo'], $this->getExtraCommandConstructorArgs()))
+            ->setConstructorArgs($this->getCommandConstructorArgs($service))
             ->onlyMethods($methods)
             ->getMock();
         if ($date !== null) {
