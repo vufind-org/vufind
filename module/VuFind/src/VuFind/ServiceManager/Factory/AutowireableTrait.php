@@ -44,8 +44,6 @@ trait AutowireableTrait
 {
     /**
      * Autowireability of known services.
-     *
-     * @var array
      */
     protected array $autowireable = [
     ];
@@ -54,8 +52,6 @@ trait AutowireableTrait
      * Is the provided class name compatible with autowiring?
      *
      * @param string $requestedName Name of service
-     *
-     * @return bool
      */
     public function isAutowireable(string $requestedName): bool
     {

@@ -47,8 +47,6 @@ class ExpandFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getEmptyResults().
-     *
-     * @return void
      */
     public function testGetEmptyResults(): void
     {
@@ -59,8 +57,6 @@ class ExpandFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test facet initialization.
-     *
-     * @return void
      */
     public function testFacetInit(): void
     {
@@ -95,8 +91,6 @@ class ExpandFacetsTest extends \PHPUnit\Framework\TestCase
      * @param ?\VuFind\Search\Solr\Results           $emptyResults  empty results object
      * @param string                                 $settings      settings
      * @param ?array                                 $request       request
-     *
-     * @return ExpandFacets
      */
     protected function getExpandFacets(
         ?\VuFind\Config\ConfigManagerInterface $configManager = null,
@@ -125,8 +119,6 @@ class ExpandFacetsTest extends \PHPUnit\Framework\TestCase
      * Get a mock results object.
      *
      * @param ?\VuFind\Search\Solr\Params $params Params to include in container.
-     *
-     * @return \VuFind\Search\Solr\Results&MockObject
      */
     protected function getMockResults(
         ?\VuFind\Search\Solr\Params $params = null
@@ -143,8 +135,6 @@ class ExpandFacetsTest extends \PHPUnit\Framework\TestCase
      * Get a mock params object.
      *
      * @param ?\VuFindSearch\Query\Query $query Query to include in container.
-     *
-     * @return \VuFind\Search\Solr\Params&MockObject
      */
     protected function getMockParams(?\VuFindSearch\Query\Query $query = null): \VuFind\Search\Solr\Params&MockObject
     {

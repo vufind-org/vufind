@@ -45,8 +45,6 @@ class ScopeRepositoryTest extends AbstractTokenRepositoryTestCase
 {
     /**
      * Data provider for testScopeRepository.
-     *
-     * @return \Iterator
      */
     public static function getTestScopeRepositoryData(): \Iterator
     {
@@ -62,8 +60,6 @@ class ScopeRepositoryTest extends AbstractTokenRepositoryTestCase
      * @param string $desc    Expected description
      * @param bool   $hidden  Expected hidden value
      * @param bool   $ils     Expected "ILS Needed" value
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestScopeRepositoryData')]
     public function testScopeRepository(
@@ -103,8 +99,6 @@ class ScopeRepositoryTest extends AbstractTokenRepositoryTestCase
 
     /**
      * Test scope repository with invalid id.
-     *
-     * @return void
      */
     public function testScopeRepositoryWithInvalidId(): void
     {
@@ -122,8 +116,6 @@ class ScopeRepositoryTest extends AbstractTokenRepositoryTestCase
 
     /**
      * Test scope repository with invalid configuration.
-     *
-     * @return void
      */
     public function testInvalidConfig(): void
     {

@@ -44,8 +44,6 @@ class Results extends SolrResults
 {
     /**
      * Options for UrlQueryHelper.
-     *
-     * @return array
      */
     protected function getUrlQueryHelperOptions(): array
     {
@@ -54,8 +52,6 @@ class Results extends SolrResults
 
     /**
      * Is the current search saved in the database?
-     *
-     * @return bool
      */
     public function isSavedSearch(): bool
     {

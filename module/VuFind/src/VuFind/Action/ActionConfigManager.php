@@ -69,8 +69,6 @@ class ActionConfigManager
      * @param ActionInterface $action           Action
      * @param ?RouteMatch     $routeMatch       Route match
      * @param ?string         $actionIdentifier Action identifier to use (alternative to one determined from RouteMatch)
-     *
-     * @return void
      */
     public function applyActionConfig(
         ActionInterface $action,
@@ -192,8 +190,6 @@ class ActionConfigManager
      *
      * @param string $actionIdentifier Action identifier
      * @param array  $config           Config entry
-     *
-     * @return bool
      */
     protected function actionIdentifierMatchesConfig(string $actionIdentifier, array $config): bool
     {

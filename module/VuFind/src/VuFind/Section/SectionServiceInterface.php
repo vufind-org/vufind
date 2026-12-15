@@ -50,8 +50,6 @@ interface SectionServiceInterface
      *
      * @param string $key        Section key in configuration
      * @param string $configName Configuration name (optional)
-     *
-     * @return array
      */
     public function getSectionConfig(
         string $key,
@@ -66,8 +64,6 @@ interface SectionServiceInterface
      *
      * @param string $key    Section key
      * @param ?array $config Configuration (optional)
-     *
-     * @return SectionInterface
      */
     public function getSection(
         string $key,
@@ -84,8 +80,6 @@ interface SectionServiceInterface
      * @param ?array           $settings   Settings to localize (optional)
      * @param string           $contextKey Key identifying the context (optional)
      * @param bool             $useFirst   Use first array item if item matching locale(s) was not found (optional)
-     *
-     * @return array
      */
     public function localizeSettings(
         SectionInterface $section,

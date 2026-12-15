@@ -44,8 +44,6 @@ class ConfigFile extends AbstractConfigLocation
 {
     /**
      * Get default config name.
-     *
-     * @return string
      */
     protected function getDefaultConfigName(): string
     {
@@ -54,8 +52,6 @@ class ConfigFile extends AbstractConfigLocation
 
     /**
      * Get the name of the configuration handler to be used for this location.
-     *
-     * @return string
      */
     public function getHandler(): string
     {

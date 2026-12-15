@@ -46,8 +46,6 @@ trait ServiceManagerTrait
      * Get a functional Service Manager.
      *
      * @param array $services Overridden services
-     *
-     * @return ServiceManager
      */
     protected function getServiceManager(array $services = []): ServiceManager
     {

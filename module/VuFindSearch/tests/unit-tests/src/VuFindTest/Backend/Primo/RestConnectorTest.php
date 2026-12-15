@@ -59,8 +59,6 @@ class RestConnectorTest extends TestCase
 
     /**
      * Test default timeout value.
-     *
-     * @return void
      */
     public function testInstitutionCode(): void
     {
@@ -69,8 +67,6 @@ class RestConnectorTest extends TestCase
 
     /**
      * Test that an empty query causes an error.
-     *
-     * @return void
      */
     public function testEmptyQueryError(): void
     {
@@ -85,8 +81,6 @@ class RestConnectorTest extends TestCase
      * Create connector with fixture file.
      *
      * @param ?string $fixture Fixture file
-     *
-     * @return RestConnector
      *
      * @throws InvalidArgumentException Fixture file does not exist
      */

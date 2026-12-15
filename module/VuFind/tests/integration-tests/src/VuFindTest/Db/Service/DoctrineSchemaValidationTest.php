@@ -52,8 +52,6 @@ final class DoctrineSchemaValidationTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -65,8 +63,6 @@ final class DoctrineSchemaValidationTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -75,8 +71,6 @@ final class DoctrineSchemaValidationTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test schema validation.
-     *
-     * @return void
      */
     public function testSchemaValidation(): void
     {

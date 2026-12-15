@@ -53,8 +53,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 
     /**
      * Get aliases.
-     *
-     * @return array
      */
     public function getAliases(): array
     {

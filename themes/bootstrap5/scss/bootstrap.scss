@@ -467,6 +467,10 @@ form .toolbar.account-action-toolbar { margin-block-end: 0; }
     line-height: 1.15;
     align-items: baseline;
 
+    @include media-breakpoint-down(md) {
+      flex-wrap: wrap;
+    }
+
     &:hover {
       background-color: $nav-link-hover-bg;
       outline: dotted 1px #000;

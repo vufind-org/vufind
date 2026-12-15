@@ -68,8 +68,6 @@ class VuFindHighlighter extends HtmlHighlighter
      * Return url with proxy.
      *
      * @param UrlMatch $match url highlight match
-     *
-     * @return string
      */
     protected function getLink(UrlMatch $match): string
     {

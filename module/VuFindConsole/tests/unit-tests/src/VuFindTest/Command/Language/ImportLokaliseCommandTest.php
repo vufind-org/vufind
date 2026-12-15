@@ -57,8 +57,6 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -67,8 +65,6 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that missing parameters yield an error message.
-     *
-     * @return void
      */
     public function testWithoutParameters(): void
     {
@@ -85,8 +81,6 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test bad input parameter.
-     *
-     * @return void
      */
     public function testBadInputParameter(): void
     {
@@ -104,8 +98,6 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test bad output parameter.
-     *
-     * @return void
      */
     public function testBadOutputParameter(): void
     {
@@ -123,8 +115,6 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a successful load.
-     *
-     * @return void
      */
     public function testDataLoad(): void
     {
@@ -151,8 +141,6 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock command (with file writing stubbed out).
-     *
-     * @return MockObject&ImportLokaliseCommand
      */
     protected function getMockCommand(): MockObject&ImportLokaliseCommand
     {

@@ -117,8 +117,6 @@ class HomeAction extends AbstractAccountAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -192,8 +190,6 @@ class HomeAction extends AbstractAccountAction
      * Map Account pages to correct actions.
      *
      * @param string $page Page
-     *
-     * @return string
      */
     protected function mapAccountPage(string $page): string
     {

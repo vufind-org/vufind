@@ -53,8 +53,6 @@ final class FallbackLoaderTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -65,8 +63,6 @@ final class FallbackLoaderTest extends \VuFindTest\Integration\MinkTestCase
      * Go to the specified record page.
      *
      * @param string $id Record to visit
-     *
-     * @return Element
      */
     protected function goToRecord(string $id): Element
     {
@@ -82,8 +78,6 @@ final class FallbackLoaderTest extends \VuFindTest\Integration\MinkTestCase
      * @param string  $tag           Tag to add
      * @param ?string $newListName   Name of new list to create (null to skip list creation)
      * @param bool    $createAccount Should we create an account?
-     *
-     * @return void
      */
     protected function addFavoriteWithTag(
         Element $page,
@@ -121,8 +115,6 @@ final class FallbackLoaderTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param Element $page    Page object
      * @param string  $comment Comment to add.
-     *
-     * @return void
      */
     protected function addComment(Element $page, string $comment): void
     {
@@ -155,7 +147,6 @@ final class FallbackLoaderTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param Element $page Page object
      *
-     * @return void
      * @throws Exception
      * @throws ExpectationFailedException
      */
@@ -171,8 +162,6 @@ final class FallbackLoaderTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test the fallback loader, based on manuial procedure documented at this wiki page:
      * https://vufind.org/wiki/development:testing:manual_testing#merging_record_data_when_ids_change
-     *
-     * @return void
      */
     public function testFallbackLoader(): void
     {
@@ -217,8 +206,6 @@ final class FallbackLoaderTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

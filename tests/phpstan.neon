@@ -10,9 +10,19 @@ parameters:
         - '#Class VuFind\\Hierarchy\\Driver\\Hierarchy[a-zA-Z0-9]+ not found#'
         - '#Class VuFind\\Content\\[a-zA-Z0-9]+\\Amazon[a-zA-Z0-9]* not found#'
         - '#Class VuFind\\Content\\[a-zA-Z0-9]+\\Booksite not found#'
+        # every parameter and return needs a native or docblock type; array value types are not required yet
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics
     bootstrapFiles:
         - phpstan-constants.php
     level: 1
     checkFunctionNameCase: true
+    checkMissingTypehints: true
     parallel:
         processTimeout: 600.0
+
+rules:
+    - PHPStan\Rules\Functions\MissingFunctionParameterTypehintRule
+    - PHPStan\Rules\Functions\MissingFunctionReturnTypehintRule
+    - PHPStan\Rules\Methods\MissingMethodParameterTypehintRule
+    - PHPStan\Rules\Methods\MissingMethodReturnTypehintRule

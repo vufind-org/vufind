@@ -44,8 +44,6 @@ class KohaTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for testValidCoverLoading.
-     *
-     * @return \Iterator
      */
     public static function getCoverData(): \Iterator
     {
@@ -69,8 +67,6 @@ class KohaTest extends \PHPUnit\Framework\TestCase
      *
      * @param string|bool $expected Expected response
      * @param array       $params   Parameters to send to cover loader
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getCoverData')]
     public function testValidCoverLoading($expected, array $params): void

@@ -45,8 +45,6 @@ interface FeedbackServiceInterface extends DbServiceInterface
 {
     /**
      * Create a feedback entity object.
-     *
-     * @return FeedbackEntityInterface
      */
     public function createEntity(): FeedbackEntityInterface;
 
@@ -54,8 +52,6 @@ interface FeedbackServiceInterface extends DbServiceInterface
      * Fetch a feedback entity by ID.
      *
      * @param int $id ID of feedback entity
-     *
-     * @return ?FeedbackEntityInterface
      */
     public function getFeedbackById(int $id): ?FeedbackEntityInterface;
 
@@ -67,8 +63,6 @@ interface FeedbackServiceInterface extends DbServiceInterface
      * @param ?string $status   Current status (optional filter)
      * @param ?int    $page     Current page (optional)
      * @param int     $limit    Limit per page
-     *
-     * @return Paginator
      */
     public function getFeedbackPaginator(
         ?string $formName = null,
@@ -91,8 +85,6 @@ interface FeedbackServiceInterface extends DbServiceInterface
      * Get unique values for a column of the feedback table.
      *
      * @param string $column Column name
-     *
-     * @return array
      */
     public function getUniqueColumn(string $column): array;
 }

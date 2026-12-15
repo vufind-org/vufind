@@ -54,8 +54,6 @@ class MenuCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that running an internal command translates into running an external command.
-     *
-     * @return void
      */
     public function testInternalCommand(): void
     {
@@ -118,8 +116,6 @@ class MenuCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testSimpleExternalCommand().
-     *
-     * @return \Iterator
      */
     public static function simpleExternalCommandProvider(): \Iterator
     {
@@ -131,8 +127,6 @@ class MenuCommandTest extends \PHPUnit\Framework\TestCase
      * Test running an external command.
      *
      * @param bool $success Should the command succeed?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('simpleExternalCommandProvider')]
     public function testSimpleExternalCommand(bool $success): void
@@ -161,8 +155,6 @@ class MenuCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the summary feature.
-     *
-     * @return void
      */
     public function testSummary(): void
     {

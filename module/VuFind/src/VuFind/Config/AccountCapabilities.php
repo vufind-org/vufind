@@ -66,8 +66,6 @@ class AccountCapabilities
 
     /**
      * Get authentication manager.
-     *
-     * @return AuthManager
      */
     protected function getAuth(): AuthManager
     {
@@ -90,8 +88,6 @@ class AccountCapabilities
 
     /**
      * Get rating setting.
-     *
-     * @return string
      */
     public function getRatingSetting(): string
     {
@@ -102,8 +98,6 @@ class AccountCapabilities
 
     /**
      * Get page size for comments, ratings and tags in user account.
-     *
-     * @return int
      */
     public function getUserContentPageSize(): int
     {
@@ -113,8 +107,6 @@ class AccountCapabilities
     /**
      * Get enabled tabs for user content as an array with controller names
      * as keys and tab titles as values.
-     *
-     * @return array
      */
     public function getUserContentTabs(): array
     {
@@ -195,8 +187,6 @@ class AccountCapabilities
 
     /**
      * Is scheduled search enabled?
-     *
-     * @return bool
      */
     public function isScheduledSearchEnabled(): bool
     {
@@ -216,8 +206,6 @@ class AccountCapabilities
 
     /**
      * Get email action setting ('enabled', 'require_login' or 'disabled').
-     *
-     * @return string
      */
     public function getEmailActionSetting(): string
     {
@@ -227,8 +215,6 @@ class AccountCapabilities
 
     /**
      * Check if emailing of records and searches is available.
-     *
-     * @return bool
      */
     public function isEmailActionAvailable(): bool
     {
@@ -251,8 +237,6 @@ class AccountCapabilities
 
     /**
      * Check if record ratings can be removed.
-     *
-     * @return bool
      */
     public function isRatingRemovalAllowed(): bool
     {
@@ -261,8 +245,6 @@ class AccountCapabilities
 
     /**
      * Are library cards enabled and supported?
-     *
-     * @return bool
      */
     public function libraryCardsEnabled(): bool
     {

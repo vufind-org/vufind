@@ -89,8 +89,6 @@ class PermissionHelper implements
      *
      * @param string $permission Permission to check
      * @param mixed  $context    Context for the permission behavior (optional)
-     *
-     * @return bool
      */
     public function isAuthorized(string $permission, mixed $context = null): bool
     {
@@ -108,8 +106,6 @@ class PermissionHelper implements
      * configured in the manager, false to take no action).
      * @param bool                   $passIfUndefined Should the check pass if no rules are defined for $permission in
      * permissions.ini?
-     *
-     * @return ?ResponseInterface
      */
     public function check(
         ServerRequestInterface $request,
@@ -177,8 +173,6 @@ class PermissionHelper implements
 
     /**
      * Get the current identity from the authentication manager.
-     *
-     * @return ?IdentityInterface
      */
     public function getIdentity(): ?IdentityInterface
     {
@@ -187,8 +181,6 @@ class PermissionHelper implements
 
     /**
      * Get permission behavior configuration.
-     *
-     * @return array
      */
     public function getPermissionBehaviorConfig(): array
     {

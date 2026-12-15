@@ -50,8 +50,6 @@ trait DirUtilityTrait
      * @param string $src  Source directory
      * @param string $dest Target directory
      *
-     * @return void
-     *
      * @throws FileAccess
      */
     public static function cpDir(string $src, string $dest): void
@@ -82,8 +80,6 @@ trait DirUtilityTrait
      * Recursively delete a directory and its contents.
      *
      * @param string $path Directory to delete.
-     *
-     * @return void
      *
      * @throws FileAccess
      */

@@ -47,8 +47,6 @@ class RouteHelper
 {
     /**
      * URL helper.
-     *
-     * @var ?Url
      */
     protected ?Url $urlHelper = null;
 
@@ -93,8 +91,6 @@ class RouteHelper
 
     /**
      * Get URL helper.
-     *
-     * @return Url
      */
     protected function getUrlHelper(): Url
     {
