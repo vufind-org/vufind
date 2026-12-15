@@ -143,7 +143,9 @@
 #   commonFields (array) Map of form name to field config. If a form uses a field
 #     with a name defined here, the commonFields config will be merged with the form-specific
 #     configuration, with commonFields providing defaults and form-specific configuration
-#     providing overrides. This makes it possible to share field configurations used across multiple forms.
+#     providing overrides. (Note that merging is performed non-recursively, so if you wish
+#     to customize a deeply-nested setting, you will have to copy the entire structure.)
+#     This makes it possible to share field configurations used across multiple forms.
 #
 # Reserved element names:
 #
