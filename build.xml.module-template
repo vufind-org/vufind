@@ -259,41 +259,4 @@
     </exec>
   </target>
 
-  <!-- PHP API Documentation -->
-  <target name="phpdoc">
-    <!-- Skip the whole phpdoc task when disabled -->
-    <if>
-      <not><equals arg1="${skip_phpdoc}" arg2="true" /></not>
-      <then>
-        <!-- GET phpDocumentor.phar -->
-        <if>
-          <not><available file="${srcdir}/vendor/bin/phpDocumentor-${phpdoc_version}.phar" /></not>
-          <then>
-            <httpget followRedirects="true" url="https://github.com/phpDocumentor/phpDocumentor2/releases/download/v${phpdoc_version}/phpDocumentor.phar" dir="${srcdir}/vendor/bin" filename="phpDocumentor-${phpdoc_version}.phar" />
-            <chmod mode="0755">
-              <fileset dir="${srcdir}/vendor/bin">
-                <include name="phpDocumentor-${phpdoc_version}.phar" />
-              </fileset>
-            </chmod>
-          </then>
-        </if>
-        <!-- Run phpdoc -->
-        <mkdir dir="${builddir}/apidocs" />
-        <mkdir dir="${builddir}/docs_cache" />
-        <!-- Old embedded version; no longer works correctly...
-        <phpdoc2 title="VuFind API Documentation"
-          pharlocation="${srcdir}/vendor/bin/phpDocumentor-${phpdoc_version}.phar"
-          destdir="${builddir}/apidocs">
-          <fileset dir=".">
-            <include name="module/*/src/**/*.php" />
-          </fileset>
-        </phpdoc2>
-        -->
-        <exec executable="php" passthru="true">
-          <arg line="${srcdir}/vendor/bin/phpDocumentor-${phpdoc_version}.phar --cache-folder=${builddir}/docs_cache --title=&quot;VuFind API Documentation&quot; -t ${builddir}/apidocs -d ${srcdir}/module" />
-        </exec>
-      </then>
-    </if>
-  </target>
-
 </project>
