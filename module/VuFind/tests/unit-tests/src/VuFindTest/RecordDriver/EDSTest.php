@@ -174,8 +174,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getUniqueID for a record.
-     *
-     * @return void
      */
     public function testGetUniqueID(): void
     {
@@ -185,8 +183,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getShortTitle for a record.
-     *
-     * @return void
      */
     public function testGetShortTitle(): void
     {
@@ -196,8 +192,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getShortTitle for a record with no title.
-     *
-     * @return void
      */
     public function testGetShortTitleWhenNoTitle(): void
     {
@@ -207,8 +201,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getSubtitle for a record.
-     *
-     * @return void
      */
     public function testGetSubtitle(): void
     {
@@ -218,8 +210,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getSubtitle for a record when there is no title field.
-     *
-     * @return void
      */
     public function testGetSubtitleWhenNoTitle(): void
     {
@@ -229,8 +219,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getAbstractNotes for a record.
-     *
-     * @return void
      */
     public function testGetAbstractNotes(): void
     {
@@ -240,8 +228,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getAccessLevel for a record.
-     *
-     * @return void
      */
     public function testGetAccessLevel(): void
     {
@@ -251,8 +237,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test isRestrictedView for a record.
-     *
-     * @return void
      */
     public function testIsRestrictedView(): void
     {
@@ -262,8 +246,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getItemsAuthors for a record.
-     *
-     * @return void
      */
     public function testGetItemsAuthors(): void
     {
@@ -276,8 +258,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getCustomLinks for a record.
-     *
-     * @return void
      */
     public function testGetCustomLinks(): void
     {
@@ -297,8 +277,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFTCustomLinks for a record.
-     *
-     * @return void
      */
     public function testGetFTCustomLinks(): void
     {
@@ -318,8 +296,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getDbLabel for a record.
-     *
-     * @return void
      */
     public function testGetDbLabel(): void
     {
@@ -329,8 +305,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHTMLFullText for a record.
-     *
-     * @return void
      */
     public function testGetHTMLFullText(): void
     {
@@ -340,8 +314,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test hasHTMLFullTextAvailable for a record.
-     *
-     * @return void
      */
     public function testHasHTMLFullTextAvailable(): void
     {
@@ -351,8 +323,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getItems for a record.
-     *
-     * @return void
      */
     public function testGetItems(): void
     {
@@ -372,8 +342,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getItems sorting the data for a record.
-     *
-     * @return void
      */
     public function testGetItemsSorted(): void
     {
@@ -399,8 +367,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetItemsFilter.
-     *
-     * @return \Iterator
      */
     public static function filterProvider(): \Iterator
     {
@@ -430,8 +396,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
      * @param array $filter        Filter
      * @param array $expectedItems Expected items
      * @param int   $expectedCount Expected item count
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('filterProvider')]
     public function testGetItemsFilter(array $filter, array $expectedItems, int $expectedCount): void
@@ -451,8 +415,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
     /**
      * Test getItems when invalid data is returned from EDS (i.e. not in the structure
      * VuFind expected).
-     *
-     * @return void
      */
     public function testGetItemsWithInvalidConfig(): void
     {
@@ -477,8 +439,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPLink for a record.
-     *
-     * @return void
      */
     public function testGetPLink(): void
     {
@@ -488,8 +448,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPubType for a record.
-     *
-     * @return void
      */
     public function testGetPubType(): void
     {
@@ -499,8 +457,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPubTypeId for a record.
-     *
-     * @return void
      */
     public function testGetPubTypeId(): void
     {
@@ -510,8 +466,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test hasPdfAvailable for a record.
-     *
-     * @return void
      */
     public function testHasPdfAvailable(): void
     {
@@ -521,8 +475,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test hasPdfAvailable for a record when none is.
-     *
-     * @return void
      */
     public function testHasPdfAvailableReturningFalse(): void
     {
@@ -532,8 +484,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test hasEpubAvailable for a record.
-     *
-     * @return void
      */
     public function testHasEpubAvailable(): void
     {
@@ -543,8 +493,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test hasLinkedFullTextAvailable for a record.
-     *
-     * @return void
      */
     public function testHasLinkedFullTextAvailable(): void
     {
@@ -554,8 +502,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPdfLink for a record.
-     *
-     * @return void
      */
     public function testGetPdfLink(): void
     {
@@ -565,8 +511,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getEbookLink for a record.
-     *
-     * @return void
      */
     public function testGetEbookLinkNoData(): void
     {
@@ -576,8 +520,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getEpubLink for a record.
-     *
-     * @return void
      */
     public function testGetEpubLink(): void
     {
@@ -587,8 +529,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getLinkedFullTextLink for a record.
-     *
-     * @return void
      */
     public function testGetLinkedFullTextLink(): void
     {
@@ -598,8 +538,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getAllSubjectHeadingsFlattened for a record.
-     *
-     * @return void
      */
     public function testGetAllSubjectHeadingsFlattened(): void
     {
@@ -615,8 +553,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetThumbnail().
-     *
-     * @return \Iterator
      */
     public static function getThumbnailProvider(): \Iterator
     {
@@ -627,8 +563,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetThumbnailDirect().
-     *
-     * @return \Iterator
      */
     public static function getThumbnailProviderDirect(): \Iterator
     {
@@ -639,8 +573,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetThumbnailCacheBehavior.
-     *
-     * @return \Iterator
      */
     public static function cacheBehaviorProvider(): \Iterator
     {
@@ -665,8 +597,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
      *
      * @param mixed $initialCache State returned by getCachedData
      * @param bool  $shouldPut    Whether putCachedData should be invoked
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('cacheBehaviorProvider')]
     public function testGetThumbnailCacheBehavior(mixed $initialCache, bool $shouldPut): void
@@ -706,8 +636,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
      * Test getThumbnail for a record using the proxy image URL loader.
      *
      * @param string $size Size to request
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getThumbnailProvider')]
     public function testGetThumbnail(string $size): void
@@ -726,8 +654,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $size     Size to request
      * @param string $expected Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getThumbnailProviderDirect')]
     public function testGetThumbnailDirect(string $size, string $expected): void
@@ -738,8 +664,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getThumbnail for a record that has no image data.
-     *
-     * @return void
      */
     public function testGetThumbnailWhenNoneReturned(): void
     {
@@ -749,8 +673,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getItemsTitle for a record.
-     *
-     * @return void
      */
     public function testGetItemsTitle(): void
     {
@@ -763,8 +685,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getTitle for a record.
-     *
-     * @return void
      */
     public function testGetTitle(): void
     {
@@ -777,8 +697,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPrimaryAuthors for a record.
-     *
-     * @return void
      */
     public function testGetPrimaryAuthors(): void
     {
@@ -788,8 +706,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getItemsTitleSource for a record.
-     *
-     * @return void
      */
     public function testGetItemsTitleSource(): void
     {
@@ -799,8 +715,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getCleanDOI for a record.
-     *
-     * @return void
      */
     public function testGetCleanDOI(): void
     {
@@ -810,8 +724,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetCleanDOIFromUrl().
-     *
-     * @return \Iterator
      */
     public static function getCleanDOIFromUrlProvider(): \Iterator
     {
@@ -833,8 +745,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $testDoi  DOI value to test with
      * @param string $cleanDoi Expected value
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getCleanDOIFromUrlProvider')]
     public function testGetCleanDOIFromUrl(string $testDoi, string $cleanDoi): void
@@ -849,8 +759,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getCleanDOI for a record when DOI is in bib data.
-     *
-     * @return void
      */
     public function testGetCleanDOIFromBibData(): void
     {
@@ -860,8 +768,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getLanguages for a record.
-     *
-     * @return void
      */
     public function testGetLanguages(): void
     {
@@ -871,8 +777,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getISSNs.
-     *
-     * @return void
      */
     public function testGetISSNs(): void
     {
@@ -885,8 +789,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getISBNs.
-     *
-     * @return void
      */
     public function testGetISBNs(): void
     {
@@ -899,8 +801,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getContainerTitle for a record.
-     *
-     * @return void
      */
     public function testGetContainerTitleNoContainer(): void
     {
@@ -910,8 +810,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getContainerTitle for a record.
-     *
-     * @return void
      */
     public function testGetContainerTitle(): void
     {
@@ -921,8 +819,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getContainerIssue for a record when there is no data.
-     *
-     * @return void
      */
     public function testGetContainerIssueWhenEmpty(): void
     {
@@ -932,8 +828,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getContainerIssue for a record.
-     *
-     * @return void
      */
     public function testGetContainerIssue(): void
     {
@@ -943,8 +837,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getContainerVolume for a record when there is none.
-     *
-     * @return void
      */
     public function testGetContainerVolumeWhenEmpty(): void
     {
@@ -954,8 +846,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getContainerVolume for a record.
-     *
-     * @return void
      */
     public function testGetContainerVolume(): void
     {
@@ -965,8 +855,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPublicationDates for a record.
-     *
-     * @return void
      */
     public function testGetPublicationDates(): void
     {
@@ -976,8 +864,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getContainerStartPage for a record.
-     *
-     * @return void
      */
     public function testGetContainerStartPage(): void
     {
@@ -987,8 +873,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getContainerEndPage for a record.
-     *
-     * @return void
      */
     public function testGetContainerEndPage(): void
     {
@@ -998,8 +882,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getContainerEndPage for a record with page data available.
-     *
-     * @return void
      */
     public function testGetContainerEndPageNoData(): void
     {
@@ -1009,8 +891,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPageCount for a record.
-     *
-     * @return void
      */
     public function testGetPageCount(): void
     {
@@ -1038,8 +918,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFormats for an ebook record.
-     *
-     * @return void
      */
     public function testGetFormatsEbook(): void
     {
@@ -1049,8 +927,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFormats for an article record.
-     *
-     * @return void
      */
     public function testGetFormatsArticle(): void
     {
@@ -1060,8 +936,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFormats for a dissertation record.
-     *
-     * @return void
      */
     public function testGetFormatsDissertation(): void
     {
@@ -1071,8 +945,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFormats for a unidentified format record.
-     *
-     * @return void
      */
     public function testGetFormatsOtherFormat(): void
     {
@@ -1082,8 +954,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPublishers for a record.
-     *
-     * @return void
      */
     public function testGetPublishers(): void
     {
@@ -1093,8 +963,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPlacesOfPublication for a record.
-     *
-     * @return void
      */
     public function testGetPlacesOfPublication(): void
     {
@@ -1104,8 +972,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPublicationDetails for a record.
-     *
-     * @return void
      */
     public function testGetPublicationDetails(): void
     {
@@ -1116,8 +982,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPublicationDetails for a record with another data format.
-     *
-     * @return void
      */
     public function testGetPublicationDetailsNoDate(): void
     {
@@ -1128,8 +992,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPublicationDetails for a record with an unmatched format.
-     *
-     * @return void
      */
     public function testGetPublicationDetailsUnMatchedFormat(): void
     {
@@ -1140,8 +1002,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPublicationDetails for a record from the bib record.
-     *
-     * @return void
      */
     public function testGetPublicationDetailsFromBib(): void
     {
@@ -1152,8 +1012,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test extractEbscoData for an undefined method.
-     *
-     * @return void
      */
     public function testExtractEbscoDataUndefinedMethod(): void
     {
@@ -1166,8 +1024,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test HTML FT with tables & mathML will be parsed correctly.
-     *
-     * @return void
      */
     public function testHTMLParsingWithEPHTML(): void
     {
@@ -1180,8 +1036,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getUniqueIDOverrideForRequest for a "normal" record.
-     *
-     * @return void
      */
     public function testGetUniqueIDOverrideForRequestForNormalRecord(): void
     {
@@ -1191,8 +1045,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getUniqueIDOverrideForRequest for a catalog record.
-     *
-     * @return void
      */
     public function testGetUniqueIDOverrideForRequestForCatalogRecord(): void
     {
@@ -1202,8 +1054,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test hasCatalog true.
-     *
-     * @return void
      */
     public function testHasCatalogTrue(): void
     {
@@ -1213,8 +1063,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test hasCatalog false.
-     *
-     * @return void
      */
     public function testHasCatalogFalse(): void
     {
@@ -1224,8 +1072,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test pubTypeRtacEnabled for a catalog record (Book) [true].
-     *
-     * @return void
      */
     public function testPubTypeRtacEnabledForCatalogRecordTrue(): void
     {
@@ -1235,8 +1081,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test pubTypeRtacEnabled for eBook record [false].
-     *
-     * @return void
      */
     public function testPubTypeRtacEnabledForEbookRecordFalse(): void
     {
@@ -1246,8 +1090,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test relevancy score (present).
-     *
-     * @return void
      */
     public function testRelevancyScorePresent(): void
     {
@@ -1257,8 +1099,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test relevancy score (absent).
-     *
-     * @return void
      */
     public function testRelevancyScoreAbsent(): void
     {
@@ -1268,8 +1108,6 @@ class EDSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHighlightedTitle().
-     *
-     * @return void
      */
     public function testGetHighlightedTitle(): void
     {

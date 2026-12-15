@@ -44,8 +44,6 @@ interface ExternalSessionServiceInterface extends SessionRelatedDataServiceInter
 {
     /**
      * Create a new external session entity.
-     *
-     * @return ExternalSessionEntityInterface
      */
     public function createEntity(): ExternalSessionEntityInterface;
 
@@ -54,8 +52,6 @@ interface ExternalSessionServiceInterface extends SessionRelatedDataServiceInter
      *
      * @param string $localSessionId    Local (VuFind) session id
      * @param string $externalSessionId External session id
-     *
-     * @return ExternalSessionEntityInterface
      */
     public function addSessionMapping(
         string $localSessionId,

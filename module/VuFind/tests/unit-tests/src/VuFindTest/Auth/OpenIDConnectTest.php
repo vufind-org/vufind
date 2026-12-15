@@ -59,8 +59,6 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
 
     /**
      * GetAttributeMappings test data provider.
-     *
-     * @return \Iterator
      */
     public static function getAttributesMappingsProvider(): \Iterator
     {
@@ -98,8 +96,6 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $config  Auth module configuration
      * @param array $results Expected mappings
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getAttributesMappingsProvider')]
     public function testGetAttributesMappings(array $config, array $results): void
@@ -110,8 +106,6 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getProviderFromConfig.
-     *
-     * @return void
      */
     public function testGetProviderFromConfig(): void
     {
@@ -140,8 +134,6 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getProvider.
-     *
-     * @return void
      */
     public function testGetProvider(): void
     {
@@ -264,8 +256,6 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
      * Get auth module instance.
      *
      * @param array $config Configuration
-     *
-     * @return OpenIDConnect
      */
     protected function getOpenIDConnectObject(array $config = []): OpenIDConnect
     {
@@ -288,7 +278,6 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
      *
      * @param string|array|null $fixture Fixture file
      *
-     * @return void
      * @throws InvalidArgumentException Fixture file could not be loaded as HTTP response
      * @throws RuntimeException         Fixture file does not exist
      */
@@ -330,7 +319,6 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
     /**
      * Get a mock ILS authenticator.
      *
-     * @return ILSAuthenticator
      * @throws Exception
      */
     protected function getMockILSAuthenticator(): ILSAuthenticator

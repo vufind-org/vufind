@@ -107,8 +107,6 @@ class HomeAction extends AbstractTemplateRenderingAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -159,8 +157,6 @@ class HomeAction extends AbstractTemplateRenderingAction
      * Get browse types from config file, or use defaults if unavailable.
      *
      * @param array $config Configuration
-     *
-     * @return array
      */
     protected function getTypes(array $config): array
     {
@@ -171,8 +167,6 @@ class HomeAction extends AbstractTemplateRenderingAction
      * Load any extras from config file, or use defaults if unavailable.
      *
      * @param array $config Configuration
-     *
-     * @return array
      */
     protected function getExtras(array $config): array
     {
@@ -188,8 +182,6 @@ class HomeAction extends AbstractTemplateRenderingAction
      * @param int   $rowsBefore     Number of rows to display before highlighted row
      * @param bool  $highlighting   Is row highlighting enabled?
      * @param array $extras         Extra fields to load in results
-     *
-     * @return array
      */
     protected function addResultsToTemplateParams(
         array $templateParams,
@@ -267,8 +259,6 @@ class HomeAction extends AbstractTemplateRenderingAction
      * Applies topic delimiters to the 'heading' field of each item in the browse results.
      *
      * @param array $result The result array containing 'Browse' items to be modified.
-     *
-     * @return array
      */
     protected function applyTopicDelimiters(array $result): array
     {
@@ -289,8 +279,6 @@ class HomeAction extends AbstractTemplateRenderingAction
      *
      * @param array $templateParams Template params to be updated (must already contain results)
      * @param int   $rowsBefore     Number of rows to display before highlighted row
-     *
-     * @return array
      */
     protected function applyHighlighting(array $templateParams, int $rowsBefore): array
     {

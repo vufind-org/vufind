@@ -47,8 +47,6 @@ class HistoryTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that we get no schedule options when scheduled search is disabled
      * (by default).
-     *
-     * @return void
      */
     public function testDefaultDisabledScheduleOptions(): void
     {
@@ -58,8 +56,6 @@ class HistoryTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that we get no schedule options when scheduled search is disabled
      * (explicitly).
-     *
-     * @return void
      */
     public function testExplicitlyDisabledScheduleOptions(): void
     {
@@ -75,8 +71,6 @@ class HistoryTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that we get reasonable default schedule options when scheduled search
      * is enabled.
-     *
-     * @return void
      */
     public function testDefaultScheduleOptions(): void
     {
@@ -94,8 +88,6 @@ class HistoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a single non-default schedule option.
-     *
-     * @return void
      */
     public function testSingleNonDefaultScheduleOption(): void
     {
@@ -111,8 +103,6 @@ class HistoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test multiple non-default schedule options.
-     *
-     * @return void
      */
     public function testMultipleNonDefaultScheduleOptions(): void
     {
@@ -133,8 +123,6 @@ class HistoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that purging history proxies to the right place.
-     *
-     * @return void
      */
     public function testPurgeHistory(): void
     {
@@ -150,8 +138,6 @@ class HistoryTest extends \PHPUnit\Framework\TestCase
      * @param ?SearchServiceInterface $searchService  Search service
      * @param ?ResultsManager         $resultsManager Results manager
      * @param ?array                  $config         Configuration
-     *
-     * @return History
      */
     protected function getHistory(
         ?SearchServiceInterface $searchService = null,

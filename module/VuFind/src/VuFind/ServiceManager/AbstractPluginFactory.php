@@ -76,8 +76,6 @@ class AbstractPluginFactory implements AbstractFactoryInterface
 
     /**
      * Get factory detector.
-     *
-     * @return FactoryDetector
      */
     protected function getFactoryDetector(): FactoryDetector
     {
@@ -110,8 +108,6 @@ class AbstractPluginFactory implements AbstractFactoryInterface
      * Given a class name, find the best matching factory. Return null if none can be found.
      *
      * @param string $class Class name
-     *
-     * @return ?string
      */
     protected function getFactoryForClass(string $class): ?string
     {

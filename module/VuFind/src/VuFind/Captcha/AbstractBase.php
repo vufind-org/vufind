@@ -46,8 +46,6 @@ abstract class AbstractBase
 {
     /**
      * Get list of URLs with JS dependencies to load for the active CAPTCHA type.
-     *
-     * @return array
      */
     public function getJsIncludes(): array
     {
@@ -56,8 +54,6 @@ abstract class AbstractBase
 
     /**
      * Get ID for current CAPTCHA (to use e.g. in HTML forms).
-     *
-     * @return string
      */
     public function getId(): string
     {
@@ -67,8 +63,6 @@ abstract class AbstractBase
     /**
      * Get any error message after a failed captcha verification. The message can be
      * displayed to the user.
-     *
-     * @return string
      */
     public function getErrorMessage(): string
     {
@@ -80,8 +74,6 @@ abstract class AbstractBase
      *
      * @param array $postParams  POST params
      * @param array $queryParams Query params
-     *
-     * @return bool
      */
     abstract public function verify(array $postParams, array $queryParams): bool;
 }

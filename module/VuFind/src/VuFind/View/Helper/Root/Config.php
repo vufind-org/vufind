@@ -90,8 +90,6 @@ class Config
      * Get the specified configuration as an array.
      *
      * @param string $config Name of configuration
-     *
-     * @return array
      */
     public function getArray($config): array
     {
@@ -132,8 +130,6 @@ class Config
     /**
      * Check if index record should always be displayed (i.e. also when a
      * format-specific template is available).
-     *
-     * @return bool
      */
     public function alwaysDisplayIndexRecordInStaffView(): bool
     {
@@ -158,8 +154,6 @@ class Config
 
     /**
      * Get date display format.
-     *
-     * @return string
      */
     public function dateFormat(): string
     {
@@ -172,8 +166,6 @@ class Config
 
     /**
      * Get time display format.
-     *
-     * @return string
      */
     public function timeFormat(): string
     {
@@ -188,8 +180,6 @@ class Config
      * Get date+time display format.
      *
      * @param string $separator String between date and time
-     *
-     * @return string
      */
     public function dateTimeFormat($separator = ' '): string
     {
@@ -198,8 +188,6 @@ class Config
 
     /**
      * Check if the loan type should be displayed in holdings.
-     *
-     * @return bool
      */
     public function displayLoanType(): bool
     {
@@ -208,8 +196,6 @@ class Config
 
     /**
      * Get settings required for displaying the catalog login form.
-     *
-     * @return array
      */
     public function getILSLoginSettings(): array
     {
@@ -218,8 +204,6 @@ class Config
 
     /**
      * Return this helper instance (for method chaining).
-     *
-     * @return static
      */
     public function __invoke(): static
     {

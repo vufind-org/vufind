@@ -56,8 +56,6 @@ trait WithConsecutiveTrait
      * @param array      $expectedCalls Expected input parameters
      * @param mixed      $returnValues  Return values to mock (either an array indexed parallel to
      * $expectedCalls to return different values, or a single value to always return the same thing)
-     *
-     * @return InvocationStubber
      */
     protected function expectConsecutiveCalls(
         MockObject $mock,

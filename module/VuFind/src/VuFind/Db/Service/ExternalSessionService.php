@@ -57,8 +57,6 @@ class ExternalSessionService extends AbstractSessionRelatedDataService implement
 
     /**
      * Create a new external session entity.
-     *
-     * @return ExternalSessionEntityInterface
      */
     public function createEntity(): ExternalSessionEntityInterface
     {
@@ -70,8 +68,6 @@ class ExternalSessionService extends AbstractSessionRelatedDataService implement
      *
      * @param string $localSessionId    Local (VuFind) session id
      * @param string $externalSessionId External session id
-     *
-     * @return ExternalSessionEntityInterface
      */
     public function addSessionMapping(
         string $localSessionId,

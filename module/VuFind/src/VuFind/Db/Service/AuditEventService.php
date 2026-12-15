@@ -85,8 +85,6 @@ class AuditEventService extends AbstractDbService implements
 
     /**
      * Create an event entity object.
-     *
-     * @return AuditEventEntityInterface
      */
     public function createEntity(): AuditEventEntityInterface
     {
@@ -101,8 +99,6 @@ class AuditEventService extends AbstractDbService implements
      * @param ?UserEntityInterface     $user    User
      * @param string                   $message Status message
      * @param array                    $data    Additional data
-     *
-     * @return void
      */
     public function addEvent(
         AuditEventType|string $type,
@@ -143,8 +139,6 @@ class AuditEventService extends AbstractDbService implements
      * @param array                    $data                Additional data
      * @param int                      $intermediateMethods Number of intermediate methods between the actual method
      * adding the event and this method
-     *
-     * @return void
      */
     public function addPaymentEvent(
         PaymentEntityInterface $payment,
@@ -236,8 +230,6 @@ class AuditEventService extends AbstractDbService implements
      * @param ?array                        $sort       Sort order (null for default descending order)
      * @param ?array                        $conditions Additional conditions
      * @param ?array                        $params     Parameters for additional conditions
-     *
-     * @return Query
      */
     protected function getEventsQuery(
         ?DateTime $fromDate = null,
@@ -349,8 +341,6 @@ class AuditEventService extends AbstractDbService implements
 
     /**
      * Purge all events from the database.
-     *
-     * @return void
      */
     public function purgeEvents(): void
     {
@@ -363,8 +353,6 @@ class AuditEventService extends AbstractDbService implements
      *
      * @param int $intermediateMethods Number of intermediate methods between the actual method adding the event and the
      * parent method (used for determining the caller name)
-     *
-     * @return string
      */
     protected function getCallerOfParentMethod(int $intermediateMethods = 0): string
     {
@@ -378,8 +366,6 @@ class AuditEventService extends AbstractDbService implements
      * Remove any secrets from details to be logged.
      *
      * @param array $details Details
-     *
-     * @return array
      */
     protected function scrubSecrets(array $details): array
     {

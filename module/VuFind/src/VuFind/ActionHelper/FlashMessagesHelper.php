@@ -57,8 +57,6 @@ class FlashMessagesHelper implements HelperInterface
 
     /**
      * Get flash messenger.
-     *
-     * @return FlashMessenger
      */
     public function getFlashMessenger(): FlashMessenger
     {
@@ -69,8 +67,6 @@ class FlashMessagesHelper implements HelperInterface
      * Add a message with "error" type.
      *
      * @param string|array $message Message as a string, or a complex message as an array
-     *
-     * @return void
      */
     public function addErrorMessage(string|array $message): void
     {
@@ -81,8 +77,6 @@ class FlashMessagesHelper implements HelperInterface
      * Add a message with "info" type.
      *
      * @param string|array $message Message as a string, or a complex message as an array
-     *
-     * @return void
      */
     public function addInfoMessage(string|array $message): void
     {
@@ -93,8 +87,6 @@ class FlashMessagesHelper implements HelperInterface
      * Add a message with "success" type.
      *
      * @param string|array $message Message as a string, or a complex message as an array
-     *
-     * @return void
      */
     public function addSuccessMessage(string|array $message): void
     {
@@ -105,8 +97,6 @@ class FlashMessagesHelper implements HelperInterface
      * Add a message with "warning" type.
      *
      * @param string|array $message Message as a string, or a complex message as an array
-     *
-     * @return void
      */
     public function addWarningMessage(string|array $message): void
     {
@@ -120,8 +110,6 @@ class FlashMessagesHelper implements HelperInterface
      *
      * @param Connection $ilsConnection ILS connection
      * @param array      $patron        Patron details
-     *
-     * @return void
      */
     public function addAccountBlocks(Connection $ilsConnection, array $patron): void
     {

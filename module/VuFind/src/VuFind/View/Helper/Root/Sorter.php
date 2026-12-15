@@ -62,8 +62,6 @@ class Sorter implements \VuFind\I18n\HasSorterInterface
 
     /**
      * Get sorter.
-     *
-     * @return \VuFind\I18n\SorterInterface
      */
     public function __invoke(): \VuFind\I18n\SorterInterface
     {

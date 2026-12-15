@@ -60,8 +60,6 @@ trait LoggerAwareTrait
      * This method fulfills the contract of Psr\Log\LoggerAwareInterface.
      *
      * @param LoggerInterface $logger The logger instance, adhering to PSR-3 standard.
-     *
-     * @return void
      */
     public function setLogger(LoggerInterface $logger): void
     {
@@ -89,8 +87,6 @@ trait LoggerAwareTrait
      * @param array      $server    Optional server metadata
      * @param ?string    $level     Optional log level. Will determine from the
      * exception if not provided. (e.g., 'err', 'warn')
-     *
-     * @return void
      */
     public function logException(\Throwable $exception, array $server = [], ?string $level = null): void
     {

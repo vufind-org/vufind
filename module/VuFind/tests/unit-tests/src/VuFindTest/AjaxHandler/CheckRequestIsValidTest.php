@@ -54,8 +54,6 @@ class CheckRequestIsValidTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      * Set up a CheckRequestIsValid handler for testing.
      *
      * @param ?UserEntityInterface $user Return value for getUserObject() in auth manager
-     *
-     * @return CheckRequestIsValid
      */
     protected function getHandler(?UserEntityInterface $user = null): CheckRequestIsValid
     {
@@ -72,8 +70,6 @@ class CheckRequestIsValidTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's response when no one is logged in.
-     *
-     * @return void
      */
     public function testLoggedOutUser(): void
     {
@@ -86,8 +82,6 @@ class CheckRequestIsValidTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's response when the query is empty.
-     *
-     * @return void
      */
     public function testEmptyQuery(): void
     {
@@ -103,8 +97,6 @@ class CheckRequestIsValidTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      *
      * @param string $ilsMethod   ILS method to mock
      * @param string $requestType Request type for params helper
-     *
-     * @return array
      */
     protected function runSuccessfulTest($ilsMethod, $requestType = ''): array
     {
@@ -124,8 +116,6 @@ class CheckRequestIsValidTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test a successful hold response.
-     *
-     * @return void
      */
     public function testHoldResponse(): void
     {
@@ -137,8 +127,6 @@ class CheckRequestIsValidTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test a successful ILL response.
-     *
-     * @return void
      */
     public function testILLResponse(): void
     {
@@ -150,8 +138,6 @@ class CheckRequestIsValidTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test a successful storage retrieval response.
-     *
-     * @return void
      */
     public function testStorageResponse(): void
     {

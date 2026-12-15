@@ -57,8 +57,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -67,8 +65,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test account creation is disallowed.
-     *
-     * @return void
      */
     public function testCreateIsDisallowed(): void
     {
@@ -77,8 +73,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with empty invalid target.
-     *
-     * @return void
      */
     public function testLoginWithEmptyTarget(): void
     {
@@ -90,8 +84,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with invalid target.
-     *
-     * @return void
      */
     public function testLoginWithInvalidTarget(): void
     {
@@ -103,8 +95,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank username.
-     *
-     * @return void
      */
     public function testLoginWithBlankUsername(): void
     {
@@ -116,8 +106,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank password.
-     *
-     * @return void
      */
     public function testLoginWithBlankPassword(): void
     {
@@ -129,8 +117,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with technical error.
-     *
-     * @return void
      */
     public function testBadLoginResponse(): void
     {
@@ -148,8 +134,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful login.
-     *
-     * @return void
      */
     public function testLogin(): void
     {
@@ -172,8 +156,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test failure caused by missing cat_id.
-     *
-     * @return void
      */
     public function testLoginWithMissingCatId(): void
     {
@@ -201,8 +183,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
      * individual parameters so we can test different scenarios).
      *
      * @param array $overrides Associative array of parameters to override.
-     *
-     * @return \Laminas\Http\PhpEnvironment\Request
      */
     protected function getLoginRequest(array $overrides = []): \Laminas\Http\PhpEnvironment\Request
     {
@@ -218,8 +198,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
      * Get mock ILS authenticator.
      *
      * @param ?array $patron Logged in patron to simulate (null for none).
-     *
-     * @return MockObject&ILSAuthenticator
      */
     protected function getMockILSAuthenticator(?array $patron = null): MockObject&ILSAuthenticator
     {
@@ -236,8 +214,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
      * Get a mock MultiBackend driver to test.
      *
      * @param array $onlyMethods Existing methods to mock (in addition to supportsMethod)
-     *
-     * @return MockObject&MultiBackend
      */
     protected function getMockMultiBackend(array $onlyMethods = []): MockObject&MultiBackend
     {
@@ -264,8 +240,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock UserEntityInterface.
-     *
-     * @return MockObject&UserEntityInterface
      */
     protected function getMockUser(): MockObject&UserEntityInterface
     {
@@ -279,8 +253,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
      * @param ?array               $patron   Logged in patron for mock
      * authenticator (null for none)
      * @param ?UserEntityInterface $mockUser Mock user object (null for default)
-     *
-     * @return MultiILS
      */
     protected function getMultiILS(
         ?MultiBackend $driver = null,

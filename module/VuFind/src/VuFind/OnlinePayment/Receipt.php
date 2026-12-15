@@ -115,8 +115,6 @@ class Receipt implements TranslatorAwareInterface
      *
      * @param PaymentEntityInterface $payment       Payment
      * @param array                  $paymentConfig Payment configuration
-     *
-     * @return array
      */
     public function createReceiptPDF(PaymentEntityInterface $payment, array $paymentConfig): array
     {
@@ -196,8 +194,6 @@ class Receipt implements TranslatorAwareInterface
      * @param PaymentEntityInterface $payment       Payment
      * @param array                  $paymentConfig Payment configuration
      *
-     * @return bool
-     *
      * @todo Add attachment support to Mailer's send method
      */
     public function sendEmail(
@@ -267,8 +263,6 @@ class Receipt implements TranslatorAwareInterface
      * Get source name from payment.
      *
      * @param PaymentEntityInterface $payment Payment
-     *
-     * @return string
      */
     protected function getSourceName(PaymentEntityInterface $payment): string
     {
@@ -280,8 +274,6 @@ class Receipt implements TranslatorAwareInterface
      * Get contact information URL or such.
      *
      * @param string $source Source ID
-     *
-     * @return string
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getContactInfo(string $source): string
@@ -293,8 +285,6 @@ class Receipt implements TranslatorAwareInterface
      * Extract filename from a meta tag.
      *
      * @param string $html HTML page
-     *
-     * @return string
      */
     protected function extractFileName(string $html): string
     {

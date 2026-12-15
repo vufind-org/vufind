@@ -53,8 +53,6 @@ class TemplatePathTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Constructor.
-     *
-     * @return void
      */
     public function setUp(): void
     {

@@ -69,8 +69,6 @@ class Component
      *
      * @param string $name   Component name that matches a template
      * @param array  $params Data for the component template
-     *
-     * @return string
      */
     public function __invoke(string $name, $params = []): string
     {

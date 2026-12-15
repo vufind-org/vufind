@@ -47,8 +47,6 @@ class ServerUrlTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the helper appropriately proxies the ServerUrlHelper.
-     *
-     * @return void
      */
     public function testProxyBehavior(): void
     {

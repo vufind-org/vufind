@@ -30,6 +30,7 @@
 namespace VuFind\Db\Entity;
 
 use DateTime;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Feature\DateTimeTrait;
 
@@ -63,7 +64,7 @@ class ResourceTags implements ResourceTagsEntityInterface
     /**
      * Posted time.
      */
-    #[ORM\Column(name: 'posted', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'posted', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
     protected DateTime $posted;
 
     /**
@@ -111,8 +112,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -121,8 +120,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Get resource.
-     *
-     * @return ?ResourceEntityInterface
      */
     public function getResource(): ?ResourceEntityInterface
     {
@@ -133,8 +130,6 @@ class ResourceTags implements ResourceTagsEntityInterface
      * Set resource.
      *
      * @param ?ResourceEntityInterface $resource Resource
-     *
-     * @return static
      */
     public function setResource(?ResourceEntityInterface $resource): static
     {
@@ -144,8 +139,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Get tag.
-     *
-     * @return TagsEntityInterface
      */
     public function getTag(): TagsEntityInterface
     {
@@ -156,8 +149,6 @@ class ResourceTags implements ResourceTagsEntityInterface
      * Set tag.
      *
      * @param TagsEntityInterface $tag Tag
-     *
-     * @return static
      */
     public function setTag(TagsEntityInterface $tag): static
     {
@@ -167,8 +158,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Get user list.
-     *
-     * @return ?UserListEntityInterface
      */
     public function getUserList(): ?UserListEntityInterface
     {
@@ -179,8 +168,6 @@ class ResourceTags implements ResourceTagsEntityInterface
      * Set user list.
      *
      * @param ?UserListEntityInterface $list User list
-     *
-     * @return static
      */
     public function setUserList(?UserListEntityInterface $list): static
     {
@@ -190,8 +177,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface
     {
@@ -202,8 +187,6 @@ class ResourceTags implements ResourceTagsEntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User object
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static
     {
@@ -213,8 +196,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getPosted(): DateTime
     {
@@ -226,8 +207,6 @@ class ResourceTags implements ResourceTagsEntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setPosted(DateTime $dateTime): static
     {

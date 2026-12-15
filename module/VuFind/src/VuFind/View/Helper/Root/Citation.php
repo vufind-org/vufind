@@ -118,8 +118,6 @@ class Citation implements TranslatorAwareInterface
      * template can be rendered.
      *
      * @param ?\VuFind\RecordDriver\AbstractBase $driver Record driver object.
-     *
-     * @return static
      */
     public function __invoke(?\VuFind\RecordDriver\AbstractBase $driver = null): static
     {
@@ -267,8 +265,6 @@ class Citation implements TranslatorAwareInterface
      * Get the caption for a given format.
      *
      * @param string $format Citation format
-     *
-     * @return string
      */
     public function getCaption(string $format): string
     {

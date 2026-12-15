@@ -55,8 +55,6 @@ class AdvancedSearchTest extends \VuFindTest\Integration\MinkTestCase
      * Go to the advanced search page.
      *
      * @param Session $session Mink session
-     *
-     * @return Element
      */
     protected function goToAdvancedSearch(Session $session): Element
     {
@@ -69,8 +67,6 @@ class AdvancedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test persistent.
-     *
-     * @return void
      */
     public function testPersistent(): void
     {
@@ -302,8 +298,6 @@ class AdvancedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test default limit sorting.
-     *
-     * @return void
      */
     public function testDefaultLimitSorting(): void
     {
@@ -327,8 +321,6 @@ class AdvancedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test limit sorting with order override.
-     *
-     * @return void
      */
     public function testLimitSortingWithOrderOverride(): void
     {
@@ -363,8 +355,6 @@ class AdvancedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testHierarchicalFacetsFilters.
-     *
-     * @return \Iterator
      */
     public static function hierarchicalFacetFiltersProvider(): \Iterator
     {
@@ -416,8 +406,6 @@ class AdvancedSearchTest extends \VuFindTest\Integration\MinkTestCase
      * @param ?string $sort         Sort option
      * @param ?string $defaultSort  Default sort option
      * @param string  $expectedSort Expected sort order of options
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('hierarchicalFacetFiltersProvider')]
     public function testHierarchicalFacetsFilters(?string $sort, ?string $defaultSort, string $expectedSort): void
@@ -473,8 +461,6 @@ class AdvancedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that checkbox facets work on the advanced search screen.
-     *
-     * @return void
      */
     public function testAdvancedCheckboxes(): void
     {

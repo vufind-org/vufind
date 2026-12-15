@@ -30,7 +30,9 @@
 namespace VuFindTest\Search\Solr;
 
 use Laminas\EventManager\Event;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Search\Solr\InjectHighlightingListener;
+use VuFindSearch\Backend\Solr\Backend;
 use VuFindSearch\Backend\Solr\QueryBuilder;
 use VuFindSearch\ParamBag;
 use VuFindSearch\Service;
@@ -51,26 +53,20 @@ class InjectHighlightingListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Backend.
-     *
-     * @var BackendInterface
      */
-    protected $backend;
+    protected MockObject&Backend $backend;
 
     /**
      * Prepare listener.
-     *
-     * @var MultiIndexListener
      */
-    protected $listener;
+    protected InjectHighlightingListener $listener;
 
     /**
      * Setup.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
-        $this->backend = $this->createMock(\VuFindSearch\Backend\Solr\Backend::class);
+        $this->backend = $this->createMock(Backend::class);
         $this->backend->method('getIdentifier')->willReturn('foo');
         $this->listener = new InjectHighlightingListener($this->backend, 'bar,baz', ['xyzzy' => 'true']);
     }

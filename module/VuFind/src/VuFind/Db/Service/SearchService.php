@@ -66,8 +66,6 @@ class SearchService extends AbstractSessionRelatedDataService implements
 
     /**
      * Create a search entity.
-     *
-     * @return SearchEntityInterface
      */
     public function createEntity(): SearchEntityInterface
     {
@@ -81,7 +79,6 @@ class SearchService extends AbstractSessionRelatedDataService implements
      *
      * @param int $checksum Checksum
      *
-     * @return SearchEntityInterface
      * @throws Exception
      */
     public function createAndPersistEntityWithChecksum(int $checksum): SearchEntityInterface
@@ -108,8 +105,6 @@ class SearchService extends AbstractSessionRelatedDataService implements
      *
      * @param string                       $sessionId Session ID of current user.
      * @param UserEntityInterface|int|null $userOrId  User entity or ID of current user (optional).
-     *
-     * @return void
      */
     public function deleteUnsaved(string $sessionId, UserEntityInterface|int|null $userOrId = null): void
     {
@@ -131,8 +126,6 @@ class SearchService extends AbstractSessionRelatedDataService implements
      * Get a SearchEntityInterface object by ID.
      *
      * @param int $id Search identifier
-     *
-     * @return ?SearchEntityInterface
      */
     public function getSearchById(int $id): ?SearchEntityInterface
     {
@@ -145,8 +138,6 @@ class SearchService extends AbstractSessionRelatedDataService implements
      * @param int                          $id        Search identifier
      * @param string                       $sessionId Session ID of current user.
      * @param UserEntityInterface|int|null $userOrId  User entity or ID of current user (optional).
-     *
-     * @return ?SearchEntityInterface
      */
     public function getSearchByIdAndOwner(
         int $id,
@@ -288,8 +279,6 @@ class SearchService extends AbstractSessionRelatedDataService implements
      * Delete a search entity.
      *
      * @param SearchEntityInterface|int $searchOrId Search entity object or ID to delete
-     *
-     * @return void
      */
     public function deleteSearch(SearchEntityInterface|int $searchOrId): void
     {

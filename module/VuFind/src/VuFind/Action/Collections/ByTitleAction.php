@@ -56,8 +56,6 @@ class ByTitleAction extends AbstractCollectionsAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -75,8 +73,6 @@ class ByTitleAction extends AbstractCollectionsAction
      * Get collection information matching a given title:
      *
      * @param string $title Title to search for
-     *
-     * @return array
      */
     protected function getCollectionsFromTitle(string $title): array
     {

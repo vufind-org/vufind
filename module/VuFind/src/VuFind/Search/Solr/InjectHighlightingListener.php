@@ -70,8 +70,6 @@ class InjectHighlightingListener
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
     public function attach(SharedEventManagerInterface $manager): void
     {
@@ -86,8 +84,6 @@ class InjectHighlightingListener
      * Set up highlighting parameters.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPre(EventInterface $event): EventInterface
     {

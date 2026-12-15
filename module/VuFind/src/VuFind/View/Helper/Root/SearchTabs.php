@@ -87,8 +87,6 @@ class SearchTabs implements LoggerAwareInterface
 
     /**
      * Invoke the helper.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -367,8 +365,6 @@ class SearchTabs implements LoggerAwareInterface
     /**
      * Force getCurrentHiddenFilterParams() to return an empty string (used in contexts like
      * New Items where we don't want to persist hidden filters through links).
-     *
-     * @return void
      */
     public function disableCurrentHiddenFilterParams(): void
     {

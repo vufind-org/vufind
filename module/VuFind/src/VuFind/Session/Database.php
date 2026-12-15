@@ -48,8 +48,6 @@ class Database extends AbstractBase
      * expected. Return empty string if there is no data to read.
      *
      * @param string $sessId The session ID to read
-     *
-     * @return string
      */
     public function read($sessId): string
     {
@@ -67,8 +65,6 @@ class Database extends AbstractBase
      * session_destroy() and takes the session id as its only parameter.
      *
      * @param string $sessId The session ID to destroy
-     *
-     * @return bool
      */
     public function destroy($sessId): bool
     {
@@ -86,8 +82,6 @@ class Database extends AbstractBase
      * is executed and takes the max session lifetime as its only parameter.
      *
      * @param int $sessMaxLifetime Maximum session lifetime.
-     *
-     * @return int|false
      */
     public function gc($sessMaxLifetime): int|false
     {
@@ -99,8 +93,6 @@ class Database extends AbstractBase
      *
      * @param string $sessId The current session ID
      * @param string $data   The session data to write
-     *
-     * @return bool
      */
     protected function saveSession($sessId, $data): bool
     {
@@ -109,8 +101,6 @@ class Database extends AbstractBase
 
     /**
      * Get a session service object.
-     *
-     * @return SessionServiceInterface
      */
     protected function getSessionService(): SessionServiceInterface
     {

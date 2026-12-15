@@ -218,8 +218,6 @@ abstract class AbstractExpireCommandTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param DeleteExpiredInterface $service Table to process
      * @param ?DateTime              $date    Expiration date threshold (optional)
-     *
-     * @return MockObject&AbstractExpireCommand
      */
     protected function getCommand(
         DeleteExpiredInterface $service,

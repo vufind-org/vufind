@@ -51,8 +51,6 @@ class WriterTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test commit.
-     *
-     * @return void
      */
     public function testCommit(): void
     {
@@ -62,8 +60,6 @@ class WriterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test save.
-     *
-     * @return void
      */
     public function testSave(): void
     {
@@ -74,8 +70,6 @@ class WriterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test save with non-default parameters.
-     *
-     * @return void
      */
     public function testSaveWithNonDefaults(): void
     {
@@ -93,8 +87,6 @@ class WriterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test optimize.
-     *
-     * @return void
      */
     public function testOptimize(): void
     {
@@ -104,8 +96,6 @@ class WriterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test delete all.
-     *
-     * @return void
      */
     public function testDeleteAll(): void
     {
@@ -117,8 +107,6 @@ class WriterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test delete records.
-     *
-     * @return void
      */
     public function testDeleteRecords(): void
     {
@@ -130,8 +118,6 @@ class WriterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock change tracker service.
-     *
-     * @return MockObject&ChangeTrackerServiceInterface
      */
     protected function getMockChangeTracker(): MockObject&ChangeTrackerServiceInterface
     {
@@ -143,8 +129,6 @@ class WriterTest extends \PHPUnit\Framework\TestCase
      *
      * @param object $expectedCommand Expected command class
      * @param mixed  $result          Result to return for the invoked command
-     *
-     * @return MockObject&SearchService
      */
     protected function getMockSearchService($expectedCommand, $result): MockObject&SearchService
     {
@@ -164,8 +148,6 @@ class WriterTest extends \PHPUnit\Framework\TestCase
      *
      * @param object $expectedCommand Expected command class
      * @param mixed  $result          Result to return for the invoked command
-     *
-     * @return Writer
      */
     protected function getWriter($expectedCommand, $result = 'TEST'): Writer
     {

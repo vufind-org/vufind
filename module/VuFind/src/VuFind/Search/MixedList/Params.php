@@ -52,8 +52,6 @@ class Params extends \VuFind\Search\Base\Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initSearch(array $request): void
     {
@@ -68,8 +66,6 @@ class Params extends \VuFind\Search\Base\Params
      * Parse record ids from a filter value and set as the ID list.
      *
      * @param string $filterValue Filter value
-     *
-     * @return void
      */
     protected function setRecordIdsFromFilter(string $filterValue): void
     {
@@ -84,8 +80,6 @@ class Params extends \VuFind\Search\Base\Params
      * Special case for 'ids': populate the ID list and remove from hidden filters.
      *
      * @param string $newFilter A filter string from url : "field:value"
-     *
-     * @return void
      */
     public function addHiddenFilter(string $newFilter): void
     {
@@ -101,8 +95,6 @@ class Params extends \VuFind\Search\Base\Params
      * Restore settings from a minified object found in the database.
      *
      * @param \VuFind\Search\Minified $minified Minified Search Object
-     *
-     * @return void
      */
     public function deminify(\VuFind\Search\Minified $minified): void
     {
@@ -115,8 +107,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Build a string for onscreen display.
-     *
-     * @return string
      */
     public function getDisplayQuery(): string
     {
@@ -129,8 +119,6 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Return record ids as a hidden filter list so that it is properly stored when
      * the search is represented as an URL or stored in the database.
-     *
-     * @return array
      */
     public function getHiddenFilters(): array
     {
@@ -141,8 +129,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Get list of records to display.
-     *
-     * @return array
      */
     public function getRecordsToRequest(): array
     {

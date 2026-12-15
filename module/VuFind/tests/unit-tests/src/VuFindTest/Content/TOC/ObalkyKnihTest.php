@@ -44,8 +44,6 @@ class ObalkyKnihTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test normal operation.
-     *
-     * @return void
      */
     public function testLoadByIsbn(): void
     {

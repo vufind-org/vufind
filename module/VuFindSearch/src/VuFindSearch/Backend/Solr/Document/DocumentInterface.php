@@ -42,15 +42,11 @@ interface DocumentInterface
 {
     /**
      * Return content MIME type.
-     *
-     * @return string
      */
     public function getContentType(): string;
 
     /**
      * Return serialized representation.
-     *
-     * @return string
      */
     public function getContent(): string;
 }

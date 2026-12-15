@@ -30,6 +30,7 @@
 namespace VuFind\Db\Entity;
 
 use DateTime;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Feature\DateTimeTrait;
 
@@ -68,13 +69,13 @@ class ApiKey implements ApiKeyEntityInterface
     /**
      * Creation date.
      */
-    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
     protected DateTime $created;
 
     /**
      * Last used date.
      */
-    #[ORM\Column(name: 'last_used', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'last_used', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
     protected DateTime $lastUsed;
 
     /**
@@ -108,8 +109,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set API key identifier.
      *
      * @param string $id API Key Identifier
-     *
-     * @return static
      */
     public function setId(string $id): static
     {
@@ -119,8 +118,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?string
      */
     public function getId(): ?string
     {
@@ -129,8 +126,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Get title.
-     *
-     * @return string
      */
     public function getTitle(): string
     {
@@ -141,8 +136,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set title.
      *
      * @param string $title Title
-     *
-     * @return static
      */
     public function setTitle(string $title): static
     {
@@ -154,8 +147,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set user.
      *
      * @param UserEntityInterface $user User owning token
-     *
-     * @return static
      */
     public function setUser(UserEntityInterface $user): static
     {
@@ -165,8 +156,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Get user.
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface
     {
@@ -175,8 +164,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -188,8 +175,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {
@@ -199,8 +184,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Get last used date.
-     *
-     * @return DateTime
      */
     public function getLastUsed(): DateTime
     {
@@ -212,8 +195,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set last used date.
      *
      * @param DateTime $dateTime Last used date
-     *
-     * @return static
      */
     public function setLastUsed(DateTime $dateTime): static
     {
@@ -223,8 +204,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Get token.
-     *
-     * @return string
      */
     public function getToken(): string
     {
@@ -235,8 +214,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set token.
      *
      * @param string $token Token
-     *
-     * @return static
      */
     public function setToken(string $token): static
     {
@@ -246,8 +223,6 @@ class ApiKey implements ApiKeyEntityInterface
 
     /**
      * Is the API key revoked?
-     *
-     * @return bool
      */
     public function isRevoked(): bool
     {
@@ -258,8 +233,6 @@ class ApiKey implements ApiKeyEntityInterface
      * Set revoked status.
      *
      * @param bool $revoked Revoked
-     *
-     * @return static
      */
     public function setRevoked(bool $revoked): static
     {

@@ -46,8 +46,6 @@ class GlobalsHelperTest extends TestCase
 {
     /**
      * Test that getContainer() returns the injected globals container.
-     *
-     * @return void
      */
     public function testGetContainer(): void
     {

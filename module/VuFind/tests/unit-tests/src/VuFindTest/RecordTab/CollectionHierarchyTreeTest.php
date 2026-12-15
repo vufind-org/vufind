@@ -44,8 +44,6 @@ class CollectionHierarchyTreeTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test that getActiveRecord loads the correct record ID.
-     *
-     * @return void
      */
     public function testGetActiveRecord(): void
     {
@@ -66,8 +64,6 @@ class CollectionHierarchyTreeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that getActiveRecord returns the main record when no ID parameter is provided.
-     *
-     * @return void
      */
     public function testGetActiveRecordWithEmptyId(): void
     {

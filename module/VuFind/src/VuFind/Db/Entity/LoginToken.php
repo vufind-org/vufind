@@ -118,8 +118,6 @@ class LoginToken implements LoginTokenEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -130,8 +128,6 @@ class LoginToken implements LoginTokenEntityInterface
      * Setter for User.
      *
      * @param UserEntityInterface $user User to set
-     *
-     * @return static
      */
     public function setUser(UserEntityInterface $user): static
     {
@@ -141,8 +137,6 @@ class LoginToken implements LoginTokenEntityInterface
 
     /**
      * User getter (only null if entity has not been populated yet).
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface
     {
@@ -153,8 +147,6 @@ class LoginToken implements LoginTokenEntityInterface
      * Set token string.
      *
      * @param string $token Token
-     *
-     * @return static
      */
     public function setToken(string $token): static
     {
@@ -164,8 +156,6 @@ class LoginToken implements LoginTokenEntityInterface
 
     /**
      * Get token string.
-     *
-     * @return string
      */
     public function getToken(): string
     {
@@ -176,8 +166,6 @@ class LoginToken implements LoginTokenEntityInterface
      * Set series string.
      *
      * @param string $series Series
-     *
-     * @return static
      */
     public function setSeries(string $series): static
     {
@@ -187,8 +175,6 @@ class LoginToken implements LoginTokenEntityInterface
 
     /**
      * Get series string.
-     *
-     * @return string
      */
     public function getSeries(): string
     {
@@ -199,8 +185,6 @@ class LoginToken implements LoginTokenEntityInterface
      * Set last login date/time.
      *
      * @param DateTime $dateTime Last login date/time
-     *
-     * @return static
      */
     public function setLastLogin(DateTime $dateTime): static
     {
@@ -210,8 +194,6 @@ class LoginToken implements LoginTokenEntityInterface
 
     /**
      * Get last login date/time.
-     *
-     * @return DateTime
      */
     public function getLastLogin(): DateTime
     {
@@ -223,8 +205,6 @@ class LoginToken implements LoginTokenEntityInterface
      * Set browser details (or null for none).
      *
      * @param ?string $browser Browser details (or null for none)
-     *
-     * @return static
      */
     public function setBrowser(?string $browser): static
     {
@@ -234,8 +214,6 @@ class LoginToken implements LoginTokenEntityInterface
 
     /**
      * Get browser details (or null for none).
-     *
-     * @return ?string
      */
     public function getBrowser(): ?string
     {
@@ -246,8 +224,6 @@ class LoginToken implements LoginTokenEntityInterface
      * Set platform details (or null for none).
      *
      * @param ?string $platform Platform details (or null for none)
-     *
-     * @return static
      */
     public function setPlatform(?string $platform): static
     {
@@ -257,8 +233,6 @@ class LoginToken implements LoginTokenEntityInterface
 
     /**
      * Get platform details (or null for none).
-     *
-     * @return ?string
      */
     public function getPlatform(): ?string
     {
@@ -269,8 +243,6 @@ class LoginToken implements LoginTokenEntityInterface
      * Set expiration timestamp.
      *
      * @param int $expires Expiration timestamp
-     *
-     * @return static
      */
     public function setExpires(int $expires): static
     {
@@ -280,8 +252,6 @@ class LoginToken implements LoginTokenEntityInterface
 
     /**
      * Get expiration timestamp.
-     *
-     * @return int
      */
     public function getExpires(): int
     {
@@ -292,8 +262,6 @@ class LoginToken implements LoginTokenEntityInterface
      * Set last session ID (or null for none).
      *
      * @param ?string $sid Last session ID (or null for none)
-     *
-     * @return static
      */
     public function setLastSessionId(?string $sid): static
     {
@@ -303,8 +271,6 @@ class LoginToken implements LoginTokenEntityInterface
 
     /**
      * Get last session ID (or null for none).
-     *
-     * @return ?string
      */
     public function getLastSessionId(): ?string
     {

@@ -72,8 +72,6 @@ class RecordIdUpdater
      * @param string $oldId  Original record ID
      * @param string $newId  Revised record ID
      * @param string $source Record source
-     *
-     * @return void
      */
     public function updateRecordId(string $oldId, string $newId, string $source = DEFAULT_SEARCH_BACKEND): void
     {

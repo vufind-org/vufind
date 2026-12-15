@@ -111,8 +111,6 @@ class UserResourceService extends AbstractDbService implements
 
     /**
      * Get statistics on use of UserResource.
-     *
-     * @return array
      */
     public function getStatistics(): array
     {
@@ -132,8 +130,6 @@ class UserResourceService extends AbstractDbService implements
      * @param UserEntityInterface|int     $userOrId     Entity or ID of user creating link
      * @param UserListEntityInterface|int $listOrId     Entity or ID of list to link up
      * @param string                      $notes        Notes to associate with link
-     *
-     * @return UserResourceEntityInterface
      */
     public function createOrUpdateLink(
         ResourceEntityInterface|int $resourceOrId,
@@ -168,8 +164,6 @@ class UserResourceService extends AbstractDbService implements
      * @param UserEntityInterface|int     $userOrId   ID or entity representing user removing links
      * @param UserListEntityInterface|int $listOrId   ID or entity representing list to unlink (null for ALL
      * matching lists)
-     *
-     * @return void
      */
     public function unlinkFavorites(
         int|array|null $resourceId,
@@ -196,8 +190,6 @@ class UserResourceService extends AbstractDbService implements
 
     /**
      * Create a UserResource entity object.
-     *
-     * @return UserResourceEntityInterface
      */
     public function createEntity(): UserResourceEntityInterface
     {
@@ -209,8 +201,6 @@ class UserResourceService extends AbstractDbService implements
      *
      * @param int $old Original resource ID
      * @param int $new New resource ID
-     *
-     * @return void
      */
     public function changeResourceId(int $old, int $new): void
     {
@@ -224,8 +214,6 @@ class UserResourceService extends AbstractDbService implements
 
     /**
      * Deduplicate rows (sometimes necessary after merging foreign key IDs).
-     *
-     * @return void
      */
     public function deduplicate(): void
     {

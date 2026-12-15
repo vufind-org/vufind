@@ -52,8 +52,6 @@ class SessionContainerRegistryTest extends \PHPUnit\Framework\TestCase
      * Get a registry object.
      *
      * @param ?ManagerInterface $sessionManager Session manager (or null to create default stub)
-     *
-     * @return SessionContainerRegistry
      */
     protected function getRegistry(?ManagerInterface $sessionManager = null): SessionContainerRegistry
     {
@@ -76,8 +74,6 @@ class SessionContainerRegistryTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $id             Container ID to request
      * @param bool   $expectedResult Expected result
-     *
-     * @return void
      */
     #[DataProvider('hasProvider')]
     public function testHas(string $id, bool $expectedResult): void
@@ -87,8 +83,6 @@ class SessionContainerRegistryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the get method.
-     *
-     * @return void
      */
     public function testGet(): void
     {
