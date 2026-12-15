@@ -174,8 +174,6 @@ class Section
      * Replace routes with corresponding urls in items of a given context.
      *
      * @param array $context Context
-     *
-     * @return array
      */
     protected function replaceRoutesWithUrls(array $context): array
     {
