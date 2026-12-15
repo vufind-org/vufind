@@ -68,8 +68,6 @@ class CustomLinks implements TranslatorAwareInterface
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -80,8 +78,6 @@ class CustomLinks implements TranslatorAwareInterface
      * Render custom link preview.
      *
      * @param array $customLink Custom Link
-     *
-     * @return string
      */
     public function renderCustomLinkPreview(array $customLink): string
     {

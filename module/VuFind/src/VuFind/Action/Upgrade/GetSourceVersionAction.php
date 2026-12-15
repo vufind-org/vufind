@@ -106,8 +106,6 @@ class GetSourceVersionAction extends AbstractUpgradeAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -139,8 +137,6 @@ class GetSourceVersionAction extends AbstractUpgradeAction
 
     /**
      * Make sure we only skip the actions the user wants us to.
-     *
-     * @return void
      */
     protected function processSkipParam(): void
     {

@@ -50,8 +50,6 @@ trait MockSearchCommandTrait
      * @param mixed     $context   Context for command to return
      * @param string    $backendId Backend ID for command
      * @param mixed     $result    Result to return
-     *
-     * @return Command
      */
     protected function getMockSearchCommand(
         ?ParamBag $params = null,

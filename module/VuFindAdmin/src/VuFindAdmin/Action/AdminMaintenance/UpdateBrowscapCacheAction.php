@@ -65,8 +65,6 @@ class UpdateBrowscapCacheAction extends AbstractMaintenanceAction implements
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -83,8 +81,6 @@ class UpdateBrowscapCacheAction extends AbstractMaintenanceAction implements
      * Update browscap cache.
      *
      * Note that there's also similar functionality in BrowscapCommand CLI utility.
-     *
-     * @return void
      */
     protected function updateBrowscapCache(): void
     {

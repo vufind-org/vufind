@@ -79,8 +79,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
 
     /**
      * Redirect to notices admin overview.
-     *
-     * @return ResponseInterface
      */
     protected function returnToNoticesAdminHome(): ResponseInterface
     {
@@ -89,8 +87,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
 
     /**
      * Get notice by the query parameter "notice_id".
-     *
-     * @return array
      */
     protected function getNoticeByQueryParam(): array
     {
@@ -110,8 +106,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
      * Get form data optionally based on existing notice.
      *
      * @param ?array $notice Notice data (optional)
-     *
-     * @return array
      */
     protected function getFormData(?array $notice = null): array
     {
@@ -171,8 +165,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
 
     /**
      * Get contexts with date or time related conditions.
-     *
-     * @return array
      */
     protected function getDateTimeContexts(): array
     {
@@ -192,8 +184,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
      * Get date and time related restrictions.
      *
      * @param array $notice Notice data
-     *
-     * @return array
      */
     protected function getDateTimeRestrictions(array $notice): array
     {
@@ -218,8 +208,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
 
     /**
      * Map form data to notice array format.
-     *
-     * @return array
      */
     protected function formDataToNotice(): array
     {
@@ -286,8 +274,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
      *
      * @param ?string $input        Input
      * @param string  $dateTimeType Date and time type
-     *
-     * @return ?string
      */
     protected function inputToDateTime(?string $input, string $dateTimeType): ?string
     {
@@ -312,8 +298,6 @@ abstract class AbstractNoticeAction extends AbstractAdminAction implements Local
      *
      * @param ?string $value        Value
      * @param string  $dateTimeType Date and time type
-     *
-     * @return ?string
      */
     protected function dateTimeToInput(?string $value, string $dateTimeType): ?string
     {

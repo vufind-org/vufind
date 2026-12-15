@@ -48,15 +48,11 @@ class ZoteroTokenCredentials extends TokenCredentials
 {
     /**
      * User ID.
-     *
-     * @var ?string
      */
     protected ?string $userId = null;
 
     /**
      * Get user ID.
-     *
-     * @return ?string
      */
     public function getUserId(): ?string
     {
@@ -67,8 +63,6 @@ class ZoteroTokenCredentials extends TokenCredentials
      * Set user ID.
      *
      * @param ?string $id User ID
-     *
-     * @return void
      */
     public function setUserId(?string $id): void
     {

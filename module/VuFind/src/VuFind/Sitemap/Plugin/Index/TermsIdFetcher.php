@@ -47,8 +47,6 @@ class TermsIdFetcher extends AbstractIdFetcher
 {
     /**
      * Get the initial offset to seed the search process.
-     *
-     * @return string
      */
     public function getInitialOffset(): string
     {
@@ -59,8 +57,6 @@ class TermsIdFetcher extends AbstractIdFetcher
      * Set up the backend.
      *
      * @param string $backend Search backend ID
-     *
-     * @return void
      */
     public function setupBackend(string $backend): void
     {
@@ -78,8 +74,6 @@ class TermsIdFetcher extends AbstractIdFetcher
      * @param string $lastTerm     String representing progress through set
      * @param int    $countPerPage Page size
      * @param array  $filters      Filters to apply to the search
-     *
-     * @return array
      */
     public function getIdsFromBackend(
         string $backend,

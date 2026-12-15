@@ -71,8 +71,6 @@ class ContentAction extends AbstractTemplateRenderingAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -111,8 +109,6 @@ class ContentAction extends AbstractTemplateRenderingAction
      * @param ?string $page    Page name/route (if applicable)
      * @param ?string $relPath Relative path to file with content (if applicable)
      * @param ?string $path    Full path to file with content (if applicable)
-     *
-     * @return ResponseInterface
      */
     #[SuppressWarnings(UnusedFormalParameter::class)]
     protected function getViewForMd(?string $page, ?string $relPath, ?string $path): ResponseInterface
@@ -131,8 +127,6 @@ class ContentAction extends AbstractTemplateRenderingAction
      * @param ?string $page    Page name/route (if applicable)
      * @param ?string $relPath Relative path to file with content (if applicable)
      * @param ?string $path    Full path to file with content (if applicable)
-     *
-     * @return ResponseInterface
      */
     #[SuppressWarnings(UnusedFormalParameter::class)]
     protected function getViewForPhtml(?string $page, ?string $relPath, ?string $path): ResponseInterface
@@ -162,8 +156,6 @@ class ContentAction extends AbstractTemplateRenderingAction
      * @param ?string $page    Page name/route (if applicable)
      * @param ?string $relPath Relative path to file with content (if applicable)
      * @param ?string $path    Full path to file with content (if applicable)
-     *
-     * @return ResponseInterface
      */
     #[SuppressWarnings(UnusedFormalParameter::class)]
     protected function getViewForDatabase(?string $page, ?string $relPath, ?string $path): ResponseInterface

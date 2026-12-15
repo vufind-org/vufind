@@ -45,15 +45,11 @@ interface CustomLinkEntityInterface extends EntityInterface
 {
     /**
      * Get id.
-     *
-     * @return int
      */
     public function getId(): int;
 
     /**
      * Is custom link enabled?
-     *
-     * @return bool
      */
     public function isEnabled(): bool;
 
@@ -61,15 +57,11 @@ interface CustomLinkEntityInterface extends EntityInterface
      * Set if enabled.
      *
      * @param bool $enabled If enabled
-     *
-     * @return static
      */
     public function setEnabled(bool $enabled): static;
 
     /**
      * Get display order.
-     *
-     * @return int
      */
     public function getDisplayOrder(): int;
 
@@ -77,15 +69,11 @@ interface CustomLinkEntityInterface extends EntityInterface
      * Set display order.
      *
      * @param int $displayOrder Display order
-     *
-     * @return static
      */
     public function setDisplayOrder(int $displayOrder): static;
 
     /**
      * Get position.
-     *
-     * @return ?string
      */
     public function getPosition(): ?string;
 
@@ -93,15 +81,11 @@ interface CustomLinkEntityInterface extends EntityInterface
      * Set position.
      *
      * @param ?string $position Position
-     *
-     * @return static
      */
     public function setPosition(?string $position): static;
 
     /**
      * Get icon.
-     *
-     * @return ?string
      */
     public function getIcon(): ?string;
 
@@ -109,15 +93,11 @@ interface CustomLinkEntityInterface extends EntityInterface
      * Set icon.
      *
      * @param ?string $icon Icon
-     *
-     * @return static
      */
     public function setIcon(?string $icon): static;
 
     /**
      * Get type.
-     *
-     * @return string
      */
     public function getType(): string;
 
@@ -125,15 +105,11 @@ interface CustomLinkEntityInterface extends EntityInterface
      * Set type.
      *
      * @param string $type Type
-     *
-     * @return static
      */
     public function setType(string $type): static;
 
     /**
      * Get page.
-     *
-     * @return ?string
      */
     public function getPage(): ?string;
 
@@ -141,15 +117,11 @@ interface CustomLinkEntityInterface extends EntityInterface
      * Set page.
      *
      * @param ?string $page Page
-     *
-     * @return static
      */
     public function setPage(?string $page): static;
 
     /**
      * Get conditions.
-     *
-     * @return ?array
      */
     public function getConditions(): ?array;
 
@@ -157,15 +129,11 @@ interface CustomLinkEntityInterface extends EntityInterface
      * Set conditions.
      *
      * @param ?array $conditions Conditions
-     *
-     * @return static
      */
     public function setConditions(?array $conditions): static;
 
     /**
      * Get created.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime;
 
@@ -173,8 +141,6 @@ interface CustomLinkEntityInterface extends EntityInterface
      * Set created.
      *
      * @param DateTime $created Create date
-     *
-     * @return static
      */
     public function setCreated(DateTime $created): static;
 
@@ -182,8 +148,6 @@ interface CustomLinkEntityInterface extends EntityInterface
      * Add translations.
      *
      * @param Collection<int, CustomLinkTranslationEntityInterface> $translations Translations
-     *
-     * @return void
      */
     public function addTranslations(Collection $translations): void;
 
@@ -191,8 +155,6 @@ interface CustomLinkEntityInterface extends EntityInterface
      * Remove translations.
      *
      * @param Collection<int, CustomLinkTranslationEntityInterface> $translations Translations
-     *
-     * @return void
      */
     public function removeTranslations(Collection $translations): void;
 

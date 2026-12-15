@@ -52,8 +52,6 @@ abstract class AbstractDbService implements DbServiceInterface
     /**
      * Variable to allow multiple functions to use the same retry count if necessary.
      * How many times can a function try, before continuing?
-     *
-     * @var int
      */
     protected int $retryCount = 5;
 
@@ -75,8 +73,6 @@ abstract class AbstractDbService implements DbServiceInterface
      * Persist an entity.
      *
      * @param EntityInterface $entity Entity to persist.
-     *
-     * @return void
      */
     public function persistEntity(EntityInterface $entity): void
     {
@@ -90,8 +86,6 @@ abstract class AbstractDbService implements DbServiceInterface
      * entity of this entity with "ON DELETE SET NULL" is going to be deleted.
      *
      * @param EntityInterface $entity Entity to detach.
-     *
-     * @return void
      */
     public function detachEntity(EntityInterface $entity): void
     {
@@ -102,8 +96,6 @@ abstract class AbstractDbService implements DbServiceInterface
      * Delete an entity.
      *
      * @param EntityInterface $entity Entity to persist.
-     *
-     * @return void
      */
     public function deleteEntity(EntityInterface $entity): void
     {
@@ -167,7 +159,6 @@ abstract class AbstractDbService implements DbServiceInterface
     /**
      * Begin a database transaction.
      *
-     * @return void
      * @throws Exception
      */
     public function beginTransaction(): void
@@ -178,7 +169,6 @@ abstract class AbstractDbService implements DbServiceInterface
     /**
      * Commit a database transaction.
      *
-     * @return void
      * @throws Exception
      */
     public function commitTransaction(): void
@@ -189,7 +179,6 @@ abstract class AbstractDbService implements DbServiceInterface
     /**
      * Roll back a database transaction.
      *
-     * @return void
      * @throws Exception
      */
     public function rollBackTransaction(): void

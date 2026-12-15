@@ -51,8 +51,6 @@ class FooterMenuTest extends AbstractSectionTestCase
     /**
      * Test that the default configuration file matches the default
      * configuration returned by the section class.
-     *
-     * @return void
      */
     public function testDefaultConfiguration(): void
     {
@@ -65,8 +63,6 @@ class FooterMenuTest extends AbstractSectionTestCase
 
     /**
      * Test that the menu is the default menu if configuration is missing.
-     *
-     * @return void
      */
     public function testMissingConfiguration(): void
     {
@@ -79,8 +75,6 @@ class FooterMenuTest extends AbstractSectionTestCase
 
     /**
      * Test the default menu when all check methods return false.
-     *
-     * @return void
      */
     public function testDefaultMenuAllCheckMethodsReturnFalse(): void
     {
@@ -131,8 +125,6 @@ class FooterMenuTest extends AbstractSectionTestCase
      * @param array   $config                 Account menu configuration
      * @param string  $expectedExceptionClass Expected exception class
      * @param ?string $expectedExceptionMsg   Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('requiredConfigurationProvider')]
     public function testRequiredConfiguration(
@@ -165,8 +157,6 @@ class FooterMenuTest extends AbstractSectionTestCase
      *
      * @param array $searchConfig Search configuration
      * @param bool  $expected     Expected result
-     *
-     * @return void
      */
     #[DataProvider('checkNewItemsSettingsProvider')]
     public function testCheckNewItemsSettings(array $searchConfig, bool $expected): void

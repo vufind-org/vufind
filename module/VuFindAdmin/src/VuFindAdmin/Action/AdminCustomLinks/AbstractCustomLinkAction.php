@@ -80,8 +80,6 @@ abstract class AbstractCustomLinkAction extends AbstractAdminAction implements L
 
     /**
      * Redirect to custom links admin overview.
-     *
-     * @return ResponseInterface
      */
     protected function returnToCustomLinksAdminHome(): ResponseInterface
     {
@@ -90,8 +88,6 @@ abstract class AbstractCustomLinkAction extends AbstractAdminAction implements L
 
     /**
      * Get custom link by the query parameter "custom_link_id".
-     *
-     * @return array
      */
     protected function getCustomLinkByQueryParam(): array
     {
@@ -111,8 +107,6 @@ abstract class AbstractCustomLinkAction extends AbstractAdminAction implements L
      * Get form data optionally based on existing custom link.
      *
      * @param ?array $customLink Custom link data (optional)
-     *
-     * @return array
      */
     protected function getFormData(?array $customLink = null): array
     {
@@ -151,8 +145,6 @@ abstract class AbstractCustomLinkAction extends AbstractAdminAction implements L
      * Map form data to custom link array format.
      *
      * @param ?string $pageHrid Optional page HRID
-     *
-     * @return array
      */
     protected function formDataToCustomLink(?string $pageHrid): array
     {
@@ -190,8 +182,6 @@ abstract class AbstractCustomLinkAction extends AbstractAdminAction implements L
 
     /**
      * Map form data to content page array format.
-     *
-     * @return array
      */
     protected function formDataToContentPage(): array
     {

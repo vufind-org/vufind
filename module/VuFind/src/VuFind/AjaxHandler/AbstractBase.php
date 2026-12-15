@@ -80,8 +80,6 @@ abstract class AbstractBase implements AjaxHandlerInterface
      * @param ServerRequestInterface $request Request
      * @param string                 $param   Param name
      * @param array|string|null      $default Default value
-     *
-     * @return array|string|null
      */
     protected function getPostOrQueryParam(
         ServerRequestInterface $request,
@@ -99,8 +97,6 @@ abstract class AbstractBase implements AjaxHandlerInterface
      * @param ServerRequestInterface $request Request
      * @param string                 $param   Param name
      * @param array|string|null      $default Default value
-     *
-     * @return array|string|null
      */
     protected function getPostParam(
         ServerRequestInterface $request,
@@ -116,8 +112,6 @@ abstract class AbstractBase implements AjaxHandlerInterface
      * @param ServerRequestInterface $request Request
      * @param string                 $param   Param name
      * @param array|string|null      $default Default value
-     *
-     * @return array|string|null
      */
     protected function getQueryParam(
         ServerRequestInterface $request,

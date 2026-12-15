@@ -45,15 +45,11 @@ interface ContentPageEntityInterface extends EntityInterface
 {
     /**
      * Get id.
-     *
-     * @return int
      */
     public function getId(): int;
 
     /**
      * Get HRID.
-     *
-     * @return string
      */
     public function getHrid(): string;
 
@@ -61,15 +57,11 @@ interface ContentPageEntityInterface extends EntityInterface
      * Set HRID.
      *
      * @param string $hrid HRID
-     *
-     * @return static
      */
     public function setHrid(string $hrid): static;
 
     /**
      * Is content page enabled?
-     *
-     * @return bool
      */
     public function isEnabled(): bool;
 
@@ -77,15 +69,11 @@ interface ContentPageEntityInterface extends EntityInterface
      * Set if enabled.
      *
      * @param bool $enabled If enabled
-     *
-     * @return static
      */
     public function setEnabled(bool $enabled): static;
 
     /**
      * Get content type.
-     *
-     * @return string
      */
     public function getContentType(): string;
 
@@ -93,15 +81,11 @@ interface ContentPageEntityInterface extends EntityInterface
      * Set content type.
      *
      * @param string $contentType Position
-     *
-     * @return static
      */
     public function setContentType(string $contentType): static;
 
     /**
      * Get conditions.
-     *
-     * @return ?array
      */
     public function getConditions(): ?array;
 
@@ -109,15 +93,11 @@ interface ContentPageEntityInterface extends EntityInterface
      * Set conditions.
      *
      * @param ?array $conditions Conditions
-     *
-     * @return static
      */
     public function setConditions(?array $conditions): static;
 
     /**
      * Get created.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime;
 
@@ -125,8 +105,6 @@ interface ContentPageEntityInterface extends EntityInterface
      * Set created.
      *
      * @param DateTime $created Create date
-     *
-     * @return static
      */
     public function setCreated(DateTime $created): static;
 
@@ -134,8 +112,6 @@ interface ContentPageEntityInterface extends EntityInterface
      * Add translations.
      *
      * @param Collection<int, ContentPageTranslationEntityInterface> $translations Translations
-     *
-     * @return void
      */
     public function addTranslations(Collection $translations): void;
 
@@ -143,8 +119,6 @@ interface ContentPageEntityInterface extends EntityInterface
      * Remove translations.
      *
      * @param Collection<int, ContentPageTranslationEntityInterface> $translations Translations
-     *
-     * @return void
      */
     public function removeTranslations(Collection $translations): void;
 

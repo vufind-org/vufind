@@ -47,18 +47,14 @@ class ContentPageTranslation implements ContentPageTranslationEntityInterface
 {
     /**
      * Content page.
-     *
-     * @var ContentPageEntityInterface
      */
-    #[ORM\JoinColumn(name: 'content_page_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'content_page_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     #[ORM\Id]
     #[ORM\ManyToOne(targetEntity: ContentPageEntityInterface::class, inversedBy: 'translations')]
     protected ContentPageEntityInterface $contentPage;
 
     /**
      * Language.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'language', type: 'string', length: 50, nullable: false)]
     #[ORM\Id]
@@ -66,24 +62,18 @@ class ContentPageTranslation implements ContentPageTranslationEntityInterface
 
     /**
      * Headline.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'headline', type: 'string', length: 255, nullable: true, options: ['default' => null])]
     protected ?string $headline = null;
 
     /**
      * Content.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'content', type: 'text', length: 65535, nullable: true, options: ['default' => null])]
     protected ?string $content = null;
 
     /**
      * Get content page.
-     *
-     * @return ContentPageEntityInterface
      */
     public function getContentPage(): ContentPageEntityInterface
     {
@@ -94,8 +84,6 @@ class ContentPageTranslation implements ContentPageTranslationEntityInterface
      * Set content page.
      *
      * @param ContentPageEntityInterface $contentPage Content page
-     *
-     * @return static
      */
     public function setContentPage(ContentPageEntityInterface $contentPage): static
     {
@@ -105,8 +93,6 @@ class ContentPageTranslation implements ContentPageTranslationEntityInterface
 
     /**
      * Get language.
-     *
-     * @return string
      */
     public function getLanguage(): string
     {
@@ -117,8 +103,6 @@ class ContentPageTranslation implements ContentPageTranslationEntityInterface
      * Set language.
      *
      * @param string $language Language
-     *
-     * @return static
      */
     public function setLanguage(string $language): static
     {
@@ -128,8 +112,6 @@ class ContentPageTranslation implements ContentPageTranslationEntityInterface
 
     /**
      * Get headline.
-     *
-     * @return ?string
      */
     public function getHeadline(): ?string
     {
@@ -140,8 +122,6 @@ class ContentPageTranslation implements ContentPageTranslationEntityInterface
      * Set headline.
      *
      * @param ?string $headline Headline
-     *
-     * @return static
      */
     public function setHeadline(?string $headline): static
     {
@@ -151,8 +131,6 @@ class ContentPageTranslation implements ContentPageTranslationEntityInterface
 
     /**
      * Get content.
-     *
-     * @return ?string
      */
     public function getContent(): ?string
     {
@@ -163,8 +141,6 @@ class ContentPageTranslation implements ContentPageTranslationEntityInterface
      * Set content.
      *
      * @param ?string $content Content
-     *
-     * @return static
      */
     public function setContent(?string $content): static
     {

@@ -44,8 +44,6 @@ interface ContentPageServiceInterface extends DbServiceInterface
 {
     /**
      * Create a content page entity object.
-     *
-     * @return ContentPageEntityInterface
      */
     public function createEntity(): ContentPageEntityInterface;
 
@@ -53,8 +51,6 @@ interface ContentPageServiceInterface extends DbServiceInterface
      * Get a content page from the database based on HRID.
      *
      * @param string $hrid HRID
-     *
-     * @return ?ContentPageEntityInterface
      */
     public function getByHrid(string $hrid): ?ContentPageEntityInterface;
 
@@ -69,8 +65,6 @@ interface ContentPageServiceInterface extends DbServiceInterface
      * Insert a new content page into the database.
      *
      * @param array $data Content page data
-     *
-     * @return ContentPageEntityInterface
      */
     public function insert(array $data): ContentPageEntityInterface;
 
@@ -79,8 +73,6 @@ interface ContentPageServiceInterface extends DbServiceInterface
      *
      * @param string $hrid Content page HRID
      * @param array  $data Content page data
-     *
-     * @return ContentPageEntityInterface
      */
     public function updateByHrid(string $hrid, array $data): ContentPageEntityInterface;
 
@@ -88,8 +80,6 @@ interface ContentPageServiceInterface extends DbServiceInterface
      * Delete an existing content page by HRID.
      *
      * @param string $hrid Content page ID
-     *
-     * @return void
      */
     public function deleteByHrid(string $hrid): void;
 }

@@ -53,8 +53,6 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
 
     /**
      * Custom links cache.
-     *
-     * @var ?array
      */
     protected ?array $customLinks = null;
 
@@ -74,8 +72,6 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
 
     /**
      * Get custom link admin form config.
-     *
-     * @return array
      */
     public function getCustomLinkConfig(): array
     {
@@ -84,8 +80,6 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
 
     /**
      * Get custom link defaults.
-     *
-     * @return array
      */
     public function getDefaults(): array
     {
@@ -100,8 +94,6 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
 
     /**
      * Get custom link list to be changed by admins.
-     *
-     * @return array
      */
     public function getAdminList(): array
     {
@@ -112,8 +104,6 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
      * Get all active custom links.
      *
      * @param ?string $position Optionally filter by this position
-     *
-     * @return array
      */
     public function getActiveList(?string $position = null): array
     {
@@ -128,8 +118,6 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
 
     /**
      * Get custom links.
-     *
-     * @return array
      */
     protected function getCustomLinks(): array
     {
@@ -141,8 +129,6 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
 
     /**
      * Load custom links.
-     *
-     * @return void
      */
     protected function loadCustomLinks(): void
     {
@@ -151,8 +137,6 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
 
     /**
      * Get custom links from the database.
-     *
-     * @return array
      */
     protected function getCustomLinksFromDatabase(): array
     {
@@ -166,8 +150,6 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
      * Get custom link from the database by id.
      *
      * @param int $id Custom link id
-     *
-     * @return ?array
      */
     public function getByDatabaseId(int $id): ?array
     {
@@ -182,8 +164,6 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
      * Add custom link to the database.
      *
      * @param array $customLink Custom link data
-     *
-     * @return void
      */
     public function addCustomLinkToDatabase(array $customLink): void
     {
@@ -195,8 +175,6 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
      *
      * @param int   $id         Custom link id
      * @param array $customLink Custom link data
-     *
-     * @return void
      */
     public function editDatabaseCustomLink(int $id, array $customLink): void
     {
@@ -207,8 +185,6 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
      * Delete custom link from the database by id.
      *
      * @param int $id Custom link id
-     *
-     * @return void
      */
     public function deleteByDatabaseId(int $id): void
     {
@@ -219,8 +195,6 @@ class CustomLinkManager implements LocaleSettingsAwareInterface
      * Map a custom link db entity to the array format.
      *
      * @param CustomLinkEntityInterface $customLinkEntity Custom link entity
-     *
-     * @return array
      */
     protected function customLinkEntityToArray(CustomLinkEntityInterface $customLinkEntity): array
     {

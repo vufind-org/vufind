@@ -52,8 +52,6 @@ class CustomLink implements CustomLinkEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -62,64 +60,48 @@ class CustomLink implements CustomLinkEntityInterface
 
     /**
      * Enabled.
-     *
-     * @var bool
      */
     #[ORM\Column(name: 'enabled', type: 'boolean', nullable: false, options: ['default' => true])]
     protected bool $enabled = true;
 
     /**
      * Display order.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'display_order', type: 'integer', nullable: false, options: ['default' => 0])]
     protected int $displayOrder = 0;
 
     /**
      * Position.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'position', type: 'string', length: 50, nullable: true, options: ['default' => null])]
     protected ?string $position = null;
 
     /**
      * Icon.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'icon', type: 'string', length: 50, nullable: true, options: ['default' => null])]
     protected ?string $icon = null;
 
     /**
      * Type.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'type', type: 'string', length: 50, nullable: false, options: ['default' => 'url'])]
     protected string $type = 'url';
 
     /**
      * Page.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'page', type: 'string', length: 50, nullable: true, options: ['default' => null])]
     protected ?string $page = null;
 
     /**
      * Conditions.
-     *
-     * @var ?array
      */
     #[ORM\Column(name: 'conditions', type: 'json', nullable: true, options: ['jsonb' => true, 'default' => null])]
     protected ?array $conditions = null;
 
     /**
      * Create date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false)]
     protected DateTime $created;
@@ -143,8 +125,6 @@ class CustomLink implements CustomLinkEntityInterface
 
     /**
      * Get id.
-     *
-     * @return int
      */
     public function getId(): int
     {
@@ -153,8 +133,6 @@ class CustomLink implements CustomLinkEntityInterface
 
     /**
      * Is custom link enabled?
-     *
-     * @return bool
      */
     public function isEnabled(): bool
     {
@@ -165,8 +143,6 @@ class CustomLink implements CustomLinkEntityInterface
      * Set if enabled.
      *
      * @param bool $enabled If enabled
-     *
-     * @return static
      */
     public function setEnabled(bool $enabled): static
     {
@@ -176,8 +152,6 @@ class CustomLink implements CustomLinkEntityInterface
 
     /**
      * Get display order.
-     *
-     * @return int
      */
     public function getDisplayOrder(): int
     {
@@ -188,8 +162,6 @@ class CustomLink implements CustomLinkEntityInterface
      * Set display order.
      *
      * @param int $displayOrder Display order
-     *
-     * @return static
      */
     public function setDisplayOrder(int $displayOrder): static
     {
@@ -199,8 +171,6 @@ class CustomLink implements CustomLinkEntityInterface
 
     /**
      * Get position.
-     *
-     * @return ?string
      */
     public function getPosition(): ?string
     {
@@ -211,8 +181,6 @@ class CustomLink implements CustomLinkEntityInterface
      * Set position.
      *
      * @param ?string $position Position
-     *
-     * @return static
      */
     public function setPosition(?string $position): static
     {
@@ -222,8 +190,6 @@ class CustomLink implements CustomLinkEntityInterface
 
     /**
      * Get icon.
-     *
-     * @return ?string
      */
     public function getIcon(): ?string
     {
@@ -234,8 +200,6 @@ class CustomLink implements CustomLinkEntityInterface
      * Set icon.
      *
      * @param ?string $icon Icon
-     *
-     * @return static
      */
     public function setIcon(?string $icon): static
     {
@@ -245,8 +209,6 @@ class CustomLink implements CustomLinkEntityInterface
 
     /**
      * Get type.
-     *
-     * @return string
      */
     public function getType(): string
     {
@@ -257,8 +219,6 @@ class CustomLink implements CustomLinkEntityInterface
      * Set type.
      *
      * @param string $type Type
-     *
-     * @return static
      */
     public function setType(string $type): static
     {
@@ -268,8 +228,6 @@ class CustomLink implements CustomLinkEntityInterface
 
     /**
      * Get page.
-     *
-     * @return ?string
      */
     public function getPage(): ?string
     {
@@ -280,8 +238,6 @@ class CustomLink implements CustomLinkEntityInterface
      * Set page.
      *
      * @param ?string $page Page
-     *
-     * @return static
      */
     public function setPage(?string $page): static
     {
@@ -291,8 +247,6 @@ class CustomLink implements CustomLinkEntityInterface
 
     /**
      * Get conditions.
-     *
-     * @return ?array
      */
     public function getConditions(): ?array
     {
@@ -303,8 +257,6 @@ class CustomLink implements CustomLinkEntityInterface
      * Set conditions.
      *
      * @param ?array $conditions Conditions
-     *
-     * @return static
      */
     public function setConditions(?array $conditions): static
     {
@@ -314,8 +266,6 @@ class CustomLink implements CustomLinkEntityInterface
 
     /**
      * Get created.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -326,8 +276,6 @@ class CustomLink implements CustomLinkEntityInterface
      * Set created.
      *
      * @param DateTime $created Create date
-     *
-     * @return static
      */
     public function setCreated(DateTime $created): static
     {
@@ -339,8 +287,6 @@ class CustomLink implements CustomLinkEntityInterface
      * Add translations.
      *
      * @param Collection<int, CustomLinkTranslationEntityInterface> $translations Translations
-     *
-     * @return void
      */
     public function addTranslations(Collection $translations): void
     {
@@ -354,8 +300,6 @@ class CustomLink implements CustomLinkEntityInterface
      * Remove translations.
      *
      * @param Collection<int, CustomLinkTranslationEntityInterface> $translations Translations
-     *
-     * @return void
      */
     public function removeTranslations(Collection $translations): void
     {

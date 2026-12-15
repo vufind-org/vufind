@@ -47,8 +47,6 @@ trait ContentActionTrait
      *
      * @param array $contentObject Content object data
      * @param array $contexts      Contexts
-     *
-     * @return ?string
      */
     protected function getBestMatchingContext(array $contentObject, array $contexts): ?string
     {
@@ -108,8 +106,6 @@ trait ContentActionTrait
      * Get languages enabled for the form.
      *
      * @param array $formConfig Form config
-     *
-     * @return array
      */
     protected function getFormLanguages(array $formConfig): array
     {

@@ -42,8 +42,6 @@ interface SMSInterface
 {
     /**
      * Get validation type for phone numbers.
-     *
-     * @return string
      */
     public function getValidationType(): string;
 
@@ -51,8 +49,6 @@ interface SMSInterface
      * Get a list of carriers supported by the module. Returned as an array of
      * associative arrays indexed by carrier ID and containing "name" and "domain"
      * keys.
-     *
-     * @return array
      */
     public function getCarriers(): array;
 
@@ -65,7 +61,6 @@ interface SMSInterface
      * @param string  $message  The message to send
      *
      * @throws \VuFind\Exception\Mail
-     * @return void
      */
     public function text(string $provider, string $to, ?string $from, string $message): void;
 }

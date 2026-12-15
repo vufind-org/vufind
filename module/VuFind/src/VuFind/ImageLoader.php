@@ -207,8 +207,6 @@ class ImageLoader implements \Psr\Log\LoggerAwareInterface
      * unidentifiable or non-image files.
      *
      * @param string $filename File to analyze
-     *
-     * @return ?string
      */
     protected function getImageMimeTypeFromFile(string $filename): ?string
     {

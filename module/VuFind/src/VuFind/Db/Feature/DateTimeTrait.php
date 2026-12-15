@@ -47,8 +47,6 @@ trait DateTimeTrait
      * Get a (clone) date or null from non-nullable date with a default value.
      *
      * @param DateTime $date Date
-     *
-     * @return ?DateTime
      */
     protected function getNullableDateTimeFromNonNullable(DateTime $date): ?DateTime
     {
@@ -63,8 +61,6 @@ trait DateTimeTrait
      * Get a date or default value from nullable date.
      *
      * @param ?DateTime $date Date
-     *
-     * @return DateTime
      */
     protected function getNonNullableDateTimeFromNullable(?DateTime $date): DateTime
     {
@@ -73,8 +69,6 @@ trait DateTimeTrait
 
     /**
      * Get the value of default DateTime that has not been assigned a real date.
-     *
-     * @return DateTime
      */
     protected function getUnassignedDefaultDateTime(): DateTime
     {
@@ -85,8 +79,6 @@ trait DateTimeTrait
      * Return a clone for DateTime, or null if provided null.
      *
      * @param ?DateTime $dateTime DateTime or null
-     *
-     * @return ?DateTime
      */
     protected function getDateTimeClone(?DateTime $dateTime): ?DateTime
     {

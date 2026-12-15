@@ -61,8 +61,6 @@ class ReCaptcha extends AbstractBase
 
     /**
      * Get list of URLs with JS dependencies to load for the active CAPTCHA type.
-     *
-     * @return array
      */
     public function getJsIncludes(): array
     {
@@ -72,8 +70,6 @@ class ReCaptcha extends AbstractBase
 
     /**
      * Get ReCaptcha site key.
-     *
-     * @return string
      */
     public function getSiteKey(): string
     {
@@ -82,8 +78,6 @@ class ReCaptcha extends AbstractBase
 
     /**
      * Get ReCaptcha options.
-     *
-     * @return array
      */
     public function getOptions(): array
     {
@@ -95,8 +89,6 @@ class ReCaptcha extends AbstractBase
      *
      * @param array $postParams  POST params
      * @param array $queryParams Query params
-     *
-     * @return bool
      */
     #[\Override]
     public function verify(array $postParams, array $queryParams): bool

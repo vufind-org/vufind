@@ -46,8 +46,6 @@ interface SpecInterface
      * Get default configuration.
      *
      * @param string $key Key for configuration to look up.
-     *
-     * @return array
      */
     public function getDefaults(string $key): array;
 }

@@ -72,8 +72,6 @@ trait SearchSortTrait
      * @param string  $first  Expected first title
      * @param string  $last   Expected last title
      * @param ?string $second Expected second title, if any
-     *
-     * @return void
      */
     protected function assertResultTitles(
         Element $page,
@@ -101,8 +99,6 @@ trait SearchSortTrait
      *
      * @param Element $page  Current page
      * @param string  $value Sort option
-     *
-     * @return void
      */
     protected function sortResults(Element $page, string $value): void
     {
@@ -115,8 +111,6 @@ trait SearchSortTrait
      *
      * @param Element $page   Current page
      * @param string  $active Selected sort option
-     *
-     * @return void
      */
     protected function assertSelectedSort(Element $page, string $active): void
     {

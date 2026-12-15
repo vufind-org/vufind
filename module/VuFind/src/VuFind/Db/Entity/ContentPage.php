@@ -53,8 +53,6 @@ class ContentPage implements ContentPageEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -63,40 +61,30 @@ class ContentPage implements ContentPageEntityInterface
 
     /**
      * HRID.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'hrid', type: 'string', length: 50, nullable: false)]
     protected string $hrid;
 
     /**
      * Enabled.
-     *
-     * @var bool
      */
     #[ORM\Column(name: 'enabled', type: 'boolean', nullable: false, options: ['default' => true])]
     protected bool $enabled = true;
 
     /**
      * Content type.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'content_type', type: 'string', length: 50, nullable: false, options: ['default' => 'text'])]
     protected string $contentType = 'text';
 
     /**
      * Conditions.
-     *
-     * @var ?array
      */
     #[ORM\Column(name: 'conditions', type: 'json', nullable: true, options: ['jsonb' => true, 'default' => null])]
     protected ?array $conditions = null;
 
     /**
      * Create date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false)]
     protected DateTime $created;
@@ -120,8 +108,6 @@ class ContentPage implements ContentPageEntityInterface
 
     /**
      * Get id.
-     *
-     * @return int
      */
     public function getId(): int
     {
@@ -130,8 +116,6 @@ class ContentPage implements ContentPageEntityInterface
 
     /**
      * Get HRID.
-     *
-     * @return string
      */
     public function getHrid(): string
     {
@@ -142,8 +126,6 @@ class ContentPage implements ContentPageEntityInterface
      * Set HRID.
      *
      * @param string $hrid HRID
-     *
-     * @return static
      */
     public function setHrid(string $hrid): static
     {
@@ -153,8 +135,6 @@ class ContentPage implements ContentPageEntityInterface
 
     /**
      * Is content page enabled?
-     *
-     * @return bool
      */
     public function isEnabled(): bool
     {
@@ -165,8 +145,6 @@ class ContentPage implements ContentPageEntityInterface
      * Set if enabled.
      *
      * @param bool $enabled If enabled
-     *
-     * @return static
      */
     public function setEnabled(bool $enabled): static
     {
@@ -176,8 +154,6 @@ class ContentPage implements ContentPageEntityInterface
 
     /**
      * Get content type.
-     *
-     * @return string
      */
     public function getContentType(): string
     {
@@ -188,8 +164,6 @@ class ContentPage implements ContentPageEntityInterface
      * Set content type.
      *
      * @param string $contentType Position
-     *
-     * @return static
      */
     public function setContentType(string $contentType): static
     {
@@ -199,8 +173,6 @@ class ContentPage implements ContentPageEntityInterface
 
     /**
      * Get conditions.
-     *
-     * @return ?array
      */
     public function getConditions(): ?array
     {
@@ -211,8 +183,6 @@ class ContentPage implements ContentPageEntityInterface
      * Set conditions.
      *
      * @param ?array $conditions Conditions
-     *
-     * @return static
      */
     public function setConditions(?array $conditions): static
     {
@@ -222,8 +192,6 @@ class ContentPage implements ContentPageEntityInterface
 
     /**
      * Get created.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -234,8 +202,6 @@ class ContentPage implements ContentPageEntityInterface
      * Set created.
      *
      * @param DateTime $created Create date
-     *
-     * @return static
      */
     public function setCreated(DateTime $created): static
     {
@@ -247,8 +213,6 @@ class ContentPage implements ContentPageEntityInterface
      * Add translations.
      *
      * @param Collection<int, ContentPageTranslationEntityInterface> $translations Translations
-     *
-     * @return void
      */
     public function addTranslations(Collection $translations): void
     {
@@ -262,8 +226,6 @@ class ContentPage implements ContentPageEntityInterface
      * Remove translations.
      *
      * @param Collection<int, ContentPageTranslationEntityInterface> $translations Translations
-     *
-     * @return void
      */
     public function removeTranslations(Collection $translations): void
     {

@@ -47,8 +47,6 @@ class UnicornTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -57,8 +55,6 @@ class UnicornTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test date formatting.
-     *
-     * @return void
      */
     public function testDateFormatting(): void
     {
@@ -71,8 +67,6 @@ class UnicornTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test MARC holdings parsing.
-     *
-     * @return void
      */
     public function testMarcParsing(): void
     {

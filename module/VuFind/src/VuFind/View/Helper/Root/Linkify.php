@@ -59,8 +59,6 @@ class Linkify
      *
      * @param string $string       String to linkify (must be HTML-escaped)
      * @param bool   $includeEmail If email addresses should also be linkified
-     *
-     * @return string
      */
     public function __invoke(string $string, bool $includeEmail = true): string
     {

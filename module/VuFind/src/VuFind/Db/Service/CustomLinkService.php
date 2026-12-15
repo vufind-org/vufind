@@ -56,8 +56,6 @@ class CustomLinkService extends AbstractDbService implements
 
     /**
      * Create a custom link entity object.
-     *
-     * @return CustomLinkEntityInterface
      */
     public function createEntity(): CustomLinkEntityInterface
     {
@@ -68,8 +66,6 @@ class CustomLinkService extends AbstractDbService implements
      * Get a custom link from the database based on id.
      *
      * @param int $id Custom link id
-     *
-     * @return ?CustomLinkEntityInterface
      */
     public function getById(int $id): ?CustomLinkEntityInterface
     {
@@ -100,8 +96,6 @@ class CustomLinkService extends AbstractDbService implements
      *
      * @param CustomLinkEntityInterface $customLink Custom link entity
      * @param array                     $data       Data
-     *
-     * @return void
      */
     protected function setCustomLinkData(CustomLinkEntityInterface $customLink, array $data): void
     {
@@ -134,8 +128,6 @@ class CustomLinkService extends AbstractDbService implements
      * @param CustomLinkEntityInterface $customLink      Custom link entity
      * @param array                     $translationData Translation data (keys are language
      * codes and values are the translations)
-     *
-     * @return void
      */
     protected function setTranslations(CustomLinkEntityInterface $customLink, array $translationData): void
     {
@@ -169,8 +161,6 @@ class CustomLinkService extends AbstractDbService implements
      * Insert a new custom link into the database.
      *
      * @param array $data Custom link data
-     *
-     * @return CustomLinkEntityInterface
      */
     public function insert(array $data): CustomLinkEntityInterface
     {
@@ -199,8 +189,6 @@ class CustomLinkService extends AbstractDbService implements
      *
      * @param int   $id   Custom link id
      * @param array $data Custom link data
-     *
-     * @return CustomLinkEntityInterface
      */
     public function update(int $id, array $data): CustomLinkEntityInterface
     {
@@ -220,8 +208,6 @@ class CustomLinkService extends AbstractDbService implements
      * Delete an existing custom link.
      *
      * @param int $id Custom link id
-     *
-     * @return void
      */
     public function delete(int $id): void
     {

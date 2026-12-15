@@ -47,18 +47,14 @@ class CustomLinkTranslation implements CustomLinkTranslationEntityInterface
 {
     /**
      * Custom link.
-     *
-     * @var CustomLinkEntityInterface
      */
-    #[ORM\JoinColumn(name: 'custom_link_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'custom_link_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     #[ORM\Id]
     #[ORM\ManyToOne(targetEntity: CustomLinkEntityInterface::class, inversedBy: 'translations')]
     protected CustomLinkEntityInterface $customLink;
 
     /**
      * Language.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'language', type: 'string', length: 50, nullable: false)]
     #[ORM\Id]
@@ -66,24 +62,18 @@ class CustomLinkTranslation implements CustomLinkTranslationEntityInterface
 
     /**
      * Title.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'title', type: 'string', length: 255, nullable: true, options: ['default' => null])]
     protected ?string $title = null;
 
     /**
      * URL.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'url', type: 'text', length: 65535, nullable: true, options: ['default' => null])]
     protected ?string $url = null;
 
     /**
      * Get custom link.
-     *
-     * @return CustomLinkEntityInterface
      */
     public function getCustomLink(): CustomLinkEntityInterface
     {
@@ -94,8 +84,6 @@ class CustomLinkTranslation implements CustomLinkTranslationEntityInterface
      * Set custom link.
      *
      * @param CustomLinkEntityInterface $customLink Custom link
-     *
-     * @return static
      */
     public function setCustomLink(CustomLinkEntityInterface $customLink): static
     {
@@ -105,8 +93,6 @@ class CustomLinkTranslation implements CustomLinkTranslationEntityInterface
 
     /**
      * Get language.
-     *
-     * @return string
      */
     public function getLanguage(): string
     {
@@ -117,8 +103,6 @@ class CustomLinkTranslation implements CustomLinkTranslationEntityInterface
      * Set language.
      *
      * @param string $language Language
-     *
-     * @return static
      */
     public function setLanguage(string $language): static
     {
@@ -128,8 +112,6 @@ class CustomLinkTranslation implements CustomLinkTranslationEntityInterface
 
     /**
      * Get title.
-     *
-     * @return ?string
      */
     public function getTitle(): ?string
     {
@@ -140,8 +122,6 @@ class CustomLinkTranslation implements CustomLinkTranslationEntityInterface
      * Set title.
      *
      * @param ?string $title Title
-     *
-     * @return static
      */
     public function setTitle(?string $title): static
     {
@@ -151,8 +131,6 @@ class CustomLinkTranslation implements CustomLinkTranslationEntityInterface
 
     /**
      * Get URL.
-     *
-     * @return ?string
      */
     public function getUrl(): ?string
     {
@@ -163,8 +141,6 @@ class CustomLinkTranslation implements CustomLinkTranslationEntityInterface
      * Set URL.
      *
      * @param ?string $url URL
-     *
-     * @return static
      */
     public function setUrl(?string $url): static
     {

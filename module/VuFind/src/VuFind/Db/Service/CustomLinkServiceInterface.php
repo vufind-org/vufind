@@ -44,8 +44,6 @@ interface CustomLinkServiceInterface extends DbServiceInterface
 {
     /**
      * Create a custom link entity object.
-     *
-     * @return CustomLinkEntityInterface
      */
     public function createEntity(): CustomLinkEntityInterface;
 
@@ -53,8 +51,6 @@ interface CustomLinkServiceInterface extends DbServiceInterface
      * Get a custom link from the database based on id.
      *
      * @param int $id Custom link id
-     *
-     * @return ?CustomLinkEntityInterface
      */
     public function getById(int $id): ?CustomLinkEntityInterface;
 
@@ -69,8 +65,6 @@ interface CustomLinkServiceInterface extends DbServiceInterface
      * Insert a new custom link into the database.
      *
      * @param array $data Custom link data
-     *
-     * @return CustomLinkEntityInterface
      */
     public function insert(array $data): CustomLinkEntityInterface;
 
@@ -79,8 +73,6 @@ interface CustomLinkServiceInterface extends DbServiceInterface
      *
      * @param int   $id   Custom link id
      * @param array $data Custom link data
-     *
-     * @return CustomLinkEntityInterface
      */
     public function update(int $id, array $data): CustomLinkEntityInterface;
 
@@ -88,8 +80,6 @@ interface CustomLinkServiceInterface extends DbServiceInterface
      * Delete an existing custom link.
      *
      * @param int $id Custom link id
-     *
-     * @return void
      */
     public function delete(int $id): void;
 }

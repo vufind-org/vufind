@@ -81,8 +81,6 @@ class AlmaTest extends \PHPUnit\Framework\TestCase
      * Support method for testParseLinks and testParseLinksWithoutIgnoredFiltering.
      *
      * @param bool $filterSet Should we filter the results for testParseLinksWithoutIgnoredFiltering?
-     *
-     * @return array
      */
     protected function getExpectedParsedLinks($filterSet = false): array
     {

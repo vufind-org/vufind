@@ -54,8 +54,6 @@ class ContentPageService extends AbstractDbService implements
 
     /**
      * Create a content page entity object.
-     *
-     * @return ContentPageEntityInterface
      */
     public function createEntity(): ContentPageEntityInterface
     {
@@ -66,8 +64,6 @@ class ContentPageService extends AbstractDbService implements
      * Get a content page from the database based on HRID.
      *
      * @param string $hrid HRID
-     *
-     * @return ?ContentPageEntityInterface
      */
     public function getByHrid(string $hrid): ?ContentPageEntityInterface
     {
@@ -102,8 +98,6 @@ class ContentPageService extends AbstractDbService implements
      *
      * @param ContentPageEntityInterface $contentPage Content page entity
      * @param array                      $data        Data
-     *
-     * @return void
      */
     protected function setContentPageData(ContentPageEntityInterface $contentPage, array $data): void
     {
@@ -124,8 +118,6 @@ class ContentPageService extends AbstractDbService implements
      * @param ContentPageEntityInterface $contentPage     Content page entity
      * @param array                      $translationData Translation data (keys are language
      * codes and values are the translations)
-     *
-     * @return void
      */
     protected function setTranslations(ContentPageEntityInterface $contentPage, array $translationData): void
     {
@@ -159,8 +151,6 @@ class ContentPageService extends AbstractDbService implements
      * Insert a new content page into the database.
      *
      * @param array $data Content page data
-     *
-     * @return ContentPageEntityInterface
      */
     public function insert(array $data): ContentPageEntityInterface
     {
@@ -202,8 +192,6 @@ class ContentPageService extends AbstractDbService implements
      *
      * @param string $hrid Content page HRID
      * @param array  $data Content page data
-     *
-     * @return ContentPageEntityInterface
      */
     public function updateByHrid(string $hrid, array $data): ContentPageEntityInterface
     {
@@ -223,8 +211,6 @@ class ContentPageService extends AbstractDbService implements
      * Delete an existing content page by HRID.
      *
      * @param string $hrid Content page ID
-     *
-     * @return void
      */
     public function deleteByHrid(string $hrid): void
     {

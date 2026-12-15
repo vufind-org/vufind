@@ -53,8 +53,6 @@ final class CustomLinkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -63,8 +61,6 @@ final class CustomLinkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test adding custom links and content pages in admin module.
-     *
-     * @return void
      */
     public function testAddingCustomLinkInAdminModule(): void
     {
@@ -211,8 +207,6 @@ final class CustomLinkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test editing custom links and content pages in admin module.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddingCustomLinkInAdminModule')]
     public function testEditingCustomLinkInAdminModule(): void
@@ -352,8 +346,6 @@ final class CustomLinkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test deleting custom links and content pages in admin module.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testEditingCustomLinkInAdminModule')]
     public function testDeletingCustomLinkInAdminModule(): void
@@ -439,8 +431,6 @@ final class CustomLinkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

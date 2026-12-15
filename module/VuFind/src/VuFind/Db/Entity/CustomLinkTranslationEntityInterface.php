@@ -42,8 +42,6 @@ interface CustomLinkTranslationEntityInterface extends EntityInterface
 {
     /**
      * Get custom link.
-     *
-     * @return CustomLinkEntityInterface
      */
     public function getCustomLink(): CustomLinkEntityInterface;
 
@@ -51,15 +49,11 @@ interface CustomLinkTranslationEntityInterface extends EntityInterface
      * Set custom link.
      *
      * @param CustomLinkEntityInterface $customLink Custom link
-     *
-     * @return static
      */
     public function setCustomLink(CustomLinkEntityInterface $customLink): static;
 
     /**
      * Get language.
-     *
-     * @return string
      */
     public function getLanguage(): string;
 
@@ -67,15 +61,11 @@ interface CustomLinkTranslationEntityInterface extends EntityInterface
      * Set language.
      *
      * @param string $language Language
-     *
-     * @return static
      */
     public function setLanguage(string $language): static;
 
     /**
      * Get title.
-     *
-     * @return ?string
      */
     public function getTitle(): ?string;
 
@@ -83,15 +73,11 @@ interface CustomLinkTranslationEntityInterface extends EntityInterface
      * Set title.
      *
      * @param ?string $title Title
-     *
-     * @return static
      */
     public function setTitle(?string $title): static;
 
     /**
      * Get URL.
-     *
-     * @return ?string
      */
     public function getUrl(): ?string;
 
@@ -99,8 +85,6 @@ interface CustomLinkTranslationEntityInterface extends EntityInterface
      * Set URL.
      *
      * @param ?string $url URL
-     *
-     * @return static
      */
     public function setUrl(?string $url): static;
 }

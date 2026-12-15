@@ -67,8 +67,6 @@ class ContentPageManager implements LocaleSettingsAwareInterface
 
     /**
      * Database content pages cache.
-     *
-     * @var array
      */
     protected array $databaseContentPages = [];
 
@@ -94,8 +92,6 @@ class ContentPageManager implements LocaleSettingsAwareInterface
      * @param string $pageName   Page name
      * @param string $pattern    Filesystem pattern
      * @param string $language   Language
-     *
-     * @return string
      */
     protected function generateTemplateFromPattern(
         string $pathPrefix,
@@ -227,8 +223,6 @@ class ContentPageManager implements LocaleSettingsAwareInterface
      * Get content page from the database by HRID.
      *
      * @param string $hrid Content page HRID
-     *
-     * @return ?array
      */
     public function getByHridFromDatabase(string $hrid): ?array
     {
@@ -250,8 +244,6 @@ class ContentPageManager implements LocaleSettingsAwareInterface
      * Add content page to the database and get its HRID.
      *
      * @param array $contentPage Content page data
-     *
-     * @return string
      */
     public function addContentPageToDatabaseAndGetHrid(array $contentPage): string
     {
@@ -263,8 +255,6 @@ class ContentPageManager implements LocaleSettingsAwareInterface
      *
      * @param string $hrid        Content page HRID
      * @param array  $contentPage Content page data
-     *
-     * @return void
      */
     public function editDatabaseContentPageByHrid(string $hrid, array $contentPage): void
     {
@@ -275,8 +265,6 @@ class ContentPageManager implements LocaleSettingsAwareInterface
      * Delete content page from the database by HRID.
      *
      * @param string $hrid Content page HRID
-     *
-     * @return void
      */
     public function deleteByDatabaseHrid(string $hrid): void
     {
@@ -287,8 +275,6 @@ class ContentPageManager implements LocaleSettingsAwareInterface
      * Map a content page db entity to the array format.
      *
      * @param ContentPageEntityInterface $contentPageEntity Content page entity
-     *
-     * @return array
      */
     protected function contentPageEntityToArray(ContentPageEntityInterface $contentPageEntity): array
     {

@@ -42,8 +42,6 @@ interface ContentPageTranslationEntityInterface extends EntityInterface
 {
     /**
      * Get content page.
-     *
-     * @return ContentPageEntityInterface
      */
     public function getContentPage(): ContentPageEntityInterface;
 
@@ -51,15 +49,11 @@ interface ContentPageTranslationEntityInterface extends EntityInterface
      * Set content page.
      *
      * @param ContentPageEntityInterface $contentPage Content page
-     *
-     * @return static
      */
     public function setContentPage(ContentPageEntityInterface $contentPage): static;
 
     /**
      * Get language.
-     *
-     * @return string
      */
     public function getLanguage(): string;
 
@@ -67,15 +61,11 @@ interface ContentPageTranslationEntityInterface extends EntityInterface
      * Set language.
      *
      * @param string $language Language
-     *
-     * @return static
      */
     public function setLanguage(string $language): static;
 
     /**
      * Get headline.
-     *
-     * @return ?string
      */
     public function getHeadline(): ?string;
 
@@ -83,15 +73,11 @@ interface ContentPageTranslationEntityInterface extends EntityInterface
      * Set headline.
      *
      * @param ?string $headline Headline
-     *
-     * @return static
      */
     public function setHeadline(?string $headline): static;
 
     /**
      * Get content.
-     *
-     * @return ?string
      */
     public function getContent(): ?string;
 
@@ -99,8 +85,6 @@ interface ContentPageTranslationEntityInterface extends EntityInterface
      * Set content.
      *
      * @param ?string $content Content
-     *
-     * @return static
      */
     public function setContent(?string $content): static;
 }
