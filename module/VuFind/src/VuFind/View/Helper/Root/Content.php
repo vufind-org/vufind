@@ -72,8 +72,6 @@ class Content
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -118,8 +116,6 @@ class Content
      *
      * @param string $contentType Content type (text, html, or markdown)
      * @param string $content     Content
-     *
-     * @return string
      */
     public function handleContentType(string $contentType, string $content): string
     {

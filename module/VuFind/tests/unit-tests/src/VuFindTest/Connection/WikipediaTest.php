@@ -49,15 +49,11 @@ class WikipediaTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Property to capture the first URI requested from the HTTP client.
-     *
-     * @var ?string
      */
     protected ?string $firstRequestedUri = null;
 
     /**
      * Test processing of English-language Jane Austen entry.
-     *
-     * @return void
      */
     public function testEnglishJane(): void
     {
@@ -76,8 +72,6 @@ class WikipediaTest extends \PHPUnit\Framework\TestCase
      * Load HTTP client w/ fixture.
      *
      * @param string $fixture Fixture name
-     *
-     * @return HttpClient&MockObject
      */
     protected function getClient(string $fixture): HttpClient&MockObject
     {

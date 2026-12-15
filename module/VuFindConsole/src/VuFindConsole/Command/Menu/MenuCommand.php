@@ -59,15 +59,11 @@ class MenuCommand extends Command
 {
     /**
      * Menu option for running a command.
-     *
-     * @var string
      */
     protected string $runCommand = 'Run Command';
 
     /**
      * Menu option for exiting a command without running it.
-     *
-     * @var string
      */
     protected string $exitCommand = 'Exit Command';
 
@@ -104,8 +100,6 @@ class MenuCommand extends Command
      * @param InputInterface  $input   Input object
      * @param OutputInterface $output  Output object
      * @param array           $options Menu options
-     *
-     * @return int
      */
     protected function displaySubmenu(InputInterface $input, OutputInterface $output, array $options): int
     {
@@ -149,7 +143,6 @@ class MenuCommand extends Command
      * @param array $argumentValues User argument values
      * @param array $optionValues   User option values
      *
-     * @return string
      * @throws Exception
      */
     protected function buildExternalCommand(array $config, array $argumentValues, array $optionValues): string
@@ -185,8 +178,6 @@ class MenuCommand extends Command
      * @param array           $arguments      Argument configuration
      * @param array           $argumentValues User-provided argument values
      * @param string          $fullCommand    Command to run based on current settings
-     *
-     * @return string
      */
     protected function getExternalCommandAction(
         InputInterface $input,
@@ -228,8 +219,6 @@ class MenuCommand extends Command
      * Run the provided command line; return true on success or false if it fails.
      *
      * @param string $command Command to run
-     *
-     * @return bool
      */
     protected function runCommand(string $command): bool
     {
@@ -243,8 +232,6 @@ class MenuCommand extends Command
      * @param InputInterface  $input  Input object
      * @param OutputInterface $output Output object
      * @param array           $config Configuration of command to run
-     *
-     * @return int
      */
     protected function runExternalCommand(InputInterface $input, OutputInterface $output, array $config): int
     {
@@ -332,8 +319,6 @@ class MenuCommand extends Command
      * @param InputInterface  $input  Input object
      * @param OutputInterface $output Output object
      * @param array           $config Configuration of command to run
-     *
-     * @return int
      */
     protected function runInternalCommand(InputInterface $input, OutputInterface $output, array $config): int
     {
@@ -371,8 +356,6 @@ class MenuCommand extends Command
      * @param OutputInterface $output Output object
      * @param array           $config Configuration of option to summarize
      * @param string          $indent Indentation level to apply (used for recursion)
-     *
-     * @return int
      */
     protected function displaySummary(OutputInterface $output, array $config, string $indent = ''): int
     {
@@ -391,8 +374,6 @@ class MenuCommand extends Command
      * @param InputInterface  $input  Input object
      * @param OutputInterface $output Output object
      * @param array           $config Configuration of option to display
-     *
-     * @return int
      */
     protected function displayOptions(InputInterface $input, OutputInterface $output, array $config): int
     {

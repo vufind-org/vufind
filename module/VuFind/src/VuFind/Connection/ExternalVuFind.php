@@ -72,8 +72,6 @@ class ExternalVuFind implements
      * Set the API base URL.
      *
      * @param string $baseUrl The base url
-     *
-     * @return void
      */
     public function setBaseUrl(string $baseUrl): void
     {
@@ -110,7 +108,11 @@ class ExternalVuFind implements
         }
 
         try {
-            $arr = $this->cachingDownloader->downloadJson($this->baseUrl . '/search', $params, true);
+            $arr = $this->cachingDownloader->downloadJson(
+                url: $this->baseUrl . '/search',
+                params: $params,
+                associative: true
+            );
         } catch (Exception $ex) {
             $this->logError(
                 'Exception during request: ' .

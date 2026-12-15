@@ -62,8 +62,6 @@ class MonitorCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Setup method.
-     *
-     * @return void
      */
     public function setup(): void
     {
@@ -72,8 +70,6 @@ class MonitorCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test behavior when no payments need processing.
-     *
-     * @return void
      */
     public function testNoNotifications(): void
     {

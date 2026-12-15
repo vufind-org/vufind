@@ -66,8 +66,6 @@ interface UserResourceServiceInterface extends DbServiceInterface
 
     /**
      * Get statistics on use of UserResource.
-     *
-     * @return array
      */
     public function getStatistics(): array;
 
@@ -78,8 +76,6 @@ interface UserResourceServiceInterface extends DbServiceInterface
      * @param UserEntityInterface|int     $userOrId     Entity or ID of user creating link
      * @param UserListEntityInterface|int $listOrId     Entity or ID of list to link up
      * @param string                      $notes        Notes to associate with link
-     *
-     * @return UserResourceEntityInterface
      */
     public function createOrUpdateLink(
         ResourceEntityInterface|int $resourceOrId,
@@ -96,8 +92,6 @@ interface UserResourceServiceInterface extends DbServiceInterface
      * @param UserEntityInterface|int     $userOrId   ID or entity representing user removing links
      * @param UserListEntityInterface|int $listOrId   ID or entity representing list to unlink (null for ALL
      * matching lists)
-     *
-     * @return void
      */
     public function unlinkFavorites(
         int|array|null $resourceId,
@@ -107,8 +101,6 @@ interface UserResourceServiceInterface extends DbServiceInterface
 
     /**
      * Create a UserResource entity object.
-     *
-     * @return UserResourceEntityInterface
      */
     public function createEntity(): UserResourceEntityInterface;
 
@@ -117,15 +109,11 @@ interface UserResourceServiceInterface extends DbServiceInterface
      *
      * @param int $old Original resource ID
      * @param int $new New resource ID
-     *
-     * @return void
      */
     public function changeResourceId(int $old, int $new): void;
 
     /**
      * Deduplicate rows (sometimes necessary after merging foreign key IDs).
-     *
-     * @return void
      */
     public function deduplicate(): void;
 }

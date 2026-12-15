@@ -46,15 +46,11 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Path to theme fixtures.
-     *
-     * @var string
      */
     protected string $fixturePath;
 
     /**
      * Constructor.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -65,8 +61,6 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
      * Get a populated resource container for testing.
      *
      * @param array $stack Path stack
-     *
-     * @return ParentTemplate
      */
     protected function getHelper(array $stack): ParentTemplate
     {
@@ -87,8 +81,6 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the basic parent function.
-     *
-     * @return void
      */
     public function testParent(): void
     {
@@ -101,8 +93,6 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test stack rewinding bug (VUFIND-1604).
-     *
-     * @return void
      */
     public function testRepeatCalls(): void
     {
@@ -118,8 +108,6 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test deeper parent return.
-     *
-     * @return void
      */
     public function testSkip(): void
     {
@@ -132,8 +120,6 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test thrown error.
-     *
-     * @return void
      */
     public function testException(): void
     {

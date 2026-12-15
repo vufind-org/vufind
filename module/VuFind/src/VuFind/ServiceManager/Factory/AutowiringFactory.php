@@ -58,15 +58,11 @@ class AutowiringFactory implements FactoryInterface
 
     /**
      * Configuration manager.
-     *
-     * @var ?ConfigManagerInterface
      */
     protected ?ConfigManagerInterface $configManager = null;
 
     /**
      * YAML reader.
-     *
-     * @var ?YamlReader
      */
     protected ?YamlReader $yamlReader = null;
 
@@ -152,8 +148,6 @@ class AutowiringFactory implements FactoryInterface
      * @param ContainerInterface $container    Service container
      * @param string             $config       Configuration name
      * @param ?array             $autowireArgs Autowire attribute arguments
-     *
-     * @return mixed
      */
     protected function getConfig(
         ContainerInterface $container,
@@ -182,8 +176,6 @@ class AutowiringFactory implements FactoryInterface
      * @param ContainerInterface  $container           Service container
      * @param ReflectionParameter $reflectionParameter Parameter
      * @param ?array              $autowireArgs        Autowire attribute arguments
-     *
-     * @return mixed
      */
     protected function resolveService(
         ContainerInterface $container,
@@ -221,6 +213,12 @@ class AutowiringFactory implements FactoryInterface
         $containerToUse = ($containerName = $autowireArgs['container'] ?? null)
             ? $container->get($containerName)
             : $container;
+
+        // Special case for ContainerInterface; return the container itself:
+        if ((string)$name === ContainerInterface::class) {
+            return $containerToUse;
+        }
+
         return ($autowireArgs['lazyLoad'] ?? false)
             ? fn () => $containerToUse->get((string)$name)
             : $containerToUse->get((string)$name);
@@ -233,8 +231,6 @@ class AutowiringFactory implements FactoryInterface
      * @param string              $path                Path
      * @param ReflectionParameter $reflectionParameter Parameter
      * @param ?array              $autowireArgs        Autowire attribute arguments
-     *
-     * @return mixed
      */
     protected function extractValueByPath(
         mixed $value,

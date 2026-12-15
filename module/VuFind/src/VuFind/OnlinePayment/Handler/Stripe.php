@@ -62,8 +62,6 @@ class Stripe extends AbstractBase implements
 
     /**
      * Mappings from fine tax percentages to tax codes.
-     *
-     * @var array
      */
     protected array $taxPercentToTaxCodeMappings = [];
 
@@ -71,8 +69,6 @@ class Stripe extends AbstractBase implements
      * Initialize the handler.
      *
      * @param array $paymentConfig Online payment configuration
-     *
-     * @return void
      */
     public function init(array $paymentConfig): void
     {
@@ -93,8 +89,6 @@ class Stripe extends AbstractBase implements
      * @param int                 $amount        Amount (excluding service fee)
      * @param array               $fines         Fines data
      * @param string              $paymentParam  Payment status URL parameter
-     *
-     * @return Response
      *
      * @throws PaymentException
      */

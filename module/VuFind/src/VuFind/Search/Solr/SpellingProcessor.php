@@ -52,37 +52,27 @@ class SpellingProcessor
 {
     /**
      * Spelling limit.
-     *
-     * @var int
      */
     protected int $spellingLimit;
 
     /**
      * Spell check words with numbers in them?
-     *
-     * @var bool
      */
     protected bool $spellSkipNumeric;
 
     /**
      * Offer expansions on terms as well as basic replacements?
-     *
-     * @var bool
      */
     protected bool $expand;
 
     /**
      * Show the full modified search phrase on screen rather then just the suggested
      * word?
-     *
-     * @var bool
      */
     protected bool $phrase;
 
     /**
      * Callback for normalizing text.
-     *
-     * @var ?Closure
      */
     protected ?Closure $normalizer;
 
@@ -103,8 +93,6 @@ class SpellingProcessor
 
     /**
      * Are we skipping numeric words?
-     *
-     * @return bool
      */
     public function shouldSkipNumericSpelling(): bool
     {
@@ -113,8 +101,6 @@ class SpellingProcessor
 
     /**
      * Get the spelling limit.
-     *
-     * @return int
      */
     public function getSpellingLimit(): int
     {
@@ -174,7 +160,6 @@ class SpellingProcessor
      * @param Spellcheck    $spellcheck Complete spellcheck information
      * @param AbstractQuery $query      Query for which info should be retrieved
      *
-     * @return array
      * @throws \Exception
      */
     public function getSuggestions(Spellcheck $spellcheck, AbstractQuery $query): array
@@ -204,7 +189,6 @@ class SpellingProcessor
      * @param QueryInterface $query Query for which info should be retrieved
      * @param array          $info  Spelling suggestion information
      *
-     * @return array
      * @throws \Exception
      */
     protected function formatAndFilterSuggestions(QueryInterface $query, array $info): array
@@ -238,8 +222,6 @@ class SpellingProcessor
      * @param bool           $queryContains Should we skip the term if it is found
      * in the query (true), or should we skip the term if it is NOT found in the
      * query (false)?
-     *
-     * @return bool
      */
     protected function shouldSkipTerm(QueryInterface $query, string $term, bool $queryContains): bool
     {
@@ -257,8 +239,6 @@ class SpellingProcessor
      * @param array  $suggestions Raw suggestions from getSuggestions()
      * @param string $query       Spelling query
      * @param Params $params      Params helper object
-     *
-     * @return array
      */
     public function processSuggestions(array $suggestions, string $query, Params $params): array
     {

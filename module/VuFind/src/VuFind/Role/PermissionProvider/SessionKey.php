@@ -50,7 +50,7 @@ class SessionKey implements PermissionProviderInterface
     /**
      * Constructor.
      *
-     * @param $session Session container
+     * @param Container $session Session container
      */
     public function __construct(
         #[Autowire(container: SessionContainerRegistry::class, service: 'SessionKey')]
@@ -83,8 +83,6 @@ class SessionKey implements PermissionProviderInterface
      * Activate a key in the Session container.
      *
      * @param string $sessionKey - Set a boolean true value for this session key.
-     *
-     * @return void
      */
     public function setSessionValue(string $sessionKey): void
     {
@@ -96,8 +94,6 @@ class SessionKey implements PermissionProviderInterface
      * Deactivate a key in the Session container.
      *
      * @param string $sessionKey - Set a boolean true value for this session key.
-     *
-     * @return void
      */
     public function unsetSessionValue(string $sessionKey): void
     {

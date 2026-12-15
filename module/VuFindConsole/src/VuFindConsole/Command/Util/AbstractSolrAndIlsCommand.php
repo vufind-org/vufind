@@ -30,6 +30,7 @@
 namespace VuFindConsole\Command\Util;
 
 use VuFind\ILS\Connection;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Solr\Writer;
 
 /**
@@ -44,23 +45,16 @@ use VuFind\Solr\Writer;
 abstract class AbstractSolrAndIlsCommand extends AbstractSolrCommand
 {
     /**
-     * ILS connection.
-     *
-     * @var Connection
-     */
-    protected $catalog;
-
-    /**
      * Constructor.
      *
-     * @param Writer      $solr Solr writer
-     * @param Connection  $ils  ILS connection object
-     * @param string|null $name The name of the command; passing null means it
+     * @param Writer     $solr    Solr writer
+     * @param Connection $catalog ILS connection object
+     * @param ?string    $name    The name of the command; passing null means it
      * must be set in configure()
      */
-    public function __construct(Writer $solr, Connection $ils, $name = null)
+    #[Autowire]
+    public function __construct(Writer $solr, protected Connection $catalog, ?string $name = null)
     {
-        $this->catalog = $ils;
         parent::__construct($solr, $name);
     }
 }

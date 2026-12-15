@@ -44,8 +44,6 @@ interface ResourceEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
@@ -53,15 +51,11 @@ interface ResourceEntityInterface extends EntityInterface
      * Record Id setter.
      *
      * @param string $recordId recordId
-     *
-     * @return static
      */
     public function setRecordId(string $recordId): static;
 
     /**
      * Record Id getter.
-     *
-     * @return string
      */
     public function getRecordId(): string;
 
@@ -69,15 +63,11 @@ interface ResourceEntityInterface extends EntityInterface
      * Title setter.
      *
      * @param string $title Title of the record.
-     *
-     * @return static
      */
     public function setTitle(string $title): static;
 
     /**
      * Title getter.
-     *
-     * @return string
      */
     public function getTitle(): string;
 
@@ -85,15 +75,11 @@ interface ResourceEntityInterface extends EntityInterface
      * Display title setter.
      *
      * @param string $title Display title of the record.
-     *
-     * @return static
      */
     public function setDisplayTitle(string $title): static;
 
     /**
      * Display title getter.
-     *
-     * @return ?string
      */
     public function getDisplayTitle(): ?string;
 
@@ -101,15 +87,11 @@ interface ResourceEntityInterface extends EntityInterface
      * Author setter.
      *
      * @param ?string $author Author of the title.
-     *
-     * @return static
      */
     public function setAuthor(?string $author): static;
 
     /**
      * Author getter.
-     *
-     * @return ?string
      */
     public function getAuthor(): ?string;
 
@@ -117,15 +99,11 @@ interface ResourceEntityInterface extends EntityInterface
      * Year setter.
      *
      * @param ?int $year Year title is published.
-     *
-     * @return static
      */
     public function setYear(?int $year): static;
 
     /**
      * Year getter.
-     *
-     * @return ?int
      */
     public function getYear(): ?int;
 
@@ -133,15 +111,11 @@ interface ResourceEntityInterface extends EntityInterface
      * Source setter.
      *
      * @param string $source Source (a search backend ID).
-     *
-     * @return static
      */
     public function setSource(string $source): static;
 
     /**
      * Source getter.
-     *
-     * @return string
      */
     public function getSource(): string;
 
@@ -149,15 +123,11 @@ interface ResourceEntityInterface extends EntityInterface
      * Extra Metadata setter.
      *
      * @param ?string $extraMetadata ExtraMetadata.
-     *
-     * @return static
      */
     public function setExtraMetadata(?string $extraMetadata): static;
 
     /**
      * Extra Metadata getter.
-     *
-     * @return ?string
      */
     public function getExtraMetadata(): ?string;
 
@@ -165,15 +135,11 @@ interface ResourceEntityInterface extends EntityInterface
      * Set last update date.
      *
      * @param DateTime $date Update date
-     *
-     * @return static
      */
     public function setUpdated(DateTime $date): static;
 
     /**
      * Get last update date.
-     *
-     * @return ?DateTime
      */
     public function getUpdated(): ?DateTime;
 }

@@ -50,8 +50,6 @@ class FacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that getFromRecord deduplicates redundant facet values.
-     *
-     * @return void
      */
     public function testGetFromRecordDeduplicatesValues(): void
     {

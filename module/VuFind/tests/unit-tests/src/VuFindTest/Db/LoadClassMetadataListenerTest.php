@@ -48,8 +48,6 @@ class LoadClassMetadataListenerTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Simplest test: the listener should not take any action on a base entity class.
-     *
-     * @return void
      */
     public function testBaseEntityIsUnaffected(): void
     {

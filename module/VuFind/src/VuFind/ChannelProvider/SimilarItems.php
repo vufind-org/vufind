@@ -98,8 +98,6 @@ class SimilarItems extends AbstractChannelProvider implements TranslatorAwareInt
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      * @param string       $context      Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
      */
     public function getFromRecord(
         RecordDriver $driver,
@@ -121,8 +119,6 @@ class SimilarItems extends AbstractChannelProvider implements TranslatorAwareInt
      * @param Results $results      Search results
      * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded)
-     *
-     * @return array
      */
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
@@ -174,8 +170,6 @@ class SimilarItems extends AbstractChannelProvider implements TranslatorAwareInt
      * token for future loading (true)?
      * @param string       $context   Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
      */
     protected function buildChannelFromRecord(
         RecordDriver $driver,

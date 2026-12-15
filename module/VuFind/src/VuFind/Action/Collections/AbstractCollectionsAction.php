@@ -52,8 +52,6 @@ abstract class AbstractCollectionsAction extends AbstractTemplateRenderingAction
 
     /**
      * The name of the backend providing alphabrowse services.
-     *
-     * @var string
      */
     protected string $alphabrowseBackend = DEFAULT_SEARCH_BACKEND;
 
@@ -78,8 +76,6 @@ abstract class AbstractCollectionsAction extends AbstractTemplateRenderingAction
 
     /**
      * Get the collection browse page size.
-     *
-     * @return int
      */
     protected function getBrowseLimit(): int
     {
@@ -88,8 +84,6 @@ abstract class AbstractCollectionsAction extends AbstractTemplateRenderingAction
 
     /**
      * Get a list of initial letters to display.
-     *
-     * @return array
      */
     protected function getAlphabetList(): array
     {
@@ -98,8 +92,6 @@ abstract class AbstractCollectionsAction extends AbstractTemplateRenderingAction
 
     /**
      * Get the delimiter used to separate title from ID in the browse strings.
-     *
-     * @return string
      */
     protected function getBrowseDelimiter(): string
     {

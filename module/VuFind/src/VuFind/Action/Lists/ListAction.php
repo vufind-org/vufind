@@ -60,8 +60,6 @@ class ListAction extends AbstractListsAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -142,8 +140,6 @@ class ListAction extends AbstractListsAction
      * @param ?int   $listID List ID, or null
      * @param string $id     ID of record to delete
      * @param string $source Source of record to delete
-     *
-     * @return void
      */
     public function performDeleteFavorite(?int $listID, string $id, string $source): void
     {
@@ -171,8 +167,6 @@ class ListAction extends AbstractListsAction
      * @param ?int   $listID List ID, or null
      * @param string $id     ID of record to delete
      * @param string $source Source of record to delete
-     *
-     * @return ResponseInterface
      */
     protected function confirmDeleteFavorite(?int $listID, string $id, string $source): ResponseInterface
     {

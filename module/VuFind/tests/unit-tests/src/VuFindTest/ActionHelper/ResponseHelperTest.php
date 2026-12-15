@@ -110,8 +110,6 @@ class ResponseHelperTest extends TestCase
      * @param int    $jsonFlags       JSON encoding flags
      * @param array  $expectedHeaders Expected headers
      * @param string $expectedBody    Expected response body
-     *
-     * @return void
      */
     #[DataProvider('getJsonResponseProvider')]
     public function testGetJsonResponse(
@@ -133,8 +131,6 @@ class ResponseHelperTest extends TestCase
 
     /**
      * Test the addCorsHeaders method.
-     *
-     * @return void
      */
     public function testAddCorsHeaders(): void
     {

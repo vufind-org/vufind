@@ -79,8 +79,6 @@ abstract class AbstractZoteroAction extends AbstractTemplateRenderingAction impl
      * Store referrer unless we already have one.
      *
      * @param ServerRequestInterface $request Request
-     *
-     * @return void
      */
     protected function storeReferrer(ServerRequestInterface $request): void
     {
@@ -94,8 +92,6 @@ abstract class AbstractZoteroAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get and clear any stored referrer.
-     *
-     * @return ?string
      */
     protected function getAndClearReferrer(): ?string
     {

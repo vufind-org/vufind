@@ -105,8 +105,6 @@ class Mailer implements
 
     /**
      * Get the mail transport object.
-     *
-     * @return MailerInterface
      */
     public function getTransport(): MailerInterface
     {
@@ -115,8 +113,6 @@ class Mailer implements
 
     /**
      * Get an email message object.
-     *
-     * @return Email
      */
     public function getNewMessage(): Email
     {
@@ -138,8 +134,6 @@ class Mailer implements
      * Set the mail transport object.
      *
      * @param MailerInterface $transport Mail transport object
-     *
-     * @return void
      */
     public function setTransport(MailerInterface $transport): void
     {
@@ -152,8 +146,6 @@ class Mailer implements
      * Convert a delimited string to an address list.
      *
      * @param string $input String to convert
-     *
-     * @return array
      */
     public function stringToAddressList($input): array
     {
@@ -173,8 +165,6 @@ class Mailer implements
      *
      * @param ?string $text Mail content used for plain text part
      * @param ?string $html Mail content used for html part
-     *
-     * @return Email
      */
     public function buildMultipartBody(
         ?string $text = null,
@@ -456,8 +446,6 @@ class Mailer implements
      * Convert the given addresses to an array.
      *
      * @param string|Address|Address[]|null $addresses Addresses
-     *
-     * @return array
      */
     protected function convertToAddressList(string|Address|array|null $addresses): array
     {

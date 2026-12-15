@@ -45,15 +45,11 @@ class UrlHelper implements HelperInterface
 {
     /**
      * Cache for isLocalUrl.
-     *
-     * @var array
      */
     protected array $localUrlCheckCache = [];
 
     /**
      * Normalized service base URL.
-     *
-     * @var ?string
      */
     protected ?string $normalizedBaseUrl = null;
 
@@ -75,8 +71,6 @@ class UrlHelper implements HelperInterface
      * Is the provided URL local to this instance?
      *
      * @param string $url URL to check
-     *
-     * @return bool
      */
     public function isLocalUrl(string $url): bool
     {
@@ -93,8 +87,6 @@ class UrlHelper implements HelperInterface
      * Normalize a URL so that inconsistencies in protocol and trailing slashes do not break comparisons.
      *
      * @param string $url URL to normalize
-     *
-     * @return string
      */
     public function normalizeUrlForComparison(string $url): string
     {
@@ -104,8 +96,6 @@ class UrlHelper implements HelperInterface
 
     /**
      * Get normalized base URL.
-     *
-     * @return string
      */
     protected function getNormalizedBaseUrl(): string
     {

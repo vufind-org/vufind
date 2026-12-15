@@ -44,8 +44,6 @@ class SolrDefaultParameterTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Test that default parameters work.
-     *
-     * @return void
      */
     public function testDefaultParameter(): void
     {

@@ -98,8 +98,6 @@ class SlackWebhookHandler extends MonologSlackWebhookHandler
      * Writes the record down to the log.
      *
      * @param LogRecord $record Log record to write
-     *
-     * @return void
      */
     protected function write(LogRecord $record): void
     {

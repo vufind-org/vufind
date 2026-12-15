@@ -49,8 +49,6 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Config sections to search for facet labels if no override configuration
      * is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelSections
         = ['Advanced_Facets', 'FacetsTop', 'Facets'];
@@ -58,16 +56,12 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Config sections to search for checkbox facet labels if no override
      * configuration is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelCheckboxSections = ['CheckboxFacets'];
 
     /**
      * Mappings of specific Primo facet values (spelling errors and other special
      * cases present at least in CDI).
-     *
-     * @var array
      */
     protected array $facetValueMappings = [
         'reference_entrys' => 'Reference Entries',
@@ -78,8 +72,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
     public function getBackendParameters(): ParamBag
     {
@@ -105,8 +97,6 @@ class Params extends \VuFind\Search\Base\Params
      *
      * @param string $field Facet field
      * @param string $value Facet value
-     *
-     * @return string
      */
     public function getFacetValueRawDisplayText(string $field, string $value): string
     {
@@ -119,8 +109,6 @@ class Params extends \VuFind\Search\Base\Params
      * Normalize a Primo facet value.
      *
      * @param string $str String to normalize
-     *
-     * @return string
      */
     public function fixPrimoFacetValue(string $str): string
     {
@@ -136,8 +124,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Return the current filters as an array.
-     *
-     * @return array
      */
     public function getFilterSettings(): array
     {
