@@ -30,6 +30,7 @@
 
 namespace VuFindTest\Search\Solr;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\I18n\Sorter;
 use VuFind\Search\Solr\HierarchicalFacetHelper;
 
@@ -615,7 +616,7 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
     /**
      * Create mock options class.
      */
-    protected function getMockOptions(): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockOptions(): MockObject&\VuFind\Search\Base\Options
     {
         return $this->createMock(\VuFind\Search\Base\Options::class);
     }

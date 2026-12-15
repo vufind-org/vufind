@@ -55,17 +55,13 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
 
     /**
      * LibGuides connection object.
-     *
-     * @var LibGuides
      */
-    protected $connector;
+    protected MockObject&LibGuides $connector;
 
     /**
      * Cache adapter object.
-     *
-     * @var CacheAdapter
      */
-    protected $cacheAdapter;
+    protected null|(MockObject&CacheAdapter) $cacheAdapter = null;
 
     /**
      * LibGuidesProfile object.
