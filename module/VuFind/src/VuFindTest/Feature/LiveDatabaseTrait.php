@@ -172,7 +172,7 @@ trait LiveDatabaseTrait
             $favoritesService = $factory($container, FavoritesService::class);
             $container->set(FavoritesService::class, $favoritesService);
 
-            $sessionPluginManager = new SessionPluginManager($container,  $pluginManagerConfig['session']);
+            $sessionPluginManager = new SessionPluginManager($container, $pluginManagerConfig['session']);
             $container->set(SessionPluginManager::class, $sessionPluginManager);
 
             $this->liveDatabaseContainer = $container;
