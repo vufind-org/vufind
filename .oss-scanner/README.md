@@ -5,9 +5,9 @@ which looks for vulnerabilities in open-source projects and reports them to the
 maintainers. It builds a container image of the project from a Dockerfile and
 then audits the project inside it without network access.
 
-`Dockerfile` in this directory is that Dockerfile for VuFind. The comment at its
+`Dockerfile` in this directory is that Dockerfile for VuFind®. The comment at its
 top describes what the image contains, the accounts in it and how to start the
-services. Nothing in VuFind itself uses this directory.
+services. Nothing in VuFind® itself uses this directory.
 
 The enrollment (`projects/vufind/project.yaml` in the scanner's repository)
 points to the file with `dockerfile: .oss-scanner/Dockerfile`.
