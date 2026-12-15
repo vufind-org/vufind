@@ -145,6 +145,8 @@ trait LiveDatabaseTrait
      */
     public function getLiveDatabaseContainer(): MockContainer
     {
+        $pluginManagerConfig = include __DIR__ . '/../../../config/pluginmanager.config.php';
+
         if (!$this->liveDatabaseContainer) {
             $container = $this->getMockContainerWithDoctrineDependencies();
             $container->set(\VuFind\Log\Logger::class, $this->createMock(\Psr\Log\LoggerInterface::class));
@@ -170,7 +172,7 @@ trait LiveDatabaseTrait
             $favoritesService = $factory($container, FavoritesService::class);
             $container->set(FavoritesService::class, $favoritesService);
 
-            $sessionPluginManager = new SessionPluginManager($container, []);
+            $sessionPluginManager = new SessionPluginManager($container,  $pluginManagerConfig['session']);
             $container->set(SessionPluginManager::class, $sessionPluginManager);
 
             $this->liveDatabaseContainer = $container;
