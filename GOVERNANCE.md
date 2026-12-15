@@ -2,7 +2,7 @@
 
 Adopted March 8, 2021.
 
-Last updated August 18, 2023.
+Last updated December 15, 2026.
 
 Developed and drafted by the VuFind® Community Planning Group
 (alphabetically: Oliver Goldschmidt, Leila Gonzales, Christopher
@@ -460,10 +460,15 @@ vote of the PMC: promoting community members, resolving code of conduct
 issues, adjusting policies, and making high-level decisions about legal
 and financial matters. Any member of the PMC may raise such an issue for
 voting via the group's private communication channel, and group members
-will have one week to respond. At the end of the voting period, a
-two-thirds majority must be reached to take the proposed action or make
-the proposed change. The voting period may be resolved early if all PMC
-members have participated.
+will have one week to respond. Members with potential conflicts of interest
+relating to a proposal should abstain from voting. At the end of the voting
+period, at least half of the PMC members must have voted, and at least
+two-thirds of votes received must be in favor, to take the proposed action
+or make the proposed change. The voting period may be resolved early if all
+PMC members have participated. If all votes received are positive but the
+minimum number of required votes has not been received at the end of the
+voting period, the PMC Community Manager may opt to extend voting in order
+to allow members more time to respond.
 
 Because PMC voting takes place in private, it is important for project
 transparency that voting outcomes are shared with the larger community.
@@ -567,6 +572,9 @@ only mentioning the VuFind® Tech list. Expanded/updated language about
 procedure for notifying/announcing new committers. Clarified that the
 OLF Secretary must be a PMC member. Updated language about merging trivial
 pull requests to reflect GitHub policy.
+
+December 15, 2026: Clarified rules/edge cases in the "Project Management Votes"
+section.
 
 ## Acknowledgements
 
