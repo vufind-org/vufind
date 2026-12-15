@@ -683,7 +683,7 @@ trait MarcAdvancedTrait
         foreach ($fieldsToCheck as $field => $subfields) {
             $urls = $this->getMarcReader()->getFields($field);
             foreach ($urls as $url) {
-                if ($this->isSkippableUrl($url, $field, $subfields)) {
+                if ($this->isSkippableUrl($url, $field)) {
                     continue;
                 }
 
@@ -706,14 +706,27 @@ trait MarcAdvancedTrait
         return $retVal;
     }
 
-    protected function isSkippableUrl(array $url, string $field, array $subfields): bool
+    /**
+     * Helper to getUrls().  Determine if the given URL should be skipped.
+     *
+     * @param array  $url   The URL
+     * @param string $field The MARC field
+     */
+    protected function isSkippableUrl(array $url, string $field): bool
     {
-        // if ($this->recordConfig['somePropertyThatSaysToDoThis'] ?? false) {
-            // // Skip links from suppressed holdings records source from FOLIO
-            // if ('856' == $field && '1' == $this->getSubfield($url, 't')) {
-            //     return true;
-            // }
-        // }
+        $hideUrlsByMarc = $this->mainConfig['Record']['hide_urls_by_marc'] ?? [];
+        foreach ($hideUrlsByMarc as $hideField => $hideValue) {
+            [$hideField, $hideSubfield] = explode('$', $hideField, 2) + [1 => ''];
+            if (!$hideField || !$hideSubfield) {
+                throw new \Exception('hide_urls_by_marc key must be MARC field$subfield');
+            }
+            if (
+                $hideField == $field
+                && $hideValue == $this->getSubfield($url, $hideSubfield)
+            ) {
+                return true;
+            }
+        }
         return false;
     }
 
