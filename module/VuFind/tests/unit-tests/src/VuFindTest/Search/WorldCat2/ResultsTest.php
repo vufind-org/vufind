@@ -55,8 +55,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that empty searches are blocked.
-     *
-     * @return void
      */
     public function testEmptySearch(): void
     {
@@ -72,8 +70,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that overlong searches are blocked.
-     *
-     * @return void
      */
     public function testOverlongSearch(): void
     {
@@ -97,8 +93,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a successful search.
-     *
-     * @return void
      */
     public function testSuccessfulSearch(): void
     {
@@ -126,8 +120,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?Options                $options           Options object (null to create)
      * @param ?ConfigManagerInterface $mockConfigManager Mock ConfigManager (null to create)
-     *
-     * @return Params
      */
     protected function getParams(
         ?Options $options = null,
@@ -146,8 +138,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
      * @param ?Params                $params Params object (null to create)
      * @param ?\VuFindSearch\Service $search Search service (null to create)
      * @param ?Loader                $loader Record loader (null to create)
-     *
-     * @return Results
      */
     protected function getResults(
         ?Params $params = null,

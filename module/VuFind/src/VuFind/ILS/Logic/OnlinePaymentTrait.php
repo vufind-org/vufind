@@ -93,8 +93,6 @@ trait OnlinePaymentTrait
      * Check if a fine is payable.
      *
      * @param array $fine Fine
-     *
-     * @return bool
      */
     protected function fineIsPayable(array $fine): bool
     {
@@ -118,8 +116,6 @@ trait OnlinePaymentTrait
      * Check if a fine should completely block payment.
      *
      * @param array $fine Fine
-     *
-     * @return bool
      */
     protected function fineBlocksPayment(array $fine): bool
     {

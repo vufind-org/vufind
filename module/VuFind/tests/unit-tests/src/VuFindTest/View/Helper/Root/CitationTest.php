@@ -49,8 +49,6 @@ class CitationTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider returning raw data and expected citations.
-     *
-     * @return Generator
      */
     public static function citationsProvider(): Generator
     {
@@ -368,8 +366,6 @@ class CitationTest extends \PHPUnit\Framework\TestCase
      * Get a populated Citation helper.
      *
      * @param array $raw Raw record driver data
-     *
-     * @return Citation
      */
     protected function getHelper(array $raw): Citation
     {
@@ -390,8 +386,6 @@ class CitationTest extends \PHPUnit\Framework\TestCase
      * @param string $apa     Expected APA citation
      * @param string $mla     Expected MLA citation
      * @param string $chicago Expected Chicago style citation
-     *
-     * @return void
      */
     #[DataProvider('citationsProvider')]
     public function testCitations(array $raw, string $apa, string $mla, string $chicago): void
@@ -413,8 +407,6 @@ class CitationTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a couple of illegal citation formats:
-     *
-     * @return void
      */
     public function testIllegalFormats(): void
     {

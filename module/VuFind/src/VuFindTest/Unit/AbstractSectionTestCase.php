@@ -83,8 +83,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * Get default configuration.
      *
      * @param string $configName Config name
-     *
-     * @return array
      */
     protected function getDefaultConfig(string $configName): array
     {
@@ -99,8 +97,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * @param string $userLocale      User locale (optional)
      * @param array  $fallbackLocales Fallback locale(s) (optional)
      * @param bool   $adminRoute      Is admin route? (optional)
-     *
-     * @return MockContainer
      */
     protected function getContainerWithSectionRelatedServices(
         string $userLocale = 'en',
@@ -119,8 +115,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * @param string        $userLocale      User locale (optional)
      * @param array         $fallbackLocales Fallback locale(s) (optional)
      * @param bool          $adminRoute      Admin route?
-     *
-     * @return void
      */
     protected function addSectionRelatedServicesToContainer(
         MockContainer $container,
@@ -180,8 +174,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock section service.
-     *
-     * @return \VuFind\Section\SectionServiceInterface
      */
     protected function getSectionService(): SectionServiceInterface
     {
@@ -195,8 +187,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * @param MockContainer    $container Mock container with section related services
      * @param SectionInterface $plugin    Section plugin
      * @param string           $alias     Plugin alias
-     *
-     * @return MockContainer
      */
     protected function setSectionPlugin(
         MockContainer $container,
@@ -225,8 +215,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * @param MockContainer $container    Mock container
      * @param ?array        $config       Configuration to use, null for default configuration
      * @param array         $checkMethods Values to return for specific check methods
-     *
-     * @return AccountMenu
      */
     protected function getAccountMenu(
         MockContainer $container,
@@ -287,8 +275,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * Get all AccountMenu check methods.
      *
      * @param bool $value Value for the check methods to return
-     *
-     * @return array
      */
     protected function getAccountMenuCheckMethods(bool $value = true): array
     {
@@ -315,8 +301,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * @param MockContainer $container    Mock container
      * @param ?array        $config       Configuration to use, null for default configuration
      * @param array         $checkMethods Values to return for specific check methods
-     *
-     * @return AdminMenu
      */
     protected function getAdminMenu(
         MockContainer $container,
@@ -338,8 +322,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * Get all AdminMenu check methods.
      *
      * @param bool $value Value for the check methods to return
-     *
-     * @return array
      */
     protected function getAdminMenuCheckMethods(bool $value = true): array
     {
@@ -354,8 +336,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * @param MockContainer $container    Mock container
      * @param ?array        $config       Configuration to use, null for default configuration
      * @param array         $checkMethods Values to return for specific check methods
-     *
-     * @return FooterMenu
      */
     protected function getFooterMenu(
         MockContainer $container,
@@ -374,8 +354,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * Get all FooterMenu check methods.
      *
      * @param bool $value Value for the check methods to return
-     *
-     * @return array
      */
     protected function getFooterMenuCheckMethods(bool $value = true): array
     {
@@ -390,8 +368,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * @param MockContainer $container    Mock container
      * @param ?array        $config       Configuration to use, null for default configuration
      * @param array         $checkMethods Values to return for specific check methods
-     *
-     * @return HeaderBar
      */
     protected function getHeaderBar(
         MockContainer $container,
@@ -435,8 +411,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * Get all HeaderBar check methods.
      *
      * @param bool $value Value for the check methods to return
-     *
-     * @return array
      */
     protected function getHeaderBarCheckMethods(bool $value = true): array
     {
@@ -454,8 +428,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param MockContainer $container Mock container
      * @param ?array        $config    Configuration to use, null for default configuration
-     *
-     * @return SiteMap
      */
     protected function getSiteMap(
         MockContainer $container,

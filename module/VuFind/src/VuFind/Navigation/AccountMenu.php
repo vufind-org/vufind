@@ -144,8 +144,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
      * @param string               $setting    Setting key
      * @param array<string, mixed> $context    Setting keys and values to be used in evaluation (optional)
      * @param string               $contextKey Key identifying the context (optional)
-     *
-     * @return bool
      */
     public function isRequiredSetting(
         string $setting,
@@ -247,8 +245,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Get default menu configuration.
-     *
-     * @return array
      */
     public static function getDefaultMenuConfig(): array
     {
@@ -362,8 +358,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether to show favorites item.
-     *
-     * @return bool
      */
     public function checkFavorites(): bool
     {
@@ -372,8 +366,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether to show checkedout item.
-     *
-     * @return bool
      */
     public function checkCheckedout(): bool
     {
@@ -382,8 +374,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether to show historicloans item.
-     *
-     * @return bool
      */
     public function checkHistoricloans(): bool
     {
@@ -392,8 +382,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether to show holds item.
-     *
-     * @return bool
      */
     public function checkHolds(): bool
     {
@@ -402,8 +390,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether to show storageRetrievalRequests item.
-     *
-     * @return bool
      */
     public function checkStorageRetrievalRequests(): bool
     {
@@ -412,8 +398,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether to show ILLRequests item.
-     *
-     * @return bool
      */
     public function checkILLRequests(): bool
     {
@@ -422,8 +406,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether to show fines item.
-     *
-     * @return bool
      */
     public function checkFines(): bool
     {
@@ -432,8 +414,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether to show librarycards item.
-     *
-     * @return bool
      */
     public function checkLibraryCards(): bool
     {
@@ -443,8 +423,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether to show overdrive item.
-     *
-     * @return bool
      */
     public function checkOverdrive(): bool
     {
@@ -453,8 +431,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether to show searchhistory item.
-     *
-     * @return bool
      */
     public function checkHistory(): bool
     {
@@ -463,8 +439,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether to show logout item.
-     *
-     * @return bool
      */
     public function checkLogout(): bool
     {
@@ -473,8 +447,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether to show user lists.
-     *
-     * @return bool
      */
     public function checkUserlistMode(): bool
     {
@@ -484,8 +456,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether to show user content (comments, ratings, tags).
-     *
-     * @return bool
      */
     public function checkUserContent(): bool
     {
@@ -504,8 +474,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
      * Check ILS connection capability.
      *
      * @param string $capability Name of then ILS method to check
-     *
-     * @return bool
      */
     protected function checkIlsCapability(string $capability): bool
     {
@@ -517,8 +485,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
      * Check ILS function capability.
      *
      * @param string $function The name of the ILS function to check.
-     *
-     * @return bool
      */
     protected function checkIlsFunction(string $function): bool
     {
@@ -528,8 +494,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Check whether the ILS connection is available.
-     *
-     * @return bool
      */
     protected function isIlsOnline(): bool
     {
@@ -538,8 +502,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Get params for checking ILS capability/function.
-     *
-     * @return array
      */
     protected function getCapabilityParams(): array
     {
@@ -563,8 +525,6 @@ class AccountMenu extends AbstractMenu implements TranslatorAwareInterface
 
     /**
      * Create icon name for fines item.
-     *
-     * @return string
      */
     public function finesIcon(): string
     {

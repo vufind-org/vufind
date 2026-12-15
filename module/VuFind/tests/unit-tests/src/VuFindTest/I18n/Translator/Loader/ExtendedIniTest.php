@@ -47,8 +47,6 @@ class ExtendedIniTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translations.
-     *
-     * @return void
      */
     public function testTranslations(): void
     {
@@ -71,8 +69,6 @@ class ExtendedIniTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test fallback to a different language.
-     *
-     * @return void
      */
     public function testFallback(): void
     {
@@ -95,8 +91,6 @@ class ExtendedIniTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test fallback to the same language.
-     *
-     * @return void
      */
     public function testFallbackToSelf(): void
     {
@@ -115,8 +109,6 @@ class ExtendedIniTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test file with self as parent.
-     *
-     * @return void
      */
     public function testSelfAsParent(): void
     {
@@ -136,8 +128,6 @@ class ExtendedIniTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test file with a chain of parents.
-     *
-     * @return void
      */
     public function testParentChain(): void
     {
@@ -159,8 +149,6 @@ class ExtendedIniTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test missing path stack.
-     *
-     * @return void
      */
     public function testMissingPathStack(): void
     {
@@ -173,8 +161,6 @@ class ExtendedIniTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test alias behavior in default domain.
-     *
-     * @return void
      */
     public function testAliasingInDefaultDomain(): void
     {
@@ -197,8 +183,6 @@ class ExtendedIniTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test alias behavior in non-default domain.
-     *
-     * @return void
      */
     public function testAliasingInNonDefaultDomain(): void
     {
@@ -218,8 +202,6 @@ class ExtendedIniTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test circular alias infinite loop prevention.
-     *
-     * @return void
      */
     public function testCircularAliasSafety(): void
     {
@@ -233,8 +215,6 @@ class ExtendedIniTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test inheriting aliases from a parent file.
-     *
-     * @return void
      */
     public function testInheritedAliasing(): void
     {
@@ -258,8 +238,6 @@ class ExtendedIniTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that alias behavior can be disabled.
-     *
-     * @return void
      */
     public function testDisabledAliasing(): void
     {

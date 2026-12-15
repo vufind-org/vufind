@@ -51,8 +51,6 @@ class HelpTextTest extends \PHPUnit\Framework\TestCase
      * @param array  $mockPageDetails The reference data set by renderTranslated
      * @param string $topic           The topic expected by renderTranslated
      * @param array  $context         The context expected by renderTranslated
-     *
-     * @return Content
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getMockContentHelper(
@@ -79,8 +77,6 @@ class HelpTextTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that an appropriate warning is set when help is missing.
-     *
-     * @return void
      */
     public function testMissingHelp(): void
     {
@@ -93,8 +89,6 @@ class HelpTextTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that an appropriate warning is set when help is not found in the
      * requested language.
-     *
-     * @return void
      */
     public function testMissingLanguageHelp(): void
     {
@@ -108,8 +102,6 @@ class HelpTextTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an entirely successful render operation.
-     *
-     * @return void
      */
     public function testSuccess(): void
     {

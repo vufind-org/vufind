@@ -104,7 +104,6 @@ abstract class AbstractSearchHistoryAction extends AbstractTemplateRenderingActi
      * @param UserEntityInterface $user     Current user ID
      *
      * @throws ForbiddenException
-     * @return SearchEntityInterface
      */
     protected function getSearchRowSecurely(int $searchId, UserEntityInterface $user): SearchEntityInterface
     {
@@ -119,8 +118,6 @@ abstract class AbstractSearchHistoryAction extends AbstractTemplateRenderingActi
      *
      * @param SearchEntityInterface $rowToCheck Search row to check
      * @param UserEntityInterface   $user       Current user ID
-     *
-     * @return ?int
      */
     protected function isDuplicateOfSavedSearch(
         SearchEntityInterface $rowToCheck,

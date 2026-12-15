@@ -57,8 +57,6 @@ class Demo implements IdentifierLinkerInterface
      * theme) key.
      *
      * @param array[] $idArray Identifiers to look up
-     *
-     * @return array
      */
     public function getLinks(array $idArray): array
     {

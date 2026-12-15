@@ -68,15 +68,11 @@ abstract class FacetCache
 
     /**
      * Get the namespace to use for caching facets.
-     *
-     * @return string
      */
     abstract protected function getCacheNamespace(): string;
 
     /**
      * Get the cache key for the provided method.
-     *
-     * @return string
      */
     protected function getCacheKey(): string
     {
@@ -95,8 +91,6 @@ abstract class FacetCache
      * Perform the actual facet lookup.
      *
      * @param string $initMethod Name of params method to use to request facets
-     *
-     * @return array
      */
     protected function getFacetResults(string $initMethod): array
     {
@@ -129,8 +123,6 @@ abstract class FacetCache
      * Return facet information. This data may come from the cache.
      *
      * @param string $context Context of list to retrieve ('Advanced' or 'HomePage')
-     *
-     * @return array
      */
     public function getList(string $context = 'Advanced'): array
     {
@@ -163,8 +155,6 @@ abstract class FacetCache
 
     /**
      * Get results object used to retrieve facets.
-     *
-     * @return Results
      */
     public function getResults(): Results
     {

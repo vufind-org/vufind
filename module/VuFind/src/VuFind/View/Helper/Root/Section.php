@@ -71,8 +71,6 @@ class Section
 
     /**
      * Default template directory.
-     *
-     * @var string
      */
     protected string $defaultTemplateDir = 'Section';
 
@@ -85,15 +83,11 @@ class Section
 
     /**
      * Section.
-     *
-     * @var SectionInterface
      */
     protected SectionInterface $section;
 
     /**
      * Template to use for the section.
-     *
-     * @var ?string
      */
     protected ?string $template;
 
@@ -128,8 +122,6 @@ class Section
      * @param string       $key      Section key
      * @param array|string $config   Configuration or configuration path (optional)
      * @param ?string      $template File name of template used to render section (persistent, optional)
-     *
-     * @return static
      */
     public function __invoke(
         string $key,
@@ -180,8 +172,6 @@ class Section
      * @param array                  $context    Additional context to be merged with section context (optional)
      * @param PageRegion|string|null $pageRegion Page region in which the section is used (optional)
      * @param ?string                $template   File name of template used to render section (call specific, optional)
-     *
-     * @return string
      */
     public function render(
         array $context = [],

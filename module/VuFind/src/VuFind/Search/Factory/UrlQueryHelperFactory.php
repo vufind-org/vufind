@@ -46,8 +46,6 @@ class UrlQueryHelperFactory
 {
     /**
      * Name of class built by factory.
-     *
-     * @var string
      */
     protected string $helperClass = UrlQueryHelper::class;
 
@@ -55,8 +53,6 @@ class UrlQueryHelperFactory
      * Extract default settings from the search parameters.
      *
      * @param Params $params VuFind search parameters
-     *
-     * @return array
      */
     protected function getDefaults(Params $params): array
     {
@@ -75,8 +71,6 @@ class UrlQueryHelperFactory
      *
      * @param Params $params VuFind search parameters
      * @param array  $config Config options
-     *
-     * @return array
      */
     protected function addDefaultsToConfig(Params $params, array $config): array
     {
@@ -104,8 +98,6 @@ class UrlQueryHelperFactory
      *
      * @param Params $params VuFind search parameters
      * @param array  $config Config options
-     *
-     * @return array
      */
     protected function getUrlParams(Params $params, array $config): array
     {
@@ -151,8 +143,6 @@ class UrlQueryHelperFactory
      *
      * @param Params $params VuFind search parameters
      * @param array  $config Config options
-     *
-     * @return UrlQueryHelper
      */
     public function fromParams(Params $params, array $config = []): UrlQueryHelper
     {
@@ -168,8 +158,6 @@ class UrlQueryHelperFactory
      * If value is closure, call it and otherwise just return it.
      *
      * @param mixed $value Value
-     *
-     * @return mixed
      */
     protected function extractCallableValue(mixed $value): mixed
     {

@@ -126,10 +126,8 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock user.
-     *
-     * @return User
      */
-    protected function getMockUser()
+    protected function getMockUser(): MockObject&UserEntityInterface
     {
         $user = $this->createMock(UserEntityInterface::class);
         $user->method('getId')->willReturn(0);
@@ -138,8 +136,6 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock Login Token.
-     *
-     * @return MockObject&LoginTokenEntityInterface
      */
     protected function getMockLoginToken(): MockObject&LoginTokenEntityInterface
     {
@@ -154,10 +150,8 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock user table.
-     *
-     * @return LoginTokenServiceInterface
      */
-    protected function getMockLoginTokenService()
+    protected function getMockLoginTokenService(): MockObject&LoginTokenServiceInterface
     {
         return $this->createMock(LoginTokenServiceInterface::class);
     }
@@ -166,8 +160,6 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
      * Get cookie manager.
      *
      * @param array $cookies Cookies
-     *
-     * @return CookieManager
      */
     protected function getCookieManager(array $cookies): CookieManager
     {

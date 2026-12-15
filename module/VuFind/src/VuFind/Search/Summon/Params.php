@@ -49,23 +49,17 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Settings for all the facets.
-     *
-     * @var array
      */
     protected array $fullFacetSettings = [];
 
     /**
      * Settings for the date facet only.
-     *
-     * @var array
      */
     protected array $dateFacetSettings = [];
 
     /**
      * Config sections to search for facet labels if no override configuration
      * is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelSections
         = ['Advanced_Facets', 'HomePage_Facets', 'FacetsTop', 'Facets'];
@@ -73,8 +67,6 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Config sections to search for checkbox facet labels if no override
      * configuration is set.
-     *
-     * @var array
      */
     protected array $defaultFacetLabelCheckboxSections = ['CheckboxFacets'];
 
@@ -98,8 +90,6 @@ class Params extends \VuFind\Search\Base\Params
      * @param string  $newField Field name
      * @param ?string $newAlias Optional on-screen display label
      * @param bool    $ored     Should we treat this as an ORed facet?
-     *
-     * @return void
      */
     public function addFacet(string $newField, ?string $newAlias = null, bool $ored = false): void
     {
@@ -121,8 +111,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Reset the current facet configuration.
-     *
-     * @return void
      */
     public function resetFacetConfig(): void
     {
@@ -134,8 +122,6 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Get the full facet settings stored by addFacet -- these may include extra
      * parameters needed by the search results class.
-     *
-     * @return array
      */
     public function getFullFacetSettings(): array
     {
@@ -144,8 +130,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Get the date facet settings stored by addFacet.
-     *
-     * @return array
      */
     public function getDateFacetSettings(): array
     {
@@ -180,8 +164,6 @@ class Params extends \VuFind\Search\Base\Params
      * @param ?array $include        List of checkbox filters to return (null for all)
      * @param bool   $includeDynamic Should we include dynamically-generated
      * checkboxes that are not part of the include list above?
-     *
-     * @return array
      */
     public function getCheckboxFacets(
         ?array $include = null,
@@ -206,8 +188,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
     public function getBackendParameters(): ParamBag
     {
@@ -254,8 +234,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Set up facets based on VuFind settings.
-     *
-     * @return array
      */
     protected function getBackendFacetParameters(): array
     {
@@ -279,8 +257,6 @@ class Params extends \VuFind\Search\Base\Params
      * Set up filters based on VuFind settings.
      *
      * @param ParamBag $params Parameter collection to update
-     *
-     * @return void
      */
     public function createBackendFilterParameters(ParamBag $params): void
     {
@@ -357,8 +333,6 @@ class Params extends \VuFind\Search\Base\Params
      * @param string $value     Field value
      * @param string $operator  Operator (AND/OR/NOT)
      * @param bool   $translate Should we translate the label?
-     *
-     * @return array
      */
     protected function formatFilterListEntry(string $field, string $value, string $operator, bool $translate): array
     {
@@ -413,8 +387,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Initialize facet settings for the advanced search screen.
-     *
-     * @return void
      */
     public function initAdvancedFacets(): void
     {
@@ -429,8 +401,6 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Initialize facet settings for the home page.
-     *
-     * @return void
      */
     public function initHomePageFacets(): void
     {

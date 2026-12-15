@@ -123,8 +123,6 @@ class SiteMap extends AbstractMenu
      * @param string $setting    Setting
      * @param array  $context    Settings to be used in evaluation (optional)
      * @param string $contextKey Key identifying the context (optional)
-     *
-     * @return bool
      */
     public function isRequiredSetting(
         string $setting,
@@ -153,8 +151,6 @@ class SiteMap extends AbstractMenu
     /**
      * Get processed and filtered menu configuration with groups and items to
      * display.
-     *
-     * @return array
      */
     public function getMenu(): array
     {
@@ -174,8 +170,6 @@ class SiteMap extends AbstractMenu
      * Get available items for the site map page.
      *
      * @param array $menuArray Items or item to filter
-     *
-     * @return array
      */
     protected function filterAvailableForSiteMap(array $menuArray): array
     {
@@ -201,8 +195,6 @@ class SiteMap extends AbstractMenu
 
     /**
      * Get default menu configuration.
-     *
-     * @return array
      */
     public static function getDefaultMenuConfig(): array
     {

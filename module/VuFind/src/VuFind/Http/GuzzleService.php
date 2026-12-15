@@ -89,8 +89,6 @@ class GuzzleService implements HttpServiceInterface
      *
      * @param ?string $url     Target URL (required for proper proxy setup for non-local addresses)
      * @param ?float  $timeout Request timeout in seconds (overrides configuration)
-     *
-     * @return ClientInterface
      */
     public function createClient(?string $url = null, ?float $timeout = null): ClientInterface
     {
@@ -102,8 +100,6 @@ class GuzzleService implements HttpServiceInterface
      *
      * @param ?string $url     Target URL (required for proper proxy setup for non-local addresses)
      * @param ?float  $timeout Request timeout in seconds (overrides configuration)
-     *
-     * @return \GuzzleHttp\ClientInterface
      */
     public function createGuzzleClient(?string $url = null, ?float $timeout = null): \GuzzleHttp\ClientInterface
     {
@@ -117,8 +113,6 @@ class GuzzleService implements HttpServiceInterface
      * @param array  $params  Request parameters (query string)
      * @param float  $timeout Request timeout in seconds
      * @param array  $headers Request HTTP headers
-     *
-     * @return ResponseInterface
      */
     public function get(
         string $url,
@@ -143,8 +137,6 @@ class GuzzleService implements HttpServiceInterface
      * @param string  $type    Request body content type
      * @param float   $timeout Request timeout in seconds
      * @param array   $headers Request HTTP headers
-     *
-     * @return ResponseInterface
      */
     public function post(
         string $url,
@@ -174,8 +166,6 @@ class GuzzleService implements HttpServiceInterface
      *
      * @param array $params Parameters (either an associative key=>value array,
      * or a regular array of preformatted key=value strings)
-     *
-     * @return string
      */
     protected function createQueryString(array $params = []): string
     {
@@ -189,8 +179,6 @@ class GuzzleService implements HttpServiceInterface
      *
      * @param ?string $url     Target URL (required for proper proxy setup for non-local addresses)
      * @param ?float  $timeout Request timeout in seconds
-     *
-     * @return array
      */
     protected function getGuzzleConfig(?string $url, ?float $timeout): array
     {
@@ -268,8 +256,6 @@ class GuzzleService implements HttpServiceInterface
      * Check if given URL is a local address.
      *
      * @param ?string $url URL to check
-     *
-     * @return bool
      */
     protected function isLocal(?string $url): bool
     {

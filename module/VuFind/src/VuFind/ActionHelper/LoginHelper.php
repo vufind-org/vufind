@@ -109,8 +109,6 @@ class LoginHelper implements HelperInterface
      * @param ?string                $msg      Flash message to display on login screen
      * @param array                  $extras   Associative array of extra fields to store
      * @param bool                   $forward  True to forward, false to redirect
-     *
-     * @return ResponseInterface
      */
     public function forceLogin(
         ServerRequestInterface $request,
@@ -151,8 +149,6 @@ class LoginHelper implements HelperInterface
      * @param ServerRequestInterface $request               Request
      * @param ResponseInterface      $response              Response
      * @param bool                   $forwardToCatalogLogin Forward to catalog login if not logged in?
-     *
-     * @return array|ResponseInterface|null
      */
     public function catalogLogin(
         ServerRequestInterface $request,
@@ -239,8 +235,6 @@ class LoginHelper implements HelperInterface
      * What login method does the ILS use (password, email, vufind).
      *
      * @param string $target Login target (MultiILS only)
-     *
-     * @return string
      */
     public function getILSLoginMethod(string $target = ''): string
     {
@@ -253,8 +247,6 @@ class LoginHelper implements HelperInterface
 
     /**
      * Get settings required for displaying the catalog login form.
-     *
-     * @return array
      */
     public function getILSLoginSettings(): array
     {
@@ -283,8 +275,6 @@ class LoginHelper implements HelperInterface
      * @param ServerRequestInterface $request         Request
      * @param bool                   $allowCurrentUrl Whether the current URL is valid for followup
      * @param array                  $extras          Extra data for the followup
-     *
-     * @return void
      */
     public function setFollowupUrlToReferrer(
         ServerRequestInterface $request,
@@ -313,8 +303,6 @@ class LoginHelper implements HelperInterface
      *
      * @param ServerRequestInterface $request       Request
      * @param bool                   $checkRedirect Whether the query should be checked for param 'redirect'
-     *
-     * @return ?string
      */
     public function getAndClearFollowupUrl(
         ServerRequestInterface $request,
@@ -341,8 +329,6 @@ class LoginHelper implements HelperInterface
 
     /**
      * Unset the followup to trigger default behaviors.
-     *
-     * @return void
      */
     public function clearFollowupUrl(): void
     {
@@ -355,8 +341,6 @@ class LoginHelper implements HelperInterface
      * Check if referrer points to a likely login action.
      *
      * @param string $referrer Referrer
-     *
-     * @return bool
      */
     protected function referrerIsLoginAction(string $referrer): bool
     {

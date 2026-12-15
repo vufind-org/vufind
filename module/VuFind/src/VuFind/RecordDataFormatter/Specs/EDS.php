@@ -65,8 +65,6 @@ class EDS extends DefaultRecord
 
     /**
      * Initialize specs.
-     *
-     * @return void
      */
     protected function init(): void
     {
@@ -77,8 +75,6 @@ class EDS extends DefaultRecord
 
     /**
      * Get specs for EDS items rendered as multi line.
-     *
-     * @return array
      */
     protected function getItemsSpecs(): array
     {
@@ -97,8 +93,6 @@ class EDS extends DefaultRecord
 
     /**
      * Get method that maps items to a format for multi line rendering.
-     *
-     * @return callable
      */
     protected function getMultiLineItemMapper(): callable
     {
@@ -113,8 +107,6 @@ class EDS extends DefaultRecord
 
     /**
      * Get default specifications for displaying data in core metadata.
-     *
-     * @return array
      */
     public function getDefaultCoreSpecs(): array
     {
@@ -123,8 +115,6 @@ class EDS extends DefaultRecord
 
     /**
      * Get default specifications for displaying data in the result list.
-     *
-     * @return array
      */
     public function getDefaultResultListSpecs(): array
     {

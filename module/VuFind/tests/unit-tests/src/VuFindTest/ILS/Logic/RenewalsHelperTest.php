@@ -50,8 +50,6 @@ class RenewalsHelperTest extends TestCase
 {
     /**
      * Test adding renew details when using an external link.
-     *
-     * @return void
      */
     public function testAddRenewDetailsWithLink(): void
     {
@@ -76,8 +74,6 @@ class RenewalsHelperTest extends TestCase
 
     /**
      * Test adding renew details when using a form.
-     *
-     * @return void
      */
     public function testAddRenewDetailsWithForm(): void
     {
@@ -102,8 +98,6 @@ class RenewalsHelperTest extends TestCase
 
     /**
      * Test adding renew details when renewals are disabled.
-     *
-     * @return void
      */
     public function testAddRenewDetailsRenewalsDisabled(): void
     {
@@ -121,8 +115,6 @@ class RenewalsHelperTest extends TestCase
 
     /**
      * Test processing renewals with 'renewAll' button selected.
-     *
-     * @return void
      */
     public function testProcessRenewalsAll(): void
     {
@@ -168,8 +160,6 @@ class RenewalsHelperTest extends TestCase
 
     /**
      * Test processing renewals with 'renewSelected' and specific IDs.
-     *
-     * @return void
      */
     public function testProcessRenewalsSelected(): void
     {
@@ -215,8 +205,6 @@ class RenewalsHelperTest extends TestCase
 
     /**
      * Test processing renewals with 'renewSelected' and 'selectAll'.
-     *
-     * @return void
      */
     public function testProcessRenewalsSelectAll(): void
     {
@@ -261,8 +249,6 @@ class RenewalsHelperTest extends TestCase
 
     /**
      * Test processing renewals with no renewal buttons pressed.
-     *
-     * @return void
      */
     public function testProcessRenewalsNoAction(): void
     {
@@ -287,8 +273,6 @@ class RenewalsHelperTest extends TestCase
 
     /**
      * Test processing renewals when a button is pressed but no items are selected.
-     *
-     * @return void
      */
     public function testProcessRenewalsEmptySelection(): void
     {
@@ -315,8 +299,6 @@ class RenewalsHelperTest extends TestCase
 
     /**
      * Test process renews with CSRF validation failure.
-     *
-     * @return void
      */
     public function testProcessRenewalsCsrfFailure(): void
     {
@@ -353,8 +335,6 @@ class RenewalsHelperTest extends TestCase
 
     /**
      * Test processing renewals when ILS returns false.
-     *
-     * @return void
      */
     public function testProcessRenewalsSystemFailure(): void
     {

@@ -44,8 +44,6 @@ class FeedTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test illegal feed type.
-     *
-     * @return void
      */
     public function testIllegalLinkFeedType(): void
     {
@@ -59,8 +57,6 @@ class FeedTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test basic use of addOpensearchLink/getOpensearchLinks.
-     *
-     * @return void
      */
     public function testLinks(): void
     {

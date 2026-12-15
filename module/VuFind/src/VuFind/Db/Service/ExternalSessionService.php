@@ -47,8 +47,6 @@ class ExternalSessionService extends AbstractDbService implements
 {
     /**
      * Create a new external session entity.
-     *
-     * @return ExternalSessionEntityInterface
      */
     public function createEntity(): ExternalSessionEntityInterface
     {
@@ -60,8 +58,6 @@ class ExternalSessionService extends AbstractDbService implements
      *
      * @param string $localSessionId    Local (VuFind) session id
      * @param string $externalSessionId External session id
-     *
-     * @return ExternalSessionEntityInterface
      */
     public function addSessionMapping(
         string $localSessionId,
@@ -98,8 +94,6 @@ class ExternalSessionService extends AbstractDbService implements
      * Destroy data for the given session ID.
      *
      * @param string $sid Session ID to erase
-     *
-     * @return void
      */
     public function destroySession(string $sid): void
     {
