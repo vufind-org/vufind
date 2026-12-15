@@ -182,12 +182,10 @@ class GetItemStatuses extends AbstractBase implements
      * Based on settings and the number of callnumbers, return callnumber handler
      * Use callnumbers before pickValue is run.
      *
-     * @param array  $list           Array of callnumbers.
-     * @param string $displaySetting config.ini setting -- first, all or msg
-     *
-     * @return string
+     * @param ?array  $list           Array of callnumbers.
+     * @param ?string $displaySetting config.ini setting -- first, all or msg
      */
-    protected function getCallnumberHandler($list = null, $displaySetting = null)
+    protected function getCallnumberHandler(?array $list = null, ?string $displaySetting = null): string
     {
         if ($displaySetting == 'msg' && count($list) > 1) {
             return false;
@@ -304,7 +302,7 @@ class GetItemStatuses extends AbstractBase implements
      * } Summarized availability information
      */
     protected function getItemStatus(
-        $record,
+        array $record,
         string $locationSetting,
         string $callnumberSetting
     ): array {
@@ -462,7 +460,7 @@ class GetItemStatuses extends AbstractBase implements
      * @param array $simpleStatus Simple status result
      * @param array $values       Additional values for the template
      */
-    protected function getFullStatusData($record, $simpleStatus, array $values = []): array
+    protected function getFullStatusData(array $record, array $simpleStatus, array $values = []): array
     {
         // Default case: no extra holdings fields are shown
         $holdingsTextFieldsToShow = [];
