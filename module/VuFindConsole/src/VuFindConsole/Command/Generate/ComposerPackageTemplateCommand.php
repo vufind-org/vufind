@@ -35,6 +35,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Finder\Finder;
 use VuFind\Exception\FileAccess as FileAccessException;
 
 /**
@@ -202,7 +203,11 @@ class ComposerPackageTemplateCommand extends AbstractCommand
         $this->targetDirAbsolute = rtrim($input->getArgument('target_directory'), DIRECTORY_SEPARATOR);
         $this->output->writeln('Generating skeleton module in ' . $this->targetDirAbsolute . '...');
         if ($this->filesystem->exists($this->targetDirAbsolute)) {
-            $this->filesystem->remove($this->targetDirAbsolute);
+            $finder = new Finder();
+            $finder->in($this->targetDirAbsolute);
+            if ($finder->hasResults()) {
+                throw new \Exception('Directory exists and is not empty: ' . $this->targetDirAbsolute);
+            }
         }
         $this->filesystem->mkdir($this->targetDirAbsolute);
 
