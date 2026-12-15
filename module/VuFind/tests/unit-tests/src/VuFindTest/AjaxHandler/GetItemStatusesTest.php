@@ -68,7 +68,6 @@ class GetItemStatusesTest extends AjaxHandlerTestCase
      * @param ?GetThisLoader             $getThis                   GetThisLoader
      * @param ?RouteHelper               $routeHelper               RouteHelper
      *
-     * @return GetItemStatuses
      * @throws Exception
      */
     protected function getHandler(
@@ -95,8 +94,6 @@ class GetItemStatusesTest extends AjaxHandlerTestCase
 
     /**
      * Provider for testStatusesSorting.
-     *
-     * @return Generator
      */
     public static function provideDataStatusesSorting(): Generator
     {
@@ -218,7 +215,6 @@ class GetItemStatusesTest extends AjaxHandlerTestCase
      * @param array $filters  Search filters
      * @param array $config   Config
      *
-     * @return void
      * @throws Exception
      */
     #[DataProvider('provideDataStatusesSorting')]

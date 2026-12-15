@@ -137,8 +137,6 @@ class GetItemStatuses extends AbstractBase implements
      *
      * @param string $transPrefix Translation prefix
      * @param array  $list        List of values to translate
-     *
-     * @return array
      */
     protected function translateList(string $transPrefix, array $list): array
     {
@@ -158,8 +156,6 @@ class GetItemStatuses extends AbstractBase implements
      * @param string      $mode        config.ini setting -- first, all or msg
      * @param string      $msg         Message to display if $mode == "msg"
      * @param bool|string $transPrefix Translator prefix to apply to values (false to omit translation of values)
-     *
-     * @return array
      */
     protected function pickValue(
         array $rawList,
@@ -203,8 +199,6 @@ class GetItemStatuses extends AbstractBase implements
      * Reduce an array of service names to a human-readable string.
      *
      * @param array $rawServices Names of available services
-     *
-     * @return array
      */
     protected function reduceServices(array $rawServices): array
     {
@@ -257,8 +251,6 @@ class GetItemStatuses extends AbstractBase implements
      * @param ServerRequestInterface $request           Request
      * @param string                 $callnumberSetting The callnumber mode setting
      * @param array                  $callnumbers       Callnumbers to render
-     *
-     * @return string
      */
     protected function renderCallnumbers(
         ServerRequestInterface $request,
@@ -469,8 +461,6 @@ class GetItemStatuses extends AbstractBase implements
      * @param array $record       Record
      * @param array $simpleStatus Simple status result
      * @param array $values       Additional values for the template
-     *
-     * @return array
      */
     protected function getFullStatusData(array $record, array $simpleStatus, array $values = []): array
     {
@@ -503,8 +493,6 @@ class GetItemStatuses extends AbstractBase implements
      * @param array   $locations         Available locations
      * @param string  $callnumberSetting Callnumber setting
      * @param ?string $id                Holding id
-     *
-     * @return array
      */
     public function getLocationList(array $locations, string $callnumberSetting, ?string $id): array
     {
@@ -552,8 +540,6 @@ class GetItemStatuses extends AbstractBase implements
      * @param array<string,mixed> $sortingFields Config on how to sort the fields
      *                                           (first values are prioritized for sorting)
      * @param array               $extras        Extra data to be used by the sorting method
-     *
-     * @return void
      */
     protected function sortStatuses(array &$holdings, array $sortingFields, array $extras = []): void
     {
@@ -592,8 +578,6 @@ class GetItemStatuses extends AbstractBase implements
      * @param string $callnumberSetting Setting for callnumber
      * @param mixed  $locationSetting   Setting for location
      * @param bool   $attachRecord      Whether to attach the record in the array
-     *
-     * @return array
      */
     protected function parseRecordStatusFromIlsData(
         array $ids,
