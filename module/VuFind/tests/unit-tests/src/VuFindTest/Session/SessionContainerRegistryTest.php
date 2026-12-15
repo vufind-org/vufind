@@ -31,7 +31,7 @@ namespace VuFindTest\Session;
 
 use Generator;
 use Laminas\Session\Container;
-use Laminas\Session\SessionManager;
+use Laminas\Session\ManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\Session\SessionContainerRegistry;
 
@@ -51,13 +51,11 @@ class SessionContainerRegistryTest extends \PHPUnit\Framework\TestCase
     /**
      * Get a registry object.
      *
-     * @param ?SessionManager $sessionManager Session manager (or null to create default stub)
-     *
-     * @return SessionContainerRegistry
+     * @param ?ManagerInterface $sessionManager Session manager (or null to create default stub)
      */
-    protected function getRegistry(?SessionManager $sessionManager = null): SessionContainerRegistry
+    protected function getRegistry(?ManagerInterface $sessionManager = null): SessionContainerRegistry
     {
-        return new SessionContainerRegistry($sessionManager ?? $this->createStub(SessionManager::class));
+        return new SessionContainerRegistry($sessionManager ?? $this->createStub(ManagerInterface::class));
     }
 
     /**
@@ -76,8 +74,6 @@ class SessionContainerRegistryTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $id             Container ID to request
      * @param bool   $expectedResult Expected result
-     *
-     * @return void
      */
     #[DataProvider('hasProvider')]
     public function testHas(string $id, bool $expectedResult): void
@@ -87,8 +83,6 @@ class SessionContainerRegistryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the get method.
-     *
-     * @return void
      */
     public function testGet(): void
     {

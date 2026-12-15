@@ -3,7 +3,10 @@
 declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
+use Rector\CodeQuality\Rector\Equal\UseIdenticalOverEqualWithSameTypeRector;
 use Rector\Config\RectorConfig;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
+use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
 use Rector\PHPUnit\CodeQuality\Rector\ClassMethod\BareCreateMockAssignToDirectUseRector;
 use Rector\PHPUnit\CodeQuality\Rector\Expression\AssertArrayCastedObjectToAssertSameRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertIssetToSpecificMethodRector;
@@ -38,6 +41,11 @@ return RectorConfig::configure()
         ExpressionCreateMockToCreateStubRector::class, // buggy, replaces method on wrong classes as of 2.4.3
         DeclareStrictTypesTestsRector::class,
         FinalizeTestCaseClassRector::class,
+    ])
+    ->withRules([
+        RemoveUselessReturnTagRector::class,
+        RemoveUselessVarTagRector::class,
+        UseIdenticalOverEqualWithSameTypeRector::class,
     ])
     ->withTypeCoverageLevel(0)
     ->withDeadCodeLevel(6)

@@ -29,7 +29,7 @@
 
 namespace VuFindTest\AjaxHandler;
 
-use Laminas\Session\SessionManager;
+use Laminas\Session\ManagerInterface;
 use VuFind\AjaxHandler\SystemStatus;
 use VuFind\Db\Service\SessionServiceInterface;
 use VuFind\ILS\Connection;
@@ -53,18 +53,16 @@ class SystemStatusTest extends AjaxHandlerTestCase
     /**
      * Get SystemStatus Ajax handler.
      *
-     * @param ?SessionManager          $sessionManager Session manager
+     * @param ?ManagerInterface        $sessionManager Session manager
      * @param ?ResultsManager          $resultsManager Results plugin manager
      * @param array                    $config         Config
      * @param ?SessionServiceInterface $sessionService Session service
      * @param ?SearchService           $searchService  Search service
      * @param ?Connection              $ilsConnection  ILS connection
      * @param bool                     $accessGranted  If access is granted
-     *
-     * @return SystemStatus
      */
     protected function getHandler(
-        ?SessionManager $sessionManager = null,
+        ?ManagerInterface $sessionManager = null,
         ?ResultsManager $resultsManager = null,
         array $config = [],
         ?SessionServiceInterface $sessionService = null,
@@ -72,7 +70,7 @@ class SystemStatusTest extends AjaxHandlerTestCase
         ?Connection $ilsConnection = null,
         bool $accessGranted = true
     ): SystemStatus {
-        $sessionManager ??= $this->createMock(SessionManager::class);
+        $sessionManager ??= $this->createMock(ManagerInterface::class);
         $resultsManager ??= $this->createMock(ResultsManager::class);
         $sessionService ??= $this->createMock(SessionServiceInterface::class);
         $searchService ??= $this->createMock(SearchService::class);
@@ -95,8 +93,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's response if access is denied.
-     *
-     * @return void
      */
     public function testAccessDenied(): void
     {
@@ -108,8 +104,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's "health check file" response.
-     *
-     * @return void
      */
     public function testHealthCheckFile(): void
     {
@@ -121,8 +115,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's Solr failure response.
-     *
-     * @return void
      */
     public function testSolrFailure(): void
     {
@@ -143,8 +135,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's EDS failure response.
-     *
-     * @return void
      */
     public function testEDSFailure(): void
     {
@@ -161,8 +151,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's database failure response.
-     *
-     * @return void
      */
     public function testDatabaseFailure(): void
     {
@@ -179,8 +167,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's ILS failure response.
-     *
-     * @return void
      */
     public function testILSFailure(): void
     {
@@ -197,12 +183,10 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's successful response.
-     *
-     * @return void
      */
     public function testSuccessfulResponse(): void
     {
-        $sessionManager = $this->createMock(SessionManager::class);
+        $sessionManager = $this->createMock(ManagerInterface::class);
         $sessionManager->expects($this->exactly(2))->method('destroy');
         $resultsManager = $this->createMock(ResultsManager::class);
 
@@ -234,8 +218,6 @@ class SystemStatusTest extends AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's does not check a component if disabled.
-     *
-     * @return void
      */
     public function testDisabledSettings(): void
     {

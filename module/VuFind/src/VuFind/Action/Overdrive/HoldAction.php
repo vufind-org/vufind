@@ -55,8 +55,6 @@ class HoldAction extends AbstractOverdriveAction implements LoggerAwareInterface
 
     /**
      * Overdrive action definitions.
-     *
-     * @var array
      */
     protected array $actions = [
         'checkoutConfirm' => ['titleCode' => 'od_checkout', 'resMeth' => 'getConfirmCheckoutRes'],
@@ -83,8 +81,6 @@ class HoldAction extends AbstractOverdriveAction implements LoggerAwareInterface
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -309,7 +305,7 @@ class HoldAction extends AbstractOverdriveAction implements LoggerAwareInterface
         $result = $this->overdriveConnector->suspendHold($od_id, $holdEmail, $suspensionType, $suspendValue);
 
         if ($result->status) {
-            if ($suspensionType == 'indefinite') {
+            if ($suspensionType === 'indefinite') {
                 $result->code = 'od_hold_susp_indef';
             } else {
                 $result->code = 'od_hold_redelivery';

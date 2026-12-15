@@ -29,6 +29,8 @@
 
 namespace VuFindTest\Integration\View\Helper\Root;
 
+use VuFind\Http\RouteHelper;
+use VuFind\Http\ServerUrlHelper;
 use VuFind\View\Helper\Root\ResultFeed;
 
 /**
@@ -49,22 +51,17 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
         // Give up if we're not running in CI:
         if (!$this->continuousIntegrationRunning()) {
             $this->markTestSkipped('Continuous integration not running.');
-            return;
         }
     }
 
     /**
      * Get plugins to register to support view helper being tested.
-     *
-     * @return array
      */
     protected function getPlugins(): array
     {
@@ -87,7 +84,7 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
             ->setConstructorArgs([
                 $router,
                 $memory,
-                $url,
+                new RouteHelper(fn () => $url),
                 $searchOptionsManager,
                 $translate,
                 $truncate,
@@ -96,16 +93,11 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
             ->getMock();
         $recordLinker->method('getUrl')->willReturn('test/url');
 
-        $serverUrl = $this->createMock(\Laminas\View\Helper\ServerUrl::class);
-        $serverUrl->method('__invoke')->willReturn('http://server/url');
-
-        return compact('currentPath', 'record', 'recordLinker') + ['serverurl' => $serverUrl];
+        return compact('currentPath', 'record', 'recordLinker');
     }
 
     /**
      * Data provider for testRSS.
-     *
-     * @return \Iterator
      */
     public static function rssProvider(): \Iterator
     {
@@ -121,8 +113,6 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $options      Options to pass to the ResultFeed object.
      * @param string $expectedLink The link URL we expect to find in the first result in the feed.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('rssProvider')]
     public function testRSS(array $options, string $expectedLink): void
@@ -140,8 +130,11 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
         $results = $this->getResultsObject();
         $results->getParams()->initFromRequest($request);
         $plugins = $this->getPlugins();
+        $serverUrlHelper = $this->createMock(ServerUrlHelper::class);
+        $serverUrlHelper->method('getUrlForPath')->willReturn('http://server/url');
+
         $helper = new ResultFeed(
-            $plugins['serverurl'],
+            $serverUrlHelper,
             $plugins['currentPath'],
             $plugins['recordLinker'],
             $plugins['record'],

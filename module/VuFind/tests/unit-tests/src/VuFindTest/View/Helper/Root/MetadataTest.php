@@ -30,6 +30,7 @@
 namespace VuFindTest\View\Helper\Root;
 
 use Laminas\View\Helper\HeadMeta;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\MetadataVocabulary\PluginManager;
 use VuFind\MetadataVocabulary\PRISM;
 use VuFind\View\Helper\Root\Metadata;
@@ -62,10 +63,8 @@ class MetadataTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock HeadMeta helper.
-     *
-     * @return HeadMeta
      */
-    protected function getMetaHelper()
+    protected function getMetaHelper(): MockObject&HeadMeta
     {
         $mock = $this->createMock(HeadMeta::class);
         $mock->expects($this->once())->method('__call')
@@ -84,10 +83,8 @@ class MetadataTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock plugin manager.
-     *
-     * @return PluginManager
      */
-    protected function getPluginManager()
+    protected function getPluginManager(): MockObject&PluginManager
     {
         $mock = $this->getMockBuilder(PluginManager::class)
             ->disableOriginalConstructor()

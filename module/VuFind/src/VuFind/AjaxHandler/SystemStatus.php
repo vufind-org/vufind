@@ -30,7 +30,7 @@
 
 namespace VuFind\AjaxHandler;
 
-use Laminas\Session\SessionManager;
+use Laminas\Session\ManagerInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Db\Service\SessionServiceInterface;
 use VuFind\Exception\Forbidden;
@@ -59,8 +59,6 @@ class SystemStatus extends AbstractBase implements \Psr\Log\LoggerAwareInterface
 
     /**
      * Default status check config.
-     *
-     * @var array
      */
     protected array $defaultStatusCheckConfig = [
         'index' => 'default_enabled',
@@ -72,7 +70,7 @@ class SystemStatus extends AbstractBase implements \Psr\Log\LoggerAwareInterface
     /**
      * Constructor.
      *
-     * @param SessionManager          $sessionManager Session manager
+     * @param ManagerInterface        $sessionManager Session manager
      * @param ResultsManager          $resultsManager Results manager
      * @param array                   $config         Top-level VuFind configuration (config.ini)
      * @param SessionServiceInterface $sessionService Session database service
@@ -80,7 +78,7 @@ class SystemStatus extends AbstractBase implements \Psr\Log\LoggerAwareInterface
      * @param Connection              $ils            ILS connection
      */
     public function __construct(
-        protected SessionManager $sessionManager,
+        protected ManagerInterface $sessionManager,
         protected ResultsManager $resultsManager,
         #[Autowire(config: 'config')]
         protected array $config,
@@ -146,8 +144,6 @@ class SystemStatus extends AbstractBase implements \Psr\Log\LoggerAwareInterface
 
     /**
      * Check the index connection.
-     *
-     * @return array
      */
     protected function indexCheck(): array
     {
@@ -167,8 +163,6 @@ class SystemStatus extends AbstractBase implements \Psr\Log\LoggerAwareInterface
 
     /**
      * Check the EDS connection.
-     *
-     * @return array
      */
     protected function edsCheck(): array
     {
@@ -186,8 +180,6 @@ class SystemStatus extends AbstractBase implements \Psr\Log\LoggerAwareInterface
 
     /**
      * Check the database connection.
-     *
-     * @return array
      */
     protected function databaseCheck(): array
     {
@@ -204,8 +196,6 @@ class SystemStatus extends AbstractBase implements \Psr\Log\LoggerAwareInterface
 
     /**
      * Check the ils connection.
-     *
-     * @return array
      */
     protected function ilsCheck(): array
     {

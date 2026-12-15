@@ -60,8 +60,6 @@ class RedirectActionTest extends AbstractActionTestCase
      * @param ?UrlShortenerInterface     $shortener      URL shortener (defaults to a stub)
      * @param ?RedirectHelper            $redirectHelper Redirect helper to register (null for none)
      * @param ?TemplateRendererInterface $renderer       Template renderer (defaults to a stub)
-     *
-     * @return RedirectAction
      */
     protected function buildAction(
         string $redirectMethod,
@@ -82,8 +80,6 @@ class RedirectActionTest extends AbstractActionTestCase
      * Build a request whose route match carries the given short-link id (or none).
      *
      * @param ?string $id Short-link id
-     *
-     * @return ServerRequestInterface
      */
     protected function requestWithId(?string $id): ServerRequestInterface
     {
@@ -92,8 +88,6 @@ class RedirectActionTest extends AbstractActionTestCase
 
     /**
      * Test that a resolved URL shorter than the configured threshold redirects via an HTTP header.
-     *
-     * @return void
      */
     public function testThresholdShortUrlRedirectsViaHttp(): void
     {
@@ -111,33 +105,22 @@ class RedirectActionTest extends AbstractActionTestCase
 
     /**
      * Test that a resolved URL longer than the configured threshold redirects via an HTML template.
-     *
-     * @return void
      */
     public function testThresholdLongUrlRedirectsViaHtml(): void
     {
         $longUrl = 'https://vufind.org/' . str_repeat('a', 50);
         $shortener = $this->createMock(UrlShortenerInterface::class);
         $shortener->method('resolve')->with('abc')->willReturn($longUrl);
-        $captured = [];
-        $renderer = $this->createMock(TemplateRendererInterface::class);
-        $renderer->method('renderTemplate')->willReturnCallback(
-            function ($request, $response, ?string $template, array $params) use (&$captured) {
-                $captured = $params;
-                return $response;
-            }
-        );
+        $renderer = $this->getCapturingRenderer();
 
         $action = $this->buildAction('threshold:10', shortener: $shortener, renderer: $renderer);
         $action($this->requestWithId('abc'), new Response());
 
-        $this->assertSame(['redirectTarget' => $longUrl, 'redirectDelay' => 3], $captured);
+        $this->assertSame(['redirectTarget' => $longUrl, 'redirectDelay' => 3], $this->capturedTemplateParams);
     }
 
     /**
      * Test that an explicitly configured "http" method redirects via an HTTP header.
-     *
-     * @return void
      */
     public function testExplicitHttpMethodRedirectsViaHttp(): void
     {
@@ -155,8 +138,6 @@ class RedirectActionTest extends AbstractActionTestCase
 
     /**
      * Test that an unknown redirect method throws a BadConfig exception.
-     *
-     * @return void
      */
     public function testInvalidRedirectMethodThrowsBadConfig(): void
     {
@@ -172,8 +153,6 @@ class RedirectActionTest extends AbstractActionTestCase
 
     /**
      * Data provider for testRendersNotFoundPageWhenUnresolvable().
-     *
-     * @return \Iterator
      */
     public static function notFoundProvider(): \Iterator
     {
@@ -186,8 +165,6 @@ class RedirectActionTest extends AbstractActionTestCase
      * Test that a missing or unresolvable short-link id renders the not-found page.
      *
      * @param ?string $id short-link id
-     *
-     * @return void
      */
     #[DataProvider('notFoundProvider')]
     public function testRendersNotFoundPageWhenUnresolvable(?string $id): void

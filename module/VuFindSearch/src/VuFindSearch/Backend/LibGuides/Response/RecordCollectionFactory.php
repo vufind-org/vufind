@@ -42,8 +42,6 @@ class RecordCollectionFactory extends \VuFindSearch\Response\AbstractJsonRecordC
 {
     /**
      * Get the class name of the record collection to use by default.
-     *
-     * @return string
      */
     protected function getDefaultRecordCollectionClass(): string
     {
@@ -54,8 +52,6 @@ class RecordCollectionFactory extends \VuFindSearch\Response\AbstractJsonRecordC
      * Given a backend response, return an array of documents.
      *
      * @param array $response Backend response
-     *
-     * @return array
      */
     protected function getDocumentListFromResponse($response): array
     {

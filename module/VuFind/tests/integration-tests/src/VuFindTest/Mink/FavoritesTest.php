@@ -55,8 +55,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -67,8 +65,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
      * Perform a search and return the page after submitting the form.
      *
      * @param string $query Search query to run
-     *
-     * @return Element
      */
     protected function goToSearch(string $query = 'Dewey'): element
     {
@@ -84,8 +80,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
      * clicking the first record.
      *
      * @param string $query Search query to run
-     *
-     * @return Element
      */
     protected function goToRecord(string $query = 'Dewey'): Element
     {
@@ -99,8 +93,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
      * Strip off the hash segment of a URL.
      *
      * @param string $url URL to strip
-     *
-     * @return string
      */
     protected function stripHash(string $url): string
     {
@@ -111,8 +103,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test adding a record to favorites (from the record page) while creating a
      * new account.
-     *
-     * @return void
      */
     public function testAddRecordToFavoritesNewAccount(): void
     {
@@ -181,8 +171,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test adding a record to favorites (from the record page) using an existing
      * account that is not yet logged in.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
     public function testAddRecordToFavoritesLogin(): void
@@ -230,8 +218,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test adding a record to favorites (from the record page) using an existing
      * account that is already logged in.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
     public function testAddRecordToFavoritesLoggedIn(): void
@@ -254,8 +240,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test adding a record to favorites (from the search results) while creating a
      * new account.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
     public function testAddSearchItemToFavoritesNewAccount(): void
@@ -328,8 +312,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test adding a record to favorites (from the search results) using an existing
      * account that is not yet logged in.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddSearchItemToFavoritesNewAccount')]
     public function testAddSearchItemToFavoritesLogin(): void
@@ -372,8 +354,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test adding a record to favorites (from the search results) using an existing
      * account that is already logged in.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddSearchItemToFavoritesLogin')]
     public function testAddSearchItemToFavoritesLoggedIn(): void
@@ -413,7 +393,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
      * @param Element $page  Active page
      * @param array   $order Titles in expected order
      *
-     * @return void
      * @throws InvalidArgumentException
      * @throws UnsupportedDriverActionException
      * @throws DriverException
@@ -429,8 +408,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that we can sort lists.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddSearchItemToFavoritesLoggedIn')]
     public function testListSorting(): void
@@ -470,8 +447,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that we can facet filters by tag.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddSearchItemToFavoritesLoggedIn')]
     public function testFavoriteFaceting(): void
@@ -511,8 +486,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that lists can be tagged when the optional setting is activated.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddSearchItemToFavoritesNewAccount')]
     public function testTaggedList(): void
@@ -554,8 +527,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
      * Login and go to account home.
      *
      * @param string $username The username to log in as (default = "username1").
-     *
-     * @return DocumentElement
      */
     protected function goToUserAccount(string $username = 'username1'): DocumentElement
     {
@@ -579,17 +550,12 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Adjust configs for bulk testing, then go to user account.
      *
-     * @return DocumentElement
+     * @param array $extraConfig Extra config settings
      */
-    protected function setupBulkTest(): DocumentElement
+    protected function setupBulkTest($extraConfig = []): DocumentElement
     {
-        $this->changeConfigs(
-            ['config' =>
-                [
-                    'Mail' => ['testOnly' => 1],
-                ],
-            ]
-        );
+        $extraConfig['config']['Mail']['testOnly'] = 1;
+        $this->changeConfigs($extraConfig);
         return $this->goToUserAccount();
     }
 
@@ -598,8 +564,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
      * lightbox.
      *
      * @param Element $page Page element
-     *
-     * @return void
      */
     protected function checkForNonSelectedMessage(Element $page): void
     {
@@ -614,8 +578,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
      * Select all of the items currently in the cart lightbox.
      *
      * @param Element $page Page element
-     *
-     * @return void
      */
     protected function selectAllItemsInList(Element $page): void
     {
@@ -626,8 +588,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the email control works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
     public function testBulkEmail(): void
@@ -654,9 +614,58 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Test that the single cite control works.
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
+    public function testSingleCite(): void
+    {
+        $this->changeConfigs(['config' => ['Citation' => ['list_single' => true]]]);
+        $page = $this->goToUserAccount();
+
+        // Click cite link
+        $this->clickCss($page, '.result-links .cite');
+        $this->waitForPageLoad($page);
+
+        // Check that citations are rendered
+        $this->waitForPageLoad($page);
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->assertStringContainsString(
+                'Person, F',
+                $this->findCssAndGetText($page, '#modal #citation-' . $format)
+            );
+        }
+    }
+
+    /**
+     * Test that the bulk cite control works.
+     */
+    #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
+    public function testBulkCite(): void
+    {
+        $page = $this->setupBulkTest(['config' => ['Citation' => ['list_bulk' => true]]]);
+
+        // First try clicking without selecting anything:
+        $button = $this->findCss($page, '[name=bulkActionForm] [name=cite]');
+        $button->click();
+        $this->checkForNonSelectedMessage($page);
+
+        // Now do it for real -- we should get an cite option list:
+        $this->selectAllItemsInList($page);
+        $button->click();
+
+        // Check that citations are rendered
+        $this->waitForPageLoad($page);
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->findCss($page, '#modal #tab-button-' . $format);
+            $this->assertStringContainsString(
+                'Person, F',
+                $this->findCssAndGetText($page, '#modal .tab-pane #citation-' . $format . '-0')
+            );
+        }
+    }
+
+    /**
      * Test that the export control works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
     public function testBulkExport(): void
@@ -684,8 +693,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the print control works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
     public function testBulkPrint(): void
@@ -713,8 +720,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that it is possible to email a public list.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
     #[\PHPUnit\Framework\Attributes\Depends('testAddSearchItemToFavoritesNewAccount')]
@@ -757,8 +762,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that a public list can be displayed as a channel.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testEmailPublicList')]
     public function testPublicListChannel(): void
@@ -784,8 +787,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testListTaggingToDisplayChannel.
-     *
-     * @return \Iterator
      */
     public static function getListTagData(): \Iterator
     {
@@ -841,8 +842,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
      * @param array  $channelConfig Config array for listitems channel
      * @param bool   $caseSensitive Use case sensitive tags?
      * @param bool   $matchExpected Do we expect the list to show up in channel?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testEmailPublicList')]
     #[\PHPUnit\Framework\Attributes\DataProvider('getListTagData')]
@@ -893,8 +892,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that public list indicator appears as expected.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testEmailPublicList')]
     #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesLogin')]
@@ -934,8 +931,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that individual favorite items can be deleted.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddSearchItemToFavoritesNewAccount')]
     public function testDeleteSingleFavoriteItem(): void
@@ -969,8 +964,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the bulk delete control works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddRecordToFavoritesNewAccount')]
     public function testBulkDelete(): void
@@ -997,8 +990,6 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

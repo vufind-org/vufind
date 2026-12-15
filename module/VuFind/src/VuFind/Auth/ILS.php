@@ -35,6 +35,7 @@ use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\UserServiceInterface;
 use VuFind\Exception\Auth as AuthException;
 use VuFind\Exception\ILS as ILSException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * ILS authentication module.
@@ -62,6 +63,7 @@ class ILS extends AbstractBase
      * @param \VuFind\Auth\ILSAuthenticator $authenticator      ILS authenticator
      * @param ?EmailAuthenticator           $emailAuthenticator Email authenticator
      */
+    #[Autowire]
     public function __construct(
         \VuFind\ILS\Connection $connection,
         protected \VuFind\Auth\ILSAuthenticator $authenticator,
@@ -126,20 +128,16 @@ class ILS extends AbstractBase
         $username = trim($request->getPost()->get('username', ''));
         $password = trim($request->getPost()->get('password', ''));
         $loginMethod = $this->getILSLoginMethod();
-        $rememberMe = (bool)$request->getPost()->get('remember_me', false);
 
-        return $this->handleLogin($username, $password, $loginMethod, $rememberMe);
+        return $this->handleLogin($username, $password, $loginMethod);
     }
 
     /**
      * Does this authentication method support password recovery.
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function supportsPasswordRecovery(?string $target = null): bool
     {
         return !empty($this->getCatalog()->checkFunction('resetPassword'));
@@ -147,8 +145,6 @@ class ILS extends AbstractBase
 
     /**
      * Does this authentication method support password changing.
-     *
-     * @return bool
      */
     public function supportsPasswordChange(): bool
     {
@@ -166,8 +162,6 @@ class ILS extends AbstractBase
      * Password policy for a new password (e.g. minLength, maxLength).
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return array
      */
     public function getPasswordPolicy(?string $target = null): array
     {
@@ -307,8 +301,6 @@ class ILS extends AbstractBase
      * @param string $target      MultiILS login target
      * @param string $username    User name
      * @param string $loginMethod Login method
-     *
-     * @return ?array
      */
     protected function handlePreAuthentication(
         string $target,
@@ -349,12 +341,11 @@ class ILS extends AbstractBase
      * @param string $username    User name
      * @param string $password    Password
      * @param string $loginMethod Login method
-     * @param bool   $rememberMe  Whether to remember the login
      *
      * @throws AuthException
      * @return UserEntityInterface Processed User object.
      */
-    protected function handleLogin($username, $password, $loginMethod, $rememberMe)
+    protected function handleLogin($username, $password, $loginMethod)
     {
         if ($password == '') {
             throw new AuthException('authentication_error_blank');
@@ -455,7 +446,7 @@ class ILS extends AbstractBase
     protected function validatePasswordUpdate($params, ?string $target = null)
     {
         // Needs a password
-        if (trim($params['password']) == '') {
+        if (trim($params['password']) === '') {
             throw new AuthException('Password cannot be blank');
         }
         // Passwords don't match

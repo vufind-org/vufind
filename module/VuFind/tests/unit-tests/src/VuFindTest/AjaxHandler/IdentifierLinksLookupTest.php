@@ -126,6 +126,7 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      *
      * @return array
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getHandlerResults($requested = [['doi' => 'bar']])
     {
         $serverUrlHelper = $this->createMock(ServerUrlHelper::class);
@@ -170,6 +171,7 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
             );
 
         $this->container->set(TemplateRendererInterface::class, $mockRenderer);
+        $this->container->set('ViewHelperManager', $viewHelperManager);
 
         $handler = $this->getAutowiredObject(IdentifierLinksLookup::class, $this->container);
         $request = $this->getRequest(content: json_encode($requested));
@@ -178,8 +180,6 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Data provider for testSingleLookup.
-     *
-     * @return array
      */
     public static function getTestSingleLookupData(): array
     {
@@ -219,8 +219,6 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      * @param array  $config     Configuration
      * @param bool   $newWindow  Expected "new window" setting
      * @param string $remoteIcon Expected icon value
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestSingleLookupData')]
     public function testSingleLookup(

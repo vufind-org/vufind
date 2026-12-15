@@ -332,7 +332,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Psr\Log
 
         // If we found other statuses or if we failed to find "Not Charged,"
         // the item is not available!
-        $available = (count($otherStatuses) == 0 && $notCharged);
+        $available = (count($otherStatuses) === 0 && $notCharged);
 
         return ['available' => $available, 'otherStatuses' => $otherStatuses];
     }
@@ -1062,9 +1062,8 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Psr\Log
      * @throws DateException
      * @throws ILSException
      * @return array Keyed data
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function processHoldingData($data, $id, $patron = null)
     {
         $holding = [];
@@ -1155,9 +1154,8 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Psr\Log
      * @return array         On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $possibleQueries = [];
@@ -1204,6 +1202,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Psr\Log
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         // Return empty array if purchase history is disabled or embedded
@@ -1303,7 +1302,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Psr\Log
                     : null;
 
                 if (
-                    (null !== $primary && ($primary == $compareLogin
+                    (null !== $primary && ($primary === $compareLogin
                     || $primary == $this->sanitizePIN($compareLogin)))
                     || ($fallbackLoginField && null === $primary
                     && $fallback == $compareLogin)
@@ -1433,9 +1432,8 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Psr\Log
      *
      * @throws DateException
      * @return array Keyed data for display by template files
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function processMyTransactionsData($sqlRow, $patron = false)
     {
         // Convert Voyager Format to display format
@@ -2101,9 +2099,8 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Psr\Log
      * @param array  $details  Item details from getHoldings return array
      *
      * @return string          URL to ILS's OPAC's place hold screen.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getHoldLink($recordId, $details)
     {
         // There is no easy way to link directly to hold screen; let's just use
@@ -2336,9 +2333,8 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Psr\Log
      * @param array $patron Patron Data
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getRecentlyReturnedBibs(
         $limit = 30,
         $maxage = 30,
@@ -2388,9 +2384,8 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Psr\Log
      * @param array $patron Patron Data
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getTrendingBibs($limit = 30, $maxage = 30, $patron = null)
     {
         $recordList = [];
@@ -2486,8 +2481,6 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Psr\Log
      * Convert string from ISO 8859-1 into UTF-8.
      *
      * @param string $iso88591 String to convert
-     *
-     * @return string
      */
     protected function utf8Encode(string $iso88591): string
     {

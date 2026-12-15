@@ -52,7 +52,6 @@ class StringHandler extends AbstractBase
      *
      * @param array $condition Optionally used for handler specific parameters
      *
-     * @return string
      * @throws ConditionException
      */
     protected function getBaseValue(array $condition): string

@@ -50,8 +50,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -60,8 +58,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get a reference to a standard search results page.
-     *
-     * @return Element
      */
     protected function getSearchResultsPage(): Element
     {
@@ -80,8 +76,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      * and then running a search.
      *
      * @param array $extraConfig Extra config settings
-     *
-     * @return Element
      */
     protected function setUpGenericBulkTest($extraConfig = []): Element
     {
@@ -98,8 +92,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param Element $page           Page element
      * @param string  $buttonSelector CSS selector for the element to click
-     *
-     * @return void
      */
     protected function openLightboxAndCheckForNonSelectedMessage(Element $page, string $buttonSelector): void
     {
@@ -118,8 +110,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      * @param Element $page  Page element
      * @param int     $count Number of selected items
      * @param int     $limit Action limit
-     *
-     * @return void
      */
     protected function checkForLimitExceededMessage(Element $page, $count, $limit): void
     {
@@ -134,8 +124,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      * Assert that the "login required" message is visible in the lightbox.
      *
      * @param Element $page Page element
-     *
-     * @return void
      */
     protected function checkForLoginMessage(Element $page): void
     {
@@ -149,8 +137,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the email control works.
-     *
-     * @return void
      */
     public function testBulkEmail(): void
     {
@@ -189,8 +175,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the save control works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testBulkEmail')]
     public function testBulkSave(): void
@@ -231,8 +215,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that we can bulk-delete records from a favorites list.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testBulkSave')]
     public function testBulkDeleteFromList(): void
@@ -279,8 +261,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider to allow testing of top or bottom controls.
-     *
-     * @return \Iterator
      */
     public static function topOrBottomProvider(): \Iterator
     {
@@ -289,11 +269,75 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Test that the cite control works.
+     *
+     * @param string $idPrefix Prefix for bulk control IDs.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('topOrBottomProvider')]
+    public function testBulkCite(string $idPrefix): void
+    {
+        $page = $this->setUpGenericBulkTest();
+        $buttonSelector = '#' . $idPrefix . 'ribbon-cite';
+
+        // Check that the bulk option does not exist if it is disabled.
+        $this->unFindCss($page, $buttonSelector);
+
+        // Enable bulk citation with one available format
+        $page = $this->setUpGenericBulkTest(
+            ['config' => ['Citation' => ['search_bulk' => true, 'formats' => 'APA']]]
+        );
+
+        // First try clicking without selecting anything:
+        $this->openLightboxAndCheckForNonSelectedMessage($page, $buttonSelector);
+        $this->closeLightbox($page, true);
+
+        // Now do it for real -- we should get a lightbox prompt.
+        $page->find('css', '#' . $idPrefix . 'addFormCheckboxSelectAll')->check();
+        $this->waitStatement('$("input.checkbox-select-item:checked").length === 2');
+        $this->clickCss($page, $buttonSelector);
+
+        // Check that citations are rendered
+        $this->waitForPageLoad($page);
+        $this->assertSame(
+            'APA (7th ed.) Citation:',
+            $this->findCssAndGetText($page, '#modal h3')
+        );
+        $this->assertStringContainsString(
+            'Institute for Rational-Emotive Therapy',
+            $this->findCssAndGetText($page, '#modal #citation-APA-0')
+        );
+        $this->assertStringContainsString(
+            'Institute for Rational-Emotive Therapy',
+            $this->findCssAndGetText($page, '#modal #citation-APA-1')
+        );
+
+        // Enable bulk citation with multiple available formats
+        $page = $this->setUpGenericBulkTest(
+            ['config' => ['Citation' => ['search_bulk' => true, 'formats' => 'APA,Chicago,MLA']]]
+        );
+
+        // Check that citations are rendered in tabs
+        $page->find('css', '#' . $idPrefix . 'addFormCheckboxSelectAll')->check();
+        $this->waitStatement('$("input.checkbox-select-item:checked").length === 2');
+        $this->clickCss($page, $buttonSelector);
+        $this->waitForPageLoad($page);
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->findCss($page, '#modal #tab-button-' . $format);
+            $this->assertStringContainsString(
+                'Institute for Rational-Emotive Therapy',
+                $this->findCssAndGetText($page, '#modal .tab-pane #citation-' . $format . '-0')
+            );
+            $this->assertStringContainsString(
+                'Institute for Rational-Emotive Therapy',
+                $this->findCssAndGetText($page, '#modal .tab-pane #citation-' . $format . '-1')
+            );
+        }
+    }
+
+    /**
      * Test that the export control works.
      *
      * @param string $idPrefix Prefix for bulk control IDs.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('topOrBottomProvider')]
     public function testBulkExport(string $idPrefix): void
@@ -334,8 +378,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      * Test that the print control works.
      *
      * @param string $idPrefix Prefix for bulk control IDs.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('topOrBottomProvider')]
     public function testBulkPrint(string $idPrefix): void
@@ -365,8 +407,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the print control works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testBulkEmail')]
     public function testBulkActionLimits(): void
@@ -377,6 +417,7 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
                 'BulkActions' => [
                     'limits' => [
                         'default' => 1,
+                        'cite' => 1,
                         'email' => 1,
                         'export' => 2,
                         'print' => 1,
@@ -387,6 +428,9 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
                 'Export' => [
                     'EndNote' => 'record,bulk',
                     'MARC' => 'record,bulk',
+                ],
+                'Citation' => [
+                    'search_bulk' => true,
                 ],
             ],
             'export' => [
@@ -404,6 +448,12 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
         // check email limit
         $this->clickCss($page, '#ribbon-email');
+        $this->waitForPageLoad($page);
+        $this->checkForLimitExceededMessage($page, 2, 1);
+        $this->closeLightbox($page, true);
+
+        // check cite limit
+        $this->clickCss($page, '#ribbon-cite');
         $this->waitForPageLoad($page);
         $this->checkForLimitExceededMessage($page, 2, 1);
         $this->closeLightbox($page, true);
@@ -472,8 +522,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

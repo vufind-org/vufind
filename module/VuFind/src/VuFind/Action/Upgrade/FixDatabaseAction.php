@@ -33,7 +33,7 @@ namespace VuFind\Action\Upgrade;
 
 use Doctrine\ORM\EntityManager;
 use Exception;
-use Laminas\Session\SessionManager;
+use Laminas\Session\ManagerInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\ActionHelper\FlashMessagesHelper;
@@ -75,8 +75,6 @@ class FixDatabaseAction extends AbstractUpgradeAction
      * Root database connection.
      *
      * Retrieve with getRootDbConnection().
-     *
-     * @var ?DbConnection
      */
     protected ?DbConnection $rootDbConnection = null;
 
@@ -89,7 +87,7 @@ class FixDatabaseAction extends AbstractUpgradeAction
      * @param UserCardServiceInterface     $userCardService     User card database service
      * @param array                        $config              VuFind configuration
      * @param CookieManager                $cookieManager       Cookie manager
-     * @param SessionManager               $sessionManager      Session manager
+     * @param ManagerInterface             $sessionManager      Session manager
      * @param EntityManager                $entityManager       Database entity manager
      * @param MigrationManager             $migrationManager    Database migration manager
      * @param ResourceServiceInterface     $resourceService     Resource database service
@@ -110,7 +108,7 @@ class FixDatabaseAction extends AbstractUpgradeAction
         #[Autowire(config: 'config')]
         array $config,
         CookieManager $cookieManager,
-        SessionManager $sessionManager,
+        ManagerInterface $sessionManager,
         EntityManager $entityManager,
         protected MigrationManager $migrationManager,
         #[Autowire(container: DbServicePluginManager::class)]
@@ -142,8 +140,6 @@ class FixDatabaseAction extends AbstractUpgradeAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -243,8 +239,6 @@ class FixDatabaseAction extends AbstractUpgradeAction
      * Generate base62 encoding to migrate old shortlinks.
      *
      * @throws Exception
-     *
-     * @return void
      */
     protected function fixShortlinks(): void
     {
@@ -271,8 +265,6 @@ class FixDatabaseAction extends AbstractUpgradeAction
 
     /**
      * Clean up legacy 'VuFind' source values in the database.
-     *
-     * @return void
      */
     protected function fixVuFindSourceInDatabase(): void
     {
@@ -284,8 +276,6 @@ class FixDatabaseAction extends AbstractUpgradeAction
 
     /**
      * Add checksums to search table rows.
-     *
-     * @return void
      */
     protected function fixSearchChecksumsInDatabase(): void
     {
@@ -317,8 +307,6 @@ class FixDatabaseAction extends AbstractUpgradeAction
 
     /**
      * Get a database connection for root access using credentials in session.
-     *
-     * @return DbConnection
      */
     protected function getRootDbConnection(): DbConnection
     {

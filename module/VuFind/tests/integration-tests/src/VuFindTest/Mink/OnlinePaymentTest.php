@@ -67,8 +67,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -77,8 +75,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testPaymentDisabled.
-     *
-     * @return \Iterator
      */
     public static function paymentDisabledProvider(): \Iterator
     {
@@ -90,8 +86,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Test disabled payment.
      *
      * @param bool $multibackend Use MultiBackend driver?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('paymentDisabledProvider')]
     public function testPaymentDisabled(bool $multibackend): void
@@ -105,8 +99,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testPayment.
-     *
-     * @return \Iterator
      */
     public static function paymentProvider(): \Iterator
     {
@@ -138,8 +130,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * @param array $paymentSettings Additional online payment settings
      * @param bool  $receiptEnabled  Receipt enabled?
      * @param bool  $multibackend    Use MultiBackend driver?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPaymentDisabled')]
     #[\PHPUnit\Framework\Attributes\DataProvider('paymentProvider')]
@@ -287,8 +277,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Test payment without returning to VuFind.
      *
      * This test is excluded from HTML validation because the server returns plain text.
-     *
-     * @return bool
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     #[\PHPUnit\Framework\Attributes\Depends('testPayment')]
@@ -348,8 +336,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Test last payment info when there are no fines.
      *
      * @param bool $status Status from testNotify
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testNotify')]
     public function testLastPaymentInfo(bool $status): void
@@ -378,8 +364,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testReceipt.
-     *
-     * @return \Iterator
      */
     public static function receiptProvider(): \Iterator
     {
@@ -396,8 +380,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool $vatBreakdown VAT breakdown enabled?
      * @param bool $legacyUrl    Use legacy URL?
-     *
-     * @return void
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     #[\PHPUnit\Framework\Attributes\DataProvider('receiptProvider')]
@@ -424,6 +406,8 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
                 return count($session->getWindowNames());
             }
         );
+        // Switch back to main window:
+        $session->switchToWindow(null);
 
         // Check contents of HTML version of the receipt (the PDF version can't be loaded in chrome-headless-shell):
         $url = $this->getVuFindUrl(
@@ -443,8 +427,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testBlockedPayment.
-     *
-     * @return \Iterator
      */
     public static function blockedPaymentProvider(): \Iterator
     {
@@ -486,8 +468,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param array  $paymentSettings Additional online payment settings
      * @param string $expectedMsg     Expected block message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('blockedPaymentProvider')]
     public function testBlockedPayment(array $paymentSettings, string $expectedMsg): void
@@ -509,16 +489,17 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test payment with registration failure.
-     *
-     * @return void
      */
     public function testPaymentRegistrationFailure(): void
     {
         $demoConfig = $this->getDemoIniOverrides() + $this->getDemoIniOverridesForPayment(['receipt' => false]);
         $demoConfig['Failure_Probabilities']['registerPayment'] = 100;
+        $config = $this->getConfigIniOverrides(false);
+        // Disable logging of known exception:
+        $configs['config']['Logging']['file'] = null;
         $this->changeConfigs(
             [
-                'config' => $this->getConfigIniOverrides(false),
+                'config' => $config,
                 'Demo' => $demoConfig,
             ]
         );
@@ -618,8 +599,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {
@@ -631,8 +610,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool $createAccount Do we need a new user account?
      * @param bool $multibackend  Is MultiBackend driver enabled?
-     *
-     * @return DocumentElement
      */
     protected function goToFines(bool $createAccount, bool $multibackend): DocumentElement
     {
@@ -671,8 +648,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool   $multibackend    Use MultiBackend driver?
      * @param ?array $paymentSettings Payment settings, or null to disable
-     *
-     * @return array
      */
     protected function getConfigs(bool $multibackend, ?array $paymentSettings = null): array
     {
@@ -708,8 +683,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Get config.ini override settings for testing payment functions.
      *
      * @param bool $multibackend Use MultiBackend driver?
-     *
-     * @return array
      */
     protected function getConfigIniOverrides(bool $multibackend): array
     {
@@ -731,8 +704,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Get Demo.ini override settings for enabling payment.
      *
      * @param array $additional Additional settings
-     *
-     * @return array
      */
     protected function getDemoIniOverridesForPayment(array $additional = []): array
     {
@@ -755,8 +726,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Get fine JSON for Demo.ini.
      *
      * @param string $bibId Bibliographic record ID to create fake item info for.
-     *
-     * @return string
      */
     protected function getFakeFines(string $bibId): string
     {
@@ -810,8 +779,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Get the local identifier from the returl URL of the payment service.
      *
      * @param Element $page Page
-     *
-     * @return string
      */
     protected function getLocalIdentifierFromReturnUrl(Element $page): string
     {
@@ -825,8 +792,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Get a payment entity by the local identifier in the returl URL of the payment service.
      *
      * @param string $localIdentifier Local identifier
-     *
-     * @return PaymentEntityInterface
      */
     protected function getPaymentByLocalIdentifier(string $localIdentifier): PaymentEntityInterface
     {
@@ -839,8 +804,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Get a payment entity by the local identifier in the returl URL of the payment service.
      *
      * @param Element $page Page
-     *
-     * @return PaymentEntityInterface
      */
     protected function getPaymentFromReturnUrl(Element $page): PaymentEntityInterface
     {
@@ -851,8 +814,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Check for blocked payment due to missing VuFindDevTools module.
      *
      * @param Element $page Page
-     *
-     * @return void
      */
     protected function checkForMissingDevTools(Element $page): void
     {

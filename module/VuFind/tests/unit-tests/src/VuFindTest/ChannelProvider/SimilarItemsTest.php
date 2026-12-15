@@ -49,8 +49,6 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test deriving channel information from a record driver object.
-     *
-     * @return void
      */
     public function testGetFromRecord(): void
     {
@@ -62,8 +60,6 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
     /**
      * Test deriving channel information from a record driver object when we
      * have a token that do not match record driver.
-     *
-     * @return void
      */
     public function testGetFromRecordWhenChannelTokenIsSet(): void
     {
@@ -74,8 +70,6 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test deriving channel information from a search results object.
-     *
-     * @return void
      */
     public function testGetFromSearch(): void
     {
@@ -90,8 +84,6 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
     /**
      * Test deriving channel information from a search results object when
      * maxRecordsToExamine is lessthan channels.
-     *
-     * @return void
      */
     public function testGetFromSearchWhenMaxRecordsIsLessthanChannels(): void
     {
@@ -113,8 +105,6 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
     /**
      * Test deriving channel information from a search results object with
      * a specific single channel to load.
-     *
-     * @return void
      */
     public function testGetFromSearchWhenChannelsIsEmpty(): void
     {
@@ -146,14 +136,14 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
         $options = [],
         $fetchFromSearchService = false
     ) {
-        $options = array_merge(['maxRecordsToExamine' => 1, 'rows' => 20], $options);
+        $options = array_merge(['maxRecordsToExamine' => 1, 'rows' => 20, 'start' => 0], $options);
         $mockObjects = $this->getSimilarItems($options);
         $similar = $mockObjects['similar'];
         $search = $mockObjects['search'];
         $routeHelper = $mockObjects['routeHelper'];
         $router = $mockObjects['router'];
         $similar->setProviderId('foo_ProviderId');
-        $params = new ParamBag(['rows' => $options['rows']]);
+        $params = new ParamBag(['rows' => $options['rows'], 'start' => $options['start']]);
         $retrieveParams = new ParamBag();
         $commandObj = $this->createMock(\VuFindSearch\Command\AbstractBase::class);
         $collection = $this->createMock(\VuFindSearch\Response\RecordCollectionInterface::class);

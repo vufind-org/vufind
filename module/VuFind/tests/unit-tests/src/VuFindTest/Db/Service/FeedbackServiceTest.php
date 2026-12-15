@@ -48,8 +48,6 @@ class FeedbackServiceTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test creating a feedback entity.
-     *
-     * @return void
      */
     public function testCreateEntity(): void
     {
@@ -66,8 +64,6 @@ class FeedbackServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting column values.
-     *
-     * @return void
      */
     public function testGetColumn(): void
     {
@@ -90,8 +86,6 @@ class FeedbackServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test delete based on id.
-     *
-     * @return void
      */
     public function testDeleteByIdArray(): void
     {
@@ -116,8 +110,6 @@ class FeedbackServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting feedback based on filters.
-     *
-     * @return void
      */
     public function testGetFeedbackPaginator(): void
     {

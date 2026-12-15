@@ -52,6 +52,7 @@ use function strlen;
 final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 {
     use \VuFindTest\Feature\AutocompleteTrait;
+    use \VuFindTest\Feature\EmailTrait;
     use \VuFindTest\Feature\LiveDatabaseTrait;
     use \VuFindTest\Feature\SearchSortTrait;
     use \VuFindTest\Feature\TagTrait;
@@ -59,8 +60,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -71,8 +70,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Move the current page to a record by performing a search.
      *
      * @param string $query Search query to perform.
-     *
-     * @return Element
      */
     protected function goToRecord(string $query = 'Dewey'): Element
     {
@@ -85,8 +82,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Open the login modal before adding a comment.
      *
      * @param string Element $page Page element
-     *
-     * @return void
      */
     protected function openCommentsLoginModal(Element $page): void
     {
@@ -102,8 +97,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test adding comments on records.
-     *
-     * @return void
      */
     public function testAddComment(): void
     {
@@ -139,8 +132,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test adding comments on records (with Captcha enabled).
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddComment')]
     public function testAddCommentWithCaptcha(): void
@@ -193,8 +184,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test adding tags on records.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddComment')]
     public function testAddTag(): void
@@ -263,8 +252,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test searching for one of the tags created above.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddTag')]
     public function testTagSearch(): void
@@ -288,8 +275,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testTagSearchSort.
-     *
-     * @return \Iterator
      */
     public static function getTagSearchSortData(): \Iterator
     {
@@ -305,8 +290,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $expectedSort  Expected sort value at $index
      * @param string $expectedFirst Expected first title after sorting
      * @param string $expectedLast  Expected last title after sorting
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTagSearch')]
     #[\PHPUnit\Framework\Attributes\DataProvider('getTagSearchSortData')]
@@ -325,8 +308,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test sorting persists in last search link.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTagSearchSort')]
     public function testTagSearchSortPersistsInLastSearchLink(): void
@@ -345,8 +326,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that default autocomplete behavior is correct on a non-default search handler.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTagSearch')]
     public function testTagAutocomplete(): void
@@ -373,8 +352,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test adding case sensitive tags on records.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddTag')]
     public function testAddSensitiveTag(): void
@@ -420,8 +397,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool     $caseSensitive Use case sensitive tags?
      * @param string[] $expected      Expected tag text
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('tagManagementTagDisplayProvider')]
     #[\PHPUnit\Framework\Attributes\Depends('testAddSensitiveTag')]
@@ -449,8 +424,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the tag admin module works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTagSearch')]
     #[\PHPUnit\Framework\Attributes\Depends('testAddSensitiveTag')]
@@ -466,8 +439,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that listing tags in Admin works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTagSearch')]
     #[\PHPUnit\Framework\Attributes\Depends('testAddSensitiveTag')]
@@ -520,8 +491,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that managing tags in Admin works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTagAdminList')]
     public function testTagAdminManage(): void
@@ -603,9 +572,29 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Test record view cite.
+     */
+    public function testCite(): void
+    {
+        // Go to a record view
+        $page = $this->goToRecord();
+
+        // Click Cite
+        $this->clickCss($page, '.cite-record');
+        $this->waitForPageLoad($page);
+
+        // Check that citations are rendered
+        $this->waitForPageLoad($page);
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->assertStringContainsString(
+                'Person, F',
+                $this->findCssAndGetText($page, '#modal #citation-' . $format)
+            );
+        }
+    }
+
+    /**
      * Test record view email.
-     *
-     * @return void
      */
     public function testEmail(): void
     {
@@ -613,7 +602,11 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->changeConfigs(
             [
                 'config' => [
-                    'Mail' => ['testOnly' => 1],
+                    'Mail' => [
+                        'testOnly' => true,
+                        'message_log' => $this->getEmailLogPath(),
+                        'message_log_format' => $this->getEmailLogFormat(),
+                    ],
                 ],
             ]
         );
@@ -640,6 +633,8 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         // Logout
         $this->clickCss($page, '.logoutOptions a.logout');
 
+        $this->resetEmailLog();
+
         // Go to a record view
         $page = $this->goToRecord();
         // Click email record without logging in
@@ -664,12 +659,15 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->closeLightbox($page);
         // Logout
         $this->clickCss($page, '.logoutOptions a.logout');
+
+        $email = (string)$this->getLoggedEmail()->getBody()->getBody();
+        $this->resetEmailLog();
+        $this->assertStringContainsString('This email was sent from: asdf@vufind.org', $email);
+        $this->assertStringContainsString('Dewey browse test', $email);
     }
 
     /**
      * Test record view SMS.
-     *
-     * @return void
      */
     public function testSMS(): void
     {
@@ -725,8 +723,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test record view print button.
-     *
-     * @return void
      */
     public function testPrint(): void
     {
@@ -752,8 +748,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test rating disabled.
-     *
-     * @return void
      */
     public function testRatingDisabled(): void
     {
@@ -765,8 +759,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testRating.
-     *
-     * @return \Iterator
      */
     public static function getTestRatingData(): \Iterator
     {
@@ -778,8 +770,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Test star ratings on records.
      *
      * @param bool $allowRemove Value for remove_rating config
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestRatingData')]
     public function testRating($allowRemove): void
@@ -1026,8 +1016,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test export button found in toolbar.
-     *
-     * @return void
      */
     public function testRefWorksExportButton(): void
     {
@@ -1045,8 +1033,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Retry cleanup method in case of failure during testRating.
-     *
-     * @return void
      */
     protected function removeUsername2And3And4(): void
     {
@@ -1055,8 +1041,6 @@ final class RecordActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

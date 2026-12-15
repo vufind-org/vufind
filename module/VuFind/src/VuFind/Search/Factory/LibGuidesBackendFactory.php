@@ -52,8 +52,6 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
 {
     /**
      * Return the service name.
-     *
-     * @return string
      */
     protected function getServiceName(): string
     {
@@ -62,15 +60,11 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
 
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * LibGuides configuration.
-     *
-     * @var array
      */
     protected array $libGuidesConfig;
 
@@ -87,9 +81,8 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
@@ -110,8 +103,6 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
      * Create the LibGuides backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
@@ -128,8 +119,6 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the LibGuides connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
@@ -159,8 +148,6 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the LibGuides query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -169,8 +156,6 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {

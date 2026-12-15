@@ -71,9 +71,8 @@ class MailHandler extends MonologMailHandler
      *
      * @param string $content The email content
      * @param array  $records The log records that triggered this handler
-     *
-     * @return void
      */
+    #[\Override]
     protected function send(string $content, array $records): void
     {
         $this->mailer->send($this->to, $this->from, $this->subject, $this->buildMessage($records));
@@ -83,8 +82,6 @@ class MailHandler extends MonologMailHandler
      * Writes the record down to the log.
      *
      * @param LogRecord $record Log record to process
-     *
-     * @return void
      */
     protected function write(LogRecord $record): void
     {

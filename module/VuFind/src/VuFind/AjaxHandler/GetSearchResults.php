@@ -31,7 +31,9 @@ namespace VuFind\AjaxHandler;
 
 use Laminas\View\Helper\EscapeHtml;
 use Laminas\View\Helper\PaginationControl;
+use Laminas\View\HelperPluginManager;
 use Psr\Http\Message\ServerRequestInterface;
+use VuFind\Application\CurrentContext;
 use VuFind\Cart;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Record\Loader as RecordLoader;
@@ -40,6 +42,7 @@ use VuFind\Search\Memory;
 use VuFind\Search\Results\PluginManager as ResultsManager;
 use VuFind\Search\ResultScroller;
 use VuFind\Search\SearchNormalizer;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Session\Settings as SessionSettings;
 use VuFind\View\Helper\Root\LocalizedNumber;
 use VuFind\View\Renderer\TemplateRendererInterface;
@@ -131,15 +134,21 @@ class GetSearchResults extends \VuFind\AjaxHandler\AbstractBase implements
         protected ResultsManager $resultsManager,
         protected TemplateRendererInterface $renderer,
         protected RecordLoader $recordLoader,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
         protected ?UserEntityInterface $user,
+        #[Autowire(container: CurrentContext::class, service: 'SessionId')]
         protected string $sessionId,
         protected SearchNormalizer $searchNormalizer,
+        #[Autowire(config: 'config')]
         protected array $config,
         protected Memory $searchMemory,
         protected ResultScroller $resultScroller,
         protected Cart $cart,
+        #[Autowire(container: HelperPluginManager::class)]
         protected PaginationControl $paginationControl,
+        #[Autowire(container: HelperPluginManager::class)]
         protected LocalizedNumber $localizedNumber,
+        #[Autowire(container: HelperPluginManager::class)]
         protected EscapeHtml $escapeHtml,
     ) {
         parent::__construct($sessionSettings);
@@ -166,8 +175,6 @@ class GetSearchResults extends \VuFind\AjaxHandler\AbstractBase implements
      * Get search results.
      *
      * @param ServerRequestInterface $request Request
-     *
-     * @return ?Results
      */
     protected function getSearchResults(ServerRequestInterface $request): ?Results
     {
@@ -208,8 +215,6 @@ class GetSearchResults extends \VuFind\AjaxHandler\AbstractBase implements
      *
      * @param ServerRequestInterface $request Request
      * @param Results                $results Search results
-     *
-     * @return array
      */
     protected function getElements(ServerRequestInterface $request, Results $results): array
     {
@@ -232,8 +237,6 @@ class GetSearchResults extends \VuFind\AjaxHandler\AbstractBase implements
      *
      * @param ServerRequestInterface $request Request
      * @param Results                $results Search results
-     *
-     * @return ?string
      */
     protected function renderResults(ServerRequestInterface $request, Results $results): ?string
     {
@@ -277,11 +280,8 @@ class GetSearchResults extends \VuFind\AjaxHandler\AbstractBase implements
      * @param string                 $template Paginator template
      * @param string                 $ulClass  Additional class for the pagination container
      * @param string                 $navClass Additional class for the nav element
-     *
-     * @return ?string
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function renderPagination(
         ServerRequestInterface $request,
         Results $results,
@@ -309,8 +309,6 @@ class GetSearchResults extends \VuFind\AjaxHandler\AbstractBase implements
      *
      * @param ServerRequestInterface $request Request
      * @param Results                $results Search results
-     *
-     * @return ?string
      */
     protected function renderPaginationSimple(
         ServerRequestInterface $request,
@@ -324,8 +322,6 @@ class GetSearchResults extends \VuFind\AjaxHandler\AbstractBase implements
      *
      * @param ServerRequestInterface $request Request
      * @param Results                $results Search results
-     *
-     * @return ?string
      */
     protected function renderPaginationTop(
         ServerRequestInterface $request,
@@ -339,8 +335,6 @@ class GetSearchResults extends \VuFind\AjaxHandler\AbstractBase implements
      *
      * @param ServerRequestInterface $request Request
      * @param Results                $results Search results
-     *
-     * @return ?string
      */
     protected function renderSearchStats(
         ServerRequestInterface $request,
@@ -367,10 +361,6 @@ class GetSearchResults extends \VuFind\AjaxHandler\AbstractBase implements
      *
      * @param ServerRequestInterface $request Request
      * @param Results                $results Search results
-     *
-     * @return ?string
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function renderAnalytics(
         ServerRequestInterface $request,
@@ -394,8 +384,6 @@ class GetSearchResults extends \VuFind\AjaxHandler\AbstractBase implements
      * Save a search to the history in the database.
      *
      * @param Results $results Search results
-     *
-     * @return void
      */
     protected function saveSearchToHistory(Results $results): void
     {

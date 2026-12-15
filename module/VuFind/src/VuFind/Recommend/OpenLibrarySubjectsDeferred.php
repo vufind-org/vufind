@@ -83,8 +83,6 @@ class OpenLibrarySubjectsDeferred extends OpenLibrarySubjects
      * @param \VuFind\Search\Base\Params $params  Search parameter object
      * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
@@ -104,7 +102,7 @@ class OpenLibrarySubjectsDeferred extends OpenLibrarySubjects
         if (!isset($settings[2]) || empty($settings[2])) {
             $settings[2] = 'publishDate';
         }
-        $pubDateRange = strtolower($settings[2]) == 'false' ?
+        $pubDateRange = strtolower($settings[2]) === 'false' ?
             [] : $this->getPublishedDates($settings[2], $params, $request);
         if (!empty($pubDateRange)) {
             // Check if [Subject types] parameter has been supplied in searches.ini

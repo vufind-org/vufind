@@ -99,8 +99,6 @@ class GetUserTransactions extends AbstractIlsUserAndRendererAction
      * Get account status level for notification icon.
      *
      * @param array $status Status information
-     *
-     * @return AccountStatusLevelType
      */
     protected function getAccountStatusLevel(array $status): AccountStatusLevelType
     {

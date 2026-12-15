@@ -29,12 +29,12 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Renderer\RendererInterface;
 use Laminas\View\Resolver\ResolverInterface;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Related\PluginManager as RelatedManager;
 use VuFind\Search\Options\PluginManager as OptionsManager;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
  * Related records view helper.
@@ -52,12 +52,12 @@ class Related
     /**
      * Constructor.
      *
-     * @param RelatedManager         $relatedPluginManager Plugin manager for related record modules
-     * @param ConfigManagerInterface $configManager        Configuration manager
-     * @param OptionsManager         $optionsManager       Search options plugin manager
-     * @param Context                $contextHelper        Context helper
-     * @param RendererInterface      $viewRenderer         View renderer
-     * @param ResolverInterface      $viewResolver         View resolver
+     * @param RelatedManager            $relatedPluginManager Plugin manager for related record modules
+     * @param ConfigManagerInterface    $configManager        Configuration manager
+     * @param OptionsManager            $optionsManager       Search options plugin manager
+     * @param Context                   $contextHelper        Context helper
+     * @param TemplateRendererInterface $templateRenderer     Template renderer
+     * @param ResolverInterface         $viewResolver         View resolver
      */
     public function __construct(
         protected RelatedManager $relatedPluginManager,
@@ -65,18 +65,16 @@ class Related
         protected OptionsManager $optionsManager,
         #[Autowire(container: 'ViewHelperManager')]
         Context $contextHelper,
-        RendererInterface $viewRenderer,
+        TemplateRendererInterface $templateRenderer,
         ResolverInterface $viewResolver
     ) {
-        $this->setClassBasedTemplateRendererDependencies($viewRenderer, $viewResolver, $contextHelper);
+        $this->setClassBasedTemplateRendererDependencies($templateRenderer, $viewResolver, $contextHelper);
     }
 
     /**
      * Given a record source ID, return the appropriate related record configuration.
      *
      * @param string $source Source identifier
-     *
-     * @return array
      */
     protected function getConfigForSource(string $source): array
     {
@@ -94,8 +92,6 @@ class Related
      * Get a list of related records modules.
      *
      * @param \VuFind\RecordDriver\AbstractBase $driver Record driver
-     *
-     * @return array
      */
     public function getList(\VuFind\RecordDriver\AbstractBase $driver): array
     {
@@ -121,8 +117,6 @@ class Related
      *
      * @param \VuFind\Related\RelatedInterface $related The related records object to
      * render
-     *
-     * @return string
      */
     public function render(\VuFind\Related\RelatedInterface $related): string
     {
@@ -134,8 +128,6 @@ class Related
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

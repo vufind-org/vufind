@@ -53,9 +53,8 @@ class Factory implements FactoryInterface
      * @param array              $options   Extra options (unused)
      *
      * @return SMSInterface
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $name,

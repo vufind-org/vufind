@@ -29,6 +29,8 @@
 
 namespace VuFind\RecordDriver;
 
+use PHPMD\Attribute\SuppressWarnings;
+use PHPMD\Rule\ExcessivePublicCount;
 use VuFind\String\PropertyString;
 use VuFind\View\Helper\Root\RecordLinker;
 use VuFindCode\ISBN;
@@ -47,9 +49,8 @@ use function strlen;
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:record_drivers Wiki
- *
- * @SuppressWarnings(PHPMD.ExcessivePublicCount)
  */
+#[SuppressWarnings(ExcessivePublicCount::class)]
 class DefaultRecord extends AbstractBase
 {
     /**
@@ -311,8 +312,6 @@ class DefaultRecord extends AbstractBase
      *  - 'prefer10' returns ISBN-10s if available, otherwise ISBN-13s (default)
      *  - 'normalize13' returns ISBN-13s, normalizing ISBN-10s to ISBN-13s
      * @param bool   $filterInvalid Whether to filter out invalid ISBNs
-     *
-     * @return array
      */
     public function getCleanISBNs(
         string $mode = 'prefer10',
@@ -590,9 +589,8 @@ class DefaultRecord extends AbstractBase
      * @param string $field Field name
      *
      * @return mixed        Caption if found, false if none available.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getSnippetCaption($field)
     {
         // Not supported by default.
@@ -1518,9 +1516,8 @@ class DefaultRecord extends AbstractBase
      *
      * @return mixed An associative array of hierarchy trees on success
      * (id => title), false if no hierarchies found
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getHierarchyTrees($hierarchyID = false)
     {
         // Unsupported by default:
@@ -1826,8 +1823,6 @@ class DefaultRecord extends AbstractBase
 
     /**
      * Get class name for RecordDataFormatter spec.
-     *
-     * @return ?string
      */
     public function getRecordDataFormatterSpecClass(): ?string
     {
@@ -1838,8 +1833,6 @@ class DefaultRecord extends AbstractBase
      * Get a field as an array.
      *
      * @param string $field Field
-     *
-     * @return array
      */
     protected function getFieldAsArray(string $field): array
     {

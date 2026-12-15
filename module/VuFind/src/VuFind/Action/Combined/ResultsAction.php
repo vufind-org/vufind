@@ -59,8 +59,6 @@ class ResultsAction extends AbstractCombinedSearchAndResultsAction implements Lo
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -96,7 +94,7 @@ class ResultsAction extends AbstractCombinedSearchAndResultsAction implements Lo
             $adjustedRequest = $this->adjustQueryForSettings(
                 $request,
                 $currentSearch,
-                $currentOptions->getHandlerForLabel($initialType)
+                $initialType
             );
             $combinedResults[$current] = $currentSearch;
 
@@ -118,7 +116,7 @@ class ResultsAction extends AbstractCombinedSearchAndResultsAction implements Lo
             }
 
             // Special case: include appropriate "powered by" message:
-            if (strtolower($searchClassId) == 'summon') {
+            if (strtolower($searchClassId) === 'summon') {
                 $this->getHelper(GlobalsHelper::class)->getContainer()['poweredBy']
                     = 'Powered by Summon™ from Serials Solutions, a division of ProQuest.';
             }

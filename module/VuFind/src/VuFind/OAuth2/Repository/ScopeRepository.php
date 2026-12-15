@@ -63,8 +63,6 @@ class ScopeRepository implements ScopeRepositoryInterface
      * Return information about a scope.
      *
      * @param string $identifier The scope identifier
-     *
-     * @return ?ScopeEntityInterface
      */
     public function getScopeEntityByIdentifier($identifier): ?ScopeEntityInterface
     {
@@ -88,9 +86,8 @@ class ScopeRepository implements ScopeRepositoryInterface
      * @param ?string                $authCodeId     Auth code ID
      *
      * @return ScopeEntityInterface[]
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function finalizeScopes(
         array $scopes,
         $grantType,

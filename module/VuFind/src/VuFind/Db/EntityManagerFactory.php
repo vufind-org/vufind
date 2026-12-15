@@ -64,8 +64,6 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
 {
     /**
      * Cache storage.
-     *
-     * @var ?StorageInterface
      */
     protected ?StorageInterface $cacheStorage = null;
 
@@ -82,9 +80,8 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(ContainerInterface $container, $requestedName, array|null $options = null)
     {
         $connection = $container->get(Connection::class);
@@ -95,7 +92,7 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
         $isDevMode = APPLICATION_ENV == 'development';
         $config = ORMSetup::createAttributeMetadataConfig($paths, $isDevMode, cache: $this->getCache($container));
         $config->setClassMetadataFactoryName(ClassMetadataFactory::class);
-        $config->setProxyDir(LOCAL_CACHE_DIR . (PHP_SAPI == 'cli' ? '/cli' : '') . '/doctrine-proxies');
+        $config->setProxyDir(LOCAL_CACHE_DIR . (PHP_SAPI === 'cli' ? '/cli' : '') . '/doctrine-proxies');
         $config->setProxyNamespace('DoctrineProxies');
         $config->setAutoGenerateProxyClasses(
             $isDevMode ? ProxyFactory::AUTOGENERATE_ALWAYS : ProxyFactory::AUTOGENERATE_FILE_NOT_EXISTS_OR_CHANGED
@@ -126,8 +123,6 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
      * Cache adapter post capabilities check handler that adds fake TTL support.
      *
      * @param PostEvent $event Event
-     *
-     * @return void
      */
     public function cacheCapabilitiesHandler(PostEvent $event): void
     {
@@ -148,8 +143,6 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
      * Get cache adapter.
      *
      * @param ContainerInterface $container Service manager
-     *
-     * @return CacheItemPoolInterface
      */
     protected function getCache(ContainerInterface $container): CacheItemPoolInterface
     {

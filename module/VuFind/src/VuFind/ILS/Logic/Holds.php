@@ -32,6 +32,7 @@ namespace VuFind\ILS\Logic;
 
 use VuFind\Exception\ILS as ILSException;
 use VuFind\ILS\Connection as ILSConnection;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function in_array;
 use function is_array;
@@ -60,6 +61,7 @@ class Holds
         protected \VuFind\Auth\ILSAuthenticator $ilsAuth,
         protected ILSConnection $catalog,
         protected \VuFind\Crypt\HMAC $hmac,
+        #[Autowire(config: 'config')]
         protected array $config
     ) {
     }
@@ -93,13 +95,13 @@ class Holds
                         if (empty($item[$fieldName])) {
                             // begin aliasing
                             if (
-                                $fieldName == 'notes'
+                                $fieldName === 'notes'
                                 && !empty($item['holdings_notes'])
                             ) {
                                 // using notes as alias for holdings_notes
                                 $item[$fieldName] = $item['holdings_notes'];
                             } elseif (
-                                $fieldName == 'holdings_notes'
+                                $fieldName === 'holdings_notes'
                                 && !empty($item['notes'])
                             ) {
                                 // using holdings_notes as alias for notes
@@ -337,7 +339,7 @@ class Holds
                                 break;
                             case 'availability':
                                 $addlink = !$copy['availability']->isAvailable()
-                                    && ($any_available == false);
+                                    && ($any_available === false);
                                 break;
                             default:
                                 $addlink = false;
@@ -572,7 +574,7 @@ class Holds
             }
 
             if (isset($copy[$key])) {
-                if ($groupKey != '') {
+                if ($groupKey !== '') {
                     $groupKey .= '|';
                 }
                 $groupKey .= $copy[$key];
@@ -580,7 +582,7 @@ class Holds
         }
 
         // default:
-        if ($groupKey == '') {
+        if ($groupKey === '') {
             $groupKey = $copy['location'];
         }
 

@@ -82,8 +82,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -92,22 +90,17 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
         // Give up if we're not running in CI:
         if (!$this->continuousIntegrationRunning()) {
             $this->markTestSkipped('Continuous integration not running.');
-            return;
         }
     }
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -121,8 +114,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
      * @param ?array $shibConfig         Configuration with IdP
      * @param bool   $useHeaders         use HTTP headers instead of environment variables
      * @param bool   $requiredAttributes required attributes
-     *
-     * @return Shibboleth
      */
     public function getAuthObject(
         ?array $config = null,
@@ -135,7 +126,7 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
             ? new SingleIdPConfigurationLoader($config)
             : new MultiIdPConfigurationLoader($config, $shibConfig);
         $obj = new Shibboleth(
-            $this->createMock(\Laminas\Session\ManagerInterface::class),
+            '<session id>',
             $loader,
             $this->createMock(\Laminas\Http\PhpEnvironment\Request::class),
             $this->createMock(\VuFind\Auth\ILSAuthenticator::class)
@@ -150,8 +141,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool $useHeaders         Value for use_headers config setting
      * @param bool $requiredAttributes Should we include a required attribute in config?
-     *
-     * @return array
      */
     public function getAuthConfig(bool $useHeaders = false, bool $requiredAttributes = true): array
     {
@@ -172,8 +161,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a working configuration for the Shibboleth object.
-     *
-     * @return array
      */
     public function getShibbolethConfig(): array
     {
@@ -196,8 +183,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test account creation is disallowed.
-     *
-     * @return void
      */
     public function testCreateIsDisallowed(): void
     {
@@ -210,8 +195,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $overrides  Associative array of parameters to override.
      * @param bool  $useHeaders Use headers instead of environment variables
-     *
-     * @return Request
      */
     protected function getLoginRequest(array $overrides = [], bool $useHeaders = false): Request
     {
@@ -232,8 +215,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank username.
-     *
-     * @return void
      */
     public function testLoginWithBlankUsername(): void
     {
@@ -245,8 +226,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank username.
-     *
-     * @return void
      */
     public function testLoginWithBlankPassword(): void
     {
@@ -258,8 +237,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a configuration with a missing attribute value.
-     *
-     * @return void
      */
     public function testWithMissingAttributeValue(): void
     {
@@ -272,8 +249,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a configuration with missing username.
-     *
-     * @return void
      */
     public function testWithoutUsername(): void
     {
@@ -286,8 +261,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a configuration with missing login setting.
-     *
-     * @return void
      */
     public function testWithoutLoginSetting(): void
     {
@@ -300,8 +273,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test session initiator.
-     *
-     * @return void
      */
     public function testSessionInitiator(): void
     {
@@ -313,8 +284,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful login.
-     *
-     * @return void
      */
     public function testLogin(): void
     {
@@ -325,8 +294,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful login.
-     *
-     * @return void
      */
     public function testLogin1(): void
     {
@@ -338,8 +305,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful login.
-     *
-     * @return void
      */
     public function testLogin2(): void
     {
@@ -351,8 +316,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test failed login.
-     *
-     * @return void
      */
     public function testFailedLogin(): void
     {
@@ -363,8 +326,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login using attributes passed in headers.
-     *
-     * @return void
      */
     public function testProxyLogin(): void
     {
@@ -376,8 +337,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

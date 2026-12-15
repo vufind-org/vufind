@@ -31,18 +31,17 @@
 
 namespace VuFind\Action\Search;
 
-use Laminas\Session\SessionManager;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\ActionHelper\FlashMessagesHelper;
-use VuFind\Auth\Manager as AuthManager;
-use VuFind\Config\ConfigManager;
+use VuFind\Application\CurrentContext;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\ContentBlock\BlockLoader;
+use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\PluginManager as DbServicePluginManager;
 use VuFind\Db\Service\SearchServiceInterface;
 use VuFind\Recommend\PluginManager as RecommendPluginManager;
 use VuFind\Record\Router as RecordRouter;
-use VuFind\Search\Base\Results;
 use VuFind\Search\History as SearchHistory;
 use VuFind\Search\Memory as SearchMemory;
 use VuFind\Search\Options\PluginManager as SearchOptionsPluginManager;
@@ -72,8 +71,6 @@ class ReservesResultsAction extends AbstractSearchAndResultsAction
 {
     /**
      * Results for reserves search.
-     *
-     * @var array
      */
     protected array $results = [];
 
@@ -86,11 +83,11 @@ class ReservesResultsAction extends AbstractSearchAndResultsAction
      * @param RecommendPluginManager     $recommendPluginManager     Recommendation plugin manager
      * @param SearchMemory               $searchMemory               Search memoy
      * @param BlockLoader                $blockLoader                Content block loader
-     * @param ConfigManager              $configManager              Configuration manager
+     * @param ConfigManagerInterface     $configManager              Configuration manager
      * @param RecordRouter               $recordRouter               Record router
-     * @param SessionManager             $sessionManager             Session manager
+     * @param string                     $sessionId                  Session ID
      * @param SearchServiceInterface     $searchService              Search service
-     * @param AuthManager                $authManager                Authentication manager
+     * @param ?UserEntityInterface       $currentUser                Current user
      * @param SearchNormalizer           $searchNormalizer           Search normalize
      * @param ResultFeed                 $resultFeedHelper           Result feed view helper
      * @param ThemeInfo                  $themeInfo                  Theme info
@@ -105,12 +102,14 @@ class ReservesResultsAction extends AbstractSearchAndResultsAction
         RecommendPluginManager $recommendPluginManager,
         SearchMemory $searchMemory,
         BlockLoader $blockLoader,
-        ConfigManager $configManager,
+        ConfigManagerInterface $configManager,
         RecordRouter $recordRouter,
-        SessionManager $sessionManager,
+        #[Autowire(container: CurrentContext::class, service: 'SessionId')]
+        string $sessionId,
         #[Autowire(container: DbServicePluginManager::class)]
         SearchServiceInterface $searchService,
-        AuthManager $authManager,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        ?UserEntityInterface $currentUser,
         SearchNormalizer $searchNormalizer,
         #[Autowire(container: 'ViewHelperManager')]
         ResultFeed $resultFeedHelper,
@@ -128,9 +127,9 @@ class ReservesResultsAction extends AbstractSearchAndResultsAction
             $blockLoader,
             $configManager,
             $recordRouter,
-            $sessionManager,
+            $sessionId,
             $searchService,
-            $authManager,
+            $currentUser,
             $searchNormalizer,
             $resultFeedHelper,
             $themeInfo,
@@ -144,8 +143,6 @@ class ReservesResultsAction extends AbstractSearchAndResultsAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -189,8 +186,6 @@ class ReservesResultsAction extends AbstractSearchAndResultsAction
      * @param ServerRequestInterface $request       Server request
      * @param string                 $searchClassId Search class id
      * @param ?callable              $setupCallback Optional setup callback that overrides the default one
-     *
-     * @return array
      */
     protected function getSearchResultsTemplateParams(
         ServerRequestInterface $request,

@@ -87,8 +87,6 @@ class SearchTabs implements LoggerAwareInterface
 
     /**
      * Invoke the helper.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -291,12 +289,10 @@ class SearchTabs implements LoggerAwareInterface
         }
         // Find matching handler for new query (and use default if no match):
         $options = $results->getOptions();
-        $targetHandler = $options->getHandlerForLabel(
-            $activeOptions->getLabelForBasicHandler($handler)
-        );
+        $handlerLabel = $activeOptions->getLabelForBasicHandler($handler);
 
         // Build new URL:
-        $params->setBasicSearch($query, $targetHandler);
+        $params->setBasicSearch($query, $handlerLabel ? 'label:' . $handlerLabel : null);
         return ($this->url)($options->getSearchAction())
             . $results->getUrlQuery()->getParams(false);
     }
@@ -369,8 +365,6 @@ class SearchTabs implements LoggerAwareInterface
     /**
      * Force getCurrentHiddenFilterParams() to return an empty string (used in contexts like
      * New Items where we don't want to persist hidden filters through links).
-     *
-     * @return void
      */
     public function disableCurrentHiddenFilterParams(): void
     {

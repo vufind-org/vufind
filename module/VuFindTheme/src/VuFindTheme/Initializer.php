@@ -36,6 +36,8 @@ use Psr\Container\ContainerInterface;
 use VuFind\Cookie\CookieManager;
 use VuFind\View\GlobalsContainer;
 
+use function is_callable;
+
 /**
  * VuFind Theme Initializer.
  *
@@ -192,8 +194,6 @@ class Initializer
 
     /**
      * Get a map of theme aliases to theme names.
-     *
-     * @return array
      */
     protected function getThemeAliasMap(): array
     {
@@ -226,8 +226,6 @@ class Initializer
      * minimum a 'standard' key)
      * @param Request $request Request object (for obtaining user parameters);
      * set to null if no request context is available.
-     *
-     * @return string
      */
     protected function getSelectedUI(array $themes, ?Request $request): string
     {
@@ -247,7 +245,7 @@ class Initializer
         }
 
         // Load standard configuration options:
-        if (PHP_SAPI == 'cli') {
+        if (PHP_SAPI === 'cli') {
             return 'standard';
         }
 
@@ -276,8 +274,6 @@ class Initializer
      *
      * @param string $selectedUI   Current UI setting
      * @param string $currentTheme Active theme
-     *
-     * @return void
      */
     protected function sendThemeOptionsToView(string $selectedUI, string $currentTheme): void
     {
@@ -294,8 +290,6 @@ class Initializer
      *
      * @param string $selectedUI   Current UI setting
      * @param string $currentTheme Active theme
-     *
-     * @return array
      */
     protected function getThemeOptions(string $selectedUI, string $currentTheme): array
     {
@@ -434,16 +428,13 @@ class Initializer
         }
 
         if (!empty($pathStack)) {
-            try {
-                $translator = $this->serviceManager
-                    ->get(\Laminas\Mvc\I18n\Translator::class);
-                $pm = $translator->getPluginManager();
-                $pm->get('ExtendedIni')->addToPathStack($pathStack);
-            } catch (\Laminas\Mvc\I18n\Exception\BadMethodCallException $e) {
-                // This exception likely indicates that translation is disabled,
-                // so we can't proceed.
+            $translator = $this->serviceManager->get(\Laminas\Translator\TranslatorInterface::class);
+            if (!is_callable([$translator, 'getPluginManager'])) {
+                // Translation is disabled, or translator is not compatible with Laminas\I18n\Translator\Translator.
                 return;
             }
+            $pm = $translator->getPluginManager();
+            $pm->get('ExtendedIni')->addToPathStack($pathStack);
 
             // Override the default cache with a theme-specific cache to avoid
             // key collisions in a multi-theme environment.

@@ -193,18 +193,19 @@ $config = [
             \Detection\MobileDetect::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
             \League\CommonMark\MarkdownConverter::class => \VuFind\Service\MarkdownFactory::class,
             \VuFind\Date\Converter::class => \VuFind\Service\DateConverterFactory::class,
-            \VuFind\ILS\Logic\Holds::class => \VuFind\ILS\Logic\LogicFactory::class,
-            \VuFind\ILS\Logic\TitleHolds::class => \VuFind\ILS\Logic\LogicFactory::class,
             \VuFind\Service\AuthorizationService::class => \VuFind\Service\AuthorizationServiceFactory::class,
             \VuFind\SMS\SMSInterface::class => \VuFind\SMS\Factory::class,
             \VuFind\UrlShortener\UrlShortenerInterface::class => \VuFind\UrlShortener\ServiceFactory::class,
             \VuFindHttp\HttpService::class => \VuFind\Service\HttpServiceFactory::class,
             \VuFindSearch\Service::class => \VuFind\Service\SearchServiceFactory::class,
             \Laminas\Session\SessionManager::class => \VuFind\Session\ManagerFactory::class,
+
+            // Add a factory definition for the current interface (see also alias below):
+            \Laminas\Translator\TranslatorInterface::class => \Laminas\I18n\Translator\TranslatorServiceFactory::class,
         ],
         'delegators' => [
-            'Laminas\Mvc\I18n\Translator' => [
-                'VuFind\I18n\Translator\TranslatorFactory',
+            \Laminas\Translator\TranslatorInterface::class => [
+                \VuFind\I18n\Translator\TranslatorFactory::class,
             ],
         ],
         'initializers' => [
@@ -270,18 +271,24 @@ $config = [
             'VuFind\SessionPluginManager' => 'VuFind\Session\PluginManager',
             'VuFind\SMS' => 'VuFind\SMS\SMSInterface',
             'VuFind\Tags' => 'VuFind\Tags\TagsService',
-            'VuFind\Translator' => 'Laminas\Mvc\I18n\Translator',
+            'VuFind\Translator' => 'Laminas\Translator\TranslatorInterface',
             'VuFind\YamlReader' => 'VuFind\Config\YamlReader',
             'VuFind\Validator\Csrf' => 'VuFind\Validator\SessionCsrf',
             'VuFind\Validator\CsrfInterface' => 'VuFind\Validator\SessionCsrf',
             'VuFind\View\FlashMessenger\FlashMessengerInterface' => 'VuFind\View\FlashMessenger\FlashMessenger',
             'VuFind\View\Renderer\TemplateRendererInterface' => 'VuFind\View\Renderer\LaminasTemplateRenderer',
 
+            'Laminas\Session\ManagerInterface' => 'Laminas\Session\SessionManager',
+
             // Overrides:
             'Laminas\Escaper\Escaper' => 'VuFind\Escaper\Escaper',
             'Laminas\Validator\Csrf' => 'VuFind\Validator\SessionCsrf',
             'League\CommonMark\ConverterInterface' => 'League\CommonMark\MarkdownConverter',
             'Request' => 'VuFind\Http\PhpEnvironment\Request',
+
+            // Override Laminas-i18n alias pointing to a deprecated interface:
+            // TODO: Remove after updating to laminas-servicemanager 4.5 or later.
+            \Laminas\Translator\TranslatorInterface::class => null,
         ],
         'shared' => [
             'VuFind\Crypt\BlockCipher' => false,
@@ -792,56 +799,8 @@ $config = [
             'search/history' => 'searchhistory-list',
         ],
 
-        // This section contains service manager configurations for all VuFind
-        // pluggable components:
-        'plugin_managers' => [
-            'action' => [ /* see VuFind\Action\PluginManager for details */],
-            'actionhelper' => [ /* see VuFind\ActionHelper\PluginManager for details */ ],
-            'ajaxhandler' => [ /* see VuFind\AjaxHandler\PluginManager for defaults */ ],
-            'auth' => [ /* see VuFind\Auth\PluginManager for defaults */ ],
-            'autocomplete' => [ /* see VuFind\Autocomplete\PluginManager for defaults */ ],
-            'captcha' => [ /* see VuFind\Captcha\PluginManager for defaults */ ],
-            'channelprovider' => [ /* see VuFind\ChannelProvider\PluginManager for defaults */ ],
-            'condition_handler' => [ /* see VuFind\Condition\Handlers\PluginManager for defaults */ ],
-            'config_handler' => [ /* see VuFind\Config\Handler\PluginManager for defaults */ ],
-            'content' => [ /* see VuFind\Content\PluginManager for defaults */ ],
-            'content_authornotes' => [ /* see VuFind\Content\AuthorNotes\PluginManager for defaults */ ],
-            'content_covers' => [ /* see VuFind\Content\Covers\PluginManager for defaults */ ],
-            'content_excerpts' => [ /* see VuFind\Content\Excerpts\PluginManager for defaults */ ],
-            'content_reviews' => [ /* see VuFind\Content\Reviews\PluginManager for defaults */ ],
-            'content_summaries' => [ /* see VuFind\Content\Summaries\PluginManager for defaults */ ],
-            'content_toc' => [ /* see VuFind\Content\TOC\PluginManager for defaults */ ],
-            'contentblock' => [ /* see VuFind\ContentBlock\PluginManager for defaults */ ],
-            'cover_layer' => [ /* see VuFind\Cover\Layer\PluginManager for defaults */ ],
-            'db_entity' => [ /* see VuFind\Db\Entity\PluginManager for defaults */ ],
-            'db_service' => [ /* see VuFind\Db\Service\PluginManager for defaults */ ],
-            'form_handler' => [ /* see VuFind\Form\Handler\PluginManager for defaults */],
-            'hierarchy_driver' => [ /* see VuFind\Hierarchy\Driver\PluginManager for defaults */ ],
-            'hierarchy_treedataformatter' => [ /* see VuFind\Hierarchy\TreeDataFormatter\PluginManager for defaults */ ],
-            'hierarchy_treedatasource' => [ /* see VuFind\Hierarchy\TreeDataSource\PluginManager for defaults */ ],
-            'hierarchy_treerenderer' => [ /* see VuFind\Hierarchy\TreeRenderer\PluginManager for defaults */ ],
-            'identifierlinker' => [ /* see VuFind\IdentifierLinker\PluginManager for defaults */ ],
-            'ils_driver' => [ /* See VuFind\ILS\Driver\PluginManager for defaults */ ],
-            'metadatavocabulary' => [ /* See VuFind\MetadataVocabulary\PluginManager for defaults */],
-            'onlinepayment_handler' => [ /* see VuFind\OnlinePayment\Handler\PluginManager for defaults */ ],
-            'recommend' => [ /* See VuFind\Recommend\PluginManager for defaults */ ],
-            'record_fallbackloader' => [ /* See VuFind\Record\FallbackLoader\PluginManager for defaults */ ],
-            'recorddataformatter_specs' => [ /* see VuFind\RecordDataFormatter\Specs\PluginManager for defaults */ ],
-            'recorddriver' => [ /* See VuFind\RecordDriver\PluginManager for defaults */ ],
-            'recordtab' => [ /* See VuFind\RecordTab\PluginManager for defaults */ ],
-            'related' => [ /* See VuFind\Related\PluginManager for defaults */ ],
-            'resolver_driver' => [ /* See VuFind\Resolver\Driver\PluginManager for defaults */ ],
-            'search_backend' => [ /* See VuFind\Search\BackendRegistry for defaults */ ],
-            'search_explanation' => [ /* See VuFind\Search\Explanation\PluginManager for defaults */ ],
-            'search_facetcache' => [ /* See VuFind\Search\FacetCache\PluginManager for defaults */ ],
-            'search_options' => [ /* See VuFind\Search\Options\PluginManager for defaults */ ],
-            'search_params' => [ /* See VuFind\Search\Params\PluginManager for defaults */ ],
-            'search_results' => [ /* See VuFind\Search\Results\PluginManager for defaults */ ],
-            'section_plugin' => [ /* See VuFind\Section\Plugin\PluginManager for defaults */ ],
-            'session' => [ /* see VuFind\Session\PluginManager for defaults */ ],
-            'sitemap' => [ /* see VuFind\Sitemap\PluginManager for defaults */ ],
-            'urlshortener' => [ /* see VuFind\UrlShortener\PluginManager for defaults */ ],
-        ],
+        // This section contains service manager configurations for all VuFind pluggable components:
+        'plugin_managers' => include __DIR__ . '/pluginmanager.config.php',
     ],
     // Whoops configuration:
     'whoops' => [
@@ -858,7 +817,9 @@ $config = [
                 'map_legacy_settings' => true,
             ],
         ],
-        'vufind_permission_provider_manager' => [ /* see VuFind\Role\PermissionProvider\PluginManager for defaults */ ],
+        'vufind_permission_provider_manager' => [
+            /* Only for legacy support; see role_permissionprovider in pluginmanager.config.php */
+        ],
         'assertion_manager' => [
             'factories' => [
                 'VuFind\Role\Assertion\HasVerifiedEmailAssertion' => 'Laminas\ServiceManager\Factory\InvokableFactory',
@@ -976,6 +937,7 @@ $staticRoutes = [
     'Browse/Topic',
     'BrowZine/Home',
     'BrowZine/Search',
+    'Cart/Cite',
     'Cart/doExport',
     'Cart/Email',
     'Cart/Export',

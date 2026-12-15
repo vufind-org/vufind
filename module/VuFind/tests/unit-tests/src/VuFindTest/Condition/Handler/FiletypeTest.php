@@ -47,8 +47,6 @@ class FiletypeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test true condition for a missing file.
-     *
-     * @return void
      */
     public function testTrueMatchingForMissingFile(): void
     {
@@ -63,8 +61,6 @@ class FiletypeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test true condition for directory.
-     *
-     * @return void
      */
     public function testTrueMatchingForDir(): void
     {
@@ -79,8 +75,6 @@ class FiletypeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test true condition for file.
-     *
-     * @return void
      */
     public function testTrueMatchingForFile(): void
     {
@@ -95,8 +89,6 @@ class FiletypeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test invalid condition.
-     *
-     * @return void
      */
     public function testInvalidCondition(): void
     {

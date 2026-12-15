@@ -67,8 +67,6 @@ class PathResolver
      * directory           - The base configuration directory
      * defaultConfigSubdir - Default subdirectory under directory for configuration
      *                       files
-     *
-     * @var array
      */
     protected array $baseDirectorySpec;
 
@@ -81,15 +79,11 @@ class PathResolver
      * directory           - The local configuration directory
      * defaultConfigSubdir - Default subdirectory under directory for configuration
      *                       files
-     *
-     * @var array
      */
     protected array $localConfigDirStack;
 
     /**
      * Cache for locations found in getConfigLocationsInPath.
-     *
-     * @var array
      */
     protected array $configLocationCache = [];
 
@@ -117,8 +111,6 @@ class PathResolver
      * @param ?string              $localConfigDir       Local config directory
      * @param ?string              $baseSubDir           Default base config subdirectory
      * @param ?string              $localConfigSubDir    Default local config subdirectory
-     *
-     * @return PathResolver
      */
     public static function getPathResolverForDirectories(
         HandlerPluginManager $configHandlerManager,
@@ -139,8 +131,6 @@ class PathResolver
      *
      * @param string  $baseDir    Base directory
      * @param ?string $baseSubDir Default base config subdirectory
-     *
-     * @return array
      */
     public static function getBaseDirSpec(string $baseDir, ?string $baseSubDir = null): array
     {
@@ -155,8 +145,6 @@ class PathResolver
      *
      * @param ?string $localConfigDir    Local config directory
      * @param ?string $localConfigSubDir Default local config subdirectory
-     *
-     * @return array
      */
     public static function getLocalDirStack(?string $localConfigDir, ?string $localConfigSubDir = null): array
     {
@@ -215,8 +203,6 @@ class PathResolver
      * directory; e.g. "config" or "RecordDataFormatter/EDS")
      * @param ?string $overrideConfigSubdir Relative path to search for configurations within the config directory
      * stack; if omitted, default value -- usually "config/vufind" -- will be used.
-     *
-     * @return ?ConfigLocationInterface
      */
     public function getConfigLocation(
         string $configName,
@@ -233,8 +219,6 @@ class PathResolver
      * directory; e.g. "config" or "RecordDataFormatter/EDS")
      * @param ?string $overrideConfigSubdir Relative path to search for configurations within the config directory
      * stack; if omitted, default value -- usually "config/vufind" -- will be used.
-     *
-     * @return ?ConfigLocationInterface
      */
     public function getLocalConfigLocation(
         string $configName,
@@ -256,8 +240,6 @@ class PathResolver
      *
      * @param string $configName Config name (typically mapping to a file path inside the configuration
      * directory; e.g. "config" or "RecordDataFormatter/EDS")
-     *
-     * @return ConfigLocationInterface
      */
     public function getForcedLocalConfigLocation(string $configName): ConfigLocationInterface
     {
@@ -282,8 +264,6 @@ class PathResolver
      * directory; e.g. "config" or "RecordDataFormatter/EDS")
      * @param ?string $overrideConfigSubdir Relative path to search for configurations within the config directory
      * stack; if omitted, default value -- usually "config/vufind" -- will be used.
-     *
-     * @return ?ConfigLocationInterface
      */
     public function getBaseConfigLocation(
         string $configName,
@@ -296,8 +276,6 @@ class PathResolver
      * Get configuration location on a specific path if present.
      *
      * @param string $path Path
-     *
-     * @return ?ConfigLocationInterface
      */
     public function getConfigLocationOnPath(string $path): ?ConfigLocationInterface
     {
@@ -325,7 +303,7 @@ class PathResolver
         $dirContent = is_dir($path) ? scandir($path) : [];
         $result = [];
         foreach ($dirContent as $item) {
-            if ($item == '.' || $item == '..') {
+            if ($item === '.' || $item === '..') {
                 continue;
             }
             $itemPath = $path . DIRECTORY_SEPARATOR . $item;
@@ -345,8 +323,6 @@ class PathResolver
      *
      * @param string $path       Path of the directory to scan
      * @param string $configName Configuration name
-     *
-     * @return ?ConfigLocationInterface
      */
     public function getMatchingConfigLocation(string $path, string $configName): ?ConfigLocationInterface
     {
@@ -373,8 +349,6 @@ class PathResolver
      * @param array   $dirSpec              Directory specification stack
      * @param ?string $overrideConfigSubdir Relative path to search for configurations within the config directory
      * stack; if omitted, default value -- usually "config/vufind" -- will be used.
-     *
-     * @return ?ConfigLocationInterface
      */
     public function getConfigLocationFromSpec(
         string $configName,
@@ -397,8 +371,6 @@ class PathResolver
      * stack; if omitted, default value -- usually "config/vufind" -- will be used.
      * @param bool    $force                force method to return path even if file does not
      * exist (default = false, do not force)
-     *
-     * @return ?string
      */
     public function getLocalConfigPath(
         string $filename,
@@ -424,8 +396,6 @@ class PathResolver
      * @param string  $filename             Config file name
      * @param ?string $overrideConfigSubdir Relative path to search for configurations within the config directory
      * stack; if omitted, default value -- usually "config/vufind" -- will be used.
-     *
-     * @return string
      */
     public function getBaseConfigPath(string $filename, ?string $overrideConfigSubdir = null): string
     {
@@ -438,8 +408,6 @@ class PathResolver
      * @param string  $filename             Config file name
      * @param ?string $overrideConfigSubdir Relative path to search for configurations within the config directory
      * stack; if omitted, default value -- usually "config/vufind" -- will be used.
-     *
-     * @return ?string
      */
     public function getConfigPath(string $filename, ?string $overrideConfigSubdir = null): ?string
     {
@@ -455,8 +423,6 @@ class PathResolver
 
     /**
      * Get local config dir stack.
-     *
-     * @return array
      */
     public function getLocalConfigDirStack(): array
     {
@@ -465,8 +431,6 @@ class PathResolver
 
     /**
      * Get path to base dir.
-     *
-     * @return string
      */
     public function getBaseConfigDirPath(): string
     {
@@ -475,8 +439,6 @@ class PathResolver
 
     /**
      * Get path to top local dir.
-     *
-     * @return ?string
      */
     public function getLocalConfigDirPath(): ?string
     {
@@ -492,8 +454,6 @@ class PathResolver
      * @param ?string $overrideConfigSubdir Relative path to search for configurations within the config directory
      * stack; if omitted, default value -- usually "config/vufind" -- will be used.
      * @param ?string $filename             Optional filename
-     *
-     * @return string
      */
     protected function buildPath(
         array $directorySpec,
@@ -512,8 +472,6 @@ class PathResolver
      * Splits the subdirectory in a config name from the main name and returns those parts.
      *
      * @param string $configName Config name
-     *
-     * @return array
      */
     protected function getConfigNameParts(string $configName): array
     {

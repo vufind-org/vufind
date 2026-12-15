@@ -30,7 +30,7 @@
 namespace VuFind\ActionHelper;
 
 use Laminas\Session\Container;
-use Laminas\Session\SessionManager;
+use Laminas\Session\ManagerInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\ActionHelper\PluginManager as HelperPluginManager;
@@ -60,7 +60,7 @@ class BulkActionHelper implements HelperInterface
      * Constructor.
      *
      * @param FlashMessengerInterface $flashMessenger Flash messenger
-     * @param SessionManager          $sessionManager Session manager
+     * @param ManagerInterface        $sessionManager Session manager
      * @param RouteHelper             $routeHelper    Route helper
      * @param Export                  $export         Export handler
      * @param ConfigManager           $configManager  Config manager
@@ -70,7 +70,7 @@ class BulkActionHelper implements HelperInterface
      */
     public function __construct(
         protected FlashMessengerInterface $flashMessenger,
-        protected SessionManager $sessionManager,
+        protected ManagerInterface $sessionManager,
         protected RouteHelper $routeHelper,
         protected Export $export,
         protected ConfigManager $configManager,
@@ -92,8 +92,6 @@ class BulkActionHelper implements HelperInterface
      * 'error', or null for none)
      * @param string|array|null      $flashMsg           Flash message to set (ignored if namespace null)
      * @param bool                   $redirectInLightbox If the redirects are performed even if in lightbox
-     *
-     * @return ?ResponseInterface
      */
     public function redirectToSource(
         ServerRequestInterface $request,
@@ -136,8 +134,6 @@ class BulkActionHelper implements HelperInterface
 
     /**
      * Get cart followup session container.
-     *
-     * @return Container
      */
     public function getCartFollowupSession(): Container
     {
@@ -148,8 +144,6 @@ class BulkActionHelper implements HelperInterface
      * Get selected ids.
      *
      * @param ServerRequestInterface $request Request
-     *
-     * @return array
      */
     public function getSelectedIds(ServerRequestInterface $request): array
     {

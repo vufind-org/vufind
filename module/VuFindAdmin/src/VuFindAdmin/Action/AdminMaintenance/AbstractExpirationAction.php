@@ -57,8 +57,6 @@ abstract class AbstractExpirationAction extends AbstractAdminAction
      * @param string             $failString    String for reporting failure.
      * @param int                $minAge        Minimum age allowed for expiration (also used
      *                                          as default value).
-     *
-     * @return void
      */
     protected function expire(
         DbServiceInterface $service,
@@ -76,7 +74,7 @@ abstract class AbstractExpirationAction extends AbstractAdminAction
                 throw new \Exception('Unsupported service: ' . $service::class);
             }
             $count = $service->deleteExpired(new DateTime("now - $daysOld days"));
-            $msg = $count == 0
+            $msg = $count === 0
                 ? $failString
                 : str_replace('%%count%%', $count, $successString);
             $flashMessagesHelper->addSuccessMessage($msg);

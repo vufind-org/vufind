@@ -279,8 +279,6 @@ abstract class AbstractBase implements
 
     /**
      * Check if rating the record is allowed.
-     *
-     * @return bool
      */
     public function isRatingAllowed(): bool
     {
@@ -303,11 +301,16 @@ abstract class AbstractBase implements
     /**
      * Get an array of supported, user-activated citation formats.
      *
+     * @param ?string $context Optional context of citation action.
+     *
      * @return array Strings representing citation formats.
      */
-    public function getCitationFormats()
+    public function getCitationFormats(?string $context = null)
     {
-        $formatSetting = $this->mainConfig['Record']['citation_formats'] ?? true;
+        if (($context !== null) && !($this->mainConfig['Citation'][$context] ?? false)) {
+            return [];
+        }
+        $formatSetting = $this->mainConfig['Citation']['formats'] ?? true;
 
         // Default behavior: use all supported options.
         if ($formatSetting === true || $formatSetting === 'true') {
@@ -350,8 +353,6 @@ abstract class AbstractBase implements
 
     /**
      * Get class name for RecordDataFormatter spec.
-     *
-     * @return ?string
      */
     public function getRecordDataFormatterSpecClass(): ?string
     {

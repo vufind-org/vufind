@@ -57,15 +57,13 @@ class ConfirmAction extends AbstractTemplateRenderingAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
         ResponseInterface $response,
     ): ResponseInterface {
         // Get data from the route
-        $data = $this->getRouteParam('data');
+        $data = unserialize($this->getRouteParam('data'));
 
         // Assign Flash Messages
         $flashMessagesHelper = $this->getHelper(FlashMessagesHelper::class);

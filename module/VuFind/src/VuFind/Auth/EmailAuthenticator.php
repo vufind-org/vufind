@@ -30,13 +30,19 @@
 namespace VuFind\Auth;
 
 use Laminas\Http\Request;
-use Laminas\View\Renderer\PhpRenderer;
 use OTPHP\HOTP;
+use VuFind\Application\CurrentContext;
 use VuFind\Config\Feature\EmailSettingsTrait;
+use VuFind\Crypt\RandomHash;
 use VuFind\Db\Service\AuthHashServiceInterface;
+use VuFind\Db\Service\PluginManager as DbServicePluginManager;
 use VuFind\Exception\Auth as AuthException;
+use VuFind\Http\RouteHelper;
+use VuFind\Http\ServerUrlHelper;
+use VuFind\Mailer\Mailer;
 use VuFind\Net\UserIpReader;
-use VuFind\Validator\CsrfInterface;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
  * Class for managing email-based authentication.
@@ -65,21 +71,28 @@ class EmailAuthenticator implements \VuFind\I18n\Translator\TranslatorAwareInter
     /**
      * Constructor.
      *
-     * @param \Laminas\Session\SessionManager $sessionManager  Session Manager
-     * @param CsrfInterface                   $csrf            CSRF Validator
-     * @param \VuFind\Mailer\Mailer           $mailer          Mailer
-     * @param PhpRenderer                     $viewRenderer    View Renderer
-     * @param UserIpReader                    $userIpReader    User IP address reader
-     * @param array                           $config          Configuration
-     * @param AuthHashServiceInterface        $authHashService AuthHash database service
+     * @param string                    $sessionId        Session ID
+     * @param RandomHash                $randomHash       Random hash generator
+     * @param Mailer                    $mailer           Mailer
+     * @param TemplateRendererInterface $templateRenderer Template Renderer
+     * @param ServerUrlHelper           $serverUrlHelper  Server URL helper
+     * @param RouteHelper               $routeHelper      Route helper
+     * @param UserIpReader              $userIpReader     User IP address reader
+     * @param array                     $config           Configuration
+     * @param AuthHashServiceInterface  $authHashService  AuthHash database service
      */
     public function __construct(
-        protected \Laminas\Session\SessionManager $sessionManager,
-        protected CsrfInterface $csrf,
-        protected \VuFind\Mailer\Mailer $mailer,
-        protected PhpRenderer $viewRenderer,
+        #[Autowire(container: CurrentContext::class, service: 'SessionId')]
+        protected string $sessionId,
+        protected RandomHash $randomHash,
+        protected Mailer $mailer,
+        protected TemplateRendererInterface $templateRenderer,
+        protected ServerUrlHelper $serverUrlHelper,
+        protected RouteHelper $routeHelper,
         protected UserIpReader $userIpReader,
+        #[Autowire(config: 'config')]
         protected array $config,
+        #[Autowire(container: DbServicePluginManager::class)]
         protected AuthHashServiceInterface $authHashService
     ) {
     }
@@ -114,40 +127,36 @@ class EmailAuthenticator implements \VuFind\I18n\Translator\TranslatorAwareInter
     ) {
         // Make sure we've waited long enough
         $recoveryInterval = $this->config['Authentication']['recover_interval'] ?? 60;
-        $sessionId = $this->sessionManager->getId();
 
         if (
-            ($row = $this->authHashService->getLatestBySessionId($sessionId))
+            ($row = $this->authHashService->getLatestBySessionId($this->sessionId))
             && time() - $row->getCreated()->getTimestamp() < $recoveryInterval
         ) {
             throw new AuthException('authentication_error_in_progress');
         }
 
-        $this->csrf->trimTokenList(5);
         $linkData = [
             'timestamp' => time(),
             'data' => $data,
             'email' => $email,
             'ip' => $this->userIpReader->getUserIp(),
         ];
-        $hash = $this->csrf->getHash(true);
+        $hash = $this->randomHash->getHash();
 
         $row = $this->authHashService->getByHashAndType($hash, AuthHashServiceInterface::TYPE_EMAIL);
 
-        $row->setSessionId($sessionId)
+        $row->setSessionId($this->sessionId)
             ->setData(json_encode($linkData));
         $this->authHashService->persistEntity($row);
 
-        $serverHelper = $this->viewRenderer->plugin('serverurl');
-        $urlHelper = $this->viewRenderer->plugin('url');
         $urlParams['hash'] = $hash;
         $viewParams = $linkData + $templateParams;
-        $viewParams['url'] = $serverHelper(
-            $urlHelper($linkRoute, $routeParams, ['query' => $urlParams])
+        $viewParams['url'] = $this->serverUrlHelper->getUrlForPath(
+            $this->routeHelper->getUrlFromRoute($linkRoute, $routeParams, $urlParams)
         );
         $viewParams['title'] = $this->config['Site']['title'] ?? '';
 
-        $message = $this->viewRenderer->render($template, $viewParams);
+        $message = $this->templateRenderer->renderTemplateAsString(template: $template, params: $viewParams);
         $from = $this->getEmailSenderAddress($this->config, $email);
         $subject = $this->translator->translate($subject);
         $subject = str_replace('%%title%%', $viewParams['title'], $subject);
@@ -175,9 +184,8 @@ class EmailAuthenticator implements \VuFind\I18n\Translator\TranslatorAwareInter
         $linkData = json_decode($row->getData(), true);
 
         // Require same session id or IP address:
-        $sessionId = $this->sessionManager->getId();
         if (
-            $row->getSessionId() !== $sessionId
+            $row->getSessionId() !== $this->sessionId
             && $linkData['ip'] !== $this->userIpReader->getUserIp()
         ) {
             throw new AuthException('authentication_error_session_ip_mismatch');
@@ -237,10 +245,9 @@ class EmailAuthenticator implements \VuFind\I18n\Translator\TranslatorAwareInter
     ): int {
         // Make sure we've waited long enough
         $recoveryInterval = $this->config['Authentication']['recover_interval'] ?? 60;
-        $sessionId = $this->sessionManager->getId();
 
         if (
-            ($row = $this->authHashService->getLatestBySessionId($sessionId))
+            ($row = $this->authHashService->getLatestBySessionId($this->sessionId))
             && time() - $row->getCreated()->getTimestamp() < $recoveryInterval
         ) {
             throw new AuthException('authentication_error_in_progress');
@@ -254,7 +261,7 @@ class EmailAuthenticator implements \VuFind\I18n\Translator\TranslatorAwareInter
         $hash = $otp . '||' . md5(random_bytes(32)) . '||0';
         $row = $this->authHashService->getByHashAndType($hash, AuthHashServiceInterface::TYPE_OTP);
 
-        $row->setSessionId($sessionId)
+        $row->setSessionId($this->sessionId)
             ->setData(json_encode($data));
         $this->authHashService->persistEntity($row);
 
@@ -262,7 +269,7 @@ class EmailAuthenticator implements \VuFind\I18n\Translator\TranslatorAwareInter
         $viewParams['code'] = $otp;
         $viewParams['title'] = $this->config['Site']['title'] ?? '';
 
-        $message = $this->viewRenderer->render($template, $viewParams);
+        $message = $this->templateRenderer->renderTemplateAsString(template: $template, params: $viewParams);
         $from = $this->getEmailSenderAddress($this->config, $email);
         $subject = $this->translator->translate($subject);
         $subject = str_replace('%%title%%', $viewParams['title'], $subject);

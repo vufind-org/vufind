@@ -60,7 +60,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
      * @param array   $config               VuFind config
      * @param bool    $useFormConfigFixture If the test feedback form config fixtrue should be used
      *
-     * @return Form
      * @throws \Exception
      */
     protected function getMockTestForm(
@@ -95,8 +94,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test defaults with no configuration.
-     *
-     * @return void
      */
     public function testDefaultsWithoutConfiguration(): void
     {
@@ -126,8 +123,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test defaults with defaults passed to constructor.
-     *
-     * @return void
      */
     public function testDefaultsWithConfiguration(): void
     {
@@ -149,8 +144,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the class blocks unknown form IDs.
-     *
-     * @return void
      */
     public function testUndefinedFormId(): void
     {
@@ -165,8 +158,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test defaults with no configuration.
-     *
-     * @return void
      */
     public function testDefaultsWithFormSet(): void
     {
@@ -290,8 +281,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sender field merging.
-     *
-     * @return void
      */
     public function testSenderFieldMerging(): void
     {
@@ -375,8 +364,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sender field merging.
-     *
-     * @return void
      */
     public function testSenderFieldMergingWithSettings(): void
     {
@@ -533,8 +520,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test element options (select, radio, checkbox).
-     *
-     * @return void
      */
     public function testElementOptions(): void
     {
@@ -682,8 +667,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test element option value validators (select, radio, checkbox).
-     *
-     * @return void
      */
     public function testElementOptionValueValidators(): void
     {
@@ -760,8 +743,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test checkbox element 'required' and 'requireOne' option validators.
-     *
-     * @return void
      */
     public function testCheckboxRequiredValidators(): void
     {
@@ -889,8 +870,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test date validation.
-     *
-     * @return void
      */
     public function testDateValidators(): void
     {
@@ -913,8 +892,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Function to get testEmailSubjects data.
-     *
-     * @return \Iterator
      */
     public static function getEmailSubjectsData(): \Iterator
     {
@@ -933,8 +910,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $formToTest      ID of the form to test.
      * @param string $expectedSubject String to be expected.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getEmailSubjectsData')]
     public function testEmailSubjects(
@@ -960,8 +935,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Function to get form action route test data.
-     *
-     * @return \Iterator
      */
     public static function getFormActionRouteData(): \Iterator
     {
@@ -980,8 +953,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $id       Form id
      * @param string $expected Expected value
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getFormActionRouteData')]
     public function testFormActionRoute(string $id, string $expected): void
@@ -992,8 +963,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test prefilling values for inputs from form configuration.
-     *
-     * @return void
      */
     public function testPrefill(): void
     {
@@ -1058,8 +1027,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test protecting fields from being prefilled.
-     *
-     * @return void
      */
     public function testPrefillProtectedFields(): void
     {

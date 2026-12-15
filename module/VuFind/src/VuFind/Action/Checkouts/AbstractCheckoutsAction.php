@@ -32,7 +32,7 @@
 namespace VuFind\Action\Checkouts;
 
 use Laminas\Session\Container as SessionContainer;
-use Laminas\Session\SessionManager;
+use Laminas\Session\ManagerInterface;
 use VuFind\Action\AbstractTemplateRenderingAction;
 use VuFind\Action\HandleIlsExceptionsTrait;
 use VuFind\ILS\Connection;
@@ -57,8 +57,6 @@ abstract class AbstractCheckoutsAction extends AbstractTemplateRenderingAction
 
     /**
      * Session container.
-     *
-     * @var ?SessionContainer
      */
     protected ?SessionContainer $sessionContainer = null;
 
@@ -67,7 +65,7 @@ abstract class AbstractCheckoutsAction extends AbstractTemplateRenderingAction
      *
      * @param array            $config           VuFind configuration
      * @param CsrfInterface    $csrf             CSRF validator
-     * @param SessionManager   $sessionManager   Session manager
+     * @param ManagerInterface $sessionManager   Session manager
      * @param PaginationHelper $paginationHelper Pagination helper
      * @param Connection       $ilsConnection    ILS connection
      * @param RecordsHelper    $ilsRecordsHelper ILS records helper
@@ -76,7 +74,7 @@ abstract class AbstractCheckoutsAction extends AbstractTemplateRenderingAction
         #[Autowire(config: 'config')]
         protected array $config,
         protected CsrfInterface $csrf,
-        protected SessionManager $sessionManager,
+        protected ManagerInterface $sessionManager,
         protected PaginationHelper $paginationHelper,
         protected Connection $ilsConnection,
         protected RecordsHelper $ilsRecordsHelper,
@@ -85,8 +83,6 @@ abstract class AbstractCheckoutsAction extends AbstractTemplateRenderingAction
 
     /**
      * Return a session container for validating selected row ids.
-     *
-     * @return SessionContainer
      */
     protected function getRowIdContainer(): SessionContainer
     {
@@ -99,8 +95,6 @@ abstract class AbstractCheckoutsAction extends AbstractTemplateRenderingAction
     /**
      * Reset the array of valid IDs in the session (used for form submission
      * validation).
-     *
-     * @return void
      */
     protected function resetValidRowIds(): void
     {
@@ -111,8 +105,6 @@ abstract class AbstractCheckoutsAction extends AbstractTemplateRenderingAction
      * Add an ID to the validation array.
      *
      * @param string $id ID to remember
-     *
-     * @return void
      */
     protected function rememberValidRowId(string $id): void
     {
@@ -124,8 +116,6 @@ abstract class AbstractCheckoutsAction extends AbstractTemplateRenderingAction
      * IDs are remembered, otherwise returns false.
      *
      * @param array $ids IDs to validate
-     *
-     * @return bool
      */
     public function validateRowIds(array $ids): bool
     {

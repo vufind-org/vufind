@@ -48,8 +48,6 @@ class AccessTokenService extends AbstractDbService implements
 {
     /**
      * Create an access_token entity object.
-     *
-     * @return AccessTokenEntityInterface
      */
     public function createEntity(): AccessTokenEntityInterface
     {
@@ -63,8 +61,6 @@ class AccessTokenService extends AbstractDbService implements
      * @param string $id     Token ID
      * @param string $type   Token type
      * @param bool   $create Should we create rows that don't already exist?
-     *
-     * @return ?AccessTokenEntityInterface
      */
     public function getByIdAndType(
         string $id,
@@ -94,8 +90,6 @@ class AccessTokenService extends AbstractDbService implements
      *
      * @param int     $userId User ID
      * @param ?string $nonce  Nonce
-     *
-     * @return void
      */
     public function storeNonce(int $userId, ?string $nonce): void
     {
@@ -110,8 +104,6 @@ class AccessTokenService extends AbstractDbService implements
      * Retrieve an OpenID nonce for a user.
      *
      * @param int $userId User ID
-     *
-     * @return ?string
      */
     public function getNonce(int $userId): ?string
     {
@@ -124,8 +116,6 @@ class AccessTokenService extends AbstractDbService implements
      * Delete an access token.
      *
      * @param AccessTokenEntityInterface $accessToken AccessToken object to delete
-     *
-     * @return void
      */
     public function deleteAccessToken(AccessTokenEntityInterface $accessToken): void
     {

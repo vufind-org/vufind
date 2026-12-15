@@ -32,6 +32,7 @@ namespace VuFindTest\ActionHelper;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\ServerRequest;
 use Laminas\Session\Container;
+use Laminas\Session\ManagerInterface;
 use Laminas\Session\SessionManager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -60,8 +61,6 @@ class BulkActionHelperTest extends TestCase
      * Build a helper instance, overriding specific constructor dependencies by name.
      *
      * @param array $overrides Map of parameter name => dependency instance
-     *
-     * @return BulkActionHelper
      */
     protected function getHelper(array $overrides = []): BulkActionHelper
     {
@@ -79,18 +78,14 @@ class BulkActionHelperTest extends TestCase
 
     /**
      * Get a real session manager for use in tests.
-     *
-     * @return SessionManager
      */
-    protected function getSessionManager(): SessionManager
+    protected function getSessionManager(): ManagerInterface
     {
         return new SessionManager();
     }
 
     /**
      * Data provider for testGetSelectedIds().
-     *
-     * @return \Iterator
      */
     public static function selectedIdsProvider(): \Iterator
     {
@@ -124,8 +119,6 @@ class BulkActionHelperTest extends TestCase
      *
      * @param array $parsedBody POST body
      * @param array $expected   Expected selected ids
-     *
-     * @return void
      */
     #[DataProvider('selectedIdsProvider')]
     public function testGetSelectedIds(array $parsedBody, array $expected): void
@@ -136,8 +129,6 @@ class BulkActionHelperTest extends TestCase
 
     /**
      * Data provider for testRedirectToSourceSetsFlashMessage().
-     *
-     * @return \Iterator
      */
     public static function flashNamespaceProvider(): \Iterator
     {
@@ -155,8 +146,6 @@ class BulkActionHelperTest extends TestCase
      *
      * @param string $namespace      Flash namespace passed to redirectToSource()
      * @param string $expectedMethod Messenger method expected to receive the message
-     *
-     * @return void
      */
     #[DataProvider('flashNamespaceProvider')]
     public function testRedirectToSourceSetsFlashMessage(string $namespace, string $expectedMethod): void
@@ -175,8 +164,6 @@ class BulkActionHelperTest extends TestCase
 
     /**
      * Test that redirectToSource() throws for an unrecognized flash namespace.
-     *
-     * @return void
      */
     public function testRedirectToSourceThrowsOnUnknownFlashNamespace(): void
     {
@@ -192,8 +179,6 @@ class BulkActionHelperTest extends TestCase
 
     /**
      * Test that redirectToSource() returns null (no redirect) when in a lightbox and redirection is not forced.
-     *
-     * @return void
      */
     public function testRedirectToSourceReturnsNullInLightbox(): void
     {
@@ -212,8 +197,6 @@ class BulkActionHelperTest extends TestCase
 
     /**
      * Data provider for testRedirectToSourceUsesSessionUrl().
-     *
-     * @return \Iterator
      */
     public static function redirectInLightboxProvider(): \Iterator
     {
@@ -226,8 +209,6 @@ class BulkActionHelperTest extends TestCase
      * Test that redirectToSource() redirects to the source URL stored in the followup session when present.
      *
      * @param bool $redirectInLightbox Whether we are in a lightbox and forcing a redirect anyway
-     *
-     * @return void
      */
     #[DataProvider('redirectInLightboxProvider')]
     public function testRedirectToSourceUsesSessionUrl(bool $redirectInLightbox): void
@@ -262,8 +243,6 @@ class BulkActionHelperTest extends TestCase
 
     /**
      * Test that redirectToSource() falls back to the Account home route when no session URL is present.
-     *
-     * @return void
      */
     public function testRedirectToSourceFallsBackToAccount(): void
     {

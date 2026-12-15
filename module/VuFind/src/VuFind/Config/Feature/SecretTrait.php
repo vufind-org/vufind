@@ -47,8 +47,6 @@ trait SecretTrait
      *
      * @param array|null $config The config to read from
      * @param string     $key    The key to retrieve
-     *
-     * @return string|null
      */
     protected function getSecretFromConfig(array|null $config, string $key): ?string
     {

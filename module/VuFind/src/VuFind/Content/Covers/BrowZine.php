@@ -73,9 +73,8 @@ class BrowZine extends \VuFind\Content\AbstractCover
      * pointing to an ISBN object and 'issn' pointing to a string)
      *
      * @return string|bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getUrl($key, $size, $ids)
     {
         // Don't bother trying if ISSN is missing:

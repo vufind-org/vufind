@@ -47,11 +47,8 @@ class DateTime extends AbstractBase
      * Get base value to check.
      *
      * @param array $condition Optionally used for handler specific parameters
-     *
-     * @return string
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     protected function getBaseValue(array $condition): string
     {
         return (new \DateTime())->format('Y-m-d H:i:s');

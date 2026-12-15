@@ -67,16 +67,12 @@ class RecordTabs
     /**
      * Transform record tabs to general tabs array.
      *
-     * @param \VuFind\RecordDriver\AbstractBase $driver    Record driver
-     * @param array                             $tabs      Tabs
-     * @param string                            $activeTab Active tab
-     *
-     * @return array
+     * @param \VuFind\RecordDriver\AbstractBase $driver Record driver
+     * @param array                             $tabs   Tabs
      */
     public function getTabs(
         \VuFind\RecordDriver\AbstractBase $driver,
-        array $tabs,
-        string $activeTab
+        array $tabs
     ): array {
         $ajaxTabUrl = $this->recordLinker->getTabUrl($driver, 'AjaxTab');
         $backgroundTabs = $this->tabManager->getBackgroundTabNames($driver);
@@ -111,8 +107,6 @@ class RecordTabs
 
     /**
      * Get extra JS scripts required by the record tabs.
-     *
-     * @return array
      */
     public function getExtraScripts(): array
     {

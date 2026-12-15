@@ -58,9 +58,8 @@ class SecureDelegatorFactory implements DelegatorFactoryInterface
      * @param array|null         $options   Service options
      *
      * @return SecureDelegator
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $name,
@@ -83,8 +82,6 @@ class SecureDelegatorFactory implements DelegatorFactoryInterface
      *
      * @param ContainerInterface $container Service Container
      * @param HandlerInterface   $handler   Wrapped session handler
-     *
-     * @return HandlerInterface
      */
     protected function delegate(
         ContainerInterface $container,

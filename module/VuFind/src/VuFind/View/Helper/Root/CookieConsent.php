@@ -29,15 +29,16 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Renderer\RendererInterface;
 use VuFind\Auth\LoginTokenManager;
 use VuFind\Config\Feature\ExplodeSettingTrait;
 use VuFind\Cookie\CookieManager;
 use VuFind\Date\Converter as DateConverter;
 use VuFind\Http\PhpEnvironment\Request;
+use VuFind\Http\ServerUrlHelper;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\I18n\Translator\TranslatorAwareTrait;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function in_array;
 use function is_string;
@@ -79,8 +80,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Category configuration elements exposed to client JavaScript.
-     *
-     * @var array
      */
     protected array $jsCategoryConfigElements = [
         'DefaultEnabled',
@@ -92,13 +91,14 @@ class CookieConsent implements TranslatorAwareInterface
     /**
      * Constructor.
      *
-     * @param array             $config            Main configuration
-     * @param array             $consentConfig     Cookie consent configuration
-     * @param CookieManager     $cookieManager     Cookie manager
-     * @param DateConverter     $dateConverter     Date converter
-     * @param LoginTokenManager $loginTokenManager Login token manager
-     * @param Request           $request           Request
-     * @param RendererInterface $renderer          View renderer
+     * @param array                     $config            Main configuration
+     * @param array                     $consentConfig     Cookie consent configuration
+     * @param CookieManager             $cookieManager     Cookie manager
+     * @param DateConverter             $dateConverter     Date converter
+     * @param LoginTokenManager         $loginTokenManager Login token manager
+     * @param Request                   $request           Request
+     * @param TemplateRendererInterface $templateRenderer  Template renderer
+     * @param ServerUrlHelper           $serverUrlHelper   Server URL helper
      */
     public function __construct(
         #[Autowire(config: 'config')]
@@ -110,8 +110,8 @@ class CookieConsent implements TranslatorAwareInterface
         protected LoginTokenManager $loginTokenManager,
         #[Autowire(service: 'Request')]
         protected Request $request,
-        #[Autowire(service: 'ViewRenderer')]
-        protected RendererInterface $renderer,
+        protected TemplateRendererInterface $templateRenderer,
+        protected ServerUrlHelper $serverUrlHelper
     ) {
         $this->consentCookieName = $this->consentConfig['CookieName'] ?? 'cc_cookie';
         $this->consentCookieExpiration = $this->consentConfig['CookieExpiration'] ?? 182; // half a year
@@ -124,8 +124,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Return this object.
-     *
-     * @return \VuFind\View\Helper\Root\CookieConsent
      */
     public function __invoke(): \VuFind\View\Helper\Root\CookieConsent
     {
@@ -136,8 +134,6 @@ class CookieConsent implements TranslatorAwareInterface
      * Render cookie consent.
      *
      * @param ?string $type Dialog type (only valid option is 'bottom'; null value will disable cookie consent)
-     *
-     * @return string
      */
     public function render(?string $type = null): string
     {
@@ -159,13 +155,11 @@ class CookieConsent implements TranslatorAwareInterface
             }
         }
 
-        return $this->renderer->render('CookieConsent/cookie-consent.phtml');
+        return $this->templateRenderer->renderTemplateAsString(template: 'CookieConsent/cookie-consent.phtml');
     }
 
     /**
      * Check if the cookie consent mechanism is enabled.
-     *
-     * @return bool
      */
     public function isEnabled(): bool
     {
@@ -174,8 +168,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Get controlled VuFind services (services integrated into VuFind).
-     *
-     * @return array
      */
     public function getControlledVuFindServices(): array
     {
@@ -196,8 +188,6 @@ class CookieConsent implements TranslatorAwareInterface
      * Checks the consent cookie for accepted category information
      *
      * @param string $category Category
-     *
-     * @return bool
      */
     public function isCategoryAccepted(string $category): bool
     {
@@ -214,8 +204,6 @@ class CookieConsent implements TranslatorAwareInterface
      * Check if a VuFind service is allowed.
      *
      * @param string $service Service
-     *
-     * @return bool
      */
     public function isServiceAllowed(string $service): bool
     {
@@ -269,7 +257,7 @@ class CookieConsent implements TranslatorAwareInterface
                         str_replace('Z', '+00:00', $result['lastConsentTimestamp'])
                     );
                 $result['domain'] = $this->cookieManager->getDomain()
-                    ?: $this->renderer->plugin('serverUrl')->getHost();
+                    ?: $this->serverUrlHelper->getHost();
                 $result['path'] = $this->cookieManager->getPath();
                 return $result;
             }
@@ -279,8 +267,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Check for consent given for another revision.
-     *
-     * @return bool
      */
     public function isInvalidConsentRevision(): bool
     {
@@ -292,8 +278,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Get the enabled cookie categories.
-     *
-     * @return array
      */
     public function getEnabledCategories(): array
     {
@@ -303,8 +287,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Get consent category configuration.
-     *
-     * @return array
      */
     public function getCategoryConfig(): array
     {
@@ -330,8 +312,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Check if non-essential categories are available.
-     *
-     * @return bool
      */
     public function hasNonEssentialCategories(): bool
     {
@@ -345,8 +325,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Get cookie consent configuration.
-     *
-     * @return array
      */
     public function getConsentConfig(): array
     {
@@ -368,8 +346,6 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Get placeholders for strings.
-     *
-     * @return array
      */
     protected function getPlaceholders(): array
     {
@@ -387,21 +363,17 @@ class CookieConsent implements TranslatorAwareInterface
 
     /**
      * Get current host name.
-     *
-     * @return string
      */
     protected function getHostName(): string
     {
         if (null === $this->hostName) {
-            $this->hostName = $this->renderer->plugin('serverUrl')->getHost();
+            $this->hostName = $this->serverUrlHelper->getHost();
         }
         return $this->hostName;
     }
 
     /**
      * Get current consent revision.
-     *
-     * @return int
      */
     protected function getConsentRevision(): int
     {
@@ -412,8 +384,6 @@ class CookieConsent implements TranslatorAwareInterface
      * Get current consent data.
      *
      * @param bool $ignoreRevision Ignore revision mismatch?
-     *
-     * @return array
      */
     protected function getCurrentConsent(bool $ignoreRevision = false): array
     {

@@ -35,7 +35,8 @@ use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Action\AbstractTemplateRenderingAction;
 use VuFind\ActionHelper\LoginHelper;
 use VuFind\ActionHelper\UserContentHelper;
-use VuFind\Auth\Manager as AuthManager;
+use VuFind\Application\CurrentContext;
+use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\CommentsServiceInterface;
 use VuFind\Db\Service\PluginManager as DbServicePluginManager;
 use VuFind\Exception\Forbidden as ForbiddenException;
@@ -55,8 +56,6 @@ class UserListAction extends AbstractTemplateRenderingAction
 {
     /**
      * Array of supported sort options.
-     *
-     * @var array
      */
     protected array $sortList = [
         'created desc' => 'sort_created_desc',
@@ -67,11 +66,12 @@ class UserListAction extends AbstractTemplateRenderingAction
     /**
      * Constructor.
      *
-     * @param AuthManager              $authManager     Authentication manager
+     * @param ?UserEntityInterface     $currentUser     Current user
      * @param CommentsServiceInterface $commentsService Comments database service
      */
     public function __construct(
-        protected AuthManager $authManager,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        protected ?UserEntityInterface $currentUser,
         #[Autowire(container: DbServicePluginManager::class)]
         protected CommentsServiceInterface $commentsService,
     ) {
@@ -83,14 +83,12 @@ class UserListAction extends AbstractTemplateRenderingAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
         ResponseInterface $response,
     ): ResponseInterface {
-        if (!($user = $this->authManager->getUserObject())) {
+        if (!$this->currentUser) {
             return $this->getHelper(LoginHelper::class)->forceLogin($request, $response);
         }
         $userContentHelper = $this->getHelper(UserContentHelper::class);
@@ -100,7 +98,7 @@ class UserListAction extends AbstractTemplateRenderingAction
         $paging = $userContentHelper->getPagingParams($request, $this->sortList);
         $comments = $userContentHelper->getUserContentRecordTitles(
             $this->commentsService->getCommentsPaginator(
-                $user->getId(),
+                $this->currentUser->getId(),
                 $paging['limit'],
                 $paging['page'],
                 $paging['sort'],

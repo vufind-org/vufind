@@ -67,6 +67,38 @@ class OAuth2ServerService
     public const SESSION_NAME = 'OAuth2Server';
 
     /**
+     * Mapping of predefined scopes to claims.
+     */
+    protected array $defaultClaims = [
+        'address' => [
+            'address',
+        ],
+        'email' => [
+            'email',
+            'email_verified',
+        ],
+        'phone' => [
+            'phone',
+        ],
+        'profile' => [
+            'name',
+            'family_name',
+            'given_name',
+            'middle_name',
+            'nickname',
+            'preferred_username',
+            'profile',
+            'picture',
+            'website',
+            'gender',
+            'birthdate',
+            'zoneinfo',
+            'locale',
+            'updated_at',
+        ],
+    ];
+
+    /**
      * Constructor.
      *
      * @param Closure                     $authorizationServerFactory OAuth2 authorization server factory
@@ -102,8 +134,6 @@ class OAuth2ServerService
      * Get authorization server for the specified client.
      *
      * @param ?string $clientId Client ID, or null for generic server without client-specific configuration
-     *
-     * @return AuthorizationServer
      */
     public function getAuthorizationServer(?string $clientId): AuthorizationServer
     {
@@ -114,8 +144,6 @@ class OAuth2ServerService
      * Get OAuth2 user entity from database user entity.
      *
      * @param UserEntityInterface $user Database user entity
-     *
-     * @return OAuth2UserEntityInterface
      */
     public function getOAuth2UserEntity(UserEntityInterface $user): OAuth2UserEntityInterface
     {
@@ -130,8 +158,6 @@ class OAuth2ServerService
 
     /**
      * Check if the OAuth2 server configuration is valid.
-     *
-     * @return bool
      */
     public function configValid(): bool
     {
@@ -148,8 +174,6 @@ class OAuth2ServerService
      * Get client configuration.
      *
      * @param string $clientId Client ID
-     *
-     * @return array
      */
     public function getClientConfig(string $clientId): array
     {
@@ -158,8 +182,6 @@ class OAuth2ServerService
 
     /**
      * Get the configured user identifier field.
-     *
-     * @return string
      */
     public function getUserIdentifierField(): string
     {
@@ -168,8 +190,6 @@ class OAuth2ServerService
 
     /**
      * Get JWKS as an array.
-     *
-     * @return array
      */
     public function getJwks(): array
     {
@@ -215,8 +235,6 @@ class OAuth2ServerService
      * @param ServerRequestInterface $request User info request
      *
      * @throws OAuthServerException
-     *
-     * @return array
      */
     public function getUserInfo(ServerRequestInterface $request): array
     {
@@ -240,8 +258,6 @@ class OAuth2ServerService
      * Get the OpenID Connect well-known configuration information.
      *
      * @param ServerRequestInterface $request Request
-     *
-     * @return array
      *
      * @see https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfigurationRequest
      */
@@ -270,6 +286,14 @@ class OAuth2ServerService
         }
         if ($scopes = $this->oauth2Config['Scopes'] ?? []) {
             $configuration['scopes_supported'] = array_keys($scopes);
+            $claims = [];
+            foreach ($scopes as $scopeId => $scope) {
+                $claims = [
+                    ...$claims,
+                    ...($scope['claims'] ?? $this->defaultClaims[$scopeId] ?? []),
+                ];
+            }
+            $configuration['claims_supported'] = array_values(array_unique($claims));
         }
         return $configuration;
     }

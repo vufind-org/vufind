@@ -34,8 +34,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\ResponseInterface;
 use VuFind\Action\Collection\HomeAction;
 use VuFind\ActionHelper\RedirectHelper;
-use VuFind\Auth\Manager as AuthManager;
 use VuFind\Config\ConfigManager;
+use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Http\RouteHelper;
 use VuFind\Record\Loader as RecordLoader;
 use VuFind\Record\Router as RecordRouter;
@@ -68,8 +68,6 @@ class HomeActionTest extends AbstractActionTestCase
      * @param ?RouteHelper    $routeHelper    Route helper (defaults to a stub)
      * @param ?RedirectHelper $redirectHelper Redirect helper to register (null for none)
      * @param ?RecordDriver   $driver         Record returned by RecordLoader's load()
-     *
-     * @return HomeAction
      */
     protected function buildAction(
         array $config = [],
@@ -89,7 +87,7 @@ class HomeActionTest extends AbstractActionTestCase
         $action = new HomeAction(
             $searchMemory ?? $this->createStub(SearchMemory::class),
             $this->createStub(TabManager::class),
-            $this->createStub(AuthManager::class),
+            $this->createStub(UserEntityInterface::class),
             $this->createStub(ConfigManager::class),
             $recordLoader,
             $recordRouter ?? $this->createStub(RecordRouter::class),
@@ -104,8 +102,6 @@ class HomeActionTest extends AbstractActionTestCase
 
     /**
      * Test that a configured default tab is applied as the fallback default tab during initialization.
-     *
-     * @return void
      */
     public function testInitAppliesConfiguredDefaultTab(): void
     {
@@ -116,8 +112,6 @@ class HomeActionTest extends AbstractActionTestCase
 
     /**
      * Test that requesting a tab when collections are disabled redirects to the plain record view.
-     *
-     * @return void
      */
     public function testShowTabRedirectsToRecordWhenCollectionsDisabled(): void
     {
@@ -145,8 +139,6 @@ class HomeActionTest extends AbstractActionTestCase
 
     /**
      * Data provider for testActionRedirectsToCollectionRoute().
-     *
-     * @return \Iterator
      */
     public static function collectionRedirectProvider(): \Iterator
     {
@@ -161,8 +153,6 @@ class HomeActionTest extends AbstractActionTestCase
      *
      * @param ?int  $currentSearchId     Current search id reported by search memory
      * @param array $expectedQueryParams Query parameters expected on the redirect
-     *
-     * @return void
      */
     #[DataProvider('collectionRedirectProvider')]
     public function testActionRedirectsToCollectionRoute(?int $currentSearchId, array $expectedQueryParams): void

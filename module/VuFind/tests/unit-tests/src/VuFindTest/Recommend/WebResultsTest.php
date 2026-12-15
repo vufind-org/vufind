@@ -46,8 +46,6 @@ class WebResultsTest extends AbstractSearchObjectTestCase
 {
     /**
      * Get the class name of the module.
-     *
-     * @return string
      */
     protected function getTestClass(): string
     {
@@ -56,8 +54,6 @@ class WebResultsTest extends AbstractSearchObjectTestCase
 
     /**
      * Get search class id for the module.
-     *
-     * @return string
      */
     protected function getExpectedSearchClassId(): string
     {
@@ -66,8 +62,6 @@ class WebResultsTest extends AbstractSearchObjectTestCase
 
     /**
      * Get the default heading for the module.
-     *
-     * @return string
      */
     protected function getExpectedDefaultHeading(): string
     {

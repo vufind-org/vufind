@@ -51,8 +51,6 @@ final class PrivateUserTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -63,8 +61,6 @@ final class PrivateUserTest extends \VuFindTest\Integration\MinkTestCase
      * Move the current page to a record by performing a search.
      *
      * @param string $query Search query to perform.
-     *
-     * @return Element
      */
     protected function goToRecord(string $query = 'Dewey'): Element
     {
@@ -75,8 +71,6 @@ final class PrivateUserTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Set up private user configuration.
-     *
-     * @return void
      */
     protected function setUpPrivateUser(): void
     {
@@ -93,8 +87,6 @@ final class PrivateUserTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that comments are disabled in private user mode.
-     *
-     * @return void
      */
     public function testCommentsDisabled(): void
     {
@@ -108,8 +100,6 @@ final class PrivateUserTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that tags are disabled in private user mode.
-     *
-     * @return void
      */
     public function testTagsDisabled(): void
     {
@@ -123,8 +113,6 @@ final class PrivateUserTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that login does not create database data.
-     *
-     * @return void
      */
     public function testLoginDoesNotAddUserToDatabase(): void
     {
