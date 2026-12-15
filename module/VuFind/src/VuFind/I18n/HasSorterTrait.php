@@ -63,6 +63,8 @@ trait HasSorterTrait
 
     /**
      * Get the sorter.
+     *
+     * @throws BadConfigException
      */
     public function getSorter(): SorterInterface
     {
