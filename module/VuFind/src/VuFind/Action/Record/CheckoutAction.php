@@ -150,8 +150,7 @@ class CheckoutAction extends AbstractRecordAction
         }
 
         if (!$barcode) {
-            $this->logger->warning('No barcode with checkout request for id: ' . $id);
-            return $this->redirectToRecord();
+            throw new \VuFind\Exception\BadRequest('No barcode supplied with checkout request for id: ' . $id);
         }
 
         // Do we have valid information? The initial display is reached directly from a scanned
