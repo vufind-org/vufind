@@ -50,8 +50,6 @@ class RateLimiterTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -63,8 +61,6 @@ class RateLimiterTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testRateLimiter.
-     *
-     * @return \Iterator
      */
     public static function rateLimiterDataProvider(): \Iterator
     {
@@ -101,8 +97,6 @@ class RateLimiterTest extends \VuFindTest\Integration\MinkTestCase
      * @param ?int   $limit   Expected request limit or null for no limit
      * @param string $path    Request URL path
      * @param array  $query   Request URL query params
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('rateLimiterDataProvider')]
     public function testRateLimiter(bool $crawler, bool $headers, ?int $limit, string $path, array $query): void
@@ -129,8 +123,6 @@ class RateLimiterTest extends \VuFindTest\Integration\MinkTestCase
      * Get RateLimiter.yaml overrides.
      *
      * @param bool $addHeaders Add X-RateLimit-* headers?
-     *
-     * @return array
      */
     protected function getRateLimiterConfigOverrides(bool $addHeaders): array
     {
@@ -192,8 +184,6 @@ class RateLimiterTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool        $hasHeaders Whether the response should include rate limit headers
      * @param ?int        $limit      Expected successful request limit or null for no limit
      * @param ?int        $current    Current request
-     *
-     * @return void
      */
     protected function getAndCheckResponse(
         HttpService $http,

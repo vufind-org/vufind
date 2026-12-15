@@ -45,8 +45,6 @@ class UsernameTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test permissions with allowed username.
-     *
-     * @return void
      */
     public function testGetPermissionsGranted(): void
     {
@@ -59,8 +57,6 @@ class UsernameTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test permissions without allowed username.
-     *
-     * @return void
      */
     public function testGetPermissionsDenied(): void
     {
@@ -75,8 +71,6 @@ class UsernameTest extends \PHPUnit\Framework\TestCase
      * Get a username permission provider object.
      *
      * @param string $username Username of mocked user
-     *
-     * @return \VuFind\Role\PermissionProvider\Username
      */
     protected function getPermissionProvider(string $username): \VuFind\Role\PermissionProvider\Username
     {

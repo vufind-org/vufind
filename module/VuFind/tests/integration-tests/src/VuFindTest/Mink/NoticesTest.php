@@ -53,8 +53,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -63,8 +61,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that no messages are displayed by default.
-     *
-     * @return void
      */
     public function testDisabledByDefault(): void
     {
@@ -76,8 +72,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test configured notices.
-     *
-     * @return void
      */
     public function testConfiguredNotices(): void
     {
@@ -114,8 +108,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test configured notices with translations.
-     *
-     * @return void
      */
     public function testConfiguredNoticesWithTranslations(): void
     {
@@ -176,8 +168,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test content types for notices.
-     *
-     * @return void
      */
     public function testContentTypesForConfiguredNotices(): void
     {
@@ -225,8 +215,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test configured notices with configured class in style.
-     *
-     * @return void
      */
     public function testConfiguredNoticesWithConfiguredClass(): void
     {
@@ -262,8 +250,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test configured notices with conditions.
-     *
-     * @return void
      */
     public function testConfiguredNoticesWithConditions(): void
     {
@@ -335,8 +321,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test adding notices in admin module.
-     *
-     * @return void
      */
     public function testAddingNoticesInAdminModule(): void
     {
@@ -423,8 +407,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test editing notices in admin module.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddingNoticesInAdminModule')]
     public function testEditingNoticesInAdminModule(): void
@@ -510,8 +492,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test deleting notices in admin module.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testEditingNoticesInAdminModule')]
     public function testDeletingNoticesInAdminModule(): void
@@ -567,8 +547,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test disabling and enabling notices in admin module.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testDeletingNoticesInAdminModule')]
     public function testDisablingAndEnablingNoticesInAdminModule(): void
@@ -657,8 +635,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
      * Check that the toggle button is in disabled state.
      *
      * @param Element $page Page element
-     *
-     * @return void
      */
     protected function checkToggleButtonDisabled(Element $page): void
     {
@@ -675,8 +651,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
      * Check that the toggle button is in enabled state.
      *
      * @param Element $page Page element
-     *
-     * @return void
      */
     protected function checkToggleButtonEnabled(Element $page): void
     {
@@ -691,8 +665,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test notices with date or time restriction in admin module.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testDisablingAndEnablingNoticesInAdminModule')]
     public function testNoticesWithDateOrTimeRestrictionsInAdminModule(): void
@@ -815,8 +787,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test notices date or time restriction are disabled for contexts with date or time conditions in admin module.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testNoticesWithDateOrTimeRestrictionsInAdminModule')]
     public function testNoticesWithDateOrTimeContextsInAdminModule(): void
@@ -928,8 +898,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
      * @param Element $page   Page element
      * @param string  $text   Text of restriction hint
      * @param bool    $active If time window should be shown active
-     *
-     * @return void
      */
     protected function checkTimeRestriction(Element $page, string $text, bool $active = true): void
     {
@@ -952,8 +920,6 @@ final class NoticesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

@@ -49,8 +49,6 @@ class BackendTest extends TestCase
 {
     /**
      * Test getting holdings.
-     *
-     * @return void
      */
     public function testGetHoldings(): void
     {
@@ -69,8 +67,6 @@ class BackendTest extends TestCase
 
     /**
      * Test retrieving a record.
-     *
-     * @return void
      */
     public function testRetrieve(): void
     {
@@ -100,8 +96,6 @@ class BackendTest extends TestCase
 
     /**
      * Test performing a search.
-     *
-     * @return void
      */
     public function testSearch(): void
     {
@@ -141,8 +135,6 @@ class BackendTest extends TestCase
 
     /**
      * Test setting a query builder.
-     *
-     * @return void
      */
     public function testSetQueryBuilder(): void
     {
@@ -155,8 +147,6 @@ class BackendTest extends TestCase
 
     /**
      * Test setting a custom record collection factory.
-     *
-     * @return void
      */
     public function testConstructorSetters(): void
     {

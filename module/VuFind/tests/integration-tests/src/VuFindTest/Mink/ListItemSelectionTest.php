@@ -58,8 +58,6 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -90,7 +88,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Adjust configs for testing, then go to user account.
      *
-     * @param $config array Config
+     * @param array $config Config
      *
      * @return \Behat\Mink\Element\DocumentElement
      */
@@ -291,7 +289,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Click select all on page checkbox.
      *
-     * @param $page Element element
+     * @param Element $page element
      *
      * @return void
      */
@@ -303,7 +301,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Click select all global checkbox.
      *
-     * @param $page Element element
+     * @param Element $page element
      *
      * @return void
      */
@@ -315,7 +313,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Click clear selection button.
      *
-     * @param $page Element element
+     * @param Element $page element
      *
      * @return void
      */
@@ -795,8 +793,6 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

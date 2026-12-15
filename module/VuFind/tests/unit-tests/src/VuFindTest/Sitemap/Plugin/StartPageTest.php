@@ -44,8 +44,6 @@ class StartPageTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test defaults.
-     *
-     * @return void
      */
     public function testDefaults(): void
     {
@@ -59,8 +57,6 @@ class StartPageTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test behavior with options configured.
-     *
-     * @return void
      */
     public function testOptions(): void
     {

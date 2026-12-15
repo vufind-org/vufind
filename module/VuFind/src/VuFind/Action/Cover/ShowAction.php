@@ -53,8 +53,6 @@ class ShowAction extends AbstractCoverAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -90,8 +88,6 @@ class ShowAction extends AbstractCoverAction
      * Is the provided URL included on the configured allow list?
      *
      * @param string $url URL to check
-     *
-     * @return bool
      */
     protected function proxyAllowedForUrl(string $url): bool
     {
@@ -111,8 +107,6 @@ class ShowAction extends AbstractCoverAction
      * Is the content type allowed by the cover proxy?
      *
      * @param string $contentType Type to check
-     *
-     * @return bool
      */
     protected function isValidProxyImageContentType(string $contentType): bool
     {
@@ -123,8 +117,6 @@ class ShowAction extends AbstractCoverAction
 
     /**
      * Convert image parameters into an array for use by the image loader.
-     *
-     * @return array
      */
     protected function getImageParams(): array
     {

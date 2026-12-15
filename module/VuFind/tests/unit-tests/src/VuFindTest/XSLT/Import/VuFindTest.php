@@ -246,8 +246,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * DataProvider for name-related tests.
-     *
-     * @return array
      */
     public static function nameProvider(): array
     {
@@ -260,8 +258,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * DataProvider for testIsInvertedName().
-     *
-     * @return \Iterator
      */
     public static function isInvertedNameProvider(): \Iterator
     {
@@ -276,8 +272,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $input  Input to test
      * @param bool   $output Expected output of test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isInvertedNameProvider')]
     public function testIsInvertedName(string $input, bool $output): void
@@ -290,8 +284,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $input  Input to test
      * @param string $output Expected output of test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('nameProvider')]
     public function testInvertName(string $input, string $output): void
@@ -301,8 +293,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the invertNames helper.
-     *
-     * @return void
      */
     public function testInvertNames(): void
     {
@@ -322,8 +312,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testTitleSortLower().
-     *
-     * @return \Iterator
      */
     public static function titleSortLowerProvider(): \Iterator
     {
@@ -346,8 +334,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $input    Input to test
      * @param string $expected Expected output of test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('titleSortLowerProvider')]
     public function testTitleSortLower($input, $expected): void

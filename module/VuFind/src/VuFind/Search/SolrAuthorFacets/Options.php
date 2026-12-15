@@ -67,8 +67,6 @@ class Options extends \VuFind\Search\Solr\Options
     /**
      * Return the route name for the facet list action. Returns null to cover
      * unimplemented support.
-     *
-     * @return ?string
      */
     public function getFacetListAction(): ?string
     {
@@ -78,8 +76,6 @@ class Options extends \VuFind\Search\Solr\Options
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
     public function getSearchAction(): string
     {
@@ -88,8 +84,6 @@ class Options extends \VuFind\Search\Solr\Options
 
     /**
      * Does this search option support the cart/book bag?
-     *
-     * @return bool
      */
     public function supportsCart(): bool
     {
@@ -118,8 +112,6 @@ class Options extends \VuFind\Search\Solr\Options
      * the same as the current search class ID, but some "special purpose" search
      * namespaces (e.g. SolrAuthor) need to point to a different ID for search box
      * generation.
-     *
-     * @return string
      */
     public function getSearchBoxSearchClassId(): string
     {

@@ -100,8 +100,6 @@ trait BatchTrait
      * Calculate and set the provider's batch-related properties from the provided options array.
      *
      * @param array $options Options
-     *
-     * @return void
      */
     public function setBatchSizeFromOptions(array $options): void
     {
@@ -117,8 +115,6 @@ trait BatchTrait
      *
      * @param int $itemsPerRow Items per row
      * @param int $rowsPerPage Rows per page
-     *
-     * @return int
      */
     public static function calcBatchSize(int $itemsPerRow, int $rowsPerPage): int
     {
@@ -136,8 +132,6 @@ trait BatchTrait
      * Hook to extract pagination parameters from the request.
      *
      * @param HttpRequest $request Current HTTP request
-     *
-     * @return void
      */
     public function applyPaginationFromRequest(HttpRequest $request): void
     {

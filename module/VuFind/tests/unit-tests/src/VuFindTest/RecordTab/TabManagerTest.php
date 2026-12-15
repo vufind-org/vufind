@@ -49,8 +49,6 @@ class TabManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Default configuration for mock plugin manager.
-     *
-     * @var array
      */
     protected array $defaultConfig = [
         'RecordTabs' => [
@@ -84,8 +82,6 @@ class TabManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?RecordTabPluginManager $recordTabPluginManager Plugin manager to use (null for default)
      * @param ?ConfigManagerInterface $configManager          Config manager to use (null for default)
-     *
-     * @return TabManager
      */
     protected function getTabManager(
         ?RecordTabPluginManager $recordTabPluginManager = null,
@@ -100,8 +96,6 @@ class TabManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Build a mock plugin manager.
-     *
-     * @return MockObject&RecordTabPluginManager
      */
     protected function getMockRecordTabPluginManager(): MockObject&RecordTabPluginManager
     {
@@ -115,8 +109,6 @@ class TabManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we get the expected tab service names.
-     *
-     * @return void
      */
     public function testGetTabDetailsForRecord(): void
     {
@@ -138,8 +130,6 @@ class TabManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getBackgroundTabNames.
-     *
-     * @return void
      */
     public function testGetBackgroundTabNames(): void
     {

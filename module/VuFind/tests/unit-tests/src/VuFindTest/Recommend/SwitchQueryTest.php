@@ -51,8 +51,6 @@ class SwitchQueryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test "getResults".
-     *
-     * @return void
      */
     public function testGetResults(): void
     {
@@ -63,8 +61,6 @@ class SwitchQueryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testQuerySwitching().
-     *
-     * @return Generator
      */
     public static function queryProvider(): Generator
     {
@@ -135,8 +131,6 @@ class SwitchQueryTest extends \PHPUnit\Framework\TestCase
      * @param string      $settings  SwitchQuery module configuration settings
      * @param bool|string $csBools   Case sensitive Booleans setting
      * @param bool        $csRanges  Case sensitive ranges setting
-     *
-     * @return void
      */
     #[DataProvider('queryProvider')]
     public function testQuerySwitching(
@@ -159,8 +153,6 @@ class SwitchQueryTest extends \PHPUnit\Framework\TestCase
      * @param ?Results        $results  results object
      * @param string          $settings settings
      * @param ?BackendManager $bm       backend manager
-     *
-     * @return SwitchQuery
      */
     protected function getSwitchQuery(
         ?Results $results = null,
@@ -182,8 +174,6 @@ class SwitchQueryTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool|string $csBools  Case sensitive Booleans setting
      * @param bool        $csRanges Case sensitive ranges setting
-     *
-     * @return BackendManager
      */
     protected function getMockBackendManager(bool|string $csBools = true, bool $csRanges = true): BackendManager
     {
@@ -203,8 +193,6 @@ class SwitchQueryTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $query Query to include
      * @param string $type  Query type ('basic' or 'advanced')
-     *
-     * @return Results
      */
     protected function getMockResults(string $query = '', string $type = 'basic'): Results
     {
@@ -219,8 +207,6 @@ class SwitchQueryTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $query Query to include
      * @param string $type  Query type ('basic' or 'advanced')
-     *
-     * @return Params
      */
     protected function getMockParams($query = '', $type = 'basic'): Params
     {

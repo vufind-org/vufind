@@ -59,8 +59,6 @@ class EditItemAction extends AbstractListsAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -132,8 +130,6 @@ class EditItemAction extends AbstractListsAction
      * Process the submission of the edit favorite form.
      *
      * @param AbstractDriver $driver Record driver for favorite
-     *
-     * @return void
      */
     protected function processEditSubmit(AbstractDriver $driver): void
     {

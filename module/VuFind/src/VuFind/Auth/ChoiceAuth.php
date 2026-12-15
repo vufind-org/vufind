@@ -110,7 +110,6 @@ class ChoiceAuth extends AbstractBase
      * @param ?array $config Configuration to set
      *
      * @throws AuthException
-     * @return void
      */
     public function setConfig(?array $config): void
     {
@@ -155,8 +154,6 @@ class ChoiceAuth extends AbstractBase
      * Set pre-authentication data.
      *
      * @param ?array $data Pre-authentication data
-     *
-     * @return void
      */
     public function setPreAuthenticationData(?array $data): void
     {
@@ -280,8 +277,6 @@ class ChoiceAuth extends AbstractBase
 
     /**
      * Check if session initiator is used.
-     *
-     * @return bool
      */
     public function hasSessionInitiator(): bool
     {
@@ -294,8 +289,6 @@ class ChoiceAuth extends AbstractBase
      *
      * @param string $target Full URL where external authentication strategy should
      * send user after login (some drivers may override this).
-     *
-     * @return ?string
      */
     public function getSessionInitiator(string $target): ?string
     {
@@ -304,8 +297,6 @@ class ChoiceAuth extends AbstractBase
 
     /**
      * Does this authentication method support password changing.
-     *
-     * @return bool
      */
     public function supportsPasswordChange(): bool
     {
@@ -316,8 +307,6 @@ class ChoiceAuth extends AbstractBase
      * Does this authentication method support password recovery.
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return bool
      */
     public function supportsPasswordRecovery(?string $target = null): bool
     {
@@ -338,8 +327,6 @@ class ChoiceAuth extends AbstractBase
      * Password policy for a new password (e.g. minLength, maxLength).
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return array
      */
     public function getPasswordPolicy(?string $target = null): array
     {

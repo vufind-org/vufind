@@ -29,10 +29,12 @@
 
 namespace VuFindTest\AjaxHandler;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\AjaxHandler\Recommend;
 use VuFind\Recommend\PluginManager;
 use VuFind\Recommend\RecommendInterface;
 use VuFind\Search\Results\PluginManager as ResultsManager;
+use VuFind\Search\Solr\Params;
 use VuFind\Search\Solr\Results;
 use VuFind\Session\Settings;
 
@@ -55,15 +57,13 @@ class RecommendTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      * Get a mock params object.
      *
      * @param \VuFindSearch\Query\Query $query Query to include in container.
-     *
-     * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($query = null)
+    protected function getMockParams($query = null): Params&MockObject
     {
         if (null === $query) {
             $query = new \VuFindSearch\Query\Query('foo', 'bar');
         }
-        $params = $this->createMock(\VuFind\Search\Solr\Params::class);
+        $params = $this->createMock(Params::class);
         $params->method('getQuery')->willReturn($query);
         return $params;
     }
@@ -72,8 +72,6 @@ class RecommendTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      * Get a mock results object.
      *
      * @param \VuFind\Search\Solr\Params $params Params to include in container.
-     *
-     * @return Results
      */
     protected function getMockResults($params = null): Results
     {

@@ -45,8 +45,6 @@ class Params extends \VuFind\Search\Base\Params
      *
      * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     protected function initFilters(array $request): void
     {
