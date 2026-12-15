@@ -33,10 +33,8 @@
  * Enable profiler (XHProf or Tideways).
  *
  * @param string $profilerBaseUrl Profiler base url to display
- *
- * @return void
  */
-function enableVuFindProfiling($profilerBaseUrl)
+function enableVuFindProfiling($profilerBaseUrl): void
 {
     $profilerEnableFunc = false;
     $profilerDisableFunc = false;

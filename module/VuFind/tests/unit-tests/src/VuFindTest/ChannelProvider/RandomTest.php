@@ -29,6 +29,7 @@
 
 namespace VuFindTest\ChannelProvider;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\ChannelProvider\Random;
 use VuFindSearch\ParamBag;
 use VuFindSearch\Query\Query;
@@ -124,10 +125,8 @@ class RandomTest extends \PHPUnit\Framework\TestCase
      * Get a configured cover router mock.
      *
      * @param mixed $recordDriver expected input record driver for getUrl method.
-     *
-     * @return MockObject
      */
-    protected function getConfiguredCoverRouterMock($recordDriver)
+    protected function getConfiguredCoverRouterMock($recordDriver): MockObject&\VuFind\Cover\Router
     {
         $coverRouter = $this->createMock(\VuFind\Cover\Router::class);
         $coverRouter->expects($this->once())->method('getUrl')
@@ -141,10 +140,8 @@ class RandomTest extends \PHPUnit\Framework\TestCase
      *
      * @param mixed $recordDriver expected input record driver for
      * getTabRouteDetails method.
-     *
-     * @return MockObject
      */
-    protected function getConfiguredRecordRouterMock($recordDriver)
+    protected function getConfiguredRecordRouterMock($recordDriver): MockObject&\VuFind\Record\Router
     {
         $recordRouter = $this->createMock(\VuFind\Record\Router::class);
         $recordRouter->expects($this->once())->method('getTabRouteDetails')
@@ -182,10 +179,8 @@ class RandomTest extends \PHPUnit\Framework\TestCase
      * returned by getQuery method.
      * @param \VuFindSearch\ParamBag    $paramBag Request parameters to be returned by
      * getBackendParameters method.
-     *
-     * @return MockObject
      */
-    protected function getConfiguredParamsMock($query, $paramBag)
+    protected function getConfiguredParamsMock($query, $paramBag): MockObject&\VuFind\Search\Solr\Params
     {
         // Use Solr instead of Base to ensure we can mock getBackendParameters:
         $params = $this->createMock(\VuFind\Search\Solr\Params::class);
