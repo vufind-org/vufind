@@ -394,7 +394,7 @@ class GetItemStatuses extends AbstractBase implements
      *      locationList: bool,
      *      reserve: string,
      *      reserve_message: string,
-     *      callnumber: bool,
+     *      callnumber: bool,//TODO
      *  } Summarized availability information
      */
     protected function getItemStatusGroup(array $record, string $callnumberSetting): array
@@ -589,8 +589,8 @@ class GetItemStatuses extends AbstractBase implements
      *
      * @param array  $ids               Request ids
      * @param array  $record            Record to parse
-     * @param mixed  $locationSetting   Setting for location
      * @param string $callnumberSetting Setting for callnumber
+     * @param mixed  $locationSetting   Setting for location
      * @param bool   $attachRecord      Whether to attach the record in the array
      *
      * @return array
@@ -598,8 +598,8 @@ class GetItemStatuses extends AbstractBase implements
     protected function parseRecordStatusFromIlsData(
         array $ids,
         array $record,
-        string $locationSetting,
         string $callnumberSetting,
+        string $locationSetting,
         bool $attachRecord = false
     ): array {
         if (
@@ -671,8 +671,8 @@ class GetItemStatuses extends AbstractBase implements
             $current = $this->parseRecordStatusFromIlsData(
                 $ids,
                 $record,
-                $locationSetting,
                 $callnumberSetting,
+                $locationSetting,
                 $attachRecord
             );
             $statuses[] = $current;
