@@ -715,7 +715,7 @@ trait MarcAdvancedTrait
                 throw new \Exception('hide_urls_by_marc key must be MARC field$subfield');
             }
             if (
-                $hideField == $field
+                $hideField === $field
                 && $hideValue == $this->getSubfield($url, $hideSubfield)
             ) {
                 return true;
