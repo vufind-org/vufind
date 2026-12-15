@@ -150,9 +150,21 @@ class Redis extends AbstractBase
      */
     public function expiredSessionIds(array $sessionIds): array
     {
-        return array_filter(
-            $sessionIds,
-            fn ($sessionId) => empty($this->read($sessionId))
+        $sessionKeys = array_map(
+            fn ($sessionId) => "vufind_sessions/{$sessionId}",
+            $sessionIds
         );
+        $sessions = $this->callWithRetry(
+            function () use ($sessionKeys): array {
+                return $this->connection->mGet($sessionKeys);
+            }
+        );
+        $expiredSessions = [];
+        foreach (array_values($sessionIds) as $i => $sessionId) {
+            if (!($sessions[$i] ?? false)) {
+                $expiredSessions[] = $sessionId;
+            }
+        }
+        return $expiredSessions;
     }
 }

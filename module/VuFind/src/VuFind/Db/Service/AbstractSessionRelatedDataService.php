@@ -127,7 +127,7 @@ abstract class AbstractSessionRelatedDataService extends AbstractDbService imple
             $lastCheckedId = max(array_map(fn ($sessionIdRow) => $sessionIdRow['id'], $sessionIdRows));
 
             $expiredSessionIds = $this->sessionHandler->expiredSessionIds(
-                array_map(fn ($sessionIdRow) => $sessionIdRow['sessionId'], $sessionIdRows)
+                array_unique(array_map(fn ($sessionIdRow) => $sessionIdRow['sessionId'], $sessionIdRows))
             );
 
             do {

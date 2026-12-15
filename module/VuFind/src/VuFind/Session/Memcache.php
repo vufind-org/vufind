@@ -185,14 +185,20 @@ class Memcache extends AbstractBase
      */
     public function expiredSessionIds(array $sessionIds): array
     {
-        // For some reason, Memcache tests fail if we do not pass exactly three
-        // parameters to the get method, even though this seems inconsistent with
-        // the documentation. This mechanism makes the tests pass, but may be worth
-        // revisiting in the future.
-        $extraParams = $this->connection instanceof \Memcache ? [null, null] : [];
+        if ($this->connection instanceof \Memcache) {
+            return array_filter(
+                $sessionIds,
+                fn ($sessionId) => !$this->connection->get("vufind_sessions/{$sessionId}")
+            );
+        }
+        $sessionKeys = array_map(
+            fn ($sessionId) => "vufind_sessions/{$sessionId}",
+            $sessionIds
+        );
+        $sessions = $this->connection->getMulti($sessionKeys);
         return array_filter(
             $sessionIds,
-            fn ($sessionId) => empty($this->connection->get("vufind_sessions/{$sessionId}", ...$extraParams))
+            fn ($sessionId) => !($sessions["vufind_sessions/{$sessionId}"] ?? false)
         );
     }
 }
