@@ -98,13 +98,33 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
+     * Data provider for testStripBadChars.
+     *
+     * @return \Iterator
+     */
+    public static function stripBadCharsProvider(): \Iterator
+    {
+        yield 'control character' => ['f' . chr(8) . 'oo', 'f oo'];
+        yield 'null character' => ['f' . chr(0) . 'oo', 'f oo'];
+        yield 'punctuation' => ['a.b, (c) d-e/f & "g"!', 'a.b, (c) d-e/f & "g"!'];
+        yield 'white space' => ["a\tb\r\nc", "a\tb\r\nc"];
+        yield 'multi-byte characters' => ['Äpfel 漢字 😀', 'Äpfel 漢字 😀'];
+        yield 'illegal multi-byte character' => ["a\u{FFFF}b", 'a b'];
+        yield 'invalid UTF-8' => ["Äpfel\xFF, b", 'Äpfel?, b'];
+    }
+
+    /**
      * Test the stripBadChars helper.
+     *
+     * @param string $input    Input to test
+     * @param string $expected Expected output of test
      *
      * @return void
      */
-    public function testStripBadChars()
+    #[\PHPUnit\Framework\Attributes\DataProvider('stripBadCharsProvider')]
+    public function testStripBadChars(string $input, string $expected): void
     {
-        $this->assertEquals('f oo', VuFind::stripBadChars('f' . chr(8) . 'oo'));
+        $this->assertSame($expected, VuFind::stripBadChars($input));
     }
 
     /**
