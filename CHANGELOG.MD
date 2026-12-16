@@ -1,5 +1,12 @@
 ﻿# CHANGELOG
 
+## v11.1.0-flp.10 (2026-12-16)
+
+- Install FontAwesome 7 Pro using npm
+- Remove conflicting Class for Public Book Lists
+- Add first and last indexed for new items
+- Fetch only active hold pickup locations for holds dropdowns
+
 ## v11.1.0-flp.9 (2026-12-04)
 
 - Only display Holds buttons on Holdable items
