@@ -64,7 +64,7 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
     ];
 
     /**
-     * List of allowed formats in OpenGraph.
+     * List of allowed formats in OpenGraph according to https://ogp.me/#types
      */
     protected array $allowedFormats = [
         'article', 'book', 'profile', 'website',
@@ -119,8 +119,6 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
     {
         $genericData = parent::getGenericData($driver);
 
-        // Types, see https://ogp.me/#types
-        // For now, we just check for allowed types instead of doing a full mapping.
         if ($formats = $driver->tryMethod('getFormats')) {
             $mappedFormats = [];
             foreach ($formats as $format) {
