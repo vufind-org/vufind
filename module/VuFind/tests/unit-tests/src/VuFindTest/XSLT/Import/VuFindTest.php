@@ -340,4 +340,25 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
     {
         $this->assertEquals($expected, VuFind::titleSortLower($input));
     }
+
+    /**
+     * Test that the Tika command is built without exposing its input to a shell.
+     *
+     * @return void
+     */
+    public function testGetTikaCommand(): void
+    {
+        $container = $this->getMockContainer();
+        $configManager = $this->createMock(\VuFind\Config\ConfigManagerInterface::class);
+        $configManager->method('getConfigObject')->with('fulltext')
+            ->willReturn(new \VuFind\Config\Config(['Tika' => ['path' => '/opt/my tika/tika.jar']]));
+        $container->set(\VuFind\Config\ConfigManagerInterface::class, $configManager);
+        VuFind::setServiceLocator($container);
+        $url = 'http://localhost/a.pdf?x=1&y=2;echo $(id)';
+        [$command] = VuFind::getTikaCommand($url, '/tmp/out', '--text  --foo');
+        $this->assertSame(
+            ['java', '-jar', '/opt/my tika/tika.jar', '--text', '--foo', '--encoding=UTF8', $url],
+            $command
+        );
+    }
 }

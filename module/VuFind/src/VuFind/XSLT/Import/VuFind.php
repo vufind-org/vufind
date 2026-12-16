@@ -320,8 +320,13 @@ class VuFind
             1 => ['file', $output, 'w'],
             2 => ['pipe', 'w'],
         ];
+        // Use an array instead of a string to bypass the shell; $input may come from
+        // harvested metadata and must not be interpreted as shell code.
+        $args = preg_split('/\s+/', $arg, -1, PREG_SPLIT_NO_EMPTY);
         return [
-            "java -jar $tika $arg --encoding=UTF8 $input", $descriptorspec, [],
+            ['java', '-jar', $tika, ...$args, '--encoding=UTF8', $input],
+            $descriptorspec,
+            [],
         ];
     }
 
