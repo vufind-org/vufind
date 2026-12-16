@@ -1425,6 +1425,7 @@ return [
             'accountMenu' => \VuFind\Navigation\AccountMenu::class,
             'adminMenu' => \VuFind\Navigation\AdminMenu::class,
             'footerMenu' => \VuFind\Navigation\FooterMenu::class,
+            'globalSidebar' => \VuFind\Navigation\GlobalSidebar::class,
             'headerBar' => \VuFind\Navigation\HeaderBar::class,
             'siteMap' => \VuFind\Navigation\SiteMap::class,
             // Reserved for future plugins.

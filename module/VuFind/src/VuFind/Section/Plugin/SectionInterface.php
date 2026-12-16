@@ -30,6 +30,7 @@
 namespace VuFind\Section\Plugin;
 
 use VuFind\Config\Feature\ConfigSettingPropertiesInterface;
+use VuFind\Section\PageRegion;
 
 /**
  * Interface for a configurable model class representing a section of the UI.
@@ -71,7 +72,19 @@ interface SectionInterface extends ConfigSettingPropertiesInterface
     public function getSectionConfig(): array;
 
     /**
-     * Return context variables that can be used to render the section.
+     * Is the section active?
+     *
+     * An inactive section does not need to be rendered. An active section may
+     * be rendered, but may still not be visible.
      */
-    public function getSectionContext(): array;
+    public function isActive(): bool;
+
+    /**
+     * Return context variables that can be used to render the section.
+     *
+     * @param PageRegion|string|null $pageRegion Page region in which the section is used (optional)
+     *
+     * @return ?array Context variables, or null if section should not be rendered
+     */
+    public function getSectionContext(PageRegion|string|null $pageRegion = null): ?array;
 }
