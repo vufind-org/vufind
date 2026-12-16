@@ -291,7 +291,8 @@ public class FullTextTools
             // We'll build the string from the command output
             String s;
             while ((s = stdInput.readLine()) != null) {
-                stringBuilder.append(s);
+                // readLine() strips line breaks; restore them to keep words separate
+                stringBuilder.append(s).append('\n');
             }
         } catch (Throwable e) {
             logger.error("Problem with Tika -- " + e.getMessage());
