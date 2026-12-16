@@ -207,7 +207,7 @@ class VuFind
      * @param string $output name of output file
      * @param string $method webcrawler | filecrawler
      *
-     * @return string        command to be executed
+     * @return array         Parameters for proc_open command
      */
     public static function getApertureCommand(
         $input,
@@ -217,7 +217,7 @@ class VuFind
         // get the path to our sh/bat from the config
         $settings = static::getConfig('fulltext');
         if (!isset($settings->Aperture->webcrawler)) {
-            return '';
+            return [];
         }
         $cmd = $settings->Aperture->webcrawler;
 
@@ -225,8 +225,13 @@ class VuFind
         $cmd = ($method != 'webcrawler')
             ? str_replace('webcrawler', $method, $cmd) : $cmd;
 
-        // return the full command
-        return "{$cmd} -o {$output} -x {$input}";
+        // Use an array so that special characters in the arguments are passed on
+        // unchanged; discard the standard output because we only need the output file
+        return [
+            [$cmd, '-o', $output, '-x', $input],
+            [0 => ['null'], 1 => ['null']],
+            [],
+        ];
     }
 
     /**
@@ -265,7 +270,9 @@ class VuFind
         }
 
         // Call Aperture:
-        exec($aptCmd);
+        if ($process = proc_open(...$aptCmd)) {
+            proc_close($process);
+        }
 
         // If we failed to process the file, give up now:
         if (!file_exists($xmlFile)) {

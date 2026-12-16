@@ -375,4 +375,38 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
             $command
         );
     }
+
+    /**
+     * Data provider for testGetApertureCommand.
+     *
+     * @return \Iterator
+     */
+    public static function getApertureCommandProvider(): \Iterator
+    {
+        yield 'default method' => [[], '/opt/my aperture/webcrawler.sh'];
+        yield 'file crawler' => [['filecrawler'], '/opt/my aperture/filecrawler.sh'];
+    }
+
+    /**
+     * Test that the Aperture command passes on its arguments unchanged.
+     *
+     * @param array  $extraArgs       Extra arguments for getApertureCommand
+     * @param string $expectedProgram Expected program to run
+     *
+     * @return void
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getApertureCommandProvider')]
+    public function testGetApertureCommand(array $extraArgs, string $expectedProgram): void
+    {
+        $container = $this->getMockContainer();
+        $configManager = $this->createMock(\VuFind\Config\ConfigManagerInterface::class);
+        $config = ['Aperture' => ['webcrawler' => '/opt/my aperture/webcrawler.sh']];
+        $configManager->method('getConfigObject')->with('fulltext')
+            ->willReturn(new \VuFind\Config\Config($config));
+        $container->set(\VuFind\Config\ConfigManagerInterface::class, $configManager);
+        VuFind::setServiceLocator($container);
+        $url = 'http://localhost/a file.pdf?x=1&y=2';
+        [$command] = VuFind::getApertureCommand($url, '/tmp/out', ...$extraArgs);
+        $this->assertSame([$expectedProgram, '-o', '/tmp/out', '-x', $url], $command);
+    }
 }
