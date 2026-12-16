@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3b8b9cef0c76d86839187ac7d231df21",
+    "content-hash": "f90e1f23484ccbf848dc81235c6cc80e",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -8431,16 +8431,16 @@
         },
         {
             "name": "setasign/fpdi",
-            "version": "v2.6.10",
+            "version": "v2.6.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Setasign/FPDI.git",
-                "reference": "be29a9d43c64f06569c1075f181e43d829a3d5bb"
+                "reference": "f4d38c174b4b348fdc4bff8dc75a2372dd7b40be"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Setasign/FPDI/zipball/be29a9d43c64f06569c1075f181e43d829a3d5bb",
-                "reference": "be29a9d43c64f06569c1075f181e43d829a3d5bb",
+                "url": "https://api.github.com/repos/Setasign/FPDI/zipball/f4d38c174b4b348fdc4bff8dc75a2372dd7b40be",
+                "reference": "f4d38c174b4b348fdc4bff8dc75a2372dd7b40be",
                 "shasum": ""
             },
             "require": {
@@ -8454,7 +8454,7 @@
                 "phpunit/phpunit": "^8.5.52",
                 "setasign/fpdf": "^1.9.0",
                 "setasign/tfpdf": "~1.33",
-                "tecnickcom/tcpdf": "^6.8"
+                "tecnickcom/tcpdf": "^6.11.4"
             },
             "suggest": {
                 "setasign/fpdf": "FPDI will extend this class but as it is also possible to use TCPDF or tFPDF as an alternative. There's no fixed dependency configured."
@@ -8490,7 +8490,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Setasign/FPDI/issues",
-                "source": "https://github.com/Setasign/FPDI/tree/v2.6.10"
+                "source": "https://github.com/Setasign/FPDI/tree/v2.6.12"
             },
             "funding": [
                 {
@@ -8498,20 +8498,87 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-09T10:58:35+00:00"
+            "time": "2026-12-16T10:06:59+00:00"
         },
         {
-            "name": "spomky-labs/otphp",
-            "version": "11.5.1",
+            "name": "slm/locale",
+            "version": "1.2.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/Spomky-Labs/otphp.git",
-                "reference": "16866d2206d6f0c0421294357da23a28b78852f7"
+                "url": "https://github.com/basz/SlmLocale.git",
+                "reference": "1e0ac228c66b6ac0cb07e0097bcade5e813a2843"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Spomky-Labs/otphp/zipball/16866d2206d6f0c0421294357da23a28b78852f7",
-                "reference": "16866d2206d6f0c0421294357da23a28b78852f7",
+                "url": "https://api.github.com/repos/basz/SlmLocale/zipball/1e0ac228c66b6ac0cb07e0097bcade5e813a2843",
+                "reference": "1e0ac228c66b6ac0cb07e0097bcade5e813a2843",
+                "shasum": ""
+            },
+            "require": {
+                "ext-intl": "*",
+                "laminas/laminas-eventmanager": "^3.1",
+                "laminas/laminas-http": "^2.7",
+                "laminas/laminas-modulemanager": "^2.8.2",
+                "laminas/laminas-router": "^3.0",
+                "laminas/laminas-servicemanager": "^3.2",
+                "laminas/laminas-stdlib": "^3.2.1",
+                "laminas/laminas-view": "^2.9.0",
+                "php": "^7.2 || ~8.0.0 || ~8.1.0 || ~8.2.0 || ~8.3.0"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.13.0",
+                "laminas/laminas-mvc": "^3.1",
+                "php-coveralls/php-coveralls": "^2.4.3",
+                "phpspec/prophecy-phpunit": "^2.0.1",
+                "phpunit/phpunit": "^9.5.26"
+            },
+            "suggest": {
+                "laminas/laminas-mvc": "For using the router in the UriPath strategy"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "SlmLocale\\": "src/SlmLocale/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Jurian Sluiman",
+                    "email": "jurian@juriansluiman.nl",
+                    "homepage": "http://juriansluiman.nl"
+                }
+            ],
+            "description": "Automatic detection of locales for Laminas",
+            "homepage": "https://github.com/juriansluiman/SlmLocale",
+            "keywords": [
+                "Zend Framework",
+                "i18n",
+                "laminas",
+                "locale",
+                "zf"
+            ],
+            "support": {
+                "issues": "https://github.com/basz/SlmLocale/issues",
+                "source": "https://github.com/basz/SlmLocale/tree/1.2.0"
+            },
+            "time": "2024-10-15T05:50:58+00:00"
+        },
+        {
+            "name": "spomky-labs/otphp",
+            "version": "11.6.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Spomky-Labs/otphp.git",
+                "reference": "890d7d0110131899f1bf1c14663b9095d9c032e7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Spomky-Labs/otphp/zipball/890d7d0110131899f1bf1c14663b9095d9c032e7",
+                "reference": "890d7d0110131899f1bf1c14663b9095d9c032e7",
                 "shasum": ""
             },
             "require": {
@@ -8556,7 +8623,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Spomky-Labs/otphp/issues",
-                "source": "https://github.com/Spomky-Labs/otphp/tree/11.5.1"
+                "source": "https://github.com/Spomky-Labs/otphp/tree/11.6.0"
             },
             "funding": [
                 {
@@ -8568,7 +8635,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-11-07T17:39:42+00:00"
+            "time": "2026-12-05T16:49:13+00:00"
         },
         {
             "name": "steverhoades/oauth2-openid-connect-server",
