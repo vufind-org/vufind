@@ -64,8 +64,6 @@ abstract class AbstractAPI extends AbstractBase implements
 
     /**
      * Get the class' Guzzle client, instantiating it if needed.
-     *
-     * @return \GuzzleHttp\Client
      */
     protected function getClient(): \GuzzleHttp\Client
     {
@@ -79,8 +77,6 @@ abstract class AbstractAPI extends AbstractBase implements
      *
      * @param array        $headers the request headers
      * @param string|array $params  the parameters
-     *
-     * @return array
      */
     protected function preRequest(array $headers, $params): array
     {
@@ -118,8 +114,6 @@ abstract class AbstractAPI extends AbstractBase implements
      * Check that an response has a 2xx status code.
      *
      * @param Response $response HTTP response
-     *
-     * @return bool
      */
     protected function isSuccessResponse(Response $response): bool
     {

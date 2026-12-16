@@ -177,8 +177,6 @@ class Folio extends AbstractAPI implements
      *
      * @param Response $response      HTTP response
      * @param int      $attemptNumber Counter to keep track of attempts (starts at 1 for the first attempt)
-     *
-     * @return bool
      */
     protected function shouldRetryAfterUnexpectedStatusCode(Response $response, int $attemptNumber): bool
     {
@@ -225,8 +223,6 @@ class Folio extends AbstractAPI implements
      * @param string       $path        Request URL
      * @param string|array $params      Request parameters
      * @param array        $req_headers Headers array
-     *
-     * @return void
      */
     protected function debugRequest($method, $path, $params, $req_headers): void
     {
@@ -283,8 +279,6 @@ class Folio extends AbstractAPI implements
      *
      * @param array        $headers the request headers
      * @param string|array $params  the parameters
-     *
-     * @return array
      */
     public function preRequest(array $headers, $params): array
     {
@@ -1469,8 +1463,6 @@ class Folio extends AbstractAPI implements
      *
      * @param Response $response   Response from performOkapiUsernamePasswordAuthentication().
      * @param string   $cookieName Name of the cookie to get from the response.
-     *
-     * @return SetCookie
      */
     protected function getCookieByName(Response $response, string $cookieName): SetCookie
     {
@@ -1489,7 +1481,6 @@ class Folio extends AbstractAPI implements
      *
      * @param Response $response Response from performOkapiUsernamePasswordAuthentication().
      *
-     * @return void
      * @throws Exception when no token found in response
      */
     protected function setTokenValuesFromResponse(Response $response): void
