@@ -388,6 +388,63 @@ class Symphony extends \VuFind\ILS\Driver\Symphony
         }
     }
 
+    /**
+     * Get Pick Up Locations
+     *
+     * Fetch active hold pickup locations from the Free Library API, falling back
+     * to Symphony's default pickup locations if the API is unavailable.
+     *
+     * @param array $patron      Patron information returned by the patronLogin method.
+     * @param array $holdDetails Optional array, only passed in when getting a list
+     *                           of possible pick up locations when placing a hold.
+     *
+     * @return array An array of associative arrays with locationID and locationDisplay keys
+     */
+    public function getPickUpLocations($patron = [], $holdDetails = null)
+    {
+        $baseUrl = rtrim($this->config['API']['baseUrl'] ?? '', '/');
+
+        if ($baseUrl !== '') {
+            try {
+                $url = $baseUrl . '/v1/branches/holdpickups?active=true';
+                $client = new \Laminas\Http\Client($url, ['timeout' => 5]);
+                $response = $client->send();
+
+                if ($response->isSuccess()) {
+                    $json = json_decode($response->getBody(), true);
+                    $apiLocations = $json['data'] ?? [];
+
+                    if (!empty($apiLocations)) {
+                        usort($apiLocations, function ($a, $b) {
+                            $nameA = $a['sort_name'] ?? $a['name'] ?? '';
+                            $nameB = $b['sort_name'] ?? $b['name'] ?? '';
+                            return strcasecmp($nameA, $nameB);
+                        });
+
+                        $locations = [];
+                        foreach ($apiLocations as $loc) {
+                            if (empty($loc['sirsi_id'])) {
+                                continue;
+                            }
+                            $locations[] = [
+                                'locationID' => $loc['sirsi_id'],
+                                'locationDisplay' => $loc['name'] ?? $loc['sirsi_id'],
+                            ];
+                        }
+
+                        if (!empty($locations)) {
+                            return $locations;
+                        }
+                    }
+                }
+            } catch (\Exception $e) {
+                // Fall back to Symphony's pickup locations below
+            }
+        }
+
+        return parent::getPickUpLocations($patron, $holdDetails);
+    }
+
     /******************************
      * FREE LIBRARY FUNCTIONS
      ******************************/
