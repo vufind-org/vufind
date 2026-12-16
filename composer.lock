@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "595717ce8b1f3b4eee14bd58a8e4b000",
+    "content-hash": "3b8b9cef0c76d86839187ac7d231df21",
     "packages": [
         {
             "name": "ahand/mobileesp",
@@ -2768,16 +2768,16 @@
         },
         {
             "name": "laminas/laminas-cache",
-            "version": "3.14.0",
+            "version": "3.14.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-cache.git",
-                "reference": "c4b556ba0e0ba6f9aac245b89f3245138e4e939b"
+                "reference": "aea6f15a8755342412e5b4f337eca9c9632a16c3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-cache/zipball/c4b556ba0e0ba6f9aac245b89f3245138e4e939b",
-                "reference": "c4b556ba0e0ba6f9aac245b89f3245138e4e939b",
+                "url": "https://api.github.com/repos/laminas/laminas-cache/zipball/aea6f15a8755342412e5b4f337eca9c9632a16c3",
+                "reference": "aea6f15a8755342412e5b4f337eca9c9632a16c3",
                 "shasum": ""
             },
             "require": {
@@ -2861,11 +2861,11 @@
             },
             "funding": [
                 {
-                    "url": "https://funding.communitybridge.org/projects/laminas-project",
-                    "type": "community_bridge"
+                    "url": "https://crowdfunding.linuxfoundation.org/initiatives/laminas-project",
+                    "type": "custom"
                 }
             ],
-            "time": "2026-02-05T15:48:04+00:00"
+            "time": "2026-12-10T18:44:56+00:00"
         },
         {
             "name": "laminas/laminas-cache-storage-adapter-blackhole",
@@ -3342,16 +3342,16 @@
         },
         {
             "name": "laminas/laminas-diactoros",
-            "version": "3.8.0",
+            "version": "3.9.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-diactoros.git",
-                "reference": "60c182916b2749480895601649563970f3f12ec4"
+                "reference": "de48b4a2366e29c3006b8fce1d7cc0c47fb37626"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-diactoros/zipball/60c182916b2749480895601649563970f3f12ec4",
-                "reference": "60c182916b2749480895601649563970f3f12ec4",
+                "url": "https://api.github.com/repos/laminas/laminas-diactoros/zipball/de48b4a2366e29c3006b8fce1d7cc0c47fb37626",
+                "reference": "de48b4a2366e29c3006b8fce1d7cc0c47fb37626",
                 "shasum": ""
             },
             "require": {
@@ -3367,6 +3367,7 @@
                 "psr/http-message-implementation": "^1.1 || ^2.0"
             },
             "require-dev": {
+                "boundwize/structarmed": "^0.17.7",
                 "ext-curl": "*",
                 "ext-dom": "*",
                 "ext-gd": "*",
@@ -3422,11 +3423,11 @@
             },
             "funding": [
                 {
-                    "url": "https://funding.communitybridge.org/projects/laminas-project",
-                    "type": "community_bridge"
+                    "url": "https://crowdfunding.linuxfoundation.org/initiatives/laminas-project",
+                    "type": "custom"
                 }
             ],
-            "time": "2025-10-12T15:31:36+00:00"
+            "time": "2026-12-04T14:33:08+00:00"
         },
         {
             "name": "laminas/laminas-escaper",
@@ -3822,16 +3823,16 @@
         },
         {
             "name": "laminas/laminas-http",
-            "version": "2.23.0",
+            "version": "2.23.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-http.git",
-                "reference": "9462fc84330d25b23383823831380abb33907fdd"
+                "reference": "d593d9ea37a270355f56f17b19b5ce09de224eff"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-http/zipball/9462fc84330d25b23383823831380abb33907fdd",
-                "reference": "9462fc84330d25b23383823831380abb33907fdd",
+                "url": "https://api.github.com/repos/laminas/laminas-http/zipball/d593d9ea37a270355f56f17b19b5ce09de224eff",
+                "reference": "d593d9ea37a270355f56f17b19b5ce09de224eff",
                 "shasum": ""
             },
             "require": {
@@ -3879,11 +3880,11 @@
             },
             "funding": [
                 {
-                    "url": "https://funding.communitybridge.org/projects/laminas-project",
-                    "type": "community_bridge"
+                    "url": "https://crowdfunding.linuxfoundation.org/initiatives/laminas-project",
+                    "type": "custom"
                 }
             ],
-            "time": "2025-12-05T11:02:08+00:00"
+            "time": "2026-12-11T15:09:34+00:00"
         },
         {
             "name": "laminas/laminas-hydrator",
@@ -5049,16 +5050,16 @@
         },
         {
             "name": "laminas/laminas-session",
-            "version": "2.27.0",
+            "version": "2.27.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-session.git",
-                "reference": "4b80f42ebada8efbf8e124ecb20c6fbaf725b513"
+                "reference": "696fdcdeb881d7519f61cccd82426bb0f031d6b6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-session/zipball/4b80f42ebada8efbf8e124ecb20c6fbaf725b513",
-                "reference": "4b80f42ebada8efbf8e124ecb20c6fbaf725b513",
+                "url": "https://api.github.com/repos/laminas/laminas-session/zipball/696fdcdeb881d7519f61cccd82426bb0f031d6b6",
+                "reference": "696fdcdeb881d7519f61cccd82426bb0f031d6b6",
                 "shasum": ""
             },
             "require": {
@@ -5126,11 +5127,11 @@
             },
             "funding": [
                 {
-                    "url": "https://funding.communitybridge.org/projects/laminas-project",
-                    "type": "community_bridge"
+                    "url": "https://crowdfunding.linuxfoundation.org/initiatives/laminas-project",
+                    "type": "custom"
                 }
             ],
-            "time": "2026-05-20T11:04:31+00:00"
+            "time": "2026-12-14T17:21:26+00:00"
         },
         {
             "name": "laminas/laminas-stdlib",
