@@ -58,6 +58,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       mariadb-server mariadb-client default-jre-headless \
     && rm -rf /var/lib/apt/lists/*
 
+# OPcache picks up edited files immediately so a candidate patch can be checked straight away.
+RUN PHP_VER="$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')" \
+    && printf 'opcache.validate_timestamps=1\nopcache.revalidate_freq=0\n' \
+         > "/etc/php/${PHP_VER}/apache2/conf.d/99-oss-scanner.ini" \
+    && printf 'opcache.validate_timestamps=1\nopcache.revalidate_freq=0\n' \
+         > "/etc/php/${PHP_VER}/cli/conf.d/99-oss-scanner.ini"
+
 # package.json needs a newer Node.js than Debian has (engines: node >= 22.13), for eslint and the
 # Sass build. It is only a build and test tool; nothing of it is served.
 COPY --from=docker.io/library/node:22-trixie-slim /usr/local/bin/node /usr/local/bin/node
@@ -81,7 +88,9 @@ RUN a2enmod rewrite \
 #                    block the services), then starts MariaDB, Solr and Apache and waits until they
 #                    answer. Safe to run again.
 #   vufind-stop      stops all three.
-#   vufind-phpunit   PHPUnit with VuFind's phpunit.xml.
+#   vufind-phpunit   PHPUnit with VuFind's phpunit.xml (as www-data, matching Apache). Some tests
+#                    write into the checkout, so it first gives www-data the test directories and
+#                    the cache directory of HTML Purifier.
 COPY --chmod=0755 <<'EOF' /usr/local/bin/vufind-start
 #!/bin/sh
 set -e
@@ -96,7 +105,8 @@ solr_ping() { curl -fsS -o /dev/null http://localhost:8983/solr/biblio/admin/pin
 solr_ping || setpriv --reuid=solr --regid=solr --init-groups \
   env HOME=/src/solr SOLR_PID_DIR=/run/solr SOLR_ULIMIT_CHECKS=false /src/solr.sh start
 until solr_ping; do sleep 0.5; done
-apachectl start
+# Only running processes count: without an init system, a stopped Apache can remain as a zombie.
+pgrep -r R,S,D -x apache2 >/dev/null || apachectl start
 EOF
 COPY --chmod=0755 <<'EOF' /usr/local/bin/vufind-stop
 #!/bin/sh
@@ -108,7 +118,10 @@ true
 EOF
 COPY --chmod=0755 <<'EOF' /usr/local/bin/vufind-phpunit
 #!/bin/sh
-cd /src/module/VuFind/tests && exec /src/vendor/bin/phpunit "$@"
+chown -R www-data:www-data /src/module/*/tests \
+  /src/vendor/ezyang/htmlpurifier/library/HTMLPurifier/DefinitionCache/Serializer
+cd /src/module/VuFind/tests && exec setpriv --reuid=www-data --regid=www-data --init-groups \
+  env HOME=/tmp /src/vendor/bin/phpunit "$@"
 EOF
 
 # scanner contract: the checkout lives inside the image, at /src
