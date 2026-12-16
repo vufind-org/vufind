@@ -308,7 +308,7 @@ class VuFind
             2 => ['pipe', 'w'],
         ];
         return [
-            "java -jar $tika $arg -eUTF8 $input", $descriptorspec, [],
+            "java -jar $tika $arg --encoding=UTF8 $input", $descriptorspec, [],
         ];
     }
 
