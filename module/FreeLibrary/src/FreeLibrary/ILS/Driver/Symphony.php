@@ -504,5 +504,3 @@ class Symphony extends \VuFind\ILS\Driver\Symphony
         }
     }
 }
-
-
