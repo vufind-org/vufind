@@ -30,6 +30,7 @@
 namespace VuFind\MetadataVocabulary;
 
 use VuFind\Http\RouteHelper;
+use VuFind\Http\ServerUrlHelper;
 use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\View\Helper\Root\RecordLinker;
 
@@ -65,25 +66,28 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
     /**
      * List of allowed formats in OpenGraph.
      */
-    protected array $allowedFormats = ['article', 'book', 'profile', 'website',
-                           'video.movie', 'video.episode', 'video.tv_show', 'video.other',
-                           'music.song', 'music.album', 'music.playlist', 'music.radio_station'];
+    protected array $allowedFormats = [
+        'article', 'book', 'profile', 'website',
+        'video.movie', 'video.episode', 'video.tv_show', 'video.other',
+        'music.song', 'music.album', 'music.playlist', 'music.radio_station',
+    ];
 
     /**
      * Mapping format strings from the index to legal OpenGraph formats.
      */
-    protected array $mappedFormats;
+    protected array $mappedFormats = [];
 
     /**
      * Constructor.
      *
      * Make sure plugins are properly initialized.
      *
-     * @param array        $config          Config
-     * @param array        $openGraphConfig OpenGraph-specific config
-     * @param RecordLinker $recordLinker    Record Linker Helper
-     * @param RouteHelper  $routeHelper     Route helper
-     * @param string       $absoluteBaseUrl Absolute Base Url
+     * @param array           $config          Config
+     * @param array           $openGraphConfig OpenGraph-specific config
+     * @param RecordLinker    $recordLinker    Record Linker Helper
+     * @param RouteHelper     $routeHelper     Route helper
+     * @param ServerUrlHelper $serverUrlHelper Server Url helper
+     * @param string          $absoluteBaseUrl Absolute Base Url
      */
     public function __construct(
         #[Autowire(config: 'config')]
@@ -94,10 +98,11 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
         protected RecordLinker $recordLinker,
         #[Autowire(container: RouteHelper::class)]
         protected RouteHelper $routeHelper,
+        #[Autowire(container: ServerUrlHelper::class)]
+        protected ServerUrlHelper $serverUrlHelper,
         #[Autowire(container: \VuFind\Application\CurrentContext::class, service: 'AbsoluteBaseUrl')]
         protected string $absoluteBaseUrl
     ) {
-        $this->mappedFormats = [];
         foreach ($openGraphConfig['MappedFormats'] as $key => $value) {
             $this->mappedFormats[strtolower($key)] = (array)$value;
         }
@@ -116,8 +121,7 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
 
         // Types, see https://ogp.me/#types
         // For now, we just check for allowed types instead of doing a full mapping.
-        $formats = $driver->tryMethod('getFormats');
-        if (!empty($formats)) {
+        if ($formats = $driver->tryMethod('getFormats')) {
             $mappedFormats = [];
             foreach ($formats as $format) {
                 $formatLower = strtolower($format);
@@ -136,12 +140,16 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
         if (is_string($thumbnail)) {
             $genericData['thumbnail'] = $thumbnail;
         } elseif (is_array($thumbnail)) {
-            $genericData['thumbnail'] = $this->routeHelper->getUrlFromRoute('cover/show', queryParams: $thumbnail);
+            $genericData['thumbnail'] = $this->serverUrlHelper->getUrlForPath(
+                $this->routeHelper->getUrlFromRoute('cover/show', queryParams: $thumbnail)
+            );
         }
 
         // Return the current canonical URL via View helper.
         $genericData['canonicalUrl'] =
-            $this->absoluteBaseUrl . $this->recordLinker->getUrl($driver, ['excludeSearchId' => true]);
+            $this->serverUrlHelper->getUrlForPath(
+                $this->recordLinker->getUrl($driver, ['excludeSearchId' => true])
+            );
 
         // Add site_name from config
         $genericData['site_name'] = $this->config['Site']['title'];
