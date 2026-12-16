@@ -59,8 +59,6 @@ class ContextHelper implements HelperInterface
      * Are we currently in a lightbox context?
      *
      * @param ServerRequestInterface $request Request
-     *
-     * @return bool
      */
     public function inLightbox(ServerRequestInterface $request): bool
     {
@@ -77,8 +75,6 @@ class ContextHelper implements HelperInterface
      * @param bool                   $checkLightboxReferrer Check lightbox referrer?
      * @param bool                   $allowExternalUrls     Allow external URLs too?
      * @param bool                   $allowCurrentUrl       Allow current URL as referrer?
-     *
-     * @return ?string
      */
     public function getReferrer(
         ServerRequestInterface $request,

@@ -312,8 +312,6 @@ class DefaultRecord extends AbstractBase
      *  - 'prefer10' returns ISBN-10s if available, otherwise ISBN-13s (default)
      *  - 'normalize13' returns ISBN-13s, normalizing ISBN-10s to ISBN-13s
      * @param bool   $filterInvalid Whether to filter out invalid ISBNs
-     *
-     * @return array
      */
     public function getCleanISBNs(
         string $mode = 'prefer10',
@@ -1825,8 +1823,6 @@ class DefaultRecord extends AbstractBase
 
     /**
      * Get class name for RecordDataFormatter spec.
-     *
-     * @return ?string
      */
     public function getRecordDataFormatterSpecClass(): ?string
     {
@@ -1837,8 +1833,6 @@ class DefaultRecord extends AbstractBase
      * Get a field as an array.
      *
      * @param string $field Field
-     *
-     * @return array
      */
     protected function getFieldAsArray(string $field): array
     {

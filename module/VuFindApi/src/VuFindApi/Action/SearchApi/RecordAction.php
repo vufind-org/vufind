@@ -61,8 +61,6 @@ class RecordAction extends AbstractApiSearchAndRecordAction
 
     /**
      * Record access permission.
-     *
-     * @var ?string
      */
     protected ?string $recordAccessPermission = null;
 
@@ -102,8 +100,6 @@ class RecordAction extends AbstractApiSearchAndRecordAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -163,8 +159,6 @@ class RecordAction extends AbstractApiSearchAndRecordAction
 
     /**
      * Apply API settings.
-     *
-     * @return void
      */
     protected function applyApiSettings(): void
     {
@@ -181,8 +175,6 @@ class RecordAction extends AbstractApiSearchAndRecordAction
 
     /**
      * Get API specification fragment for services provided by the action.
-     *
-     * @return array
      */
     public function getApiSpecFragment(): array
     {

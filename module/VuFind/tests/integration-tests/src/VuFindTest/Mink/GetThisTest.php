@@ -61,7 +61,6 @@ class GetThisTest extends MinkTestCase
     /**
      * Mink test post-test function.
      *
-     * @return void
      * @throws Exception
      */
     public function tearDown(): void
@@ -72,8 +71,6 @@ class GetThisTest extends MinkTestCase
 
     /**
      * Mink test pre-test function.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -88,8 +85,6 @@ class GetThisTest extends MinkTestCase
 
     /**
      * Available holdings to work with.
-     *
-     * @return array
      */
     public static function getAvailableRecordItems(): array
     {
@@ -137,8 +132,6 @@ class GetThisTest extends MinkTestCase
      *
      * @param string $recordId       Record id to work with
      * @param string ...$callNumbers Call numbers of the holdings to use
-     *
-     * @return array
      */
     public static function getRecordItems(string $recordId, string ...$callNumbers): array
     {
@@ -253,7 +246,6 @@ class GetThisTest extends MinkTestCase
      * @param array  $expectedPresence Blocks which should be present or not
      * @param string $search           Search to perform
      *
-     * @return void
      * @throws Exception
      */
     #[DataProvider('provideStandardStatusTestData')]
@@ -271,7 +263,6 @@ class GetThisTest extends MinkTestCase
     /**
      * Test opening the GetThis dialog when using standard status and multiple_locations = group in the config.
      *
-     * @return void
      * @throws Exception
      */
     public function testGetThisStandardStatusMultipleLocations(): void
@@ -381,7 +372,6 @@ class GetThisTest extends MinkTestCase
      * @param string $search                Search to perform
      * @param string $callNumberSelected    Which callnumber to open
      *
-     * @return void
      * @throws Exception
      */
     #[DataProvider('provideFullStatusTestData')]
@@ -409,7 +399,6 @@ class GetThisTest extends MinkTestCase
      * For the feature to comment the HTML with the template block name in the lightbox
      * Testing if the disabling of the feature in the config works (the enabling is tested through other tests).
      *
-     * @return void
      * @throws Exception
      */
     public function testBlockCommentNotPresent(): void
@@ -436,9 +425,49 @@ class GetThisTest extends MinkTestCase
     }
 
     /**
+     * Testing if the title truncation feature in the config works.
+     *
+     * @throws Exception
+     */
+    public function testTitleTruncate(): void
+    {
+        $this->changeConfigs(
+            static::getVufindConfigArray(
+                'autocomplete1',
+                false,
+                [
+                    'CallNumberOne',
+                    'CallNumberTwo',
+                    'CallNumberThree',
+                    'CallNumberFour',
+                ]
+            )
+        );
+
+        $page = $this->openGetThisLoaderForSearch(static::SEARCH);
+        $lightbox = $this->getLightbox($page);
+        $this->assertInstanceOf(NodeElement::class, $lightbox);
+        // title-in-heading"> is needed as the title is present elsewhere
+        $presence = str_contains($lightbox->getHtml(), 'title-in-heading">Letterhead enclosure');
+        $this->assertTrue($presence);
+
+        $this->changeYamlConfigs([
+            'GetThis' => [
+                'truncateTitle' => 10,
+            ],
+        ]);
+        $page = $this->openGetThisLoaderForSearch(static::SEARCH);
+        $lightbox = $this->getLightbox($page);
+        $this->assertInstanceOf(NodeElement::class, $lightbox);
+        $presence = str_contains($lightbox->getHtml(), 'title-in-heading">Letterhead enclosure');
+        $this->assertFalse($presence);
+        $presence = str_contains($lightbox->getHtml(), 'title-in-heading">Letterhead...');
+        $this->assertTrue($presence);
+    }
+
+    /**
      * Test changing holdings in the dropdown.
      *
-     * @return void
      * @throws Exception
      */
     public function testChangeSelectedItem(): void
@@ -488,13 +517,14 @@ class GetThisTest extends MinkTestCase
     /**
      * Test the record page with standard and extended template.
      *
-     * @return void
+     * @throws Exception
      */
     public function testRecordPage(): void
     {
         $config = [
             'config' => [
                 'Site' => ['holdingsTemplate' => 'extended'],
+                'Catalog' => ['driver' => 'Sample'],
             ],
         ];
         $this->changeConfigs($config);
@@ -518,7 +548,6 @@ class GetThisTest extends MinkTestCase
      *
      * @param string $record Record id
      *
-     * @return DocumentElement
      * @throws Exception
      */
     public function loadRecordPage(string $record): DocumentElement
@@ -535,7 +564,6 @@ class GetThisTest extends MinkTestCase
      *
      * @param string $search String to search for
      *
-     * @return DocumentElement
      * @throws Exception
      */
     public function searchAndWaitForItemsStatus(string $search): DocumentElement
@@ -556,7 +584,6 @@ class GetThisTest extends MinkTestCase
      *
      * @param string $search String to search for
      *
-     * @return DocumentElement
      * @throws Exception
      */
     public function openGetThisLoaderForSearch(string $search): DocumentElement
@@ -576,7 +603,6 @@ class GetThisTest extends MinkTestCase
      * @param string $search     String to search for
      * @param string $callNumber Callnumber to get
      *
-     * @return DocumentElement
      * @throws Exception
      */
     public function openGetThisLinkByCallNumber(string $search, string $callNumber): DocumentElement
@@ -604,8 +630,6 @@ class GetThisTest extends MinkTestCase
      * Getter for the lightbox.
      *
      * @param DocumentElement $page Page element
-     *
-     * @return ?NodeElement
      */
     public function getLightbox(DocumentElement $page): ?NodeElement
     {
@@ -618,8 +642,6 @@ class GetThisTest extends MinkTestCase
      * @param DocumentElement $page             Page element
      * @param string          $blockName        Block to test the presence of
      * @param bool            $expectedPresence Whether the block should be present
-     *
-     * @return void
      */
     public function assertBlockPresence(DocumentElement $page, string $blockName, bool $expectedPresence): void
     {
@@ -642,8 +664,6 @@ class GetThisTest extends MinkTestCase
      * Set the value for commentTemplateName in the GetThis config to whether comment the displayed block.
      *
      * @param bool $value Either to enable the comment feature
-     *
-     * @return void
      */
     public function setCommentBlockConfig(bool $value): void
     {

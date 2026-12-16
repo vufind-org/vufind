@@ -33,6 +33,7 @@ use VuFind\Http\RouteHelper;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Results;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\AlphabeticBrowseCommand;
 use VuFindSearch\Command\RetrieveBatchCommand;
 use VuFindSearch\Command\RetrieveCommand;
@@ -97,6 +98,7 @@ class AlphaBrowse extends AbstractChannelProvider implements TranslatorAwareInte
      * @param RouteHelper           $routeHelper   Route helper
      * @param array                 $options       Settings (optional)
      */
+    #[Autowire]
     public function __construct(
         protected \VuFindSearch\Service $searchService,
         protected RouteHelper $routeHelper,
@@ -130,8 +132,6 @@ class AlphaBrowse extends AbstractChannelProvider implements TranslatorAwareInte
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      * @param string       $context      Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
      */
     public function getFromRecord(
         RecordDriver $driver,
@@ -153,8 +153,6 @@ class AlphaBrowse extends AbstractChannelProvider implements TranslatorAwareInte
      * @param Results $results      Search results
      * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded)
-     *
-     * @return array
      */
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
@@ -242,8 +240,6 @@ class AlphaBrowse extends AbstractChannelProvider implements TranslatorAwareInte
      * token for future loading (true)?
      * @param string       $context   Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
      */
     protected function buildChannelFromRecord(
         RecordDriver $driver,

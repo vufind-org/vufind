@@ -48,15 +48,11 @@ class EmailAddressValidator
 {
     /**
      * Email validator.
-     *
-     * @var ?EmailValidator
      */
     protected ?EmailValidator $validator = null;
 
     /**
      * Email validation handler.
-     *
-     * @var ?EmailValidation
      */
     protected ?EmailValidation $validationHandler = null;
 
@@ -64,8 +60,6 @@ class EmailAddressValidator
      * Check email address validity.
      *
      * @param string $email Email address
-     *
-     * @return bool
      */
     public function isValid(string $email): bool
     {

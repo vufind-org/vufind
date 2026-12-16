@@ -252,8 +252,6 @@ class ExportTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getLabelForFormat.
-     *
-     * @return void
      */
     public function testGetLabel(): void
     {
@@ -270,8 +268,6 @@ class ExportTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getBulkExportType().
-     *
-     * @return void
      */
     public function testGetBulkExportType(): void
     {
@@ -292,8 +288,6 @@ class ExportTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getBulkUrl() method.
-     *
-     * @return void
      */
     public function testGetBulkUrl(): void
     {
@@ -313,8 +307,6 @@ class ExportTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPostField().
-     *
-     * @return void
      */
     public function testGetPostField(): void
     {
@@ -328,8 +320,6 @@ class ExportTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getTargetWindow().
-     *
-     * @return void
      */
     public function testGetTargetWindow(): void
     {

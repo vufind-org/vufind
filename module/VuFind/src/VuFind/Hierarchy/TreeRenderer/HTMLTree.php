@@ -123,6 +123,7 @@ class HTMLTree extends AbstractBase implements \VuFind\I18n\Translator\Translato
      *
      * @return mixed The desired hierarchy tree output (or false on error)
      */
+    #[\Override]
     public function render(
         string $context,
         string $mode,

@@ -64,8 +64,6 @@ class SecureDelegator implements HandlerInterface
 
     /**
      * Closes a session.
-     *
-     * @return bool
      */
     public function close(): bool
     {
@@ -76,8 +74,6 @@ class SecureDelegator implements HandlerInterface
      * Destroys a session.
      *
      * @param string $id Session ID
-     *
-     * @return bool
      */
     public function destroy(string $id): bool
     {
@@ -88,8 +84,6 @@ class SecureDelegator implements HandlerInterface
      * Performs garbage collection.
      *
      * @param int $max_lifetime Maximum session life time
-     *
-     * @return int|false
      */
     public function gc(int $max_lifetime): int|false
     {
@@ -101,8 +95,6 @@ class SecureDelegator implements HandlerInterface
      *
      * @param string $save_path Session save path
      * @param string $name      Session name
-     *
-     * @return bool
      */
     public function open($save_path, $name): bool
     {
@@ -124,8 +116,6 @@ class SecureDelegator implements HandlerInterface
      * Read a sessions data.
      *
      * @param string $session_id Session id
-     *
-     * @return string|false
      */
     public function read($session_id): string|false
     {
@@ -138,8 +128,6 @@ class SecureDelegator implements HandlerInterface
      *
      * @param string $session_id   Session id
      * @param string $session_data Session data
-     *
-     * @return bool
      */
     public function write($session_id, $session_data): bool
     {

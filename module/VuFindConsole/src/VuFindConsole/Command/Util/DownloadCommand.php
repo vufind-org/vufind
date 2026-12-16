@@ -38,6 +38,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use VuFind\Http\GuzzleService;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Console command: download.
@@ -60,6 +61,7 @@ class DownloadCommand extends Command
      * @param GuzzleService $guzzleService Guzzle service
      * @param ?string       $name          The name of the command; passing null means it must be set in configure()
      */
+    #[Autowire]
     public function __construct(protected GuzzleService $guzzleService, ?string $name = null)
     {
         parent::__construct($name);
@@ -229,8 +231,6 @@ class DownloadCommand extends Command
      * Configure the output formats for different verbosity levels.
      *
      * @param ProgressBar $progressBar Progress bar
-     *
-     * @return void
      */
     protected function configureProgressBarFormats(ProgressBar $progressBar): void
     {

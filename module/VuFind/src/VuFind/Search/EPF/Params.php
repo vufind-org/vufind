@@ -50,8 +50,6 @@ class Params extends \VuFind\Search\EDS\AbstractEDSParams
 {
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
     public function getBackendParameters(): ParamBag
     {

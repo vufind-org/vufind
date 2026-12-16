@@ -61,6 +61,7 @@ class ExtendedIniFactory implements \Laminas\ServiceManager\Factory\FactoryInter
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,

@@ -45,8 +45,6 @@ class LookupDoiCommandTest extends TestCase
 {
     /**
      * Test that a supported backend behaves as expected.
-     *
-     * @return void
      */
     public function testSupportedBackend(): void
     {

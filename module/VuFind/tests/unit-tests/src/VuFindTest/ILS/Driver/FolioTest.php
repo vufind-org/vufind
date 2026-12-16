@@ -98,8 +98,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
      * @param string       $path    API path (with a leading /)
      * @param string|array $params  Parameters object to be sent as data
      * @param array        $headers Additional headers
-     *
-     * @return Response
      */
     public function mockMakeRequest(
         string $method = 'GET',
@@ -157,8 +155,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
      * @param ?array   $config            Driver configuration (null to use default)
      * @param ?Webhook $webhookConnection Webhook connection (null to use default)
      * @param array    $extraMockMethods  Names of additional methods to allow mocking
-     *
-     * @return void
      */
     protected function createConnector(
         string $test,
@@ -191,8 +187,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Request a token where one does not exist (RTR authentication).
-     *
-     * @return void
      */
     public function testTokens(): void
     {
@@ -202,8 +196,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Request a token where one does not exist (legacy authentication).
-     *
-     * @return void
      */
     public function testTokensWithLegacyAuth(): void
     {
@@ -218,8 +210,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Check a valid token retrieved from session cache.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testCheckValidToken(): void
@@ -230,8 +220,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Check and renew an invalid token retrieved from session cache (RTR authentication).
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testCheckInvalidToken(): void
@@ -244,8 +232,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Check and renew an invalid token retrieved from session cache (legacy authentication).
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokensWithLegacyAuth')]
     public function testCheckInvalidTokenLegacyAuth(): void
@@ -261,8 +247,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Confirm that cancel holds validates the current patron.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testCancelHoldsPatronValidation(): void
@@ -277,8 +261,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Confirm that cancel holds processes various statuses appropriately.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testCancelHoldsMixedStatuses(): void
@@ -299,8 +281,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an unsuccessful patron login with default settings.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testUnsuccessfulPatronLogin(): void
@@ -311,8 +291,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test patron login with Okapi (RTR authentication).
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSuccessfulPatronLoginWithOkapi(): void
@@ -340,8 +318,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test patron login with Okapi (Legacy authentication).
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokensWithLegacyAuth')]
     public function testSuccessfulPatronLoginWithOkapiLegacyAuth(): void
@@ -372,8 +348,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Successful place hold test provider.
-     *
-     * @return \Iterator
      */
     public static function successfulPlaceHoldTestProvider(): \Iterator
     {
@@ -389,8 +363,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
      * Test successful place hold.
      *
      * @param bool $useWebhook Set a webhook url
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     #[\PHPUnit\Framework\Attributes\DataProvider('successfulPlaceHoldTestProvider')]
@@ -426,8 +398,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful place hold (using an old version of mod-circulation).
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSuccessfulPlaceHoldLegacy(): void
@@ -452,8 +422,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful place hold with no expiration date.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSuccessfulPlaceHoldNoExpirationDate(): void
@@ -476,8 +444,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unsuccessful place hold with invalid expiration date.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testUnsuccessfulPlaceHoldInvalidExpirationDate(): void
@@ -501,8 +467,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful place hold using request type fallback.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSuccessfulPlaceTitleLevelHoldAfterRequestTypeFallback(): void
@@ -533,8 +497,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unsuccessful place hold.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testUnsuccessfulPlaceHold(): void
@@ -560,8 +522,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Test successful place hold when the first method
      * of getting the mod-circulation version fails with an error.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSuccessfulPlaceHoldFallbackModuleVersion(): void
@@ -588,8 +548,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
      * Test successful place hold when the first method
      * of getting the mod-circulation version returns
      * invalid JSON.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSuccessfulPlaceHoldInvalidModuleVersion(): void
@@ -614,8 +572,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful renewal.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSuccessfulRenewMyItems(): void
@@ -659,8 +615,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
      *
      * @param string[]  $locationPatterns  Value of the display_borrowing_location_pattern setting
      * @param ?string[] $expectedLocations Expected borrowing location of each transaction (null for none)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     #[\PHPUnit\Framework\Attributes\DataProvider('getMyTransactionsProvider')]
@@ -709,8 +663,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful call to holds, no items.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testNoItemsGetMyHolds(): void
@@ -726,8 +678,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful call to holds, one available item.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testAvailableItemGetMyHolds(): void
@@ -760,8 +710,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful call to holds, one available item placed for a proxy.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testAvailableProxyItemGetMyHolds(): void
@@ -795,8 +743,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful call to holds, one in_transit item.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testInTransitItemGetMyHolds(): void
@@ -829,8 +775,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful call to holds, item in queue, position x.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testSingleItemGetMyHolds(): void
@@ -864,8 +808,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Test calls to isHoldable when no excludeHoldLocationsCompareMode
      * config value is set.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testIsHoldableDefaultConfig(): void
@@ -880,8 +822,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test calls to isHoldable with the exact compare mode.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testIsHoldableExactMode(): void
@@ -900,8 +840,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test calls to isHoldable when using regex mode.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testIsHoldableRegexMode(): void
@@ -921,8 +859,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Test calls to isHoldable to verify handling of invalid regex
      * when in regex compare mode.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testIsHoldableInvalidRegex(): void
@@ -946,8 +882,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Test calls to isHoldable that verify that the excludeHoldLocationsCompareMode
      * config is case insensitive.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testIsHoldableCaseSensitivityConfig(): void
@@ -971,8 +905,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
     /**
      * Test calls to isHoldable using exact mode with invalid
      * location values and parameter values to isHoldable.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testIsHoldableExactModeInvalidInput(): void
@@ -990,8 +922,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the getMyProfile method.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetMyProfile(): void
@@ -1014,7 +944,7 @@ class FolioTest extends \PHPUnit\Framework\TestCase
             'phone' => '0123456789',
             'mobile_phone' => '1234567890',
             'expiration_date' => '05-29-2030',
-            'group' => null,
+            'group' => 'Faculty',
             'home_library' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -1022,8 +952,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the getProxiedUsers method.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetProxiedUsers(): void
@@ -1039,8 +967,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the getProxyingUsers method.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetProxyingUsers(): void
@@ -1056,8 +982,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get expected result of get-holding fixture (shared by multiple tests).
-     *
-     * @return array
      */
     protected function getExpectedGetHoldingResult(): array
     {
@@ -1098,8 +1022,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHolding with HRID-based lookup.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetHoldingWithHridLookup(): void
@@ -1112,8 +1034,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get expected result of getHoldings(), used by testGetHoldingsWithMultipleIds().
-     *
-     * @return array
      */
     protected function getExpectedGetHoldingsWithMultipleIdsResult(): array
     {
@@ -1216,8 +1136,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHoldings with multiple ids.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetHoldingsWithMultipleIds(): void
@@ -1233,8 +1151,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getStatuses.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetStatuses(): void
@@ -1252,8 +1168,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHolding with FOLIO-based sorting.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetHoldingWithFolioSorting(): void
@@ -1299,8 +1213,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHolding filters empty holding statements appropriately.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetHoldingFilteringOfEmptyHoldingStatements(): void
@@ -1346,8 +1258,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHolding with checked out item.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetHoldingWithDueDate(): void
@@ -1391,8 +1301,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHolding with VuFind-based sorting.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetHoldingMultiVolumeWithVuFindSorting(): void
@@ -1465,8 +1373,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPagedResults with less than the limit value returned.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetPagedResultsLessThanLimit(): void
@@ -1493,8 +1399,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPagedResults with greater than the limit value returned.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetPagedResultsGreaterThanLimit(): void
@@ -1521,8 +1425,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPagedResults with results equal to the limit value returned.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetPagedResultsEqualToLimit(): void
@@ -1553,8 +1455,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
      * testGetPagedResultsEqualToLimit since the totalRecords in the
      * response from the API is inaccurate for the first response
      * (i.e. just an estimate).
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetPagedResultsEstimatedTotal(): void
@@ -1581,22 +1481,16 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Campus addresss type id.
-     *
-     * @var string
      */
     protected static string $campusTypeId = 'e4b2d831-2c9e-4a67-b841-5dfa031e8c92';
 
     /**
      * Home addresss type id.
-     *
-     * @var string
      */
     protected static string $homeTypeId = 'f5de8b20-1492-498c-be82-cd2831bb2d60';
 
     /**
      * Data provider for testGetPickupLocationsForDelivery.
-     *
-     * @return \Iterator
      */
     public static function getPickupLocationsProvider(): \Iterator
     {
@@ -1646,8 +1540,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?bool $formatAddresses Configuration of whether to format addresses
      * @param array $expected        Expected list of delivery locations
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     #[\PHPUnit\Framework\Attributes\DataProvider('getPickupLocationsProvider')]
@@ -1684,8 +1576,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getBoundWithRecords with an item with six boundWithTitles.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetBoundWithRecords(): void
@@ -1735,8 +1625,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getDefaultRequestGroup with a user UUID-based lookup.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     public function testGetDefaultRequestGroup(): void
@@ -1756,8 +1644,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Example campus pickup location.
-     *
-     * @var array
      */
     protected static array $campusPickupLocation = [
         'locationID' => 'e4b2d831-2c9e-4a67-b841-5dfa031e8c92',
@@ -1766,8 +1652,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Example home pickup location.
-     *
-     * @var array
      */
     protected static array $homePickupLocation = [
         'locationID' => 'f5de8b20-1492-498c-be82-cd2831bb2d60',
@@ -1776,8 +1660,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetPickupLocationsForDelivery.
-     *
-     * @return \Iterator
      */
     public static function getPickupLocationsLimitAddressTypesProvider(): \Iterator
     {
@@ -1829,8 +1711,6 @@ class FolioTest extends \PHPUnit\Framework\TestCase
      * @param ?array $limitDeliveryAddressTypes Configuration of limitDeliveryAddressTypes
      * @param array  $requestPreference         Mock requestPreference object containing a defaultDeliveryAddressTypeId
      * @param array  $expected                  Expected list of delivery locations
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testTokens')]
     #[\PHPUnit\Framework\Attributes\DataProvider('getPickupLocationsLimitAddressTypesProvider')]

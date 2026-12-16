@@ -69,8 +69,6 @@ abstract class AbstractCartAction extends AbstractTemplateRenderingAction
      * Figure out an action from the request.
      *
      * @param string $default Default action if none can be determined.
-     *
-     * @return string
      */
     protected function getCartActionFromRequest(string $default = 'Home'): string
     {

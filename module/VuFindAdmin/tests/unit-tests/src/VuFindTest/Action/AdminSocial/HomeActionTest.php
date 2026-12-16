@@ -60,8 +60,6 @@ class HomeActionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test home action.
-     *
-     * @return void
      */
     public function testHome(): void
     {

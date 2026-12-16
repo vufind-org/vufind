@@ -44,8 +44,6 @@ interface LoginTokenEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
@@ -53,15 +51,11 @@ interface LoginTokenEntityInterface extends EntityInterface
      * Setter for User.
      *
      * @param UserEntityInterface $user User to set
-     *
-     * @return static
      */
     public function setUser(UserEntityInterface $user): static;
 
     /**
      * User getter (only null if entity has not been populated yet).
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface;
 
@@ -69,15 +63,11 @@ interface LoginTokenEntityInterface extends EntityInterface
      * Set token string.
      *
      * @param string $token Token
-     *
-     * @return static
      */
     public function setToken(string $token): static;
 
     /**
      * Get token string.
-     *
-     * @return string
      */
     public function getToken(): string;
 
@@ -85,15 +75,11 @@ interface LoginTokenEntityInterface extends EntityInterface
      * Set series string.
      *
      * @param string $series Series
-     *
-     * @return static
      */
     public function setSeries(string $series): static;
 
     /**
      * Get series string.
-     *
-     * @return string
      */
     public function getSeries(): string;
 
@@ -101,15 +87,11 @@ interface LoginTokenEntityInterface extends EntityInterface
      * Set last login date/time.
      *
      * @param DateTime $dateTime Last login date/time
-     *
-     * @return static
      */
     public function setLastLogin(DateTime $dateTime): static;
 
     /**
      * Get last login date/time.
-     *
-     * @return DateTime
      */
     public function getLastLogin(): DateTime;
 
@@ -117,15 +99,11 @@ interface LoginTokenEntityInterface extends EntityInterface
      * Set browser details (or null for none).
      *
      * @param ?string $browser Browser details (or null for none)
-     *
-     * @return static
      */
     public function setBrowser(?string $browser): static;
 
     /**
      * Get browser details (or null for none).
-     *
-     * @return ?string
      */
     public function getBrowser(): ?string;
 
@@ -133,15 +111,11 @@ interface LoginTokenEntityInterface extends EntityInterface
      * Set platform details (or null for none).
      *
      * @param ?string $platform Platform details (or null for none)
-     *
-     * @return static
      */
     public function setPlatform(?string $platform): static;
 
     /**
      * Get platform details (or null for none).
-     *
-     * @return ?string
      */
     public function getPlatform(): ?string;
 
@@ -149,15 +123,11 @@ interface LoginTokenEntityInterface extends EntityInterface
      * Set expiration timestamp.
      *
      * @param int $expires Expiration timestamp
-     *
-     * @return static
      */
     public function setExpires(int $expires): static;
 
     /**
      * Get expiration timestamp.
-     *
-     * @return int
      */
     public function getExpires(): int;
 
@@ -165,15 +135,11 @@ interface LoginTokenEntityInterface extends EntityInterface
      * Set last session ID (or null for none).
      *
      * @param ?string $sid Last session ID (or null for none)
-     *
-     * @return static
      */
     public function setLastSessionId(?string $sid): static;
 
     /**
      * Get last session ID (or null for none).
-     *
-     * @return ?string
      */
     public function getLastSessionId(): ?string;
 }

@@ -696,8 +696,6 @@ class InstallCommand extends Command
 
     /**
      * Get an array of environment variables.
-     *
-     * @return array
      */
     protected function getEnvironmentVariables(): array
     {
@@ -836,8 +834,6 @@ class InstallCommand extends Command
      *
      * @param string          $module The name of the new module (assumed valid!)
      * @param OutputInterface $output Output object
-     *
-     * @return bool|string
      */
     protected function buildModule(string $module, OutputInterface $output): bool|string
     {
@@ -913,8 +909,6 @@ class InstallCommand extends Command
      * @param OutputInterface $output Output object
      * @param string          $msg    Error message
      * @param int             $status Error status
-     *
-     * @return int
      */
     protected function failWithError(
         OutputInterface $output,

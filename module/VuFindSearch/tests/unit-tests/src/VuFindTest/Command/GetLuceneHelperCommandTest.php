@@ -45,8 +45,6 @@ class GetLuceneHelperCommandTest extends TestCase
 {
     /**
      * Test that an error is thrown for unsupported backends.
-     *
-     * @return void
      */
     public function testUnsupportedBackend(): void
     {
@@ -59,8 +57,6 @@ class GetLuceneHelperCommandTest extends TestCase
 
     /**
      * Test that an error is thrown for mismatched backend IDs.
-     *
-     * @return void
      */
     public function testMismatchedBackendId(): void
     {
@@ -75,8 +71,6 @@ class GetLuceneHelperCommandTest extends TestCase
 
     /**
      * Test that a supported backend behaves as expected.
-     *
-     * @return void
      */
     public function testSupportedBackend(): void
     {

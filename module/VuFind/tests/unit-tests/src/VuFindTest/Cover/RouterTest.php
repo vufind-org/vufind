@@ -124,8 +124,6 @@ class RouterTest extends \PHPUnit\Framework\TestCase
      * @param ?\VuFind\Content\Covers\PluginManager $manager     Plugin manager (null to create mock)
      * @param ?ThemeInfo                            $theme       Theme info object (null to create default)
      * @param ?HttpService                          $httpService HTTP client factory
-     *
-     * @return Loader
      */
     protected function getCoverLoader(
         array $config = [],

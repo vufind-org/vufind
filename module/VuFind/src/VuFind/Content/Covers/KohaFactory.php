@@ -59,6 +59,7 @@ class KohaFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
      * creating a service.
      * @throws ContainerException if any other error occurs
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,

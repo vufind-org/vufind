@@ -58,6 +58,7 @@ class OpenLibrary extends \VuFind\Content\AbstractCover
      *
      * @return string|bool
      */
+    #[\Override]
     public function getUrl($key, $size, $ids)
     {
         $size = strtoupper(substr($size, 0, 1));

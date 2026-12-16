@@ -85,8 +85,6 @@ class ImporterConfig
 
     /**
      * Get batch size setting.
-     *
-     * @return int
      */
     public function getBatchSize(): int
     {
@@ -95,8 +93,6 @@ class ImporterConfig
 
     /**
      * Get encoding setting.
-     *
-     * @return string
      */
     public function getEncoding(): string
     {
@@ -108,8 +104,6 @@ class ImporterConfig
      *
      * @param int   $column Column number
      * @param array $config Column configuration
-     *
-     * @return void
      */
     public function configureColumn(int $column, array $config): void
     {
@@ -132,8 +126,6 @@ class ImporterConfig
      *
      * @param string $name   Field name
      * @param array  $config Field configuration
-     *
-     * @return void
      */
     public function configureField(string $name, array $config): void
     {
@@ -145,8 +137,6 @@ class ImporterConfig
      * Get configuration for the specified column.
      *
      * @param int $column Column number
-     *
-     * @return array
      */
     public function getColumn(int $column): array
     {
@@ -157,8 +147,6 @@ class ImporterConfig
      * Get configuration for the specified field.
      *
      * @param string $name Field name
-     *
-     * @return array
      */
     public function getField(string $name): array
     {

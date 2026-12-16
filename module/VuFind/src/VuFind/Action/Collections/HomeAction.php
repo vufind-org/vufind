@@ -55,8 +55,6 @@ class HomeAction extends AbstractCollectionsAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -70,8 +68,6 @@ class HomeAction extends AbstractCollectionsAction
 
     /**
      * Show the Browse Menu.
-     *
-     * @return ResponseInterface
      */
     protected function showBrowseAlphabetic(): ResponseInterface
     {
@@ -128,8 +124,6 @@ class HomeAction extends AbstractCollectionsAction
 
     /**
      * Show the Browse Menu.
-     *
-     * @return ResponseInterface
      */
     protected function showBrowseIndex(): ResponseInterface
     {
@@ -207,8 +201,6 @@ class HomeAction extends AbstractCollectionsAction
      *
      * @param array  $result Array to sort
      * @param string $from   Position to find
-     *
-     * @return int
      */
     protected function sortFindKeyLocation(array &$result, string $from): int
     {
@@ -257,8 +249,6 @@ class HomeAction extends AbstractCollectionsAction
      * Function to normalize the names so they sort properly.
      *
      * @param array $result Array to sort (passed by reference to use less memory)
-     *
-     * @return array
      */
     protected function normalizeAndSortFacets(array &$result): array
     {
