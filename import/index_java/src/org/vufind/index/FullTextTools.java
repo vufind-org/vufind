@@ -280,7 +280,7 @@ public class FullTextTools
         //System.out.println("Loading fulltext from " + url + ". Please wait ...");
         try {
             ProcessBuilder pb = new ProcessBuilder(
-                "java", "-jar", scraperPath, "-t", "-eutf8", url
+                "java", "-jar", scraperPath, "-t", "--encoding=UTF8", url
             );
             Process p = pb.start();
             ErrorStreamHandler esh = new ErrorStreamHandler(p.getErrorStream());
