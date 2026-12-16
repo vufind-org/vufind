@@ -379,14 +379,12 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
     /**
      * Data provider for testGetApertureCommand.
      *
-     * @return array
+     * @return \Iterator
      */
-    public static function getApertureCommandProvider(): array
+    public static function getApertureCommandProvider(): \Iterator
     {
-        return [
-            'default method' => [[], '/opt/my aperture/webcrawler.sh'],
-            'file crawler' => [['filecrawler'], '/opt/my aperture/filecrawler.sh'],
-        ];
+        yield 'default method' => [[], '/opt/my aperture/webcrawler.sh'];
+        yield 'file crawler' => [['filecrawler'], '/opt/my aperture/filecrawler.sh'];
     }
 
     /**
