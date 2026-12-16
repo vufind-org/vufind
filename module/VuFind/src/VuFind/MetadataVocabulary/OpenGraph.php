@@ -64,7 +64,7 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
     ];
 
     /**
-     * List of allowed formats in OpenGraph according to https://ogp.me/#types
+     * List of allowed formats in OpenGraph according to https://ogp.me/#types.
      */
     protected array $allowedFormats = [
         'article', 'book', 'profile', 'website',
