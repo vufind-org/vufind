@@ -149,7 +149,8 @@ public class FullTextTools
         FileReader fr = new FileReader(f);
         BufferedReader br = new BufferedReader(fr);
         while (br.ready()) {
-            writer.write(sanitizeFullText(br.readLine()));
+            // readLine() strips line breaks; restore them to keep words separate
+            writer.write(sanitizeFullText(br.readLine()) + "\n");
         }
         writer.close();
         br.close();

@@ -243,8 +243,9 @@ class VuFind
      */
     public static function stripBadChars($in)
     {
-        $badChars = '/[^\\x0009\\x000A\\x000D\\x0020-\\xD7FF\\xE000-\\xFFFD]/';
-        return preg_replace($badChars, ' ', $in);
+        $badChars = '/[^\x{0009}\x{000A}\x{000D}\x{0020}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]/u';
+        // Replace invalid UTF-8 first; otherwise, preg_replace would fail:
+        return preg_replace($badChars, ' ', mb_scrub($in, 'UTF-8'));
     }
 
     /**
