@@ -59,10 +59,8 @@ abstract class AbstractAPI extends AbstractBase implements
 
     /**
      * Guzzle client.
-     *
-     * @var \GuzzleHttp\Client
      */
-    protected $client;
+    protected ?\GuzzleHttp\Client $client = null;
 
     /**
      * Get the class' Guzzle client, instantiating it if needed.
@@ -72,20 +70,19 @@ abstract class AbstractAPI extends AbstractBase implements
     protected function getClient(): \GuzzleHttp\Client
     {
         return $this->client ??= $this->getGuzzleService()->createClient(
-            $this->config['API']['base_url'],
-            120
+            timeout: 120
         );
     }
 
     /**
      * Allow default corrections to all requests.
      *
-     * @param array $headers the request headers
-     * @param mixed $params  the parameters
+     * @param array        $headers the request headers
+     * @param string|array $params  the parameters
      *
      * @return array
      */
-    protected function preRequest(array $headers, $params)
+    protected function preRequest(array $headers, $params): array
     {
         return [$headers, $params];
     }
@@ -93,11 +90,11 @@ abstract class AbstractAPI extends AbstractBase implements
     /**
      * Function that obscures and logs debug data.
      *
-     * @param string $method      Request method
+     * @param string       $method      Request method
      * (GET/POST/PUT/DELETE/etc.)
-     * @param string $path        Request URL
-     * @param mixed  $params      Request parameters
-     * @param array  $req_headers Headers associative array
+     * @param string       $path        Request URL
+     * @param string|array $params      Request parameters
+     * @param array        $req_headers Headers associative array
      *
      * @return void
      */

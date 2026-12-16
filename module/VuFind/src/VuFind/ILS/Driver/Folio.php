@@ -220,11 +220,11 @@ class Folio extends AbstractAPI implements
     /**
      * Function that obscures and logs debug data.
      *
-     * @param string $method      Request method
+     * @param string       $method      Request method
      * (GET/POST/PUT/DELETE/etc.)
-     * @param string $path        Request URL
-     * @param array  $params      Request parameters
-     * @param array  $req_headers Headers array
+     * @param string       $path        Request URL
+     * @param string|array $params      Request parameters
+     * @param array        $req_headers Headers array
      *
      * @return void
      */
@@ -281,16 +281,15 @@ class Folio extends AbstractAPI implements
      *
      * Add X-Okapi headers and Content-Type to every request
      *
-     * @param array $headers the request headers
-     * @param mixed $params  the parameters
+     * @param array        $headers the request headers
+     * @param string|array $params  the parameters
      *
      * @return array
      */
-    public function preRequest($headers, $params): array
+    public function preRequest(array $headers, $params): array
     {
         $headers['Accept'] = 'application/json';
-        $lowerKeys = array_change_key_case($headers, CASE_LOWER);
-        if (!array_key_exists('content-type', $lowerKeys)) {
+        if (!in_array('content-type', array_map(strtolower(...), array_keys($headers)))) {
             $headers['Content-Type'] = 'application/json';
         }
         $headers['X-Okapi-Tenant'] = $this->tenant;
