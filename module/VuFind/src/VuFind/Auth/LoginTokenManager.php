@@ -77,7 +77,7 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
      *
      * @var BrowscapInterface
      */
-    protected $browscap = null;
+    protected $browscap;
 
     /**
      * Has the theme been initialized yet?
@@ -91,14 +91,14 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
      *
      * @var ?UserEntityInterface
      */
-    protected $userToWarn = null;
+    protected $userToWarn;
 
     /**
      * Token data for deferred token update.
      *
      * @var ?array
      */
-    protected $tokenToUpdate = null;
+    protected $tokenToUpdate;
 
     /**
      * LoginToken constructor.

@@ -85,21 +85,21 @@ class Folio extends AbstractAPI implements
      *
      * @var string
      */
-    protected $tenant = null;
+    protected $tenant;
 
     /**
      * Authentication token (X-Okapi-Token).
      *
      * @var string
      */
-    protected $token = null;
+    protected $token;
 
     /**
      * Authentication token expiration time.
      *
      * @var string
      */
-    protected $tokenExpiration = null;
+    protected $tokenExpiration;
 
     /**
      * Factory function for constructing the SessionContainer.
@@ -144,7 +144,7 @@ class Folio extends AbstractAPI implements
      *
      * @var ?array
      */
-    protected $courseCache = null;
+    protected $courseCache;
 
     /**
      * Cache for request preference data.

@@ -54,7 +54,7 @@ trait ConnectorCacheTrait
      *
      * @var StorageInterface
      */
-    protected $cache = null;
+    protected $cache;
 
     /**
      * Set the cache storage.

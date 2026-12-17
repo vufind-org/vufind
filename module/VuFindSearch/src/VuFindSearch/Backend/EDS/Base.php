@@ -101,14 +101,14 @@ abstract class Base implements LoggerAwareInterface
      *
      * @var ?string
      */
-    protected $apiKey = null;
+    protected $apiKey;
 
     /**
      * The EDS API Key for this client (Guest Usage).
      *
      * @var ?string
      */
-    protected $apiKeyGuest = null;
+    protected $apiKeyGuest;
 
     /**
      * Indicator if user "isGuest".
@@ -129,21 +129,21 @@ abstract class Base implements LoggerAwareInterface
      *
      * @var ?string
      */
-    protected $reportVendorVersion = null;
+    protected $reportVendorVersion;
 
     /**
      * IpToReport (e.g. 123.123.123.13).
      *
      * @var ?string
      */
-    protected $ipToReport = null;
+    protected $ipToReport;
 
     /**
      * UserAgent (e.g. 10.1).
      *
      * @var ?string
      */
-    protected $userAgent = null;
+    protected $userAgent;
 
     /**
      * Constructor.

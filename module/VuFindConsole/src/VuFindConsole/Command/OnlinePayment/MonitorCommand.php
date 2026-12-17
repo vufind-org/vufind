@@ -88,7 +88,7 @@ class MonitorCommand extends Command
      *
      * @var ?string
      */
-    protected $fromEmail = null;
+    protected $fromEmail;
 
     /**
      * Payments successfully registered.

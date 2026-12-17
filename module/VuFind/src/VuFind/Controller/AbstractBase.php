@@ -91,7 +91,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
      *
      * @var string|bool|null
      */
-    protected $accessPermission = null;
+    protected $accessPermission;
 
     /**
      * Behavior when access is denied (used unless overridden through
@@ -101,7 +101,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
      *
      * @var string
      */
-    protected $accessDeniedBehavior = null;
+    protected $accessDeniedBehavior;
 
     /**
      * Audit event service.

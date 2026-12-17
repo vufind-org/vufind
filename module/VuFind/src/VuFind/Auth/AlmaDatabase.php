@@ -52,14 +52,14 @@ class AlmaDatabase extends Database
      *
      * @var \VuFind\ILS\Driver\Alma
      */
-    protected $almaDriver = null;
+    protected $almaDriver;
 
     /**
      * Alma config.
      *
      * @var array
      */
-    protected $almaConfig = null;
+    protected $almaConfig;
 
     /**
      * Constructor.

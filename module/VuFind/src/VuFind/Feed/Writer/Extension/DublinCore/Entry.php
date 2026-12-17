@@ -60,7 +60,7 @@ class Entry extends ParentEntry
      *
      * @var string
      */
-    protected $dcDate = null;
+    protected $dcDate;
 
     /**
      * Add a Dublin Core format.

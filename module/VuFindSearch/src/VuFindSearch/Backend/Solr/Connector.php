@@ -109,7 +109,7 @@ class Connector implements \Psr\Log\LoggerAwareInterface
      *
      * @var ?Http
      */
-    protected $lastUrl = null;
+    protected $lastUrl;
 
     /**
      * Constructor.

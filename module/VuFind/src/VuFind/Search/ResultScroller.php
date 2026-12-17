@@ -69,7 +69,7 @@ class ResultScroller
      *
      * @var \stdClass
      */
-    protected $data = null;
+    protected $data;
 
     /**
      * Constructor. Create a new search result scroller.

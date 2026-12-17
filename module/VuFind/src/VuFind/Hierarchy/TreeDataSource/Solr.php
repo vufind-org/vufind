@@ -77,7 +77,7 @@ class Solr extends AbstractBase
      *
      * @var string
      */
-    protected $cacheDir = null;
+    protected $cacheDir;
 
     /**
      * Filter queries.
@@ -98,7 +98,7 @@ class Solr extends AbstractBase
      *
      * @var string
      */
-    protected $cachePrefix = null;
+    protected $cachePrefix;
 
     /**
      * Constructor.

@@ -78,7 +78,7 @@ class PAIA extends DAIA
      *
      * @var int
      */
-    protected $paiaTimeout = null;
+    protected $paiaTimeout;
 
     /**
      * Flag to switch on/off caching for PAIA items.

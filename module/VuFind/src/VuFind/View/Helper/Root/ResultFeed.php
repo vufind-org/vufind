@@ -59,7 +59,7 @@ class ResultFeed implements TranslatorAwareInterface
      *
      * @var string
      */
-    protected $overrideTitle = null;
+    protected $overrideTitle;
 
     /**
      * Constructor.

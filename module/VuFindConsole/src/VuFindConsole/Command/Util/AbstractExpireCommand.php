@@ -77,7 +77,7 @@ abstract class AbstractExpireCommand extends Command
      *
      * @var int|float|null
      */
-    protected $defaultAge = null;
+    protected $defaultAge;
 
     /**
      * Table on which to expire rows.

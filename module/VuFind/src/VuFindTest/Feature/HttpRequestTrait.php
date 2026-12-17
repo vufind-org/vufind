@@ -50,7 +50,7 @@ trait HttpRequestTrait
      *
      * @var ?GuzzleService
      */
-    protected $httpService = null;
+    protected $httpService;
 
     /**
      * Get extra HTTP headers to support testing.

@@ -50,7 +50,7 @@ abstract class AbstractChannelProvider implements ChannelProviderInterface
      *
      * @var CoverRouter
      */
-    protected $coverRouter = null;
+    protected $coverRouter;
 
     /**
      * Provider ID.
@@ -64,7 +64,7 @@ abstract class AbstractChannelProvider implements ChannelProviderInterface
      *
      * @var RecordRouter
      */
-    protected $recordRouter = null;
+    protected $recordRouter;
 
     /**
      * Hook to extract pagination parameters from the request. Used as a support method by configureSearchParams,

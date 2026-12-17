@@ -52,7 +52,7 @@ trait IlsAwareTrait
      *
      * @var \VuFind\ILS\Connection
      */
-    protected $ils = null;
+    protected $ils;
 
     /**
      * Backends with ILS integration.
@@ -66,14 +66,14 @@ trait IlsAwareTrait
      *
      * @var \VuFind\ILS\Logic\Holds
      */
-    protected $holdLogic = null;
+    protected $holdLogic;
 
     /**
      * Title hold logic.
      *
      * @var \VuFind\ILS\Logic\TitleHolds
      */
-    protected $titleHoldLogic = null;
+    protected $titleHoldLogic;
 
     /**
      * Attach an ILS connection and related logic to the driver.

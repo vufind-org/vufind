@@ -53,7 +53,7 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @var string
      */
-    protected $baseFixtureDir = null;
+    protected $baseFixtureDir;
 
     /**
      * Standard setup method.

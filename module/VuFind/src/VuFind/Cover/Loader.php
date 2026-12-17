@@ -59,7 +59,7 @@ class Loader extends \VuFind\ImageLoader
      *
      * @var Generator
      */
-    protected $generator = null;
+    protected $generator;
 
     /**
      * Filename constructed from ISBN.
@@ -101,63 +101,63 @@ class Loader extends \VuFind\ImageLoader
      *
      * @var ISBN[]
      */
-    protected $isbns = null;
+    protected $isbns;
 
     /**
      * User ISSN parameter.
      *
      * @var string
      */
-    protected $issn = null;
+    protected $issn;
 
     /**
      * User OCLC number parameter.
      *
      * @var string
      */
-    protected $oclc = null;
+    protected $oclc;
 
     /**
      * User UPC number parameter.
      *
      * @var string
      */
-    protected $upc = null;
+    protected $upc;
 
     /**
      * User National bibliography number parameter.
      *
      * @var array
      */
-    protected $nbn = null;
+    protected $nbn;
 
     /**
      * User ISMN parameter.
      *
      * @var ISMN
      */
-    protected $ismn = null;
+    protected $ismn;
 
     /**
      * User UUID parameter.
      *
      * @var string
      */
-    protected $uuid = null;
+    protected $uuid;
 
     /**
      * User record id number parameter.
      *
      * @var string
      */
-    protected $recordid = null;
+    protected $recordid;
 
     /**
      * User record source parameter.
      *
      * @var string
      */
-    protected $source = null;
+    protected $source;
 
     /**
      * User size parameter.

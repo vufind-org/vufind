@@ -65,7 +65,7 @@ class Map extends AbstractBase
      *
      * @var string
      */
-    protected $mapLabels = null;
+    protected $mapLabels;
 
     /**
      * Display graticule / map lat long grid?

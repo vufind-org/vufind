@@ -50,7 +50,7 @@ class SearchSettings
      *
      * @var Params
      */
-    protected $params = null;
+    protected $params;
 
     /**
      * Constructor.

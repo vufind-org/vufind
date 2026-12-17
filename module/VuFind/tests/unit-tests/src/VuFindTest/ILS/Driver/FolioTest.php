@@ -89,7 +89,7 @@ class FolioTest extends \PHPUnit\Framework\TestCase
      *
      * @var Folio
      */
-    protected $driver = null;
+    protected $driver;
 
     /**
      * Replace makeRequest to inject test returns.

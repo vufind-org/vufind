@@ -52,7 +52,7 @@ trait TranslatorAwareTrait
      *
      * @var TranslatorInterface
      */
-    protected $translator = null;
+    protected $translator;
 
     /**
      * Set a translator.

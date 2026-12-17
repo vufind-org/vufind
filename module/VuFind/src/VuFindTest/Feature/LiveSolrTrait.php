@@ -52,7 +52,7 @@ trait LiveSolrTrait
      *
      * @var \VuFindTest\Container\MockContainer
      */
-    protected $liveSolrContainer = null;
+    protected $liveSolrContainer;
 
     /**
      * Create and populate container for services related to live Solr connectivity.

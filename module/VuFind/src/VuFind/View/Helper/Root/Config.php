@@ -50,14 +50,14 @@ class Config
      *
      * @var ?string
      */
-    protected $displayDateFormat = null;
+    protected $displayDateFormat;
 
     /**
      * Display time format.
      *
      * @var ?string
      */
-    protected $displayTimeFormat = null;
+    protected $displayTimeFormat;
 
     /**
      * Config constructor.

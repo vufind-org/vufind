@@ -93,7 +93,7 @@ class OverdriveConnector implements
      *
      * @var StorageInterface
      */
-    protected $cache = null;
+    protected $cache;
 
     /**
      * Constructor.

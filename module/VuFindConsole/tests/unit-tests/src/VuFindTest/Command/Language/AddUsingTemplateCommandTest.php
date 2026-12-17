@@ -53,7 +53,7 @@ class AddUsingTemplateCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @var string
      */
-    protected $languageFixtureDir = null;
+    protected $languageFixtureDir;
 
     /**
      * Standard setup method.

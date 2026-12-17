@@ -70,7 +70,7 @@ trait BatchTrait
      *
      * @var ?int
      */
-    protected $limit = null;
+    protected $limit;
 
     /**
      * Apply appropriate defaults and calculations in order to return an array of batch-related settings.

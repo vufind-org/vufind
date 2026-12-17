@@ -83,7 +83,7 @@ class Aleph extends AbstractBase implements
      *
      * @var string
      */
-    protected $dlfbaseurl = null;
+    protected $dlfbaseurl;
 
     /**
      * Aleph server.
@@ -196,7 +196,7 @@ class Aleph extends AbstractBase implements
      *
      * @var array
      */
-    protected $addressMappings = null;
+    protected $addressMappings;
 
     /**
      * ISO 3166-1 alpha-2 to ISO 3166-1 alpha-3 mapping for

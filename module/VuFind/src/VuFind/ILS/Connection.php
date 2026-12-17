@@ -84,7 +84,7 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @var object
      */
-    protected $driver = null;
+    protected $driver;
 
     /**
      * Holds mode.
@@ -141,7 +141,7 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @var Container
      */
-    protected $sessionCache = null;
+    protected $sessionCache;
 
     /**
      * Constructor.

@@ -86,7 +86,7 @@ class SierraRest extends AbstractBase implements
      *
      * @var ?resource
      */
-    protected $innReachDb = null;
+    protected $innReachDb;
 
     /**
      * Fixed field number for item code 2 (ICODE2) in item records.
@@ -171,7 +171,7 @@ class SierraRest extends AbstractBase implements
      *
      * @var ?array
      */
-    protected $itemHoldBibLevels = null;
+    protected $itemHoldBibLevels;
 
     /**
      * Bib levels for which title level hold is allowed.
@@ -328,7 +328,7 @@ class SierraRest extends AbstractBase implements
      *
      * @var ?int
      */
-    protected $statGroup = null;
+    protected $statGroup;
 
     /**
      * Whether to sort items by enumchron. Default is true.

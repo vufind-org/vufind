@@ -56,7 +56,7 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
 {
     protected $accessTokenTable = [];
 
-    public $entityManager = null;
+    public $entityManager;
 
     /**
      * Create AccessTokenRepository with mocks.

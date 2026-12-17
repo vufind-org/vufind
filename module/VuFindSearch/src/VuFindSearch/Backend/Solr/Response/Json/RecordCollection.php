@@ -77,7 +77,7 @@ class RecordCollection extends AbstractRecordCollection
      *
      * @var array
      */
-    protected $facetFields = null;
+    protected $facetFields;
 
     /**
      * How many facet values have been filtered out, indexed by field.

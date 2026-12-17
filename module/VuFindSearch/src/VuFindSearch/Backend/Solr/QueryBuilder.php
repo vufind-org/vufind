@@ -102,7 +102,7 @@ class QueryBuilder implements QueryBuilderInterface
      *
      * @var LuceneSyntaxHelper
      */
-    protected $luceneHelper = null;
+    protected $luceneHelper;
 
     /**
      * Constructor.

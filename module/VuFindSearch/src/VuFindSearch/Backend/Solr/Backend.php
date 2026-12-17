@@ -85,14 +85,14 @@ class Backend extends AbstractBackend implements
      *
      * @var QueryBuilder
      */
-    protected $queryBuilder = null;
+    protected $queryBuilder;
 
     /**
      * Similar records query builder.
      *
      * @var SimilarBuilder
      */
-    protected $similarBuilder = null;
+    protected $similarBuilder;
 
     /**
      * Constructor.
