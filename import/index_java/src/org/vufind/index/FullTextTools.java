@@ -149,7 +149,8 @@ public class FullTextTools
         FileReader fr = new FileReader(f);
         BufferedReader br = new BufferedReader(fr);
         while (br.ready()) {
-            writer.write(sanitizeFullText(br.readLine()));
+            // readLine() strips line breaks; restore them to keep words separate
+            writer.write(sanitizeFullText(br.readLine()) + "\n");
         }
         writer.close();
         br.close();
@@ -280,7 +281,7 @@ public class FullTextTools
         //System.out.println("Loading fulltext from " + url + ". Please wait ...");
         try {
             ProcessBuilder pb = new ProcessBuilder(
-                "java", "-jar", scraperPath, "-t", "-eutf8", url
+                "java", "-jar", scraperPath, "-t", "--encoding=UTF8", url
             );
             Process p = pb.start();
             ErrorStreamHandler esh = new ErrorStreamHandler(p.getErrorStream());
@@ -291,13 +292,14 @@ public class FullTextTools
             // We'll build the string from the command output
             String s;
             while ((s = stdInput.readLine()) != null) {
-                stringBuilder.append(s);
+                // readLine() strips line breaks; restore them to keep words separate
+                stringBuilder.append(s).append('\n');
             }
         } catch (Throwable e) {
             logger.error("Problem with Tika -- " + e.getMessage());
         }
 
-        return sanitizeFullText(stringBuilder.toString());
+        return sanitizeFullText(stringBuilder.toString().trim());
     }
 
     /**

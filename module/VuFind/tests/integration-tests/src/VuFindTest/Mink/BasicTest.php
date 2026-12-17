@@ -176,9 +176,21 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test graceful handling of failed search handler in the search tabs.
+     * Data provider for testBadSearchTabConfig.
      */
-    public function testBadSearchTabConfig(): void
+    public static function badSearchTabConfigTestProvider(): \Iterator
+    {
+        yield 'hide disabled tab' => [false];
+        yield 'show disabled tab' => [true];
+    }
+
+    /**
+     * Test graceful handling of failed search handler in the search tabs.
+     *
+     * @param bool $showDisabledTab If disabled tab should be shown
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('badSearchTabConfigTestProvider')]
+    public function testBadSearchTabConfig(bool $showDisabledTab): void
     {
         // Add a bad search tab config and disable logging of that exception
         $this->changeConfigs(
@@ -188,6 +200,9 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
                         'Solr' => 'Catalog',
                         'INVALID' => 'Other Search',
                     ],
+                    'SearchTabsSettings' => [
+                        'show_disabled_tabs' => $showDisabledTab,
+                    ],
                     'Logging' => [
                         'file' => null,
                     ],
@@ -196,12 +211,19 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
         );
         $page = $this->getSearchHomePage();
         $this->assertEquals('200', $this->getMinkSession()->getStatusCode());
-        $this->assertStringNotContainsString('Other Search', (string)$page->getContent());
         $this->assertStringNotContainsString('ServiceNotFoundException', (string)$page->getContent());
         $this->assertSame(
             'Catalog',
             $this->findCssAndGetHtml($page, '#searchForm .nav-link')
         );
+        if ($showDisabledTab) {
+            $this->assertSame(
+                'Other Search',
+                $this->findCssAndGetHtml($page, '#searchForm .nav-link.disabled')
+            );
+        } else {
+            $this->assertStringNotContainsString('Other Search', (string)$page->getContent());
+        }
     }
 
     /**
