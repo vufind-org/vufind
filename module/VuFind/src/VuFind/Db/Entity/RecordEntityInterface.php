@@ -44,15 +44,11 @@ interface RecordEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get record id.
-     *
-     * @return ?string
      */
     public function getRecordId(): ?string;
 
@@ -60,15 +56,11 @@ interface RecordEntityInterface extends EntityInterface
      * Set record id.
      *
      * @param ?string $recordId Record id
-     *
-     * @return static
      */
     public function setRecordId(?string $recordId): static;
 
     /**
      * Get record source.
-     *
-     * @return ?string
      */
     public function getSource(): ?string;
 
@@ -76,15 +68,11 @@ interface RecordEntityInterface extends EntityInterface
      * Set record source.
      *
      * @param ?string $recordSource Record source
-     *
-     * @return static
      */
     public function setSource(?string $recordSource): static;
 
     /**
      * Get record version.
-     *
-     * @return string
      */
     public function getVersion(): string;
 
@@ -92,15 +80,11 @@ interface RecordEntityInterface extends EntityInterface
      * Set record version.
      *
      * @param string $recordVersion Record version
-     *
-     * @return static
      */
     public function setVersion(string $recordVersion): static;
 
     /**
      * Get record data.
-     *
-     * @return ?string
      */
     public function getData(): ?string;
 
@@ -108,15 +92,11 @@ interface RecordEntityInterface extends EntityInterface
      * Set record data.
      *
      * @param ?string $recordData Record data
-     *
-     * @return static
      */
     public function setData(?string $recordData): static;
 
     /**
      * Get updated date.
-     *
-     * @return DateTime
      */
     public function getUpdated(): DateTime;
 
@@ -124,8 +104,6 @@ interface RecordEntityInterface extends EntityInterface
      * Set updated date.
      *
      * @param DateTime $dateTime Updated date
-     *
-     * @return static
      */
     public function setUpdated(DateTime $dateTime): static;
 }

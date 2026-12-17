@@ -48,8 +48,6 @@ class SchemaOrgTest extends \PHPUnit\Framework\TestCase
      * Get a helper to test.
      *
      * @param bool $enabled Should schema.org be enabled in the helper?
-     *
-     * @return SchemaOrg
      */
     public function getHelper(bool $enabled): SchemaOrg
     {
@@ -58,8 +56,6 @@ class SchemaOrgTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the helper outputs content if enabled.
-     *
-     * @return void
      */
     public function testEnabled(): void
     {
@@ -78,8 +74,6 @@ class SchemaOrgTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the helper outputs nothing if disabled.
-     *
-     * @return void
      */
     public function testDisabled(): void
     {
@@ -92,8 +86,6 @@ class SchemaOrgTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetRecordTypes().
-     *
-     * @return \Iterator
      */
     public static function getRecordTypesProvider(): \Iterator
     {
@@ -107,8 +99,6 @@ class SchemaOrgTest extends \PHPUnit\Framework\TestCase
      *
      * @param string[] $types    Types to test with
      * @param string   $expected Expected return value
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getRecordTypesProvider')]
     public function testGetRecordTypes(array $types, string $expected): void

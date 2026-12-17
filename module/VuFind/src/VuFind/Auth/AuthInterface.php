@@ -71,11 +71,9 @@ interface AuthInterface
     /**
      * Set configuration.
      *
-     * @param \VuFind\Config\Config $config Configuration to set
-     *
-     * @return void
+     * @param ?array $config Configuration to set
      */
-    public function setConfig($config);
+    public function setConfig(?array $config): void;
 
     /**
      * Whether this authentication method needs CSRF checking for the request.
@@ -109,8 +107,6 @@ interface AuthInterface
      * Set pre-authentication data.
      *
      * @param ?array $data Pre-authentication data
-     *
-     * @return void
      */
     public function setPreAuthenticationData(?array $data): void;
 
@@ -165,8 +161,6 @@ interface AuthInterface
 
     /**
      * Check if session initiator is used.
-     *
-     * @return bool
      */
     public function hasSessionInitiator(): bool;
 
@@ -176,8 +170,6 @@ interface AuthInterface
      *
      * @param string $target Full URL where external authentication method should
      * send user after login (some drivers may override this).
-     *
-     * @return ?string
      */
     public function getSessionInitiator(string $target): ?string;
 
@@ -199,19 +191,15 @@ interface AuthInterface
 
     /**
      * Does this authentication method support password changing.
-     *
-     * @return bool
      */
-    public function supportsPasswordChange();
+    public function supportsPasswordChange(): bool;
 
     /**
      * Does this authentication method support password recovery.
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return bool
      */
-    public function supportsPasswordRecovery(?string $target = null);
+    public function supportsPasswordRecovery(?string $target = null): bool;
 
     /**
      * Does this authentication method support connecting library card of
@@ -232,8 +220,6 @@ interface AuthInterface
      * Get password policy for a new password (e.g. minLength, maxLength).
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return array
      */
     public function getPasswordPolicy(?string $target = null): array;
 
@@ -246,8 +232,6 @@ interface AuthInterface
      *   string email    User's email address
      *   string username Username (optional, for display)
      *   array  details  Array of user details required for resetPassword request
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getPasswordRecoveryData(array $params): ?array;
 }

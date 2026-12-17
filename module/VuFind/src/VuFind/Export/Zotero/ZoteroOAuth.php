@@ -55,8 +55,6 @@ class ZoteroOAuth extends \League\OAuth1\Client\Server\Server
 {
     /**
      * Zotero OAuth base URL including the trailing slash.
-     *
-     * @var string
      */
     protected string $baseUrl = 'https://www.zotero.org/oauth/';
 
@@ -134,6 +132,7 @@ class ZoteroOAuth extends \League\OAuth1\Client\Server\Server
      *
      * @return User
      */
+    #[\Override]
     public function userDetails($data, TokenCredentials $tokenCredentials)
     {
         return new User();
@@ -150,6 +149,7 @@ class ZoteroOAuth extends \League\OAuth1\Client\Server\Server
      *
      * @return string|int
      */
+    #[\Override]
     public function userUid($data, TokenCredentials $tokenCredentials)
     {
         return '';
@@ -166,6 +166,7 @@ class ZoteroOAuth extends \League\OAuth1\Client\Server\Server
      *
      * @return string|null
      */
+    #[\Override]
     public function userEmail($data, TokenCredentials $tokenCredentials)
     {
         return null;
@@ -182,6 +183,7 @@ class ZoteroOAuth extends \League\OAuth1\Client\Server\Server
      *
      * @return string|null
      */
+    #[\Override]
     public function userScreenName($data, TokenCredentials $tokenCredentials)
     {
         return null;

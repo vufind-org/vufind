@@ -65,31 +65,25 @@ class Options extends AbstractEDSOptions
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
-    public function getSearchAction()
+    public function getSearchAction(): string
     {
         return 'epf-search';
     }
 
     /**
      * Return the route name of the action used for performing advanced searches.
-     * Returns false if the feature is not supported.
-     *
-     * @return string|bool
+     * Returns null if the feature is not supported.
      */
-    public function getAdvancedSearchAction()
+    public function getAdvancedSearchAction(): ?string
     {
-        return false;
+        return null;
     }
 
     /**
      * Load options from the configuration file.
-     *
-     * @return void
      */
-    protected function setOptionsFromConfig()
+    protected function setOptionsFromConfig(): void
     {
         // View preferences
         $this->initViewOptions($this->searchSettings);

@@ -41,26 +41,6 @@ namespace VuFind\Record\FallbackLoader;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'solr' => Solr::class,
-        'summon' => Summon::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        Solr::class => SolrFactory::class,
-        Summon::class => AbstractFallbackLoaderFactory::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

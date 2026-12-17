@@ -29,8 +29,9 @@
 
 namespace VuFindTest\View\Helper\Root;
 
-use Laminas\View\Renderer\PhpRenderer;
+use VuFind\View\GlobalsContainer;
 use VuFind\View\Helper\Root\Component;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
  * Component Test Class.
@@ -50,12 +51,10 @@ class ComponentTest extends \PHPUnit\Framework\TestCase
      */
     protected function getHelper()
     {
-        $helper = new Component();
+        $renderer = $this->createMock(TemplateRendererInterface::class);
+        $renderer->method('renderTemplateAsString')->willReturnArgument(1);
 
-        $view = $this->createMock(PhpRenderer::class);
-        $helper->setView($view);
-
-        $helper->getView()->method('render')->willReturnArgument(0);
+        $helper = new Component($renderer, $this->createMock(GlobalsContainer::class));
 
         return $helper;
     }

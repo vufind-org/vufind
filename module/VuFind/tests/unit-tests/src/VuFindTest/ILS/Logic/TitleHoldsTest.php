@@ -30,7 +30,6 @@
 namespace VuFindTest\ILS\Driver;
 
 use VuFind\Auth\ILSAuthenticator;
-use VuFind\Config\Config;
 use VuFind\Crypt\HMAC;
 use VuFind\ILS\Connection;
 use VuFind\ILS\Logic\TitleHolds;
@@ -66,17 +65,15 @@ class TitleHoldsTest extends \PHPUnit\Framework\TestCase
         array $config = []
     ): TitleHolds {
         return new TitleHolds(
-            $ilsAuth ?? $this->createMock(ILSAuthenticator::class),
-            $catalog ?? $this->createMock(Connection::class),
-            $hmac ?? $this->createMock(HMAC::class),
-            new Config($config)
+            $ilsAuth ?? $this->createStub(ILSAuthenticator::class),
+            $catalog ?? $this->createStub(Connection::class),
+            $hmac ?? $this->createStub(HMAC::class),
+            $config
         );
     }
 
     /**
      * Data provider for testGetSuppressedLocations().
-     *
-     * @return \Iterator
      */
     public static function suppressedLocationsProvider(): \Iterator
     {
@@ -89,8 +86,6 @@ class TitleHoldsTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $configArray  Configuration array
      * @param array $expectedList Expected suppressed locations list
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('suppressedLocationsProvider')]
     public function testHideHoldingsBehavior(array $configArray, array $expectedList): void
@@ -101,8 +96,6 @@ class TitleHoldsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that title holds can be disabled.
-     *
-     * @return void
      */
     public function testDisabledMode(): void
     {
@@ -114,8 +107,6 @@ class TitleHoldsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a failed catalog login.
-     *
-     * @return void
      */
     public function testFailedCatalogLogin(): void
     {

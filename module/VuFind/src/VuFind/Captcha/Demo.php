@@ -29,8 +29,6 @@
 
 namespace VuFind\Captcha;
 
-use Laminas\Mvc\Controller\Plugin\Params;
-
 /**
  * Demo CAPTCHA (expect hard-coded value; used for test suite only).
  *
@@ -43,14 +41,14 @@ use Laminas\Mvc\Controller\Plugin\Params;
 class Demo extends AbstractBase
 {
     /**
-     * Pull the captcha field from controller params and check them for accuracy.
+     * Pull the captcha fields from request params and check them for accuracy.
      *
-     * @param Params $params Controller params
-     *
-     * @return bool
+     * @param array $postParams  POST params
+     * @param array $queryParams Query params
      */
-    public function verify(Params $params): bool
+    #[\Override]
+    public function verify(array $postParams, array $queryParams): bool
     {
-        return $params->fromPost('demo_captcha') === 'demo';
+        return ($postParams['demo_captcha'] ?? null) === 'demo';
     }
 }

@@ -46,8 +46,6 @@ class GoogleAnalyticsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the helper (basic setup).
-     *
-     * @return void
      */
     public function testBasicSetup(): void
     {
@@ -59,7 +57,7 @@ class GoogleAnalyticsTest extends \PHPUnit\Framework\TestCase
                 window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'myfakekey', 'auto');
+            gtag('config', 'myfakekey', {});
                 //-->
             </script>
             JS;
@@ -68,8 +66,6 @@ class GoogleAnalyticsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test custom create options.
-     *
-     * @return void
      */
     public function testCustomCreateOptions(): void
     {
@@ -94,26 +90,21 @@ class GoogleAnalyticsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the helper (disabled mode).
-     *
-     * @return void
      */
     public function testDisabled(): void
     {
-        $this->assertSame('', $this->renderGA(false));
+        $this->assertSame('', $this->renderGA(null));
     }
 
     /**
      * Render the GA code.
      *
-     * @param string $key     GA key (false for disabled)
-     * @param array  $options Options for GA helper
-     *
-     * @return string
+     * @param ?string $key     GA key (null for disabled)
+     * @param array   $options Options for GA helper
      */
-    protected function renderGA(string $key, $options = []): string
+    protected function renderGA(?string $key, array $options = []): string
     {
-        $helper = new GoogleAnalytics($key, $options);
-        $helper->setView($this->getPhpRenderer());
+        $helper = new GoogleAnalytics($key, $this->getAssetManager($this->getHelperPluginManager()), $options);
         return $helper();
     }
 }

@@ -29,9 +29,11 @@
 
 namespace VuFind\Navigation;
 
-use Laminas\View\Renderer\RendererInterface;
 use Symfony\Component\Yaml\Yaml;
 use VuFind\Exception\BadConfig;
+use VuFind\Section\SectionServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function array_key_exists;
 use function count;
@@ -52,12 +54,18 @@ class SiteMap extends AbstractMenu
     /**
      * Constructor.
      *
-     * @param array             $sectionConfig Site map configuration
-     * @param RendererInterface $renderer      View renderer
+     * @param SectionServiceInterface   $sectionService   Section service
+     * @param array                     $sectionConfig    Section configuration
+     * @param array                     $config           Main configuration
+     * @param TemplateRendererInterface $templateRenderer Template renderer
      */
     public function __construct(
+        SectionServiceInterface $sectionService,
+        #[Autowire(config: 'SiteMap.yaml')]
         array $sectionConfig,
-        protected RendererInterface $renderer,
+        #[Autowire(config: 'config')]
+        array $config,
+        protected TemplateRendererInterface $templateRenderer,
     ) {
         $this->addRequiredSettings(
             [
@@ -80,7 +88,7 @@ class SiteMap extends AbstractMenu
             ],
             self::ITEM_CONTEXT
         );
-        parent::__construct($sectionConfig);
+        parent::__construct($sectionService, $sectionConfig, $config);
     }
 
     /**
@@ -93,8 +101,6 @@ class SiteMap extends AbstractMenu
      * @param string $setting    Setting
      * @param array  $context    Settings to be used in evaluation (optional)
      * @param string $contextKey Key identifying the context (optional)
-     *
-     * @return bool
      */
     public function isRequiredSetting(
         string $setting,
@@ -123,8 +129,6 @@ class SiteMap extends AbstractMenu
     /**
      * Get processed and filtered menu configuration with groups and items to
      * display.
-     *
-     * @return array
      */
     public function getMenu(): array
     {
@@ -144,8 +148,6 @@ class SiteMap extends AbstractMenu
      * Get available items for the site map page.
      *
      * @param array $menuArray Items or item to filter
-     *
-     * @return array
      */
     protected function filterAvailableForSiteMap(array $menuArray): array
     {
@@ -173,8 +175,6 @@ class SiteMap extends AbstractMenu
      * Process and filter groups.
      *
      * @param array $groups Groups to process and filter
-     *
-     * @return array
      */
     protected function processGroups(array $groups): array
     {
@@ -203,7 +203,6 @@ class SiteMap extends AbstractMenu
      *
      * @param array $groups Groups
      *
-     * @return array
      * @throws BadConfig
      */
     protected function processGroupSectionKey(array $groups): array
@@ -240,8 +239,10 @@ class SiteMap extends AbstractMenu
                             ...$plugin->getSectionContext(),
                             ...$item,
                         ];
-                        $pluginGroup['MenuItems'][$key]['__html']
-                            = $this->renderer->render($templateToUse, $context);
+                        $pluginGroup['MenuItems'][$key]['__html'] = $this->templateRenderer->renderTemplateAsString(
+                            template: $templateToUse,
+                            params: $context
+                        );
                     }
                 }
                 $processedGroups[$pluginGroupName] = $pluginGroup;
@@ -252,8 +253,6 @@ class SiteMap extends AbstractMenu
 
     /**
      * Get default menu configuration.
-     *
-     * @return array
      */
     public static function getDefaultMenuConfig(): array
     {
@@ -262,10 +261,10 @@ class SiteMap extends AbstractMenu
               MenuItems:
                 - label: 'Home Page'
                   route: home
-            
+
             HeaderBar:
               section: HeaderBar
-            
+
             FooterMenu:
               section: FooterMenu
             YAML;

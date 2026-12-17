@@ -29,9 +29,11 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Helper\AbstractHelper;
+use Laminas\View\Resolver\ResolverInterface;
 use VuFind\Section\Plugin\SectionInterface;
 use VuFind\Section\SectionServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function call_user_func_array;
 use function is_callable;
@@ -46,7 +48,7 @@ use function is_string;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class Section extends AbstractHelper
+class Section
 {
     use ClassBasedTemplateRendererTrait;
 
@@ -67,32 +69,35 @@ class Section extends AbstractHelper
 
     /**
      * Default template directory.
-     *
-     * @var string
      */
     protected string $defaultTemplateDir = 'Section';
 
     /**
      * Section.
-     *
-     * @var SectionInterface
      */
     protected SectionInterface $section;
 
     /**
      * Template to use for the section.
-     *
-     * @var string
      */
     protected string $template;
 
     /**
      * Constructor.
      *
-     * @param SectionServiceInterface $sectionService Section service
+     * @param SectionServiceInterface   $sectionService   Section service
+     * @param Context                   $contextHelper    Context helper
+     * @param TemplateRendererInterface $templateRenderer Template renderer
+     * @param ResolverInterface         $viewResolver     View resolver
      */
-    public function __construct(protected SectionServiceInterface $sectionService)
-    {
+    public function __construct(
+        protected SectionServiceInterface $sectionService,
+        #[Autowire(container: 'ViewHelperManager')]
+        Context $contextHelper,
+        TemplateRendererInterface $templateRenderer,
+        ResolverInterface $viewResolver
+    ) {
+        $this->setClassBasedTemplateRendererDependencies($templateRenderer, $viewResolver, $contextHelper);
     }
 
     /**
@@ -101,12 +106,10 @@ class Section extends AbstractHelper
      * @param string       $key      Section key
      * @param array|string $config   Configuration or configuration path (optional)
      * @param ?string      $template File name of template used to render section (optional)
-     *
-     * @return static
      */
     public function __invoke(
         string $key,
-        array|string $config = SectionServiceInterface::DEFAULT_CONFIG_PATH,
+        array|string $config = SectionServiceInterface::DEFAULT_CONFIG_NAME,
         ?string $template = null
     ): static {
         // Always call section service as the configuration might be different.
@@ -144,8 +147,6 @@ class Section extends AbstractHelper
      * Render a section.
      *
      * @param array $context Additional context to be merged with section context (optional)
-     *
-     * @return string
      */
     public function render(array $context = []): string
     {
@@ -154,8 +155,8 @@ class Section extends AbstractHelper
         $mergedContext[self::SECTION_PLUGIN_KEY] = $this->section;
         $mergedContext[self::SECTION_CONTEXT_KEY] = $sectionContext;
         $mergedContext[self::ADDITIONAL_CONTEXT_KEY] = $context;
-        if ($this->getView()->resolver()->resolve($this->template)) {
-            return $this->getView()->render($this->template, $mergedContext);
+        if ($this->viewResolver->resolve($this->template)) {
+            return $this->templateRenderer->renderTemplateAsString(template: $this->template, params: $mergedContext);
         } else {
             // Default to class-based template.
             $template = $this->defaultTemplateDir . '/%s.phtml';

@@ -31,8 +31,8 @@
 namespace VuFindTest\Db\Service;
 
 use DateTime;
-use Doctrine\ORM\AbstractQuery;
 use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
 use Exception;
 use Generator;
@@ -93,8 +93,6 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
      * Mock entity plugin manager.
      *
      * @param bool $setExpectation Flag to set the method expectations.
-     *
-     * @return MockObject&PluginManager
      */
     protected function getPluginManager(bool $setExpectation = false): MockObject&PluginManager
     {
@@ -111,8 +109,6 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
      * Mock entity manager.
      *
      * @param int $count Expectation count
-     *
-     * @return MockObject&EntityManager
      */
     protected function getEntityManager(int $count = 0): MockObject&EntityManager
     {
@@ -124,8 +120,6 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test removing all expired tokens from the database.
-     *
-     * @return void
      */
     public function testRemoveExpired(): void
     {
@@ -133,11 +127,11 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
         $pluginManager = $this->getPluginManager();
         $resumptionService = $this->getService($entityManager, $pluginManager);
 
-        $query = $this->createMock(AbstractQuery::class);
+        $query = $this->createMock(Query::class);
         $query->expects($this->once())->method('execute')
             ->willReturn(0);
 
-        $subQuery = $this->createMock(AbstractQuery::class);
+        $subQuery = $this->createMock(Query::class);
         $subQuery->expects($this->once())->method('getResult')
             ->willReturn([]);
         $subQueryBuilder = $this->getMockBuilder(QueryBuilder::class)
@@ -164,10 +158,8 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving a row from the database based on primary key.
-     *
-     * @return void
      */
-    public function testFindToken(): void
+    public function testFindWithId(): void
     {
         $entityManager = $this->getEntityManager();
         $pluginManager = $this->getPluginManager();
@@ -179,7 +171,7 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
         $resumptionService->expects($this->once())->method('getDateTime')
             ->willReturn($dateTime);
 
-        $query = $this->createMock(\Doctrine\ORM\AbstractQuery::class);
+        $query = $this->createMock(\Doctrine\ORM\Query::class);
         $entityManager->expects($this->once())->method('createQuery')
             ->with($queryStmt)
             ->willReturn($query);
@@ -189,13 +181,11 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
         $query->expects($this->once())->method('setParameters')
             ->with(['id' => 'foo', 'now' => $dateTime])
             ->willReturn($query);
-        $this->assertEquals($oaiResumption, $resumptionService->findToken('foo'));
+        $this->assertEquals($oaiResumption, $resumptionService->findWithId('foo'));
     }
 
     /**
      * Data provide for testEncodeParams().
-     *
-     * @return \Iterator
      */
     public static function encodeParamsProvider(): \Iterator
     {
@@ -210,8 +200,6 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
      * Test encoding parameters.
      *
      * @param array $params Parameters to encode.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('encodeParamsProvider')]
     public function testEncodeParams(array $params): void
@@ -227,8 +215,6 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testCreateTokenSuccess.
-     *
-     * @return Generator
      */
     public static function getTestDuplicatesData(): Generator
     {
@@ -286,8 +272,6 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
      * @param array  $token               Array with params and expiry
      * @param array  $randomTokenSequence Array containing strings to simulate duplicate tokens
      * @param string $error               If set, will expect this iteration to throw this error message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestDuplicatesData')]
     public function testDuplicates(array $token, array $randomTokenSequence, string $error = ''): void
@@ -336,8 +320,6 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test simple get tokens data provider.
-     *
-     * @return Generator
      */
     public static function getTestTokenRetrieval(): Generator
     {
@@ -357,8 +339,6 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Very simple array acting as a database.
-     *
-     * @var array
      */
     protected array $mockEntities = [
       [
@@ -380,8 +360,6 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
      *
      * @param string  $token          Token used to search for row
      * @param ?string $expectedParams Expected parameters to be returned or null for no results
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestTokenRetrieval')]
     public function testTokenRetrieval(string $token, ?string $expectedParams): void

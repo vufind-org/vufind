@@ -42,18 +42,14 @@ class Results extends \VuFind\Search\Solr\Results
 {
     /**
      * Search backend identifiers.
-     *
-     * @var string
      */
-    protected $backendId = 'Blender';
+    protected ?string $backendId = 'Blender';
 
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
-    protected function performSearch()
+    protected function performSearch(): void
     {
         if (null !== $this->getCursorMark()) {
             throw new \Exception('Blender does not support cursorMark');

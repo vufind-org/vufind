@@ -29,8 +29,6 @@
 
 namespace VuFind\IdentifierLinker;
 
-use Laminas\ServiceManager\Factory\InvokableFactory;
-
 /**
  * Identifier linker plugin manager.
  *
@@ -42,28 +40,6 @@ use Laminas\ServiceManager\Factory\InvokableFactory;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'browzine' => BrowZine::class,
-        'demo' => Demo::class,
-        'unpaywall' => Unpaywall::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        BrowZine::class => BrowZineFactory::class,
-        Demo::class => InvokableFactory::class,
-        Unpaywall::class => UnpaywallFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

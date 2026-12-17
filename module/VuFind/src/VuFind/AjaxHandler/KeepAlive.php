@@ -29,8 +29,9 @@
 
 namespace VuFind\AjaxHandler;
 
-use Laminas\Mvc\Controller\Plugin\Params;
-use Laminas\Session\SessionManager;
+use Laminas\Session\ManagerInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * "Keep Alive" AJAX handler.
@@ -47,32 +48,25 @@ use Laminas\Session\SessionManager;
 class KeepAlive extends AbstractBase
 {
     /**
-     * Session Manager.
-     *
-     * @var SessionManager
-     */
-    protected $sessionManager;
-
-    /**
      * Constructor.
      *
-     * @param SessionManager $sm Session manager
+     * @param ManagerInterface $sessionManager Session manager
      */
-    public function __construct(SessionManager $sm)
+    #[Autowire]
+    public function __construct(protected ManagerInterface $sessionManager)
     {
-        $this->sessionManager = $sm;
+        parent::__construct(null);
     }
 
     /**
      * Handle a request.
      *
-     * @param Params $params Parameter helper from controller
+     * @param ServerRequestInterface $request Request
      *
      * @return array [response data, HTTP status code]
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function handleRequest(Params $params)
+    #[\Override]
+    public function handleRequest(ServerRequestInterface $request): array
     {
         // Request ID from session to mark it active
         $this->sessionManager->getId();

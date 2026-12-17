@@ -44,20 +44,16 @@ class Results extends SolrResults
 {
     /**
      * Options for UrlQueryHelper.
-     *
-     * @return array
      */
-    protected function getUrlQueryHelperOptions()
+    protected function getUrlQueryHelperOptions(): array
     {
         return ['basicSearchParam' => 'author'];
     }
 
     /**
      * Is the current search saved in the database?
-     *
-     * @return bool
      */
-    public function isSavedSearch()
+    public function isSavedSearch(): bool
     {
         // Author searches are never saved:
         return false;

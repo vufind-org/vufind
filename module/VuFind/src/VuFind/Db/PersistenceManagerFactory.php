@@ -78,11 +78,9 @@ class PersistenceManagerFactory implements FactoryInterface
      * Get entity manager to be passed to the constructor.
      *
      * @param ContainerInterface $container Service manager
-     *
-     * @return EntityManagerInterface
      */
     protected function getEntityManager(ContainerInterface $container): EntityManagerInterface
     {
-        return $container->get('doctrine.entitymanager.orm_vufind');
+        return $container->get(EntityManagerInterface::class);
     }
 }

@@ -44,11 +44,12 @@ use function is_array;
 /**
  * Configuration object.
  *
- * @category VuFind
- * @package  Config
- * @author   Demian Katz <demian.katz@villanova.edu>
- * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org Main Site
+ * @category   VuFind
+ * @package    Config
+ * @author     Demian Katz <demian.katz@villanova.edu>
+ * @license    http://opensource.org/licenses/gpl-2.0.php GNU General Public License
+ * @link       https://vufind.org Main Site
+ * @deprecated An array is now used in place of Config objects, and support will be removed in 13.0
  */
 class Config implements ArrayAccess, Countable, Iterator
 {
@@ -66,8 +67,6 @@ class Config implements ArrayAccess, Countable, Iterator
      *
      * @param string $key     Property name
      * @param mixed  $default Default value to use if $key is unset
-     *
-     * @return mixed
      */
     public function get(string $key, mixed $default = null): mixed
     {
@@ -81,8 +80,6 @@ class Config implements ArrayAccess, Countable, Iterator
      * Get a property of the configuration (which may be a nested Config object).
      *
      * @param string $key Property name
-     *
-     * @return mixed
      */
     public function __get(string $key): mixed
     {
@@ -95,7 +92,6 @@ class Config implements ArrayAccess, Countable, Iterator
      * @param string $key   Key to update
      * @param mixed  $value Value being set
      *
-     * @return void
      * @throws ConfigException
      */
     public function __set(string $key, mixed $value): void
@@ -107,8 +103,6 @@ class Config implements ArrayAccess, Countable, Iterator
      * Check if a property is set.
      *
      * @param string $key Key to check
-     *
-     * @return bool
      */
     public function __isset(string $key): bool
     {
@@ -120,7 +114,6 @@ class Config implements ArrayAccess, Countable, Iterator
      *
      * @param string $key Key to unset
      *
-     * @return void
      * @throws ConfigException
      */
     public function __unset(string $key): void
@@ -130,8 +123,6 @@ class Config implements ArrayAccess, Countable, Iterator
 
     /**
      * String conversion.
-     *
-     * @return string
      */
     public function __toString(): string
     {
@@ -143,8 +134,6 @@ class Config implements ArrayAccess, Countable, Iterator
 
     /**
      * Return the configuration as an array.
-     *
-     * @return array
      */
     public function toArray(): array
     {
@@ -155,8 +144,6 @@ class Config implements ArrayAccess, Countable, Iterator
      * Isset check for ArrayAccess interface.
      *
      * @param mixed $offset Offset to check
-     *
-     * @return bool
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -167,8 +154,6 @@ class Config implements ArrayAccess, Countable, Iterator
      * Getter for ArrayAccess interface.
      *
      * @param mixed $offset Offset to get
-     *
-     * @return mixed
      */
     public function offsetGet(mixed $offset): mixed
     {
@@ -181,7 +166,6 @@ class Config implements ArrayAccess, Countable, Iterator
      * @param mixed $offset Offset to set
      * @param mixed $value  New value
      *
-     * @return void
      * @throws ConfigException
      */
     public function offsetSet(mixed $offset, mixed $value): void
@@ -194,7 +178,6 @@ class Config implements ArrayAccess, Countable, Iterator
      *
      * @param mixed $offset Offset to unset
      *
-     * @return void
      * @throws ConfigException
      */
     public function offsetUnset(mixed $offset): void
@@ -204,8 +187,6 @@ class Config implements ArrayAccess, Countable, Iterator
 
     /**
      * Get count of members (Countable interface).
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -214,8 +195,6 @@ class Config implements ArrayAccess, Countable, Iterator
 
     /**
      * Get current element (Iterator interface).
-     *
-     * @return mixed
      */
     public function current(): mixed
     {
@@ -224,8 +203,6 @@ class Config implements ArrayAccess, Countable, Iterator
 
     /**
      * Get current key (Iterator interface).
-     *
-     * @return mixed
      */
     public function key(): mixed
     {
@@ -234,8 +211,6 @@ class Config implements ArrayAccess, Countable, Iterator
 
     /**
      * Advance the pointer used by the Iterator interface.
-     *
-     * @return void
      */
     public function next(): void
     {
@@ -244,8 +219,6 @@ class Config implements ArrayAccess, Countable, Iterator
 
     /**
      * Rewind (Iterator interface).
-     *
-     * @return void
      */
     public function rewind(): void
     {
@@ -254,8 +227,6 @@ class Config implements ArrayAccess, Countable, Iterator
 
     /**
      * Is the Iterator interface in a valid state?
-     *
-     * @return bool
      */
     public function valid(): bool
     {

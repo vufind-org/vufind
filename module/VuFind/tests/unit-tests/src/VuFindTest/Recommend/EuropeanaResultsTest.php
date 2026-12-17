@@ -30,6 +30,7 @@
 namespace VuFindTest\Recommend;
 
 use Laminas\Http\Client\Adapter\Test as TestAdapter;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Recommend\EuropeanaResults;
 use VuFindHttp\HttpService;
 
@@ -61,7 +62,7 @@ class EuropeanaResultsTest extends \PHPUnit\Framework\TestCase
         $europeana->setHttpService($this->getHttpService());
         $europeana->setConfig(''); // use defaults
         $results = $this->getMockResults();
-        $query = new \Laminas\Stdlib\Parameters(['lookfor' => 'test']);
+        $query = ['lookfor' => 'test'];
         $europeana->init($results->getParams(), $query);
         $europeana->process($results);
         $expectedBaseLink = 'http://www.europeana.eu/portal/record/92099';
@@ -129,10 +130,8 @@ class EuropeanaResultsTest extends \PHPUnit\Framework\TestCase
      * Get a mock results object.
      *
      * @param \VuFind\Search\Solr\Params $params Params to include in container.
-     *
-     * @return \VuFind\Search\Solr\Results
      */
-    protected function getMockResults($params = null)
+    protected function getMockResults($params = null): MockObject&\VuFind\Search\Solr\Results
     {
         if (null === $params) {
             $params = $this->getMockParams();
@@ -146,10 +145,8 @@ class EuropeanaResultsTest extends \PHPUnit\Framework\TestCase
      * Get a mock params object.
      *
      * @param \VuFindSearch\Query\Query $query Query to include in container.
-     *
-     * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($query = null)
+    protected function getMockParams($query = null): MockObject&\VuFind\Search\Solr\Params
     {
         if (null === $query) {
             $query = new \VuFindSearch\Query\Query('foo', 'bar');

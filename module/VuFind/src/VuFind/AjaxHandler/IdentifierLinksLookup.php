@@ -29,9 +29,13 @@
 
 namespace VuFind\AjaxHandler;
 
-use Laminas\Mvc\Controller\Plugin\Params;
-use Laminas\View\Renderer\RendererInterface;
-use VuFind\IdentifierLinker\PluginManager;
+use Psr\Http\Message\ServerRequestInterface;
+use VuFind\Http\RouteHelper;
+use VuFind\Http\ServerUrlHelper;
+use VuFind\IdentifierLinker\PluginManager as LinkerPluginManager;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Helper\Root\Icon;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function count;
 
@@ -78,15 +82,24 @@ class IdentifierLinksLookup extends AbstractBase
     /**
      * Constructor.
      *
-     * @param PluginManager     $pluginManager Identifier Linker Plugin Manager
-     * @param RendererInterface $viewRenderer  View renderer
-     * @param array             $config        Main configuration
+     * @param LinkerPluginManager       $pluginManager   Identifier Linker Plugin Manager
+     * @param TemplateRendererInterface $renderer        Template renderer
+     * @param ServerUrlHelper           $serverUrlHelper Server URL helper
+     * @param RouteHelper               $routeHelper     Route helper
+     * @param Icon                      $iconHelper      Icon helper
+     * @param array                     $config          Main configuration
      */
     public function __construct(
-        protected PluginManager $pluginManager,
-        protected RendererInterface $viewRenderer,
+        protected LinkerPluginManager $pluginManager,
+        protected TemplateRendererInterface $renderer,
+        protected ServerUrlHelper $serverUrlHelper,
+        protected RouteHelper $routeHelper,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected Icon $iconHelper,
+        #[Autowire(config: 'config')]
         array $config
     ) {
+        parent::__construct(null);
         // DOI config section is supported as a legacy fallback for back-compatibility:
         $idConfig = $config['IdentifierLinks'] ?? $config['DOI'] ?? [];
         $this->resolvers
@@ -103,14 +116,16 @@ class IdentifierLinksLookup extends AbstractBase
     /**
      * Handle a request.
      *
-     * @param Params $params Parameter helper from controller
+     * @param ServerRequestInterface $request Request
      *
      * @return array [response data, HTTP status code]
      */
-    public function handleRequest(Params $params)
+    public function handleRequest(ServerRequestInterface $request): array
     {
         $gatheredData = [];
-        $ids = json_decode($params->getController()->getRequest()->getContent(), true);
+        $stream = $request->getBody();
+        $stream->rewind();
+        $ids = json_decode($stream->getContents(), true);
         foreach ($this->resolvers as $resolver) {
             if ($this->pluginManager->has($resolver)) {
                 $next = $this->pluginManager->get($resolver)->getLinks($ids);
@@ -126,55 +141,52 @@ class IdentifierLinksLookup extends AbstractBase
                 // can short circuit out of here.
                 if (
                     $this->multiMode !== 'merge'
-                    && count(array_diff(array_keys($ids), array_keys($gatheredData))) == 0
+                    && count(array_diff(array_keys($ids), array_keys($gatheredData))) === 0
                 ) {
                     break;
                 }
             }
         }
-        $response = array_map([$this, 'renderResponseChunk'], $gatheredData);
+        $response = array_map(fn ($data) => $this->renderResponseChunk($request, $data), $gatheredData);
         return $this->formatResponse($response);
     }
 
     /**
      * Render the links for a single record.
      *
-     * @param array $data Data to render
-     *
-     * @return string
+     * @param ServerRequestInterface $request Request
+     * @param array                  $data    Data to render
      */
-    protected function renderResponseChunk(array $data): string
+    protected function renderResponseChunk(ServerRequestInterface $request, array $data): string
     {
         $newWindow = $this->openInNewWindow;
-        return $this->viewRenderer->render('ajax/identifierLinks.phtml', compact('data', 'newWindow'));
+        return $this->renderer->renderTemplateAsString(
+            $request,
+            'ajax/identifierLinks.phtml',
+            compact('data', 'newWindow')
+        );
     }
 
     /**
      * Proxify external icon links and render local icons.
      *
      * @param array $data Identifier plugin data
-     *
-     * @return array
      */
     protected function processIconLinks(array $data): array
     {
-        $serverHelper = $this->viewRenderer->plugin('serverurl');
-        $urlHelper = $this->viewRenderer->plugin('url');
-        $iconHelper = $this->viewRenderer->plugin('icon');
-
         foreach ($data as &$links) {
             foreach ($links as &$link) {
                 if ($this->proxyIcons && !empty($link['icon'])) {
-                    $link['icon'] = $serverHelper(
-                        $urlHelper(
+                    $link['icon'] = $this->serverUrlHelper->getUrlForPath(
+                        $this->routeHelper->getUrlFromRoute(
                             'cover-show',
                             [],
-                            ['query' => ['proxy' => $link['icon']]]
+                            ['proxy' => $link['icon']]
                         )
                     );
                 }
                 if (!empty($link['localIcon'])) {
-                    $link['localIcon'] = $iconHelper($link['localIcon'], 'icon-link__icon');
+                    $link['localIcon'] = ($this->iconHelper)($link['localIcon'], 'icon-link__icon');
                 }
             }
             unset($link);

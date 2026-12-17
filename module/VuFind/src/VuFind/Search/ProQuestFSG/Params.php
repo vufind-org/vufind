@@ -46,10 +46,8 @@ class Params extends \VuFind\Search\Base\Params
 {
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
-    public function getBackendParameters()
+    public function getBackendParameters(): ParamBag
     {
         $backendParams = new ParamBag();
 
@@ -61,13 +59,11 @@ class Params extends \VuFind\Search\Base\Params
         $backendParams->set('x-navigators', 'database');
 
         $filterList = $this->getFilterList();
-        if (!empty($filterList)) {
-            // Loop through all filters and add appropriate values to request:
-            foreach ($filterList as $filterArray) {
-                foreach ($filterArray as $filt) {
-                    $value = explode('|', $filt['value'])[0];
-                    $backendParams->add('filters', $filt['field'] . ':' . $value);
-                }
+        // Loop through all filters and add appropriate values to request:
+        foreach ($filterList as $filterArray) {
+            foreach ($filterArray as $filt) {
+                $value = explode('|', $filt['value'])[0];
+                $backendParams->add('filters', $filt['field'] . ':' . $value);
             }
         }
 
@@ -79,8 +75,6 @@ class Params extends \VuFind\Search\Base\Params
      *
      * @param string $field Facet field
      * @param string $value Facet value
-     *
-     * @return string
      */
     public function getFacetValueRawDisplayText(string $field, string $value): string
     {

@@ -30,7 +30,10 @@
 
 namespace VuFindTest\View\Helper\Root;
 
-use VuFind\Config\Config;
+use PHPUnit\Framework\MockObject\MockObject;
+use VuFind\RecordDriver\AbstractBase;
+use VuFind\RecordDriver\SolrDefault;
+use VuFind\View\Helper\Root\Context;
 use VuFind\View\Helper\Root\OpenUrl;
 
 /**
@@ -229,12 +232,10 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock context helper.
-     *
-     * @return \VuFind\View\Helper\Root\Context
      */
-    protected function getMockContext()
+    protected function getMockContext(): MockObject&Context
     {
-        return $this->createMock(\VuFind\View\Helper\Root\Context::class);
+        return $this->createMock(Context::class);
     }
 
     /**
@@ -244,15 +245,13 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
      * @param string $class   Class to mock
      * @param array  $formats Formats to return from getFormats
      * @param string $issn    ISSN to return from getCleanISSN
-     *
-     * @return \VuFind\RecordDriver\SolrDefault
      */
     protected function getMockDriver(
         $openUrl = 'fake-data',
-        $class = \VuFind\RecordDriver\SolrDefault::class,
+        $class = SolrDefault::class,
         $formats = ['ElectronicArticle', 'Article'],
         $issn = '1234-5678'
-    ) {
+    ): MockObject&AbstractBase {
         $driver = $this->createMock($class);
         $driver->method('getOpenUrl')->willReturn($openUrl);
         $driver->method('getCleanISSN')->willReturn($issn);
@@ -278,8 +277,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
             $mockContext = $this->getMockContext();
         }
         $mockPm = $this->createMock(\VuFind\Resolver\Driver\PluginManager::class);
-        $openUrl = new OpenUrl($mockContext, $rules, $mockPm, new Config($config));
-        $openUrl->setView($this->getPhpRenderer());
+        $openUrl = new OpenUrl($mockContext, $rules, $mockPm, $config);
         return $openUrl;
     }
 }

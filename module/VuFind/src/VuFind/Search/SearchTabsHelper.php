@@ -33,6 +33,7 @@ namespace VuFind\Search;
 
 use Laminas\Http\Request;
 use VuFind\Search\Results\PluginManager;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * "Search tabs" helper.
@@ -44,74 +45,31 @@ use VuFind\Search\Results\PluginManager;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class SearchTabsHelper extends \Laminas\View\Helper\AbstractHelper
+class SearchTabsHelper
 {
-    /**
-     * Search manager.
-     *
-     * @var PluginManager
-     */
-    protected $results;
-
-    /**
-     * Tab configuration.
-     *
-     * @var array
-     */
-    protected $tabConfig;
-
-    /**
-     * Tab filter configuration.
-     *
-     * @var array
-     */
-    protected $filterConfig;
-
-    /**
-     * Tab permission configuration.
-     *
-     * @var array
-     */
-    protected $permissionConfig;
-
-    /**
-     * Tab settings.
-     *
-     * @var array
-     */
-    protected $settings;
-
-    /**
-     * Request.
-     *
-     * @var Request
-     */
-    protected $request;
-
     /**
      * Constructor.
      *
-     * @param PluginManager $results      Search results plugin manager
-     * @param array         $tabConfig    Tab configuration
-     * @param array         $filterConfig Tab filter configuration
-     * @param Request       $request      Request
-     * @param array         $permConfig   Tab permission configuration
-     * @param array         $settings     Tab settings
+     * @param PluginManager $results          Search results plugin manager
+     * @param array         $tabConfig        Tab configuration
+     * @param array         $filterConfig     Tab filter configuration
+     * @param Request       $request          Request
+     * @param array         $permissionConfig Tab permission configuration
+     * @param array         $settings         Tab settings
      */
     public function __construct(
-        PluginManager $results,
-        array $tabConfig,
-        array $filterConfig,
-        Request $request,
-        array $permConfig = [],
-        array $settings = []
+        protected PluginManager $results,
+        #[Autowire(config: 'config', path: 'SearchTabs', default: [])]
+        protected array $tabConfig,
+        #[Autowire(config: 'config', path: 'SearchTabsFilters', default: [])]
+        protected array $filterConfig,
+        #[Autowire(service: 'Request')]
+        protected Request $request,
+        #[Autowire(config: 'config', path: 'SearchTabsPermissions', default: [])]
+        protected array $permissionConfig = [],
+        #[Autowire(config: 'config', path: 'SearchTabsSettings', default: [])]
+        protected array $settings = []
     ) {
-        $this->results = $results;
-        $this->tabConfig = $tabConfig;
-        $this->filterConfig = $filterConfig;
-        $this->request = $request;
-        $this->permissionConfig = $permConfig;
-        $this->settings = $settings;
     }
 
     /**

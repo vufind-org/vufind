@@ -27,12 +27,16 @@
  * @link     https://vufind.org
  */
 
-namespace VuFindSearch\Backend\Summon;
+namespace VuFindTest\Backend\Summon;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use SerialsSolutions_Summon_Exception as SummonException;
 use SerialsSolutions_Summon_Query as SummonQuery;
+use VuFindSearch\Backend\Summon\Backend;
+use VuFindSearch\Backend\Summon\GuzzleConnector;
+use VuFindSearch\Backend\Summon\QueryBuilder;
 use VuFindSearch\ParamBag;
 use VuFindSearch\Query\Query;
 
@@ -52,8 +56,6 @@ class BackendTest extends TestCase
 
     /**
      * Setup method.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -166,8 +168,8 @@ class BackendTest extends TestCase
         $this->assertEquals('Language', $facets[0]['displayName']);
         $this->assertEquals(0, $coll->getOffset());
         $this->assertEquals([], $coll->getSpellcheck());
-        $this->assertEquals(false, $coll->getBestBets());
-        $this->assertEquals(false, $coll->getDatabaseRecommendations());
+        $this->assertEquals([], $coll->getBestBets());
+        $this->assertEquals([], $coll->getDatabaseRecommendations());
     }
 
     /**
@@ -255,12 +257,10 @@ class BackendTest extends TestCase
      * Return connector mock.
      *
      * @param array $mock Functions to mock
-     *
-     * @return array
      */
-    protected function getConnectorMock(array $mock = [])
+    protected function getConnectorMock(array $mock = []): MockObject&GuzzleConnector
     {
-        return $this->getMockBuilder(\VuFindSearch\Backend\Summon\GuzzleConnector::class)
+        return $this->getMockBuilder(GuzzleConnector::class)
             ->onlyMethods($mock)
             ->setConstructorArgs(['id', 'key'])
             ->getMock();

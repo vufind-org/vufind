@@ -44,8 +44,6 @@ class Results extends \VuFind\Search\LibGuides\Results
 {
     /**
      * Search backend identifier.
-     *
-     * @var string
      */
-    protected $backendId = 'LibGuidesAZ';
+    protected ?string $backendId = 'LibGuidesAZ';
 }

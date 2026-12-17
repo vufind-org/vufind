@@ -33,6 +33,7 @@ use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
+use VuFind\Application\CurrentContext;
 use VuFind\Auth\Shibboleth\ConfigurationLoaderInterface;
 use VuFind\Auth\Shibboleth\MultiIdPConfigurationLoader;
 use VuFind\Auth\Shibboleth\SingleIdPConfigurationLoader;
@@ -75,7 +76,7 @@ class ShibbolethFactory implements \Laminas\ServiceManager\Factory\FactoryInterf
         $loader = $this->getConfigurationLoader($container);
         $request = $container->get('Request');
         return new $requestedName(
-            $container->get(\Laminas\Session\SessionManager::class),
+            $container->get(CurrentContext::class)->get('SessionId'),
             $loader,
             $request,
             $container->get(\VuFind\Auth\ILSAuthenticator::class)
@@ -92,10 +93,10 @@ class ShibbolethFactory implements \Laminas\ServiceManager\Factory\FactoryInterf
     public function getConfigurationLoader(ContainerInterface $container): ConfigurationLoaderInterface
     {
         $configManager = $container->get(\VuFind\Config\ConfigManagerInterface::class);
-        $config = $configManager->getConfigObject('config');
-        $override = $config->Shibboleth->allow_configuration_override ?? false;
+        $config = $configManager->getConfigArray('config');
+        $override = $config['Shibboleth']['allow_configuration_override'] ?? false;
         if ($override) {
-            $shibConfig = $configManager->getConfigObject(self::SHIBBOLETH_CONFIG_FILE_NAME);
+            $shibConfig = $configManager->getConfigArray(self::SHIBBOLETH_CONFIG_FILE_NAME);
             return new MultiIdPConfigurationLoader($config, $shibConfig);
         }
         return new SingleIdPConfigurationLoader($config);

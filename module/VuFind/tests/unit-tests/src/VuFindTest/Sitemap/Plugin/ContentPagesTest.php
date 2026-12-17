@@ -31,7 +31,6 @@ namespace VuFindTest\Sitemap\Plugin;
 
 use Laminas\Router\RouteStackInterface;
 use VuFind\Sitemap\Plugin\ContentPages;
-use VuFind\Sitemap\Plugin\ContentPagesFactory;
 use VuFindTest\Container\MockContainer;
 use VuFindTheme\ThemeInfo;
 
@@ -48,6 +47,7 @@ use function func_get_args;
  */
 class ContentPagesTest extends \PHPUnit\Framework\TestCase
 {
+    use \VuFindTest\Feature\AutowireTrait;
     use \VuFindTest\Feature\ConfigRelatedServicesTrait;
 
     /**
@@ -111,8 +111,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -125,8 +123,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
      * @param array                $config    Configuration
      * @param ?RouteStackInterface $router    Router object
      * @param ?ThemeInfo           $themeInfo ThemeInfo object
-     *
-     * @return ContentPages
      */
     protected function getContentPages(
         array $config = [],
@@ -144,14 +140,11 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
         $this->container
             ->set(ThemeInfo::class, $themeInfo ?? $this->getMockThemeInfo());
         // Build the object:
-        $factory = new ContentPagesFactory();
-        return $factory($this->container, ContentPages::class);
+        return $this->getAutowiredObject(ContentPages::class, $this->container);
     }
 
     /**
      * Get mock router object.
-     *
-     * @return RouteStackInterface
      */
     protected function getMockRouter(): RouteStackInterface
     {
@@ -170,8 +163,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock ThemeInfo object.
-     *
-     * @return ThemeInfo
      */
     protected function getMockThemeInfo(): ThemeInfo
     {
@@ -187,8 +178,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test URL generation without languages.
-     *
-     * @return void
      */
     public function testWithoutLanguages(): void
     {
@@ -210,8 +199,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test URL generation with languages.
-     *
-     * @return void
      */
     public function testWithLanguages(): void
     {

@@ -29,8 +29,8 @@
 
 namespace VuFindTest\ChannelProvider;
 
-use Laminas\Mvc\Controller\Plugin\Url;
 use VuFind\ChannelProvider\Facets;
+use VuFind\Http\RouteHelper;
 use VuFind\Search\Results\PluginManager;
 use VuFindTest\Feature\SearchObjectsTrait;
 use VuFindTest\RecordDriver\TestHarness;
@@ -50,15 +50,13 @@ class FacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that getFromRecord deduplicates redundant facet values.
-     *
-     * @return void
      */
     public function testGetFromRecordDeduplicatesValues(): void
     {
         $resultsManager = $this->createMock(PluginManager::class);
         $resultsManager->method('get')->willReturn($this->getMockResults());
-        $urlHelper = $this->createMock(Url::class);
-        $facets = new Facets($resultsManager, $urlHelper, ['maxFieldsToSuggest' => 0]);
+        $routeHelper = $this->createMock(RouteHelper::class);
+        $facets = new Facets($resultsManager, $routeHelper, ['maxFieldsToSuggest' => 0]);
         $this->assertEquals(
             [
                 [

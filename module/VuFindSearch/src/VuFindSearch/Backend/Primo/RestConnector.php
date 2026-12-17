@@ -522,6 +522,7 @@ class RestConnector implements ConnectorInterface, \Psr\Log\LoggerAwareInterface
             $item['fulltext'] = $pnx->delivery->fulltext[0] ?? '';
             $item['isbn'] = array_values(array_unique($addata->isbn ?? []));
             $item['issn'] = $search->issn ?? [];
+            $item['publishDate'] = $search->creationdate ?? [];
             $item['publisher'] = $display->publisher ?? [];
             $item['peer_reviewed'] = ($display->lds50[0] ?? '') === 'peer_reviewed';
             $item['attributes'] = (array)($display->attribute ?? []);
@@ -565,7 +566,7 @@ class RestConnector implements ConnectorInterface, \Psr\Log\LoggerAwareInterface
             // (We could convert dash-less ISSNs to dashed ones, but try to stay
             // true to the metadata)
             $callback = function ($issn) use ($item) {
-                return strlen($issn) != 8
+                return strlen($issn) !== 8
                     || !in_array(
                         substr($issn, 0, 4) . '-' . substr($issn, 4),
                         $item['issn']
@@ -627,8 +628,6 @@ class RestConnector implements ConnectorInterface, \Psr\Log\LoggerAwareInterface
      * @param array     $record    Record data
      * @param array     $params    Request params
      * @param \StdClass $highlight Highlighting data
-     *
-     * @return void
      */
     protected function processHighlighting(array &$record, array $params, \stdClass $highlight): void
     {
@@ -703,8 +702,6 @@ class RestConnector implements ConnectorInterface, \Psr\Log\LoggerAwareInterface
      * Get a JWT token for the session.
      *
      * @param bool $renew Whether to renew the token
-     *
-     * @return string
      */
     protected function getJWT(bool $renew = false): string
     {
@@ -732,8 +729,6 @@ class RestConnector implements ConnectorInterface, \Psr\Log\LoggerAwareInterface
      * Build a URL from a configured one.
      *
      * @param string $url URL
-     *
-     * @return string
      */
     protected function getUrl(string $url): string
     {
@@ -744,8 +739,6 @@ class RestConnector implements ConnectorInterface, \Psr\Log\LoggerAwareInterface
      * Get a working identifier from an identifier of a search result.
      *
      * @param string $id Identifier
-     *
-     * @return string
      */
     protected function getRecordId(string $id): string
     {
@@ -759,8 +752,6 @@ class RestConnector implements ConnectorInterface, \Psr\Log\LoggerAwareInterface
      * Example field: 'Mattila, Jaakko$$QMattila, Jaakko'
      *
      * @param string $field Field
-     *
-     * @return string
      */
     protected function getFirstSubfield(string $field): string
     {

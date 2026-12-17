@@ -44,18 +44,14 @@ class Results extends \VuFind\Search\Base\Results
 {
     /**
      * Search backend identifier.
-     *
-     * @var string
      */
-    protected $backendId = 'WorldCat';
+    protected ?string $backendId = 'WorldCat';
 
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
-    protected function performSearch()
+    protected function performSearch(): void
     {
         throw new \Exception('WorldCat v1 API no longer supported.');
     }
@@ -63,12 +59,12 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Returns the stored list of facets for the last search.
      *
-     * @param array $filter Array of field => on-screen description listing
+     * @param ?array $filter Array of field => on-screen description listing
      * all of the desired facet fields; set to null to get all configured values.
      *
      * @return array        Facets data arrays
      */
-    public function getFacetList($filter = null)
+    public function getFacetList(?array $filter = null): array
     {
         throw new \Exception('WorldCat v1 API no longer supported.');
     }

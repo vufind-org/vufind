@@ -72,8 +72,6 @@ trait ConnectorCacheTrait
      * Create a cache key from client's request state.
      *
      * @param HttpClient $client HTTP Client
-     *
-     * @return string
      */
     public function getCacheKey(HttpClient $client): string
     {
@@ -105,8 +103,6 @@ trait ConnectorCacheTrait
      *
      * @param string $key      Cache entry key
      * @param mixed  $response Response to be cached
-     *
-     * @return void
      */
     protected function putCachedData(string $key, $response): void
     {
@@ -138,13 +134,11 @@ trait ConnectorCacheTrait
      * Log a warning message.
      *
      * @param string $msg Message
-     *
-     * @return void
      */
     protected function logCacheWarning(string $msg): void
     {
         if (($this->logger ?? null) instanceof LoggerInterface) {
-            $this->logger->warn("Cache: $msg");
+            $this->logger->warning("Cache: $msg");
         } else {
             error_log("Warning: Cache: $msg");
         }
@@ -154,8 +148,6 @@ trait ConnectorCacheTrait
      * Log a debug message.
      *
      * @param string $msg Message
-     *
-     * @return void
      */
     protected function logCacheDebug(string $msg): void
     {

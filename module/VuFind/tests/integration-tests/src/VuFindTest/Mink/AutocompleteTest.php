@@ -44,8 +44,6 @@ class AutocompleteTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that default autocomplete behavior is correct.
-     *
-     * @return void
      */
     public function testBasicAutocomplete(): void
     {
@@ -67,8 +65,6 @@ class AutocompleteTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that titles containing quotes are properly escaped.
-     *
-     * @return void
      */
     public function testBasicAutocompleteQuoteEscaping(): void
     {
@@ -92,8 +88,6 @@ class AutocompleteTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that default autocomplete behavior is correct on a non-default search handler.
-     *
-     * @return void
      */
     public function testBasicAutocompleteForNonDefaultField(): void
     {
@@ -111,8 +105,6 @@ class AutocompleteTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test two different autocomplete types in the same session to ensure that inappropriate
      * caching does not occur.
-     *
-     * @return void
      */
     public function testMultipleAutocompletesInSingleSession(): void
     {
@@ -136,8 +128,6 @@ class AutocompleteTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testFilteredAutocomplete().
-     *
-     * @return \Iterator
      */
     public static function filteredAutocompleteProvider(): \Iterator
     {
@@ -155,8 +145,6 @@ class AutocompleteTest extends \VuFindTest\Integration\MinkTestCase
      * @param ?bool $filtered       Should we apply the active filters?
      * @param bool  $retain         Should filters be retained by default?
      * @param bool  $filterExpected Do we expect filtering to be applied?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('filteredAutocompleteProvider')]
     public function testFilteredAutocomplete(?bool $filtered, bool $retain, bool $filterExpected): void
@@ -183,8 +171,6 @@ class AutocompleteTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that no-autosubmit autocomplete behavior is correct.
-     *
-     * @return void
      */
     public function testDisablingAutocompleteAutosubmit(): void
     {
@@ -213,8 +199,6 @@ class AutocompleteTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get basic config settings to activate combined search handlers.
-     *
-     * @return array
      */
     protected function getCombinedSearchHandlersConfigs(): array
     {
@@ -235,8 +219,6 @@ class AutocompleteTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that default autocomplete works correctly in a searchbox with combined handlers.
-     *
-     * @return void
      */
     public function testAutocompleteInCombinedSearchbox(): void
     {
@@ -252,15 +234,13 @@ class AutocompleteTest extends \VuFindTest\Integration\MinkTestCase
         $acItem->click();
         $this->waitForPageLoad($page);
         $this->assertEquals(
-            $this->getVuFindUrl() . '/Search/Results?lookfor=%22Fake+DOI+test+1%22&type=AllFields',
+            $this->getVuFindUrl() . '/Search/Results?lookfor=%22Fake%20DOI%20test%201%22&type=AllFields',
             $session->getCurrentUrl()
         );
     }
 
     /**
      * Test that author autocomplete works correctly in a searchbox with combined handlers.
-     *
-     * @return void
      */
     public function testAuthorAutocompleteInCombinedSearchbox(): void
     {
@@ -277,15 +257,13 @@ class AutocompleteTest extends \VuFindTest\Integration\MinkTestCase
         $acItem->click();
         $this->waitForPageLoad($page);
         $this->assertEquals(
-            $this->getVuFindUrl() . '/Search/Results?lookfor=%22JSTOR+%28Organization%29%22&type=Author',
+            $this->getVuFindUrl() . '/Search/Results?lookfor=%22JSTOR%20%28Organization%29%22&type=Author',
             $session->getCurrentUrl()
         );
     }
 
     /**
      * Test that authority autocomplete works correctly in a searchbox with combined handlers.
-     *
-     * @return void
      */
     public function testAuthorityAutocompleteInCombinedSearchbox(): void
     {
@@ -302,15 +280,13 @@ class AutocompleteTest extends \VuFindTest\Integration\MinkTestCase
         $acItem->click();
         $this->waitForPageLoad($page);
         $this->assertEquals(
-            $this->getVuFindUrl() . '/Authority/Search?lookfor=%22Royal+Dublin+Society%22&type=MainHeading',
+            $this->getVuFindUrl() . '/Authority/Search?lookfor=%22Royal%20Dublin%20Society%22&type=MainHeading',
             $session->getCurrentUrl()
         );
     }
 
     /**
      * Test alphabrowse autocomplete in searchbox with combined handlers.
-     *
-     * @return void
      */
     public function testAlphaBrowseAutocompleteInCombinedSearchbox(): void
     {

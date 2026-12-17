@@ -46,8 +46,6 @@ class LoggedInTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test true condition.
-     *
-     * @return void
      */
     public function testTrueMatching(): void
     {
@@ -65,8 +63,6 @@ class LoggedInTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test false condition.
-     *
-     * @return void
      */
     public function testFalseMatching(): void
     {

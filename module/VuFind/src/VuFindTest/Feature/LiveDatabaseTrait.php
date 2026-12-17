@@ -31,6 +31,7 @@
 
 namespace VuFindTest\Feature;
 
+use Laminas\Session\ManagerInterface;
 use Throwable;
 use VuFind\Account\UserAccountService;
 use VuFind\Db\PersistenceManager;
@@ -38,16 +39,15 @@ use VuFind\Db\Service\AbstractDbServiceFactory;
 use VuFind\Db\Service\ApiKeyService;
 use VuFind\Db\Service\ApiKeyServiceInterface;
 use VuFind\Db\Service\DbServiceInterface;
-use VuFind\Db\Service\PluginManager as ServiceManager;
+use VuFind\Db\Service\PluginManager as DbServiceManager;
 use VuFind\Db\Service\ResourceTagsServiceInterface;
 use VuFind\Db\Service\TagServiceInterface;
 use VuFind\Db\Service\UserListServiceInterface;
 use VuFind\Db\Service\UserService;
 use VuFind\DeveloperSettings\DeveloperSettingsService;
-use VuFind\DeveloperSettings\DeveloperSettingsServiceFactory;
 use VuFind\Favorites\FavoritesService;
-use VuFind\Favorites\FavoritesServiceFactory;
 use VuFind\Record\ResourcePopulator;
+use VuFind\Session\SessionContainerRegistry;
 use VuFindTest\Container\MockContainer;
 
 /**
@@ -66,113 +66,46 @@ trait LiveDatabaseTrait
     /**
      * Flag to allow other traits to test for the presence of this one (to enforce
      * dependencies).
-     *
-     * @var bool
      */
     public bool $hasLiveDatabaseTrait = true;
 
     /**
      * Plugin manager for database services.
-     *
-     * @var ?ServiceManager
      */
-    protected ?ServiceManager $liveDatabaseServiceManager = null;
+    protected ?DbServiceManager $liveDatabaseServiceManager = null;
 
     /**
      * Container with database-related services configured.
-     *
-     * @var ?MockContainer
      */
     protected ?MockContainer $liveDatabaseContainer = null;
-
-    /**
-     * Get merged module config for database access.
-     *
-     * @return array
-     */
-    protected function getMergedConfig(): array
-    {
-        $dm = new \DoctrineModule\Module();
-        $dmConfig = $dm->getConfig();
-        $dmo = new \DoctrineORMModule\Module();
-        $dmoConfig = $dmo->getConfig();
-        $vfConfig
-            = include APPLICATION_PATH . '/module/VuFind/config/module.config.php';
-        return array_replace_recursive($dmConfig, $dmoConfig, $vfConfig);
-    }
 
     /**
      * Set up minimum Doctrine dependencies in the provided container.
      *
      * @param object $container Container to populate
-     *
-     * @return void
      */
     protected function addDoctrineDependenciesToContainer($container): void
     {
+        $pluginManagerConfig = include __DIR__ . '/../../../config/pluginmanager.config.php';
+
         $container->setAlias(
-            'doctrine.entitymanager.orm_vufind',
+            \Doctrine\ORM\EntityManagerInterface::class,
             \Doctrine\ORM\EntityManager::class
-        );
-        $container->setAlias(
-            'doctrine.connection.orm_vufind',
-            \VuFind\Db\Connection::class
         );
         $connectionFactory = new \VuFind\Db\ConnectionFactory();
         $container->set(
             \VuFind\Db\Connection::class,
             $connectionFactory($container, \VuFind\Db\Connection::class)
         );
-        $config = $container->get('config');
-        $options = $config['caches']['doctrinemodule.cache.filesystem']['options'];
-        $options['cache_dir'] .= '_testmode';
-        if (!is_dir($options['cache_dir'])) {
-            mkdir($options['cache_dir'], 0o777, true);
-        }
-        $cacheAdapter = new \Laminas\Cache\Storage\Adapter\Filesystem($options);
-        $cacheAdapter->addPlugin(new \Laminas\Cache\Storage\Plugin\Serializer());
-        $container->set(
-            'doctrine.cache.filesystem',
-            new \DoctrineModule\Cache\LaminasStorageCache($cacheAdapter)
-        );
-        $container->set(
-            'doctrine.cache.array',
-            new \DoctrineModule\Cache\LaminasStorageCache(new \Laminas\Cache\Storage\Adapter\Memory())
-        );
-        $driverFactory = new \DoctrineModule\Service\DriverFactory('orm_default');
-        $container->set(
-            'doctrine.driver.orm_default',
-            $driverFactory($container, 'orm_default')
-        );
-        $configFactory
-            = new \DoctrineORMModule\Service\ConfigurationFactory('orm_vufind');
-        $container->set(
-            'doctrine.configuration.orm_vufind',
-            $configFactory($container, 'orm_vufind')
-        );
-        $eventManagerFactory
-            = new \DoctrineModule\Service\EventManagerFactory('orm_default');
-        $container->set(
-            'doctrine.eventmanager.orm_default',
-            $eventManagerFactory($container, 'orm_default')
-        );
-        $entityResolverFactory
-            = new \DoctrineORMModule\Service\EntityResolverFactory('orm_default');
-        $container->set(
-            'doctrine.entity_resolver.orm_default',
-            $entityResolverFactory($container, 'orm_default')
-        );
         $container->set(
             \VuFind\Db\Entity\PluginManager::class,
-            new \VuFind\Db\Entity\PluginManager($container, [])
+            new \VuFind\Db\Entity\PluginManager($container, $pluginManagerConfig['db_entity'])
         );
         $container->set(
             \VuFind\Db\Service\PluginManager::class,
-            new \VuFind\Db\Service\PluginManager($container, [])
+            new DbServiceManager($container, $pluginManagerConfig['db_service'])
         );
-        $entityManagerFactory = new \VuFind\Db\EntityManagerFactory(
-            'orm_vufind'
-        );
+        $entityManagerFactory = new \VuFind\Db\EntityManagerFactory();
         $container->set(
             \Doctrine\ORM\EntityManager::class,
             $entityManagerFactory($container, 'orm_vufind')
@@ -180,6 +113,10 @@ trait LiveDatabaseTrait
         $container->set(
             PersistenceManager::class,
             new PersistenceManager($container->get(\Doctrine\ORM\EntityManager::class))
+        );
+        $container->set(
+            SessionContainerRegistry::class,
+            new SessionContainerRegistry($container->get(ManagerInterface::class))
         );
     }
 
@@ -191,7 +128,7 @@ trait LiveDatabaseTrait
     public function getMockContainerWithDoctrineDependencies()
     {
         // Set up the bare minimum services to actually load real configs:
-        $config = $this->getMergedConfig();
+        $config = include APPLICATION_PATH . '/module/VuFind/config/module.config.php';
         $container = new \VuFindTest\Container\MockContainer($this);
         $container->set(\VuFind\Log\Logger::class, $this->createMock(\Psr\Log\LoggerInterface::class));
         $container->set('config', $config);
@@ -204,16 +141,14 @@ trait LiveDatabaseTrait
      * Get a container with database-related services configured.
      *
      * NOTE: Make sure to call tearDownLiveDatabaseContainer when done to avoid dangling database connections.
-     *
-     * @return MockContainer
      */
     public function getLiveDatabaseContainer(): MockContainer
     {
         if (!$this->liveDatabaseContainer) {
             $container = $this->getMockContainerWithDoctrineDependencies();
             $container->set(\VuFind\Log\Logger::class, $this->createMock(\Psr\Log\LoggerInterface::class));
-            $liveServiceManager = new ServiceManager($container, []);
-            $container->set(ServiceManager::class, $liveServiceManager);
+
+            $liveServiceManager = $container->get(DbServiceManager::class);
             $container->set(
                 \VuFind\Tags\TagsService::class,
                 new \VuFind\Tags\TagsService(
@@ -227,12 +162,11 @@ trait LiveDatabaseTrait
             $apiKeyService = $dbServiceFactory($container, ApiKeyService::class);
             $container->set(ApiKeyServiceInterface::class, $apiKeyService);
 
-            $developerSettingsServiceFactory = new DeveloperSettingsServiceFactory();
-            $developerSettingsService = $developerSettingsServiceFactory($container, DeveloperSettingsService::class);
+            $factory = new \VuFind\ServiceManager\Factory\AutowiringFactory();
+            $developerSettingsService = $factory($container, DeveloperSettingsService::class);
             $container->set(DeveloperSettingsService::class, $developerSettingsService);
 
-            $favoritesFactory = new FavoritesServiceFactory();
-            $favoritesService = $favoritesFactory($container, FavoritesService::class);
+            $favoritesService = $factory($container, FavoritesService::class);
             $container->set(FavoritesService::class, $favoritesService);
             $this->liveDatabaseContainer = $container;
         }
@@ -241,20 +175,16 @@ trait LiveDatabaseTrait
 
     /**
      * Get a real, working database service manager.
-     *
-     * @return ServiceManager
      */
-    public function getLiveDbServiceManager(): ServiceManager
+    public function getLiveDbServiceManager(): DbServiceManager
     {
-        return $this->getLiveDatabaseContainer()->get(ServiceManager::class);
+        return $this->getLiveDatabaseContainer()->get(DbServiceManager::class);
     }
 
     /**
      * Get a database service.
      *
      * @param string $service Name of service to load
-     *
-     * @return DbServiceInterface
      */
     public function getDbService(string $service): DbServiceInterface
     {
@@ -263,8 +193,6 @@ trait LiveDatabaseTrait
 
     /**
      * Get the favorites service.
-     *
-     * @return FavoritesService
      */
     public function getFavoritesService(): FavoritesService
     {
@@ -276,8 +204,6 @@ trait LiveDatabaseTrait
      * database. We want to ensure a clean state for each test!
      *
      * @param ?string $failMessage Failure message to display if data exists (null for default).
-     *
-     * @return void
      */
     protected static function failIfDataExists(?string $failMessage = null): void
     {
@@ -325,8 +251,6 @@ trait LiveDatabaseTrait
      *
      * @param string[]|string $users User(s) to delete
      *
-     * @return void
-     *
      * @throws \Exception
      */
     protected static function removeUsers(array|string $users): void
@@ -361,8 +285,6 @@ trait LiveDatabaseTrait
 
     /**
      * Tear down the live database container and database connection to avoid dangling connections.
-     *
-     * @return void
      */
     protected function tearDownLiveDatabaseContainer(): void
     {

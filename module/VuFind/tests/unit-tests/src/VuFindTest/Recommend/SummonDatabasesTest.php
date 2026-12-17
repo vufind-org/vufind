@@ -44,8 +44,6 @@ class SummonDatabasesTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting database results.
-     *
-     * @return void
      */
     public function testGetResults(): void
     {
@@ -59,7 +57,7 @@ class SummonDatabasesTest extends \PHPUnit\Framework\TestCase
             ->willReturn('Summon');
         $obj->process($results);
         $results->expects($this->once())->method('getDatabaseRecommendations')
-            ->willReturn(false);
-        $this->assertFalse($obj->getResults());
+            ->willReturn([]);
+        $this->assertEquals([], $obj->getResults());
     }
 }

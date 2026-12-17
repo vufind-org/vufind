@@ -38,9 +38,10 @@
 
 namespace VuFind\ILS\Driver;
 
-use Laminas\Mvc\I18n\Translator;
+use Laminas\I18n\Translator\Translator;
 use VuFind\Date\DateException;
 use VuFind\Exception\ILS as ILSException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function array_key_exists;
 use function count;
@@ -220,6 +221,7 @@ class Aleph extends AbstractBase implements
      * @param ?\VuFind\Cache\Manager $cacheManager  Cache manager (optional)
      * @param ?Translator            $translator    Translator (optional)
      */
+    #[Autowire]
     public function __construct(
         protected \VuFind\Date\Converter $dateConverter,
         protected ?\VuFind\Cache\Manager $cacheManager = null,
@@ -420,7 +422,7 @@ class Aleph extends AbstractBase implements
         $url = $this->appendQueryString($url, $params);
         $result = $this->doHTTPRequest($url, $method, $body);
         $replyCode = (string)$result->{'reply-code'};
-        if ($replyCode != '0000') {
+        if ($replyCode !== '0000') {
             $replyText = (string)$result->{'reply-text'};
             $this->logError(
                 'DLF request failed',
@@ -519,7 +521,7 @@ class Aleph extends AbstractBase implements
             if (!in_array($base, $this->bib)) {
                 throw new \Exception("Unknown library base '$base'");
             }
-        } elseif (count($this->bib) == 1) {
+        } elseif (count($this->bib) === 1) {
             $result = [$this->bib[0], $id];
         } else {
             throw new \Exception(
@@ -673,9 +675,8 @@ class Aleph extends AbstractBase implements
      * @return array         On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $holding = [];
@@ -730,7 +731,7 @@ class Aleph extends AbstractBase implements
             if (in_array($status, $this->available_statuses)) {
                 $availability = true;
             }
-            if ($item_status['request'] == 'Y' && $availability == false) {
+            if ($item_status['request'] == 'Y' && $availability === false) {
                 $addLink = true;
             }
             if (!empty($patron)) {
@@ -743,7 +744,7 @@ class Aleph extends AbstractBase implements
             $dueDateRegEx = '/([0-9]*\\/[a-zA-Z0-9]*\\/[0-9]*)/';
             if (preg_match($dueDateWithStatusRegEx, $status, $matches)) {
                 $duedate = $this->parseDate($matches[1]);
-                $requested = (trim($matches[2]) == 'Requested');
+                $requested = (trim($matches[2]) === 'Requested');
             } elseif (preg_match($dueDateRegEx, $status, $matches)) {
                 $duedate = $this->parseDate($matches[1]);
             } else {
@@ -898,10 +899,7 @@ class Aleph extends AbstractBase implements
     /**
      * Get Renew Details.
      *
-     * In order to renew an item, Voyager requires the patron details and an item
-     * id. This function returns the item id as a string which is then used
-     * as submitted form data in checkedOut.php. This value is then extracted by
-     * the RenewMyItems function.
+     * This function returns the details required to renew items.
      *
      * @param array $details An array of item data
      *
@@ -995,7 +993,7 @@ class Aleph extends AbstractBase implements
             if (preg_match($this->queuePositionRegex, $status, $matches)) {
                 $position = $matches['position'];
             }
-            $holddate = $holddate == '00000000' ? null : $this->parseDate($holddate);
+            $holddate = $holddate === '00000000' ? null : $this->parseDate($holddate);
             $delete = ($delete[0] == 'Y');
             // Secondary, Aleph-specific identifier that may be useful for
             // local customizations
@@ -1030,9 +1028,8 @@ class Aleph extends AbstractBase implements
      * @param array $patron      Patron information from patronLogin
      *
      * @return string Data for use in a form field
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getCancelHoldDetails($holdDetails, $patron = [])
     {
         if ($holdDetails['delete']) {
@@ -1115,7 +1112,7 @@ class Aleph extends AbstractBase implements
             $checkout = (string)$z31->{'z31-date'};
             $id = $this->barcodeToID($barcode);
             $cachetype = strtolower((string)($item->attributes()->type ?? ''));
-            $mult = $cachetype == 'debit' ? -100 : 100;
+            $mult = $cachetype === 'debit' ? -100 : 100;
             $amount
                 = (float)(preg_replace("/[\(\)]/", '', (string)$z31->{'z31-sum'}))
                 * $mult;
@@ -1485,7 +1482,7 @@ class Aleph extends AbstractBase implements
                     false
                 );
                 $docs = (int)$xml->{'no_records'};
-                if ($docs == 1) {
+                if ($docs === 1) {
                     $set = (string)$xml->{'set_number'};
                     $result = $this->doXRequest(
                         'present',
@@ -1494,7 +1491,7 @@ class Aleph extends AbstractBase implements
                     );
                     $id = $result->xpath('//doc_number/text()');
                     $idString = (string)$id[0];
-                    if (count($this->bib) == 1) {
+                    if (count($this->bib) === 1) {
                         return $idString;
                     } else {
                         return $base . '-' . $idString;
@@ -1543,9 +1540,8 @@ class Aleph extends AbstractBase implements
      *
      * @return bool True if the method can be called with the given parameters,
      * false otherwise.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function supportsMethod($method, $params)
     {
         // Loan history is only available if properly configured
@@ -1559,16 +1555,15 @@ class Aleph extends AbstractBase implements
      * Public Function which retrieves historic loan, renew, hold and cancel
      * settings from the driver ini file.
      *
-     * @param string $func   The name of the feature to be checked
-     * @param array  $params Optional feature-specific parameters (array)
+     * @param string $function The name of the feature to be checked
+     * @param array  $params   Optional feature-specific parameters (array)
      *
      * @return array An array with key-value pairs.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getConfig($func, $params = [])
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    public function getConfig(string $function, array $params = []): array
     {
-        if ($func == 'Holds') {
+        if ($function === 'Holds') {
             $holdsConfig = $this->config['Holds'] ?? [];
             $defaults = [
                 'HMACKeys' => 'id:item_id',
@@ -1576,9 +1571,9 @@ class Aleph extends AbstractBase implements
                 'defaultRequiredDate' => '0:1:0',
             ];
             return $holdsConfig + $defaults;
-        } elseif ('getMyTransactionHistory' === $func) {
+        } elseif ('getMyTransactionHistory' === $function) {
             if (empty($this->config['TransactionHistory']['enabled'])) {
-                return false;
+                return [];
             }
             return [
                 'max_results' => 10000,
@@ -1685,41 +1680,12 @@ class Aleph extends AbstractBase implements
      *
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         // TODO
         return [];
-    }
-
-    /**
-     * Get New Items.
-     *
-     * Retrieve the IDs of items recently added to the catalog.
-     *
-     * @param int     $page    Page number of results to retrieve (counting starts at 1)
-     * @param int     $limit   The size of each page of results to retrieve
-     * @param int     $daysOld The maximum age of records to retrieve in days (max. 30)
-     * @param ?string $fundId  optional fund ID to use for limiting results (use a value
-     * returned by getFunds, or exclude for no limit); note that "fund" may be a
-     * misnomer - if funds are not an appropriate way to limit your new item
-     * results, you can return a different set of values from getFunds. The
-     * important thing is that this parameter supports an ID returned by getFunds,
-     * whatever that may mean.
-     *
-     * @throws ILSException
-     * @return array       Associative array with 'count' and 'results' keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
-     * @deprecated
-     */
-    public function getNewItems($page, $limit, $daysOld, $fundId = null)
-    {
-        // TODO
-        $items = [];
-        return $items;
     }
 
     /**
@@ -1775,9 +1741,8 @@ class Aleph extends AbstractBase implements
      *
      * @throws ILSException
      * @return array An array of associative arrays representing reserve items.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function findReserves($course, $inst, $dept)
     {
         // TODO

@@ -29,8 +29,11 @@
 
 namespace VuFindTest\Navigation;
 
+use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\Exception\BadConfig;
 use VuFind\Navigation\FooterMenu;
+use VuFind\Section\SectionServiceInterface;
 use VuFindTest\Unit\AbstractSectionTestCase;
 
 /**
@@ -47,8 +50,6 @@ class FooterMenuTest extends AbstractSectionTestCase
     /**
      * Test that the default configuration file matches the default
      * configuration returned by the section class.
-     *
-     * @return void
      */
     public function testDefaultConfiguration(): void
     {
@@ -61,8 +62,6 @@ class FooterMenuTest extends AbstractSectionTestCase
 
     /**
      * Test that the menu is the default menu if configuration is missing.
-     *
-     * @return void
      */
     public function testMissingConfiguration(): void
     {
@@ -75,8 +74,6 @@ class FooterMenuTest extends AbstractSectionTestCase
 
     /**
      * Test the default menu when all check methods return false.
-     *
-     * @return void
      */
     public function testDefaultMenuAllCheckMethodsReturnFalse(): void
     {
@@ -127,8 +124,6 @@ class FooterMenuTest extends AbstractSectionTestCase
      * @param array   $config                 Account menu configuration
      * @param string  $expectedExceptionClass Expected exception class
      * @param ?string $expectedExceptionMsg   Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('requiredConfigurationProvider')]
     public function testRequiredConfiguration(
@@ -142,5 +137,30 @@ class FooterMenuTest extends AbstractSectionTestCase
         }
         $container = $this->getContainerWithSectionRelatedServices();
         $this->getFooterMenu($container, $config);
+    }
+
+    /**
+     * Data provider for testCheckNewItemsSettings.
+     *
+     * @return Generator<string, array>
+     */
+    public static function checkNewItemsSettingsProvider(): Generator
+    {
+        yield 'default' => [[], false];
+        yield 'enabled' => [['NewItem' => ['method' => 'solr']], true];
+        yield 'disabled' => [['NewItem' => ['method' => 'disabled']], false];
+    }
+
+    /**
+     * Test checkNewItemsSettings().
+     *
+     * @param array $searchConfig Search configuration
+     * @param bool  $expected     Expected result
+     */
+    #[DataProvider('checkNewItemsSettingsProvider')]
+    public function testCheckNewItemsSettings(array $searchConfig, bool $expected): void
+    {
+        $footerMenu = new FooterMenu($this->createMock(SectionServiceInterface::class), [], [], $searchConfig);
+        $this->assertSame($expected, $footerMenu->checkNewItemsSettings());
     }
 }

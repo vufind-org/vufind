@@ -30,7 +30,6 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Helper\AbstractHelper;
 use VStelmakh\UrlHighlight\UrlHighlight;
 
 /**
@@ -43,7 +42,7 @@ use VStelmakh\UrlHighlight\UrlHighlight;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class Linkify extends AbstractHelper
+class Linkify
 {
     /**
      * Constructor.
@@ -60,8 +59,6 @@ class Linkify extends AbstractHelper
      *
      * @param string $string       String to linkify (must be HTML-escaped)
      * @param bool   $includeEmail If email addresses should also be linkified
-     *
-     * @return string
      */
     public function __invoke(string $string, bool $includeEmail = true): string
     {

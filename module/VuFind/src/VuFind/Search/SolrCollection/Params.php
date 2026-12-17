@@ -46,17 +46,13 @@ class Params extends \VuFind\Search\Solr\Params
      * The field which defines something as being a collection
      * this is usually either hierarchy_parent_id or
      * hierarchy_top_id.
-     *
-     * @var string
      */
-    protected $collectionField = null;
+    protected ?string $collectionField = null;
 
     /**
      * The ID of the collection being searched.
-     *
-     * @var string
      */
-    protected $collectionID = null;
+    protected ?string $collectionID = null;
 
     /**
      * Pull the search parameters from the query and set up additional options using
@@ -64,10 +60,8 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param \VuFind\RecordDriver\AbstractBase $driver    Record driver
      * @param bool                              $hasSearch Is the user performing a search?
-     *
-     * @return void
      */
-    public function initFromRecordDriver($driver, bool $hasSearch = false)
+    public function initFromRecordDriver(\VuFind\RecordDriver\AbstractBase $driver, bool $hasSearch = false): void
     {
         $this->collectionID = $driver->tryMethod('getCollectionSearchId') ?? $driver->getUniqueID();
         if ($hierarchyDriver = $driver->getHierarchyDriver()) {
@@ -105,20 +99,16 @@ class Params extends \VuFind\Search\Solr\Params
 
     /**
      * Get collection field.
-     *
-     * @return string
      */
-    public function getCollectionField()
+    public function getCollectionField(): string
     {
         return $this->collectionField;
     }
 
     /**
      * Get collection id.
-     *
-     * @return string
      */
-    public function getCollectionId()
+    public function getCollectionId(): string
     {
         return $this->collectionID;
     }

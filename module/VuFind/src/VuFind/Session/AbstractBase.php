@@ -31,7 +31,6 @@
 
 namespace VuFind\Session;
 
-use VuFind\Config\Config;
 use VuFind\Db\Service\DbServiceAwareTrait;
 use VuFind\Db\Service\ExternalSessionServiceInterface;
 use VuFind\Db\Service\SearchServiceInterface;
@@ -71,13 +70,13 @@ abstract class AbstractBase implements HandlerInterface
     /**
      * Constructor.
      *
-     * @param ?Config $config Session configuration ([Session] section of
+     * @param ?array $config Session configuration ([Session] section of
      * config.ini)
      */
-    public function __construct(?Config $config = null)
+    public function __construct(?array $config = null)
     {
-        if (isset($config->lifetime)) {
-            $this->lifetime = $config->lifetime;
+        if (isset($config['lifetime'])) {
+            $this->lifetime = $config['lifetime'];
         }
     }
 
@@ -107,11 +106,8 @@ abstract class AbstractBase implements HandlerInterface
      *
      * @param string $sess_path Session save path
      * @param string $sess_name Session name
-     *
-     * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function open($sess_path, $sess_name): bool
     {
         return true;
@@ -120,8 +116,6 @@ abstract class AbstractBase implements HandlerInterface
     /**
      * Close function, this works like a destructor in classes and is executed
      * when the session operation is done.
-     *
-     * @return bool
      */
     public function close(): bool
     {
@@ -137,8 +131,6 @@ abstract class AbstractBase implements HandlerInterface
      *             parent::destroy() in addition to any new behavior.
      *
      * @param string $sessId The session ID to destroy
-     *
-     * @return bool
      */
     public function destroy($sessId): bool
     {
@@ -152,11 +144,8 @@ abstract class AbstractBase implements HandlerInterface
      * is executed and takes the max session lifetime as its only parameter.
      *
      * @param int $sessMaxLifetime Maximum session lifetime.
-     *
-     * @return int|false
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function gc($sessMaxLifetime): int|false
     {
         // how often does this get called (if at all)?
@@ -178,8 +167,6 @@ abstract class AbstractBase implements HandlerInterface
      *
      * @param string $sessId The current session ID
      * @param string $data   The session data to write
-     *
-     * @return bool
      */
     public function write($sessId, $data): bool
     {
@@ -194,8 +181,6 @@ abstract class AbstractBase implements HandlerInterface
      *
      * @param string $sessId The current session ID
      * @param string $data   The session data to write
-     *
-     * @return bool
      */
     abstract protected function saveSession($sessId, $data): bool;
 }

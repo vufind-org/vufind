@@ -49,15 +49,13 @@ trait AutocompleteTrait
      * @param Element $page      Page element
      * @param string  $text      Expected text
      * @param ?string $highlight Expected highlighted text (null for none expected)
-     *
-     * @return NodeElement
      */
     public function getAndAssertFirstAutocompleteValue(
         Element $page,
         string $text,
         ?string $highlight = null
     ): NodeElement {
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             $text,
             fn () => $this->findCssAndGetText($page, '.autocomplete-results .ac-item')
         );
@@ -79,8 +77,6 @@ trait AutocompleteTrait
      * @param string  $expectedText      First expected Autocomplete suggestion
      * @param ?string $expectedHighlight Highlighted text expected in suggestion (null for none expected)
      * @param ?string $type              Search type (null for default)
-     *
-     * @return NodeElement
      */
     protected function assertAutocompleteValueAndReturnItem(
         Element $page,

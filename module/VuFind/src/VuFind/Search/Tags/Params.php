@@ -42,17 +42,13 @@ class Params extends \VuFind\Search\Base\Params
 {
     /**
      * Is this a fuzzy search?
-     *
-     * @var bool
      */
-    protected $fuzzy = false;
+    protected bool $fuzzy = false;
 
     /**
      * Is this a fuzzy search?
-     *
-     * @return bool
      */
-    public function isFuzzyTagSearch()
+    public function isFuzzyTagSearch(): bool
     {
         return $this->fuzzy;
     }
@@ -60,14 +56,12 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Pull the search parameters.
      *
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
-    public function initFromRequest($request)
+    public function initFromRequest(array $request): void
     {
         parent::initFromRequest($request);
-        $this->fuzzy = ('true' == $request->get('fuzzy', 'false'));
+        $this->fuzzy = ('true' == ($request['fuzzy'] ?? 'false'));
     }
 }

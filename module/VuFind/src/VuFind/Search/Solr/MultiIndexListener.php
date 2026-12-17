@@ -49,34 +49,6 @@ use function is_array;
 class MultiIndexListener
 {
     /**
-     * Backend.
-     *
-     * @var BackendInterface
-     */
-    protected $backend;
-
-    /**
-     * Available shards, indexed by name.
-     *
-     * @var array
-     */
-    protected $shards;
-
-    /**
-     * Fields to strip, indexed by shard name.
-     *
-     * @var array
-     */
-    protected $stripfields;
-
-    /**
-     * Base search specs.
-     *
-     * @var array
-     */
-    protected $specs;
-
-    /**
      * Constructor.
      *
      * @param BackendInterface $backend     Backend
@@ -87,25 +59,19 @@ class MultiIndexListener
      * @return void
      */
     public function __construct(
-        BackendInterface $backend,
-        array $shards,
-        array $stripfields,
-        array $specs
+        protected BackendInterface $backend,
+        protected array $shards,
+        protected array $stripfields,
+        protected array $specs
     ) {
-        $this->specs       = $specs;
-        $this->backend     = $backend;
-        $this->shards      = $shards;
-        $this->stripfields = $stripfields;
     }
 
     /**
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
-    public function attach(SharedEventManagerInterface $manager)
+    public function attach(SharedEventManagerInterface $manager): void
     {
         $manager->attach(
             Service::class,
@@ -118,10 +84,8 @@ class MultiIndexListener
      * VuFindSearch.pre().
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
-    public function onSearchPre(EventInterface $event)
+    public function onSearchPre(EventInterface $event): EventInterface
     {
         $command = $event->getParam('command');
         if ($command->getTargetIdentifier() === $this->backend->getIdentifier()) {
@@ -159,10 +123,8 @@ class MultiIndexListener
      * Return array of fields to strip.
      *
      * @param array $shards Active shards
-     *
-     * @return array
      */
-    protected function getFields(array $shards)
+    protected function getFields(array $shards): array
     {
         $fields = [];
         foreach ($this->stripfields as $name => $strip) {
@@ -180,10 +142,8 @@ class MultiIndexListener
      * Strip fields from base search specs.
      *
      * @param array $fields Fields to strip
-     *
-     * @return array
      */
-    protected function getSearchSpecs(array $fields)
+    protected function getSearchSpecs(array $fields): array
     {
         $specs  = [];
         $fields = array_merge(
@@ -217,10 +177,8 @@ class MultiIndexListener
      *
      * @param array $settings QueryField section
      * @param array $fields   Fields to strip
-     *
-     * @return array
      */
-    protected function stripSpecsQueryFields(array $settings, array $fields)
+    protected function stripSpecsQueryFields(array $settings, array $fields): array
     {
         $stripped = [];
         foreach ($settings as $field => $rule) {

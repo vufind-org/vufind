@@ -21,10 +21,9 @@
         $groupId = $channel['groupId'] ?? $channel['providerId'];
         $channelID = 'channel-' . md5(serialize($channel));
         $providerData = $this->htmlAttributes([
-          'data-batch-size' => $channel['config']['batchSize'],
-          'data-page-size' => $channel['config']['pageSize'],
-          'data-row-size' => $channel['config']['rowSize'],
           'id' => $channelID,
+          'data-page-size' => $channel['config']['pageSize'],
+          'data-batch-size' => $channel['config']['batchSize'],
         ]);
       ?>
       <div class="channel" <?=$providerData ?>>
@@ -96,11 +95,11 @@
                 ? $this->recordLinker()->getUrl("{$item['source']}|{$item['id']}")
                 : $this->url($item['routeDetails']['route'], $item['routeDetails']['params']);
               $channelItemAttrs = [
+                'id' => $channelID . '-item-' . str_pad($index, 3, '0', STR_PAD_LEFT),
                 'class' => 'channel-item' . ($index < $channel['config']['pageSize'] ? '' : ' hidden-batch-item'),
                 'data-channel-id' => $channelID,
                 'data-record-id' => $item['id'],
                 'data-record-source' => $item['source'],
-                'id' => $channelID . '-item-' . str_pad($index, 3, '0', STR_PAD_LEFT),
               ];
             ?>
             <li<?=$this->htmlAttributes($channelItemAttrs) ?>>
@@ -132,7 +131,10 @@
 
         <div class="channel-bottom-menu">
           <?php
-            $loadMoreRoot = $this->url('channels-home') . '?' .
+            $base = isset($this->driver)
+              ? $this->url('channels-record', [], ['query' => ['id' => $this->driver->getUniqueID(), 'source' => $this->driver->getSearchBackendIdentifier()]]) . '&'
+              : $this->url('channels-home') . '?';
+            $loadMoreRoot = $base .
               (empty($queryParams) ? '' : $queryParams . '&') .
               'layout=lightbox';
             $btnAttrs = [
@@ -140,6 +142,7 @@
               'class' => 'channel-load-more-btn btn btn-default',
               'data-href' => $loadMoreRoot .
                 '&channelProvider=' . urlencode($channel['providerId']) .
+                '&context=' . urlencode(implode(':', (array)($this->configSections ?? []))) .
                 '&page=2&limit=' . urlencode($channel['config']['batchSize']),
             ];
             if (isset($channel['token'])) {

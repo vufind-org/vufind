@@ -29,7 +29,6 @@
 
 namespace VuFindTest\Content\Covers;
 
-use VuFind\Config\Config;
 use VuFind\Content\Covers\Syndetics;
 use VuFind\Http\CachingDownloader;
 use VuFindCode\ISBN;
@@ -53,17 +52,15 @@ class SyndeticsTest extends \PHPUnit\Framework\TestCase
      * @param ?string $fixtureFile                    Fixture file to return (null to skip downloader initialization)
      * @param ?string $isbn                           ISBN
      * @param ?bool   $useSyndeticsCoverImageFallback False to check metadata first
-     *
-     * @return Syndetics
      */
     protected function getLoader(
         ?string $fixtureFile = null,
         ?string $isbn = '',
         ?bool $useSyndeticsCoverImageFallback = true
     ): Syndetics {
-        $loader = new Syndetics(new Config([
+        $loader = new Syndetics([
             'use_syndetics_cover_image_fallback' => $useSyndeticsCoverImageFallback,
-        ]));
+        ]);
         if ($fixtureFile) {
             $mockDownloader = $this->createMock(CachingDownloader::class);
             $fixture = $this->getFixture($fixtureFile);
@@ -77,8 +74,6 @@ class SyndeticsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get image URL with a check the image is in the Syndetics metadata.
-     *
-     * @return void
      */
     public function testValidCoverLoadingWhenCheckingMetadata(): void
     {
@@ -95,8 +90,6 @@ class SyndeticsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get image URL without a check the image is in the Syndetics metadata.
-     *
-     * @return void
      */
     public function testValidCoverLoadingWithoutCheckingMetadata(): void
     {
@@ -113,8 +106,6 @@ class SyndeticsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Not finding an image filename in the Syndetics metadata.
-     *
-     * @return void
      */
     public function testUnavailableCoverLoading(): void
     {
@@ -130,8 +121,6 @@ class SyndeticsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test missing ISBN.
-     *
-     * @return void
      */
     public function testMissingIsbn(): void
     {
@@ -145,8 +134,6 @@ class SyndeticsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unknown size without using metadata.
-     *
-     * @return void
      */
     public function testUnknownSize(): void
     {
@@ -160,8 +147,6 @@ class SyndeticsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unknown size when using metadata.
-     *
-     * @return void
      */
     public function testSizeNotFoundInMetadata(): void
     {

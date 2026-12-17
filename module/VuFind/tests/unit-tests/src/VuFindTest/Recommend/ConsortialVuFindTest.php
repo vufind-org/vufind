@@ -30,7 +30,7 @@
 
 namespace VuFindTest\Recommend;
 
-use VuFind\Config\Config;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Connection\ExternalVuFind;
 use VuFind\Recommend\ConsortialVuFind;
@@ -54,10 +54,8 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * ExternalVuFind connection object.
-     *
-     * @var ExternalVuFind
      */
-    protected $connector;
+    protected MockObject&ExternalVuFind $connector;
 
     /**
      * ConsortialVuFind object.
@@ -68,8 +66,6 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Set up mocks for tests.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -82,8 +78,6 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the getResults function.
-     *
-     * @return void
      */
     public function testGetResults(): void
     {
@@ -107,8 +101,6 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the getMoreResultsUrl function.
-     *
-     * @return void
      */
     public function testGetMoreResultsUrl(): void
     {
@@ -121,8 +113,6 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Build an object representing an ExternalVuFind.ini configuration file.
-     *
-     * @return array
      */
     protected function buildConfig(): array
     {
@@ -139,12 +129,10 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
      * Build and pre-process a ConsortialVuFind object.
      *
      * @param array $config The config array
-     *
-     * @return ConsortialVuFind
      */
     protected function buildConsortialVuFind(array $config): ConsortialVuFind
     {
-        $consortialVuFind = new ConsortialVuFind(new Config($config), $this->connector);
+        $consortialVuFind = new ConsortialVuFind($config, $this->connector);
         $consortialVuFind->setConfig('lookfor:3:ReShare');
 
         $queryResults = $this->buildQueryResults('civil war');
@@ -175,8 +163,7 @@ class ConsortialVuFindTest extends \PHPUnit\Framework\TestCase
             $queryParams,
             $this->createStub(\VuFindSearch\Service::class),
             $this->createMock(\VuFind\Record\Loader::class),
-            null,
-            $facets
+            facets: $facets
         );
         return $queryResults;
     }

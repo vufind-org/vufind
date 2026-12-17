@@ -30,7 +30,6 @@
 namespace VuFindTest\Sitemap;
 
 use PHPUnit\Framework\MockObject\MockObject;
-use VuFind\Config\Config;
 use VuFind\Sitemap\Generator;
 use VuFind\Sitemap\PluginManager;
 use VuFind\Sitemap\SitemapIndex;
@@ -59,8 +58,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -85,7 +82,7 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
     ) {
         return new Generator(
             $baseUrl,
-            new Config($config),
+            $config,
             $locales,
             $objects[PluginManager::class]
                 ?? $this->container->get(PluginManager::class)
@@ -94,8 +91,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testBuildIndex().
-     *
-     * @return array
      */
     public static function buildIndexProvider(): array
     {
@@ -135,8 +130,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
      * Configure a mock object for the "empty configuration" buildIndex test.
      *
      * @param MockObject&SitemapIndex $mockIndex Mock to configure
-     *
-     * @return void
      */
     protected function setEmptyConfigIndexExpectations(MockObject&SitemapIndex $mockIndex): void
     {
@@ -148,8 +141,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
      * Configure a mock object for the "relative file" buildIndex test.
      *
      * @param MockObject&SitemapIndex $mockIndex Mock to configure
-     *
-     * @return void
      */
     protected function setRelativeFileIndexExpectations(MockObject&SitemapIndex $mockIndex): void
     {
@@ -162,8 +153,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
      * Configure a mock object for the "absolute URL" buildIndex test.
      *
      * @param MockObject&SitemapIndex $mockIndex Mock to configure
-     *
-     * @return void
      */
     protected function setAbsoluteUrlIndexExpectations(MockObject&SitemapIndex $mockIndex): void
     {
@@ -176,8 +165,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
      * Configure a mock object for the "multiple index files" buildIndex test.
      *
      * @param MockObject&SitemapIndex $mockIndex Mock to configure
-     *
-     * @return void
      */
     protected function setMultipleIndexExpectations(MockObject&SitemapIndex $mockIndex): void
     {
@@ -200,8 +187,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
      *
      * @param array    $config            Configuration settings
      * @param callable $expectationMethod Name of method to set up expectations for mock index object
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('buildIndexProvider')]
     public function testBuildIndex(array $config, string $expectationMethod): void
@@ -211,7 +196,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
             // all non-empty configuration sets.
             $config['Sitemap']['fileLocation'] = $this->getFixturePath('sitemap');
         }
-        $config = new Config($config);
         $pluginManager = $this->createMock(PluginManager::class);
         $mockIndex = $this->createMock(SitemapIndex::class);
         $this->$expectationMethod($mockIndex);
@@ -219,12 +203,12 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
             /**
              * Constructor.
              *
-             * @param Config        $config        Sitemap configuration settings
+             * @param array         $config        Sitemap configuration settings
              * @param PluginManager $pluginManager Generator plugin manager
              * @param SitemapIndex  $mockIndex     Mock sitemap index to use
              */
             public function __construct(
-                Config $config,
+                array $config,
                 PluginManager $pluginManager,
                 protected $mockIndex
             ) {
@@ -233,8 +217,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
 
             /**
              * Generate sitemaps from all mandatory and configured plugins.
-             *
-             * @return array
              */
             protected function generateWithPlugins(): array
             {
@@ -256,8 +238,6 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the warnings array is initialized correctly.
-     *
-     * @return void
      */
     public function testEmptyWarnings(): void
     {

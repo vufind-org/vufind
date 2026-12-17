@@ -57,10 +57,8 @@ class FacetCacheFactory implements FactoryInterface
      * @param ContainerInterface $container Service manager
      * @param string             $name      Name of results object to load (based
      * on name of FacetCache service name)
-     *
-     * @return Results
      */
-    protected function getResults(ContainerInterface $container, $name)
+    protected function getResults(ContainerInterface $container, string $name): Results
     {
         return $container->get(\VuFind\Search\Results\PluginManager::class)
             ->get($name);

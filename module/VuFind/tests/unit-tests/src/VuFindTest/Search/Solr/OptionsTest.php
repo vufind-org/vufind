@@ -50,8 +50,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?ConfigManagerInterface $configManager Config manager for Options object (null
      * for new mock)
-     *
-     * @return Options
      */
     protected function getOptions(?ConfigManagerInterface $configManager = null): Options
     {
@@ -60,18 +58,14 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that correct search class ID is reported.
-     *
-     * @return void
      */
     public function testGetSearchClassId(): void
     {
-        $this->assertEquals('Solr', $this->getOptions()->getSearchClassId());
+        $this->assertSame('Solr', $this->getOptions()->getSearchClassId());
     }
 
     /**
      * Test default sort tie-breaker behavior.
-     *
-     * @return void
      */
     public function testDefaultSortTieBreaker(): void
     {
@@ -80,13 +74,11 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test configuration of sort tie-breaker setting.
-     *
-     * @return void
      */
     public function testSortTieBreakerConfiguration(): void
     {
         $configs = ['searches' => ['General' => ['tie_breaker_sort' => 'foo']]];
         $options = $this->getOptions($this->getMockConfigManager($configs));
-        $this->assertEquals('foo', $options->getSortTieBreaker());
+        $this->assertSame('foo', $options->getSortTieBreaker());
     }
 }
