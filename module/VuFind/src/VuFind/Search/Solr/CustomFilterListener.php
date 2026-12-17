@@ -49,61 +49,32 @@ use VuFindSearch\Service;
 class CustomFilterListener
 {
     /**
-     * Backend.
-     *
-     * @var BackendInterface
+     * Name of parameter used to store filters.
      */
-    protected $backend;
-
-    /**
-     * Normal filters
-     *
-     * @var array
-     */
-    protected $normalFilters;
-
-    /**
-     * Inverted filters
-     *
-     * @var array
-     */
-    protected $invertedFilters;
-
-    /**
-     * Name of parameter used to store filters
-     *
-     * @var string
-     */
-    protected $filterParam = 'fq';
+    protected string $filterParam = 'fq';
 
     /**
      * Constructor.
      *
-     * @param BackendInterface $backend  Backend
-     * @param array            $normal   Normal custom filters (placeholder => full
-     * filter)
-     * @param array            $inverted Inverted custom filters (applied unless set)
+     * @param BackendInterface $backend         Backend
+     * @param array            $normalFilters   Normal custom filters (placeholder => full filter)
+     * @param array            $invertedFilters Inverted custom filters (applied unless set)
      *
      * @return void
      */
     public function __construct(
-        BackendInterface $backend,
-        array $normal,
-        array $inverted
+        protected BackendInterface $backend,
+        protected array $normalFilters,
+        protected array $invertedFilters
     ) {
-        $this->backend = $backend;
-        $this->normalFilters = $normal;
-        $this->invertedFilters = $inverted;
     }
 
     /**
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
-    public function attach(SharedEventManagerInterface $manager)
+    public function attach(SharedEventManagerInterface $manager): void
     {
         $manager->attach(
             Service::class,
@@ -116,10 +87,8 @@ class CustomFilterListener
      * Apply/translate custom filters.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
-    public function onSearchPre(EventInterface $event)
+    public function onSearchPre(EventInterface $event): EventInterface
     {
         $command = $event->getParam('command');
         if (

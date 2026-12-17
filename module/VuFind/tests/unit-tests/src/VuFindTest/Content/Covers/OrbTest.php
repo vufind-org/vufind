@@ -52,8 +52,6 @@ class OrbTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?string $fixtureFile Fixture file to return (null to skip downloader initialization)
      * @param string  $expectedEAN Expected EAN in URL when $fixtureFile is not null
-     *
-     * @return Orb
      */
     protected function getLoader(?string $fixtureFile = null, string $expectedEAN = ''): Orb
     {
@@ -70,9 +68,7 @@ class OrbTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test cover loading
-     *
-     * @return void
+     * Test cover loading.
      */
     public function testValidCoverLoading(): void
     {
@@ -89,9 +85,7 @@ class OrbTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test cover not available
-     *
-     * @return void
+     * Test cover not available.
      */
     public function testUnavailableCoverLoading(): void
     {
@@ -107,9 +101,7 @@ class OrbTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test missing downloader
-     *
-     * @return void
+     * Test missing downloader.
      */
     public function testMissingDownloader(): void
     {
@@ -123,9 +115,7 @@ class OrbTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test missing ISBN
-     *
-     * @return void
+     * Test missing ISBN.
      */
     public function testMissingIsbn(): void
     {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Interface for date range options
+ * Interface for date range options.
  *
  * Copyright (C) The National Library of Finland 2025.
  *
@@ -30,7 +30,7 @@
 namespace VuFind\Search\Base;
 
 /**
- * Interface for date range options
+ * Interface for date range options.
  *
  * @category VuFind
  * @package  Search_Base
@@ -42,22 +42,16 @@ interface DateRangeOptionsInterface
 {
     /**
      * Get date range facets.
-     *
-     * @return array
      */
     public function getDateRangeFacets(): array;
 
     /**
      * Get full (day/month/year, rather than just year) date range facets.
-     *
-     * @return array
      */
     public function getFullDateRangeFacets(): array;
 
     /**
      * Get date range field types in the search index.
-     *
-     * @return array
      */
     public function getDateRangeFieldTypes(): array;
 }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SideFacets recommendation module Test Class
+ * SideFacets recommendation module Test Class.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use VuFind\Search\Solr\Params;
 use VuFind\Search\Solr\Results;
 
 /**
- * SideFacets recommendation module Test Class
+ * SideFacets recommendation module Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -47,9 +47,7 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\ConfigRelatedServicesTrait;
 
     /**
-     * Test "getResults"
-     *
-     * @return void
+     * Test "getResults".
      */
     public function testGetResults(): void
     {
@@ -59,9 +57,7 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getHierarchicalFacets() and getHierarchicalFacetSortOptions()
-     *
-     * @return void
+     * Test getHierarchicalFacets() and getHierarchicalFacetSortOptions().
      */
     public function testHierarchicalGetters(): void
     {
@@ -74,7 +70,7 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
                     ],
                 ],
             ],
-            getConfigObjectExpect: $this->once()
+            getConfigArrayExpect: $this->once()
         );
         $sf = $this->getSideFacets($configManager);
         $this->assertEquals(['format'], $sf->getHierarchicalFacets());
@@ -83,8 +79,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test facet initialization.
-     *
-     * @return void
      */
     public function testFacetInit(): void
     {
@@ -102,7 +96,7 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
                     ],
                 ],
             ],
-            getConfigObjectExpect: $this->once()
+            getConfigArrayExpect: $this->once()
         );
         $results = $this->getMockResults();
         $params = $results->getParams();
@@ -120,9 +114,7 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getFacetOperator
-     *
-     * @return void
+     * Test getFacetOperator.
      */
     public function testGetFacetOperator(): void
     {
@@ -141,16 +133,14 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
                     ],
                 ],
             ],
-            getConfigObjectExpect: $this->once()
+            getConfigArrayExpect: $this->once()
         );
         $sf = $this->getSideFacets($configManager);
         $this->assertEquals('OR', $sf->getFacetOperator('format'));
     }
 
     /**
-     * Test excludeAllowed
-     *
-     * @return void
+     * Test excludeAllowed.
      */
     public function testExcludeAllowed(): void
     {
@@ -168,16 +158,14 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
                     ],
                 ],
             ],
-            getConfigObjectExpect: $this->once()
+            getConfigArrayExpect: $this->once()
         );
         $sf = $this->getSideFacets($configManager);
         $this->assertTrue($sf->excludeAllowed('format'));
     }
 
     /**
-     * Test getAllRangeFacets()
-     *
-     * @return void
+     * Test getAllRangeFacets().
      */
     public function testGetAllRangeFacets(): void
     {
@@ -192,7 +180,7 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
                     ],
                 ],
             ],
-            getConfigObjectExpect: $this->once()
+            getConfigArrayExpect: $this->once()
         );
         $filters = [
             'date' => ['[1900 TO 1905]'],
@@ -217,8 +205,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test default getCollapsedFacets behavior.
-     *
-     * @return void
      */
     public function testGetCollapsedFacetsDefault(): void
     {
@@ -226,9 +212,7 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test asterisk support in getCollapsedFacets
-     *
-     * @return void
+     * Test asterisk support in getCollapsedFacets.
      */
     public function testGetCollapsedFacetsDelimitedList(): void
     {
@@ -238,16 +222,14 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
                     'Results_Settings' => ['collapsedFacets' => '   foo, bar,baz   '],
                 ],
             ],
-            getConfigObjectExpect: $this->once()
+            getConfigArrayExpect: $this->once()
         );
         $sf = $this->getSideFacets($configManager);
         $this->assertEquals(['foo', 'bar', 'baz'], $sf->getCollapsedFacets());
     }
 
     /**
-     * Test delimited list support in getCollapsedFacets
-     *
-     * @return void
+     * Test delimited list support in getCollapsedFacets.
      */
     public function testGetCollapsedFacetsWildcard(): void
     {
@@ -260,7 +242,7 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
                     'Results_Settings' => ['collapsedFacets' => '*'],
                 ],
             ],
-            getConfigObjectExpect: $this->once()
+            getConfigArrayExpect: $this->once()
         );
         $results = $this->getMockResults();
         $sf = $this->getSideFacets($configManager, $results);
@@ -270,8 +252,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that getCheckboxFacetSet returns an empty array when no checkboxes are
      * requested.
-     *
-     * @return void
      */
     public function testGetCheckboxFacetSetDefaultsToEmptyArray(): void
     {
@@ -287,8 +267,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that getCheckboxFacetSet returns values when expected.
-     *
-     * @return void
      */
     public function testGetCheckboxFacetSetReturnsValueWhenAppropriate(): void
     {
@@ -298,7 +276,7 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
                     'Checkboxes' => ['foo' => 'bar'],
                 ],
             ],
-            getConfigObjectExpect: $this->once()
+            getConfigArrayExpect: $this->once()
         );
         $checkboxData = [
             [
@@ -320,8 +298,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that dynamic checkboxes can be disabled.
-     *
-     * @return void
      */
     public function testDynamicCheckboxesCanBeDisabled(): void
     {
@@ -331,7 +307,7 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
                     'Checkboxes' => ['foo' => 'bar'],
                 ],
             ],
-            getConfigObjectExpect: $this->once()
+            getConfigArrayExpect: $this->once()
         );
         $checkboxData = [
             [
@@ -353,20 +329,18 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a fully configured module
+     * Get a fully configured module.
      *
      * @param ?\VuFind\Config\ConfigManagerInterface $configManager config manager
      * @param ?Results                               $results       results object
      * @param string                                 $settings      settings
-     * @param ?\Laminas\Stdlib\Parameters            $request       request
-     *
-     * @return SideFacets
+     * @param array                                  $request       request
      */
     protected function getSideFacets(
         ?\VuFind\Config\ConfigManagerInterface $configManager = null,
         ?Results $results = null,
         string $settings = '',
-        ?\Laminas\Stdlib\Parameters $request = null
+        array $request = []
     ): SideFacets {
         if (null === $results) {
             $results = $this->getMockResults();
@@ -375,7 +349,7 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
         $sf->setConfig($settings);
         $sf->init(
             $results->getParams(),
-            $request ?? new \Laminas\Stdlib\Parameters([])
+            $request
         );
         $sf->process($results);
         return $sf;
@@ -385,8 +359,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
      * Get a mock results object.
      *
      * @param ?Params $params Params to include in container.
-     *
-     * @return Results
      */
     protected function getMockResults(?Params $params = null): Results
     {
@@ -406,8 +378,6 @@ class SideFacetsTest extends \PHPUnit\Framework\TestCase
      * Get a mock params object.
      *
      * @param ?\VuFindSearch\Query\Query $query Query to include in container.
-     *
-     * @return Params
      */
     protected function getMockParams(?\VuFindSearch\Query\Query $query = null): Params
     {

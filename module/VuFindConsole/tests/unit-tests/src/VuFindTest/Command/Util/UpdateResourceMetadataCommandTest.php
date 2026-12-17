@@ -53,9 +53,7 @@ class UpdateResourceMetadataCommandTest extends \PHPUnit\Framework\TestCase
     use WithConsecutiveTrait;
 
     /**
-     * Data provider for testUpdate
-     *
-     * @return \Iterator
+     * Data provider for testUpdate.
      */
     public static function updateProvider(): \Iterator
     {

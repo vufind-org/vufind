@@ -34,7 +34,6 @@ use Laminas\Session\Container;
 use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Auth\ChoiceAuth;
 use VuFind\Auth\PluginManager;
-use VuFind\Config\Config;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Http\PhpEnvironment\Request as PhpEnvironmentRequest;
 
@@ -50,37 +49,19 @@ use VuFind\Http\PhpEnvironment\Request as PhpEnvironmentRequest;
 class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Test config validation
-     *
-     * @return void
+     * Test config validation.
      */
     public function testBadConfiguration(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
         $this->expectExceptionMessage('One or more ChoiceAuth parameters are missing.');
 
-        $ca = new ChoiceAuth($this->getSessionContainer());
-        $ca->setConfig(new Config([]));
+        $ca = new ChoiceAuth($this->getSessionContainer(), $this->getMockPluginManager());
+        $ca->setConfig([]);
     }
 
     /**
-     * Test default getPluginManager behavior
-     *
-     * @return void
-     */
-    public function testMissingPluginManager(): void
-    {
-        $this->expectException(\Exception::class);
-        $this->expectExceptionMessage('Plugin manager missing.');
-
-        $ca = new ChoiceAuth($this->getSessionContainer());
-        $ca->getPluginManager();
-    }
-
-    /**
-     * Test successful login
-     *
-     * @return void
+     * Test successful login.
      */
     public function testAuthenticate(): void
     {
@@ -100,8 +81,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test authentication failure.
-     *
-     * @return void
      */
     public function testAuthenticationFailure(): void
     {
@@ -125,9 +104,7 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test successful account creation
-     *
-     * @return void
+     * Test successful account creation.
      */
     public function testCreate(): void
     {
@@ -143,9 +120,7 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getSelectableAuthOptions
-     *
-     * @return void
+     * Test getSelectableAuthOptions.
      */
     public function testGetSelectableAuthOptions(): void
     {
@@ -153,9 +128,7 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getLogoutRedirectUrl
-     *
-     * @return void
+     * Test getLogoutRedirectUrl.
      */
     public function testGetLogoutRedirectUrl(): void
     {
@@ -171,9 +144,7 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test update password
-     *
-     * @return void
+     * Test update password.
      */
     public function testUpdatePassword(): void
     {
@@ -192,9 +163,7 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test an illegal auth method
-     *
-     * @return void
+     * Test an illegal auth method.
      */
     public function testIllegalMethod(): void
     {
@@ -209,8 +178,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that methods return null when no context is set.
-     *
-     * @return void
      */
     public function testContextFreeBehavior(): void
     {
@@ -223,8 +190,6 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
      * Get a dummy session container.
      *
      * @param ?string $method Auth method to set in container (null for none).
-     *
-     * @return MockObject&Container
      */
     protected function getSessionContainer(?string $method = null): MockObject&Container
     {
@@ -248,31 +213,40 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
      * @param ?PluginManager $pm         Plugin manager
      * @param ?Container     $session    Session container
      * @param string         $strategies Strategies setting
-     *
-     * @return ChoiceAuth
      */
     protected function getChoiceAuth(
         ?PluginManager $pm = null,
         ?Container $session = null,
         string $strategies = 'Database,Shibboleth'
     ): ChoiceAuth {
-        $ca = new ChoiceAuth($session ?: $this->getSessionContainer());
+        $ca = new ChoiceAuth($session ?? $this->getSessionContainer(), $pm ?? $this->getMockPluginManager());
         $ca->setConfig(
-            new Config(['ChoiceAuth' => ['choice_order' => $strategies]])
+            ['ChoiceAuth' => ['choice_order' => $strategies]]
         );
-        $ca->setPluginManager($pm ?: $this->getMockPluginManager());
         return $ca;
     }
 
     /**
      * Get a mock plugin manager.
-     *
-     * @return PluginManager
      */
     protected function getMockPluginManager(): PluginManager
     {
         $container = new \VuFindTest\Container\MockContainer($this);
-        $pm = new PluginManager($container);
+        $pm = new PluginManager(
+            $container,
+            [
+                'abstract_factories' => [
+                    \VuFind\Auth\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+                'aliases' => [
+                    'Database' => \VuFind\Auth\Database::class,
+                    'Shibboleth' => \VuFind\Auth\Shibboleth::class,
+                ],
+            ]
+        );
         $mockDb = $container->get(\VuFind\Auth\Database::class);
         $mockShib = $container->get(\VuFind\Auth\Shibboleth::class);
         $pm->setService(\VuFind\Auth\Database::class, $mockDb);
@@ -281,9 +255,7 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock user object
-     *
-     * @return MockObject&UserEntityInterface
+     * Get a mock user object.
      */
     protected function getMockUser(): MockObject&UserEntityInterface
     {
@@ -291,9 +263,7 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock request object
-     *
-     * @return MockObject&PhpEnvironmentRequest
+     * Get a mock request object.
      */
     protected function getMockRequest(): MockObject&PhpEnvironmentRequest
     {

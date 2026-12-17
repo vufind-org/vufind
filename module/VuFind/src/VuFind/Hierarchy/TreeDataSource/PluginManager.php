@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Hierarchy tree data source plugin manager
+ * Hierarchy tree data source plugin manager.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace VuFind\Hierarchy\TreeDataSource;
 
 /**
- * Hierarchy tree data source plugin manager
+ * Hierarchy tree data source plugin manager.
  *
  * @category VuFind
  * @package  HierarchyTree_DataSource
@@ -40,26 +40,6 @@ namespace VuFind\Hierarchy\TreeDataSource;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'solr' => Solr::class,
-        'search2' => Search2::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        Solr::class => SolrFactory::class,
-        Search2::class => Search2Factory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

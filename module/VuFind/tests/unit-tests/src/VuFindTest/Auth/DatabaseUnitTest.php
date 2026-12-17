@@ -32,10 +32,10 @@ namespace VuFindTest\Auth;
 use Laminas\Stdlib\Parameters;
 use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Auth\Database;
-use VuFind\Config\Config;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\UserServiceInterface;
 use VuFind\Http\PhpEnvironment\Request;
+use VuFind\Validator\EmailAddressValidator;
 
 /**
  * Database authentication test class.
@@ -50,29 +50,25 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test validation of empty create request.
-     *
-     * @return void
      */
     public function testEmptyCreateRequest(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
         $this->expectExceptionMessage('Username cannot be blank');
 
-        $db = new Database();
+        $db = $this->getDatabaseAuth();
         $db->create($this->getRequest());
     }
 
     /**
      * Test validation of create request w/blank password.
-     *
-     * @return void
      */
     public function testEmptyPasswordCreateRequest(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
         $this->expectExceptionMessage('Password cannot be blank');
 
-        $db = new Database();
+        $db = $this->getDatabaseAuth();
         $arr = $this->getCreateParams();
         $arr['password'] = $arr['password2'] = '';
         $db->create($this->getRequest($arr));
@@ -80,24 +76,20 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test validation of create request w/mismatched passwords.
-     *
-     * @return void
      */
     public function testMismatchedPasswordCreateRequest(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
         $this->expectExceptionMessage('Passwords do not match');
 
-        $db = new Database();
+        $db = $this->getDatabaseAuth();
         $arr = $this->getCreateParams();
         $arr['password2'] = 'bad';
         $db->create($this->getRequest($arr));
     }
 
     /**
-     * Data provider for testCreateWithPasswordPolicy
-     *
-     * @return \Iterator
+     * Data provider for testCreateWithPasswordPolicy.
      */
     public static function getTestCreateWithPasswordPolicyData(): \Iterator
     {
@@ -212,8 +204,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
      * @param string $password               Password for test
      * @param string $expectedExceptionClass Expected exception class
      * @param string $expectedExceptionMsg   Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestCreateWithPasswordPolicyData')]
     public function testCreateWithPasswordPolicy(
@@ -222,13 +212,8 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
         string $expectedExceptionClass,
         string $expectedExceptionMsg
     ): void {
-        $config = new Config(
-            [
-                'Authentication' => $authConfig,
-            ]
-        );
-        $db = new Database();
-        $db->setConfig($config);
+        $config = ['Authentication' => $authConfig];
+        $db = $this->getDatabaseAuth($config);
         $arr = $this->getCreateParams();
         $arr['password'] = $password;
         $arr['password2'] = $password;
@@ -239,20 +224,11 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test validation of create request with a password policy.
-     *
-     * @return void
      */
     public function testCreateWithBadPasswordPolicyPattern(): void
     {
-        $config = new Config(
-            [
-                'Authentication' => [
-                    'password_pattern' => 'a/',
-                ],
-            ]
-        );
-        $db = new Database();
-        $db->setConfig($config);
+        $config = ['Authentication' => ['password_pattern' => 'a/']];
+        $db = $this->getDatabaseAuth($config);
         $arr = $this->getCreateParams();
         $arr['password'] = 'abcδ';
         $arr['password2'] = 'abcδ';
@@ -261,9 +237,7 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider for testCreateWithUsernamePolicy
-     *
-     * @return \Iterator
+     * Data provider for testCreateWithUsernamePolicy.
      */
     public static function getTestCreateWithUsernamePolicyData(): \Iterator
     {
@@ -401,8 +375,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
      * @param string $username               Username for test
      * @param string $expectedExceptionClass Expected exception class
      * @param string $expectedExceptionMsg   Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestCreateWithUsernamePolicyData')]
     public function testCreateWithUsernamePolicy(
@@ -411,13 +383,8 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
         string $expectedExceptionClass,
         string $expectedExceptionMsg
     ): void {
-        $config = new Config(
-            [
-                'Authentication' => $authConfig,
-            ]
-        );
-        $db = new Database();
-        $db->setConfig($config);
+        $config = ['Authentication' => $authConfig];
+        $db = $this->getDatabaseAuth($config);
         $arr = $this->getCreateParams();
         $arr['username'] = $username;
         $this->expectException($expectedExceptionClass);
@@ -427,22 +394,18 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test missing table manager.
-     *
-     * @return void
      */
     public function testCreateWithMissingTableManager(): void
     {
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('Service manager missing');
 
-        $db = new Database();
+        $db = $this->getDatabaseAuth();
         $db->create($this->getRequest($this->getCreateParams()));
     }
 
     /**
      * Test creation w/duplicate email.
-     *
-     * @return void
      */
     public function testCreateDuplicateEmail(): void
     {
@@ -463,8 +426,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test creation w/duplicate username.
-     *
-     * @return void
      */
     public function testCreateDuplicateUsername(): void
     {
@@ -484,8 +445,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful creation.
-     *
-     * @return void
      */
     public function testSuccessfulCreation(): void
     {
@@ -505,8 +464,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get fake create account parameters.
-     *
-     * @return array
      */
     protected function getCreateParams(): array
     {
@@ -524,8 +481,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
      * Get a fake HTTP request.
      *
      * @param array $post POST parameters
-     *
-     * @return MockObject&Request
      */
     protected function getRequest($post = []): MockObject&Request
     {
@@ -540,8 +495,6 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
      * Get a handler w/ fake table manager.
      *
      * @param UserServiceInterface $service Mock user database service
-     *
-     * @return Database
      */
     protected function getDatabase(UserServiceInterface $service): Database
     {
@@ -551,8 +504,20 @@ class DatabaseUnitTest extends \PHPUnit\Framework\TestCase
             ->with(UserServiceInterface::class)
             ->willReturn($service);
 
-        $db = new Database();
+        $db = $this->getDatabaseAuth();
         $db->setDbServiceManager($serviceManager);
+        return $db;
+    }
+
+    /**
+     * Get a Database authenticator instance.
+     *
+     * @param array $config Configuration
+     */
+    protected function getDatabaseAuth(array $config = []): Database
+    {
+        $db = new Database(new EmailAddressValidator());
+        $db->setConfig($config);
         return $db;
     }
 }

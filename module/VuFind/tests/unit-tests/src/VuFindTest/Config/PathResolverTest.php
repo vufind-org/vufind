@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Config Path Resolver Test Class
+ * Config Path Resolver Test Class.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use VuFindTest\Feature\ConfigRelatedServicesTrait;
 use VuFindTest\Feature\FixtureTrait;
 
 /**
- * Config Path Resolver Test Class
+ * Config Path Resolver Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,9 +48,7 @@ class PathResolverTest extends \PHPUnit\Framework\TestCase
     use ConfigRelatedServicesTrait;
 
     /**
-     * Test PathResolver
-     *
-     * @return void
+     * Test PathResolver.
      */
     public function testPathResolver(): void
     {
@@ -81,8 +79,6 @@ class PathResolverTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testPathStack.
-     *
-     * @return \Iterator
      */
     public static function getTestPathStackData(): \Iterator
     {
@@ -113,8 +109,6 @@ class PathResolverTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $filename         Filename to check
      * @param string $expectedFilePath Expected result (minus base path)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestPathStackData')]
     public function testPathStack(string $filename, string $expectedFilePath): void

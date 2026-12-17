@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ExtendedIniReader Test Class
+ * ExtendedIniReader Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\I18n\Translator\Loader;
 use VuFind\I18n\Translator\Loader\ExtendedIniReader;
 
 /**
- * ExtendedIniReader Test Class
+ * ExtendedIniReader Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -45,8 +45,6 @@ class ExtendedIniReaderTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test quote-stripping functionality.
-     *
-     * @return void
      */
     public function testQuoteStripping(): void
     {
@@ -74,8 +72,6 @@ class ExtendedIniReaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test non-joiner functionality.
-     *
-     * @return void
      */
     public function testNonJoinerOptions(): void
     {

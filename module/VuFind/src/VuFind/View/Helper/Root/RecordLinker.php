@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Record linker view helper
+ * Record linker view helper.
  *
  * PHP version 8
  *
@@ -31,13 +31,19 @@
 
 namespace VuFind\View\Helper\Root;
 
+use Laminas\View\Helper\EscapeHtml;
+use VuFind\Http\RouteHelper;
+use VuFind\Record\Router;
 use VuFind\RecordDriver\AbstractBase as AbstractRecord;
+use VuFind\Search\Memory;
+use VuFind\Search\Options\PluginManager;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function is_array;
 use function is_string;
 
 /**
- * Record linker view helper
+ * Record linker view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -46,37 +52,45 @@ use function is_string;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class RecordLinker extends \Laminas\View\Helper\AbstractHelper
+class RecordLinker
 {
     /**
-     * Record router
-     *
-     * @var \VuFind\Record\Router
-     */
-    protected $router;
-
-    /**
-     * Search results (optional)
+     * Search results (optional).
      *
      * @var \VuFind\Search\Base\Results
      */
     protected $results = null;
 
     /**
-     * Cached record URLs
+     * Cached record URLs.
      *
      * @var array
      */
     protected $cachedDriverUrls = [];
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param \VuFind\Record\Router $router Record router
+     * @param Router        $router               Record router
+     * @param Memory        $memory               Search memory service
+     * @param RouteHelper   $routeHelper          Route helper
+     * @param PluginManager $searchOptionsManager SearchOptions helper
+     * @param Translate     $translate            Translate helper
+     * @param Truncate      $truncate             Truncate helper
+     * @param EscapeHtml    $escapeHtml           EscapeHtml helper
      */
-    public function __construct(\VuFind\Record\Router $router)
-    {
-        $this->router = $router;
+    public function __construct(
+        protected Router $router,
+        protected Memory $memory,
+        protected RouteHelper $routeHelper,
+        protected PluginManager $searchOptionsManager,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected Translate $translate,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected Truncate $truncate,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected EscapeHtml $escapeHtml
+    ) {
     }
 
     /**
@@ -98,8 +112,6 @@ class RecordLinker extends \Laminas\View\Helper\AbstractHelper
 
     /**
      * Reset any stored Results object.
-     *
-     * @return void
      */
     public function resetStoredResults(): void
     {
@@ -117,8 +129,7 @@ class RecordLinker extends \Laminas\View\Helper\AbstractHelper
      */
     public function related($link, $source = DEFAULT_SEARCH_BACKEND)
     {
-        $urlHelper = $this->getView()->plugin('url');
-        $baseUrl = $urlHelper($this->getSearchActionForSource($source));
+        $baseUrl = $this->routeHelper->getUrlFromRoute($this->getSearchActionForSource($source));
         switch ($link['type']) {
             case 'bib':
                 return $baseUrl
@@ -167,17 +178,12 @@ class RecordLinker extends \Laminas\View\Helper\AbstractHelper
         $options = []
     ) {
         // Build the URL:
-        $urlHelper = $this->getView()->plugin('url');
         $details = $this->router->getActionRouteDetails($driver, $action);
-        return $urlHelper(
+        return $this->routeHelper->getUrlFromRoute(
             $details['route'],
             $details['params'] ?: [],
-            [
-                'query' => $this->getRecordUrlParams($options) + $query,
-                'fragment' => $anchor ? ltrim($anchor, '#') : '',
-                'normalize_path' => false, // required to keep slashes encoded
-            ]
-        );
+            $this->getRecordUrlParams($options) + $query
+        ) . ($anchor ? '#' . urlencode(ltrim($anchor, '#')) : '');
     }
 
     /**
@@ -235,15 +241,11 @@ class RecordLinker extends \Laminas\View\Helper\AbstractHelper
         );
         if (!isset($this->cachedDriverUrls[$cacheKey])) {
             // Build the URL:
-            $urlHelper = $this->getView()->plugin('url');
             $details = $this->router->getTabRouteDetails($driver, $tab, $query);
-            $this->cachedDriverUrls[$cacheKey] = $urlHelper(
+            $this->cachedDriverUrls[$cacheKey] = $this->routeHelper->getUrlFromRoute(
                 $details['route'],
                 $details['params'],
-                array_merge_recursive(
-                    $details['options'] ?? [],
-                    ['query' => $recordUrlParams]
-                )
+                ($details['options']['query'] ?? []) + $recordUrlParams
             );
         }
         return $this->cachedDriverUrls[$cacheKey];
@@ -265,35 +267,17 @@ class RecordLinker extends \Laminas\View\Helper\AbstractHelper
     }
 
     /**
-     * Given a record driver, generate HTML to link to the record from breadcrumbs.
-     *
-     * @param AbstractRecord $driver Record to link to.
-     *
-     * @return string
-     *
-     * @deprecated Use getBreadcrumbParams()
-     */
-    public function getBreadcrumbHtml($driver)
-    {
-        $escapeHelper = $this->getView()->plugin('escapeHtml');
-        [$text, $url] = $this->getBreadcrumbParams($driver);
-        return '<a href="' . $url . '">' . $escapeHelper($text) . '</a>';
-    }
-
-    /**
      * Given a record driver, generate an array of parameters that can be sent to
      * a breadcrumb helper method ([text, href]).
      *
      * @param AbstractRecord $driver Record to link to.
-     *
-     * @return array
      */
     public function getBreadcrumbParams(AbstractRecord $driver): array
     {
         $breadcrumb = $driver->getBreadcrumb();
         $breadcrumbText = empty($breadcrumb)
-            ? ($this->getView()->plugin('translate'))('Title not available')
-            : ($this->getView()->plugin('truncate'))($breadcrumb, 30);
+            ? ($this->translate)('Title not available')
+            : ($this->truncate)($breadcrumb, 30);
         return [$breadcrumbText, $this->getUrl($driver)];
     }
 
@@ -306,16 +290,18 @@ class RecordLinker extends \Laminas\View\Helper\AbstractHelper
      */
     public function getChildRecordSearchUrl($driver)
     {
-        $urlHelper = $this->getView()->plugin('url');
         $route = $this->getSearchActionForSource($driver->getSourceIdentifier());
-        return $urlHelper($route)
-            . '?lookfor='
-            . urlencode(addcslashes($driver->getUniqueID(), '"'))
-            . '&type=ParentID';
+        return $this->routeHelper->getUrlFromRoute(
+            $route,
+            queryParams: [
+                'lookfor' => addcslashes($driver->getUniqueID(), '"'),
+                'type' => 'ParentID',
+            ]
+        );
     }
 
     /**
-     * Return search URL for all versions
+     * Return search URL for all versions.
      *
      * @param AbstractRecord $driver Record driver
      *
@@ -324,7 +310,7 @@ class RecordLinker extends \Laminas\View\Helper\AbstractHelper
     public function getVersionsSearchUrl($driver)
     {
         $route = $this->getVersionsActionForSource($driver->getSourceIdentifier());
-        if (false === $route) {
+        if ($route === null) {
             return '';
         }
 
@@ -333,8 +319,7 @@ class RecordLinker extends \Laminas\View\Helper\AbstractHelper
             'search' => 'versions',
         ];
 
-        $urlHelper = $this->getView()->plugin('url');
-        return $urlHelper($route, [], ['query' => $urlParams]);
+        return $this->routeHelper->getUrlFromRoute($route, queryParams: $urlParams);
     }
 
     /**
@@ -346,8 +331,7 @@ class RecordLinker extends \Laminas\View\Helper\AbstractHelper
      */
     protected function getSearchActionForSource($source)
     {
-        $optionsHelper = $this->getView()->plugin('searchOptions');
-        return $optionsHelper($source)->getSearchAction();
+        return $this->searchOptionsManager->get($source)->getSearchAction();
     }
 
     /**
@@ -355,22 +339,17 @@ class RecordLinker extends \Laminas\View\Helper\AbstractHelper
      * backend.
      *
      * @param string $source Record source identifier.
-     *
-     * @return string|bool
      */
-    protected function getVersionsActionForSource($source)
+    protected function getVersionsActionForSource($source): ?string
     {
-        $optionsHelper = $this->getView()->plugin('searchOptions');
-        return $optionsHelper($source)->getVersionsAction();
+        return $this->searchOptionsManager->get($source)->getVersionsAction();
     }
 
     /**
-     * Get query parameters for a record URL
+     * Get query parameters for a record URL.
      *
      * @param array $options Any additional options:
      * - excludeSearchId (default: false)
-     *
-     * @return array
      */
     protected function getRecordUrlParams(array $options = []): array
     {
@@ -378,7 +357,7 @@ class RecordLinker extends \Laminas\View\Helper\AbstractHelper
             return [];
         }
         $sid = ($this->results ? $this->results->getSearchId() : null)
-            ?? $this->getView()->plugin('searchMemory')->getLastSearchId();
+            ?? $this->memory->getLastSearchId();
         return $sid ? compact('sid') : [];
     }
 }

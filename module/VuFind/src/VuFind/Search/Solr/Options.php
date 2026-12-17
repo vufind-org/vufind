@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Solr aspect of the Search Multi-class (Options)
+ * Solr aspect of the Search Multi-class (Options).
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use VuFind\Config\ConfigManagerInterface;
 use VuFind\Search\Base\DateRangeOptionsInterface;
 
 /**
- * Solr Search Options
+ * Solr Search Options.
  *
  * @category VuFind
  * @package  Search_Solr
@@ -46,44 +46,34 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
     use \VuFind\Search\Options\ViewOptionsTrait;
 
     /**
-     * Facet list action route
-     *
-     * @var string
+     * Facet list action route.
      */
     protected string $facetListAction = 'search-facetlist';
 
     /**
-     * Available sort options for facets
-     *
-     * @var array
+     * Available sort options for facets.
      */
-    protected $facetSortOptions = [
+    protected array $facetSortOptions = [
         '*' => ['count' => 'sort_count', 'index' => 'sort_alphabetic'],
     ];
 
     /**
-     * Relevance sort override for empty searches
-     *
-     * @var ?string
+     * Relevance sort override for empty searches.
      */
-    protected $emptySearchRelevanceOverride;
+    protected ?string $emptySearchRelevanceOverride;
 
     /**
-     * Whether to display record versions
-     *
-     * @var bool
+     * Whether to display record versions.
      */
-    protected $displayRecordVersions;
+    protected bool $displayRecordVersions;
 
     /**
      * Solr field to be used as a tie-breaker.
-     *
-     * @var ?string
      */
-    protected $sortTieBreaker;
+    protected ?string $sortTieBreaker;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param ConfigManagerInterface $configManager Config manager
      */
@@ -163,32 +153,26 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
-    public function getSearchAction()
+    public function getSearchAction(): string
     {
         return 'search-results';
     }
 
     /**
      * Return the route name of the action used for performing advanced searches.
-     * Returns false if the feature is not supported.
-     *
-     * @return string|bool
+     * Returns null if the feature is not supported.
      */
-    public function getAdvancedSearchAction()
+    public function getAdvancedSearchAction(): ?string
     {
         return 'search-advanced';
     }
 
     /**
-     * Return the route name for the facet list action. Returns false to cover
+     * Return the route name for the facet list action. Returns null to cover
      * unimplemented support.
-     *
-     * @return string|bool
      */
-    public function getFacetListAction()
+    public function getFacetListAction(): ?string
     {
         return $this->facetListAction;
     }
@@ -197,8 +181,6 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
      * Override the facet list action (needed for new items).
      *
      * @param string $action New facet list action
-     *
-     * @return void
      */
     public function setFacetListAction(string $action): void
     {
@@ -206,21 +188,20 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
     }
 
     /**
-     * Return the route name for the versions search action or false if disabled.
-     *
-     * @return string|bool
+     * Return the route name for the versions search action. Returns null to cover
+     * unimplemented support.
      */
-    public function getVersionsAction()
+    public function getVersionsAction(): ?string
     {
-        return $this->displayRecordVersions ? 'search-versions' : false;
+        return $this->displayRecordVersions ? 'search-versions' : null;
     }
 
     /**
      * Get the relevance sort override for empty searches.
      *
-     * @return string Sort field or null if not set
+     * @return ?string Sort field or null if not set
      */
-    public function getEmptySearchRelevanceOverride()
+    public function getEmptySearchRelevanceOverride(): ?string
     {
         return $this->emptySearchRelevanceOverride;
     }
@@ -230,17 +211,15 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
      *
      * @return ?string Sort field or null if not set
      */
-    public function getSortTieBreaker()
+    public function getSortTieBreaker(): ?string
     {
         return $this->sortTieBreaker;
     }
 
     /**
      * Does this search backend support scheduled searching?
-     *
-     * @return bool
      */
-    public function supportsScheduledSearch()
+    public function supportsScheduledSearch(): bool
     {
         // Solr supports this!
         return true;
@@ -248,8 +227,6 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
 
     /**
      * Get date range facets.
-     *
-     * @return array
      */
     public function getDateRangeFacets(): array
     {
@@ -258,8 +235,6 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
 
     /**
      * Get full date range facets.
-     *
-     * @return array
      */
     public function getFullDateRangeFacets(): array
     {
@@ -268,8 +243,6 @@ class Options extends \VuFind\Search\Base\Options implements DateRangeOptionsInt
 
     /**
      * Get date range field types in the search index.
-     *
-     * @return array
      */
     public function getDateRangeFieldTypes(): array
     {

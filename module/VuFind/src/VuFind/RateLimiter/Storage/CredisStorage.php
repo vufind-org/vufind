@@ -44,21 +44,21 @@ use Symfony\Component\RateLimiter\Storage\StorageInterface;
 class CredisStorage implements StorageInterface
 {
     /**
-     * Redis version
+     * Redis version.
      *
      * @var int
      */
     protected $redisVersion;
 
     /**
-     * Cache namespace
+     * Cache namespace.
      *
      * @var string
      */
     protected $namespace;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \Credis_Client $redis  Redis connection object
      * @param array          $config Redis configuration
@@ -71,11 +71,9 @@ class CredisStorage implements StorageInterface
     }
 
     /**
-     * Save limiter state
+     * Save limiter state.
      *
      * @param LimiterStateInterface $limiterState Limiter state
-     *
-     * @return void
      */
     public function save(LimiterStateInterface $limiterState): void
     {
@@ -87,11 +85,9 @@ class CredisStorage implements StorageInterface
     }
 
     /**
-     * Get limiter state by ID
+     * Get limiter state by ID.
      *
      * @param string $limiterStateId Limiter state ID
-     *
-     * @return ?LimiterStateInterface
      */
     public function fetch(string $limiterStateId): ?LimiterStateInterface
     {
@@ -100,11 +96,9 @@ class CredisStorage implements StorageInterface
     }
 
     /**
-     * Delete limiter state by ID
+     * Delete limiter state by ID.
      *
      * @param string $limiterStateId Limiter state ID
-     *
-     * @return void
      */
     public function delete(string $limiterStateId): void
     {
@@ -114,11 +108,9 @@ class CredisStorage implements StorageInterface
     }
 
     /**
-     * Create a Redis key from a Limiter state ID
+     * Create a Redis key from a Limiter state ID.
      *
      * @param string $id Limiter state ID
-     *
-     * @return string
      */
     protected function createRedisKey(string $id): string
     {

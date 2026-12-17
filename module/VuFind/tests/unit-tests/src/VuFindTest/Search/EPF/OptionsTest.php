@@ -1,7 +1,7 @@
 <?php
 
 /**
- * EPF Options Test
+ * EPF Options Test.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use VuFind\Search\EPF\Options;
 use VuFindTest\Feature\ConfigRelatedServicesTrait;
 
 /**
- * EPF Options Test
+ * EPF Options Test.
  *
  * @category VuFind
  * @package  Tests
@@ -46,9 +46,7 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
     use ConfigRelatedServicesTrait;
 
     /**
-     * Data provider for testOptions
-     *
-     * @return \Iterator
+     * Data provider for testOptions.
      */
     public static function optionsProvider(): \Iterator
     {
@@ -75,8 +73,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $config    Blender configuration
      * @param string $ebscoView Expected epfView
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('optionsProvider')]
     public function testOptions(array $config, $ebscoView): void

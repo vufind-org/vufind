@@ -50,7 +50,7 @@ class LookupIssnsCommand extends \VuFindSearch\Command\CallMethodCommand
     protected $issns;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param string          $backendId Search backend identifier
      * @param string|string[] $issns     ISSNs to look up
@@ -67,8 +67,6 @@ class LookupIssnsCommand extends \VuFindSearch\Command\CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {

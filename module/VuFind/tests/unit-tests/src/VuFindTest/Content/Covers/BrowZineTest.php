@@ -30,8 +30,6 @@
 namespace VuFindTest\Content\Covers;
 
 use VuFind\Content\Covers\BrowZine;
-use VuFind\Content\Covers\BrowZineFactory;
-use VuFindTest\Container\MockContainer;
 
 /**
  * Unit tests for BrowZine cover loader.
@@ -48,8 +46,6 @@ class BrowZineTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testCoverLoading.
-     *
-     * @return \Iterator
      */
     public static function coverProvider(): \Iterator
     {
@@ -63,13 +59,11 @@ class BrowZineTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test cover loading
+     * Test cover loading.
      *
      * @param array       $ids      Array of IDs to look up
      * @param ?string     $fixture  Fixture to return from backend (null to assume backend will not be called)
      * @param string|bool $expected Expected cover URL
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('coverProvider')]
     public function testCoverLoading(array $ids, ?string $fixture, string|bool $expected): void
@@ -85,10 +79,7 @@ class BrowZineTest extends \PHPUnit\Framework\TestCase
                 }
             );
         }
-        $factory = new BrowZineFactory();
-        $container = new MockContainer($this);
-        $container->set(\VuFindSearch\Service::class, $service);
-        $loader = ($factory)($container, BrowZine::class);
+        $loader = new BrowZine($service, ['https://assets.thirdiron.com/default-journal-cover.png']);
         $this->assertEquals($expected, $loader->getUrl('', 'small', $ids));
     }
 }

@@ -49,9 +49,7 @@ class QueryAdapterTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\FixtureTrait;
 
     /**
-     * Data provider for testConversions
-     *
-     * @return \Iterator
+     * Data provider for testConversions.
      */
     public static function conversionsProvider(): \Iterator
     {
@@ -139,8 +137,7 @@ class QueryAdapterTest extends \PHPUnit\Framework\TestCase
      */
     public function testEmptyRequest()
     {
-        $req = new \Laminas\Stdlib\Parameters([]);
-        $this->assertEquals(new Query(), $this->getQueryAdapter()->fromRequest($req, 'AllFields'));
+        $this->assertEquals(new Query(), $this->getQueryAdapter()->fromRequest([], 'AllFields'));
     }
 
     /**
@@ -170,9 +167,7 @@ class QueryAdapterTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Create a query adapter
-     *
-     * @return QueryAdapterInterface
+     * Create a query adapter.
      */
     protected function getQueryAdapter(): QueryAdapterInterface
     {

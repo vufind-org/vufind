@@ -49,14 +49,12 @@ trait RetryClickTrait
      * @param Session $session  Mink session
      * @param Element $page     Current page element
      * @param string  $selector Selector to click
-     *
-     * @return void
      */
     protected function retryClickWithResizedWindow(Session $session, Element $page, string $selector): void
     {
         // For some reason, the click action does not always succeed here; resizing
         // the window and retrying seems to prevent intermittent test failures.
-        echo "\n\nMink click failed; retrying with resized window!\n";
+        echo "\n\nMink click '{$selector}' failed; retrying with resized window!\n";
         $session->resizeWindow(1280, 200, 'current');
         $this->clickCss($page, $selector);
         $session->resizeWindow(1280, 768, 'current');

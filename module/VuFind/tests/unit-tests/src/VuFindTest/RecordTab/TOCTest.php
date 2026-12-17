@@ -1,7 +1,7 @@
 <?php
 
 /**
- * TOC Test Class
+ * TOC Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\RecordTab;
 use VuFind\RecordTab\TOC;
 
 /**
- * TOC Test Class
+ * TOC Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -46,8 +46,6 @@ class TOCTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
@@ -58,8 +56,6 @@ class TOCTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsActive.
-     *
-     * @return \Iterator
      */
     public static function isActiveProvider(): \Iterator
     {
@@ -72,8 +68,6 @@ class TOCTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $toc            TOC from record driver
      * @param bool   $expectedResult Expected return value from isActive
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isActiveProvider')]
     public function testIsActive(string $toc, bool $expectedResult): void

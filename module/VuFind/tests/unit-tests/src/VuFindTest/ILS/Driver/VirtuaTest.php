@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * PHP version 8
  *
@@ -37,7 +37,7 @@ use VuFindTest\Feature\FixtureTrait;
 use VuFindTest\Feature\ReflectionTrait;
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * @category VuFind
  * @package  Tests
@@ -51,7 +51,7 @@ class VirtuaTest extends \PHPUnit\Framework\TestCase
     use ReflectionTrait;
 
     /**
-     * Default test configuration
+     * Default test configuration.
      *
      * @var array
      */
@@ -75,9 +75,7 @@ class VirtuaTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider for testing getMyProfile
-     *
-     * @return Generator
+     * Data provider for testing getMyProfile.
      */
     public static function getTestGetMyProfileData(): Generator
     {
@@ -168,12 +166,10 @@ class VirtuaTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test get my profile
+     * Test get my profile.
      *
      * @param array $profiles Profiles mocking db select
      * @param array $expected Expected results
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestGetMyProfileData')]
     public function testGetMyProfile(array $profiles, array $expected): void
@@ -186,14 +182,12 @@ class VirtuaTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Generate a new driver to return responses set in a json fixture
+     * Generate a new driver to return responses set in a json fixture.
      *
      * Overwrites $this->driver
      *
      * @param ?array      $config Driver configuration (null to use default)
      * @param ?MockObject $db     Db mock object.
-     *
-     * @return MockObject&Virtua
      */
     protected function createConnector(?array $config = null, ?MockObject $db = null): MockObject&Virtua
     {

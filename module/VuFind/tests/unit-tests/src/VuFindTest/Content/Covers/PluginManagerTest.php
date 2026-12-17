@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Content Covers Plugin Manager Test Class
+ * Content Covers Plugin Manager Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\Covers\Content;
 use VuFind\Content\Covers\PluginManager;
 
 /**
- * Content Covers Plugin Manager Test Class
+ * Content Covers Plugin Manager Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -43,22 +43,19 @@ use VuFind\Content\Covers\PluginManager;
 class PluginManagerTest extends \PHPUnit\Framework\TestCase
 {
     use \VuFindTest\Feature\ReflectionTrait;
+    use \VuFindTest\Feature\ServiceManagerTrait;
 
     /**
-     * Test results.
-     *
-     * @return void
+     * Test that the "shared by default" setting is correctly configured.
      */
-    public function testShareByDefault(): void
+    public function testSharedByDefault(): void
     {
-        $pm = new PluginManager(new \VuFindTest\Container\MockContainer($this));
+        $pm = $this->getServiceManager()->get(PluginManager::class);
         $this->assertTrue($this->getProperty($pm, 'sharedByDefault'));
     }
 
     /**
      * Test expected interface.
-     *
-     * @return void
      */
     public function testExpectedInterface(): void
     {

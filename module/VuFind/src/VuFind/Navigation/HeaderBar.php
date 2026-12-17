@@ -1,7 +1,7 @@
 <?php
 
 /**
- * HeaderBar section plugin
+ * HeaderBar section plugin.
  *
  * PHP version 8
  *
@@ -29,17 +29,20 @@
 
 namespace VuFind\Navigation;
 
-use Laminas\Http\Request;
-use Laminas\View\Model\ViewModel;
+use Laminas\Http\PhpEnvironment\Request;
+use Symfony\Component\Yaml\Yaml;
 use VuFind\Auth\Manager;
 use VuFind\Cart;
 use VuFind\I18n\Locale\LocaleSettings;
+use VuFind\Section\SectionServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\GlobalsContainer;
 
 use function array_key_exists;
 use function count;
 
 /**
- * HeaderBar section plugin
+ * HeaderBar section plugin.
  *
  * @category VuFind
  * @package  Navigation
@@ -50,23 +53,28 @@ use function count;
 class HeaderBar extends AbstractMenu
 {
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param array          $sectionConfig  Menu configuration
-     * @param array          $config         Main configuration
-     * @param Cart           $cart           Cart
-     * @param Manager        $authManager    Authentication manager
-     * @param ViewModel      $viewModel      View model
-     * @param LocaleSettings $localeSettings Locale settings
-     * @param Request        $request        Request
+     * @param SectionServiceInterface $sectionService   Section service
+     * @param array                   $sectionConfig    Section configuration
+     * @param array                   $config           Main configuration
+     * @param Cart                    $cart             Cart
+     * @param Manager                 $authManager      Authentication manager
+     * @param GlobalsContainer        $globalsContainer Global data container
+     * @param LocaleSettings          $localeSettings   Locale settings
+     * @param Request                 $request          Request
      */
     public function __construct(
+        SectionServiceInterface $sectionService,
+        #[Autowire(config: 'HeaderBar')]
         array $sectionConfig,
-        protected array $config,
+        #[Autowire(config: 'config')]
+        array $config,
         protected Cart $cart,
         protected Manager $authManager,
-        protected ViewModel $viewModel,
+        protected GlobalsContainer $globalsContainer,
         protected LocaleSettings $localeSettings,
+        #[Autowire(service: 'Request')]
         protected Request $request
     ) {
         $this->addRequiredSettings(
@@ -90,7 +98,7 @@ class HeaderBar extends AbstractMenu
             ],
             self::ITEM_CONTEXT
         );
-        parent::__construct($sectionConfig);
+        parent::__construct($sectionService, $sectionConfig, $config);
     }
 
     /**
@@ -103,8 +111,6 @@ class HeaderBar extends AbstractMenu
      * @param string               $setting    Setting key
      * @param array<string, mixed> $context    Setting keys and values to be used in evaluation (optional)
      * @param string               $contextKey Key identifying the context (optional)
-     *
-     * @return bool
      */
     public function isRequiredSetting(
         string $setting,
@@ -113,9 +119,9 @@ class HeaderBar extends AbstractMenu
     ): bool {
         if ($contextKey === self::ITEM_CONTEXT) {
             // Conditional requirement checks.
-            $diff = array_diff(['route', 'url', 'template'], [$setting]);
-            if (count($diff) === 2) {
-                // Setting is one of the three. If one of the two other settings
+            $diff = array_diff(['route', 'url', 'template', 'submenuItems'], [$setting]);
+            if (count($diff) === 3) {
+                // Setting is one of the four. If one of the three other settings
                 // exists then this setting is optional.
                 return count(array_intersect($diff, array_keys($context))) === 0;
             }
@@ -129,8 +135,6 @@ class HeaderBar extends AbstractMenu
 
     /**
      * Return context variables that can be used to render the section.
-     *
-     * @return array
      */
     public function getSectionContext(): array
     {
@@ -142,50 +146,43 @@ class HeaderBar extends AbstractMenu
     }
 
     /**
-     * Get default menu configuration
-     *
-     * @return array
+     * Get default menu configuration.
      */
     public static function getDefaultMenuConfig(): array
     {
-        return [
-            'Header' => [
-                'MenuItems' => [
-                    [
-                        'label' => 'Feedback',
-                        'route' => 'feedback-home',
-                        'icon' => 'feedback',
-                        'checkMethod' => 'checkFeedback',
-                        'attributes' => [
-                            'id' => 'feedbackLink',
-                            'data-lightbox' => 'data-lightbox',
-                        ],
-                    ],
-                    [
-                        'template' => 'Section/HeaderBar/HeaderBar-cart.phtml',
-                        'checkMethod' => 'checkCart',
-                    ],
-                    [
-                        'template' => 'Section/HeaderBar/HeaderBar-account.phtml',
-                        'checkMethod' => 'checkAccount',
-                    ],
-                    [
-                        'template' => 'Section/HeaderBar/HeaderBar-themeOptions.phtml',
-                        'checkMethod' => 'checkThemeOptions',
-                    ],
-                    [
-                        'template' => 'Section/HeaderBar/HeaderBar-allLangs.phtml',
-                        'checkMethod' => 'checkAllLangs',
-                    ],
-                ],
-            ],
-        ];
+        $yaml = <<<YAML
+            Header:
+              MenuItems:
+                - label: 'Feedback'
+                  route: feedback-home
+                  icon: feedback
+                  checkMethod: checkFeedback
+                  attributes:
+                    id: feedbackLink
+                    data-lightbox: data-lightbox
+                  siteMapPageTemplate: Section/SiteMap/SiteMap-feedback.phtml
+
+                - template: Section/HeaderBar/HeaderBar-cart.phtml
+                  checkMethod: checkCart
+                  siteMapPageTemplate: Section/SiteMap/SiteMap-cart.phtml
+
+                - template: Section/HeaderBar/HeaderBar-account.phtml
+                  checkMethod: checkAccount
+                  siteMapPageTemplate: Section/SiteMap/SiteMap-account.phtml
+
+                - template: Section/HeaderBar/HeaderBar-themeOptions.phtml
+                  checkMethod: checkThemeOptions
+                  excludeFromSiteMapPage: true
+
+                - template: Section/HeaderBar/HeaderBar-allLangs.phtml
+                  checkMethod: checkAllLangs
+                  excludeFromSiteMapPage: true
+            YAML;
+        return Yaml::parse($yaml);
     }
 
     /**
-     * Check whether to show feedback item
-     *
-     * @return bool
+     * Check whether to show feedback item.
      */
     public function checkFeedback(): bool
     {
@@ -193,9 +190,7 @@ class HeaderBar extends AbstractMenu
     }
 
     /**
-     * Check whether to show cart item
-     *
-     * @return bool
+     * Check whether to show cart item.
      */
     public function checkCart(): bool
     {
@@ -203,9 +198,7 @@ class HeaderBar extends AbstractMenu
     }
 
     /**
-     * Check whether to show account item
-     *
-     * @return bool
+     * Check whether to show account item.
      */
     public function checkAccount(): bool
     {
@@ -213,20 +206,16 @@ class HeaderBar extends AbstractMenu
     }
 
     /**
-     * Check whether to show theme options item
-     *
-     * @return bool
+     * Check whether to show theme options item.
      */
     public function checkThemeOptions(): bool
     {
-        return ($options = $this->viewModel->getVariable('themeOptions'))
+        return ($options = $this->globalsContainer['themeOptions'])
             && (count($options) > 1);
     }
 
     /**
-     * Check whether to show all languages item
-     *
-     * @return bool
+     * Check whether to show all languages item.
      */
     public function checkAllLangs(): bool
     {

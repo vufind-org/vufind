@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SearchTabs view helper Test Class
+ * SearchTabs view helper Test Class.
  *
  * PHP version 8
  *
@@ -30,19 +30,17 @@
 namespace VuFindTest\View\Helper\Root;
 
 use Laminas\Http\Request;
-use Laminas\View\Helper\Url;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Record\Loader;
 use VuFind\Search\Results\PluginManager as ResultsPluginManager;
 use VuFind\Search\SearchTabsHelper;
 use VuFind\Search\Solr\Params;
 use VuFind\Search\Solr\Results;
-use VuFind\View\Helper\Root\SearchMemory;
 use VuFind\View\Helper\Root\SearchTabs;
 use VuFindSearch\Service as SearchService;
 
 /**
- * SearchTabs view helper Test Class
+ * SearchTabs view helper Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -55,15 +53,12 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\ViewTrait;
 
     /**
-     * Data provider for testGetCurrentHiddenFilterParams
-     *
-     * @return \Iterator
+     * Data provider for testGetCurrentHiddenFilterParams.
      */
     public static function getCurrentHiddenFilterParamsProvider(): \Iterator
     {
         yield [
             [],
-            2,
             [],
             1,
             '',
@@ -73,7 +68,6 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
                 'first' => 'foo',
                 'second' => 'bar',
             ],
-            1,
             [
                 'last' => ['foo'],
             ],
@@ -83,7 +77,6 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
         ];
         yield [
             [],
-            1,
             [
                 'last' => ['foo'],
             ],
@@ -93,27 +86,22 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getCurrentHiddenFilterParams method
+     * Test getCurrentHiddenFilterParams method.
      *
      * @param array  $currentFilters   Current hidden filters
-     * @param int    $filtersCalls     Number of expected calls to get filters
      * @param array  $lastFilters      Hidden filters for last search
      * @param int    $lastFiltersCalls Number of expected calls to get last filters
      * @param string $expected         Expected results
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getCurrentHiddenFilterParamsProvider')]
     public function testGetCurrentHiddenFilterParams(
         array $currentFilters,
-        int $filtersCalls,
         array $lastFilters,
         int $lastFiltersCalls,
         string $expected
     ): void {
         $helper = $this->getHelper(
             $currentFilters,
-            $filtersCalls,
             $lastFilters,
             $lastFiltersCalls
         );
@@ -129,29 +117,24 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getTabConfig method
-     *
-     * @return void
+     * Test getTabConfig method.
      */
     public function testGetTabConfig(): void
     {
         $helper = $this->getHelper(
             [],
-            0,
             [],
             0,
             [
                 'Solr' => 'Local Index',
                 'Solr:filtered' => 'Local Journals',
             ],
-            4,
             [
                 'Solr:filtered' => [
                     'building:"main"',
                     'format:"journal"',
                 ],
-            ],
-            4
+            ]
         );
 
         $expected = [
@@ -197,22 +180,18 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getHiddenFilters method
-     *
-     * @return void
+     * Test getHiddenFilters method.
      */
     public function testGetHiddenFilters(): void
     {
         $helper = $this->getHelper(
             [],
-            0,
             [],
             0,
             [
                 'Solr' => 'Local Index',
                 'Dolr' => 'Local Index',
             ],
-            4,
             [
                 'Solr' => [
                     'building:"main"',
@@ -221,8 +200,7 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
                 'Dolr' => [
                     'building:"dolr"',
                 ],
-            ],
-            4
+            ]
         );
 
         $this->assertEquals(
@@ -244,28 +222,20 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a SearchTabs helper
+     * Get a SearchTabs helper.
      *
-     * @param array $filters              Current filters
-     * @param int   $filtersCalls         Number of expected calls to get filters
-     * @param array $lastFilters          Last filters
-     * @param int   $lastFiltersCalls     Number of expected calls to get last filters
-     * @param array $tabConfig            Tab configuration
-     * @param int   $tabConfigCalls       Number of expected calls to get tab config
-     * @param array $tabFilterConfig      Tab filter configuration
-     * @param int   $tabFilterConfigCalls Number of expected calls to get tab filter config
-     *
-     * @return SearchTabs
+     * @param array $filters          Current filters
+     * @param array $lastFilters      Last filters
+     * @param int   $lastFiltersCalls Number of expected calls to get last filters
+     * @param array $tabConfig        Tab configuration
+     * @param array $tabFilterConfig  Tab filter configuration
      */
     protected function getHelper(
         array $filters,
-        int $filtersCalls,
         array $lastFilters,
         int $lastFiltersCalls,
         array $tabConfig = [],
-        int $tabConfigCalls = 0,
         array $tabFilterConfig = [],
-        int $tabFilterConfigCalls = 0
     ): SearchTabs {
         $searchService = $this->createMock(SearchService::class);
         $recordLoader = $this->createMock(Loader::class);
@@ -283,34 +253,32 @@ class SearchTabsTest extends \PHPUnit\Framework\TestCase
             $request->getQuery()->hiddenFilters = $queryFilters;
         }
 
-        $url = $this->createMock(Url::class);
+        $url = $this->createMock(\VuFind\View\Helper\Root\Url::class);
+
         $searchTabsHelper = new SearchTabsHelper(
             $resultsPM,
             $tabConfig,
             $tabFilterConfig,
             $request,
-            [
-                'Solr:filtered' => 'logged-in',
-            ]
+            ['Solr:filtered' => 'logged-in']
         );
-        $searchMemory = $this->createMock(SearchMemory::class);
+
+        $searchMemory = $this->createMock(\VuFind\View\Helper\Root\SearchMemory::class);
         $searchMemory->expects($this->exactly($lastFiltersCalls))
             ->method('getLastHiddenFilters')
             ->willReturn($lastFilters);
-        $plugins = compact('searchMemory');
-        $helper = new SearchTabs($resultsPM, $url, $searchTabsHelper);
-        $helper->setView($this->getPhpRenderer($plugins));
+
+        $helper = new SearchTabs($resultsPM, $url, $searchTabsHelper, $searchMemory);
         return $helper;
     }
 
     /**
-     * Get a Solr Params object
-     *
-     * @return Params
+     * Get a Solr Params object.
      */
     protected function getSolrParams(): Params
     {
         $solrOptions = $this->createMock(\VuFind\Search\Solr\Options::class);
+        $solrOptions->method('getSearchIni')->willReturn('searches');
         $solrOptions->method('getSearchClassId')->willReturn('Solr');
         $solrOptions->method('getDefaultLimit')->willReturn(20);
         $configManager = $this->createMock(ConfigManagerInterface::class);

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Unit tests for Lucene syntax helper
+ * Unit tests for Lucene syntax helper.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\Backend\Solr;
 use VuFindSearch\Backend\Solr\LuceneSyntaxHelper;
 
 /**
- * Unit tests for Lucene syntax helper
+ * Unit tests for Lucene syntax helper.
  *
  * @category VuFind
  * @package  Search
@@ -45,9 +45,7 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\ReflectionTrait;
 
     /**
-     * Data provider for testCapitalizeBooleans
-     *
-     * @return \Iterator
+     * Data provider for testCapitalizeBooleans.
      */
     public static function capitalizeBooleansProvider(): \Iterator
     {
@@ -82,10 +80,8 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     /**
      * Test capitalizeBooleans functionality.
      *
-     * @param $input    Input to test
-     * @param $expected Expected output
-     *
-     * @return void
+     * @param string $input    Input to test
+     * @param string $expected Expected output
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('capitalizeBooleansProvider')]
     public function testCapitalizeBooleans(string $input, string $expected): void
@@ -96,8 +92,6 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that booleans are detected properly.
-     *
-     * @return void
      */
     public function testContainsBooleans(): void
     {
@@ -118,8 +112,6 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the selective capitalization functionality of capitalizeBooleans.
-     *
-     * @return void
      */
     public function testSelectiveBooleanCapitalization(): void
     {
@@ -149,8 +141,6 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getBoolsToCap().
-     *
-     * @return void
      */
     public function testGetBoolsToCap(): void
     {
@@ -194,8 +184,6 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test hasCaseSensitiveBooleans().
-     *
-     * @return void
      */
     public function testHasCaseSensitiveBooleans(): void
     {
@@ -220,9 +208,7 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider for testCapitalizeRanges
-     *
-     * @return \Iterator
+     * Data provider for testCapitalizeRanges.
      */
     public static function capitalizeRangesProvider(): \Iterator
     {
@@ -259,10 +245,8 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     /**
      * Test capitalizeRanges functionality.
      *
-     * @param $input    Input to test
-     * @param $expected Expected output
-     *
-     * @return void
+     * @param string $input    Input to test
+     * @param string $expected Expected output
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('capitalizeRangesProvider')]
     public function testCapitalizeRanges(string $input, string $expected): void
@@ -272,9 +256,7 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test advanced query detection (default settings)
-     *
-     * @return void
+     * Test advanced query detection (default settings).
      */
     public function testContainsAdvancedLuceneSyntaxWithDefaults(): void
     {
@@ -316,9 +298,7 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test advanced query detection (with case insensitivity)
-     *
-     * @return void
+     * Test advanced query detection (with case insensitivity).
      */
     public function testContainsAdvancedLuceneSyntaxWithCaseInsensitivity(): void
     {
@@ -338,9 +318,7 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test case insensitive range normalization
-     *
-     * @return void
+     * Test case insensitive range normalization.
      */
     public function testCaseInsensitiveRangeNormalization(): void
     {
@@ -353,9 +331,7 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider for testColonNormalization
-     *
-     * @return \Iterator
+     * Data provider for testColonNormalization.
      */
     public static function colonNormalizationProvider(): \Iterator
     {
@@ -371,12 +347,10 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test colon normalization
+     * Test colon normalization.
      *
-     * @param $input    Input to test
-     * @param $expected Expected output
-     *
-     * @return void
+     * @param string $input    Input to test
+     * @param string $expected Expected output
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('colonNormalizationProvider')]
     public function testColonNormalization(string $input, string $expected): void
@@ -390,8 +364,6 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testExtractSearchTerms.
-     *
-     * @return \Iterator
      */
     public static function extractSearchTermsProvider(): \Iterator
     {
@@ -417,12 +389,10 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test search term extraction
+     * Test search term extraction.
      *
-     * @param $input    Input to test
-     * @param $expected Expected output
-     *
-     * @return void
+     * @param string $input    Input to test
+     * @param string $expected Expected output
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('extractSearchTermsProvider')]
     public function testExtractSearchTerms(string $input, string $expected): void
@@ -432,9 +402,7 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider for testUnquotedNormalization
-     *
-     * @return \Iterator
+     * Data provider for testUnquotedNormalization.
      */
     public static function unquotedNormalizationProvider(): \Iterator
     {
@@ -491,7 +459,7 @@ class LuceneSyntaxHelperTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test normalization of unquoted special characters
+     * Test normalization of unquoted special characters.
      *
      * @param string $input    Input string
      * @param string $expected Expected result

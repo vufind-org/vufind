@@ -44,9 +44,7 @@ use VuFindSearch\Command\AlphabeticBrowseCommand;
 class AlphabeticBrowseCommandTest extends TestCase
 {
     /**
-     * Test that the command works as expected
-     *
-     * @return void
+     * Test that the command works as expected.
      */
     public function testCommand(): void
     {

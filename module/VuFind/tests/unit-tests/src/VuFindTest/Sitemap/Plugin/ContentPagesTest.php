@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ContentPages Plugin Test Class
+ * ContentPages Plugin Test Class.
  *
  * PHP version 8
  *
@@ -31,14 +31,13 @@ namespace VuFindTest\Sitemap\Plugin;
 
 use Laminas\Router\RouteStackInterface;
 use VuFind\Sitemap\Plugin\ContentPages;
-use VuFind\Sitemap\Plugin\ContentPagesFactory;
 use VuFindTest\Container\MockContainer;
 use VuFindTheme\ThemeInfo;
 
 use function func_get_args;
 
 /**
- * ContentPages Plugin Test Class
+ * ContentPages Plugin Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,17 +47,18 @@ use function func_get_args;
  */
 class ContentPagesTest extends \PHPUnit\Framework\TestCase
 {
+    use \VuFindTest\Feature\AutowireTrait;
     use \VuFindTest\Feature\ConfigRelatedServicesTrait;
 
     /**
-     * Mock container
+     * Mock container.
      *
      * @var MockContainer
      */
     protected $container = null;
 
     /**
-     * Theme data for testing
+     * Theme data for testing.
      *
      * @var array
      */
@@ -111,8 +111,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -120,13 +118,11 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a ContentPages object from its factory
+     * Get a ContentPages object from its factory.
      *
      * @param array                $config    Configuration
      * @param ?RouteStackInterface $router    Router object
      * @param ?ThemeInfo           $themeInfo ThemeInfo object
-     *
-     * @return ContentPages
      */
     protected function getContentPages(
         array $config = [],
@@ -144,14 +140,11 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
         $this->container
             ->set(ThemeInfo::class, $themeInfo ?? $this->getMockThemeInfo());
         // Build the object:
-        $factory = new ContentPagesFactory();
-        return $factory($this->container, ContentPages::class);
+        return $this->getAutowiredObject(ContentPages::class, $this->container);
     }
 
     /**
-     * Get mock router object
-     *
-     * @return RouteStackInterface
+     * Get mock router object.
      */
     protected function getMockRouter(): RouteStackInterface
     {
@@ -169,9 +162,7 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get mock ThemeInfo object
-     *
-     * @return ThemeInfo
+     * Get mock ThemeInfo object.
      */
     protected function getMockThemeInfo(): ThemeInfo
     {
@@ -187,8 +178,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test URL generation without languages.
-     *
-     * @return void
      */
     public function testWithoutLanguages(): void
     {
@@ -210,8 +199,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test URL generation with languages.
-     *
-     * @return void
      */
     public function testWithLanguages(): void
     {

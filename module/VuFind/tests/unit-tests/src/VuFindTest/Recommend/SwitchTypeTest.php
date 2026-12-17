@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SwitchType Test Class
+ * SwitchType Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\Recommend;
 use VuFind\Recommend\SwitchType;
 
 /**
- * SwitchType Test Class
+ * SwitchType Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -44,8 +44,6 @@ class SwitchTypeTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for testGetNewHandlerName.
-     *
-     * @return \Iterator
      */
     public static function newHandlerNameProvider(): \Iterator
     {
@@ -58,8 +56,6 @@ class SwitchTypeTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $settings       Settings from searches.ini
      * @param string $expectedResult Expected return value from isActive
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('newHandlerNameProvider')]
     public function testGetNewHandlerName(string $settings, string $expectedResult): void
@@ -71,8 +67,6 @@ class SwitchTypeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetNewHandler.
-     *
-     * @return \Iterator
      */
     public static function newHandlerProvider(): \Iterator
     {
@@ -87,8 +81,6 @@ class SwitchTypeTest extends \PHPUnit\Framework\TestCase
      * @param string      $settings       Settings from searches.ini
      * @param string      $searchHandler  Settings from searches.ini
      * @param bool|string $expectedResult Expected return value from isActive
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('newHandlerProvider')]
     public function testGetNewHandler(string $settings, string $searchHandler, $expectedResult): void
@@ -108,8 +100,6 @@ class SwitchTypeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test get results stored in the object.
-     *
-     * @return void
      */
     public function testGetResults(): void
     {

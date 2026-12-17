@@ -51,14 +51,14 @@ class RawJsonSearchCommand extends \VuFindSearch\Command\CallMethodCommand
     use QueryOffsetLimitTrait;
 
     /**
-     * If json should be returned as an array instead an object
+     * If json should be returned as an array instead an object.
      *
      * @var ?bool
      */
     protected $asArray = null;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param string        $backendId Search backend identifier
      * @param AbstractQuery $query     Search query string
@@ -89,8 +89,6 @@ class RawJsonSearchCommand extends \VuFindSearch\Command\CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {
@@ -107,8 +105,6 @@ class RawJsonSearchCommand extends \VuFindSearch\Command\CallMethodCommand
      * useful as the final step in execute() implementations.
      *
      * @param mixed $result Result of execution.
-     *
-     * @return CommandInterface
      */
     protected function finalizeExecution($result): CommandInterface
     {

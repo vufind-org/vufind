@@ -57,7 +57,7 @@ class RateLimiterManagerFactory implements FactoryInterface
     use GetServiceTrait;
 
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -81,8 +81,9 @@ class RateLimiterManagerFactory implements FactoryInterface
 
         $this->serviceLocator = $container;
 
-        $yamlReader = $container->get(\VuFind\Config\YamlReader::class);
-        $config = $yamlReader->get('RateLimiter.yaml');
+        $config = $container
+            ->get(\VuFind\Config\ConfigManagerInterface::class)
+            ->getConfigArray('RateLimiter');
 
         $authManager = $container->get(\VuFind\Auth\Manager::class);
         $request = $container->get('Request');
@@ -97,7 +98,7 @@ class RateLimiterManagerFactory implements FactoryInterface
 
         if (
             ($config['Turnstile']['enabled'] ?? false)
-            && (strtolower($config['Storage']['adapter']) != 'redis')
+            && (strtolower($config['Storage']['adapter']) !== 'redis')
         ) {
             $turnstile = $container->get(\VuFind\RateLimiter\Turnstile\Turnstile::class);
             $rateLimiterManager->setTurnstile($turnstile);
@@ -107,15 +108,13 @@ class RateLimiterManagerFactory implements FactoryInterface
     }
 
     /**
-     * Get rate limiter
+     * Get rate limiter.
      *
      * @param array   $config        Rate limiter configuration
      * @param string  $policyId      Policy ID
      * @param string  $clientIp      Client's IP address
      * @param ?string $userId        User ID or null if not logged in
      * @param string  $configSection Section of $config to get the rate limiter settings
-     *
-     * @return LimiterInterface
      */
     protected function getRateLimiter(
         array $config,
@@ -147,12 +146,10 @@ class RateLimiterManagerFactory implements FactoryInterface
     }
 
     /**
-     * Create cache for the rate limiter
+     * Create cache for the rate limiter.
      *
      * @param array  $config          Rate limiter configuration
      * @param string $namespaceSuffix Qualifier for the namespace
-     *
-     * @return ?StorageInterface
      */
     protected function createCache(array $config, string $namespaceSuffix): StorageInterface
     {
@@ -173,11 +170,9 @@ class RateLimiterManagerFactory implements FactoryInterface
     }
 
     /**
-     * Create Redis cache for the rate limiter
+     * Create Redis cache for the rate limiter.
      *
      * @param array $storageConfig Storage configuration
-     *
-     * @return ?StorageInterface
      */
     protected function createRedisCache(array $storageConfig): StorageInterface
     {

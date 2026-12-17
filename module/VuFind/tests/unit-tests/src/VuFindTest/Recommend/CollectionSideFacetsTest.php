@@ -1,7 +1,7 @@
 <?php
 
 /**
- * CollectionSideFacets recommendation module Test Class
+ * CollectionSideFacets recommendation module Test Class.
  *
  * PHP version 8
  *
@@ -29,10 +29,11 @@
 
 namespace VuFindTest\Recommend;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Recommend\CollectionSideFacets;
 
 /**
- * CollectionSideFacets recommendation module Test Class
+ * CollectionSideFacets recommendation module Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -45,7 +46,7 @@ class CollectionSideFacetsTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\SolrSearchObjectTrait;
 
     /**
-     * Test "getResults"
+     * Test "getResults".
      *
      * @return void
      */
@@ -59,12 +60,10 @@ class CollectionSideFacetsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a fully configured module
+     * Get a fully configured module.
      *
      * @param ?\VuFind\Search\Solr\Results $results  results object
      * @param string                       $settings settings
-     *
-     * @return CollectionSideFacets
      */
     protected function getSideFacets(
         ?\VuFind\Search\Solr\Results $results = null,
@@ -74,7 +73,7 @@ class CollectionSideFacetsTest extends \PHPUnit\Framework\TestCase
         $sf->setConfig($settings);
         $sf->init(
             $results->getParams(),
-            new \Laminas\Stdlib\Parameters([])
+            []
         );
         $sf->process($results ?? $this->getSolrResults());
         return $sf;
@@ -84,10 +83,8 @@ class CollectionSideFacetsTest extends \PHPUnit\Framework\TestCase
      * Get a mock params object.
      *
      * @param \VuFindSearch\Query\Query $query Query to include in container.
-     *
-     * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($query = null)
+    protected function getMockParams($query = null): MockObject&\VuFind\Search\Solr\Params
     {
         if (null === $query) {
             $query = new \VuFindSearch\Query\Query('foo', 'bar');

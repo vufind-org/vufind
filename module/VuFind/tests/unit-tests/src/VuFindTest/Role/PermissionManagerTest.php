@@ -1,7 +1,7 @@
 <?php
 
 /**
- * PermissionManager Test Class
+ * PermissionManager Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\Role;
 use VuFind\Role\PermissionManager;
 
 /**
- * PermissionManager Test Class
+ * PermissionManager Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -44,8 +44,6 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Sample configuration with various config options.
-     *
-     * @var array
      */
     protected array $permissionConfig = [
         'permission.all' => [
@@ -62,9 +60,7 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
     ];
 
     /**
-     * Test getAllConfiguredPermissions()
-     *
-     * @return void
+     * Test getAllConfiguredPermissions().
      */
     public function testGetAllConfiguredPermissions(): void
     {
@@ -76,9 +72,7 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test a non existent permission section
-     *
-     * @return void
+     * Test a non existent permission section.
      */
     public function testNonExistentPermission(): void
     {
@@ -88,9 +82,7 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test an existing permission section
-     *
-     * @return void
+     * Test an existing permission section.
      */
     public function testExistentPermission(): void
     {
@@ -100,9 +92,7 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test an existing permission section in an array
-     *
-     * @return void
+     * Test an existing permission section in an array.
      */
     public function testExistentPermissionInArray(): void
     {
@@ -112,14 +102,12 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test a granted permission
-     *
-     * @return void
+     * Test a granted permission.
      */
     public function testGrantedPermission(): void
     {
         $pm = new PermissionManager($this->permissionConfig);
-        $mockAuth = $this->createMock(\Lmc\Rbac\Mvc\Service\AuthorizationService::class);
+        $mockAuth = $this->createMock(\VuFind\Service\AuthorizationService::class);
         $mockAuth->method('isGranted')->willReturn(true);
         $pm->setAuthorizationService($mockAuth);
 
@@ -127,14 +115,14 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test a denied permission
+     * Test a denied permission.
      *
      * @return void
      */
     public function testDeniedPermission()
     {
         $pm = new PermissionManager($this->permissionConfig);
-        $mockAuth = $this->createMock(\Lmc\Rbac\Mvc\Service\AuthorizationService::class);
+        $mockAuth = $this->createMock(\VuFind\Service\AuthorizationService::class);
         $mockAuth->method('isGranted')->willReturn(false);
         $pm->setAuthorizationService($mockAuth);
 

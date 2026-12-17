@@ -9,6 +9,7 @@
 #   - MenuItems: items shown in the menu - required
 #   - checkMethod: the name of a FooterMenu section plugin method to perform
 #     a check whether to show the group. If omitted, group will always display.
+#   - excludeFromSiteMapPage: set true to exclude group from the site map page
 #
 # Array keys for every menu item could be:
 #   - label: the text shown as link, will be translated - required
@@ -18,6 +19,7 @@
 #   - checkMethod: the name of a FooterMenu section plugin method to perform
 #     a check whether to show the item. If omitted, item will always display.
 #   - attributes: additional attributes for the menu item's <a> tag
+#   - excludeFromSiteMapPage: set true to exclude item from the site map page
 #
 # You can use checkMethod: alwaysFail to disable specific inherited groups or items
 # in local configuration. If you wish to completely override the default
@@ -28,7 +30,7 @@ footer-left:
   label: footer_header_search_options
   MenuItems:
     - label: 'Search History'
-      route: search-history
+      route: searchhistory-list
 
     - label: 'Advanced Search'
       route: search-advanced
@@ -50,6 +52,7 @@ footer-center:
 
     - label: 'New Items'
       route: search-newitem
+      checkMethod: checkNewItemsSettings
 
 footer-right:
   label: footer_header_need_help
@@ -65,7 +68,7 @@ footer-right:
     - label: 'Ask a Librarian'
       route: content-page
       routeParams:
-        page: askLibrary
+        page: asklibrary
 
     - label: 'FAQs'
       route: content-page
@@ -78,3 +81,7 @@ footer-right:
       attributes:
         data-cc: show-preferencesModal
         aria-haspopup: dialog
+
+    - label: 'Site Map'
+      route: sitemap-home
+      checkMethod: checkSiteMapPage

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * IpRange ServerParam Test Class
+ * IpRange ServerParam Test Class.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use VuFind\Net\IpAddressUtils;
 use VuFind\Role\PermissionProvider\IpRange;
 
 /**
- * IpRange ServerParam Test Class
+ * IpRange ServerParam Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,8 +48,6 @@ class IpRangeTest extends \PHPUnit\Framework\TestCase
      *
      * @param string         $ipAddr IP address to send to provider.
      * @param IpAddressUtils $utils  IP address utils to use
-     *
-     * @return IpRange
      */
     protected function getPermissionProvider($ipAddr, IpAddressUtils $utils): IpRange
     {

@@ -44,9 +44,7 @@ use VuFind\OAuth2\Repository\ScopeRepository;
 class ScopeRepositoryTest extends AbstractTokenRepositoryTestCase
 {
     /**
-     * Data provider for testScopeRepository
-     *
-     * @return \Iterator
+     * Data provider for testScopeRepository.
      */
     public static function getTestScopeRepositoryData(): \Iterator
     {
@@ -56,14 +54,12 @@ class ScopeRepositoryTest extends AbstractTokenRepositoryTestCase
     }
 
     /**
-     * Test scope repository
+     * Test scope repository.
      *
      * @param string $scopeId Scope ID
      * @param string $desc    Expected description
      * @param bool   $hidden  Expected hidden value
      * @param bool   $ils     Expected "ILS Needed" value
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestScopeRepositoryData')]
     public function testScopeRepository(
@@ -102,9 +98,7 @@ class ScopeRepositoryTest extends AbstractTokenRepositoryTestCase
     }
 
     /**
-     * Test scope repository with invalid id
-     *
-     * @return void
+     * Test scope repository with invalid id.
      */
     public function testScopeRepositoryWithInvalidId(): void
     {
@@ -121,9 +115,7 @@ class ScopeRepositoryTest extends AbstractTokenRepositoryTestCase
     }
 
     /**
-     * Test scope repository with invalid configuration
-     *
-     * @return void
+     * Test scope repository with invalid configuration.
      */
     public function testInvalidConfig(): void
     {

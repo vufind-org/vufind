@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Compile;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFindConsole\Command\Compile\ThemeCommand;
 use VuFindTheme\ThemeCompiler;
@@ -148,13 +149,11 @@ class ThemeCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock compiler object
+     * Get a mock compiler object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ThemeCompiler
      */
-    protected function getMockCompiler($methods = [])
+    protected function getMockCompiler($methods = []): MockObject&ThemeCompiler
     {
         return $this->getMockBuilder(ThemeCompiler::class)
             ->disableOriginalConstructor()

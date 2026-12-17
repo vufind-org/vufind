@@ -29,12 +29,13 @@
 
 namespace VuFindTest\AjaxHandler;
 
-use VuFind\AjaxHandler\AbstractIlsAndUserActionFactory;
 use VuFind\AjaxHandler\CheckRequestIsValid;
+use VuFind\Application\CurrentContext;
 use VuFind\Auth\ILSAuthenticator;
 use VuFind\Auth\Manager;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\ILS\Connection;
+use VuFindTest\Feature\AutowireTrait;
 
 /**
  * CheckRequestIsValid test class.
@@ -47,60 +48,57 @@ use VuFind\ILS\Connection;
  */
 class CheckRequestIsValidTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 {
+    use AutowireTrait;
+
     /**
      * Set up a CheckRequestIsValid handler for testing.
      *
      * @param ?UserEntityInterface $user Return value for getUserObject() in auth manager
-     *
-     * @return CheckRequestIsValid
      */
     protected function getHandler(?UserEntityInterface $user = null): CheckRequestIsValid
     {
-        // Set up auth manager with user:
-        $this->container->set(Manager::class, $this->getMockAuthManager($user));
+        // Set up current context with user:
+        $currentContext = $this->createMock(CurrentContext::class);
+        $currentContext->method('get')
+            ->with('CurrentUser')
+            ->willReturn($user);
+        $this->container->set(CurrentContext::class, $currentContext);
 
         // Build the handler:
-        $factory = new AbstractIlsAndUserActionFactory();
-        return $factory($this->container, CheckRequestIsValid::class);
+        return $this->getAutowiredObject(CheckRequestIsValid::class, $this->container);
     }
 
     /**
      * Test the AJAX handler's response when no one is logged in.
-     *
-     * @return void
      */
     public function testLoggedOutUser(): void
     {
         $handler = $this->getHandler();
-        $this->assertEquals(
+        $this->assertSame(
             ['You must be logged in first', 401],
-            $handler->handleRequest($this->getParamsHelper(['id' => 1, 'data' => 1]))
+            $handler->handleRequest($this->getRequest(['id' => 1, 'data' => 1]))
         );
     }
 
     /**
      * Test the AJAX handler's response when the query is empty.
-     *
-     * @return void
      */
     public function testEmptyQuery(): void
     {
         $handler = $this->getHandler($this->getMockUser());
-        $this->assertEquals(
+        $this->assertSame(
             ['bulk_error_missing', 400],
-            $handler->handleRequest($this->getParamsHelper())
+            $handler->handleRequest($this->getRequest())
         );
     }
 
     /**
      * Generic support function for successful request tests.
      *
-     * @param string  $ilsMethod   ILS method to mock
-     * @param ?string $requestType Request type for params helper
-     *
-     * @return array
+     * @param string $ilsMethod   ILS method to mock
+     * @param string $requestType Request type for params helper
      */
-    protected function runSuccessfulTest($ilsMethod, $requestType = null): array
+    protected function runSuccessfulTest($ilsMethod, $requestType = ''): array
     {
         $ilsAuth = $this->container
             ->createMock(ILSAuthenticator::class, ['storedCatalogLogin']);
@@ -113,13 +111,11 @@ class CheckRequestIsValidTest extends \VuFindTest\Unit\AjaxHandlerTestCase
         $this->container->set(ILSAuthenticator::class, $ilsAuth);
         $handler = $this->getHandler($this->getMockUser());
         $params = ['id' => 1, 'data' => 2, 'requestType' => $requestType];
-        return $handler->handleRequest($this->getParamsHelper($params));
+        return $handler->handleRequest($this->getRequest($params));
     }
 
     /**
      * Test a successful hold response.
-     *
-     * @return void
      */
     public function testHoldResponse(): void
     {
@@ -131,8 +127,6 @@ class CheckRequestIsValidTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test a successful ILL response.
-     *
-     * @return void
      */
     public function testILLResponse(): void
     {
@@ -144,8 +138,6 @@ class CheckRequestIsValidTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test a successful storage retrieval response.
-     *
-     * @return void
      */
     public function testStorageResponse(): void
     {

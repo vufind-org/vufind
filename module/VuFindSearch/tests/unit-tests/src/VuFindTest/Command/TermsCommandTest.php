@@ -45,9 +45,7 @@ use VuFindSearch\Command\TermsCommand;
 class TermsCommandTest extends TestCase
 {
     /**
-     * Test that the command works as expected
-     *
-     * @return void
+     * Test that the command works as expected.
      */
     public function testCommand(): void
     {
@@ -68,8 +66,6 @@ class TermsCommandTest extends TestCase
     /**
      * Test that the command throws an appropriate exception for an unsupported
      * backend.
-     *
-     * @return void
      */
     public function testUnsupportedBackend(): void
     {

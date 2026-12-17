@@ -29,6 +29,7 @@
 
 namespace VuFind\Search;
 
+use Closure;
 use VuFindSearch\Query\AbstractQuery;
 use VuFindSearch\Query\Query;
 use VuFindSearch\Query\QueryGroup;
@@ -59,21 +60,21 @@ class UrlQueryHelper
     protected $config;
 
     /**
-     * URL query parameters
+     * URL query parameters.
      *
      * @var array
      */
     protected $urlParams = [];
 
     /**
-     * Current query object
+     * Current query object.
      *
      * @var AbstractQuery
      */
     protected $queryObject;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * Note that the constructor is final here, because this class relies on
      * "new static()" to build instances, and we must ensure that child classes
@@ -198,7 +199,8 @@ class UrlQueryHelper
      */
     protected function getDefault($key)
     {
-        return $this->config['defaults'][$key] ?? null;
+        $default = $this->config['defaults'][$key] ?? null;
+        return $default instanceof Closure ? $default() : $default;
     }
 
     /**
@@ -236,7 +238,7 @@ class UrlQueryHelper
     }
 
     /**
-     * Disable hidden filters
+     * Disable hidden filters.
      *
      * @return UrlQueryHelper
      */
@@ -247,7 +249,7 @@ class UrlQueryHelper
     }
 
     /**
-     * Control query suppression
+     * Control query suppression.
      *
      * @param bool $suppress Should we suppress queries?
      *
@@ -293,7 +295,7 @@ class UrlQueryHelper
     }
 
     /**
-     * Replace a term in the search query (used for spelling replacement)
+     * Replace a term in the search query (used for spelling replacement).
      *
      * @param string   $from       Search term to find
      * @param string   $to         Search term to insert
@@ -315,8 +317,6 @@ class UrlQueryHelper
      * @param string $field    Facet field
      * @param string $value    Facet value
      * @param string $operator Facet type to add (AND, OR, NOT)
-     *
-     * @return string
      */
     public function formatFilterString(string $field, string $value, string $operator = 'AND'): string
     {
@@ -602,8 +602,6 @@ class UrlQueryHelper
      * parameter.
      *
      * @param null|false|int $jumpto If results page is skipped when a search has only one hit
-     *
-     * @return UrlQueryHelper
      */
     public function setJumpto(null|false|int $jumpto): UrlQueryHelper
     {

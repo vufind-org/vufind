@@ -41,9 +41,7 @@ namespace VuFindTest\Mink;
 class RecordCoverImageTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
-     * Data provider for testCoverLoading()
-     *
-     * @return \Iterator
+     * Data provider for testCoverLoading().
      */
     public static function coverLoadingProvider(): \Iterator
     {
@@ -132,8 +130,6 @@ class RecordCoverImageTest extends \VuFindTest\Integration\MinkTestCase
      * @param string  $expectedImage         Expected image URL (minus base path)
      * @param ?string $expectedBacklink      Expected backlink text (null for none)
      * @param string  $noCoverAvailableImage Image to load if unavailable (empty for none)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('coverLoadingProvider')]
     public function testCoverLoading(
@@ -177,10 +173,23 @@ class RecordCoverImageTest extends \VuFindTest\Integration\MinkTestCase
                 str_replace(' ', '', $this->findCssAndGetText($page, $backlinkSelector))
             );
         } else {
-            $this->unfindCss($page, $backlinkSelector);
+            $this->unFindCss($page, $backlinkSelector);
         }
 
         // Confirm the expected status of the image (most importantly, should it be visible or hidden?):
+        $coverContainer = $this->findCss($page, '.record-cover-container');
+        if ($noCoverAvailableImage) {
+            $this->assertStringNotContainsString(
+                'hidden',
+                $coverContainer?->getAttribute('class') ?? ''
+            );
+        } else {
+            $this->assertStringContainsString(
+                'hidden',
+                $coverContainer?->getAttribute('class') ?? ''
+            );
+        }
+
         $expectedClasses = 'recordcover'
             . ($ajaxcovers ? ' ajax' : '')
             . (empty($noCoverAvailableImage) ? ' hidden' : '');

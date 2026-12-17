@@ -45,9 +45,7 @@ use VuFind\OAuth2\Repository\ClientRepository;
 class ClientRepositoryTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Test client repository
-     *
-     * @return void
+     * Test client repository.
      */
     public function testClientRepository(): void
     {
@@ -127,9 +125,7 @@ class ClientRepositoryTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test configuration missing attributes
-     *
-     * @return void
+     * Test configuration missing attributes.
      */
     public function testInvalidConfig(): void
     {
@@ -146,9 +142,7 @@ class ClientRepositoryTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test invalid client secret configuration
-     *
-     * @return void
+     * Test invalid client secret configuration.
      */
     public function testInvalidClientSecretConfig(): void
     {

@@ -49,8 +49,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing feedback.
-     *
-     * @return array
      */
     public function getConfigIniOverrides(): array
     {
@@ -79,8 +77,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
      * Set up the page for testing.
      *
      * @param array $extraConfigs Top-level config.ini overrides
-     *
-     * @return Element
      */
     protected function setupPage(array $extraConfigs = []): Element
     {
@@ -102,8 +98,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
      * @param Element $page  Page element
      * @param string  $email Email to fill in
      * @param string  $msg   Message to fill in
-     *
-     * @return void
      */
     protected function fillInAndSubmitFeedbackForm(
         Element $page,
@@ -118,9 +112,7 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Data provider for testFeedbackForm
-     *
-     * @return \Iterator
+     * Data provider for testFeedbackForm.
      */
     public static function feedbackFormProvider(): \Iterator
     {
@@ -138,8 +130,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $sender        Sender email address
      * @param bool   $expectSuccess Expect successful send?
      * @param bool   $expectEmail   Expect email to be received?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('feedbackFormProvider')]
     public function testFeedbackForm(string $sender, bool $expectSuccess, bool $expectEmail): void
@@ -171,8 +161,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that feedback form can save to the database.
-     *
-     * @return void
      */
     public function testFeedbackFormDatabaseStorage(): void
     {
@@ -205,14 +193,12 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the feedback admin module works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testFeedbackFormDatabaseStorage')]
     public function testFeedbackAdmin(): void
     {
         // Go to admin page:
-        $this->changeConfigs(['config' => ['Site' => ['admin_enabled' => 1]]]);
+        $this->changeConfigs($this->getAdminPermissionConfig() + ['config' => ['Site' => ['admin_enabled' => 1]]]);
         $session = $this->getMinkSession();
         $session->visit($this->getVuFindUrl('/Admin/Feedback'));
         $page = $session->getPage();
@@ -276,12 +262,9 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that feedback form can be successfully populated and submitted.
-     *
-     * @return void
      */
     public function testFeedbackFormWithCaptcha(): void
     {
-        // By default, no OpenURL on record page:
         $page = $this->setupPage(
             [
                 'Captcha' => ['types' => ['demo'], 'forms' => 'feedback'],
@@ -305,8 +288,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test feedback form with the interval captcha.
-     *
-     * @return void
      */
     public function testIntervalCaptcha(): void
     {
@@ -337,6 +318,38 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
             ]
         );
         $this->fillInAndSubmitFeedbackForm($page);
+        $this->assertSame(
+            'Thank you for your feedback.',
+            $this->findCssAndGetText($page, '#modal .alert-success')
+        );
+    }
+
+    /**
+     * Test feedback form with a choice of two CAPTCHAs.
+     */
+    public function testCaptchaChoice(): void
+    {
+        $page = $this->setupPage(
+            [
+                'Captcha' => [
+                    'types' => ['demo', 'dumb'],
+                    'forms' => 'feedback',
+                ],
+            ]
+        );
+        $this->fillInAndSubmitFeedbackForm($page);
+        // CAPTCHA should have failed...
+        $this->assertSame(
+            'CAPTCHA not passed',
+            $this->findCssAndGetText($page, '.modal-body .alert-danger')
+        );
+        // Now fix the second CAPTCHA:
+        $this->clickCss($page, '#modal .nav-link[aria-controls="Dumb"]');
+        $prompt = $this->findCssAndGetText($page, '#Dumb pre');
+        $this->findCss($page, '#modal #captcha-input-Dumb')->setValue(strrev($prompt));
+        $this->clickCss($page, '#modal input[type="submit"]');
+        // Ensure that no errors leaked through from the unpassed CAPTCHA:
+        $this->unFindCss($page, '#modal .alert-danger');
         $this->assertSame(
             'Thank you for your feedback.',
             $this->findCssAndGetText($page, '#modal .alert-success')

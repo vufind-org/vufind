@@ -1,7 +1,7 @@
 <?php
 
 /**
- * UserListService test class
+ * UserListService test class.
  *
  * PHP version 8
  *
@@ -42,7 +42,7 @@ use function is_int;
 use function is_object;
 
 /**
- * UserListService test class
+ * UserListService test class.
  *
  * @category VuFind
  * @package  Tests
@@ -53,12 +53,10 @@ use function is_object;
 class UserListServiceTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Get user list service
+     * Get user list service.
      *
      * @param ?EntityManager $entityManager Entity manager.
      * @param array          $onlyMethods   Array containing mock only methods values.
-     *
-     * @return UserListServiceInterface
      */
     protected function getService(
         ?EntityManager $entityManager = null,
@@ -66,7 +64,7 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
     ): UserListServiceInterface {
         $service = $this->getMockBuilder(UserListService::class)->onlyMethods($onlyMethods)
             ->setConstructorArgs([
-                $entityManager ?? $this->createMock(EntityManager::class),
+                $entityManager ?? $this->createStub(EntityManager::class),
                 $this->createMock(PluginManager::class),
                 $this->createMock(PersistenceManager::class),
             ])->getMock();
@@ -74,11 +72,9 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get entity manager
+     * Get entity manager.
      *
      * @param array $expected Expected values for setParameters
-     *
-     * @return EntityManager
      */
     protected function getEntityManager(array $expected): EntityManager
     {
@@ -86,20 +82,21 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
         $queryObject = $this->createMock(Query::class);
         $queryObject->method('getSingleColumnResult')->willReturn([]);
         $queryObject->expects($this->once())->method('setParameters')->willReturnCallback(
-            function ($params) use ($expected): void {
+            function (\Doctrine\Common\Collections\ArrayCollection|array $params) use ($expected, $queryObject): Query {
                 $params = array_map(
                     fn ($param) => is_object($param) ? $param->getId() : $param,
                     $params,
                 );
                 $this->assertEquals($expected['params'], $params);
+                return $queryObject;
             }
         );
         $queryObject->method('getResult')->willReturn([]);
         $entityManager->expects($this->once())->method('createQuery')->willReturnCallback(
-            function ($dql) use ($expected, $queryObject) {
+            function (string $dql) use ($expected, $queryObject) {
                 // Assert that all the set parameters have been added to the dql properly in form of :param
                 foreach (array_keys($expected['params']) as $key) {
-                    $this->assertStringContainsString(":$key", (string)$dql);
+                    $this->assertStringContainsString(":$key", $dql);
                 }
                 return $queryObject;
             }
@@ -108,9 +105,7 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider
-     *
-     * @return Generator
+     * Data provider.
      */
     public static function getTestPublicListsData(): Generator
     {
@@ -183,12 +178,10 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test get public lists query
+     * Test get public lists query.
      *
      * @param array $params   Params for calling method
      * @param array $expected Expected values for createQuery and setParameters
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestPublicListsData')]
     public function testPublicLists($params, $expected): void
@@ -198,9 +191,7 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider
-     *
-     * @return Generator
+     * Data provider.
      */
     public static function getTestUserListsAndCountsByUserData(): Generator
     {
@@ -241,12 +232,10 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test get user lists and counts by user
+     * Test get user lists and counts by user.
      *
      * @param array $params   Params for calling method
      * @param array $expected Expected values for setParameters
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestUserListsAndCountsByUserData')]
     public function testGetUserListsAndCountsByUser($params, $expected): void
@@ -272,9 +261,7 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider
-     *
-     * @return Generator
+     * Data provider.
      */
     public static function getTestGetUserListsByTagAndIdData(): Generator
     {
@@ -373,12 +360,10 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test get user lists by tag and id
+     * Test get user lists by tag and id.
      *
      * @param array $params   Params for calling method
      * @param array $expected Expected values for setParameters
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestGetUserListsByTagAndIdData')]
     public function testGetUserListsByTagAndId($params, $expected): void
@@ -390,9 +375,7 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider
-     *
-     * @return Generator
+     * Data provider.
      */
     public static function getTestGetListsContainingRecordData(): Generator
     {
@@ -455,12 +438,10 @@ class UserListServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test get lists containing record
+     * Test get lists containing record.
      *
      * @param array $params   Params for calling method
      * @param array $expected Expected values for setParameters
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestGetListsContainingRecordData')]
     public function testGetListsContainingRecord($params, $expected): void

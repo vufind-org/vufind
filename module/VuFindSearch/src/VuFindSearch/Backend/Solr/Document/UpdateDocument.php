@@ -65,8 +65,6 @@ class UpdateDocument implements DocumentInterface
 
     /**
      * Return content MIME type.
-     *
-     * @return string
      */
     public function getContentType(): string
     {
@@ -75,8 +73,6 @@ class UpdateDocument implements DocumentInterface
 
     /**
      * Return serialized representation.
-     *
-     * @return string
      */
     public function getContent(): string
     {
@@ -111,13 +107,11 @@ class UpdateDocument implements DocumentInterface
      *
      * @param SerializableRecordInterface $record    Record
      * @param array                       $indexAttr Index attributes
-     *
-     * @return void
      */
     public function addRecord(
         SerializableRecordInterface $record,
         array $indexAttr = []
     ): void {
-        $this->records->attach($record, $indexAttr);
+        $this->records->offsetSet($record, $indexAttr);
     }
 }

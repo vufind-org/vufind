@@ -53,8 +53,6 @@ class BokinfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock request/headers to expect key setting.
-     *
-     * @return Request
      */
     protected function getMockRequest(): Request
     {
@@ -71,9 +69,7 @@ class BokinfoTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get mock response object
-     *
-     * @return Response
+     * Get mock response object.
      */
     protected function getMockResponse(): Response
     {
@@ -82,8 +78,6 @@ class BokinfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock HTTP client.
-     *
-     * @return Client
      */
     protected function getMockClient(): Client
     {
@@ -95,8 +89,6 @@ class BokinfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock HTTP service to support testValidCoverLoading().
-     *
-     * @return HttpService
      */
     protected function getMockService(): HttpService
     {
@@ -129,9 +121,7 @@ class BokinfoTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test cover loading
-     *
-     * @return void
+     * Test cover loading.
      */
     public function testValidCoverLoading(): void
     {
@@ -148,9 +138,7 @@ class BokinfoTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test missing ISBN
-     *
-     * @return void
+     * Test missing ISBN.
      */
     public function testMissingIsbn(): void
     {
@@ -159,9 +147,7 @@ class BokinfoTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test missing API key
-     *
-     * @return void
+     * Test missing API key.
      */
     public function testMissingKey(): void
     {

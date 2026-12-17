@@ -101,9 +101,7 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
     }
 
     /**
-     * Create OAuth2 Config
-     *
-     * @return array
+     * Create OAuth2 Config.
      */
     protected function getOAuth2Config(): array
     {
@@ -150,8 +148,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
      * Create a mock AccessTokenEntity from an array of values.
      *
      * @param array $fields Field values
-     *
-     * @return AccessTokenEntityInterface&MockObject
      */
     protected function createAccessTokenEntity(array $fields): AccessTokenEntityInterface&MockObject
     {
@@ -196,8 +192,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
      * if no match is found.
      *
      * @param array $data Data to match
-     *
-     * @return ?int
      */
     protected function findAccessTokenTableRow(array $data): ?int
     {
@@ -213,9 +207,7 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
     }
 
     /**
-     * Create Access token service
-     *
-     * @return MockObject&AccessTokenServiceInterface
+     * Create Access token service.
      */
     protected function getMockAccessTokenService(): AccessTokenServiceInterface&MockObject
     {
@@ -320,9 +312,7 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
     }
 
     /**
-     * Create User service
-     *
-     * @return MockObject&UserServiceInterface
+     * Create User service.
      */
     protected function getMockUserService(): UserServiceInterface&MockObject
     {
@@ -341,8 +331,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
      * Create a token ID.
      *
      * Follows OAuth2 server's generateUniqueIdentifier.
-     *
-     * @return string
      */
     protected function createTokenId(): string
     {
@@ -351,8 +339,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
 
     /**
      * Create an expiry datetime.
-     *
-     * @return \DateTimeImmutable
      */
     protected function createExpiryDateTime(): \DateTimeImmutable
     {
@@ -360,9 +346,7 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
     }
 
     /**
-     * Create a client entity
-     *
-     * @return ClientEntity
+     * Create a client entity.
      */
     protected function createClientEntity(): ClientEntity
     {

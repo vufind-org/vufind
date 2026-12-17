@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model for search table
+ * Entity model for search table.
  *
  * PHP version 8
  *
@@ -38,7 +38,7 @@ use function is_object;
 use function is_resource;
 
 /**
- * Entity model for search table
+ * Entity model for search table.
  *
  * @category VuFind
  * @package  Database
@@ -59,8 +59,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'bigint', nullable: false, options: ['unsigned' => true])]
     #[ORM\Id]
@@ -69,8 +67,6 @@ class Search implements SearchEntityInterface
 
     /**
      * User ID.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -78,16 +74,12 @@ class Search implements SearchEntityInterface
 
     /**
      * Session ID.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'session_id', type: 'string', length: 128, nullable: true)]
     protected ?string $sessionId = null;
 
     /**
      * Created date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(
         name: 'created',
@@ -99,55 +91,41 @@ class Search implements SearchEntityInterface
 
     /**
      * Title.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'title', type: 'string', length: 20, nullable: true)]
     protected ?string $title = null;
 
     /**
      * Saved.
-     *
-     * @var bool
      */
     #[ORM\Column(name: 'saved', type: 'boolean', nullable: false, options: ['default' => false])]
     protected bool $saved = false;
 
     /**
      * Search object.
-     *
-     * @var mixed
      */
     #[ORM\Column(name: 'search_object', type: 'blob', length: 65535, nullable: true)]
     protected mixed $searchObject = null;
 
     /**
      * Normalized search object after loading.
-     *
-     * @var ?Minified
      */
     protected ?Minified $deserializedSearchObject = null;
 
     /**
-     * Checksum
-     *
-     * @var ?int
+     * Checksum.
      */
     #[ORM\Column(name: 'checksum', type: 'integer', nullable: true)]
     protected ?int $checksum = null;
 
     /**
      * Notification frequency.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'notification_frequency', type: 'integer', nullable: false, options: ['default' => 0])]
     protected int $notificationFrequency = 0;
 
     /**
      * Date last notification is sent.
-     *
-     * @var DateTime
      */
     #[ORM\Column(
         name: 'last_notification_sent',
@@ -159,8 +137,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Notification base URL.
-     *
-     * @var string
      */
     #[ORM\Column(
         name: 'notification_base_url',
@@ -183,8 +159,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -193,8 +167,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface
     {
@@ -205,8 +177,6 @@ class Search implements SearchEntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static
     {
@@ -216,8 +186,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get session identifier.
-     *
-     * @return ?string
      */
     public function getSessionId(): ?string
     {
@@ -228,8 +196,6 @@ class Search implements SearchEntityInterface
      * Set session identifier.
      *
      * @param ?string $sessionId Session id
-     *
-     * @return static
      */
     public function setSessionId(?string $sessionId): static
     {
@@ -239,8 +205,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -252,8 +216,6 @@ class Search implements SearchEntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {
@@ -263,8 +225,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get title.
-     *
-     * @return ?string
      */
     public function getTitle(): ?string
     {
@@ -275,8 +235,6 @@ class Search implements SearchEntityInterface
      * Set title.
      *
      * @param ?string $title Title
-     *
-     * @return static
      */
     public function setTitle(?string $title): static
     {
@@ -286,8 +244,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get saved.
-     *
-     * @return bool
      */
     public function getSaved(): bool
     {
@@ -298,8 +254,6 @@ class Search implements SearchEntityInterface
      * Set saved.
      *
      * @param bool $saved Saved
-     *
-     * @return static
      */
     public function setSaved(bool $saved): static
     {
@@ -309,8 +263,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Post-load normalization (deserialization).
-     *
-     * @return void
      */
     #[ORM\PostLoad]
     public function postLoadNormalize(): void
@@ -330,8 +282,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get the search object from the row.
-     *
-     * @return ?\VuFind\Search\Minified
      */
     public function getSearchObject(): ?\VuFind\Search\Minified
     {
@@ -346,8 +296,6 @@ class Search implements SearchEntityInterface
      * Set search object.
      *
      * @param ?\VuFind\Search\Minified $searchObject Search object
-     *
-     * @return static
      */
     public function setSearchObject(?\VuFind\Search\Minified $searchObject): static
     {
@@ -358,8 +306,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get checksum.
-     *
-     * @return ?int
      */
     public function getChecksum(): ?int
     {
@@ -370,8 +316,6 @@ class Search implements SearchEntityInterface
      * Set checksum.
      *
      * @param ?int $checksum Checksum
-     *
-     * @return static
      */
     public function setChecksum(?int $checksum): static
     {
@@ -381,8 +325,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get notification frequency.
-     *
-     * @return int
      */
     public function getNotificationFrequency(): int
     {
@@ -393,8 +335,6 @@ class Search implements SearchEntityInterface
      * Set notification frequency.
      *
      * @param int $notificationFrequency Notification frequency
-     *
-     * @return static
      */
     public function setNotificationFrequency(int $notificationFrequency): static
     {
@@ -404,8 +344,6 @@ class Search implements SearchEntityInterface
 
     /**
      * When was the last notification sent?
-     *
-     * @return DateTime
      */
     public function getLastNotificationSent(): DateTime
     {
@@ -417,8 +355,6 @@ class Search implements SearchEntityInterface
      * Set when last notification was sent.
      *
      * @param DateTime $lastNotificationSent Time when last notification was sent
-     *
-     * @return static
      */
     public function setLastNotificationSent(DateTime $lastNotificationSent): static
     {
@@ -428,8 +364,6 @@ class Search implements SearchEntityInterface
 
     /**
      * Get notification base URL.
-     *
-     * @return string
      */
     public function getNotificationBaseUrl(): string
     {
@@ -440,8 +374,6 @@ class Search implements SearchEntityInterface
      * Set notification base URL.
      *
      * @param string $notificationBaseUrl Notification base URL
-     *
-     * @return static
      */
     public function setNotificationBaseUrl(string $notificationBaseUrl): static
     {

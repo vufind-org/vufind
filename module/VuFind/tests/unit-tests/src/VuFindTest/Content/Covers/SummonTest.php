@@ -44,9 +44,7 @@ use VuFindCode\ISBN;
 class SummonTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Test cover loading
-     *
-     * @return void
+     * Test cover loading.
      */
     public function testValidCoverLoading(): void
     {
@@ -63,9 +61,7 @@ class SummonTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test missing ISBN
-     *
-     * @return void
+     * Test missing ISBN.
      */
     public function testMissingIsbn(): void
     {

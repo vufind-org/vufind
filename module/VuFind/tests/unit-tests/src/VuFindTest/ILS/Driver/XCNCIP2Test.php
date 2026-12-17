@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * PHP version 8
  *
@@ -37,7 +37,7 @@ use VuFind\ILS\Driver\XCNCIP2;
 use VuFindTest\Feature\ConfigRelatedServicesTrait;
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * @category VuFind
  * @package  Tests
@@ -52,8 +52,6 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -61,7 +59,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test definition for testGetMyTransactions
+     * Test definition for testGetMyTransactions.
      *
      * @var array[]
      */
@@ -156,7 +154,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definition for testGetMyFines
+     * Test definition for testGetMyFines.
      *
      * @var array[]
      */
@@ -185,7 +183,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definition for testPatronLogin
+     * Test definition for testPatronLogin.
      *
      * @var array[]
      */
@@ -210,7 +208,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definition for testGetMyHolds
+     * Test definition for testGetMyHolds.
      *
      * @var array[]
      */
@@ -268,7 +266,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definition for testGetMyProfile
+     * Test definition for testGetMyProfile.
      *
      * @var array[]
      */
@@ -323,7 +321,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definition for testGetMyStorageRetrievalRequests
+     * Test definition for testGetMyStorageRetrievalRequests.
      *
      * @var array[]
      */
@@ -362,7 +360,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definition for testGetStatuses
+     * Test definition for testGetStatuses.
      *
      * @var array[]
      */
@@ -428,7 +426,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definition for testGetHolding
+     * Test definition for testGetHolding.
      *
      * @var array[]
      */
@@ -489,7 +487,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definition for testPlaceHold
+     * Test definition for testPlaceHold.
      *
      * @var array[]
      */
@@ -526,7 +524,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definition for testPlaceStorageRetrievalRequest
+     * Test definition for testPlaceStorageRetrievalRequest.
      *
      * @var array[]
      */
@@ -566,7 +564,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definition for testCancelHolds
+     * Test definition for testCancelHolds.
      *
      * @var array[]
      */
@@ -601,7 +599,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definition for testCancelStorageRetrievalRequests
+     * Test definition for testCancelStorageRetrievalRequests.
      *
      * @var array[]
      */
@@ -639,7 +637,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definition for testRenewMyItems
+     * Test definition for testRenewMyItems.
      *
      * @var array[]
      */
@@ -684,7 +682,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definitions for renewing when renewals are disabled
+     * Test definitions for renewing when renewals are disabled.
      *
      * @var array
      */
@@ -727,7 +725,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definitions for getPatronBlocks tests
+     * Test definitions for getPatronBlocks tests.
      *
      * @var array
      */
@@ -742,7 +740,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test definitions for getAccountBlocks tests
+     * Test definitions for getAccountBlocks tests.
      *
      * @var array
      */
@@ -759,7 +757,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test getMyTransactions
+     * Test getMyTransactions.
      *
      * @return void
      */
@@ -783,7 +781,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test disable renewals configuration
+     * Test disable renewals configuration.
      *
      * @return void
      */
@@ -851,7 +849,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test getMyFines
+     * Test getMyFines.
      *
      * @return void
      */
@@ -875,7 +873,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test patronLogin
+     * Test patronLogin.
      *
      * @return void
      */
@@ -894,7 +892,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test getMyHolds
+     * Test getMyHolds.
      *
      * @return void
      */
@@ -918,7 +916,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test getMyProfile
+     * Test getMyProfile.
      *
      * @return void
      */
@@ -942,7 +940,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test getMyStorageRetrievalRequests
+     * Test getMyStorageRetrievalRequests.
      *
      * @return void
      */
@@ -966,7 +964,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test getStatuses
+     * Test getStatuses.
      *
      * @return void
      */
@@ -985,7 +983,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test getHolding
+     * Test getHolding.
      *
      * @return void
      */
@@ -1016,7 +1014,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test getPickUpLocations
+     * Test getPickUpLocations.
      *
      * @return void
      */
@@ -1075,7 +1073,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test placeHold
+     * Test placeHold.
      *
      * @return void
      */
@@ -1105,7 +1103,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test placeStorageRetrievalRequest
+     * Test placeStorageRetrievalRequest.
      *
      * @return void
      */
@@ -1135,7 +1133,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test cancelHolds
+     * Test cancelHolds.
      *
      * @return void
      */
@@ -1164,7 +1162,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test cancelHolds
+     * Test cancelHolds.
      *
      * @return void
      */
@@ -1193,7 +1191,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test renewMyItems
+     * Test renewMyItems.
      *
      * @return void
      */
@@ -1222,7 +1220,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test definition for testGetRequestMethods
+     * Test definition for testGetRequestMethods.
      *
      * @var array[]
      */
@@ -1318,7 +1316,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
         ];
 
     /**
-     * Test methods for creating NCIP requests
+     * Test methods for creating NCIP requests.
      *
      * @return void
      */
@@ -1330,7 +1328,6 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
                 '\VuFind\ILS\Driver\XCNCIP2',
                 $test['method']
             );
-            $method->setAccessible(true);
             $request = $method->invokeArgs($this->driver, $test['params'] ?? []);
             $file = realpath(
                 __DIR__ . '/../../../../../../tests/fixtures/xcncip2/request/'
@@ -1343,7 +1340,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test that getCancelRequest throws exception without mandatory parameters
-     * (itemId or requestId)
+     * (itemId or requestId).
      *
      * @return void
      */
@@ -1354,7 +1351,6 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
             '\VuFind\ILS\Driver\XCNCIP2',
             'getCancelRequest'
         );
-        $method->setAccessible(true);
         $this->expectException(\VuFind\Exception\ILS::class);
         $this->expectExceptionMessage('No identifiers for CancelRequest');
         $method->invokeArgs(
@@ -1367,9 +1363,8 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test method getPatronBlocks
+     * Test method getPatronBlocks.
      *
-     * @return void
      * @throws \ReflectionException
      */
     public function testGetPatronBlocks(): void
@@ -1381,7 +1376,6 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
                 '\VuFind\ILS\Driver\XCNCIP2',
                 'getPatronBlocks'
             );
-            $method->setAccessible(true);
             $blocks = $method->invokeArgs(
                 $this->driver,
                 [['cat_username' => 'test']]
@@ -1391,9 +1385,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test method getPatronBlocks
-     *
-     * @return void
+     * Test method getPatronBlocks.
      */
     public function testGetAccountBlocks(): void
     {
@@ -1406,9 +1398,8 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test method for isPatronBlocked
+     * Test method for isPatronBlocked.
      *
-     * @return void
      * @throws \ReflectionException
      */
     public function testIsPatronBlocked(): void
@@ -1424,7 +1415,6 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
                 '\VuFind\ILS\Driver\XCNCIP2',
                 'isPatronBlocked'
             );
-            $method->setAccessible(true);
             $blocked = $method->invokeArgs(
                 $this->driver,
                 [['cat_username' => 'test']]
@@ -1434,7 +1424,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test parse problem method
+     * Test parse problem method.
      *
      * @return void
      * @throws \ReflectionException
@@ -1446,7 +1436,6 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
             '\VuFind\ILS\Driver\XCNCIP2',
             'parseProblem'
         );
-        $method->setAccessible(true);
         $result = $method->invokeArgs($this->driver, [$xml]);
         $expected
             = 'ProblemType: Needed Data Missing, ProblemDetail: UserId or AuthenticationInput must be provided., '
@@ -1455,7 +1444,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test other accepted HTTP status code configuration
+     * Test other accepted HTTP status code configuration.
      *
      * @return void
      */
@@ -1522,7 +1511,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test invalidateResponseCache
+     * Test invalidateResponseCache.
      *
      * @return void
      * @throws \ReflectionException
@@ -1534,7 +1523,6 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
             '\VuFind\ILS\Driver\XCNCIP2',
             'invalidateResponseCache'
         );
-        $method->setAccessible(true);
         $patron = [
             'cat_username' => 'my_login', 'cat_password' => 'my_password',
             'patronAgencyId' => 'Test agency', 'id' => 'patron_id',
@@ -1552,7 +1540,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test getBib method
+     * Test getBib method.
      *
      * @return void
      * @throws \ReflectionException
@@ -1564,7 +1552,6 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
             '\VuFind\ILS\Driver\XCNCIP2',
             'getBibs'
         );
-        $method->setAccessible(true);
         $this->mockResponse(['lookupItemSetNextItemToken.xml', 'lookupItemSet.xml']);
         $bibs = $method->invokeArgs($this->driver, [['id1'], ['agency1']]);
         $this->assertCount(8, $bibs);
@@ -1574,7 +1561,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test init method
+     * Test init method.
      *
      * @return void
      * @throws ILSException
@@ -1595,7 +1582,6 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
         );
         $driver->init();
         $property = new \ReflectionProperty(\VuFind\ILS\Driver\XCNCIP2::class, 'itemUseRestrictionTypesForStatus');
-        $property->setAccessible(true);
         $this->assertEquals(['In Library Use Only'], $property->getValue($driver));
 
         $driver->setConfig(
@@ -1634,7 +1620,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Mock fixture as HTTP client response
+     * Mock fixture as HTTP client response.
      *
      * @param string|array|null $fixture Fixture file
      *
@@ -1661,7 +1647,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Load response from file
+     * Load response from file.
      *
      * @param string $filename File name of raw HTTP response
      *
@@ -1675,7 +1661,7 @@ class XCNCIP2Test extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Configure driver for test case
+     * Configure driver for test case.
      *
      * @param array|null $config ILS driver configuration
      *

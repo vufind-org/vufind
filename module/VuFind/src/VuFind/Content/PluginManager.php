@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Content loader plugin manager
+ * Content loader plugin manager.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace VuFind\Content;
 
 /**
- * Content loader plugin manager
+ * Content loader plugin manager.
  *
  * @category VuFind
  * @package  Content
@@ -40,19 +40,6 @@ namespace VuFind\Content;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        'authornotes' => Factory::class,
-        'excerpts' => Factory::class,
-        'reviews' => Factory::class,
-        'summaries' => Factory::class,
-        'toc' => Factory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

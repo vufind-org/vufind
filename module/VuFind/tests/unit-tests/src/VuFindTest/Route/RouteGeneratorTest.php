@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Route Generator Test Class
+ * Route Generator Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\Route;
 use VuFind\Route\RouteGenerator;
 
 /**
- * Route Generator Test Class
+ * Route Generator Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -43,9 +43,7 @@ use VuFind\Route\RouteGenerator;
 class RouteGeneratorTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Test addDynamicRoutes()
-     *
-     * @return void
+     * Test addDynamicRoutes().
      */
     public function testAddDynamicRoutes(): void
     {
@@ -93,9 +91,7 @@ class RouteGeneratorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test addStaticRoutes()
-     *
-     * @return void
+     * Test addStaticRoutes().
      */
     public function testAddStaticRoutes(): void
     {
@@ -131,9 +127,7 @@ class RouteGeneratorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test addRecordRoutes()
-     *
-     * @return void
+     * Test addRecordRoutes().
      */
     public function testAddRecordRoutes(): void
     {
@@ -212,9 +206,7 @@ class RouteGeneratorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test addRecordRoutes() using a subclass
-     *
-     * @return void
+     * Test addRecordRoutes() using a subclass.
      */
     public function testAddRecordRoutesWithSubclass(): void
     {

@@ -31,7 +31,7 @@ namespace VuFind\Search\Primo;
 
 use Laminas\EventManager\EventInterface;
 use Laminas\EventManager\SharedEventManagerInterface;
-use Lmc\Rbac\Mvc\Service\AuthorizationServiceAwareTrait;
+use VuFind\Service\AuthorizationServiceAwareTrait;
 use VuFindSearch\Service;
 
 /**
@@ -49,52 +49,27 @@ class InjectOnCampusListener
     use AuthorizationServiceAwareTrait;
 
     /**
-     * Primo Permission Handler.
-     *
-     * @var PrimoPermissionHandler
+     * Is user on campus or not? (null will trigger a lookup to determine status).
      */
-    protected $permissionHandler;
-
-    /**
-     * Is user on campus or not?
-     *
-     * @var bool
-     */
-    protected $isOnCampus;
+    protected ?bool $isOnCampus = null;
 
     /**
      * Constructor.
      *
-     * @param PrimoPermissionHandler $pph Primo Permission Handler
+     * @param ?PrimoPermissionHandler $permissionHandler Primo Permission Handler
      *
      * @return void
      */
-    public function __construct($pph = null)
+    public function __construct(protected ?PrimoPermissionHandler $permissionHandler = null)
     {
-        $this->setPermissionHandler($pph);
-    }
-
-    /**
-     * Constructor.
-     *
-     * @param PrimoPermissionHandler $pph Primo Permission Handler
-     *
-     * @return void
-     */
-    public function setPermissionHandler($pph)
-    {
-        $this->permissionHandler = $pph;
-        $this->isOnCampus = null; // clear cache
     }
 
     /**
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
-    public function attach(SharedEventManagerInterface $manager)
+    public function attach(SharedEventManagerInterface $manager): void
     {
         $manager->attach(
             Service::class,
@@ -104,11 +79,9 @@ class InjectOnCampusListener
     }
 
     /**
-     * Determines, which value is needed for the onCampus parameter
-     *
-     * @return bool
+     * Determines, which value is needed for the onCampus parameter.
      */
-    protected function getOnCampus()
+    protected function getOnCampus(): bool
     {
         if (null === $this->isOnCampus) {
             $this->isOnCampus = $this->permissionHandler
@@ -121,10 +94,8 @@ class InjectOnCampusListener
      * Set up onCampus Listener.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
-    public function onSearchPre(EventInterface $event)
+    public function onSearchPre(EventInterface $event): EventInterface
     {
         $params = $event->getParam('command')->getSearchParameters();
         $params->set('onCampus', $this->getOnCampus());

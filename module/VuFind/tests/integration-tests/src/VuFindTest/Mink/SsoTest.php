@@ -48,8 +48,6 @@ final class SsoTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing SSO login.
-     *
-     * @return array
      */
     public function getConfigIniOverrides(): array
     {
@@ -68,13 +66,12 @@ final class SsoTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Data provider for testLogin()
-     *
-     * @return \Iterator
+     * Data provider for testLogin().
      */
     public static function loginConfigProvider(): \Iterator
     {
         yield 'with cat_username mapping' => [ // test for regression of #3992
+            false,
             [
                 'General' => [
                     'attributes' => [
@@ -84,37 +81,62 @@ final class SsoTest extends \VuFindTest\Integration\MinkTestCase
             ],
         ];
         yield 'defaults' => [];
+        yield 'send to account and with cat_username mapping' => [ // test for regression of #3992
+            true,
+            [
+                'General' => [
+                    'attributes' => [
+                        'cat_username' => 'foo',
+                    ],
+                ],
+            ],
+        ];
+        yield 'send to account' => [true];
     }
 
     /**
-     * Test SSO login
+     * Test SSO login.
      *
-     * @param array $extraSsoConfigs Extra configurations for SimulatedSSO.ini
-     *
-     * @return void
+     * @param bool  $sendUserToAccount Send user to account after login
+     * @param array $extraSsoConfigs   Extra configurations for SimulatedSSO.ini
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('loginConfigProvider')]
-    public function testLogin(array $extraSsoConfigs = []): void
+    public function testLogin(bool $sendUserToAccount = false, array $extraSsoConfigs = []): void
     {
         // Set up configs
         $configs = $this->getConfigIniOverrides();
+        if ($sendUserToAccount) {
+            $configs['config']['Site']['logInToAccount'] = true;
+        }
         $configs['SimulatedSSO'] = array_merge_recursive($configs['SimulatedSSO'], $extraSsoConfigs);
         $this->changeConfigs($configs);
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl());
+        $session->visit($this->getVuFindUrl() . '/Record/testsample1');
         $page = $session->getPage();
 
-        // Login
+        // Log in
         $this->clickCss($page, '#loginOptions a');
+
+        $currentUrl = $session->getCurrentUrl();
+        if ($sendUserToAccount) {
+            // Check that user is sent to account
+            $this->assertStringContainsString('Account/Home', $currentUrl);
+            $this->assertSame('Saved Items', $page->find('css', '.mainbody h1')->getText());
+        } else {
+            // Check that user is sent back to referrer.
+            $this->assertStringContainsString('/Record/testsample1', $currentUrl);
+            $this->assertStringContainsString(
+                'Journal of rational emotive therapy',
+                $page->find('css', '.mainbody h1')->getText()
+            );
+        }
 
         // Log out
         $this->logoutAndAssertSuccess();
     }
 
     /**
-     * SSO login in lightbox
-     *
-     * @return void
+     * SSO login in lightbox.
      */
     public function testLightboxLogin(): void
     {
@@ -149,9 +171,7 @@ final class SsoTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test SSO external logout
-     *
-     * @return void
+     * Test SSO external logout.
      */
     public function testExternalLogout(): void
     {
@@ -195,9 +215,7 @@ final class SsoTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Logs out on the current page and checks if logout was successful
-     *
-     * @return void
+     * Logs out on the current page and checks if logout was successful.
      */
     protected function logoutAndAssertSuccess(): void
     {
@@ -213,8 +231,6 @@ final class SsoTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

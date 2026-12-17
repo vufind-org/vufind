@@ -45,25 +45,34 @@ use VuFindTest\Unit\AbstractSectionTestCase;
 class HeaderBarTest extends AbstractSectionTestCase
 {
     /**
-     * Test that the menu is the default menu if configuration is missing.
-     *
-     * @return void
+     * Test that the default configuration file matches the default
+     * configuration returned by the section class.
      */
-    public function testMissingConfiguration()
+    public function testDefaultConfiguration(): void
     {
         $container = $this->getContainerWithSectionRelatedServices();
         $this->assertEquals(
-            $this->getHeaderBar($container)->getMenu(),
+            $this->getHeaderBar($container)->getSectionConfig(),
+            $this->getHeaderBar($container, HeaderBar::getDefaultMenuConfig())->getSectionConfig()
+        );
+    }
+
+    /**
+     * Test that the menu is the default menu if configuration is missing.
+     */
+    public function testMissingConfiguration(): void
+    {
+        $container = $this->getContainerWithSectionRelatedServices();
+        $this->assertEquals(
+            $this->getHeaderBar($container, [])->getMenu(),
             $this->getHeaderBar($container, HeaderBar::getDefaultMenuConfig())->getMenu()
         );
     }
 
     /**
      * Test the default menu when all check methods return false.
-     *
-     * @return void
      */
-    public function testDefaultMenuAllCheckMethodsReturnFalse()
+    public function testDefaultMenuAllCheckMethodsReturnFalse(): void
     {
         $container = $this->getContainerWithSectionRelatedServices();
         $plugin = $this->getHeaderBar(
@@ -79,7 +88,7 @@ class HeaderBarTest extends AbstractSectionTestCase
     }
 
     /**
-     * Data provider for testRequiredConfiguration
+     * Data provider for testRequiredConfiguration.
      *
      * @return \Iterator<string, array>
      */
@@ -111,8 +120,6 @@ class HeaderBarTest extends AbstractSectionTestCase
      * @param array   $config                 Account menu configuration
      * @param string  $expectedExceptionClass Expected exception class
      * @param ?string $expectedExceptionMsg   Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('requiredConfigurationProvider')]
     public function testRequiredConfiguration(

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Related Records: Solr-based "more by author"
+ * Related Records: Solr-based "more by author".
  *
  * PHP version 8
  *
@@ -29,13 +29,14 @@
 
 namespace VuFind\Related;
 
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\SearchCommand;
 use VuFindSearch\Query\Query;
 
 use function count;
 
 /**
- * Related Records: Solr-based "more by author"
+ * Related Records: Solr-based "more by author".
  *
  * @category VuFind
  * @package  Related_Records
@@ -46,31 +47,26 @@ use function count;
 class MoreByAuthorSolr implements RelatedInterface
 {
     /**
-     * Similar records
-     *
-     * @var array
+     * Similar records.
      */
     protected array $results = [];
 
     /**
-     * Author being searched
-     *
-     * @var string
+     * Author being searched.
      */
     protected string $author = '';
 
     /**
-     * Maximum number of titles to suggest
-     *
-     * @var int
+     * Maximum number of titles to suggest.
      */
     protected int $maxRecommendations = 5;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \VuFindSearch\Service $searchService Search service
      */
+    #[Autowire]
     public function __construct(protected \VuFindSearch\Service $searchService)
     {
     }
@@ -103,8 +99,6 @@ class MoreByAuthorSolr implements RelatedInterface
 
     /**
      * Get name of author being searched for.
-     *
-     * @return string
      */
     public function getName(): string
     {
@@ -114,8 +108,6 @@ class MoreByAuthorSolr implements RelatedInterface
     /**
      * Get an array of Record Driver objects representing items similar to the one
      * passed to the constructor.
-     *
-     * @return array
      */
     public function getResults(): array
     {

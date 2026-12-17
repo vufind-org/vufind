@@ -45,9 +45,7 @@ class ConfigCacheTest extends \VuFindTest\Integration\MinkTestCase
     use CacheManagementTrait;
 
     /**
-     * Data provider for configuration caching tests
-     *
-     * @return \Iterator
+     * Data provider for configuration caching tests.
      */
     public static function cacheSettingsProvider(): \Iterator
     {
@@ -79,8 +77,6 @@ class ConfigCacheTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool $cacheDefault     Cache enabled by default
      * @param bool $cacheIni         Ini cache enabled
      * @param bool $cacheSearchspecs Searchspecs cache enabled
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('cacheSettingsProvider')]
     public function testConfigurationCaching(bool $cacheDefault, bool $cacheIni, bool $cacheSearchspecs): void

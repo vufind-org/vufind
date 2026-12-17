@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: web crawler
+ * Console command: web crawler.
  *
  * PHP version 8
  *
@@ -34,7 +34,6 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
-use VuFind\Config\Config;
 use VuFind\Solr\Writer;
 use VuFind\XSLT\Importer;
 use VuFindSearch\Backend\Solr\Document\RawXMLDocument;
@@ -44,7 +43,7 @@ use function ord;
 use function strlen;
 
 /**
- * Console command: web crawler
+ * Console command: web crawler.
  *
  * @category VuFind
  * @package  Console
@@ -60,24 +59,22 @@ class WebCrawlCommand extends Command
 {
     /**
      * Should we bypass cache expiration?
-     *
-     * @var bool
      */
     protected bool $bypassCacheExpiration = false;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param Importer    $importer XSLT importer
      * @param Writer      $solr     Solr writer
-     * @param Config      $config   Configuration from webcrawl.ini
+     * @param array       $config   Configuration from webcrawl.ini
      * @param string|null $name     The name of the command; passing null means it
      * must be set in configure()
      */
     public function __construct(
         protected Importer $importer,
         protected Writer $solr,
-        protected Config $config,
+        protected array $config,
         $name = null
     ) {
         parent::__construct($name);
@@ -151,12 +148,10 @@ class WebCrawlCommand extends Command
      * is disabled).
      *
      * @param string $url URL to cache
-     *
-     * @return ?string
      */
     protected function getTransformCachePath(string $url): ?string
     {
-        if ($dir = $this->config->Cache->transform_cache_dir ?? null) {
+        if ($dir = $this->config['Cache']['transform_cache_dir'] ?? null) {
             return $dir . '/' . md5($url);
         }
         return null;
@@ -167,8 +162,6 @@ class WebCrawlCommand extends Command
      * time so reindexing cached documents works correctly.
      *
      * @param string $xml XML to update
-     *
-     * @return string
      */
     protected function updateLastIndexed(string $xml): string
     {
@@ -188,8 +181,6 @@ class WebCrawlCommand extends Command
      * @param string          $url     URL of sitemap to read.
      * @param string          $lastMod Last modification date of URL.
      * @param bool            $verbose Are we in verbose mode?
-     *
-     * @return ?string
      */
     protected function readFromTransformCache(
         OutputInterface $output,
@@ -198,7 +189,7 @@ class WebCrawlCommand extends Command
         bool $verbose
     ): ?string {
         // If cache is write-only, don't retrieve data!
-        if ($this->config->Cache->transform_cache_write_only ?? false) {
+        if ($this->config['Cache']['transform_cache_write_only'] ?? false) {
             return null;
         }
         // If we can't find the data in the cache, we can't proceed.
@@ -262,8 +253,6 @@ class WebCrawlCommand extends Command
      *
      * @param string $url    URL to use for cache key
      * @param string $result Result of transforming the URL
-     *
-     * @return bool
      */
     protected function updateTransformCache(string $url, string $result): bool
     {
@@ -364,7 +353,7 @@ class WebCrawlCommand extends Command
                     }
                 } catch (\Exception $e) {
                     if ($verbose) {
-                        $output->writeln($e::class . ': ' . $e->getMessage());
+                        $output->writeln((string)$e);
                     }
                     $retVal = false;
                 }
@@ -395,12 +384,12 @@ class WebCrawlCommand extends Command
         $startTime = date('Y-m-d\TH:i:s\Z', time() - 5);
 
         // Are we in verbose mode?
-        $verbose = ($this->config->General->verbose ?? false)
+        $verbose = ($this->config['General']['verbose'] ?? false)
             || ($input->hasOption('verbose') && $input->getOption('verbose'));
 
         // Loop through sitemap URLs in the config file.
         $error = false;
-        foreach ($this->config->Sitemaps->url as $current) {
+        foreach ($this->config['Sitemaps']['url'] as $current) {
             $error = $error || !$this->harvestSitemap(
                 $output,
                 $current,

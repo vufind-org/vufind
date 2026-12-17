@@ -41,6 +41,7 @@ use VuFind\RateLimiter\Turnstile\Turnstile;
 
 use function in_array;
 use function is_bool;
+use function is_string;
 
 /**
  * Rate limiter manager.
@@ -57,28 +58,28 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
     use TranslatorAwareTrait;
 
     /**
-     * Turnstile service
+     * Turnstile service.
      *
      * @var ?Turnstile
      */
     protected $turnstile = null;
 
     /**
-     * Current event description for logging
+     * Current event description for logging.
      *
      * @var string
      */
     protected $eventDesc = '??';
 
     /**
-     * Client details for logging
+     * Client details for logging.
      *
      * @var string
      */
     protected $clientLogDetails;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param array          $config                     Rate limiter configuration
      * @param string         $clientIp                   Client's IP address
@@ -112,7 +113,7 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
     }
 
     /**
-     * Check if rate limiter is enabled
+     * Check if rate limiter is enabled.
      *
      * @return bool|string False if disabled, true if enabled and enforcing,
      * 'report_only' if enabled for logging only (not enforcing the limits)
@@ -124,7 +125,7 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
     }
 
     /**
-     * Check if the given event is allowed
+     * Check if the given event is allowed.
      *
      * @param EventInterface $event Event
      *
@@ -152,7 +153,7 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
         $controller = $routeMatch?->getParam('controller') ?? '??';
         $action = ($routeMatch?->getParam('action') ?? '??');
         $this->eventDesc = "$controller/$action";
-        if ('AJAX' === $controller && 'JSON' === $action) {
+        if ($this->isAjaxJsonEvent($event)) {
             $req = $event->getRequest();
             $method = $req->getPost('method') ?? $req->getQuery('method');
             $this->eventDesc .= " $method";
@@ -266,7 +267,7 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
     }
 
     /**
-     * Try to find a policy that matches an event
+     * Try to find a policy that matches an event.
      *
      * @param MvcEvent $event Event
      *
@@ -274,7 +275,7 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
      */
     public function getPolicyIdForEvent(MvcEvent $event): ?string
     {
-        if ($event->getRouteMatch()->getParams()['controller'] == 'Turnstile') {
+        if ($this->namesMatch($event->getRouteMatch()?->getParam('controller'), 'Turnstile')) {
             return null;
         }
         $isCrawler = null;
@@ -314,12 +315,10 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
     }
 
     /**
-     * Check if an event matches a filter
+     * Check if an event matches a filter.
      *
      * @param MvcEvent $event  Event
      * @param array    $filter Filter from configuration
-     *
-     * @return bool
      */
     protected function eventMatchesFilter(MvcEvent $event, array $filter): bool
     {
@@ -337,9 +336,16 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
                     default => $req->getPost()->toArray() + $req->getQuery()->toArray(),
                 };
                 foreach ($value as $key => $val) {
-                    if ($val !== $allParams[$key] ?? null) {
+                    if ($val !== ($allParams[$key] ?? null)) {
                         return false;
                     }
+                }
+            } elseif (in_array($param, ['controller', 'action'])) {
+                // Controllers and actions are resolved case-insensitively, so they must
+                // be compared that way too; otherwise e.g. /search/results would bypass
+                // a filter for Search/Results.
+                if (!$this->namesMatch($routeMatch?->getParam($param), $value)) {
+                    return false;
                 }
             } elseif ($routeMatch?->getParam($param) !== $value) {
                 return false;
@@ -349,11 +355,37 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
     }
 
     /**
-     * Log a verbose debug message if configured
+     * Compare a controller or action name the way the action plugin manager resolves it.
+     *
+     * Controllers and actions are resolved to action handlers case-insensitively
+     * (see \VuFind\Action\PluginManager::getActionHandlerName()), so e.g.
+     * "Search/Results" and "search/results" dispatch to the same action.
+     *
+     * @param mixed $actual   Value from the route match
+     * @param mixed $expected Value from configuration
+     */
+    protected function namesMatch($actual, $expected): bool
+    {
+        return is_string($actual) && is_string($expected)
+            && strcasecmp($actual, $expected) === 0;
+    }
+
+    /**
+     * Check if the event is for the AJAX JSON action.
+     *
+     * @param MvcEvent $event Event
+     */
+    protected function isAjaxJsonEvent(MvcEvent $event): bool
+    {
+        $routeMatch = $event->getRouteMatch();
+        return $this->namesMatch($routeMatch?->getParam('controller'), 'AJAX')
+            && $this->namesMatch($routeMatch?->getParam('action'), 'JSON');
+    }
+
+    /**
+     * Log a verbose debug message if configured.
      *
      * @param string $msg Message
-     *
-     * @return void
      */
     protected function verboseDebug(string $msg): void
     {
@@ -363,12 +395,10 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
     }
 
     /**
-     * Get a response message for too many requests
+     * Get a response message for too many requests.
      *
      * @param MvcEvent $event  Request event
      * @param array    $result Rate limiter result
-     *
-     * @return string
      */
     protected function getTooManyRequestsResponseMessage(MvcEvent $event, array $result): string
     {
@@ -377,19 +407,16 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
         } else {
             $msg = $this->translate('error_too_many_requests');
         }
-        $routeMatch = $event->getRouteMatch();
-        if ($routeMatch?->getParam('controller') === 'AJAX' && $routeMatch?->getParam('action') === 'JSON') {
+        if ($this->isAjaxJsonEvent($event)) {
             return json_encode(['error' => $msg]);
         }
         return $msg;
     }
 
     /**
-     * Check if the request is from a crawler
+     * Check if the request is from a crawler.
      *
      * @param MvcEvent $event Request event
-     *
-     * @return bool
      */
     protected function isCrawlerRequest(MvcEvent $event): bool
     {

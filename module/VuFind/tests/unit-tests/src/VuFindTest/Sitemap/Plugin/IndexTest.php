@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Index Plugin Test Class
+ * Index Plugin Test Class.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use VuFind\Sitemap\Plugin\Index;
 use VuFind\Sitemap\Plugin\Index\AbstractIdFetcher;
 
 /**
- * Index Plugin Test Class
+ * Index Plugin Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -47,8 +47,6 @@ class IndexTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that nothing happens if configuration is empty.
-     *
-     * @return void
      */
     public function testEmptyConfigs(): void
     {
@@ -58,8 +56,6 @@ class IndexTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving data from the index.
-     *
-     * @return void
      */
     public function testRetrieval(): void
     {
@@ -94,9 +90,7 @@ class IndexTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock ID fetcher
-     *
-     * @return AbstractIdFetcher
+     * Get a mock ID fetcher.
      */
     protected function getMockIdFetcher(): AbstractIdFetcher
     {

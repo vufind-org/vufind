@@ -48,28 +48,28 @@ class ScopeEntity implements ScopeEntityInterface
     use ScopeTrait;
 
     /**
-     * Scope description
+     * Scope description.
      *
      * @var string
      */
     protected $description;
 
     /**
-     * Whether the scope is hidden from the scope list
+     * Whether the scope is hidden from the scope list.
      *
      * @var bool
      */
     protected $hidden;
 
     /**
-     * Whether the scope requires data from an ILS account
+     * Whether the scope requires data from an ILS account.
      *
      * @var bool
      */
     protected $ilsNeeded;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param array $config Scope configuration
      */
@@ -87,9 +87,7 @@ class ScopeEntity implements ScopeEntityInterface
     }
 
     /**
-     * Get description
-     *
-     * @return string
+     * Get description.
      */
     public function getDescription(): string
     {
@@ -97,11 +95,9 @@ class ScopeEntity implements ScopeEntityInterface
     }
 
     /**
-     * Set description
+     * Set description.
      *
      * @param string $description Description
-     *
-     * @return static
      */
     public function setDescription(string $description): static
     {
@@ -110,9 +106,7 @@ class ScopeEntity implements ScopeEntityInterface
     }
 
     /**
-     * Get hidden flag
-     *
-     * @return bool
+     * Get hidden flag.
      */
     public function getHidden(): bool
     {
@@ -120,11 +114,9 @@ class ScopeEntity implements ScopeEntityInterface
     }
 
     /**
-     * Set hidden flag
+     * Set hidden flag.
      *
      * @param bool $value New value
-     *
-     * @return static
      */
     public function setHidden(bool $value): static
     {
@@ -133,9 +125,7 @@ class ScopeEntity implements ScopeEntityInterface
     }
 
     /**
-     * Get ILS needed flag
-     *
-     * @return bool
+     * Get ILS needed flag.
      */
     public function getILSNeeded(): bool
     {
@@ -143,11 +133,9 @@ class ScopeEntity implements ScopeEntityInterface
     }
 
     /**
-     * Set ILS needed flag
+     * Set ILS needed flag.
      *
      * @param bool $value New value
-     *
-     * @return static
      */
     public function setILSNeeded(bool $value): static
     {

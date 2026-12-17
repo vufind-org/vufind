@@ -1,7 +1,7 @@
 <?php
 
 /**
- * CachingDownloader Test Class
+ * CachingDownloader Test Class.
  *
  * PHP version 8
  *
@@ -37,7 +37,7 @@ use VuFind\Http\GuzzleService;
 use VuFindTest\Feature\ConfigRelatedServicesTrait;
 
 /**
- * CachingDownloader Test Class
+ * CachingDownloader Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -50,9 +50,7 @@ class CachingDownloaderTest extends \PHPUnit\Framework\TestCase
     use ConfigRelatedServicesTrait;
 
     /**
-     * Data provider for testDownload
-     *
-     * @return \Iterator
+     * Data provider for testDownload.
      */
     public static function downloadProvider(): \Iterator
     {
@@ -61,11 +59,9 @@ class CachingDownloaderTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test a download
+     * Test a download.
      *
      * @param bool $cacheEnabled Is the cache enabled?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('downloadProvider')]
     public function testDownload(bool $cacheEnabled): void
@@ -133,9 +129,7 @@ class CachingDownloaderTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test exception handling
-     *
-     * @return void
+     * Test exception handling.
      */
     public function testException(): void
     {

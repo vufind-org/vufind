@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: purge a record from cache
+ * Console command: purge a record from cache.
  *
  * PHP version 8
  *
@@ -37,9 +37,10 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use VuFind\Db\Service\RecordServiceInterface;
 use VuFind\Db\Service\ResourceServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
- * Console command: purge a record from cache
+ * Console command: purge a record from cache.
  *
  * @category VuFind
  * @package  Console
@@ -54,7 +55,7 @@ use VuFind\Db\Service\ResourceServiceInterface;
 class PurgeCachedRecordCommand extends Command
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param RecordServiceInterface   $recordService   Record table object
      * @param ResourceServiceInterface $resourceService Resource table object
@@ -62,7 +63,9 @@ class PurgeCachedRecordCommand extends Command
      * must be set in configure()
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected RecordServiceInterface $recordService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ResourceServiceInterface $resourceService,
         ?string $name = null
     ) {
@@ -94,9 +97,8 @@ class PurgeCachedRecordCommand extends Command
      * @param OutputInterface $output Output object
      *
      * @return int 0 for success
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $source = $input->getArgument('source');

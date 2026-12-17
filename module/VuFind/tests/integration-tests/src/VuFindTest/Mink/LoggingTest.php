@@ -58,9 +58,7 @@ final class LoggingTest extends MinkTestCase
     protected const INFO_LEVEL_REGEX = '/INFO/';
 
     /**
-     * Data provider for email logging test scenarios
-     *
-     * @return array
+     * Data provider for email logging test scenarios.
      */
     public static function emailLoggingScenarioProvider(): array
     {
@@ -240,7 +238,6 @@ final class LoggingTest extends MinkTestCase
      * @param string[] $unexpectedPatterns Array of unexpected regular expressions
      * @param string   $description        Description of current test scenario
      *
-     * @return void
      * @throws ExpectationFailedException
      * @throws GeneratorNotSupportedException
      */
@@ -273,7 +270,7 @@ final class LoggingTest extends MinkTestCase
     }
 
     /**
-     * Wait for a minimum number of emails to be logged, with retry logic
+     * Wait for a minimum number of emails to be logged, with retry logic.
      *
      * @param int $minEmails     Minimum number of emails expected
      * @param int $maxWaitSecs   Maximum time to wait in seconds
@@ -308,15 +305,13 @@ final class LoggingTest extends MinkTestCase
     }
 
     /**
-     * Test email logging functionality with various configurations
+     * Test email logging functionality with various configurations.
      *
      * @param string $emailConfig        Email configuration string
      * @param array  $expectedPatterns   Patterns that should be found in log
      * @param array  $unexpectedPatterns Patterns that should NOT be found in log
      * @param int    $minEmails          Minimum number of emails expected
      * @param string $description        Test scenario description
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('emailLoggingScenarioProvider')]
     public function testEmailLogging(
@@ -401,9 +396,7 @@ final class LoggingTest extends MinkTestCase
     }
 
     /**
-     * Data provider for file logging test scenarios
-     *
-     * @return array
+     * Data provider for file logging test scenarios.
      */
     public static function fileLoggingScenarioProvider(): array
     {
@@ -427,14 +420,12 @@ final class LoggingTest extends MinkTestCase
     }
 
     /**
-     * Test file logging functionality with various configurations
+     * Test file logging functionality with various configurations.
      *
      * @param string $loggingConfig      Logging configuration string
      * @param array  $expectedPatterns   Patterns that should be found in log
      * @param array  $unexpectedPatterns Patterns that should NOT be found in log
      * @param string $description        Test scenario description
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('fileLoggingScenarioProvider')]
     public function testFileLogging(
@@ -471,9 +462,7 @@ final class LoggingTest extends MinkTestCase
     }
 
     /**
-     * Test that no emails are sent when logging is disabled
-     *
-     * @return void
+     * Test that no emails are sent when logging is disabled.
      */
     public function testNoEmailLoggingWhenDisabled(): void
     {
@@ -517,9 +506,7 @@ final class LoggingTest extends MinkTestCase
     }
 
     /**
-     * Data provider for database logging test scenarios
-     *
-     * @return array
+     * Data provider for database logging test scenarios.
      */
     public static function databaseLoggingScenarioProvider(): array
     {
@@ -540,14 +527,12 @@ final class LoggingTest extends MinkTestCase
     }
 
     /**
-     * Test database logging functionality with various configurations
+     * Test database logging functionality with various configurations.
      *
      * @param string $loggingConfig      Logging configuration string
      * @param array  $expectedPatterns   Patterns that should be found in log
      * @param array  $unexpectedPatterns Patterns that should NOT be found in log
      * @param string $description        Test scenario description
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('DatabaseLoggingScenarioProvider')]
     public function testDatabaseLogging(

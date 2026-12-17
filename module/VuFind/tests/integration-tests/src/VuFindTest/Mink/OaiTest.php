@@ -31,6 +31,9 @@ declare(strict_types=1);
 
 namespace VuFindTest\Mink;
 
+use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
  * OAI-PMH test class.
  *
@@ -45,7 +48,7 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
     use \VuFindTest\Feature\HttpRequestTrait;
 
     /**
-     * Default OAI config settings
+     * Default OAI config settings.
      *
      * @var array
      */
@@ -59,8 +62,6 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider describing OAI servers.
-     *
-     * @return \Iterator
      */
     public static function serverProvider(): \Iterator
     {
@@ -72,8 +73,6 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
      * Test that OAI-PMH is disabled by default.
      *
      * @param string $path URL path to OAI-PMH server.
-     *
-     * @return void
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     #[\PHPUnit\Framework\Attributes\DataProvider('serverProvider')]
@@ -92,8 +91,6 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
      * Test that a verb is required when enabled.
      *
      * @param string $path URL path to OAI-PMH server.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('serverProvider')]
     public function testVerbRequired(string $path): void
@@ -108,8 +105,6 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
      * Test that an identify response is provided and includes an appropriate repository name.
      *
      * @param string $path URL path to OAI-PMH server.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('serverProvider')]
     public function testIdentifyResponseRepositoryName(string $path): void
@@ -124,13 +119,27 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Data provider for testListRecords.
+     *
+     * @return Generator<string, array>
+     */
+    public static function listRecordsProvider(): Generator
+    {
+        yield 'with cursor mark' => [true];
+        yield 'without cursor mark' => [false];
+    }
+
+    /**
      * Test the ListRecords verb.
      *
-     * @return void
+     * @param bool $useCursor OAI server use_cursor setting during test
      */
-    public function testListRecords(): void
+    #[DataProvider('listRecordsProvider')]
+    public function testListRecords(bool $useCursor): void
     {
-        $this->changeConfigs(['config' => $this->defaultOaiConfig]);
+        $config = $this->defaultOaiConfig;
+        $config['OAI']['use_cursor'] = $useCursor;
+        $this->changeConfigs(compact('config'));
 
         // Get the first page of results. We expect 22 total results because we only turned on change
         // tracking in the demo setup for one 20-record file, plus we've created 2 fake deleted records

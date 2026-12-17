@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Blender2 aspect of the Search Multi-class (Options)
+ * Blender2 aspect of the Search Multi-class (Options).
  *
  * PHP version 8
  *
@@ -31,7 +31,7 @@
 namespace VuFind\Search\Blender2;
 
 /**
- * Blender2 Search Options
+ * Blender2 Search Options.
  *
  * @category VuFind
  * @package  Search_Blender
@@ -43,34 +43,26 @@ namespace VuFind\Search\Blender2;
 class Options extends \VuFind\Search\Blender\Options
 {
     /**
-     * Configuration file to read search settings from
+     * Configuration file to read search settings from.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var string
      */
-    protected $searchIni = 'Blender2';
+    protected string $searchIni = 'Blender2';
 
     /**
-     * Configuration file to read facet settings from
+     * Configuration file to read facet settings from.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var string
      */
-    protected $facetsIni = 'Blender2';
+    protected string $facetsIni = 'Blender2';
 
     /**
      * The route name for the search results action.
-     *
-     * @var string
      */
-    protected $searchAction = 'blender2-results';
+    protected string $searchAction = 'blender2-results';
 
     /**
      * The route name for the advanced search action.
-     *
-     * @var string
      */
-    protected $advancedSearchAction = 'blender2-advanced';
+    protected string $advancedSearchAction = 'blender2-advanced';
 }

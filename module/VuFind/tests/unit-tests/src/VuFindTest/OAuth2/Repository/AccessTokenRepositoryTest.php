@@ -43,9 +43,7 @@ use VuFind\OAuth2\Entity\ScopeEntity;
 class AccessTokenRepositoryTest extends AbstractTokenRepositoryTestCase
 {
     /**
-     * Test access token repository
-     *
-     * @return void
+     * Test access token repository.
      */
     public function testAccessTokenRepository(): void
     {
@@ -90,9 +88,7 @@ class AccessTokenRepositoryTest extends AbstractTokenRepositoryTestCase
     }
 
     /**
-     * Test persisting wrong type of token
-     *
-     * @return void
+     * Test persisting wrong type of token.
      */
     public function testPersistInvalidTokenClass(): void
     {

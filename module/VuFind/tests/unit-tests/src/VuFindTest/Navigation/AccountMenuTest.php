@@ -23,8 +23,7 @@
  * @category VuFind
  * @package  Tests
  * @author   Aleksi Peebles <aleksi.peebles@helsinki.fi>
- * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public
- *           License
+ * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:testing:unit_tests Wiki
  */
 
@@ -40,49 +39,59 @@ use VuFindTest\Unit\AbstractSectionTestCase;
  * @category VuFind
  * @package  Tests
  * @author   Aleksi Peebles <aleksi.peebles@helsinki.fi>
- * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public
- *           License
+ * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:testing:unit_tests Wiki
  */
 class AccountMenuTest extends AbstractSectionTestCase
 {
     /**
-     * Test that the menu is the default menu if configuration is missing.
-     *
-     * @return void
+     * Test that the default configuration file matches the default
+     * configuration returned by the section class.
      */
-    public function testMissingConfiguration()
+    public function testDefaultConfiguration(): void
     {
         $container = $this->getContainerWithSectionRelatedServices();
         $this->assertEquals(
-            $this->getAccountMenu($container)->getMenu(),
+            $this->getAccountMenu($container)->getSectionConfig(),
+            $this->getAccountMenu($container, AccountMenu::getDefaultMenuConfig())->getSectionConfig()
+        );
+    }
+
+    /**
+     * Test that the menu is the default menu if configuration is missing.
+     */
+    public function testMissingConfiguration(): void
+    {
+        $container = $this->getContainerWithSectionRelatedServices();
+        $this->assertEquals(
+            $this->getAccountMenu($container, [])->getMenu(),
             $this->getAccountMenu($container, AccountMenu::getDefaultMenuConfig())->getMenu()
         );
     }
 
     /**
      * Test the default menu when all check methods return false.
-     *
-     * @return void
      */
-    public function testDefaultMenuAllCheckMethodsReturnFalse()
+    public function testDefaultMenuAllCheckMethodsReturnFalse(): void
     {
         $container = $this->getContainerWithSectionRelatedServices();
-        $menu = $this->getAccountMenu(
+        $plugin = $this->getAccountMenu(
             $container,
             AccountMenu::getDefaultMenuConfig(),
             $this->getAccountMenuCheckMethods(false)
-        )->getMenu();
+        );
+        foreach (array_keys($this->getAccountMenuCheckMethods()) as $method) {
+            $this->assertEquals(false, $plugin->{$method}());
+        }
+        $menu = $plugin->getMenu();
         $this->assertCount(1, $menu['Account']['MenuItems']);
         $this->assertEquals('Profile', reset($menu['Account']['MenuItems'])['label']);
     }
 
     /**
      * Test backward compatibility for old configurations.
-     *
-     * @return void
      */
-    public function testBackwardCompatibilityForOldConfigurations()
+    public function testBackwardCompatibilityForOldConfigurations(): void
     {
         $container = $this->getContainerWithSectionRelatedServices();
         $menu = $this->getAccountMenu($container, $this->getOldDefaultMenuConfig())->getMenu();
@@ -91,8 +100,6 @@ class AccountMenuTest extends AbstractSectionTestCase
 
     /**
      * Get old default menu configuration.
-     *
-     * @return array
      */
     protected function getOldDefaultMenuConfig(): array
     {
@@ -101,14 +108,14 @@ class AccountMenuTest extends AbstractSectionTestCase
                 [
                     'name' => 'favorites',
                     'label' => 'saved_items',
-                    'route' => 'myresearch-favorites',
+                    'route' => 'lists-allitems',
                     'icon' => 'user-favorites',
                     'checkMethod' => 'checkFavorites',
                 ],
                 [
                     'name' => 'checkedout',
                     'label' => 'Checked Out Items',
-                    'route' => 'myresearch-checkedout',
+                    'route' => 'checkouts-list',
                     'icon' => 'user-checked-out',
                     'status' => true,
                     'checkMethod' => 'checkCheckedout',
@@ -131,7 +138,7 @@ class AccountMenuTest extends AbstractSectionTestCase
                 [
                     'name' => 'storageRetrievalRequests',
                     'label' => 'Storage Retrieval Requests',
-                    'route' => 'myresearch-storageretrievalrequests',
+                    'route' => 'storageretrievalrequests-list',
                     'icon' => 'user-storage-retrievals',
                     'status' => true,
                     'checkMethod' => 'checkStorageRetrievalRequests',
@@ -139,7 +146,7 @@ class AccountMenuTest extends AbstractSectionTestCase
                 [
                     'name' => 'ILLRequests',
                     'label' => 'Interlibrary Loan Requests',
-                    'route' => 'myresearch-illrequests',
+                    'route' => 'illrequests-list',
                     'icon' => 'user-ill-requests',
                     'status' => true,
                     'checkMethod' => 'checkILLRequests',
@@ -147,7 +154,7 @@ class AccountMenuTest extends AbstractSectionTestCase
                 [
                     'name' => 'fines',
                     'label' => 'Fines',
-                    'route' => 'myresearch-fines',
+                    'route' => 'fines-list',
                     'status' => true,
                     'checkMethod' => 'checkFines',
                     'iconMethod' => 'finesIcon',
@@ -155,7 +162,7 @@ class AccountMenuTest extends AbstractSectionTestCase
                 [
                     'name' => 'profile',
                     'label' => 'Profile',
-                    'route' => 'myresearch-profile',
+                    'route' => 'account-profile',
                     'icon' => 'profile',
                 ],
                 [
@@ -175,14 +182,14 @@ class AccountMenuTest extends AbstractSectionTestCase
                 [
                     'name' => 'history',
                     'label' => 'Search History',
-                    'route' => 'search-history',
+                    'route' => 'searchhistory-list',
                     'icon' => 'search',
                     'checkMethod' => 'checkHistory',
                 ],
                 [
                     'name' => 'logout',
                     'label' => 'Log Out',
-                    'route' => 'myresearch-logout',
+                    'route' => 'account-logout',
                     'icon' => 'sign-out',
                     'checkMethod' => 'checkLogout',
                 ],
@@ -191,7 +198,7 @@ class AccountMenuTest extends AbstractSectionTestCase
     }
 
     /**
-     * Data provider for testRequiredConfiguration
+     * Data provider for testRequiredConfiguration.
      *
      * @return \Iterator<string, array>
      */
@@ -224,8 +231,6 @@ class AccountMenuTest extends AbstractSectionTestCase
      * @param array   $config                 Account menu configuration
      * @param string  $expectedExceptionClass Expected exception class
      * @param ?string $expectedExceptionMsg   Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('requiredConfigurationProvider')]
     public function testRequiredConfiguration(

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * HoldingsWorldCat2 Test Class
+ * HoldingsWorldCat2 Test Class.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use VuFind\RecordTab\HoldingsWorldCat2;
 use VuFindSearch\ParamBag;
 
 /**
- * HoldingsWorldCat2 Test Class
+ * HoldingsWorldCat2 Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -47,8 +47,6 @@ class HoldingsWorldCat2Test extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
@@ -61,8 +59,6 @@ class HoldingsWorldCat2Test extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsActive.
-     *
-     * @return \Iterator
      */
     public static function isActiveProvider(): \Iterator
     {
@@ -75,8 +71,6 @@ class HoldingsWorldCat2Test extends \PHPUnit\Framework\TestCase
      *
      * @param string $oclcnum        OCLCNum
      * @param bool   $expectedResult Expected return value from isActive
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isActiveProvider')]
     public function testIsActive(string $oclcnum, bool $expectedResult): void
@@ -94,8 +88,6 @@ class HoldingsWorldCat2Test extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting holdings information.
-     *
-     * @return void
      */
     public function testGetHoldings(): void
     {

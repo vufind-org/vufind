@@ -43,14 +43,12 @@ use Psr\Container\ContainerInterface;
 trait GetServiceTrait
 {
     /**
-     * Service manager
-     *
-     * @var ContainerInterface
+     * Service manager.
      */
-    protected $serviceLocator;
+    protected ContainerInterface $serviceLocator;
 
     /**
-     * Retrieve a service
+     * Retrieve a service.
      *
      * @param class-string<T> $name Name of service to retrieve
      *

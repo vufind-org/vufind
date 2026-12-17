@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Block cipher class
+ * Block cipher class.
  *
  * This class was developed to replace the deprecated \Laminas\Crypt\BlockCipher
  * class. Its default behavior is inspired by that earlier class and some of its
@@ -36,6 +36,8 @@
 namespace VuFind\Crypt;
 
 use InvalidArgumentException;
+use Psr\Log\LoggerAwareInterface;
+use VuFind\Log\LoggerAwareTrait;
 
 use function chr;
 use function extension_loaded;
@@ -43,7 +45,7 @@ use function in_array;
 use function ord;
 
 /**
- * Block cipher class
+ * Block cipher class.
  *
  * @category VuFind
  * @package  Crypt
@@ -51,31 +53,33 @@ use function ord;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class BlockCipher
+class BlockCipher implements LoggerAwareInterface
 {
+    use LoggerAwareTrait;
+
     /**
-     * Salt
+     * Salt.
      *
      * @var string
      */
     protected $salt;
 
     /**
-     * Encryption algorithm
+     * Encryption algorithm.
      *
      * @var string
      */
     protected $algo = 'aes';
 
     /**
-     * OpenSSL encryption mode
+     * OpenSSL encryption mode.
      *
      * @var string
      */
     protected $mode = 'cbc';
 
     /**
-     * The encryption algorithms to support
+     * The encryption algorithms to support.
      *
      * @var array
      */
@@ -89,7 +93,7 @@ class BlockCipher
     ];
 
     /**
-     * Block sizes (in bytes) for each supported algorithm
+     * Block sizes (in bytes) for each supported algorithm.
      *
      * @var array
      */
@@ -103,7 +107,7 @@ class BlockCipher
     ];
 
     /**
-     * Key sizes (in bytes) for each supported algorithm
+     * Key sizes (in bytes) for each supported algorithm.
      *
      * @var array
      */
@@ -117,35 +121,35 @@ class BlockCipher
     ];
 
     /**
-     * Hash algorithm for Pbkdf2
+     * Hash algorithm for Pbkdf2.
      *
      * @var string
      */
     protected $pbkdf2Hash = 'sha256';
 
     /**
-     * Hash algorithm for HMAC
+     * Hash algorithm for HMAC.
      *
      * @var string
      */
     protected $hash = 'sha256';
 
     /**
-     * Number of iterations for Pbkdf2
+     * Number of iterations for Pbkdf2.
      *
      * @var string
      */
     protected $keyIteration = 5000;
 
     /**
-     * Raw key provided by user
+     * Raw key provided by user.
      *
      * @var string
      */
     protected $key;
 
     /**
-     * Key prepared for OpenSSL
+     * Key prepared for OpenSSL.
      *
      * @var string
      */
@@ -159,7 +163,7 @@ class BlockCipher
     protected $legacyPbkdf2 = true;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param array $options Options (supported keys: algorithm, legacyPbkdf2)
      */
@@ -177,12 +181,10 @@ class BlockCipher
     }
 
     /**
-     * Pad the string using PKCS#7
+     * Pad the string using PKCS#7.
      *
      * @param string $string    String to pad
      * @param int    $blockSize Target size
-     *
-     * @return string
      */
     protected function pkcs7Pad(string $string, int $blockSize = 32): string
     {
@@ -191,11 +193,9 @@ class BlockCipher
     }
 
     /**
-     * Unpad a PKCS#7 string
+     * Unpad a PKCS#7 string.
      *
      * @param string $string String to unpad
-     *
-     * @return string
      */
     protected function pkcs7Strip(string $string): string
     {
@@ -210,8 +210,6 @@ class BlockCipher
 
     /**
      * Look up appropriate key size for selected algorithm.
-     *
-     * @return int
      */
     protected function getKeySize(): int
     {
@@ -224,7 +222,6 @@ class BlockCipher
      *
      * @param string $key OpenSSL encryption key
      *
-     * @return static
      * @throws InvalidArgumentException
      */
     protected function setOpenSslKey(string $key): static
@@ -241,8 +238,6 @@ class BlockCipher
 
     /**
      * Get the key to use for OpenSSL encryption/decryption.
-     *
-     * @return string
      */
     protected function getOpenSslKey(): string
     {
@@ -253,12 +248,11 @@ class BlockCipher
     }
 
     /**
-     * Set the encryption algorithm (cipher) and mode (optionally)
+     * Set the encryption algorithm (cipher) and mode (optionally).
      *
      * @param string  $algo New algorithm
      * @param ?string $mode New mode (null to keep current setting)
      *
-     * @return static
      * @throws InvalidArgumentException
      */
     protected function setAlgorithmAndMode(string $algo, ?string $mode = null): static
@@ -275,11 +269,10 @@ class BlockCipher
     }
 
     /**
-     * Set the encryption algorithm (cipher)
+     * Set the encryption algorithm (cipher).
      *
      * @param string $algo New algorithm
      *
-     * @return static
      * @throws InvalidArgumentException
      */
     public function setAlgorithm(string $algo): static
@@ -288,12 +281,11 @@ class BlockCipher
     }
 
     /**
-     * Encrypt data using OpenSSL
+     * Encrypt data using OpenSSL.
      *
      * @param string $data Data to encrypt
      *
      * @throws InvalidArgumentException
-     * @return string
      */
     protected function openSslEncrypt(string $data): string
     {
@@ -325,12 +317,11 @@ class BlockCipher
     }
 
     /**
-     * Decrypt data using OpenSSL
+     * Decrypt data using OpenSSL.
      *
      * @param string $data Data to decrypt
      *
      * @throws InvalidArgumentException
-     * @return string
      */
     protected function openSslDecrypt(string $data): string
     {
@@ -354,9 +345,7 @@ class BlockCipher
     }
 
     /**
-     * Get the salt (IV) size
-     *
-     * @return int
+     * Get the salt (IV) size.
      */
     protected function getSaltSize(): int
     {
@@ -366,11 +355,10 @@ class BlockCipher
     }
 
     /**
-     * Set the salt value
+     * Set the salt value.
      *
      * @param string $salt Salt value
      *
-     * @return static
      * @throws InvalidArgumentException
      */
     protected function setSalt(string $salt): static
@@ -381,8 +369,6 @@ class BlockCipher
 
     /**
      * Get an appropriate salt for the current algorithm.
-     *
-     * @return string
      */
     protected function getSalt(): string
     {
@@ -394,9 +380,7 @@ class BlockCipher
     }
 
     /**
-     * Get the block size for the selected algorithm
-     *
-     * @return int
+     * Get the block size for the selected algorithm.
      */
     protected function getBlockSize(): int
     {
@@ -404,11 +388,10 @@ class BlockCipher
     }
 
     /**
-     * Set the encryption/decryption key
+     * Set the encryption/decryption key.
      *
      * @param string $key Encryption/decryption key
      *
-     * @return static
      * @throws InvalidArgumentException
      */
     public function setKey(string $key): static
@@ -422,12 +405,10 @@ class BlockCipher
     }
 
     /**
-     * Get the expected hash size based on algorithm and output format
+     * Get the expected hash size based on algorithm and output format.
      *
      * @param string $hash   Hash algorithm to measure
      * @param bool   $binary Output in binary mode?
-     *
-     * @return int
      */
     protected function getHashSize(string $hash, bool $binary = false): int
     {
@@ -446,7 +427,6 @@ class BlockCipher
      * @param int    $length     The output size
      *
      * @throws InvalidArgumentException
-     * @return string
      */
     protected function getLegacyPbkdf2(
         string $hash,
@@ -476,8 +456,6 @@ class BlockCipher
      * @param int    $keySize Key size
      * @param ?bool  $legacy  Use legacy pbkdf2 algorithm for compatibility with old data?
      * (pass null to use configured setting)
-     *
-     * @return string
      */
     protected function getPbKdf2(string $salt, int $keySize, ?bool $legacy = null): string
     {
@@ -492,11 +470,10 @@ class BlockCipher
     }
 
     /**
-     * Encrypt data (with HMAC authentication)
+     * Encrypt data (with HMAC authentication).
      *
      * @param string $data Data to encrypt
      *
-     * @return string
      * @throws InvalidArgumentException
      */
     public function encrypt(string $data): string
@@ -525,7 +502,7 @@ class BlockCipher
     }
 
     /**
-     * Generate the encryption/decryption key and the HMAC key for the authentication
+     * Generate the encryption/decryption key and the HMAC key for the authentication.
      *
      * @param string $ciphertext Text to decrypt
      * @param string $salt       Salt
@@ -533,7 +510,6 @@ class BlockCipher
      * @param ?bool  $legacy     Use legacy pbkdf2 algorithm for compatibility with old data?
      * (pass null to use configured setting)
      *
-     * @return string
      * @throws InvalidArgumentException
      */
     protected function setOpenSslKeyAndGetValidationHmac(
@@ -552,11 +528,9 @@ class BlockCipher
     }
 
     /**
-     * Decrypt data
+     * Decrypt data.
      *
      * @param string $data Data to decrypt
-     *
-     * @return string|bool
      *
      * @throws InvalidArgumentException
      */
@@ -582,6 +556,11 @@ class BlockCipher
             if ($hmacNew !== $hmac) {
                 return false;
             }
+            // If we made it this far, the config.ini legacyPbkdf2 setting is wrong; let's warn about that!
+            $this->logError(
+                'legacyPbkdf2 setting appears to be out of sync with database; see this page for a solution: '
+                . 'https://vufind.org/wiki/configuration:pbkdf2'
+            );
         }
 
         return $this->openSslDecrypt($ciphertext);

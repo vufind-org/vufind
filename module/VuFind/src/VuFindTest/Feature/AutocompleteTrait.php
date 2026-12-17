@@ -49,29 +49,15 @@ trait AutocompleteTrait
      * @param Element $page      Page element
      * @param string  $text      Expected text
      * @param ?string $highlight Expected highlighted text (null for none expected)
-     *
-     * @return NodeElement
      */
     public function getAndAssertFirstAutocompleteValue(
         Element $page,
         string $text,
         ?string $highlight = null
     ): NodeElement {
-        $tries = 0;
-        $snoozeTime = 0;
-        $loadMsg = 'Loading…';
-        do {
-            $acItemText = $this->findCssAndGetText($page, '.autocomplete-results .ac-item');
-            if (strcasecmp($acItemText, $loadMsg) === 0) {
-                $this->snooze(0.5);
-                $snoozeTime += 0.5 * $this->getSnoozeMultiplier();
-            }
-            $tries++;
-        } while (strcasecmp($acItemText, $loadMsg) === 0 && $tries <= 5);
-        $this->assertEquals(
+        $this->assertSameWithTimeout(
             $text,
-            $acItemText,
-            "Failed after $tries tries, with $snoozeTime seconds snooze time."
+            fn () => $this->findCssAndGetText($page, '.autocomplete-results .ac-item')
         );
         $acHighlight = $page->find('css', '.autocomplete-results .ac-item b');
         if ($highlight) {
@@ -91,8 +77,6 @@ trait AutocompleteTrait
      * @param string  $expectedText      First expected Autocomplete suggestion
      * @param ?string $expectedHighlight Highlighted text expected in suggestion (null for none expected)
      * @param ?string $type              Search type (null for default)
-     *
-     * @return NodeElement
      */
     protected function assertAutocompleteValueAndReturnItem(
         Element $page,

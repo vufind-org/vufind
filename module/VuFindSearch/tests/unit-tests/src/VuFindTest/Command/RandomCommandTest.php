@@ -48,9 +48,7 @@ class RandomCommandTest extends TestCase
     use \VuFindTest\Feature\WithConsecutiveTrait;
 
     /**
-     * Test Random with RandomInterface
-     *
-     * @return void
+     * Test Random with RandomInterface.
      */
     public function testRandomInterface(): void
     {
@@ -71,9 +69,7 @@ class RandomCommandTest extends TestCase
     }
 
     /**
-     * Test Random (without RandomInterface)
-     *
-     * @return void
+     * Test Random (without RandomInterface).
      */
     public function testRandomNoInterfaceWithNoResults(): void
     {
@@ -96,9 +92,7 @@ class RandomCommandTest extends TestCase
     }
 
     /**
-     * Test Random (without RandomInterface)
-     *
-     * @return void
+     * Test Random (without RandomInterface).
      */
     public function testRandomNoInterfaceWithResultsLessThanLimit(): void
     {
@@ -142,9 +136,7 @@ class RandomCommandTest extends TestCase
     }
 
     /**
-     * Test Random (without RandomInterface)
-     *
-     * @return void
+     * Test Random (without RandomInterface).
      */
     public function testRandomNoInterfaceWithResultsGreaterThanLimit(): void
     {
@@ -171,9 +163,7 @@ class RandomCommandTest extends TestCase
     }
 
     /**
-     * Test getting arguments
-     *
-     * @return void
+     * Test getting arguments.
      */
     public function testgetArguments(): void
     {

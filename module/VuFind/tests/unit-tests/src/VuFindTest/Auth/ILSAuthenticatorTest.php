@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ILS Authenticator Test Class
+ * ILS Authenticator Test Class.
  *
  * PHP version 8
  *
@@ -44,7 +44,7 @@ use VuFind\ILS\Connection as ILSConnection;
 use VuFindTest\Container\MockDbServicePluginManager;
 
 /**
- * ILS Authenticator Manager Test Class
+ * ILS Authenticator Manager Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -56,8 +56,6 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test new catalog login success.
-     *
-     * @return void
      */
     public function testNewCatalogLoginSuccess(): void
     {
@@ -82,8 +80,6 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test new catalog login failure.
-     *
-     * @return void
      */
     public function testNewCatalogFailure(): void
     {
@@ -98,8 +94,6 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test new catalog login failure (caused by exception).
-     *
-     * @return void
      */
     public function testNewCatalogFailureByException(): void
     {
@@ -115,8 +109,6 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test stored catalog login attempt with logged out user.
-     *
-     * @return void
      */
     public function testLoggedOutStoredLoginAttempt(): void
     {
@@ -128,8 +120,6 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a successful stored login attempt.
-     *
-     * @return void
      */
     public function testSuccessfulStoredLoginAttempt(): void
     {
@@ -151,8 +141,6 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an unsuccessful stored login attempt.
-     *
-     * @return void
      */
     public function testUnsuccessfulStoredLoginAttempt(): void
     {
@@ -172,8 +160,6 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an exception during stored login attempt.
-     *
-     * @return void
      */
     public function testExceptionDuringStoredLoginAttempt(): void
     {
@@ -193,8 +179,6 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test encryption and decryption of a string.
-     *
-     * @return void
      */
     public function testStringEncryptionAndDecryption(): void
     {
@@ -207,8 +191,6 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test encryption and decryption of null.
-     *
-     * @return void
      */
     public function testNullEncryptionAndDecryption(): void
     {
@@ -219,8 +201,6 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get authentication-specific configuration.
-     *
-     * @return array
      */
     protected function getAuthConfig(): array
     {
@@ -233,14 +213,12 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get an authenticator
+     * Get an authenticator.
      *
      * @param ?Manager            $manager    Auth manager (null for default mock)
      * @param ?ILSConnection      $connection ILS connection (null for default mock)
      * @param ?EmailAuthenticator $emailAuth  Email authenticator (null for default mock)
      * @param array               $config     Configuration (null for empty)
-     *
-     * @return ILSAuthenticator
      */
     protected function getAuthenticator(
         ?Manager $manager = null,
@@ -266,15 +244,13 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
                 }
             ),
             $connection,
-            $emailAuth ?? $this->createMock(EmailAuthenticator::class),
-            new \VuFind\Config\Config($config)
+            $emailAuth ?? $this->createStub(EmailAuthenticator::class),
+            $config
         );
     }
 
     /**
-     * Get a mock user object
-     *
-     * @return MockObject&UserEntityInterface
+     * Get a mock user object.
      */
     protected function getMockUser(): MockObject&UserEntityInterface
     {
@@ -282,11 +258,9 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock auth manager
+     * Get a mock auth manager.
      *
      * @param array $methods Methods to mock
-     *
-     * @return MockObject&Manager
      */
     protected function getMockManager(array $methods = []): MockObject&Manager
     {
@@ -297,9 +271,7 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock ILS connection
-     *
-     * @return MockObject&ILSConnection
+     * Get a mock ILS connection.
      */
     protected function getMockConnection(): MockObject&ILSConnection
     {
@@ -313,8 +285,6 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
      * @param mixed                    $return     Value to return or Exception to throw
      * @param string                   $user       Expected username
      * @param string                   $pass       Expected password
-     *
-     * @return void
      */
     protected function addPatronLoginToMock(
         MockObject&ILSConnection $connection,

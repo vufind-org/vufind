@@ -49,7 +49,7 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\FixtureTrait;
 
     /**
-     * Language fixture directory
+     * Language fixture directory.
      *
      * @var string
      */
@@ -57,8 +57,6 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -67,8 +65,6 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that missing parameters yield an error message.
-     *
-     * @return void
      */
     public function testWithoutParameters(): void
     {
@@ -87,9 +83,7 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider for testSuccessWithMinimalParameters()
-     *
-     * @return \Iterator
+     * Data provider for testSuccessWithMinimalParameters().
      */
     public static function successWithMinimalParametersProvider(): \Iterator
     {
@@ -101,8 +95,6 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
      * Test the simplest possible success case.
      *
      * @param string $domain Text domain to test with.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('successWithMinimalParametersProvider')]
     public function testSuccessWithMinimalParameters(string $domain): void
@@ -125,8 +117,6 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an attempt to delete a string that does not exist.
-     *
-     * @return void
      */
     public function testDeletingNonExistentString(): void
     {
@@ -141,14 +131,12 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock command object
+     * Get a mock command object.
      *
      * @param ?ExtendedIniNormalizer $normalizer  Normalizer for .ini files
      * @param ?ExtendedIniReader     $reader      Reader for .ini files
      * @param ?string                $languageDir Base language file directory
      * @param array                  $methods     Methods to mock
-     *
-     * @return DeleteCommand&MockObject
      */
     protected function getMockCommand(
         ?ExtendedIniNormalizer $normalizer = null,
@@ -168,11 +156,9 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock normalizer object
+     * Get a mock normalizer object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ExtendedIniNormalizer&MockObject
      */
     protected function getMockNormalizer(array $methods = []): ExtendedIniNormalizer&MockObject
     {
@@ -185,11 +171,9 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock reader object
+     * Get a mock reader object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ExtendedIniReader&MockObject
      */
     protected function getMockReader(array $methods = []): ExtendedIniReader&MockObject
     {

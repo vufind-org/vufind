@@ -29,13 +29,14 @@
 
 namespace VuFindTest\Auth;
 
+use Closure;
 use Laminas\Http\PhpEnvironment\Request;
+use Laminas\Session\ManagerInterface;
 use Laminas\Session\SessionManager;
 use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Auth\Manager;
 use VuFind\Auth\PluginManager;
 use VuFind\Auth\UserSessionPersistenceInterface;
-use VuFind\Config\Config;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\UserServiceInterface;
 
@@ -56,8 +57,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that database is the default method.
-     *
-     * @return void
      */
     public function testDefaultConfig(): void
     {
@@ -65,9 +64,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getSessionInitiator
-     *
-     * @return void
+     * Test getSessionInitiator.
      */
     public function testGetSessionInitiator(): void
     {
@@ -80,9 +77,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getSelectableAuthOptions
-     *
-     * @return void
+     * Test getSelectableAuthOptions.
      */
     public function testGetSelectableAuthOptions(): void
     {
@@ -105,9 +100,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getLoginTargets
-     *
-     * @return void
+     * Test getLoginTargets.
      */
     public function testGetLoginTargets(): void
     {
@@ -120,9 +113,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getDefaultLoginTarget
-     *
-     * @return void
+     * Test getDefaultLoginTarget.
      */
     public function testGetDefaultLoginTarget(): void
     {
@@ -135,9 +126,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getLogoutRedirectUrl
-     *
-     * @return void
+     * Test getLogoutRedirectUrl.
      */
     public function testGetLogoutRedirectUrl(): void
     {
@@ -150,9 +139,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test clearLoginState (with destruction)
-     *
-     * @return void
+     * Test clearLoginState (with destruction).
      */
     public function testClearLoginStateWithDestruction(): void
     {
@@ -166,9 +153,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test clearLoginState (without destruction)
-     *
-     * @return void
+     * Test clearLoginState (without destruction).
      */
     public function testClearLoginStateWithoutDestruction(): void
     {
@@ -183,8 +168,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that login is enabled by default.
-     *
-     * @return void
      */
     public function testLoginEnabled(): void
     {
@@ -193,8 +176,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that login can be disabled by configuration.
-     *
-     * @return void
      */
     public function testLoginDisabled(): void
     {
@@ -204,8 +185,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test security features of switching between auth options (part 1).
-     *
-     * @return void
      */
     public function testSwitchingSuccess(): void
     {
@@ -220,8 +199,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test security features of switching between auth options (part 2).
-     *
-     * @return void
      */
     public function testSwitchingFailure(): void
     {
@@ -237,9 +214,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test supportsCreation
-     *
-     * @return void
+     * Test supportsCreation.
      */
     public function testSupportsCreation(): void
     {
@@ -255,9 +230,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test supportsRecovery
-     *
-     * @return void
+     * Test supportsRecovery.
      */
     public function testSupportsRecovery(): void
     {
@@ -273,9 +246,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test supportsEmailChange
-     *
-     * @return void
+     * Test supportsEmailChange.
      */
     public function testSupportsEmailChange(): void
     {
@@ -291,9 +262,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test supportsPasswordChange
-     *
-     * @return void
+     * Test supportsPasswordChange.
      */
     public function testSupportsPasswordChange(): void
     {
@@ -311,9 +280,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getAuthClassForTemplateRendering
-     *
-     * @return void
+     * Test getAuthClassForTemplateRendering.
      */
     public function testGetAuthClassForTemplateRendering(): void
     {
@@ -330,9 +297,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test userHasLoggedOut
-     *
-     * @return void
+     * Test userHasLoggedOut.
      */
     public function testUserHasLoggedOut(): void
     {
@@ -341,9 +306,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test create
-     *
-     * @return void
+     * Test create.
      */
     public function testCreate(): void
     {
@@ -359,9 +322,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test successful login
-     *
-     * @return void
+     * Test successful login.
      */
     public function testSuccessfulLogin(): void
     {
@@ -378,9 +339,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test CSRF failure (same setup as successful login, but minus token)
-     *
-     * @return void
+     * Test CSRF failure (same setup as successful login, but minus token).
      */
     public function testMissingCsrf(): void
     {
@@ -394,9 +353,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test CSRF failure (same setup as successful login, but with bad token)
-     *
-     * @return void
+     * Test CSRF failure (same setup as successful login, but with bad token).
      */
     public function testIncorrectCsrf(): void
     {
@@ -411,9 +368,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test unsuccessful login (\VuFind\Exception\PasswordSecurity)
-     *
-     * @return void
+     * Test unsuccessful login (\VuFind\Exception\PasswordSecurity).
      */
     public function testPasswordSecurityException(): void
     {
@@ -431,9 +386,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test unsuccessful login (\VuFind\Exception\Auth)
-     *
-     * @return void
+     * Test unsuccessful login (\VuFind\Exception\Auth).
      */
     public function testAuthException(): void
     {
@@ -452,8 +405,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that unexpected exceptions get mapped to technical errors.
-     *
-     * @return void
      */
     public function testUnanticipatedException(): void
     {
@@ -471,9 +422,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test update password
-     *
-     * @return void
+     * Test update password.
      */
     public function testUpdatePassword(): void
     {
@@ -488,9 +437,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test checkForExpiredCredentials
-     *
-     * @return void
+     * Test checkForExpiredCredentials.
      */
     public function testCheckForExpiredCredentials(): void
     {
@@ -511,8 +458,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the persistence of a user account in the session.
-     *
-     * @return void
      */
     public function testUserLoginFromSession(): void
     {
@@ -526,8 +471,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Confirm default setting of allowsUserIlsLogin().
-     *
-     * @return void
      */
     public function testAllowsUserIlsLoginDefault(): void
     {
@@ -536,8 +479,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Confirm configurability of allowsUserIlsLogin().
-     *
-     * @return void
      */
     public function testAllowsUserIlsLoginConfiguration(): void
     {
@@ -550,18 +491,15 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @param array                            $config         Configuration
      * @param ?UserSessionPersistenceInterface $userSession    User session persistence service
-     * @param ?SessionManager                  $sessionManager Session manager
+     * @param ?ManagerInterface                $sessionManager Session manager
      * @param ?PluginManager                   $pm             Authentication plugin manager
-     *
-     * @return Manager
      */
     protected function getManager(
         array $config = [],
         ?UserSessionPersistenceInterface $userSession = null,
-        ?SessionManager $sessionManager = null,
+        ?ManagerInterface $sessionManager = null,
         ?PluginManager $pm = null
     ): Manager {
-        $config = new Config($config);
         $cookies = new \VuFind\Cookie\CookieManager([]);
         $csrf = new \VuFind\Validator\SessionCsrf(
             [
@@ -572,40 +510,51 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         $loginTokenManager = $this->createMock(\VuFind\Auth\LoginTokenManager::class);
         $ils = $this->createMock(\VuFind\ILS\Connection::class);
         $ils->method('loginIsHidden')->willReturn(false);
-        $viewRenderer = $this->createMock(\Laminas\View\Renderer\RendererInterface::class);
         return new Manager(
             $config,
             $this->createMock(UserServiceInterface::class),
-            $userSession ?? $this->createMock(UserSessionPersistenceInterface::class),
+            $userSession ?? $this->createStub(UserSessionPersistenceInterface::class),
             $sessionManager ?? new SessionManager(),
             $pm ?? $this->getMockPluginManager(),
             $cookies,
             $csrf,
             $loginTokenManager,
             $ils,
-            $viewRenderer,
+            Closure::fromCallable(fn () => 'http://localhost/'),
             $this->createMock(\VuFind\Db\Service\AuditEventServiceInterface::class)
         );
     }
 
     /**
      * Get a mock session manager.
-     *
-     * @return MockObject&SessionManager
      */
-    protected function getMockSessionManager(): MockObject&SessionManager
+    protected function getMockSessionManager(): MockObject&ManagerInterface
     {
-        return $this->createMock(\Laminas\Session\SessionManager::class);
+        return $this->createMock(\Laminas\Session\ManagerInterface::class);
     }
 
     /**
      * Get a mock plugin manager.
-     *
-     * @return PluginManager
      */
     protected function getMockPluginManager(): PluginManager
     {
-        $pm = new PluginManager(new \VuFindTest\Container\MockContainer($this));
+        $pm = new PluginManager(
+            new \VuFindTest\Container\MockContainer($this),
+            [
+                'abstract_factories' => [
+                    \VuFind\Auth\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+                'aliases' => [
+                    'ChoiceAuth' => \VuFind\Auth\ChoiceAuth::class,
+                    'Database' => \VuFind\Auth\Database::class,
+                    'MultiILS' => \VuFind\Auth\MultiILS::class,
+                    'Shibboleth' => \VuFind\Auth\Shibboleth::class,
+                ],
+            ]
+        );
         $mockChoice = $this->createMock(\VuFind\Auth\ChoiceAuth::class);
         $mockChoice
             ->method('getSelectableAuthOptions')->willReturn(['Database', 'Shibboleth']);
@@ -622,9 +571,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock user object
-     *
-     * @return MockObject&UserEntityInterface
+     * Get a mock user object.
      */
     protected function getMockUser(): MockObject&UserEntityInterface
     {
@@ -634,9 +581,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock request object
-     *
-     * @return MockObject&Request
+     * Get a mock request object.
      */
     protected function getMockRequest(): MockObject&Request
     {

@@ -46,17 +46,13 @@ trait ResumptionTokenTrait
 {
     /**
      * Resumption service for managing resumption tokens.
-     *
-     * @var OaiResumptionServiceInterface
      */
     protected OaiResumptionServiceInterface $resumptionService;
 
     /**
-     * Set resumption service
+     * Set resumption service.
      *
      * @param OaiResumptionServiceInterface $resumptionService Resumption service
-     *
-     * @return void
      */
     public function setResumptionService(OaiResumptionServiceInterface $resumptionService): void
     {
@@ -64,14 +60,12 @@ trait ResumptionTokenTrait
     }
 
     /**
-     * Generate and return a new resumption token
+     * Generate and return a new resumption token.
      *
      * @param array  $params     Params to be saved for the resumption token
      * @param int    $cursor     Cursor to be saved for the resumption token
      * @param string $cursorMark Cursor mark to be saved for the resumption token
      * @param int    $lifetime   [Optional] How many seconds until token is expired. Default is 86400.
-     *
-     * @return OaiResumptionEntityInterface
      */
     public function createResumptionToken(
         array $params,

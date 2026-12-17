@@ -49,9 +49,7 @@ use VuFindConsole\Command\Util\PurgeCachedRecordCommand;
 class PurgeCachedRecordCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Data provider for testBasicOperation
-     *
-     * @return \Iterator
+     * Data provider for testBasicOperation.
      */
     public static function basicOperationProvider(): \Iterator
     {
@@ -69,8 +67,6 @@ class PurgeCachedRecordCommandTest extends \PHPUnit\Framework\TestCase
      * @param bool   $purgeResource  Whether to purge the resource as well
      * @param bool   $recordRetVal   What the record delete method is expected to return
      * @param ?bool  $resourceRetVal What, if anything the resource delete method is expected to return
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('basicOperationProvider')]
     public function testBasicOperation(

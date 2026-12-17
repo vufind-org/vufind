@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Related Records: WorldCat v2-based similarity
+ * Related Records: WorldCat v2-based similarity.
  *
  * PHP version 8
  *
@@ -30,6 +30,7 @@
 namespace VuFind\Related;
 
 use Exception;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\SearchCommand;
 use VuFindSearch\ParamBag;
 use VuFindSearch\Query\Query;
@@ -40,7 +41,7 @@ use function count;
 use function in_array;
 
 /**
- * Related Records: WorldCat v2-based similarity
+ * Related Records: WorldCat v2-based similarity.
  *
  * @category VuFind
  * @package  Related_Records
@@ -52,17 +53,30 @@ class WorldCat2Similar extends Similar
 {
     /**
      * Maximum number of recommendations to return.
-     *
-     * @var int
      */
     protected int $maxRecommendations = 5;
 
     /**
      * Maximum term count in query.
-     *
-     * @var int
      */
     protected int $termLimit = 30;
+
+    /**
+     * Constructor.
+     *
+     * @param \VuFindSearch\Service             $searchService Search service
+     * @param ?\VuFind\Search\WorldCat2\Options $options       Search options (optional; used to set term limit)
+     */
+    public function __construct(
+        \VuFindSearch\Service $searchService,
+        #[Autowire(container: \VuFind\Search\Options\PluginManager::class, service: 'WorldCat2')]
+        ?\VuFind\Search\WorldCat2\Options $options = null
+    ) {
+        parent::__construct($searchService);
+        if ($options) {
+            $this->setTermLimit($options->getQueryTermsLimit());
+        }
+    }
 
     /**
      * Add a phrase to the query if it's not already too long.
@@ -70,8 +84,6 @@ class WorldCat2Similar extends Similar
      * @param QueryGroup $queryObj Query object being updated
      * @param string     $phrase   Query phrase
      * @param string     $type     Search type
-     *
-     * @return void
      */
     protected function addPhraseToQuery(QueryGroup $queryObj, string $phrase, string $type): void
     {
@@ -125,7 +137,7 @@ class WorldCat2Similar extends Similar
             $result = $this->searchService->invoke($command)->getResult();
             foreach ($result->getRecords() as $record) {
                 if (
-                    !in_array($record->getUniqueId(), $idsToExclude)
+                    !in_array($record->getUniqueID(), $idsToExclude)
                     && count($this->results) < $this->maxRecommendations
                 ) {
                     $this->results[] = $record;
@@ -140,8 +152,6 @@ class WorldCat2Similar extends Similar
      * Set the term limit.
      *
      * @param int $limit Term limit
-     *
-     * @return void
      */
     public function setTermLimit(int $limit): void
     {

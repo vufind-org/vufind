@@ -57,10 +57,8 @@ class ErrorListener
 
     /**
      * Backends to listen for.
-     *
-     * @var array
      */
-    protected $backends;
+    protected array $backends;
 
     /**
      * Normalized media types.
@@ -88,10 +86,8 @@ class ErrorListener
      * Add backend to listen for.
      *
      * @param string $backend Identifier of backend to listen for
-     *
-     * @return void
      */
-    public function addBackend(string $backend)
+    public function addBackend(string $backend): void
     {
         if (!$this->listenForBackend($backend)) {
             $this->backends[] = $backend;
@@ -102,10 +98,8 @@ class ErrorListener
      * Return true if listeners listens for backend errors.
      *
      * @param string $backend Backend identifier
-     *
-     * @return bool
      */
-    public function listenForBackend(string $backend)
+    public function listenForBackend(string $backend): bool
     {
         return in_array($backend, $this->backends);
     }
@@ -114,10 +108,8 @@ class ErrorListener
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
-    public function attach(SharedEventManagerInterface $manager)
+    public function attach(SharedEventManagerInterface $manager): void
     {
         $manager->attach(
             Service::class,
@@ -127,13 +119,11 @@ class ErrorListener
     }
 
     /**
-     * VuFindSearch.error
+     * VuFindSearch.error.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
-    public function onSearchError(EventInterface $event)
+    public function onSearchError(EventInterface $event): EventInterface
     {
         $command = $event->getParam('command');
         if ($this->listenForBackend($command->getTargetIdentifier())) {
@@ -161,13 +151,13 @@ class ErrorListener
     /// Internal API
 
     /**
-     * Analyze JSON-encoded error response and return appropriate tags.
+     * Analyze JSON-decoded error response and return appropriate tags.
      *
-     * @param StdLib $body Deserialize JSON body
+     * @param mixed $body Deserialize JSON body
      *
      * @return array Tags
      */
-    protected function analyzeJsonErrorResponse($body)
+    protected function analyzeJsonErrorResponse(mixed $body): array
     {
         $tags = [];
         if (isset($body->error->msg)) {
@@ -190,7 +180,7 @@ class ErrorListener
      *
      * @return string One of `json', `xml', or `other'
      */
-    protected function getResponseBodyMediaType(Response $response)
+    protected function getResponseBodyMediaType(Response $response): string
     {
         if ($response->getHeaders()->has('content-type')) {
             $type = $response->getHeaders()->get('content-type')->getFieldValue();

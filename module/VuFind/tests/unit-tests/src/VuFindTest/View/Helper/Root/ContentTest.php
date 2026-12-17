@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Content View Helper Test Class
+ * Content View Helper Test Class.
  *
  * PHP version 8
  *
@@ -29,12 +29,15 @@
 
 namespace VuFindTest\View\Helper\Root;
 
+use Laminas\View\Helper\EscapeHtml;
 use VuFind\ContentBlock\TemplateBased;
 use VuFind\View\Helper\Root\Content;
 use VuFind\View\Helper\Root\Context;
+use VuFind\View\Helper\Root\Markdown;
+use VuFindTest\Feature\ViewTrait;
 
 /**
- * Content View Helper Test Class
+ * Content View Helper Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -44,6 +47,8 @@ use VuFind\View\Helper\Root\Context;
  */
 class ContentTest extends \PHPUnit\Framework\TestCase
 {
+    use ViewTrait;
+
     /**
      * Perform a test of the helper.
      *
@@ -52,8 +57,6 @@ class ContentTest extends \PHPUnit\Framework\TestCase
      * @param string $expectedPathPrefix Formatted version of $pathPrefix
      * @param array  $context            Optional array of context variables
      * @param string $pattern            Optional file system pattern to search page
-     *
-     * @return void
      */
     protected function performTest(
         string $pageName = 'foo',
@@ -76,10 +79,17 @@ class ContentTest extends \PHPUnit\Framework\TestCase
                 'ContentBlock/TemplateBased.phtml',
                 $context + $contentBlockContext
             )->willReturn('rendered-content');
-        $content = new Content($mockTemplateBased, $mockContext);
+        $mockMarkdownHelper = $this->createMock(Markdown::class);
+        $content = new Content(
+            $mockTemplateBased,
+            $mockContext,
+            new EscapeHtml(),
+            $this->createCleanHtmlHelper(),
+            $mockMarkdownHelper
+        );
         // Confirm that expected content was rendered:
         $pageDetails = [];
-        $this->assertEquals(
+        $this->assertSame(
             'rendered-content',
             $content->renderTranslated(
                 $pageName,
@@ -96,8 +106,6 @@ class ContentTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that the helper works when the $pathPrefix parameter has a trailing
      * slash.
-     *
-     * @return void
      */
     public function testBehaviorWithTrailingSlash(): void
     {
@@ -107,8 +115,6 @@ class ContentTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that the helper works when the $pathPrefix parameter has no trailing
      * slash.
-     *
-     * @return void
      */
     public function testBehaviorWithoutTrailingSlash(): void
     {

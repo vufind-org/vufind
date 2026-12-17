@@ -65,9 +65,7 @@ class HomePageFacetsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Data provider for testHierarchicalFacets
-     *
-     * @return \Iterator
+     * Data provider for testHierarchicalFacets.
      */
     public static function hierarchicalFacetsProvider(): \Iterator
     {

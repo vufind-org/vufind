@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Missing Record Driver Test Class
+ * Missing Record Driver Test Class.
  *
  * PHP version 8
  *
@@ -37,7 +37,7 @@ use VuFind\Db\Service\ResourceServiceInterface;
 use VuFind\RecordDriver\Missing;
 
 /**
- * Missing Record Driver Test Class
+ * Missing Record Driver Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -51,7 +51,6 @@ class MissingTest extends \PHPUnit\Framework\TestCase
      * Test that the missing driver leverages ILS details when available to populate
      * missing titles.
      *
-     * @return void
      * @throws Exception
      * @throws ExpectationFailedException
      */
@@ -63,9 +62,7 @@ class MissingTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider for testDetermineMissingTitleWithoutDetails
-     *
-     * @return \Iterator
+     * Data provider for testDetermineMissingTitleWithoutDetails.
      */
     public static function titleProvider(): \Iterator
     {
@@ -78,8 +75,6 @@ class MissingTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $resourceTitle Title provided by resource entity
      * @param string $expectedTitle Expected title returned by driver
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('titleProvider')]
     public function testDetermineMissingTitleWithoutDetails(string $resourceTitle, string $expectedTitle): void

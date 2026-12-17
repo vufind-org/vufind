@@ -49,8 +49,6 @@ class SummonTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test the fallback loader.
-     *
-     * @return void
      */
     public function testLoader(): void
     {

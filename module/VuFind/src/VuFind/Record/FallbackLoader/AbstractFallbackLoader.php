@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Abstract base class for fallback loaders
+ * Abstract base class for fallback loaders.
  *
  * PHP version 8
  *
@@ -33,10 +33,11 @@ use VuFind\Db\Service\ResourceServiceInterface;
 use VuFind\Record\RecordIdUpdater;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\RecordDriver\Feature\PreviousUniqueIdInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Service;
 
 /**
- * Abstract base class for fallback loaders
+ * Abstract base class for fallback loaders.
  *
  * @category VuFind
  * @package  Record
@@ -47,20 +48,21 @@ use VuFindSearch\Service;
 abstract class AbstractFallbackLoader implements FallbackLoaderInterface
 {
     /**
-     * Record source
+     * Record source.
      *
      * @var string
      */
     protected $source = DEFAULT_SEARCH_BACKEND;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param ResourceServiceInterface $resourceService Resource database service
      * @param RecordIdUpdater          $recordIdUpdater Record ID updater service
      * @param Service                  $searchService   Search service
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ResourceServiceInterface $resourceService,
         protected RecordIdUpdater $recordIdUpdater,
         protected Service $searchService
@@ -111,6 +113,6 @@ abstract class AbstractFallbackLoader implements FallbackLoaderInterface
         $record->setPreviousUniqueId($previousId);
 
         // Update the database to replace the obsolete identifier...
-        $this->recordIdUpdater->updateRecordId($previousId, $record->getUniqueId(), $this->source);
+        $this->recordIdUpdater->updateRecordId($previousId, $record->getUniqueID(), $this->source);
     }
 }

@@ -30,6 +30,8 @@
 namespace VuFind\Role\PermissionProvider;
 
 use Laminas\Session\Container;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Session\SessionContainerRegistry;
 
 /**
  * Session key permission provider.
@@ -46,11 +48,12 @@ class SessionKey implements PermissionProviderInterface
     use \VuFind\Log\LoggerAwareTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param $session Session container
+     * @param Container $session Session container
      */
     public function __construct(
+        #[Autowire(container: SessionContainerRegistry::class, service: 'SessionKey')]
         protected Container $session
     ) {
     }
@@ -80,8 +83,6 @@ class SessionKey implements PermissionProviderInterface
      * Activate a key in the Session container.
      *
      * @param string $sessionKey - Set a boolean true value for this session key.
-     *
-     * @return void
      */
     public function setSessionValue(string $sessionKey): void
     {
@@ -93,8 +94,6 @@ class SessionKey implements PermissionProviderInterface
      * Deactivate a key in the Session container.
      *
      * @param string $sessionKey - Set a boolean true value for this session key.
-     *
-     * @return void
      */
     public function unsetSessionValue(string $sessionKey): void
     {

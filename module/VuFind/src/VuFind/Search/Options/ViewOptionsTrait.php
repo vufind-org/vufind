@@ -46,10 +46,8 @@ trait ViewOptionsTrait
      * Set up the view options.
      *
      * @param ?array $searchSettings Search settings.
-     *
-     * @return void
      */
-    public function initViewOptions(?array $searchSettings)
+    public function initViewOptions(?array $searchSettings): void
     {
         if (null !== ($defaultView = $searchSettings['General']['default_view'] ?? null)) {
             $this->setConfiguredDefaultView($defaultView);

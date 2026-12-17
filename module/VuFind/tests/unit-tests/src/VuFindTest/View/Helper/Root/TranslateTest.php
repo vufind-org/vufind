@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Translate view helper Test Class (and by extension, the TranslatorAwareTrait)
+ * Translate view helper Test Class (and by extension, the TranslatorAwareTrait).
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use VuFind\View\Helper\Root\Translate;
 use VuFindTest\Feature\TranslatorTrait;
 
 /**
- * Translate view helper Test Class (and by extension, the TranslatorAwareTrait)
+ * Translate view helper Test Class (and by extension, the TranslatorAwareTrait).
  *
  * @category VuFind
  * @package  Tests
@@ -47,9 +47,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     use TranslatorTrait;
 
     /**
-     * Test translation without a loaded translator
-     *
-     * @return void
+     * Test translation without a loaded translator.
      */
     public function testTranslateWithoutTranslator(): void
     {
@@ -66,9 +64,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test invalid translation array
-     *
-     * @return void
+     * Test invalid translation array.
      */
     public function testTranslateWithEmptyArray(): void
     {
@@ -80,9 +76,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test invalid translation array
-     *
-     * @return void
+     * Test invalid translation array.
      */
     public function testTranslateWithOverfilledArray(): void
     {
@@ -94,9 +88,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test translation with a loaded translator
-     *
-     * @return void
+     * Test translation with a loaded translator.
      */
     public function testTranslateWithTranslator(): void
     {
@@ -152,8 +144,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test TranslatableString default values.
-     *
-     * @return void
      */
     public function testTranslateTranslatableStringDefaultValues(): void
     {
@@ -171,8 +161,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translation with domain fallback.
-     *
-     * @return void
      */
     public function testTranslationWithDomainFallback(): void
     {
@@ -214,8 +202,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translation of a key with illegal characters.
-     *
-     * @return void
      */
     public function testTranslationWithIllegalKeyCharacters(): void
     {
@@ -230,8 +216,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     /**
      * Test default fallback after translation of a key with illegal characters when
      * no matching translations are found.
-     *
-     * @return void
      */
     public function testTranslationDefaultsWithIllegalKeyCharacters(): void
     {
@@ -244,9 +228,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test translation of a TranslatableString object with a loaded translator
-     *
-     * @return void
+     * Test translation of a TranslatableString object with a loaded translator.
      */
     public function testTranslateTranslatableStringWithTranslator(): void
     {
@@ -317,9 +299,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translation of a TranslatableString object using text domains with a
-     * loaded translator
-     *
-     * @return void
+     * loaded translator.
      */
     public function testTranslateTranslatableStringAndTextDomainsWithTranslator(): void
     {
@@ -384,9 +364,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test translation with a loaded translator and a text domain
-     *
-     * @return void
+     * Test translation with a loaded translator and a text domain.
      */
     public function testTranslateTextDomainWithTranslator(): void
     {
@@ -417,9 +395,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test nested translation with potential text domain conflict
-     *
-     * @return void
+     * Test nested translation with potential text domain conflict.
      */
     public function testTranslateNestedTextDomainWithConflict(): void
     {
@@ -439,9 +415,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test locale retrieval without a loaded translator
-     *
-     * @return void
+     * Test locale retrieval without a loaded translator.
      */
     public function testLocaleWithoutTranslator(): void
     {
@@ -450,9 +424,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test locale retrieval without a loaded translator
-     *
-     * @return void
+     * Test locale retrieval without a loaded translator.
      */
     public function testLocaleWithTranslator(): void
     {
@@ -463,8 +435,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translator retrieval.
-     *
-     * @return void
      */
     public function testGetTranslator(): void
     {
@@ -476,8 +446,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test ICU translation with a translator object.
-     *
-     * @return void
      */
     public function testIcuMessageTranslation(): void
     {

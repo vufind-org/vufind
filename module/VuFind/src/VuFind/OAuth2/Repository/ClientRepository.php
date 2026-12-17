@@ -46,7 +46,7 @@ use VuFind\ServiceManager\Factory\Autowire;
 class ClientRepository implements ClientRepositoryInterface
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param array $oauth2Config OAuth2 configuration
      */
@@ -60,8 +60,6 @@ class ClientRepository implements ClientRepositoryInterface
      * Get a client.
      *
      * @param string $clientIdentifier The client's identifier
-     *
-     * @return ?ClientEntityInterface
      */
     public function getClientEntity($clientIdentifier): ?ClientEntityInterface
     {
@@ -78,17 +76,14 @@ class ClientRepository implements ClientRepositoryInterface
      * @param string  $clientIdentifier The client's identifier
      * @param ?string $clientSecret     The client's secret (if sent)
      * @param ?string $grantType        The type of grant the client is using (if sent)
-     *
-     * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function validateClient($clientIdentifier, $clientSecret, $grantType): bool
     {
         if (!($config = $this->oauth2Config['Clients'][$clientIdentifier] ?? null)) {
             return false;
         }
-        return !(($config['isConfidential'] ?? false)
-            && (empty($config['secret']) || !password_verify($clientSecret ?? '', $config['secret'])));
+        return !($config['isConfidential'] ?? false)
+            || !empty($config['secret']) && password_verify($clientSecret ?? '', $config['secret']);
     }
 }

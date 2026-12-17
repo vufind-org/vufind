@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Util;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFind\Hierarchy\Driver\ConfigurationBased as HierarchyDriver;
 use VuFind\Hierarchy\TreeDataSource\Solr as TreeSource;
@@ -49,21 +50,17 @@ use VuFindConsole\Command\Util\CreateHierarchyTreesCommand;
 class CreateHierarchyTreesCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Get mock hierarchy driver
-     *
-     * @return HierarchyDriver
+     * Get mock hierarchy driver.
      */
-    protected function getMockHierarchyDriver()
+    protected function getMockHierarchyDriver(): MockObject&HierarchyDriver
     {
         return $this->createMock(HierarchyDriver::class);
     }
 
     /**
-     * Get mock tree source
-     *
-     * @return TreeSource
+     * Get mock tree source.
      */
-    protected function getMockTreeSource()
+    protected function getMockTreeSource(): MockObject&TreeSource
     {
         return $this->createMock(TreeSource::class);
     }
@@ -91,10 +88,8 @@ class CreateHierarchyTreesCommandTest extends \PHPUnit\Framework\TestCase
      * Get mock record loader.
      *
      * @param \VuFind\RecordDriver\AbstractBase $record Record driver
-     *
-     * @return Loader
      */
-    protected function getMockRecordLoader($record = null)
+    protected function getMockRecordLoader($record = null): MockObject&Loader
     {
         $loader = $this->createMock(Loader::class);
         $loader->expects($this->once())->method('load')
@@ -105,10 +100,8 @@ class CreateHierarchyTreesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock results.
-     *
-     * @return Results
      */
-    protected function getMockResults()
+    protected function getMockResults(): MockObject&Results
     {
         $results = $this->createMock(Results::class);
         $output = [
@@ -133,10 +126,8 @@ class CreateHierarchyTreesCommandTest extends \PHPUnit\Framework\TestCase
      * Get mock results manager.
      *
      * @param ?Results $results Results object
-     *
-     * @return PluginManager
      */
-    protected function getMockResultsManager($results = null)
+    protected function getMockResultsManager($results = null): MockObject&PluginManager
     {
         $manager = $this->createMock(PluginManager::class);
         $manager->expects($this->once())->method('get')
@@ -150,13 +141,11 @@ class CreateHierarchyTreesCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?Loader        $loader  Record loader
      * @param ?PluginManager $results Search results plugin manager
-     *
-     * @return SuppressedCommand
      */
     protected function getCommand(
         ?Loader $loader = null,
         ?PluginManager $results = null
-    ) {
+    ): CreateHierarchyTreesCommand {
         return new CreateHierarchyTreesCommand(
             $loader ?? $this->getMockRecordLoader(),
             $results ?? $this->getMockResultsManager()

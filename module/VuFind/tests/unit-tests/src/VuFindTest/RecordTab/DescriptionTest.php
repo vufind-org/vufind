@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Description Test Class
+ * Description Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\RecordTab;
 use VuFind\RecordTab\Description;
 
 /**
- * Description Test Class
+ * Description Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -44,8 +44,6 @@ class DescriptionTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {

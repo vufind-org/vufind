@@ -43,9 +43,7 @@ use VuFind\OAuth2\Entity\ScopeEntity;
 class RefreshTokenRepositoryTest extends AbstractTokenRepositoryTestCase
 {
     /**
-     * Test refresh token repository
-     *
-     * @return void
+     * Test refresh token repository.
      */
     public function testRefreshTokenRepository(): void
     {

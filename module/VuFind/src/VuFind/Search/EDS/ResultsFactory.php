@@ -47,14 +47,12 @@ use VuFind\Config\ConfigManagerInterface;
 class ResultsFactory extends \VuFind\Search\Results\ResultsFactory
 {
     /**
-     * Config filename
-     *
-     * @var string
+     * Config filename.
      */
     protected string $configName = 'EDS';
 
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -76,7 +74,7 @@ class ResultsFactory extends \VuFind\Search\Results\ResultsFactory
             throw new \Exception('Unexpected options passed to factory.');
         }
         $configManager = $container->get(ConfigManagerInterface::class);
-        $config = $configManager->getConfigObject($this->configName);
+        $config = $configManager->getConfigArray($this->configName);
         return parent::__invoke($container, $requestedName, [$config]);
     }
 }

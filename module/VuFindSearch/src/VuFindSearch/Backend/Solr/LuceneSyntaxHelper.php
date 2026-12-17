@@ -308,14 +308,14 @@ class LuceneSyntaxHelper
                         return;
                     }
                     // Flush to result array on word break
-                    if ($ch == ' ' && $collected !== '') {
+                    if ($ch === ' ' && $collected !== '') {
                         $result[] = $collected;
                         $collected = '';
                         return;
                     }
                     // If we encounter ':', discard preceding string as it's a field
                     // name
-                    if (!$esc && $ch == ':') {
+                    if (!$esc && $ch === ':') {
                         // Take into account any opening parenthesis we discard here
                         $discardParens += $this->countNonQuoted('(', $collected);
                         $collected = '';
@@ -540,12 +540,12 @@ class LuceneSyntaxHelper
         // If the string consists only of control characters and/or BOOLEANs with no
         // other input, wipe it out entirely to prevent weird errors:
         $operators = ['AND', 'OR', 'NOT', '+', '-', '"', '&&', '||'];
-        if (trim(str_replace($operators, '', $input)) == '') {
+        if (trim(str_replace($operators, '', $input)) === '') {
             return '';
         }
 
         // Translate "all records" search into a blank string
-        if (trim($input) == '*:*') {
+        if (trim($input) === '*:*') {
             return '';
         }
 
@@ -613,8 +613,8 @@ class LuceneSyntaxHelper
 
         // Is this a case-sensitive range?
         if (
-            strtoupper($start) != strtolower($start)
-            || strtoupper($end) != strtolower($end)
+            strtoupper($start) !== strtolower($start)
+            || strtoupper($end) !== strtolower($end)
         ) {
             // Build a lowercase version of the range:
             $lower = $open . trim(strtolower($start)) . ' TO ' .
@@ -638,12 +638,10 @@ class LuceneSyntaxHelper
     }
 
     /**
-     * Count occurrences of a character in non-quoted parts of the string
+     * Count occurrences of a character in non-quoted parts of the string.
      *
      * @param string $needle   Character to look for (non-escaped)
      * @param string $haystack String to process
-     *
-     * @return int
      */
     protected function countNonQuoted(string $needle, string $haystack): int
     {
@@ -661,12 +659,10 @@ class LuceneSyntaxHelper
     }
 
     /**
-     * Remove occurrences of given characters in non-quoted parts of the string
+     * Remove occurrences of given characters in non-quoted parts of the string.
      *
      * @param array  $needles  Characters to remove (non-escaped)
      * @param string $haystack String to process
-     *
-     * @return string
      */
     protected function removeNonQuoted(array $needles, string $haystack): string
     {
@@ -683,12 +679,10 @@ class LuceneSyntaxHelper
     }
 
     /**
-     * Process a Lucene query string with a callback
+     * Process a Lucene query string with a callback.
      *
      * @param callable $callback Callback that gets called for each character
      * @param string   $str      String to process
-     *
-     * @return void
      */
     protected function processQueryString(callable $callback, string $str): void
     {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Abstract Relais Ajax Action
+ * Abstract Relais Ajax Action.
  *
  * PHP version 8
  *
@@ -29,13 +29,15 @@
 
 namespace VuFind\AjaxHandler;
 
+use VuFind\Application\CurrentContext;
 use VuFind\Connection\Relais;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Session\Settings as SessionSettings;
 
 /**
- * Abstract Relais Ajax Action
+ * Abstract Relais Ajax Action.
  *
  * @category VuFind
  * @package  AJAX
@@ -48,17 +50,18 @@ abstract class AbstractRelaisAction extends AbstractBase implements TranslatorAw
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param SessionSettings      $ss     Session settings
      * @param Relais               $relais Relais connector
-     * @param ?UserEntityInterface $user   Logged in user (or null if none)
+     * @param ?UserEntityInterface $user   Logged in user (or null)
      */
     public function __construct(
         SessionSettings $ss,
         protected Relais $relais,
-        protected ?UserEntityInterface $user
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        protected ?UserEntityInterface $user,
     ) {
-        $this->sessionSettings = $ss;
+        parent::__construct($ss);
     }
 }

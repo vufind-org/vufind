@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * PHP version 8
  *
@@ -29,10 +29,11 @@
 
 namespace VuFindTest\ILS\Driver;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\ILS\Driver\NoILS;
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * @category VuFind
  * @package  Tests
@@ -43,14 +44,12 @@ use VuFind\ILS\Driver\NoILS;
 class NoILSTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Mock record loader
-     *
-     * @var \VuFind\Record\Loader
+     * Mock record loader.
      */
-    protected $loader;
+    protected MockObject&\VuFind\Record\Loader $loader;
 
     /**
-     * Driver object
+     * Driver object.
      *
      * @var NoILS
      */
@@ -58,8 +57,6 @@ class NoILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -138,7 +135,6 @@ class NoILSTest extends \PHPUnit\Framework\TestCase
     {
         $this->assertEquals([], $this->driver->getPurchaseHistory('foo'));
         $this->assertEquals(null, $this->driver->patronLogin('foo', 'bar'));
-        $this->assertEquals([], $this->driver->getNewItems(1, 20, 30));
-        $this->assertFalse($this->driver->getConfig('Holds'));
+        $this->assertEmpty($this->driver->getConfig('Holds'));
     }
 }

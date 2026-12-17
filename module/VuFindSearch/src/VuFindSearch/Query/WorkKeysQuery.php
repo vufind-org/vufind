@@ -41,21 +41,21 @@ namespace VuFindSearch\Query;
 class WorkKeysQuery extends AbstractQuery
 {
     /**
-     * Record ID
+     * Record ID.
      *
      * @var ?string
      */
     protected $id;
 
     /**
-     * Whether to include the record to compare with in the results
+     * Whether to include the record to compare with in the results.
      *
      * @var bool
      */
     protected $includeSelf;
 
     /**
-     * Work keys
+     * Work keys.
      *
      * @var array
      */
@@ -76,9 +76,7 @@ class WorkKeysQuery extends AbstractQuery
     }
 
     /**
-     * Return record id
-     *
-     * @return ?string
+     * Return record id.
      */
     public function getId(): ?string
     {
@@ -86,7 +84,7 @@ class WorkKeysQuery extends AbstractQuery
     }
 
     /**
-     * Set record id
+     * Set record id.
      *
      * @param ?string $id Record id
      *
@@ -98,9 +96,7 @@ class WorkKeysQuery extends AbstractQuery
     }
 
     /**
-     * Return "include self" setting
-     *
-     * @return bool
+     * Return "include self" setting.
      */
     public function getIncludeSelf(): bool
     {
@@ -108,11 +104,9 @@ class WorkKeysQuery extends AbstractQuery
     }
 
     /**
-     * Set "include self" setting
+     * Set "include self" setting.
      *
      * @param bool $includeSelf New value
-     *
-     * @return void
      */
     public function setIncludeSelf(bool $includeSelf): void
     {
@@ -120,9 +114,7 @@ class WorkKeysQuery extends AbstractQuery
     }
 
     /**
-     * Return work keys
-     *
-     * @return array
+     * Return work keys.
      */
     public function getWorkKeys(): array
     {
@@ -130,11 +122,9 @@ class WorkKeysQuery extends AbstractQuery
     }
 
     /**
-     * Set work keys
+     * Set work keys.
      *
      * @param array $workKeys Work keys
-     *
-     * @return void
      */
     public function setWorkKeys(array $workKeys): void
     {

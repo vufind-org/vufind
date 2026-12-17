@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Factory for instantiating Logger
+ * Factory for instantiating Logger.
  *
  * PHP version 8
  *
@@ -32,7 +32,6 @@ namespace VuFind\Log;
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Lmc\Rbac\Mvc\Service\AuthorizationService;
 use Monolog\Handler\BufferHandler;
 use Monolog\Handler\FilterHandler;
 use Monolog\Handler\HandlerInterface;
@@ -42,8 +41,7 @@ use Monolog\Processor\PsrLogMessageProcessor;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LogLevel;
-use VuFind\Auth\Manager as AuthManager;
-use VuFind\Config\Config;
+use VuFind\Application\CurrentContext;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Config\Feature\EmailSettingsTrait;
 use VuFind\Db\Connection;
@@ -54,10 +52,12 @@ use VuFind\Log\Handler\SlackWebhookHandler;
 use VuFind\Log\Handler\StreamHandler;
 use VuFind\Mailer\Mailer;
 use VuFind\Net\UserIpReader;
+use VuFind\Service\AuthorizationServiceInterface;
 
 use function constant;
 use function error_log;
 use function explode;
+use function in_array;
 use function is_array;
 use function is_int;
 use function method_exists;
@@ -66,7 +66,7 @@ use function substr;
 use function trim;
 
 /**
- * Factory for instantiating Logger
+ * Factory for instantiating Logger.
  *
  * @category VuFind
  * @package  Error_Logging
@@ -84,14 +84,14 @@ class LoggerFactory implements FactoryInterface
      * Configure Database handler.
      *
      * @param MonologLogger      $logger    The Monolog logger instance to add handlers to.
-     * @param Config             $config    Configuration
+     * @param array              $config    Configuration
      * @param ContainerInterface $container Service manager
      *
      * @return void
      */
-    protected function addDbHandler(MonologLogger $logger, Config $config, ContainerInterface $container)
+    protected function addDbHandler(MonologLogger $logger, array $config, ContainerInterface $container)
     {
-        $parts = explode(':', $config->Logging->database);
+        $parts = explode(':', $config['Logging']['database']);
         $table_name = $parts[0];
         $error_types = $parts[1] ?? '';
         $filters = explode(',', $error_types);
@@ -107,8 +107,6 @@ class LoggerFactory implements FactoryInterface
      *
      * @param MonologLogger $monologLogger The Monolog logger instance to add handlers to.
      * @param string        $configString  The file configuration string (e.g., "path/to/file.log:error-1,debug-5").
-     *
-     * @return void
      */
     protected function addFileHandler(MonologLogger $monologLogger, string $configString): void
     {
@@ -133,14 +131,12 @@ class LoggerFactory implements FactoryInterface
      * Configure Mail handler.
      *
      * @param MonologLogger      $monologLogger The Monolog logger instance to add handlers to.
-     * @param Config             $config        Configuration
+     * @param array              $config        Configuration
      * @param ContainerInterface $container     Service manager
-     *
-     * @return void
      */
-    protected function addMailHandler(MonologLogger $monologLogger, Config $config, ContainerInterface $container): void
+    protected function addMailHandler(MonologLogger $monologLogger, array $config, ContainerInterface $container): void
     {
-        $parts = explode(':', $config->Logging->email);
+        $parts = explode(':', $config['Logging']['email']);
         $email = $parts[0];
         $error_types = $parts[1] ?? '';
 
@@ -157,23 +153,23 @@ class LoggerFactory implements FactoryInterface
     /**
      * Configure Office365 writers.
      *
-     * @param Logger             $logger    Logger object
-     * @param Config             $config    Configuration
+     * @param MonologLogger      $logger    Logger object
+     * @param array              $config    Configuration
      * @param ContainerInterface $container Service manager
      *
      * @return void
      */
-    protected function addOffice365Handler(MonologLogger $logger, Config $config, ContainerInterface $container)
+    protected function addOffice365Handler(MonologLogger $logger, array $config, ContainerInterface $container)
     {
         $options = [];
-        $error_types = $config->Logging->office365;
-        if (isset($config->Logging->office365_title)) {
-            $options['title'] = $config->Logging->office365_title;
+        $error_types = $config['Logging']['office365'];
+        if (isset($config['Logging']['office365_title'])) {
+            $options['title'] = $config['Logging']['office365_title'];
         }
         $filters = explode(',', $error_types);
 
         $handler = new Office365Handler(
-            $config->Logging->office365_url,
+            $config['Logging']['office365_url'],
             $container->get(\VuFindHttp\HttpService::class)->createClient(),
             $options
         );
@@ -184,20 +180,18 @@ class LoggerFactory implements FactoryInterface
      * Configure Slack webhook handler.
      *
      * @param MonologLogger $monologLogger The Monolog logger instance to add handlers to.
-     * @param Config        $config        VuFind configuration
-     *
-     * @return void
+     * @param array         $config        VuFind configuration
      */
-    protected function addSlackHandler(MonologLogger $monologLogger, Config $config): void
+    protected function addSlackHandler(MonologLogger $monologLogger, array $config): void
     {
-        [$channel, $error_types] = explode(':', $config->Logging->slack);
+        [$channel, $error_types] = explode(':', $config['Logging']['slack']);
         if ($error_types == null) {
             $error_types = $channel;
             $channel = null;
         }
 
-        $username = $config->Logging->slackname;
-        $webhookUrl = $config->Logging->slackurl;
+        $username = $config['Logging']['slackname'] ?? '';
+        $webhookUrl = $config['Logging']['slackurl'] ?? '';
 
         $baseSlackHandler = new SlackWebhookHandler(
             $webhookUrl,
@@ -212,8 +206,6 @@ class LoggerFactory implements FactoryInterface
      * Is dynamic debug mode enabled?
      *
      * @param ContainerInterface $container Service manager
-     *
-     * @return bool
      */
     protected function hasDynamicDebug(ContainerInterface $container): bool
     {
@@ -225,7 +217,7 @@ class LoggerFactory implements FactoryInterface
             && $container->get('Request')->getQuery()->get('debug')
         ) {
             try {
-                return $container->get(AuthorizationService::class)->isGranted('access.DebugMode');
+                return $container->get(AuthorizationServiceInterface::class)->isGranted('access.DebugMode');
             } catch (ServiceNotFoundException | ServiceNotCreatedException $e) {
                 error_log('VuFind Log: Could not get AuthorizationService for dynamic debug: ' . $e->getMessage());
                 return false;
@@ -240,41 +232,39 @@ class LoggerFactory implements FactoryInterface
      *
      * @param ContainerInterface $container     Service manager
      * @param MonologLogger      $monologLogger The Monolog logger instance to add handlers to.
-     *
-     * @return void
      */
     protected function configureMonologLogger(ContainerInterface $container, MonologLogger $monologLogger): void
     {
         $configManager = $container->get(ConfigManagerInterface::class);
-        $config = $configManager->getConfigObject('config');
+        $config = $configManager->getConfigArray('config');
 
         // Add specific handlers based on config:
         // DEBUGGER
-        if (!$config->System->debug == false || $this->hasDynamicDebug($container)) {
-            $this->addDebugHandler($monologLogger, $config->System->debug);
+        if (($config['System']['debug'] ?? false) != false || $this->hasDynamicDebug($container)) {
+            $this->addDebugHandler($monologLogger, $config['System']['debug']);
         }
 
         // Activate file logging, if applicable:
-        if (isset($config->Logging->file)) {
-            $this->addFileHandler($monologLogger, $config->Logging->file);
+        if (isset($config['Logging']['file'])) {
+            $this->addFileHandler($monologLogger, $config['Logging']['file']);
         }
 
         // Activate database logging, if applicable:
-        if (isset($config->Logging->database)) {
+        if (isset($config['Logging']['database'])) {
             $this->addDbHandler($monologLogger, $config, $container);
         }
 
         // Activate email logging, if applicable:
-        if (isset($config->Logging->email)) {
+        if (isset($config['Logging']['email'])) {
             $this->addMailHandler($monologLogger, $config, $container);
         }
         // Activate Slack logging, if applicable:
-        if (isset($config->Logging->slack)) {
+        if (isset($config['Logging']['slack'])) {
             $this->addSlackHandler($monologLogger, $config);
         }
 
         // Activate Office365 logging, if applicable:
-        if (isset($config->Logging->office365) && isset($config->Logging->office365_url)) {
+        if (isset($config['Logging']['office365']) && isset($config['Logging']['office365_url'])) {
             $this->addOffice365Handler($monologLogger, $config, $container);
         }
 
@@ -287,8 +277,6 @@ class LoggerFactory implements FactoryInterface
      *
      * @param MonologLogger $monologLogger The Monolog logger instance
      * @param bool|int      $debug         Debug mode/level
-     *
-     * @return void
      */
     protected function addDebugHandler(MonologLogger $monologLogger, $debug): void
     {
@@ -308,39 +296,46 @@ class LoggerFactory implements FactoryInterface
      * Add common Monolog processors to the logger.
      *
      * @param MonologLogger      $monologLogger The Monolog logger instance
-     * @param Config             $config        VuFind configuration
+     * @param array              $config        VuFind configuration
      * @param ContainerInterface $container     Service manager
-     *
-     * @return void
      */
     protected function addCommonProcessors(
         MonologLogger $monologLogger,
-        Config $config,
+        array $config,
         ContainerInterface $container
     ): void {
         $monologLogger->pushProcessor(new PsrLogMessageProcessor());
-        $logConfig = $config->Logging;
-        if ($referenceId = $logConfig->reference_id ?? false) {
-            if ('username' === $referenceId) {
-                try {
-                    $authManager = $container->get(AuthManager::class);
-                    if ($user = $authManager->getUserObject()) {
-                        $monologLogger->pushProcessor(function (LogRecord $record) use ($user) {
-                            $record['extra'] = array_merge($record['extra'], [
-                                'username' => $user->getUsername(),
-                            ]);
-                            return $record;
-                        });
-                    }
-                } catch (ServiceNotFoundException | ServiceNotCreatedException $e) {
-                    error_log('VuFind Log: Could not get AuthManager for ReferenceId processor: ' . $e->getMessage());
+        $logConfig = $config['Logging'] ?? [];
+
+        // Cast to array for backward compatibility with legacy single-string config.
+        $referenceIds = (array)($logConfig['reference_id'] ?? []);
+
+        if (in_array('username', $referenceIds)) {
+            try {
+                if ($user = $container->get(CurrentContext::class)->get('CurrentUser')) {
+                    $monologLogger->pushProcessor(function (LogRecord $record) use ($user) {
+                        $record['extra'] = array_merge($record['extra'], [
+                            'username' => $user->getUsername(),
+                        ]);
+                        return $record;
+                    });
                 }
+            } catch (ServiceNotFoundException | ServiceNotCreatedException $e) {
+                error_log('VuFind Log: Could not get current user for ReferenceId processor: ' . $e->getMessage());
+            }
+        }
+        if (in_array('ip', $referenceIds)) {
+            if ($ip = $container->get(UserIpReader::class)->getUserIp()) {
+                $monologLogger->pushProcessor(function (LogRecord $record) use ($ip) {
+                    $record['extra'] = array_merge($record['extra'], compact('ip'));
+                    return $record;
+                });
             }
         }
     }
 
     /**
-     * Applies an array of filters to a writer
+     * Applies an array of filters to a writer.
      *
      * Filter keys: alert, error, notice, debug
      *
@@ -351,7 +346,6 @@ class LoggerFactory implements FactoryInterface
      *                                        logging levels
      *
      * @throws \Exception If the base handler does not support verbosity when specified.
-     * @return void
      */
     protected function addHandlers(
         MonologLogger $monologLogger,
@@ -440,11 +434,9 @@ class LoggerFactory implements FactoryInterface
     }
 
     /**
-     * Get proxy class to instantiate from the requested class name
+     * Get proxy class to instantiate from the requested class name.
      *
      * @param string $requestedName Service being created
-     *
-     * @return string
      */
     protected function getProxyClassName(string $requestedName): string
     {
@@ -457,7 +449,7 @@ class LoggerFactory implements FactoryInterface
     }
 
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -469,9 +461,8 @@ class LoggerFactory implements FactoryInterface
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,

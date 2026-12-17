@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Solr Writer Test Class
+ * Solr Writer Test Class.
  *
  * PHP version 8
  *
@@ -39,7 +39,7 @@ use VuFindSearch\Backend\Solr\Document\OptimizeDocument;
 use VuFindSearch\Service as SearchService;
 
 /**
- * Solr Utils Test Class
+ * Solr Utils Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -50,9 +50,7 @@ use VuFindSearch\Service as SearchService;
 class WriterTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Test commit
-     *
-     * @return void
+     * Test commit.
      */
     public function testCommit(): void
     {
@@ -61,9 +59,7 @@ class WriterTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test save
-     *
-     * @return void
+     * Test save.
      */
     public function testSave(): void
     {
@@ -73,9 +69,7 @@ class WriterTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test save with non-default parameters
-     *
-     * @return void
+     * Test save with non-default parameters.
      */
     public function testSaveWithNonDefaults(): void
     {
@@ -92,9 +86,7 @@ class WriterTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test optimize
-     *
-     * @return void
+     * Test optimize.
      */
     public function testOptimize(): void
     {
@@ -103,9 +95,7 @@ class WriterTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test delete all
-     *
-     * @return void
+     * Test delete all.
      */
     public function testDeleteAll(): void
     {
@@ -116,9 +106,7 @@ class WriterTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test delete records
-     *
-     * @return void
+     * Test delete records.
      */
     public function testDeleteRecords(): void
     {
@@ -129,9 +117,7 @@ class WriterTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get mock change tracker service
-     *
-     * @return MockObject&ChangeTrackerServiceInterface
+     * Get mock change tracker service.
      */
     protected function getMockChangeTracker(): MockObject&ChangeTrackerServiceInterface
     {
@@ -139,12 +125,10 @@ class WriterTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Create a mock search service for a single command and its result
+     * Create a mock search service for a single command and its result.
      *
      * @param object $expectedCommand Expected command class
      * @param mixed  $result          Result to return for the invoked command
-     *
-     * @return MockObject&SearchService
      */
     protected function getMockSearchService($expectedCommand, $result): MockObject&SearchService
     {
@@ -160,12 +144,10 @@ class WriterTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Create a Writer for a single command and its result
+     * Create a Writer for a single command and its result.
      *
      * @param object $expectedCommand Expected command class
      * @param mixed  $result          Result to return for the invoked command
-     *
-     * @return Writer
      */
     protected function getWriter($expectedCommand, $result = 'TEST'): Writer
     {

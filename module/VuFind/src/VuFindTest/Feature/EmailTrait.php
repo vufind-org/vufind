@@ -44,8 +44,6 @@ trait EmailTrait
 {
     /**
      * Get the path to the email message log file.
-     *
-     * @return string
      */
     protected function getEmailLogPath(): string
     {
@@ -54,8 +52,6 @@ trait EmailTrait
 
     /**
      * Get the format to use for email message log.
-     *
-     * @return string
      */
     protected function getEmailLogFormat(): string
     {
@@ -64,8 +60,6 @@ trait EmailTrait
 
     /**
      * Clear out the email log to eliminate any past contents.
-     *
-     * @return void
      */
     protected function resetEmailLog(): void
     {
@@ -76,8 +70,6 @@ trait EmailTrait
      * Get a logged email from the log file.
      *
      * @param int $index Index of the message to get (0-based)
-     *
-     * @return Email
      */
     protected function getLoggedEmail(int $index = 0): Email
     {
@@ -107,5 +99,64 @@ trait EmailTrait
         }
         $decoder = fn ($email) => unserialize(base64_decode($email));
         return array_filter(array_map($decoder, explode("\x1E", $data)));
+    }
+
+    /**
+     * Extract one-time login code from logged email.
+     *
+     * @param string $expectedRecipient Expected recipient address
+     */
+    protected function extractLoginCodeFromEmail(string $expectedRecipient): string
+    {
+        $email = $this->getLoggedEmail();
+        $headers = $email->getHeaders();
+        $body = $email->getBody()->getBody();
+        $this->assertSame('From: noreply@vufind.org', $headers->get('from')->toString());
+        $this->assertSame("To: $expectedRecipient", $headers->get('to')->toString());
+
+        preg_match('/Your code: (\\d+)/', $body, $matches);
+        $this->assertArrayHasKey(
+            1,
+            $matches,
+            "No login code in email: $body"
+        );
+        return $matches[1];
+    }
+
+    /**
+     * Extract one-time verification code from logged email.
+     *
+     * @param string $expectedRecipient Expected recipient address
+     */
+    protected function extractVerificationCodeFromEmail(string $expectedRecipient): string
+    {
+        $email = $this->getLoggedEmail();
+        $headers = $email->getHeaders();
+        $body = $email->getBody()->getBody();
+        $this->assertSame('From: noreply@vufind.org', $headers->get('from')->toString());
+        $this->assertSame("To: $expectedRecipient", $headers->get('to')->toString());
+
+        preg_match('/Use the following code to verify your email address.*: (\\d+)/', $body, $matches);
+        $this->assertArrayHasKey(
+            1,
+            $matches,
+            "No verification code in email: $body"
+        );
+        return $matches[1];
+    }
+
+    /**
+     * Extract account recovery code from logged email.
+     */
+    protected function extractRecoveryCodeFromEmail(): string
+    {
+        $email = $this->getLoggedEmail()->getBody()->getBody();
+        preg_match('/Use the following code to reset your password.*: (\\d+)/', $email, $matches);
+        $this->assertArrayHasKey(
+            1,
+            $matches,
+            "No recovery code in email: $email"
+        );
+        return $matches[1];
     }
 }

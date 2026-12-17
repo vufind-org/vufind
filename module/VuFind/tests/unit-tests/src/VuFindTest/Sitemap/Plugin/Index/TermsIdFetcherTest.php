@@ -1,7 +1,7 @@
 <?php
 
 /**
- * GetIdsWithTermsCommand Test Class
+ * GetIdsWithTermsCommand Test Class.
  *
  * PHP version 8
  *
@@ -38,7 +38,7 @@ use VuFindSearch\Service;
 use function array_slice;
 
 /**
- * GetIdsWithTermsCommand Test Class
+ * GetIdsWithTermsCommand Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -51,25 +51,23 @@ class TermsIdFetcherTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\WithConsecutiveTrait;
 
     /**
-     * Unique key field to use in tests
+     * Unique key field to use in tests.
      *
      * @var string
      */
     protected $uniqueKey = 'id';
 
     /**
-     * Page size to use in tests
+     * Page size to use in tests.
      *
      * @var int
      */
     protected $countPerPage = 100;
 
     /**
-     * Get a terms response
+     * Get a terms response.
      *
      * @param int[] $expectedIds IDs to return in response
-     *
-     * @return Terms
      */
     protected function getTermsResponse(array $expectedIds): Terms
     {
@@ -106,9 +104,7 @@ class TermsIdFetcherTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get mock search service
-     *
-     * @return Service
+     * Get mock search service.
      */
     protected function getMockService(): Service
     {
@@ -119,8 +115,6 @@ class TermsIdFetcherTest extends \PHPUnit\Framework\TestCase
      * Get a mock "TermsCommand" to use as a container for a test value.
      *
      * @param Terms $terms Terms response
-     *
-     * @return TermsCommand
      */
     protected function getMockTermsCommand(Terms $terms): TermsCommand
     {
@@ -132,8 +126,6 @@ class TermsIdFetcherTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock "GetUniqueKeyCommand" for testing purposes.
-     *
-     * @return GetUniqueKeyCommand
      */
     protected function getMockKeyCommand(): GetUniqueKeyCommand
     {
@@ -145,8 +137,6 @@ class TermsIdFetcherTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that filters are unsupported.
-     *
-     * @return void
      */
     public function testFilters(): void
     {
@@ -162,8 +152,6 @@ class TermsIdFetcherTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the terms retrieval process.
-     *
-     * @return void
      */
     public function testFetching(): void
     {

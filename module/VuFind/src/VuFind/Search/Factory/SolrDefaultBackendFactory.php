@@ -41,13 +41,12 @@ namespace VuFind\Search\Factory;
 class SolrDefaultBackendFactory extends AbstractSolrBackendFactory
 {
     /**
-     * Constructor
+     * Constructor.
      */
     public function __construct()
     {
-        parent::__construct();
         $this->searchConfig = 'searches';
-        $this->searchYaml = 'searchspecs.yaml';
+        $this->searchSpecsConfig = 'searchspecs';
         $this->facetConfig = 'facets';
         $this->defaultIndexName = 'biblio';
         $this->allowFallbackForIndexName = true;
@@ -57,8 +56,6 @@ class SolrDefaultBackendFactory extends AbstractSolrBackendFactory
      * Get the callback for creating a record.
      *
      * Returns a callable or null to use RecordCollectionFactory's default method.
-     *
-     * @return callable|null
      */
     protected function getCreateRecordCallback(): ?callable
     {

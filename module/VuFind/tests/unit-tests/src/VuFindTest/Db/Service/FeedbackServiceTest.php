@@ -1,7 +1,7 @@
 <?php
 
 /**
- * FeedbackService Test Class
+ * FeedbackService Test Class.
  *
  * PHP version 8
  *
@@ -36,7 +36,7 @@ use VuFind\Db\PersistenceManager;
 use VuFind\Db\Service\FeedbackService;
 
 /**
- * FeedbackService Test Class
+ * FeedbackService Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,8 +48,6 @@ class FeedbackServiceTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test creating a feedback entity.
-     *
-     * @return void
      */
     public function testCreateEntity(): void
     {
@@ -66,8 +64,6 @@ class FeedbackServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting column values.
-     *
-     * @return void
      */
     public function testGetColumn(): void
     {
@@ -76,7 +72,7 @@ class FeedbackServiceTest extends \PHPUnit\Framework\TestCase
         $feedbackService = $mocks['feedbackService'];
         $queryStmt = "SELECT f.id, f.status FROM VuFind\Db\Entity\FeedbackEntityInterface f "
             . 'ORDER BY f.status';
-        $query = $this->getMockBuilder(\Doctrine\ORM\AbstractQuery::class)
+        $query = $this->getMockBuilder(\Doctrine\ORM\Query::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['getResult', 'getSQL', '_doExecute'])
             ->getMock();
@@ -90,8 +86,6 @@ class FeedbackServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test delete based on id.
-     *
-     * @return void
      */
     public function testDeleteByIdArray(): void
     {
@@ -100,7 +94,7 @@ class FeedbackServiceTest extends \PHPUnit\Framework\TestCase
         $feedbackService = $mocks['feedbackService'];
         $queryStmt = "DELETE FROM VuFind\Db\Entity\FeedbackEntityInterface fb WHERE fb.id IN (:ids)";
 
-        $query = $this->getMockBuilder(\Doctrine\ORM\AbstractQuery::class)
+        $query = $this->getMockBuilder(\Doctrine\ORM\Query::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['execute', 'setParameters', 'getSQL', '_doExecute'])
             ->getMock();
@@ -116,8 +110,6 @@ class FeedbackServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting feedback based on filters.
-     *
-     * @return void
      */
     public function testGetFeedbackPaginator(): void
     {

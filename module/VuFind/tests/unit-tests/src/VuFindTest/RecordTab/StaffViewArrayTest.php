@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Staff view Test Class
+ * Staff view Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\RecordTab;
 use VuFind\RecordTab\StaffViewArray;
 
 /**
- * StaffViewArray Test Class
+ * StaffViewArray Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -44,8 +44,6 @@ class StaffViewArrayTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {

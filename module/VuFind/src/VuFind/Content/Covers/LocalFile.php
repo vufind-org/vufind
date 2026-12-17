@@ -114,8 +114,6 @@ class LocalFile extends \VuFind\Content\AbstractCover
      * (keys may include 'isbn' pointing to an ISBN object and
      * 'issn' pointing to a string)
      * @param string $size     size of image (small/medium/large)
-     *
-     * @return string
      */
     protected function replaceEnvironmentSizeAndIdTokens(string $filePath, array $ids, string $size): string
     {
@@ -153,8 +151,6 @@ class LocalFile extends \VuFind\Content\AbstractCover
      * Convert tokens to image type file extension.
      *
      * @param string $fileName file path of image file
-     *
-     * @return string
      */
     protected function replaceImageTypeTokens(string $fileName): string
     {

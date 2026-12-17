@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Solr Auth Connection Test Class
+ * Solr Auth Connection Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\Integration\Connection;
 use VuFindSearch\Query\Query;
 
 /**
- * Solr Auth Test Class
+ * Solr Auth Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -47,15 +47,12 @@ class SolrAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
         // Give up if we're not running in CI:
         if (!$this->continuousIntegrationRunning()) {
             $this->markTestSkipped('Continuous integration not running.');
-            return;
         }
     }
 

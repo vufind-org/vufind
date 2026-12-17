@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Solr Search Object Parameters Test
+ * Solr Search Object Parameters Test.
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2022.
+ * Copyright (C) The National Library of Finland 2022-2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -29,12 +29,13 @@
 
 namespace VuFindTest\Search\Solr;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Search\Solr\Options;
 use VuFind\Search\Solr\Params;
 
 /**
- * Solr Search Object Parameters Test
+ * Solr Search Object Parameters Test.
  *
  * @category VuFind
  * @package  Tests
@@ -49,8 +50,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that filters work as expected.
-     *
-     * @return void
      */
     public function testFilters(): void
     {
@@ -106,20 +105,16 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we get a mock search class ID while testing.
-     *
-     * @return void
      */
     public function testGetSearchClassId(): void
     {
-        $this->assertEquals('Solr', $this->getParams()->getSearchClassId());
+        $this->assertSame('Solr', $this->getParams()->getSearchClassId());
     }
 
     /**
      * Test that checkbox filters are always visible (or not) as appropriate.
-     *
-     * @return void
      */
-    public function testCheckboxVisibility()
+    public function testCheckboxVisibility(): void
     {
         $config = [
             'facets' => [
@@ -161,8 +156,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testSortTieBreakerParameter.
-     *
-     * @return \Iterator
      */
     public static function sortValueProvider(): \Iterator
     {
@@ -180,16 +173,15 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      * @param string $sort           Sort parameter of normalizeSort method
      * @param string $tieBreaker     Sort tie breaker form Searches.ini
      * @param string $expectedResult Expected return value from normalizeSort
-     *
-     * @return void
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('sortValueProvider')]
+    #[DataProvider('sortValueProvider')]
     public function testSortTieBreakerParameter(
         string $sort,
         string $tieBreaker,
         string $expectedResult
     ): void {
         $options = $this->createMock(\VuFind\Search\Solr\Options::class);
+        $options->method('getSearchIni')->willReturn('searches');
         $options->expects($this->once())->method('getSortTieBreaker')
                 ->willReturn($tieBreaker);
         $params = $this->getParams($options);
@@ -200,9 +192,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider for testSortList
-     *
-     * @return \Iterator
+     * Data provider for testSortList.
      */
     public static function sortListDataProvider(): \Iterator
     {
@@ -403,15 +393,13 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test sort option list handling
+     * Test sort option list handling.
      *
      * @param array  $searchConfig     Search configuration
      * @param string $sort             Selected sort option
      * @param string $expectedSortList Expected sort list
-     *
-     * @return void
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('sortListDataProvider')]
+    #[DataProvider('sortListDataProvider')]
     public function testSortList(array $searchConfig, string $sort, array $expectedSortList): void
     {
         $params = $this->getParams(mockConfigManager: $this->getMockConfigManager(['searches' => $searchConfig]));
@@ -420,12 +408,86 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get Params object
+     * Data provider for testGetFacetSettings.
+     */
+    public static function getFacetSettingsProvider(): \Iterator
+    {
+        $endYear = ((int)date('Y') + VUFIND_DEFAULT_LATEST_YEAR_OFFSET);
+        $expectedSettings = [
+            'limit' => 30,
+            'f.publishDateRange.facet.range.start' => '1400-01-01T00:00:00Z',
+            'f.publishDateRange.facet.range.end' => "$endYear-12-31T23:59:59Z",
+            'f.publishDateRange.facet.range.gap' => '+1YEAR',
+            'range' => [
+                'publishDateRange',
+            ],
+            'sort' => 'count',
+        ];
+
+        yield 'default limits' => [
+            [],
+            $expectedSettings,
+        ];
+
+        $expectedSettings['f.publishDateRange.facet.range.start'] = '1000-01-01T00:00:00Z';
+        $expectedSettings['f.publishDateRange.facet.range.end'] = '2000-12-31T23:59:59Z';
+        yield 'custom limits' => [
+            [
+                'Facet_publishDateRange' => [
+                    'slider_min_value' => '1000',
+                    'slider_max_value' => '2000',
+                ],
+            ],
+            $expectedSettings,
+        ];
+
+        $expectedSettings['f.publishDateRange.facet.range.start'] = '-2000-01-01T00:00:00Z';
+        $expectedSettings['f.publishDateRange.facet.range.end'] = '-1000-12-31T23:59:59Z';
+        yield 'custom limits with negative years' => [
+            [
+                'Facet_publishDateRange' => [
+                    'slider_min_value' => '-2000',
+                    'slider_max_value' => '-1000',
+                ],
+            ],
+            $expectedSettings,
+        ];
+    }
+
+    /**
+     * Test getFacetSettings.
+     *
+     * @param array $additionalConfig Additional facet configuration
+     * @param array $expectedSettings Expected results
+     */
+    #[DataProvider('getFacetSettingsProvider')]
+    public function testGetFacetSettings(array $additionalConfig, array $expectedSettings): void
+    {
+        $facetConfig = $additionalConfig + [
+            'Advanced' => [
+                'publishDateRange' => 'Publish Date',
+            ],
+            'SpecialFacets' => [
+                'dateRange' => ['publishDateRange'],
+                'dateRangeFieldType' => [
+                    'publishDateRange' => 'DateRangeField',
+                ],
+            ],
+        ];
+        $params = $this->getParams(mockConfigManager: $this->getMockConfigManager(['facets' => $facetConfig]));
+        $params->addFacet('publishDateRange');
+
+        $this->assertSame(
+            $expectedSettings,
+            $params->getFacetSettings()
+        );
+    }
+
+    /**
+     * Get Params object.
      *
      * @param ?Options                $options           Options object (null to create)
      * @param ?ConfigManagerInterface $mockConfigManager Mock ConfigManager (null to create)
-     *
-     * @return Params
      */
     protected function getParams(
         ?Options $options = null,

@@ -47,9 +47,7 @@ class RetrieveBatchCommandTest extends TestCase
     use \VuFindTest\Feature\WithConsecutiveTrait;
 
     /**
-     * Test RetrieveBatch with RetrieveBatchInterface
-     *
-     * @return void
+     * Test RetrieveBatch with RetrieveBatchInterface.
      */
     public function testExecute(): void
     {
@@ -69,9 +67,7 @@ class RetrieveBatchCommandTest extends TestCase
     }
 
     /**
-     * Test RetrieveBatch without RetrieveBatchInterface
-     *
-     * @return void
+     * Test RetrieveBatch without RetrieveBatchInterface.
      */
     public function testExecuteWithoutRetrieveBatchInterface(): void
     {
@@ -94,9 +90,7 @@ class RetrieveBatchCommandTest extends TestCase
     }
 
     /**
-     * Test getArguments method
-     *
-     * @return void
+     * Test getArguments method.
      */
     public function testgetArguments(): void
     {
@@ -112,9 +106,7 @@ class RetrieveBatchCommandTest extends TestCase
     }
 
     /**
-     * Test getRecordIdentifiers method
-     *
-     * @return void
+     * Test getRecordIdentifiers method.
      */
     public function testgetRecordIdentifiers(): void
     {

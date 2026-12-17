@@ -50,8 +50,6 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that an invalid sort option sends us to the default value.
-     *
-     * @return void
      */
     public function testInvalidSort(): void
     {
@@ -60,9 +58,7 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test default sort
-     *
-     * @return void
+     * Test default sort.
      */
     public function testDefaultSort(): void
     {
@@ -71,9 +67,7 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test the sort control
-     *
-     * @return void
+     * Test the sort control.
      */
     public function testSortChange(): void
     {
@@ -107,9 +101,7 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test the sort control
-     *
-     * @return void
+     * Test the sort control.
      */
     public function testHiddenSort(): void
     {
@@ -146,9 +138,7 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test sort stickiness
-     *
-     * @return void
+     * Test sort stickiness.
      */
     public function testSortStickiness(): void
     {
@@ -175,9 +165,7 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test publication date sort order
-     *
-     * @return void
+     * Test publication date sort order.
      */
     public function testPublicationDateSort(): void
     {
@@ -194,13 +182,11 @@ class SearchSortTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Set up a search page with sorting configured
+     * Set up a search page with sorting configured.
      *
      * @param string $sortParam Requested sort option
      * @param string $default   default_sort setting for searches.ini
      * @param array  $buildings building filters to use
-     *
-     * @return Element
      */
     protected function setUpSearch(string $sortParam, string $default, array $buildings = ['geo.mrc']): Element
     {

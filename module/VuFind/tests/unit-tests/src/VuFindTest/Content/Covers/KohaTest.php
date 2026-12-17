@@ -43,9 +43,7 @@ use VuFind\Content\Covers\Koha;
 class KohaTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Data provider for testValidCoverLoading
-     *
-     * @return \Iterator
+     * Data provider for testValidCoverLoading.
      */
     public static function getCoverData(): \Iterator
     {
@@ -65,12 +63,10 @@ class KohaTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test cover loading
+     * Test cover loading.
      *
      * @param string|bool $expected Expected response
      * @param array       $params   Parameters to send to cover loader
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getCoverData')]
     public function testValidCoverLoading($expected, array $params): void

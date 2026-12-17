@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class Sorter
+ * Class Sorter.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ namespace VuFind\I18n;
 use function sprintf;
 
 /**
- * Class Sorter
+ * Class Sorter.
  *
  * @category VuFind
  * @package  I18n
@@ -45,7 +45,7 @@ use function sprintf;
 class Sorter implements SorterInterface
 {
     /**
-     * Intl Collator
+     * Intl Collator.
      *
      * @var \Collator
      */
@@ -59,7 +59,7 @@ class Sorter implements SorterInterface
     protected $respectLocale;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \Collator $collator      Current user locale
      * @param bool      $respectLocale Do respect current locale?
@@ -71,12 +71,10 @@ class Sorter implements SorterInterface
     }
 
     /**
-     * Compare function
+     * Compare function.
      *
      * @param string $string1 First string to compare
      * @param string $string2 Second string to compare
-     *
-     * @return int
      */
     public function compare(string $string1, string $string2): int
     {
@@ -86,11 +84,9 @@ class Sorter implements SorterInterface
     }
 
     /**
-     * Sort array by values
+     * Sort array by values.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     public function sort(array &$array): bool
     {
@@ -100,11 +96,9 @@ class Sorter implements SorterInterface
     }
 
     /**
-     * Sort array by values and maintain index association
+     * Sort array by values and maintain index association.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     public function asort(array &$array): bool
     {
@@ -114,11 +108,9 @@ class Sorter implements SorterInterface
     }
 
     /**
-     * Natural sort by values and maintain index association
+     * Natural sort by values and maintain index association.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     public function natsort(array &$array): bool
     {
@@ -128,11 +120,9 @@ class Sorter implements SorterInterface
     }
 
     /**
-     * Function to actually do natural sorting
+     * Function to actually do natural sorting.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     protected function collatorNatsort(array &$array): bool
     {

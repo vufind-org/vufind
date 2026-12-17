@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model for change_tracker table
+ * Entity model for change_tracker table.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Feature\DateTimeTrait;
 
 /**
- * Entity model for change_tracker table
+ * Entity model for change_tracker table.
  *
  * @category VuFind
  * @package  Database
@@ -51,8 +51,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
 
     /**
      * Solr core containing record.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'core', type: 'string', length: 30, nullable: false)]
     #[ORM\Id]
@@ -60,41 +58,31 @@ class ChangeTracker implements ChangeTrackerEntityInterface
 
     /**
      * Id of record within core.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'id', type: 'string', length: 120, nullable: false)]
     #[ORM\Id]
     protected string $id;
 
     /**
-     * First time added to index
-     *
-     * @var ?DateTime
+     * First time added to index.
      */
     #[ORM\Column(name: 'first_indexed', type: 'datetime', nullable: true)]
     protected ?DateTime $firstIndexed = null;
 
     /**
      * Last time changed in index.
-     *
-     * @var ?DateTime
      */
     #[ORM\Column(name: 'last_indexed', type: 'datetime', nullable: true)]
     protected ?DateTime $lastIndexed = null;
 
     /**
      * Last time original record was edited.
-     *
-     * @var ?DateTime
      */
     #[ORM\Column(name: 'last_record_change', type: 'datetime', nullable: true)]
     protected ?DateTime $lastRecordChange = null;
 
     /**
      * Time record was removed from index.
-     *
-     * @var ?DateTime
      */
     #[ORM\Column(name: 'deleted', type: 'datetime', nullable: true)]
     protected ?DateTime $deleted = null;
@@ -103,8 +91,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
      * Setter for identifier.
      *
      * @param string $id Id
-     *
-     * @return static
      */
     public function setId(string $id): static
     {
@@ -114,8 +100,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?string
      */
     public function getId(): ?string
     {
@@ -126,8 +110,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
      * Setter for index name (formerly core).
      *
      * @param string $name Index name
-     *
-     * @return static
      */
     public function setIndexName(string $name): static
     {
@@ -137,8 +119,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
 
     /**
      * Getter for index name (formerly core).
-     *
-     * @return string
      */
     public function getIndexName(): string
     {
@@ -149,8 +129,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
      * FirstIndexed setter.
      *
      * @param ?DateTime $dateTime Time first added to index.
-     *
-     * @return static
      */
     public function setFirstIndexed(?DateTime $dateTime): static
     {
@@ -160,8 +138,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
 
     /**
      * FirstIndexed getter.
-     *
-     * @return ?DateTime
      */
     public function getFirstIndexed(): ?DateTime
     {
@@ -173,8 +149,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
      * LastIndexed setter.
      *
      * @param ?DateTime $dateTime Last time changed in index.
-     *
-     * @return static
      */
     public function setLastIndexed(?DateTime $dateTime): static
     {
@@ -184,8 +158,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
 
     /**
      * LastIndexed getter.
-     *
-     * @return ?DateTime
      */
     public function getLastIndexed(): ?DateTime
     {
@@ -197,8 +169,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
      * LastRecordChange setter.
      *
      * @param ?DateTime $dateTime Last time original record was edited
-     *
-     * @return static
      */
     public function setLastRecordChange(?DateTime $dateTime): static
     {
@@ -208,8 +178,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
 
     /**
      * LastRecordChange getter.
-     *
-     * @return ?DateTime
      */
     public function getLastRecordChange(): ?DateTime
     {
@@ -220,8 +188,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
      * Deleted setter.
      *
      * @param ?DateTime $dateTime Time record was removed from index
-     *
-     * @return static
      */
     public function setDeleted(?DateTime $dateTime): static
     {
@@ -231,8 +197,6 @@ class ChangeTracker implements ChangeTrackerEntityInterface
 
     /**
      * Deleted getter.
-     *
-     * @return ?DateTime
      */
     public function getDeleted(): ?DateTime
     {

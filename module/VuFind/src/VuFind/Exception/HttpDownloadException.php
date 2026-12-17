@@ -1,7 +1,7 @@
 <?php
 
 /**
- * HTTP download exception
+ * HTTP download exception.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace VuFind\Exception;
 
 /**
- * "Format Unavailable" Exception
+ * "Format Unavailable" Exception.
  *
  * @category VuFind
  * @package  Exceptions
@@ -41,7 +41,7 @@ namespace VuFind\Exception;
 class HttpDownloadException extends \Exception implements HttpStatusInterface
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param string      $message         Exception message
      * @param string      $url             URL we tried to download
@@ -63,8 +63,6 @@ class HttpDownloadException extends \Exception implements HttpStatusInterface
 
     /**
      * Get HTTP status associated with this exception.
-     *
-     * @return ?int
      */
     public function getHttpStatus(): ?int
     {
@@ -73,8 +71,6 @@ class HttpDownloadException extends \Exception implements HttpStatusInterface
 
     /**
      * Get HTTP response body.
-     *
-     * @return ?string
      */
     public function getResponseBody(): ?string
     {
@@ -83,8 +79,6 @@ class HttpDownloadException extends \Exception implements HttpStatusInterface
 
     /**
      * Get HTTP response headers.
-     *
-     * @return ?array
      */
     public function getResponseHeaders(): ?array
     {
@@ -93,8 +87,6 @@ class HttpDownloadException extends \Exception implements HttpStatusInterface
 
     /**
      * Get URL we tried to download.
-     *
-     * @return string
      */
     public function getUrl(): string
     {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Summon Search Options
+ * Summon Search Options.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFind\Search\Summon;
 use VuFind\Config\ConfigManagerInterface;
 
 /**
- * Summon Search Options
+ * Summon Search Options.
  *
  * @category VuFind
  * @package  Search_Summon
@@ -45,21 +45,17 @@ class Options extends \VuFind\Search\Base\Options
     use \VuFind\Search\Options\ViewOptionsTrait;
 
     /**
-     * Maximum number of topic recommendations to show (false for none)
-     *
-     * @var int|bool
+     * Maximum number of topic recommendations to show (null for none).
      */
-    protected $maxTopicRecommendations = false;
+    protected ?int $maxTopicRecommendations = null;
 
     /**
-     * Relevance sort override for empty searches
-     *
-     * @var string
+     * Relevance sort override for empty searches.
      */
-    protected $emptySearchRelevanceOverride = null;
+    protected ?string $emptySearchRelevanceOverride = null;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param ConfigManagerInterface $configManager Config manager
      */
@@ -95,32 +91,26 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
-    public function getSearchAction()
+    public function getSearchAction(): string
     {
         return 'summon-search';
     }
 
     /**
      * Return the route name of the action used for performing advanced searches.
-     * Returns false if the feature is not supported.
-     *
-     * @return string|bool
+     * Returns null if the feature is not supported.
      */
-    public function getAdvancedSearchAction()
+    public function getAdvancedSearchAction(): ?string
     {
         return 'summon-advanced';
     }
 
     /**
-     * Return the route name for the facet list action. Returns false to cover
+     * Return the route name for the facet list action. Returns null to cover
      * unimplemented support.
-     *
-     * @return string|bool
      */
-    public function getFacetListAction()
+    public function getFacetListAction(): ?string
     {
         return 'summon-facetlist';
     }
@@ -128,31 +118,27 @@ class Options extends \VuFind\Search\Base\Options
     /**
      * Get the relevance sort override for empty searches.
      *
-     * @return string Sort field or null if not set
+     * @return ?string Sort field or null if not set
      */
-    public function getEmptySearchRelevanceOverride()
+    public function getEmptySearchRelevanceOverride(): ?string
     {
         return $this->emptySearchRelevanceOverride;
     }
 
     /**
-     * Get the maximum number of topic recommendations (false for none)
-     *
-     * @return bool|int
+     * Get the maximum number of topic recommendations (false for none).
      */
-    public function getMaxTopicRecommendations()
+    public function getMaxTopicRecommendations(): ?int
     {
         return $this->maxTopicRecommendations;
     }
 
     /**
-     * Set the maximum number of topic recommendations (false for none)
+     * Set the maximum number of topic recommendations (false for none).
      *
-     * @param bool|int $max New maximum setting
-     *
-     * @return void
+     * @param ?int $max New maximum setting
      */
-    public function setMaxTopicRecommendations($max)
+    public function setMaxTopicRecommendations(?int $max): void
     {
         $this->maxTopicRecommendations = $max;
     }

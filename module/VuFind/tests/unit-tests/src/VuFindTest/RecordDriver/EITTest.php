@@ -1,7 +1,7 @@
 <?php
 
 /**
- * EIT Record Driver Test Class
+ * EIT Record Driver Test Class.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ namespace VuFindTest\RecordDriver;
 use VuFind\RecordDriver\EIT;
 
 /**
- * EIT Record Driver Test Class
+ * EIT Record Driver Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -127,8 +127,6 @@ class EITTest extends \PHPUnit\Framework\TestCase
      * Get a record driver with fake data.
      *
      * @param array $overrides Fixture fields to override.
-     *
-     * @return EIT
      */
     protected function getDriver($overrides = []): EIT
     {

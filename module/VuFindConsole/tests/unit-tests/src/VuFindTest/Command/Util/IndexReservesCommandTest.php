@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Util;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFind\ILS\Connection;
 use VuFind\Solr\Writer;
@@ -52,10 +53,8 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock ILS connection.
-     *
-     * @return Connection
      */
-    protected function getMockIlsConnection()
+    protected function getMockIlsConnection(): MockObject&Connection
     {
         return $this->createMock(Connection::class);
     }
@@ -68,8 +67,6 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
      * @param array  $departments Departments returned from getDepartments
      * @param array  $reserves    Reserves returned from findReserves
      * @param string $expectedXml Data to expect for the Solr document
-     *
-     * @return Symfony\Component\Console\Tester\CommandTester
      */
     protected function getMockIlsCommandTesterWithCourseData(
         $instructors = [],
@@ -77,7 +74,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
         $departments = [],
         $reserves = [],
         $expectedXml = null
-    ) {
+    ): CommandTester {
         $ils = $this->getMockIlsConnection();
         $this->expectConsecutiveCalls(
             $ils,
@@ -120,10 +117,8 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock Solr writer.
-     *
-     * @return Writer
      */
-    protected function getMockSolrWriter()
+    protected function getMockSolrWriter(): MockObject&Writer
     {
         return $this->createMock(Writer::class);
     }
@@ -279,11 +274,11 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
     {
         $commandTester = $this->getMockIlsCommandTesterWithCourseData();
         $commandTester->execute([]);
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame(1, $commandTester->getStatusCode());
         $this->assertStringContainsString(
             'Unable to load data. No data found for: '
             . 'instructors, courses, departments, reserves',
-            (string)$commandTester->getDisplay()
+            $commandTester->getDisplay()
         );
     }
 
@@ -361,10 +356,10 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
         );
         $commandTester->execute([]);
 
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
         $this->assertStringContainsString(
             'Successfully loaded 3 rows.',
-            (string)$commandTester->getDisplay()
+            $commandTester->getDisplay()
         );
     }
 
@@ -408,22 +403,22 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
         );
         $commandTester->execute([]);
 
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
         $this->assertStringContainsString(
             'Successfully loaded 1 rows.',
-            (string)$commandTester->getDisplay()
+            $commandTester->getDisplay()
         );
         $this->assertStringContainsString(
             'WARNING! The instructor (ID: inst2)',
-            (string)$commandTester->getDisplay()
+            $commandTester->getDisplay()
         );
         $this->assertStringContainsString(
             'WARNING! The department (ID: dept2)',
-            (string)$commandTester->getDisplay()
+            $commandTester->getDisplay()
         );
         $this->assertStringContainsString(
             'WARNING! The course (ID: course2)',
-            (string)$commandTester->getDisplay()
+            $commandTester->getDisplay()
         );
     }
 
@@ -467,19 +462,19 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
         );
         $commandTester->execute([]);
 
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
         $this->assertStringContainsString(
             'Successfully loaded 1 rows.',
-            (string)$commandTester->getDisplay()
+            $commandTester->getDisplay()
         );
         $this->assertStringNotContainsString(
             'WARNING',
-            (string)$commandTester->getDisplay()
+            $commandTester->getDisplay()
         );
     }
 
     /**
-     * Test successful ILS loading with some missing required fields
+     * Test successful ILS loading with some missing required fields.
      *
      * @return void
      */
@@ -506,7 +501,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test unsuccessful ILS call that raises exception
+     * Test unsuccessful ILS call that raises exception.
      *
      * @return void
      */

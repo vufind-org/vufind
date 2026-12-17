@@ -1,7 +1,7 @@
 <?php
 
 /**
- * EscapeOrCleanHtml view helper Test Class
+ * EscapeOrCleanHtml view helper Test Class.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use VuFind\View\Helper\Root\EscapeOrCleanHtml;
 use VuFindTest\Feature\ViewTrait;
 
 /**
- * EscapeOrCleanHtml view helper Test Class
+ * EscapeOrCleanHtml view helper Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,9 +48,7 @@ class EscapeOrCleanHtmlTest extends \PHPUnit\Framework\TestCase
     use ViewTrait;
 
     /**
-     * Data provider for testEscapeOrCleanHtml
-     *
-     * @return \Iterator
+     * Data provider for testEscapeOrCleanHtml.
      */
     public static function escapeOrCleanHtmlProvider(): \Iterator
     {
@@ -81,7 +79,7 @@ class EscapeOrCleanHtmlTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test escapeOrCleanHtml
+     * Test escapeOrCleanHtml.
      *
      * @param string|PropertyString $input            Input string
      * @param ?string               $dataContext      Data context
@@ -89,8 +87,6 @@ class EscapeOrCleanHtmlTest extends \PHPUnit\Framework\TestCase
      * @param string                $renderingContext Rendering context
      * @param array                 $config           Data context configuration
      * @param string                $expected         Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('escapeOrCleanHtmlProvider')]
     public function testEscapeOrCleanHtml(

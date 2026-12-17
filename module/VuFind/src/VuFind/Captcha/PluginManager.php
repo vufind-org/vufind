@@ -1,7 +1,7 @@
 <?php
 
 /**
- * CAPTCHA plugin manager
+ * CAPTCHA plugin manager.
  *
  * PHP version 8
  *
@@ -29,10 +29,8 @@
 
 namespace VuFind\Captcha;
 
-use Laminas\ServiceManager\Factory\InvokableFactory;
-
 /**
- * CAPTCHA plugin manager
+ * CAPTCHA plugin manager.
  *
  * @category VuFind
  * @package  CAPTCHA
@@ -42,32 +40,6 @@ use Laminas\ServiceManager\Factory\InvokableFactory;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'demo' => Demo::class,
-        'dumb' => Dumb::class,
-        'image' => Image::class,
-        'interval' => Interval::class,
-        'recaptcha' => ReCaptcha::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        Demo::class => InvokableFactory::class,
-        Dumb::class => DumbFactory::class,
-        Image::class => ImageFactory::class,
-        Interval::class => IntervalFactory::class,
-        ReCaptcha::class => ReCaptchaFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VuFind CSV importer configuration
+ * VuFind CSV importer configuration.
  *
  * PHP version 8
  *
@@ -36,7 +36,7 @@ use VuFindSearch\Backend\Solr\Document\RawJSONDocument;
 use function count;
 
 /**
- * VuFind CSV importer configuration
+ * VuFind CSV importer configuration.
  *
  * @category VuFind
  * @package  CSV
@@ -49,14 +49,14 @@ class Importer
     use GetServiceTrait;
 
     /**
-     * Base path for loading .ini files
+     * Base path for loading .ini files.
      *
      * @var string
      */
     protected $configBaseDir;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param ServiceLocatorInterface $sm      Service manager
      * @param array                   $options Configuration options
@@ -169,8 +169,6 @@ class Importer
      * @param ImporterConfig $config Configuration to be updated
      * @param resource       $in     File handle to CSV
      * @param string         $mode   Header processing mode (fields/none/skip)
-     *
-     * @return void
      */
     protected function processHeader(ImporterConfig $config, $in, string $mode): void
     {
@@ -200,7 +198,6 @@ class Importer
      * @param resource $in      File handle to input file
      *
      * @throws \Exception
-     * @return ImporterConfig
      */
     protected function getConfiguration(string $iniFile, $in): ImporterConfig
     {
@@ -221,7 +218,6 @@ class Importer
      * @param resource $in      File handle to input file
      *
      * @throws \Exception
-     * @return ImporterConfig
      */
     protected function processConfiguration(array $options, $in): ImporterConfig
     {
@@ -249,8 +245,6 @@ class Importer
      * Inject dependencies into the callback, if necessary.
      *
      * @param string $callable Callback function
-     *
-     * @return void
      */
     protected function injectCallbackDependencies(string $callable): void
     {
@@ -389,8 +383,6 @@ class Importer
      *
      * @param array          $line   Line to process.
      * @param ImporterConfig $config Configuration object.
-     *
-     * @return array
      */
     protected function collectValuesFromLine(
         array $line,

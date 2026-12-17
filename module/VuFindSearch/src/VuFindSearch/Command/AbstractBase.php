@@ -46,21 +46,21 @@ use VuFindSearch\ParamBag;
 abstract class AbstractBase implements CommandInterface
 {
     /**
-     * Search backend identifier
+     * Search backend identifier.
      *
      * @var string
      */
     protected $backendId;
 
     /**
-     * Command context
+     * Command context.
      *
      * @var mixed
      */
     protected $context;
 
     /**
-     * Search backend parameters
+     * Search backend parameters.
      *
      * @var ParamBag
      */
@@ -74,7 +74,7 @@ abstract class AbstractBase implements CommandInterface
     protected $executed = false;
 
     /**
-     * Result of executed operation
+     * Result of executed operation.
      *
      * @var mixed
      */
@@ -99,8 +99,6 @@ abstract class AbstractBase implements CommandInterface
 
     /**
      * Return target backend identifier.
-     *
-     * @return string
      */
     public function getTargetIdentifier(): string
     {
@@ -111,8 +109,6 @@ abstract class AbstractBase implements CommandInterface
      * Set target backend identifier.
      *
      * @param string $identifier New identifier
-     *
-     * @return void
      */
     public function setTargetIdentifier(string $identifier): void
     {
@@ -124,8 +120,6 @@ abstract class AbstractBase implements CommandInterface
      * useful as the final step in execute() implementations.
      *
      * @param mixed $result Result of execution.
-     *
-     * @return CommandInterface
      */
     protected function finalizeExecution($result): CommandInterface
     {
@@ -139,7 +133,6 @@ abstract class AbstractBase implements CommandInterface
      *
      * @param BackendInterface $backend Backend instance
      *
-     * @return void
      * @throws RuntimeException
      */
     protected function validateBackend(BackendInterface $backend): void
@@ -153,8 +146,6 @@ abstract class AbstractBase implements CommandInterface
 
     /**
      * Was the command executed?
-     *
-     * @return bool
      */
     public function isExecuted(): bool
     {
@@ -178,8 +169,6 @@ abstract class AbstractBase implements CommandInterface
 
     /**
      * Return search parameters.
-     *
-     * @return ParamBag
      */
     public function getSearchParameters(): ParamBag
     {
@@ -190,8 +179,6 @@ abstract class AbstractBase implements CommandInterface
      * Set search parameters.
      *
      * @param ParamBag $params Params
-     *
-     * @return void
      */
     public function setSearchParameters(ParamBag $params): void
     {

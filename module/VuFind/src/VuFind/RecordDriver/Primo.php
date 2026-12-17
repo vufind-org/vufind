@@ -295,9 +295,7 @@ class Primo extends DefaultRecord
     }
 
     /**
-     * Get citation references
-     *
-     * @return array
+     * Get citation references.
      */
     public function getCitations(): array
     {
@@ -326,8 +324,6 @@ class Primo extends DefaultRecord
      * @param string $format Export format
      *
      * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function exportDisabled($format)
     {

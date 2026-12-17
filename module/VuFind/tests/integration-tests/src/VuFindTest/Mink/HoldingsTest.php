@@ -46,7 +46,7 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
     use \VuFindTest\Feature\DemoDriverTestTrait;
 
     /**
-     * Data provider for test methods
+     * Data provider for test methods.
      *
      * @return array[]
      */
@@ -94,8 +94,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Supplemental data provider for testItemStatusFull().
-     *
-     * @return \Iterator
      */
     public static function itemStatusAndHoldingsCustomTemplateProvider(): \Iterator
     {
@@ -103,7 +101,7 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test basic item status display in search results
+     * Test basic item status display in search results.
      *
      * @param mixed  $availability       Item availability status
      * @param string $status             Status display string
@@ -112,9 +110,8 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $multipleLocations  Configuration setting for multiple locations
      * @param bool   $loadBatchWise      If status should be loaded batch wise
      * @param bool   $loadObservableOnly If status of only observable records should be loaded
-     *
-     * @return void
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     #[\PHPUnit\Framework\Attributes\DataProvider('itemStatusAndHoldingsProvider')]
     public function testItemStatus(
         $availability,
@@ -209,7 +206,7 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test full item status display in search results
+     * Test full item status display in search results.
      *
      * @param mixed  $availability       Item availability status
      * @param string $status             Status display string
@@ -219,8 +216,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool   $loadBatchWise      If status should be loaded batch wise
      * @param bool   $loadObservableOnly If status of only observable records should be loaded
      * @param string $customTemplate     Include extra steps to test custom template?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('itemStatusAndHoldingsProvider')]
     #[\PHPUnit\Framework\Attributes\DataProvider('itemStatusAndHoldingsCustomTemplateProvider')]
@@ -274,9 +269,7 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test item status failure display in search results
-     *
-     * @return void
+     * Test item status failure display in search results.
      */
     public function testItemStatusFailure(): void
     {
@@ -295,15 +288,13 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test holdings tab
+     * Test holdings tab.
      *
      * @param mixed  $availability      Item availability status
      * @param string $status            Status display string
      * @param string $expected          Expected availability display status
      * @param string $expectedType      Expected status type (e.g. 'success')
      * @param string $multipleLocations Configuration setting for multiple locations
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('itemStatusAndHoldingsProvider')]
     public function testHoldings(
@@ -326,8 +317,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testCallNoDisplay().
-     *
-     * @return \Iterator
      */
     public static function callNoDisplayProvider(): \Iterator
     {
@@ -337,12 +326,10 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test call number display
+     * Test call number display.
      *
      * @param string $mode           Call number mode to configure
      * @param string $expectedCallNo Expected call number output
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('callNoDisplayProvider')]
     public function testCallNoDisplay(string $mode, string $expectedCallNo): void
@@ -380,8 +367,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool   $loadBatchWise      If status should be loaded batch wise
      * @param bool   $loadObservableOnly If status of only observable records should be loaded
      * @param string $multipleCallNos    Setting to use for multiple call numbers
-     *
-     * @return array
      */
     protected function getConfigIniOverrides(
         bool $fullStatus,
@@ -412,8 +397,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool   $addExtraItems      Whether to add extra items to ensure the
      * status logic works properly
      * @param int    $failureProbability Failure probability
-     *
-     * @return array
      */
     protected function getDemoIniOverrides(
         $availability,
@@ -487,9 +470,7 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Get search results page
-     *
-     * @return DocumentElement
+     * Get search results page.
      */
     protected function goToSearchResults(): DocumentElement
     {
@@ -506,9 +487,7 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Get record page
-     *
-     * @return DocumentElement
+     * Get record page.
      */
     protected function goToRecord(): DocumentElement
     {

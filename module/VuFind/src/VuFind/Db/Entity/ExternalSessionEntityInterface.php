@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for external_session table
+ * Entity model interface for external_session table.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFind\Db\Entity;
 use DateTime;
 
 /**
- * Entity model interface for external_session table
+ * Entity model interface for external_session table.
  *
  * @category VuFind
  * @package  Database
@@ -44,15 +44,11 @@ interface ExternalSessionEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get PHP session id string.
-     *
-     * @return string
      */
     public function getSessionId(): string;
 
@@ -60,15 +56,11 @@ interface ExternalSessionEntityInterface extends EntityInterface
      * Set PHP session id string.
      *
      * @param string $sessionId PHP session id string
-     *
-     * @return static
      */
     public function setSessionId(string $sessionId): static;
 
     /**
      * Get external session id string.
-     *
-     * @return string
      */
     public function getExternalSessionId(): string;
 
@@ -76,15 +68,11 @@ interface ExternalSessionEntityInterface extends EntityInterface
      * Set external session id string.
      *
      * @param string $externalSessionId External session id string
-     *
-     * @return static
      */
     public function setExternalSessionId(string $externalSessionId): static;
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime;
 
@@ -92,8 +80,6 @@ interface ExternalSessionEntityInterface extends EntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static;
 }

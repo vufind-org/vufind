@@ -67,8 +67,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -76,9 +74,7 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Data provider for testPaymentDisabled
-     *
-     * @return \Iterator
+     * Data provider for testPaymentDisabled.
      */
     public static function paymentDisabledProvider(): \Iterator
     {
@@ -90,8 +86,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Test disabled payment.
      *
      * @param bool $multibackend Use MultiBackend driver?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('paymentDisabledProvider')]
     public function testPaymentDisabled(bool $multibackend): void
@@ -104,9 +98,7 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Data provider for testPayment
-     *
-     * @return \Iterator
+     * Data provider for testPayment.
      */
     public static function paymentProvider(): \Iterator
     {
@@ -138,8 +130,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * @param array $paymentSettings Additional online payment settings
      * @param bool  $receiptEnabled  Receipt enabled?
      * @param bool  $multibackend    Use MultiBackend driver?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPaymentDisabled')]
     #[\PHPUnit\Framework\Attributes\DataProvider('paymentProvider')]
@@ -287,8 +277,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Test payment without returning to VuFind.
      *
      * This test is excluded from HTML validation because the server returns plain text.
-     *
-     * @return bool
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     #[\PHPUnit\Framework\Attributes\Depends('testPayment')]
@@ -321,7 +309,7 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
 
         // Send notify event:
         $this->clickCss($page, '.button-notify');
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             'OK Notify done',
             function () use ($page) {
                 return $this->findCssAndGetText($page, 'body');
@@ -348,8 +336,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Test last payment info when there are no fines.
      *
      * @param bool $status Status from testNotify
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testNotify')]
     public function testLastPaymentInfo(bool $status): void
@@ -377,14 +363,14 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Data provider for testReceipt
-     *
-     * @return \Iterator
+     * Data provider for testReceipt.
      */
     public static function receiptProvider(): \Iterator
     {
-        yield 'no VAT breakdown' => [false];
-        yield 'VAT breakdown' => [true];
+        yield 'no VAT breakdown' => [false, false];
+        yield 'VAT breakdown' => [true, false];
+        yield 'no VAT breakdown, legacy URL' => [false, true];
+        yield 'VAT breakdown, legacy URL' => [true, true];
     }
 
     /**
@@ -393,13 +379,12 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * This test is excluded from HTML validation because the server returns HTML used for PDF creation.
      *
      * @param bool $vatBreakdown VAT breakdown enabled?
-     *
-     * @return void
+     * @param bool $legacyUrl    Use legacy URL?
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     #[\PHPUnit\Framework\Attributes\DataProvider('receiptProvider')]
     #[\PHPUnit\Framework\Attributes\Depends('testPayment')]
-    public function testReceipt(bool $vatBreakdown): void
+    public function testReceipt(bool $vatBreakdown, bool $legacyUrl): void
     {
         $this->changeConfigs(
             [
@@ -415,15 +400,22 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
         $session = $this->getMinkSession();
         $windowCount = count($session->getWindowNames());
         $this->clickCss($page, '.last-payment-information a');
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             $windowCount + 1,
             function () use ($session) {
                 return count($session->getWindowNames());
             }
         );
+        // Switch back to main window:
+        $session->switchToWindow(null);
 
         // Check contents of HTML version of the receipt (the PDF version can't be loaded in chrome-headless-shell):
-        $session->visit($this->getVuFindUrl('/MyResearch/Fines?paymentReceipt=true&html=true'));
+        $url = $this->getVuFindUrl(
+            $legacyUrl
+            ? '/MyResearch/Fines?paymentReceipt=true&html=true'
+            : '/Fines/Receipt?html=true'
+        );
+        $session->visit($url);
         $this->findCss($page, '.fee-table');
         if ($vatBreakdown) {
             $vatBreakdownEl = $this->findCss($page, '.vat-breakdown tbody');
@@ -434,9 +426,7 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Data provider for testBlockedPayment
-     *
-     * @return \Iterator
+     * Data provider for testBlockedPayment.
      */
     public static function blockedPaymentProvider(): \Iterator
     {
@@ -478,8 +468,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param array  $paymentSettings Additional online payment settings
      * @param string $expectedMsg     Expected block message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('blockedPaymentProvider')]
     public function testBlockedPayment(array $paymentSettings, string $expectedMsg): void
@@ -501,16 +489,17 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test payment with registration failure.
-     *
-     * @return void
      */
     public function testPaymentRegistrationFailure(): void
     {
         $demoConfig = $this->getDemoIniOverrides() + $this->getDemoIniOverridesForPayment(['receipt' => false]);
         $demoConfig['Failure_Probabilities']['registerPayment'] = 100;
+        $config = $this->getConfigIniOverrides(false);
+        // Disable logging of known exception:
+        $configs['config']['Logging']['file'] = null;
         $this->changeConfigs(
             [
-                'config' => $this->getConfigIniOverrides(false),
+                'config' => $config,
                 'Demo' => $demoConfig,
             ]
         );
@@ -571,13 +560,13 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
                 AuditEventSubtype::PaymentRegistration->value,
                 'Registration requested',
                 null,
-                'VuFind\\Controller\\MyResearchController::handleOnlinePayment',
+                'VuFind\\Action\\Fines\\ListAction::processPaymentHandlerResponse',
             ],
             [
                 AuditEventSubtype::PaymentResponseHandler->value,
                 'Response handler called',
                 null,
-                'VuFind\\Controller\\MyResearchController::handleOnlinePayment',
+                'VuFind\\Action\\Fines\\ListAction::processPaymentHandlerResponse',
             ],
             [
                 AuditEventSubtype::Payment->value,
@@ -610,8 +599,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {
@@ -619,18 +606,16 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Log in and display fines
+     * Log in and display fines.
      *
      * @param bool $createAccount Do we need a new user account?
      * @param bool $multibackend  Is MultiBackend driver enabled?
-     *
-     * @return DocumentElement
      */
     protected function goToFines(bool $createAccount, bool $multibackend): DocumentElement
     {
         // Go to user profile screen:
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/MyResearch/Fines');
+        $session->visit($this->getVuFindUrl() . '/Fines/List');
         $page = $session->getPage();
 
         // Set up user account if necessary:
@@ -663,8 +648,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool   $multibackend    Use MultiBackend driver?
      * @param ?array $paymentSettings Payment settings, or null to disable
-     *
-     * @return array
      */
     protected function getConfigs(bool $multibackend, ?array $paymentSettings = null): array
     {
@@ -700,8 +683,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Get config.ini override settings for testing payment functions.
      *
      * @param bool $multibackend Use MultiBackend driver?
-     *
-     * @return array
      */
     protected function getConfigIniOverrides(bool $multibackend): array
     {
@@ -723,8 +704,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Get Demo.ini override settings for enabling payment.
      *
      * @param array $additional Additional settings
-     *
-     * @return array
      */
     protected function getDemoIniOverridesForPayment(array $additional = []): array
     {
@@ -747,8 +726,6 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
      * Get fine JSON for Demo.ini.
      *
      * @param string $bibId Bibliographic record ID to create fake item info for.
-     *
-     * @return string
      */
     protected function getFakeFines(string $bibId): string
     {
@@ -799,11 +776,9 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Get the local identifier from the returl URL of the payment service
+     * Get the local identifier from the returl URL of the payment service.
      *
      * @param Element $page Page
-     *
-     * @return string
      */
     protected function getLocalIdentifierFromReturnUrl(Element $page): string
     {
@@ -814,11 +789,9 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Get a payment entity by the local identifier in the returl URL of the payment service
+     * Get a payment entity by the local identifier in the returl URL of the payment service.
      *
      * @param string $localIdentifier Local identifier
-     *
-     * @return PaymentEntityInterface
      */
     protected function getPaymentByLocalIdentifier(string $localIdentifier): PaymentEntityInterface
     {
@@ -828,11 +801,9 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Get a payment entity by the local identifier in the returl URL of the payment service
+     * Get a payment entity by the local identifier in the returl URL of the payment service.
      *
      * @param Element $page Page
-     *
-     * @return PaymentEntityInterface
      */
     protected function getPaymentFromReturnUrl(Element $page): PaymentEntityInterface
     {
@@ -840,11 +811,9 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Check for blocked payment due to missing VuFindDevTools module
+     * Check for blocked payment due to missing VuFindDevTools module.
      *
      * @param Element $page Page
-     *
-     * @return void
      */
     protected function checkForMissingDevTools(Element $page): void
     {

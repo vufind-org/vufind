@@ -47,16 +47,15 @@ use function in_array;
 class DynamicRoleProviderFactory implements FactoryInterface
 {
     /**
-     * Create service
+     * Create service.
      *
      * @param ContainerInterface $container Service container
      * @param string             $name      Requested service name (unused)
      * @param array              $options   Extra options (unused)
      *
      * @return object
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(ContainerInterface $container, $name, ?array $options = null)
     {
         $config = $container->get('config');
@@ -70,15 +69,13 @@ class DynamicRoleProviderFactory implements FactoryInterface
      * Get a configuration array.
      *
      * @param ContainerInterface $container  Service container
-     * @param array              $rbacConfig Lmc\Rbac\Mvc configuration
-     *
-     * @return array
+     * @param array              $rbacConfig Authorization configuration
      */
     protected function getPermissionConfiguration(
         ContainerInterface $container,
         array $rbacConfig
     ): array {
-        // Get role provider settings from the Lmc\Rbac\Mvc configuration:
+        // Get role provider settings from the authorization configuration:
         $config = $rbacConfig['role_provider']['VuFind\Role\DynamicRoleProvider'];
 
         // Load the permissions:
@@ -101,33 +98,11 @@ class DynamicRoleProviderFactory implements FactoryInterface
      *
      * @param \VuFind\Config\ConfigManagerInterface $configManager Config manager
      * @param array                                 $permissions   Permissions to update
-     *
-     * @return array
      */
     protected function addLegacySettings(
         \VuFind\Config\ConfigManagerInterface $configManager,
         array $permissions
     ): array {
-        // Add admin settings if they are absent:
-        if (!$this->permissionDefined($permissions, 'access.AdminModule')) {
-            $config = $configManager->getConfigArray('config');
-            $permissions['legacy.AdminModule'] = [];
-            if (isset($config['AdminAuth']['ipRegEx'])) {
-                $permissions['legacy.AdminModule']['ipRegEx']
-                    = $config['AdminAuth']['ipRegEx'];
-            }
-            if (isset($config['AdminAuth']['userWhitelist'])) {
-                $permissions['legacy.AdminModule']['username']
-                    = $config['AdminAuth']['userWhitelist'];
-            }
-            // If no settings exist in config.ini, we grant access to everyone
-            // by allowing both logged-in and logged-out roles.
-            if (empty($permissions['legacy.AdminModule'])) {
-                $permissions['legacy.AdminModule']['role'] = ['guest', 'loggedin'];
-            }
-            $permissions['legacy.AdminModule']['permission'] = 'access.AdminModule';
-        }
-
         // Add staff view setting it they are absent:
         if (!$this->permissionDefined($permissions, 'access.StaffViewTab')) {
             $permissions['legacy.StaffViewTab']['role'] = ['guest', 'loggedin'];
@@ -135,12 +110,14 @@ class DynamicRoleProviderFactory implements FactoryInterface
                 = 'access.StaffViewTab';
         }
 
-        // Add EIT settings if they are absent:
-        if (!$this->permissionDefined($permissions, 'access.EITModule')) {
-            $permissions['legacy.EITModule'] = [
-                'role' => 'loggedin',
-                'permission' => 'access.EITModule',
-            ];
+        // Add EDS, EIT and EPF settings if they are absent:
+        foreach (['EDSModule', 'EITModule', 'EPFModule', 'ProQuestFSGModule'] as $module) {
+            if (!$this->permissionDefined($permissions, 'access.' . $module)) {
+                $permissions['legacy.' . $module] = [
+                    'role' => $module === 'EITModule' ? 'loggedin' : ['guest', 'loggedin'],
+                    'permission' => 'access.' . $module,
+                ];
+            }
         }
 
         // Add Summon settings if they are absent:
@@ -174,8 +151,6 @@ class DynamicRoleProviderFactory implements FactoryInterface
      *
      * @param array  $config     Configuration
      * @param string $permission Permission to check
-     *
-     * @return bool
      */
     protected function permissionDefined(array $config, string $permission): bool
     {

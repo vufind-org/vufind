@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\ILS\Driver;
 use VuFind\ILS\Driver\Horizon;
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * @category VuFind
  * @package  Tests
@@ -44,8 +44,6 @@ class HorizonTest extends \VuFindTest\Unit\ILSDriverTestCase
 {
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {

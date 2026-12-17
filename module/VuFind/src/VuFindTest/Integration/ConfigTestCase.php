@@ -52,23 +52,17 @@ abstract class ConfigTestCase extends \PHPUnit\Framework\TestCase
     use ConfigRelatedServicesTrait;
 
     /**
-     * Path to base configurations
-     *
-     * @var string
+     * Path to base configurations.
      */
     protected string $baseDirPath;
 
     /**
-     * Path to local dir configurations
-     *
-     * @var string
+     * Path to local dir configurations.
      */
     protected string $localDirPath;
 
     /**
-     * Path to local dir backup
-     *
-     * @var string
+     * Path to local dir backup.
      */
     protected string $localDirBackupPath;
 
@@ -76,8 +70,6 @@ abstract class ConfigTestCase extends \PHPUnit\Framework\TestCase
      * Set local dir path.
      *
      * @param string $localDirPath Local dir path
-     *
-     * @return void
      */
     protected function setLocalDirPath(string $localDirPath): void
     {
@@ -89,8 +81,6 @@ abstract class ConfigTestCase extends \PHPUnit\Framework\TestCase
      * Setup local dir with fixture.
      *
      * @param string $fixture Fixture to use
-     *
-     * @return void
      */
     protected function setUpLocalConfigDir(string $fixture): void
     {
@@ -106,8 +96,6 @@ abstract class ConfigTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param string  $config Config name
      * @param ?string $path   Optional alternative path to config directory
-     *
-     * @return array
      */
     protected function readConfig(string $config, ?string $path = null): array
     {
@@ -121,15 +109,12 @@ abstract class ConfigTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
         // Give up if we're not running in CI:
         if (!$this->continuousIntegrationRunning()) {
             $this->markTestSkipped('Continuous integration not running.');
-            return;
         }
 
         $pathResolver = $this->getPathResolver();
@@ -148,8 +133,6 @@ abstract class ConfigTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public function tearDown(): void
     {

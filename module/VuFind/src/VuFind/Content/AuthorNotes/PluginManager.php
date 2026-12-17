@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Author notes content loader plugin manager
+ * Author notes content loader plugin manager.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace VuFind\Content\AuthorNotes;
 
 /**
- * Author notes content loader plugin manager
+ * Author notes content loader plugin manager.
  *
  * @category VuFind
  * @package  Content
@@ -40,27 +40,6 @@ namespace VuFind\Content\AuthorNotes;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'demo' => Demo::class,
-        'syndetics' => Syndetics::class,
-        'syndeticsplus' => 'syndetics',
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        Demo::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
-        Syndetics::class => \VuFind\Content\AbstractSyndeticsFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

@@ -45,37 +45,50 @@ use VuFindTest\Unit\AbstractSectionTestCase;
 class AdminMenuTest extends AbstractSectionTestCase
 {
     /**
-     * Test that the menu is the default menu if configuration is missing.
-     *
-     * @return void
+     * Test that the default configuration file matches the default
+     * configuration returned by the section class.
      */
-    public function testMissingConfiguration()
+    public function testDefaultConfiguration(): void
     {
         $container = $this->getContainerWithSectionRelatedServices();
         $this->assertEquals(
-            $this->getAdminMenu($container)->getMenu(),
+            $this->getAdminMenu($container)->getSectionConfig(),
+            $this->getAdminMenu($container, AdminMenu::getDefaultMenuConfig())->getSectionConfig()
+        );
+    }
+
+    /**
+     * Test that the menu is the default menu if configuration is missing.
+     */
+    public function testMissingConfiguration(): void
+    {
+        $container = $this->getContainerWithSectionRelatedServices();
+        $this->assertEquals(
+            $this->getAdminMenu($container, [])->getMenu(),
             $this->getAdminMenu($container, AdminMenu::getDefaultMenuConfig())->getMenu()
         );
     }
 
     /**
      * Test the default menu when all check methods return false.
-     *
-     * @return void
      */
-    public function testDefaultMenuAllCheckMethodsReturnFalse()
+    public function testDefaultMenuAllCheckMethodsReturnFalse(): void
     {
         $container = $this->getContainerWithSectionRelatedServices();
-        $menu = $this->getAdminMenu(
+        $plugin = $this->getAdminMenu(
             $container,
             AdminMenu::getDefaultMenuConfig(),
             $this->getAdminMenuCheckMethods(false)
-        )->getMenu();
-        $this->assertCount(7, $menu['Admin']['MenuItems']);
+        );
+        foreach (array_keys($this->getAdminMenuCheckMethods()) as $method) {
+            $this->assertEquals(false, $plugin->{$method}());
+        }
+        $menu = $plugin->getMenu();
+        $this->assertCount(8, $menu['Admin']['MenuItems']);
     }
 
     /**
-     * Data provider for testRequiredConfiguration
+     * Data provider for testRequiredConfiguration.
      *
      * @return \Iterator<string, array>
      */
@@ -98,8 +111,6 @@ class AdminMenuTest extends AbstractSectionTestCase
      * @param array   $config                 Account menu configuration
      * @param string  $expectedExceptionClass Expected exception class
      * @param ?string $expectedExceptionMsg   Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('requiredConfigurationProvider')]
     public function testRequiredConfiguration(

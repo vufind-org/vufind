@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SMS test
+ * SMS test.
  *
  * PHP version 8
  *
@@ -29,12 +29,14 @@
 
 namespace VuFindTest\SMS;
 
+use Laminas\Http\Client;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\SMS\Clickatell;
 
 use function function_exists;
 
 /**
- * SMS test
+ * SMS test.
  *
  * @category VuFind
  * @package  Tests
@@ -46,15 +48,12 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Expected base URL in tests.
-     *
-     * @var string
      */
-    protected $expectedBaseUri = 'https://api.clickatell.com/http/sendmsg?api_id=api_id&user=user&password=password';
+    protected string $expectedBaseUri
+        = 'https://api.clickatell.com/http/sendmsg?api_id=api_id&user=user&password=password';
 
     /**
-     * Setup method
-     *
-     * @return void
+     * Setup method.
      */
     public function setUp(): void
     {
@@ -65,11 +64,9 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test carrier list
-     *
-     * @return void
+     * Test carrier list.
      */
-    public function testCarriers()
+    public function testCarriers(): void
     {
         $expected = [
             'Clickatell' => ['name' => 'Clickatell', 'domain' => null],
@@ -79,12 +76,15 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test unknown exception message error
-     *
-     * @return void
+     * Test unknown exception message error.
      */
-    public function testUnknownException()
+    public function testUnknownException(): void
     {
+        // Behavior of getDisplayMessage() in VuFind\Exception\Mail depends on
+        // environment
+        if (APPLICATION_ENV !== 'testing') {
+            $this->markTestSkipped('Unexpected APPLICATION_ENV: ' . APPLICATION_ENV);
+        }
         $client = $this->getMockClient();
         $expectedUri = $this->expectedBaseUri . '&to=1234567890&text=hello';
         $client->expects($this->once())
@@ -112,11 +112,9 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test successful query
-     *
-     * @return void
+     * Test successful query.
      */
-    public function testSuccessResponse()
+    public function testSuccessResponse(): void
     {
         $client = $this->getMockClient();
         $expectedUri = $this->expectedBaseUri . '&to=1234567890&text=hello';
@@ -133,17 +131,13 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
             ->willReturn($client);
         $client->expects($this->once())->method('send')->willReturn($response);
         $obj = $this->getClickatell($client);
-        $this->assertTrue(
-            $obj->text('Clickatell', '1234567890', 'test@example.com', 'hello')
-        );
+        $obj->text('Clickatell', '1234567890', 'test@example.com', 'hello');
     }
 
     /**
-     * Test unexpected response
-     *
-     * @return void
+     * Test unexpected response.
      */
-    public function testUnexpectedResponse()
+    public function testUnexpectedResponse(): void
     {
         $this->expectException(\VuFind\Exception\SMS::class);
         $this->expectExceptionMessage('badbadbad');
@@ -169,11 +163,9 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test unsuccessful query
-     *
-     * @return void
+     * Test unsuccessful query.
      */
-    public function testFailureResponse()
+    public function testFailureResponse(): void
     {
         $this->expectException(\VuFind\Exception\SMS::class);
         $this->expectExceptionMessage('Problem sending text.');
@@ -198,11 +190,9 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test an exception in the mail client
-     *
-     * @return void
+     * Test an exception in the mail client.
      */
-    public function testClientException()
+    public function testClientException(): void
     {
         $this->expectException(\VuFind\Exception\SMS::class);
         $this->expectExceptionMessage('Foo');
@@ -225,14 +215,12 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Build a test object
+     * Build a test object.
      *
-     * @param \Laminas\Http\Client $client HTTP client (null for default)
-     * @param array                $config Configuration (null for default)
-     *
-     * @return Clickatell
+     * @param ?Client $client HTTP client (null for default)
+     * @param ?array  $config Configuration (null for default)
      */
-    protected function getClickatell($client = null, $config = null)
+    protected function getClickatell(?Client $client = null, ?array $config = null): Clickatell
     {
         if (null === $config) {
             $config = $this->getDefaultConfig();
@@ -241,17 +229,15 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
             $client = $this->getMockClient();
         }
         return new Clickatell(
-            new \VuFind\Config\Config($config),
+            $config,
             ['client' => $client]
         );
     }
 
     /**
-     * Get default configuration
-     *
-     * @return array
+     * Get default configuration.
      */
-    protected function getDefaultConfig()
+    protected function getDefaultConfig(): array
     {
         return [
             'Clickatell' => [
@@ -263,12 +249,10 @@ class ClickatellTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock HTTP client
-     *
-     * @return \Laminas\Http\Client
+     * Get a mock HTTP client.
      */
-    protected function getMockClient()
+    protected function getMockClient(): Client&MockObject
     {
-        return $this->createMock(\Laminas\Http\Client::class);
+        return $this->createMock(Client::class);
     }
 }

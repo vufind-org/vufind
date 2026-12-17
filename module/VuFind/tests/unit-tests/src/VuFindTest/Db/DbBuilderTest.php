@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Database Builder Test Class
+ * Database Builder Test Class.
  *
  * PHP version 8
  *
@@ -39,7 +39,7 @@ use VuFind\Db\Migration\MigrationLoader;
 use function count;
 
 /**
- * Database Builder Test Class
+ * Database Builder Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -51,20 +51,17 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Get a mock database connection with a working quote method.
-     *
-     * @return MockObject&Connection
      */
     protected function getMockConnectionWithQuote(): MockObject&Connection
     {
         $mockConnection = $this->createMock(Connection::class);
-        $mockConnection->expects($this->once())->method('quote')->willReturnCallback(fn ($str) => "'$str'");
+        $mockConnection->expects($this->once())->method('quote')
+            ->willReturnCallback(fn (string $str): string => "'$str'");
         return $mockConnection;
     }
 
     /**
      * Data provider for testPortHandling().
-     *
-     * @return \Iterator
      */
     public static function portHandlingProvider(): \Iterator
     {
@@ -78,8 +75,6 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
      * @param string  $host         Host string
      * @param string  $expectedHost Expected hostname parsed from string
      * @param ?string $expectedPort Expected port number (or null) parsed from string
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('portHandlingProvider')]
     public function testPortHandling(string $host, string $expectedHost, ?string $expectedPort): void
@@ -97,8 +92,6 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testPreCommands().
-     *
-     * @return \Iterator
      */
     public static function preCommandsProvider(): \Iterator
     {
@@ -129,8 +122,6 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
      * @param string   $driver           Database driver to use
      * @param string[] $expectedCommands Expected pre-commands
      * @param bool     $sqlOnly          Test in SQL-only mode?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('preCommandsProvider')]
     public function testPreCommands(string $driver, array $expectedCommands, bool $sqlOnly): void
@@ -150,8 +141,6 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testMainCommands().
-     *
-     * @return \Iterator
      */
     public static function mainCommandsProvider(): \Iterator
     {
@@ -167,8 +156,6 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $driver       Database driver to use
      * @param string $expectedFile File containing expected commands
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('mainCommandsProvider')]
     public function testMainCommands(string $driver, string $expectedFile): void
@@ -182,8 +169,6 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testPostCommands().
-     *
-     * @return \Iterator
      */
     public static function postCommandsProvider(): \Iterator
     {
@@ -214,8 +199,6 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
      * @param string   $driver           Database driver to use
      * @param string[] $expectedCommands Expected post-commands
      * @param bool     $sqlOnly          Test in SQL-only mode?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('postCommandsProvider')]
     public function testPostCommands(string $driver, array $expectedCommands, bool $sqlOnly): void

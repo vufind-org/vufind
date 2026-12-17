@@ -45,9 +45,7 @@ use VuFindSearch\Response\RecordCollectionFactoryInterface;
 class SetRecordCollectionFactoryCommandTest extends TestCase
 {
     /**
-     * Test that the command works as expected
-     *
-     * @return void
+     * Test that the command works as expected.
      */
     public function testCommand(): void
     {
@@ -64,8 +62,6 @@ class SetRecordCollectionFactoryCommandTest extends TestCase
 
     /**
      * Test getArguments method.
-     *
-     * @return void
      */
     public function testgetArguments(): void
     {

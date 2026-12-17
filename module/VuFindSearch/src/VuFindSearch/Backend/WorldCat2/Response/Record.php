@@ -57,9 +57,7 @@ class Record implements RecordInterface
     }
 
     /**
-     * Get raw record
-     *
-     * @return array
+     * Get raw record.
      */
     public function getRawData(): array
     {

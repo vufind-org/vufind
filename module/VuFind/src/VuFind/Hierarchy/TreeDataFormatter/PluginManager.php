@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Hierarchy tree data formatter plugin manager
+ * Hierarchy tree data formatter plugin manager.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace VuFind\Hierarchy\TreeDataFormatter;
 
 /**
- * Hierarchy tree data formatter plugin manager
+ * Hierarchy tree data formatter plugin manager.
  *
  * @category VuFind
  * @package  HierarchyTree_DataSource
@@ -40,24 +40,6 @@ namespace VuFind\Hierarchy\TreeDataFormatter;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'json' => Json::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        Json::class => AbstractBaseFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

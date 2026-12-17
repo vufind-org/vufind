@@ -1,7 +1,7 @@
 <?php
 
 /**
- * StartPage Plugin Test Class
+ * StartPage Plugin Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\Sitemap\Plugin;
 use VuFind\Sitemap\Plugin\StartPage;
 
 /**
- * StartPage Plugin Test Class
+ * StartPage Plugin Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -44,8 +44,6 @@ class StartPageTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test defaults.
-     *
-     * @return void
      */
     public function testDefaults(): void
     {
@@ -59,20 +57,18 @@ class StartPageTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test behavior with options configured.
-     *
-     * @return void
      */
     public function testOptions(): void
     {
         // Use anonymous class to test the callable verbose message option:
         $messageCollector = new class () {
             /**
-             * Messages collected
+             * Messages collected.
              */
             public $messages = [];
 
             /**
-             * Receive a message
+             * Receive a message.
              *
              * @param string $msg Message
              *

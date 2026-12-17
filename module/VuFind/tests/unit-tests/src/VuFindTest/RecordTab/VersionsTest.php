@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Versions Test Class
+ * Versions Test Class.
  *
  * PHP version 8
  *
@@ -29,11 +29,12 @@
 
 namespace VuFindTest\RecordTab;
 
-use VuFind\Config\Config;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\RecordTab\Versions;
+use VuFind\Search\Options\PluginManager;
 
 /**
- * Versions Test Class
+ * Versions Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -47,19 +48,16 @@ class VersionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
         $count = 5;
         $som = $this->getMockPluginManager();
-        $config = $this->getMockConfig();
         $recordDriver = $this->createMock(\VuFind\RecordDriver\SolrDefault::class);
         $recordDriver->method('tryMethod')
             ->with('getOtherVersionCount')
             ->willReturn($count);
-        $obj = new Versions($config, $som);
+        $obj = new Versions($som);
         $obj->setRecordDriver($recordDriver);
         $translator = $this->getMockTranslator(
             [
@@ -75,31 +73,26 @@ class VersionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsActive.
-     *
-     * @return \Iterator
      */
     public static function isActiveProvider(): \Iterator
     {
-        yield 'Test1' => [true, 1, true];
-        yield 'Test2' => [true, 0, false];
-        yield 'Test3' => [false, 1, false];
-        yield 'Test4' => [true, 0, false];
+        yield 'Test1' => ['foo', 1, true];
+        yield 'Test2' => ['foo', 0, false];
+        yield 'Test3' => [null, 1, false];
+        yield 'Test4' => ['foo', 0, false];
     }
 
     /**
      * Test if the tab is active.
      *
-     * @param bool $versionAction  Action from Plugin
-     * @param int  $versionCount   Version count from Record Driver
-     * @param bool $expectedResult Expected return value from isActive
-     *
-     * @return void
+     * @param ?string $versionAction  Action from Plugin
+     * @param int     $versionCount   Version count from Record Driver
+     * @param bool    $expectedResult Expected return value from isActive
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isActiveProvider')]
-    public function testisActive(bool $versionAction, int $versionCount, bool $expectedResult): void
+    public function testisActive(?string $versionAction, int $versionCount, bool $expectedResult): void
     {
         $som = $this->getMockPluginManager();
-        $config = $this->getMockConfig();
         $optionsMock = $this->createMock(\VuFind\Search\Base\Options::class);
         $som->method('get')->with('foo')->willReturn($optionsMock);
         $optionsMock->expects($this->once())->method('getVersionsAction')
@@ -110,28 +103,16 @@ class VersionsTest extends \PHPUnit\Framework\TestCase
         $recordDriver->method('tryMethod')
             ->with('getOtherVersionCount')
             ->willReturn($versionCount);
-        $obj = new Versions($config, $som);
+        $obj = new Versions($som);
         $obj->setRecordDriver($recordDriver);
         $this->assertSame($expectedResult, $obj->isActive());
     }
 
     /**
      * Build a mock plugin manager.
-     *
-     * @return PluginManager
      */
-    protected function getMockPluginManager()
+    protected function getMockPluginManager(): MockObject&PluginManager
     {
-        return $this->createMock(\VuFind\Search\Options\PluginManager::class);
-    }
-
-    /**
-     * Build a mock Config.
-     *
-     * @return Config
-     */
-    protected function getMockConfig()
-    {
-        return $this->createMock(\VuFind\Config\Config::class);
+        return $this->createMock(PluginManager::class);
     }
 }

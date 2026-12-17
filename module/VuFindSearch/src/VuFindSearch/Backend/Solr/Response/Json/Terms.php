@@ -72,8 +72,6 @@ class Terms implements IteratorAggregate
 
     /**
      * Return aggregated iterator.
-     *
-     * @return Traversable
      */
     public function getIterator(): Traversable
     {
@@ -81,7 +79,7 @@ class Terms implements IteratorAggregate
     }
 
     /**
-     * Get terms for the specified field
+     * Get terms for the specified field.
      *
      * @param string $field Field name
      *

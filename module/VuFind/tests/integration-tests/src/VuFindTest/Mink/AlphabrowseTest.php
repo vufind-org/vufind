@@ -41,9 +41,7 @@ namespace VuFindTest\Mink;
 class AlphabrowseTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
-     * Data provider for testTitleSearchNormalization
-     *
-     * @return \Iterator
+     * Data provider for testTitleSearchNormalization.
      */
     public static function titleSearchNormalizationProvider(): \Iterator
     {
@@ -59,8 +57,6 @@ class AlphabrowseTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string $query              Alphabrowse query to perform
      * @param string $expectedFirstTitle Expected first title in result list
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('titleSearchNormalizationProvider')]
     public function testTitleSearchNormalization($query, $expectedFirstTitle): void
@@ -79,9 +75,7 @@ class AlphabrowseTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test that we can jump to a record with an ID containing slashes
-     *
-     * @return void
+     * Test that we can jump to a record with an ID containing slashes.
      */
     public function testJumpToRecordWithIdContainingSlashes(): void
     {
@@ -98,9 +92,27 @@ class AlphabrowseTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * This test relies on the records in browse-test.xml -- it is designed to catch regressions of a past bug where
+     * browsing to a title could link to an incorrect record if the chosen title was a sub-part of an alphabetically-
+     * earlier title.
+     */
+    public function testJumpToCorrectRecordDespitePartialMatch(): void
+    {
+        $session = $this->getMinkSession();
+        $session->visit($this->getVuFindUrl() . '/Alphabrowse/Home');
+        $page = $session->getPage();
+        $title = 'Record that the browse test should lead to.';
+        $this->findCssAndSetValue($page, '#alphaBrowseForm_source', 'title');
+        $this->findCssAndSetValue($page, '#alphaBrowseForm_from', $title);
+        $this->clickCss($page, '#alphaBrowseForm .btn-primary');
+        $this->waitForPageLoad($page);
+        $this->clickCss($page, 'td.title a');
+        $this->waitForPageLoad($page);
+        $this->assertSame($title, $this->findCssAndGetText($page, 'h1'));
+    }
+
+    /**
      * Test that extra attributes are escaped correctly.
-     *
-     * @return void
      */
     public function testExtraAttributeEscaping(): void
     {
@@ -113,8 +125,6 @@ class AlphabrowseTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that topic separators are applied correctly.
-     *
-     * @return void
      */
     public function testTopicSeparators(): void
     {

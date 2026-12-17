@@ -34,6 +34,7 @@ use Doctrine\DBAL\Exception\TableNotFoundException;
 use RuntimeException;
 use VuFind\Db\Connection;
 
+use function dirname;
 use function get_class;
 
 /**
@@ -55,7 +56,7 @@ class MigrationManager
     protected $migrationPath;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param Connection      $connection    A database connection (with read rights)
      * @param MigrationLoader $loader        Helper object to find/load migration files
@@ -114,8 +115,6 @@ class MigrationManager
 
     /**
      * Use the database to determine the most likely source version based on past migrations.
-     *
-     * @return string
      */
     public function determineOldVersion(): string
     {
@@ -184,7 +183,6 @@ class MigrationManager
      * @param string          $name       Short name of migration being applied
      * @param string          $status     Status message
      *
-     * @return string
      * @throws Exception
      */
     protected function logMigrationEvent(?Connection $connection, string $name, string $status): string
@@ -194,6 +192,12 @@ class MigrationManager
         if ($name === '11.0/000-add-migrations-table.sql' && $status !== 'success') {
             return '';
         }
+        // Try to extract the target version from the migration path, but use the overall target version
+        // as a fallback if we get something unexpected:
+        $targetVersion = dirname($name);
+        if (!preg_match('/^\d+(\.\d+)+$/', $targetVersion)) {
+            $targetVersion = $this->targetVersion;
+        }
         $writeToDatabase = $connection !== null;
         $connection ??= $this->connection;
         $queryBuilder = $connection->createQueryBuilder();
@@ -202,7 +206,7 @@ class MigrationManager
                 [
                     'name' => $connection->quote($name),
                     'status' => $connection->quote($status),
-                    'target_version' => $connection->quote($this->targetVersion),
+                    'target_version' => $connection->quote($targetVersion),
                 ]
             );
         $sql = (string)$queryBuilder;
@@ -220,7 +224,6 @@ class MigrationManager
      * (if null, the method returns the SQL to apply without actually writing to the database)
      * @param string          $name       Short name of migration being applied
      *
-     * @return string
      * @throws Exception
      */
     protected function cleanUpMigrationEvents(?Connection $connection, string $name): string
@@ -242,8 +245,6 @@ class MigrationManager
      * Get a short migration name from a full migration path.
      *
      * @param string $migration Full migration file path
-     *
-     * @return string
      */
     public function getShortMigrationName(string $migration): string
     {
@@ -293,8 +294,6 @@ class MigrationManager
      * @param string      $migration  Migration file to apply
      * @param ?Connection $connection Database connection to use for applying migrations
      * (if null, the method returns the SQL to apply without actually writing to the database)
-     *
-     * @return string
      */
     public function markMigrationApplied(string $migration, ?Connection $connection): string
     {

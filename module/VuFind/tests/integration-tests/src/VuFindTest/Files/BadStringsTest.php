@@ -26,7 +26,7 @@
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:testing:unit_tests Wiki
  *
- * @VuFind.SkipBadStringCheck
+ * @VuFindSkipBadStringCheck
  */
 
 namespace VuFindTest\Files;
@@ -47,8 +47,6 @@ class BadStringsTest extends \PHPUnit\Framework\TestCase
     /**
      * List of bad strings to check for. Will be matched as plain text unless they
      * start with a '/' character, in which case they will be treated as regex.
-     *
-     * @var array
      */
     protected array $badStrings = [
         'non-standard boolean annotation (use bool)' => '/(@(param|return|var)\s+[^\s]*\|?boolean)/',
@@ -60,7 +58,6 @@ class BadStringsTest extends \PHPUnit\Framework\TestCase
     /**
      * Test for bad strings in our source files.
      *
-     * @return void
      * @throws ExpectationFailedException
      */
     public function testForBadStrings(): void
@@ -70,7 +67,10 @@ class BadStringsTest extends \PHPUnit\Framework\TestCase
         foreach ($filesToCheck as $fileToCheck) {
             $fileContents = file_get_contents($fileToCheck);
             // Use annotation to skip files:
-            if (str_contains($fileContents, '* @VuFind.SkipBadStringTest')) {
+            if (
+                str_contains($fileContents, '* @VuFind.SkipBadStringTest')
+                || str_contains($fileContents, '* @VuFindSkipBadStringTest')
+            ) {
                 continue;
             }
             $reasons = [];

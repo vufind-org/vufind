@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Common EDS & EPF API Options
+ * Common EDS & EPF API Options.
  *
  * PHP version 8
  *
@@ -36,7 +36,7 @@ namespace VuFind\Search\EDS;
 use function count;
 
 /**
- * Common EDS & EPF API Options
+ * Common EDS & EPF API Options.
  *
  * @category VuFind
  * @package  EBSCO
@@ -51,11 +51,9 @@ abstract class AbstractEDSOptions extends \VuFind\Search\Base\Options
     use \VuFind\Search\Options\ViewOptionsTrait;
 
     /**
-     * Default view option
-     *
-     * @var string
+     * Default view option.
      */
-    protected $defaultView = 'list_brief';
+    protected string $defaultView = 'list_brief';
 
     /**
      * Extract a component from the defaultView API property.
@@ -67,8 +65,6 @@ abstract class AbstractEDSOptions extends \VuFind\Search\Base\Options
      *
      * @param int    $index   Index of part to extract from the property
      * @param string $default Default to use as a fallback if the property does not contain delimited values
-     *
-     * @return string
      */
     protected function getDefaultViewPart(int $index, string $default): string
     {
@@ -81,20 +77,16 @@ abstract class AbstractEDSOptions extends \VuFind\Search\Base\Options
 
     /**
      * Get default view setting.
-     *
-     * @return int
      */
-    public function getDefaultView()
+    public function getDefaultView(): string
     {
         return $this->getDefaultViewPart(0, 'list');
     }
 
     /**
      * Return the view type to request from the EBSCO API.
-     *
-     * @return string
      */
-    public function getEbscoView()
+    public function getEbscoView(): string
     {
         return $this->getDefaultViewPart(1, $this->getConfiguredDefaultView());
     }

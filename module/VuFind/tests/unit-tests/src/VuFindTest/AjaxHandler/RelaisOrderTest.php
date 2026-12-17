@@ -29,7 +29,9 @@
 
 namespace VuFindTest\AjaxHandler;
 
+use Psr\Http\Message\ServerRequestInterface;
 use VuFind\AjaxHandler\RelaisOrder;
+use VuFindTest\Unit\AjaxHandlerTestCase;
 
 /**
  * RelaisOrder test class.
@@ -40,12 +42,10 @@ use VuFind\AjaxHandler\RelaisOrder;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
  */
-class RelaisOrderTest extends \PHPUnit\Framework\TestCase
+class RelaisOrderTest extends AjaxHandlerTestCase
 {
     /**
      * Test authorization failure.
-     *
-     * @return void
      */
     public function testAuthorizationFailure(): void
     {
@@ -54,14 +54,12 @@ class RelaisOrderTest extends \PHPUnit\Framework\TestCase
             $this->createMock(\VuFind\Connection\Relais::class),
             null
         );
-        $params = $this->createMock(\Laminas\Mvc\Controller\Plugin\Params::class);
-        $this->assertEquals(['Failed', 403], $handler->handleRequest($params));
+        $request = $this->createMock(ServerRequestInterface::class);
+        $this->assertSame(['Failed', 403], $handler->handleRequest($request));
     }
 
     /**
-     * Data provider for testSearchResponse()
-     *
-     * @return \Iterator
+     * Data provider for testSearchResponse().
      */
     public static function authenticatedBehaviorProvider(): \Iterator
     {
@@ -74,17 +72,13 @@ class RelaisOrderTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $response Relais placeRequest response
      * @param array  $expected Expected handler response
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('authenticatedBehaviorProvider')]
     public function testAuthenticatedBehavior(string $response, array $expected): void
     {
         $user = $this->createMock(\VuFind\Db\Entity\UserEntityInterface::class);
         $user->expects($this->once())->method('getCatUsername')->willReturn('user');
-        $params = $this->createMock(\Laminas\Mvc\Controller\Plugin\Params::class);
-        $params->expects($this->once())->method('fromQuery')->with('oclcNumber')
-            ->willReturn('oclcnum');
+        $request = $this->getRequest(['oclcNumber' => 'oclcnum']);
         $relais = $this->createMock(\VuFind\Connection\Relais::class);
         $relais->expects($this->once())->method('authenticatePatron')
             ->with('user')
@@ -97,6 +91,6 @@ class RelaisOrderTest extends \PHPUnit\Framework\TestCase
             $relais,
             $user
         );
-        $this->assertEquals($expected, $handler->handleRequest($params));
+        $this->assertEquals($expected, $handler->handleRequest($request));
     }
 }

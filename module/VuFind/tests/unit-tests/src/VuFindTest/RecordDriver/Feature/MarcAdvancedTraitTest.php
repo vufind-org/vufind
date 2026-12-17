@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Record Driver Marc Advanced Trait Test Class
+ * Record Driver Marc Advanced Trait Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\RecordDriver\Feature;
 use VuFind\RecordDriver\SolrMarc;
 
 /**
- * Record Driver Marc Advanced Trait Test Class
+ * Record Driver Marc Advanced Trait Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,8 +48,6 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
      * Get a mock record driver from a MARC fixture.
      *
      * @param string $fixture Fixture filename
-     *
-     * @return SolrMarc
      */
     protected function getMockDriverFromFixture(string $fixture): SolrMarc
     {
@@ -65,8 +63,6 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
      * Test methods in MarcAdvancedTrait.
      *
      * Note that some methods are covered by the other tests.
-     *
-     * @return void
      */
     public function testMarcAdvancedTrait(): void
     {
@@ -161,8 +157,6 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test missing ISMN case.
-     *
-     * @return void
      */
     public function testMissingISMN(): void
     {
@@ -172,8 +166,6 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test alternative script methods in MarcAdvancedTrait.
-     *
-     * @return void
      */
     public function testMarcAdvancedTraitAltScript(): void
     {
@@ -202,9 +194,7 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getMarcFieldWithInd when a single indicator value is sent
-     *
-     * @return void
+     * Test getMarcFieldWithInd when a single indicator value is sent.
      */
     public function testGetMarcFieldWithIndOneValue(): void
     {
@@ -218,9 +208,7 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getMarcFieldWithInd when multiple values for the indicator are sent
-     *
-     * @return void
+     * Test getMarcFieldWithInd when multiple values for the indicator are sent.
      */
     public function testGetMarcFieldWithIndTwoValues(): void
     {
@@ -235,9 +223,7 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getMarcFieldWithInd when multiple indicators are requested
-     * as AND conditions
-     *
-     * @return void
+     * as AND conditions.
      */
     public function testGetMarcFieldWithIndMultAndInds(): void
     {
@@ -252,9 +238,7 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getMarcFieldWithInd when multiple indicators are requested
-     * as OR conditions
-     *
-     * @return void
+     * as OR conditions.
      */
     public function testGetMarcFieldWithIndMultOrInds(): void
     {
@@ -268,9 +252,7 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getMarcFieldWithInd when no indicator filters are sent
-     *
-     * @return void
+     * Test getMarcFieldWithInd when no indicator filters are sent.
      */
     public function testGetMarcFieldWithIndNoValues(): void
     {
@@ -284,9 +266,7 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test calling getSummary to get expected marc data
-     *
-     * @return void
+     * Test calling getSummary to get expected marc data.
      */
     public function testGetSummary(): void
     {
@@ -299,9 +279,7 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test calling getSummaryNotes to get expected marc data
-     *
-     * @return void
+     * Test calling getSummaryNotes to get expected marc data.
      */
     public function testGetSummaryNotes(): void
     {
@@ -314,9 +292,7 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test calling getAbstractNotes to get expected marc data
-     *
-     * @return void
+     * Test calling getAbstractNotes to get expected marc data.
      */
     public function testGetAbstractNotes(): void
     {
@@ -329,9 +305,7 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test calling getReviewtNotes to get expected marc data
-     *
-     * @return void
+     * Test calling getReviewtNotes to get expected marc data.
      */
     public function testGetReviewNotes(): void
     {
@@ -344,9 +318,7 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test calling getContentAdviceNotes to get expected marc data
-     *
-     * @return void
+     * Test calling getContentAdviceNotes to get expected marc data.
      */
     public function testGetContentAdviceNotes(): void
     {
@@ -359,9 +331,7 @@ class MarcAdvancedTraitTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test calling getLocationOfArchivalMaterialsNotes to get expected marc data
-     *
-     * @return void
+     * Test calling getLocationOfArchivalMaterialsNotes to get expected marc data.
      */
     public function testGetLocationOfArchivalMaterialsNotes(): void
     {

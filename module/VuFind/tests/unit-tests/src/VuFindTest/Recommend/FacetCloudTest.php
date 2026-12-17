@@ -1,7 +1,7 @@
 <?php
 
 /**
- * FacetCloud recommendation module Test Class
+ * FacetCloud recommendation module Test Class.
  *
  * PHP version 8
  *
@@ -29,10 +29,11 @@
 
 namespace VuFindTest\Recommend;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Recommend\FacetCloud;
 
 /**
- * FacetCloud recommendation module Test Class
+ * FacetCloud recommendation module Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -45,7 +46,7 @@ class FacetCloudTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\ConfigRelatedServicesTrait;
 
     /**
-     * Test getEmptyResults()
+     * Test getEmptyResults().
      *
      * @return void
      */
@@ -59,11 +60,9 @@ class FacetCloudTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a fully configured module
+     * Get a fully configured module.
      *
      * @param ?\VuFind\Search\Solr\Results $results populated results object
-     *
-     * @return FacetCloud
      */
     protected function getFacetCloud(?\VuFind\Search\Solr\Results $results = null): FacetCloud
     {
@@ -77,7 +76,7 @@ class FacetCloudTest extends \PHPUnit\Framework\TestCase
         $fc->setConfig('');
         $fc->init(
             $results->getParams(),
-            new \Laminas\Stdlib\Parameters([])
+            []
         );
         $fc->process($results);
         return $fc;
@@ -87,10 +86,8 @@ class FacetCloudTest extends \PHPUnit\Framework\TestCase
      * Get a mock results object.
      *
      * @param \VuFind\Search\Solr\Params $params Params to include in container.
-     *
-     * @return \VuFind\Search\Solr\Results
      */
-    protected function getMockResults($params = null)
+    protected function getMockResults($params = null): MockObject&\VuFind\Search\Solr\Results
     {
         if (null === $params) {
             $params = $this->getMockParams();
@@ -104,10 +101,8 @@ class FacetCloudTest extends \PHPUnit\Framework\TestCase
      * Get a mock params object.
      *
      * @param \VuFindSearch\Query\Query $query Query to include in container.
-     *
-     * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($query = null)
+    protected function getMockParams($query = null): MockObject&\VuFind\Search\Solr\Params
     {
         if (null === $query) {
             $query = new \VuFindSearch\Query\Query('foo', 'bar');

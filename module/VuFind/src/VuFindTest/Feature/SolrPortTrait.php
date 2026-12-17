@@ -41,9 +41,7 @@ namespace VuFindTest\Feature;
 trait SolrPortTrait
 {
     /**
-     * Get Solr port number
-     *
-     * @return int
+     * Get Solr port number.
      */
     protected function getSolrPort(): int
     {

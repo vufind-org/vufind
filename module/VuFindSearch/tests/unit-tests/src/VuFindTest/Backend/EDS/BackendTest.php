@@ -30,6 +30,7 @@
 namespace VuFindTest\Backend\EDS;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFindSearch\Backend\EDS\Backend;
 use VuFindSearch\Query\Query;
 
@@ -50,7 +51,7 @@ class BackendTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\ReflectionTrait;
 
     /**
-     * Test performing an autocomplete
+     * Test performing an autocomplete.
      *
      * @return void
      */
@@ -275,10 +276,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      * Return connector mock.
      *
      * @param array $mock Functions to mock
-     *
-     * @return array
      */
-    protected function getConnectorMock(array $mock = [])
+    protected function getConnectorMock(array $mock = []): MockObject&\VuFindSearch\Backend\EDS\Connector
     {
         $client = $this->createMock(\Laminas\Http\Client::class);
         return $this->getMockBuilder(\VuFindSearch\Backend\EDS\Connector::class)
@@ -288,7 +287,7 @@ class BackendTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Return backend
+     * Return backend.
      *
      * @param \VuFindSearch\Backend\EDS\Connector                     $connector Connector
      * @param \VuFindSearch\Response\RecordCollectionFactoryInterface $factory   Record collection factory
@@ -318,9 +317,9 @@ class BackendTest extends \PHPUnit\Framework\TestCase
             $container = $this->createMock(\Laminas\Session\Container::class);
         }
         if (null === $mock) {
-            return new Backend($connector, $factory, $cache, $container, new \VuFind\Config\Config($settings));
+            return new Backend($connector, $factory, $cache, $container, $settings);
         } else {
-            $params = [$connector, $factory, $cache, $container, new \VuFind\Config\Config($settings)];
+            $params = [$connector, $factory, $cache, $container, $settings];
             return $this->getMockBuilder(\VuFindSearch\Backend\EDS\Backend::class)
                 ->onlyMethods($mock)
                 ->setConstructorArgs($params)
@@ -329,7 +328,7 @@ class BackendTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Build a real record collection factory for EDS records
+     * Build a real record collection factory for EDS records.
      *
      * @return \VuFindSearch\Backend\EDS\Response\RecordCollectionFactory
      */
@@ -340,7 +339,7 @@ class BackendTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Build a real record collection factory for EPF records
+     * Build a real record collection factory for EPF records.
      *
      * @return \VuFindSearch\Backend\EDS\Response\RecordCollectionFactory
      */
@@ -351,7 +350,7 @@ class BackendTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Build a real record collection factory
+     * Build a real record collection factory.
      *
      * @param string $driverClass class of the RecordDriver to create
      *

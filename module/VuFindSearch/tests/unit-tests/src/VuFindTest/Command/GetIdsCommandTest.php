@@ -46,9 +46,7 @@ use VuFindSearch\Query\Query;
 class GetIdsCommandTest extends TestCase
 {
     /**
-     * Test GetIds with GetIdsInterface
-     *
-     * @return void
+     * Test GetIds with GetIdsInterface.
      */
     public function testGetIdsInterface(): void
     {
@@ -70,9 +68,7 @@ class GetIdsCommandTest extends TestCase
     }
 
     /**
-     * Test GetIds without GetIdsInterface
-     *
-     * @return void
+     * Test GetIds without GetIdsInterface.
      */
     public function testGetIdsNoInterface(): void
     {
@@ -94,9 +90,7 @@ class GetIdsCommandTest extends TestCase
     }
 
     /**
-     * Test getArguments method
-     *
-     * @return void
+     * Test getArguments method.
      */
     public function testgetArguments(): void
     {

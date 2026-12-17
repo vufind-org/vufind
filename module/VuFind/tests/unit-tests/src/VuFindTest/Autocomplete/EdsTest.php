@@ -30,6 +30,7 @@
 
 namespace VuFindTest\Autocomplete;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Autocomplete\Eds;
 use VuFindSearch\Backend\EDS\Backend;
 
@@ -48,19 +49,17 @@ class EdsTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\SearchServiceTrait;
 
     /**
-     * Get a mock backend
-     *
-     * @return Backend
+     * Get a mock backend.
      */
-    protected function getMockBackend()
+    protected function getMockBackend(): Backend&MockObject
     {
-        return $this->getMockBuilder(\VuFindSearch\Backend\EDS\Backend::class)
+        return $this->getMockBuilder(Backend::class)
             ->onlyMethods(['autocomplete'])
             ->disableOriginalConstructor()->getMock();
     }
 
     /**
-     * Wrap a mock backend in a backend manager
+     * Wrap a mock backend in a backend manager.
      *
      * @param Backend $backend Backend to wrap
      *

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SolrOverdrive Record Driver Test Class
+ * SolrOverdrive Record Driver Test Class.
  *
  * PHP version 8
  *
@@ -29,12 +29,11 @@
 
 namespace VuFindTest\RecordDriver;
 
-use VuFind\Config\Config;
 use VuFind\DigitalContent\OverdriveConnector;
 use VuFind\RecordDriver\SolrOverdrive;
 
 /**
- * SolrOverdrive Record Driver Test Class
+ * SolrOverdrive Record Driver Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -47,9 +46,7 @@ class SolrOverdriveTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\FixtureTrait;
 
     /**
-     * Test supportsOpenUrl()
-     *
-     * @return void
+     * Test supportsOpenUrl().
      */
     public function testSupportsOpenUrl(): void
     {
@@ -59,9 +56,7 @@ class SolrOverdriveTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getOverdriveID in MARC mode
-     *
-     * @return void
+     * Test getOverdriveID in MARC mode.
      */
     public function testGetOverdriveIDWithMarc(): void
     {
@@ -76,9 +71,7 @@ class SolrOverdriveTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getOverdriveID in non-MARC mode
-     *
-     * @return void
+     * Test getOverdriveID in non-MARC mode.
      */
     public function testGetOverdriveIDWithoutMarc(): void
     {
@@ -91,9 +84,7 @@ class SolrOverdriveTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getBreadcrumb()
-     *
-     * @return void
+     * Test getBreadcrumb().
      */
     public function testGetBreadcrumb(): void
     {
@@ -107,9 +98,7 @@ class SolrOverdriveTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getThumbnail without MARC
-     *
-     * @return void
+     * Test getThumbnail without MARC.
      */
     public function testGetThumbnailNoMarc(): void
     {
@@ -129,9 +118,7 @@ class SolrOverdriveTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getTitleSection()
-     *
-     * @return void
+     * Test getTitleSection().
      */
     public function testGetTitleSection(): void
     {
@@ -144,9 +131,7 @@ class SolrOverdriveTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getGeneralNotes()
-     *
-     * @return void
+     * Test getGeneralNotes().
      */
     public function testGetGeneralNotes(): void
     {
@@ -162,9 +147,7 @@ class SolrOverdriveTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getSummary() with MARC
-     *
-     * @return void
+     * Test getSummary() with MARC.
      */
     public function testGetSummaryMarc(): void
     {
@@ -180,9 +163,7 @@ class SolrOverdriveTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getSummary() without MARC
-     *
-     * @return void
+     * Test getSummary() without MARC.
      */
     public function testGetSummaryNonMarc(): void
     {
@@ -198,9 +179,7 @@ class SolrOverdriveTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getAllSubjectHeadings() with MARC
-     *
-     * @return void
+     * Test getAllSubjectHeadings() with MARC.
      */
     public function testGetAllSubjectHeadingsMarc(): void
     {
@@ -216,9 +195,7 @@ class SolrOverdriveTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getAllSubjectHeadings() without MARC
-     *
-     * @return void
+     * Test getAllSubjectHeadings() without MARC.
      */
     public function testGetAllSubjectHeadingsNonMarc(): void
     {
@@ -236,20 +213,18 @@ class SolrOverdriveTest extends \PHPUnit\Framework\TestCase
     /**
      * Get a record driver to test with.
      *
-     * @param ?Config             $config       Main configuration
-     * @param ?Config             $recordConfig Record configuration
+     * @param ?array              $config       Main configuration
+     * @param ?array              $recordConfig Record configuration
      * @param ?OverdriveConnector $connector    Overdrive connector
-     *
-     * @return SolrOverdrive
      */
     protected function getDriver(
-        ?Config $config = null,
-        ?Config $recordConfig = null,
+        ?array $config = null,
+        ?array $recordConfig = null,
         ?OverdriveConnector $connector = null
     ): SolrOverdrive {
         return new SolrOverdrive(
-            $config ?? new Config([]),
-            $recordConfig ?? new Config([]),
+            $config ?? [],
+            $recordConfig ?? [],
             $connector ?? $this->getMockConnector()
         );
     }
@@ -258,8 +233,6 @@ class SolrOverdriveTest extends \PHPUnit\Framework\TestCase
      * Get a mock Overdrive connector.
      *
      * @param string $config JSON-formatted configuration
-     *
-     * @return OverdriveConnector
      */
     protected function getMockConnector(string $config = '{}'): OverdriveConnector
     {

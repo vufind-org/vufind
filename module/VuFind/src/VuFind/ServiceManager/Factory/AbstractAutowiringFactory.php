@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VuFind Abstract Autowiring Factory
+ * VuFind Abstract Autowiring Factory.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use Laminas\ServiceManager\Factory\AbstractFactoryInterface;
 use Psr\Container\ContainerInterface;
 
 /**
- * VuFind Abstract Autowiring Factory
+ * VuFind Abstract Autowiring Factory.
  *
  * @category VuFind
  * @package  ServiceManager
@@ -52,9 +52,8 @@ class AbstractAutowiringFactory extends AutowiringFactory implements AbstractFac
      * @param string             $requestedName Name of service
      *
      * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function canCreate(ContainerInterface $container, $requestedName)
     {
         return $this->isAutowireable($requestedName);

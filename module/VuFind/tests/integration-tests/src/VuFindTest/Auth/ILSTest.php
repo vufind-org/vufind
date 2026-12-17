@@ -29,6 +29,10 @@
 
 namespace VuFindTest\Auth;
 
+use PHPUnit\Framework\MockObject\MockObject;
+use VuFind\Auth\ILSAuthenticator;
+use VuFind\ILS\Driver\AbstractBase;
+
 /**
  * ILS authentication test class.
  *
@@ -47,8 +51,6 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -57,22 +59,17 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
         // Give up if we're not running in CI:
         if (!$this->continuousIntegrationRunning()) {
             $this->markTestSkipped('Continuous integration not running.');
-            return;
         }
     }
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -84,10 +81,8 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $type    Driver type to mock (default = Sample)
      * @param array  $methods Methods to mock
-     *
-     * @return \VuFind\ILS\Driver\Sample
      */
-    protected function getMockDriver($type = 'Sample', $methods = ['patronLogin'])
+    protected function getMockDriver($type = 'Sample', $methods = ['patronLogin']): AbstractBase&MockObject
     {
         return $this->getMockBuilder('VuFind\ILS\Driver\\' . $type)
             ->disableOriginalConstructor()
@@ -117,7 +112,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
         $mockConfigReader = $this->getMockConfigManager();
         $auth = new \VuFind\Auth\ILS(
             new \VuFind\ILS\Connection(
-                new \VuFind\Config\Config(['driver' => 'Sample']),
+                ['driver' => 'Sample'],
                 $driverManager,
                 $mockConfigReader
             ),
@@ -243,7 +238,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
         // Configure the authenticator to look for a cat_id; since there is no
         // cat_id in the response above, this will throw an exception.
         $config = ['Authentication' => ['ILS_username_field' => 'cat_id']];
-        $auth->setConfig(new \VuFind\Config\Config($config));
+        $auth->setConfig($config);
         $auth->authenticate($this->getLoginRequest());
     }
 
@@ -352,7 +347,7 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
         $patron = ['cat_username' => 'testuser', 'cat_id' => '1234'];
         $auth = $this->getAuth($driver, $patron);
         $config = ['Authentication' => ['ILS_username_field' => 'cat_id']];
-        $auth->setConfig(new \VuFind\Config\Config($config));
+        $auth->setConfig($config);
         $user = $auth->updatePassword($request);
         $this->assertEquals('1234', $user->getUsername());
         $this->assertEquals('newpass', $user->getRawCatPassword());
@@ -360,8 +355,6 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {
@@ -369,15 +362,13 @@ final class ILSTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get mock ILS authenticator
+     * Get mock ILS authenticator.
      *
      * @param array $patron Logged in patron to simulate (null for none).
-     *
-     * @return \VuFind\Auth\ILSAuthenticator
      */
-    protected function getMockILSAuthenticator($patron = null)
+    protected function getMockILSAuthenticator($patron = null): ILSAuthenticator&MockObject
     {
-        $mock = $this->getMockBuilder(\VuFind\Auth\ILSAuthenticator::class)
+        $mock = $this->getMockBuilder(ILSAuthenticator::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['storedCatalogLogin'])
             ->getMock();

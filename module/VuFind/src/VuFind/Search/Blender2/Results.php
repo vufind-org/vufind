@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Blender2 aspect of the Search Multi-class (Results)
+ * Blender2 aspect of the Search Multi-class (Results).
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace VuFind\Search\Blender2;
 
 /**
- * Blender2 aspect of the Search Multi-class (Results)
+ * Blender2 aspect of the Search Multi-class (Results).
  *
  * @category VuFind
  * @package  Search_Blender
@@ -42,8 +42,6 @@ class Results extends \VuFind\Search\Blender\Results
 {
     /**
      * Search backend identifiers.
-     *
-     * @var string
      */
-    protected $backendId = 'Blender2';
+    protected ?string $backendId = 'Blender2';
 }

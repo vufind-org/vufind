@@ -45,9 +45,7 @@ use VuFindSearch\ParamBag;
 class RetrieveCommandTest extends TestCase
 {
     /**
-     * Test that a supported backed behaves as expected
-     *
-     * @return void
+     * Test that a supported backed behaves as expected.
      */
     public function testExecute(): void
     {
@@ -67,9 +65,7 @@ class RetrieveCommandTest extends TestCase
     }
 
     /**
-     * Test getArguments method
-     *
-     * @return void
+     * Test getArguments method.
      */
     public function testgetArguments(): void
     {
