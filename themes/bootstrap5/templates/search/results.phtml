@@ -91,7 +91,8 @@
   <?php if ($recordTotal < 1): ?>
     <p>
       <?php
-        $default = $this->translate('nohit_lookfor_html', ['%%lookfor%%' => $this->escapeHtml($lookfor)]);
+        $default = $this->translate('nohit_lookfor_html', ['%%lookfor%%' => $this->escapeHtml($lookfor)])
+          . '<br>' . sprintf($this->translate('nohit_ill_message'), '<a href="https://libwww.freelibrary.org/illiad/logon.cfm">Interlibrary Loan Department</a>');
         $emptyMessage = $this->slot('empty-message')->get($default);
         $this->layout()->srmessage = $emptyMessage;
         echo $emptyMessage;
