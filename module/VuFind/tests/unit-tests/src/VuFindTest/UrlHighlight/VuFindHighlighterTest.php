@@ -47,10 +47,8 @@ class VuFindHighlighterTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Mock proxy object.
-     *
-     * @var ProxyUrl&MockObject
      */
-    protected $proxyUrl;
+    protected MockObject&ProxyUrl $proxyUrl;
 
     /**
      * VuFind highlighter object.
@@ -61,8 +59,6 @@ class VuFindHighlighterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Generic setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -72,8 +68,6 @@ class VuFindHighlighterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Generic teardown method.
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -85,8 +79,6 @@ class VuFindHighlighterTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $url      URL
      * @param string $expected Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getHighlightDataProvider')]
     public function testGetHighlight(string $url, string $expected): void
@@ -103,8 +95,6 @@ class VuFindHighlighterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetHighlight().
-     *
-     * @return \Iterator
      */
     public static function getHighlightDataProvider(): \Iterator
     {

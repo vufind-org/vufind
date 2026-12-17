@@ -50,8 +50,6 @@ interface UserListServiceInterface extends DbServiceInterface
 {
     /**
      * Create a UserList entity object.
-     *
-     * @return UserListEntityInterface
      */
     public function createEntity(): UserListEntityInterface;
 
@@ -59,8 +57,6 @@ interface UserListServiceInterface extends DbServiceInterface
      * Delete a user list entity.
      *
      * @param UserListEntityInterface|int $listOrId List entity object or ID to delete
-     *
-     * @return void
      */
     public function deleteUserList(UserListEntityInterface|int $listOrId): void;
 
@@ -69,7 +65,6 @@ interface UserListServiceInterface extends DbServiceInterface
      *
      * @param int $id Numeric ID for existing list.
      *
-     * @return UserListEntityInterface
      * @throws RecordMissingException
      */
     public function getUserListById(int $id): UserListEntityInterface;
@@ -96,7 +91,6 @@ interface UserListServiceInterface extends DbServiceInterface
      * @param UserEntityInterface|int $userOrId User entity object or ID
      * @param string|string[]         $types    Types of user lists to get. Set to an empty array to get all.
      *
-     * @return array
      * @throws Exception
      */
     public function getUserListsAndCountsByUser(

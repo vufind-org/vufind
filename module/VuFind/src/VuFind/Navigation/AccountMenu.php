@@ -38,6 +38,7 @@ use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\DigitalContent\OverdriveConnector;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\ILS\Connection;
+use VuFind\Section\SectionServiceInterface;
 
 use function array_key_exists;
 use function count;
@@ -58,22 +59,24 @@ class AccountMenu extends AbstractMenu
     /**
      * Constructor.
      *
-     * @param array               $sectionConfig       Menu configuration
-     * @param AccountCapabilities $accountCapabilities Account capabilities
-     * @param Manager             $authManager         Authentication manager
-     * @param Connection          $ilsConnection       ILS connection
-     * @param ILSAuthenticator    $ilsAuthenticator    ILS authenticator
-     * @param ?OverdriveConnector $overdriveConnector  Overdrive connector
-     * @param array               $config              Main configuration
+     * @param SectionServiceInterface $sectionService      Section service
+     * @param array                   $sectionConfig       Section configuration
+     * @param array                   $config              Main configuration
+     * @param AccountCapabilities     $accountCapabilities Account capabilities
+     * @param Manager                 $authManager         Authentication manager
+     * @param Connection              $ilsConnection       ILS connection
+     * @param ILSAuthenticator        $ilsAuthenticator    ILS authenticator
+     * @param ?OverdriveConnector     $overdriveConnector  Overdrive connector
      */
     public function __construct(
+        SectionServiceInterface $sectionService,
         array $sectionConfig,
+        array $config,
         protected AccountCapabilities $accountCapabilities,
         protected Manager $authManager,
         protected Connection $ilsConnection,
         protected ILSAuthenticator $ilsAuthenticator,
-        protected ?OverdriveConnector $overdriveConnector,
-        array $config = []
+        protected ?OverdriveConnector $overdriveConnector
     ) {
         if (isset($sectionConfig['MenuItems'])) {
             // backward compatibility for outdated legacy AccountMenu configurations
@@ -103,7 +106,7 @@ class AccountMenu extends AbstractMenu
             ],
             self::ITEM_CONTEXT
         );
-        parent::__construct($sectionConfig, $config);
+        parent::__construct($sectionService, $sectionConfig, $config);
     }
 
     /**
@@ -116,8 +119,6 @@ class AccountMenu extends AbstractMenu
      * @param string               $setting    Setting key
      * @param array<string, mixed> $context    Setting keys and values to be used in evaluation (optional)
      * @param string               $contextKey Key identifying the context (optional)
-     *
-     * @return bool
      */
     public function isRequiredSetting(
         string $setting,
@@ -142,8 +143,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Return context variables that can be used to render the section.
-     *
-     * @return array
      */
     public function getSectionContext(): array
     {
@@ -155,8 +154,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Get default menu configuration.
-     *
-     * @return array
      */
     public static function getDefaultMenuConfig(): array
     {
@@ -168,94 +165,94 @@ class AccountMenu extends AbstractMenu
               MenuItems:
                 - name: favorites
                   label: saved_items
-                  route: myresearch-favorites
+                  route: lists-allitems
                   icon: user-favorites
                   checkMethod: checkFavorites
-            
+
                 - name: checkedout
                   label: Checked Out Items
-                  route: myresearch-checkedout
+                  route: checkouts-list
                   icon: user-checked-out
                   status: true
                   checkMethod: checkCheckedout
-            
+
                 - name: historicloans
                   label: Loan History
                   route: checkouts-history
                   icon: user-loan-history
                   checkMethod: checkHistoricloans
-            
+
                 - name: holds
                   label: Holds and Recalls
                   route: holds-list
                   icon: user-holds
                   status: true
                   checkMethod: checkHolds
-            
+
                 - name: storageRetrievalRequests
                   label: Storage Retrieval Requests
-                  route: myresearch-storageretrievalrequests
+                  route: storageretrievalrequests-list
                   icon: user-storage-retrievals
                   status: true
                   checkMethod: checkStorageRetrievalRequests
-            
+
                 - name: ILLRequests
                   label: Interlibrary Loan Requests
-                  route: myresearch-illrequests
+                  route: illrequests-list
                   icon: user-ill-requests
                   status: true
                   checkMethod: checkILLRequests
-            
+
                 - name: fines
                   label: Fines
-                  route: myresearch-fines
+                  route: fines-list
                   status: true
                   checkMethod: checkFines
                   iconMethod: finesIcon
-            
+
                 - name: profile
                   label: Profile
-                  route: myresearch-profile
+                  route: account-profile
                   icon: profile
-            
+
                 - name: librarycards
                   label: Library Cards
                   route: librarycards-home
                   icon: barcode
                   checkMethod: checkLibraryCards
-            
+
                 - name: dgcontent
                   label: Overdrive Content
                   route: overdrive-mycontent
                   icon: overdrive
                   checkMethod: checkOverdrive
-            
+
                 - name: history
                   label: Search History
-                  route: search-history
+                  route: searchhistory-list
                   icon: search
                   checkMethod: checkHistory
-            
+
                 - name: usercontent
                   label: user_content
-                  route: myresearch-usercontent
+                  route: account-usercontent
                   icon: user-content
                   checkMethod: checkUserContent
-            
+
                 - name: logout
                   label: Log Out
-                  route: myresearch-logout
+                  route: account-logout
                   icon: sign-out
                   checkMethod: checkLogout
-            
+
             Lists:
               label: Your Lists
               id: acc-menu-lists-header
               checkMethod: checkUserlistMode
               MenuItems:
-                - template: myresearch/menu-mylists.phtml
+                - template: account/menu-mylists.phtml
                   icon: user-list
-            
+
                 - name: newlist
                   label: Create a List
                   route: editList
@@ -268,8 +265,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Check whether to show favorites item.
-     *
-     * @return bool
      */
     public function checkFavorites(): bool
     {
@@ -278,8 +273,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Check whether to show checkedout item.
-     *
-     * @return bool
      */
     public function checkCheckedout(): bool
     {
@@ -288,8 +281,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Check whether to show historicloans item.
-     *
-     * @return bool
      */
     public function checkHistoricloans(): bool
     {
@@ -298,8 +289,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Check whether to show holds item.
-     *
-     * @return bool
      */
     public function checkHolds(): bool
     {
@@ -308,8 +297,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Check whether to show storageRetrievalRequests item.
-     *
-     * @return bool
      */
     public function checkStorageRetrievalRequests(): bool
     {
@@ -318,8 +305,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Check whether to show ILLRequests item.
-     *
-     * @return bool
      */
     public function checkILLRequests(): bool
     {
@@ -328,8 +313,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Check whether to show fines item.
-     *
-     * @return bool
      */
     public function checkFines(): bool
     {
@@ -338,8 +321,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Check whether to show librarycards item.
-     *
-     * @return bool
      */
     public function checkLibraryCards(): bool
     {
@@ -349,8 +330,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Check whether to show overdrive item.
-     *
-     * @return bool
      */
     public function checkOverdrive(): bool
     {
@@ -359,8 +338,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Check whether to show searchhistory item.
-     *
-     * @return bool
      */
     public function checkHistory(): bool
     {
@@ -369,8 +346,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Check whether to show logout item.
-     *
-     * @return bool
      */
     public function checkLogout(): bool
     {
@@ -379,8 +354,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Check whether to show user lists.
-     *
-     * @return bool
      */
     public function checkUserlistMode(): bool
     {
@@ -390,8 +363,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Check whether to show user content (comments, ratings, tags).
-     *
-     * @return bool
      */
     public function checkUserContent(): bool
     {
@@ -410,8 +381,6 @@ class AccountMenu extends AbstractMenu
      * Check ILS connection capability.
      *
      * @param string $capability Name of then ILS method to check
-     *
-     * @return bool
      */
     protected function checkIlsCapability(string $capability): bool
     {
@@ -423,19 +392,15 @@ class AccountMenu extends AbstractMenu
      * Check ILS function capability.
      *
      * @param string $function The name of the ILS function to check.
-     *
-     * @return bool
      */
     protected function checkIlsFunction(string $function): bool
     {
         return $this->isIlsOnline()
-            && $this->ilsConnection->checkFunction($function, $this->getCapabilityParams());
+            && !empty($this->ilsConnection->checkFunction($function, $this->getCapabilityParams()));
     }
 
     /**
      * Check whether the ILS connection is available.
-     *
-     * @return bool
      */
     protected function isIlsOnline(): bool
     {
@@ -444,8 +409,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Get params for checking ILS capability/function.
-     *
-     * @return array
      */
     protected function getCapabilityParams(): array
     {
@@ -469,8 +432,6 @@ class AccountMenu extends AbstractMenu
 
     /**
      * Create icon name for fines item.
-     *
-     * @return string
      */
     public function finesIcon(): string
     {

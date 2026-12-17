@@ -181,8 +181,6 @@ class ZoteroService implements LoggerAwareInterface, TranslatorAwareInterface
     /**
      * Get temporary credentials from Zotero and return an authorization URL.
      *
-     * @return string
-     *
      * @throws ZoteroException
      */
     protected function getZoteroAuthUrlWithTempCredentials(): string
@@ -303,8 +301,6 @@ class ZoteroService implements LoggerAwareInterface, TranslatorAwareInterface
      * Clean up records by removing fields and remapping author types to match Zotero's schema.
      *
      * @param array $records Records
-     *
-     * @return array
      */
     protected function cleanupRecords(array $records): array
     {
@@ -332,6 +328,10 @@ class ZoteroService implements LoggerAwareInterface, TranslatorAwareInterface
             $itemSchema = $this->getItemTypeSchema($fullSchema, $itemType);
             // Check fields:
             foreach (array_keys(get_object_vars($record)) as $field) {
+                // 'creators' is a valid field even though it is not included in the schema, so skip it here:
+                if ($field === 'creators') {
+                    continue;
+                }
                 if (!isset($itemSchema['fields'][$field])) {
                     // Check for field mapping:
                     if ($target = $itemSchema['mappedFields'][$field] ?? null) {
@@ -344,7 +344,7 @@ class ZoteroService implements LoggerAwareInterface, TranslatorAwareInterface
             // Check authors:
             if (isset($record->creators)) {
                 foreach ($record->creators as &$creator) {
-                    if (!isset($itemSchema['creatorTypes'][$creator['creatorType']])) {
+                    if (!isset($itemSchema['creatorTypes'][$creator->creatorType])) {
                         $creator->creatorType = $itemSchema['primaryCreatorType'];
                     }
                 }
@@ -363,8 +363,6 @@ class ZoteroService implements LoggerAwareInterface, TranslatorAwareInterface
      *
      * @param array  $fullSchema Full schema
      * @param string $itemType   Item type
-     *
-     * @return ?array
      */
     protected function getItemTypeSchema(array $fullSchema, string $itemType): ?array
     {

@@ -98,8 +98,6 @@ trait TranslatorAwareTrait
      * @param string $domain Text domain
      * @param string $str    String to translate
      * @param array  $tokens Tokens to inject into the translated string
-     *
-     * @return string
      */
     protected function getDebugTranslation(string $domain, string $str, array $tokens): string
     {
@@ -285,7 +283,7 @@ trait TranslatorAwareTrait
         if (count($parts) < 1 || count($parts) > 2) {
             throw new \Exception('Unexpected value sent to translator!');
         }
-        if (count($parts) == 2) {
+        if (count($parts) === 2) {
             if (empty($parts[0])) {
                 $parts[0] = 'default';
             }

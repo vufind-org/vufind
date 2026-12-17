@@ -29,8 +29,6 @@
 
 namespace VuFind\Captcha;
 
-use Laminas\ServiceManager\Factory\InvokableFactory;
-
 /**
  * CAPTCHA plugin manager.
  *
@@ -42,34 +40,6 @@ use Laminas\ServiceManager\Factory\InvokableFactory;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'altcha' => Altcha::class,
-        'demo' => Demo::class,
-        'dumb' => Dumb::class,
-        'image' => Image::class,
-        'interval' => Interval::class,
-        'recaptcha' => ReCaptcha::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        Altcha::class => AltchaFactory::class,
-        Demo::class => InvokableFactory::class,
-        Dumb::class => DumbFactory::class,
-        Image::class => ImageFactory::class,
-        Interval::class => IntervalFactory::class,
-        ReCaptcha::class => ReCaptchaFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

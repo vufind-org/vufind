@@ -29,6 +29,8 @@
 
 namespace VuFind\View\Helper\Root;
 
+use VuFind\ServiceManager\Factory\Autowire;
+
 /**
  * "Search history label" view helper.
  *
@@ -38,42 +40,28 @@ namespace VuFind\View\Helper\Root;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class HistoryLabel extends \Laminas\View\Helper\AbstractHelper
+class HistoryLabel
 {
-    /**
-     * Label configuration.
-     *
-     * @var array
-     */
-    protected $config;
-
-    /**
-     * Translation helper.
-     *
-     * @var TransEsc
-     */
-    protected $translator;
-
     /**
      * Constructor.
      *
      * @param array    $config     Label configuration
      * @param TransEsc $translator Translation helper
      */
-    public function __construct(array $config, TransEsc $translator)
-    {
-        $this->config = $config;
-        $this->translator = $translator;
+    public function __construct(
+        #[Autowire(config: 'config', configType: 'array', path: 'SearchHistoryLabels', default: [])]
+        protected array $config,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected TransEsc $translator
+    ) {
     }
 
     /**
      * Return a label for the specified class (if configured).
      *
      * @param string $class The search class ID of the active search
-     *
-     * @return string
      */
-    public function __invoke($class)
+    public function __invoke($class): string
     {
         if (isset($this->config[$class])) {
             return ($this->translator)($this->config[$class]) . ':';

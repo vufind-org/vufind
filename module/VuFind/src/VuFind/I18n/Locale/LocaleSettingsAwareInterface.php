@@ -44,8 +44,6 @@ interface LocaleSettingsAwareInterface
      * Set locale settings.
      *
      * @param LocaleSettings $localeSettings Locale Settings
-     *
-     * @return LocaleSettingsAwareInterface
      */
     public function setLocaleSettings(LocaleSettings $localeSettings): LocaleSettingsAwareInterface;
 }

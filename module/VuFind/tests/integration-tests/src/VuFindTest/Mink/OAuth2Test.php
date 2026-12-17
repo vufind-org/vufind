@@ -5,7 +5,7 @@
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2022-2024.
+ * Copyright (C) The National Library of Finland 2022-2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -60,8 +60,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -70,8 +68,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -83,23 +79,25 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
     /**
      * Get config.ini override settings for testing ILS functions.
      *
-     * @return array
+     * @param bool $disableLog Disable error logging?
      */
-    protected function getConfigIniOverrides(): array
+    protected function getConfigIniOverrides(bool $disableLog): array
     {
-        return [
+        $config = [
             'Catalog' => [
                 'driver' => 'Demo',
             ],
         ];
+        if ($disableLog) {
+            $config['Logging'] = ['file' => null];
+        }
+        return $config;
     }
 
     /**
      * Get OAuth2Server.yaml overrides.
      *
      * @param string $redirectUri Redirect URI
-     *
-     * @return array
      */
     protected function getOauth2ConfigOverrides(string $redirectUri): array
     {
@@ -135,14 +133,13 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
      * Set up a test.
      *
      * @param string $redirectUri Redirect URI
-     *
-     * @return void
+     * @param bool   $disableLog  Disable error logging due to expected exceptions?
      */
-    protected function setUpTest(string $redirectUri): void
+    protected function setUpTest(string $redirectUri, bool $disableLog = false): void
     {
         $this->changeConfigs(
             [
-                'config' => $this->getConfigIniOverrides(),
+                'config' => $this->getConfigIniOverrides($disableLog),
                 'Demo' => $this->getDemoIniOverrides(),
             ]
         );
@@ -154,8 +151,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testOAuth2Authorization.
-     *
-     * @return \Iterator
      */
     public static function oauth2AuthorizationProvider(): \Iterator
     {
@@ -185,8 +180,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
      * @param string $clientId            Client ID
      * @param array  $expectedPermissions Expected permissions in the request
      * @param bool   $limited             Whether the permission set has been limited by the server
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('oauth2AuthorizationProvider')]
     public function testOAuth2Authorization(string $clientId, array $expectedPermissions, bool $limited): void
@@ -194,7 +187,7 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
         // Bogus redirect URI, but it doesn't matter since the page won't handle the
         // authorization response:
         $redirectUri = $this->getVuFindUrl() . '/Content/faq';
-        $this->setUpTest($redirectUri);
+        $this->setUpTest($redirectUri, true);
 
         static::removeUsers(['username1']);
 
@@ -250,6 +243,15 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
         $this->assertArrayHasKey('state', $queryParams);
         $this->assertSame($state, $queryParams['state']);
 
+        // Test an OPTIONS request:
+        $tokenEndpointUrl = $this->getVuFindUrl() . '/OAuth2/token';
+        $response = $this->getHttpService()->createGuzzleClient($tokenEndpointUrl)
+            ->request('OPTIONS', $tokenEndpointUrl);
+        $this->assertSame(204, $response->getStatusCode());
+        $this->assertSame('GET, POST, OPTIONS', $response->getHeader('Access-Control-Allow-Methods')[0] ?? null);
+        $this->assertSame('*', $response->getHeader('Access-Control-Allow-Origin')[0] ?? null);
+        $this->assertSame('86400', $response->getHeader('Access-Control-Max-Age')[0] ?? null);
+
         // Fetch and check idToken with back-channel requests:
         $tokenParams = [
             'code' => $queryParams['code'],
@@ -259,7 +261,7 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
             'client_secret' => 'mysecret',
         ];
         $response = $this->httpPost(
-            $this->getVuFindUrl() . '/OAuth2/token',
+            $tokenEndpointUrl,
             http_build_query($tokenParams),
             'application/x-www-form-urlencoded'
         );
@@ -354,15 +356,13 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test OAuth2 denied authorization.
-     *
-     * @return void
      */
     public function testOAuth2Unauthorized(): void
     {
         // Bogus redirect URI, but it doesn't matter since the page won't handle the
         // authorization response:
         $redirectUri = $this->getVuFindUrl() . '/Content/faq';
-        $this->setUpTest($redirectUri);
+        $this->setUpTest($redirectUri, true);
 
         $nonce = time();
         $state = md5((string)$nonce);
@@ -401,15 +401,13 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test OAuth2 authorization with invalid scope.
-     *
-     * @return void
      */
     public function testOAuth2InvalidScope(): void
     {
         // Bogus redirect URI, but it doesn't matter since the page won't handle the
         // authorization response:
         $redirectUri = $this->getVuFindUrl() . '/Content/faq';
-        $this->setUpTest($redirectUri);
+        $this->setUpTest($redirectUri, true);
 
         $nonce = time();
         $state = md5((string)$nonce);
@@ -443,8 +441,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test OAuth2 authorization with invalid client.
-     *
-     * @return void
      */
     public function testOAuth2InvalidClient(): void
     {
@@ -491,8 +487,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test OpenID Connect Discovery.
-     *
-     * @return void
      */
     public function testOIDCDiscovery(): void
     {
@@ -534,6 +528,34 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
                 'block_status',
                 'library_user_id',
             ],
+            'claims_supported' => [
+                'sub',
+                'nonce',
+                'username',
+                'cat_id',
+                'address',
+                'email',
+                'email_verified',
+                'phone',
+                'name',
+                'family_name',
+                'given_name',
+                'middle_name',
+                'nickname',
+                'preferred_username',
+                'profile',
+                'picture',
+                'website',
+                'gender',
+                'birthdate',
+                'zoneinfo',
+                'locale',
+                'updated_at',
+                'id',
+                'age',
+                'block_status',
+                'library_user_id',
+            ],
             'grant_types_supported' => ['authorization_code'],
             'subject_types_supported' => ['public'],
             'id_token_signing_alg_values_supported' => ['RS256'],
@@ -549,8 +571,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Create a public/private key pair.
-     *
-     * @return void
      */
     protected function createOpenSSLKeyPair(): void
     {
@@ -616,8 +636,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Restore any previous public/private key pair.
-     *
-     * @return void
      */
     protected function restoreOpenSSLKeyPair(): void
     {
@@ -641,8 +659,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
     /**
      * Restore configurations to the state they were in prior to a call to
      * changeConfig().
-     *
-     * @return void
      */
     protected function restoreConfigs(): void
     {
@@ -654,8 +670,6 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

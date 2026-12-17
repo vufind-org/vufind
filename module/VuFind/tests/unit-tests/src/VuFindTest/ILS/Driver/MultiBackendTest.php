@@ -31,7 +31,9 @@
 
 namespace VuFindTest\ILS\Driver;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use RuntimeException;
+use VuFind\Auth\ILSAuthenticator;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\ILS\Driver\MultiBackend;
 
@@ -737,52 +739,6 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
         $this->setProperty($driver, 'defaultDriver', 'otherinst');
         $returnVal = $driver->getMyTransactions($patron);
         $this->assertTrue($returnVal);
-    }
-
-    /**
-     * Testing method for getNewItems without a default driver.
-     *
-     * @return void
-     */
-    public function testGetNewItemsNoDefault()
-    {
-        $driver = $this->initDriver();
-
-        // getNewItems only works with a default driver, so this call fails
-        $this->expectException(\VuFind\Exception\ILS::class);
-        $driver->getNewItems(1, 10, 5, 0);
-    }
-
-    /**
-     * Testing method for getNewItems with a default driver.
-     *
-     * @return void
-     */
-    public function testGetNewItems()
-    {
-        $return = [
-            'count' => 2,
-            'results' => [['id' => '1'], ['id' => '2']],
-        ];
-
-        $ILS = $this->getMockILS('Voyager', ['getNewItems', 'init']);
-        $ILS->expects($this->once())
-            ->method('getNewItems')
-            ->with('1', '10', '5', '0')
-            ->willReturn($return);
-
-        $sm = $this->getMockSM($this->once(), 'Voyager', $ILS);
-        $driver = $this->initDriver(['driverManager' => $sm]);
-        $drivers = ['d1' => 'Voyager'];
-        $this->setProperty($driver, 'drivers', $drivers);
-
-        $expected = [
-            'count' => 2,
-            'results' => [['id' => 'd1.1'], ['id' => 'd1.2']],
-        ];
-        $this->setProperty($driver, 'defaultDriver', 'd1');
-        $result = $driver->getNewItems(1, 10, 5, 0);
-        $this->assertEquals($expected, $result);
     }
 
     /**
@@ -2541,12 +2497,10 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
      * @param string $userSource Source id, if the authenticator should emulate a
      * situation where a user has logged in. Set to null for the attempt to cause an
      * exception.
-     *
-     * @return \VuFind\Auth\ILSAuthenticator
      */
-    protected function getMockILSAuthenticator($userSource = '')
+    protected function getMockILSAuthenticator($userSource = ''): MockObject&ILSAuthenticator
     {
-        $mockAuth = $this->createMock(\VuFind\Auth\ILSAuthenticator::class);
+        $mockAuth = $this->createMock(ILSAuthenticator::class);
         if ($userSource) {
             $mockAuth->method('storedCatalogLogin')
                 ->willReturn(

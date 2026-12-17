@@ -45,8 +45,6 @@ class SummonTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test cover loading.
-     *
-     * @return void
      */
     public function testValidCoverLoading(): void
     {
@@ -64,8 +62,6 @@ class SummonTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test missing ISBN.
-     *
-     * @return void
      */
     public function testMissingIsbn(): void
     {

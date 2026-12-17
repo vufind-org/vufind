@@ -46,15 +46,11 @@ trait SectionTrait
 
     /**
      * Section key in configuration.
-     *
-     * @var string
      */
     protected string $sectionKey;
 
     /**
      * Section configuration.
-     *
-     * @var array
      */
     protected array $sectionConfig;
 
@@ -73,8 +69,6 @@ trait SectionTrait
 
     /**
      * Return section configuration.
-     *
-     * @return array
      */
     public function getSectionConfig(): array
     {
@@ -96,8 +90,6 @@ trait SectionTrait
 
     /**
      * Return section key.
-     *
-     * @return string
      */
     public function getSectionKey(): string
     {
@@ -106,8 +98,6 @@ trait SectionTrait
 
     /**
      * Return context variables that can be used to render the section.
-     *
-     * @return array
      */
     public function getSectionContext(): array
     {
@@ -118,8 +108,6 @@ trait SectionTrait
      * Get available items from a given list.
      *
      * @param array $list Items to filter
-     *
-     * @return array
      */
     protected function filterAvailable(array $list): array
     {

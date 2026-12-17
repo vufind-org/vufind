@@ -29,13 +29,18 @@
 
 namespace VuFind\View\Helper\Root;
 
+use Laminas\View\Resolver\ResolverInterface;
 use Lmc\Rbac\Identity\IdentityInterface;
 use RuntimeException;
+use VuFind\Auth\ILSAuthenticator;
+use VuFind\Auth\Manager;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\DbServiceAwareInterface;
 use VuFind\Db\Service\DbServiceAwareTrait;
 use VuFind\Db\Service\LoginTokenServiceInterface;
 use VuFind\Exception\ILS as ILSException;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
  * Authentication view helper.
@@ -46,37 +51,37 @@ use VuFind\Exception\ILS as ILSException;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class Auth extends \Laminas\View\Helper\AbstractHelper implements DbServiceAwareInterface
+class Auth implements DbServiceAwareInterface
 {
     use ClassBasedTemplateRendererTrait;
     use DbServiceAwareTrait;
 
     /**
-     * Authentication manager.
-     *
-     * @var \VuFind\Auth\Manager
-     */
-    protected $manager;
-
-    /**
-     * ILS Authenticator.
-     *
-     * @var \VuFind\Auth\ILSAuthenticator
-     */
-    protected $ilsAuthenticator;
-
-    /**
      * Constructor.
      *
-     * @param \VuFind\Auth\Manager          $manager          Authentication manager
-     * @param \VuFind\Auth\ILSAuthenticator $ilsAuthenticator ILS Authenticator
+     * @param Manager                   $manager          Authentication manager
+     * @param ILSAuthenticator          $ilsAuthenticator ILS Authenticator
+     * @param TemplateRendererInterface $templateRenderer Template renderer
+     * @param ResolverInterface         $viewResolver     View resolver
+     * @param Context                   $context          Context helper
      */
     public function __construct(
-        \VuFind\Auth\Manager $manager,
-        \VuFind\Auth\ILSAuthenticator $ilsAuthenticator
+        protected Manager $manager,
+        protected ILSAuthenticator $ilsAuthenticator,
+        TemplateRendererInterface $templateRenderer,
+        ResolverInterface $viewResolver,
+        #[Autowire(container: 'ViewHelperManager')]
+        Context $context,
     ) {
-        $this->manager = $manager;
-        $this->ilsAuthenticator = $ilsAuthenticator;
+        $this->setClassBasedTemplateRendererDependencies($templateRenderer, $viewResolver, $context);
+    }
+
+    /**
+     * Make helper invokable.
+     */
+    public function __invoke(): static
+    {
+        return $this;
     }
 
     /**
@@ -99,7 +104,7 @@ class Auth extends \Laminas\View\Helper\AbstractHelper implements DbServiceAware
     /**
      * Get manager.
      *
-     * @return \VuFind\Auth\Manager
+     * @return Manager
      */
     public function getManager()
     {
@@ -118,8 +123,6 @@ class Auth extends \Laminas\View\Helper\AbstractHelper implements DbServiceAware
 
     /**
      * Get the logged-in user's identity (null if not logged in).
-     *
-     * @return ?IdentityInterface
      */
     public function getIdentity(): ?IdentityInterface
     {
@@ -128,8 +131,6 @@ class Auth extends \Laminas\View\Helper\AbstractHelper implements DbServiceAware
 
     /**
      * Check if session initiator is used.
-     *
-     * @return bool
      */
     public function hasSessionInitiator(): bool
     {
@@ -139,8 +140,6 @@ class Auth extends \Laminas\View\Helper\AbstractHelper implements DbServiceAware
     /**
      * Get the URL to establish a session (needed when the internal VuFind login
      * form is inadequate). Returns false when no session initiator is needed.
-     *
-     * @return ?string
      */
     public function getSessionInitiator(): ?string
     {
@@ -225,8 +224,6 @@ class Auth extends \Laminas\View\Helper\AbstractHelper implements DbServiceAware
      * Get login token data.
      *
      * @param int $userId user identifier
-     *
-     * @return array
      */
     public function getLoginTokens(int $userId): array
     {

@@ -31,6 +31,9 @@ declare(strict_types=1);
 
 namespace VuFind\View\Helper\Root;
 
+use VuFind\I18n\Sorter as I18nSorter;
+use VuFind\ServiceManager\Factory\Autowire;
+
 /**
  * Class Sorter.
  *
@@ -45,9 +48,20 @@ class Sorter implements \VuFind\I18n\HasSorterInterface
     use \VuFind\I18n\HasSorterTrait;
 
     /**
-     * Get sorter.
+     * Constructor.
      *
-     * @return \VuFind\I18n\SorterInterface
+     * @param ?I18nSorter $sorter Optional sorter
+     */
+    #[Autowire]
+    public function __construct(?I18nSorter $sorter = null)
+    {
+        if ($sorter) {
+            $this->setSorter($sorter);
+        }
+    }
+
+    /**
+     * Get sorter.
      */
     public function __invoke(): \VuFind\I18n\SorterInterface
     {

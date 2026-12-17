@@ -29,8 +29,15 @@
 
 namespace VuFind\View\Helper\Root;
 
+use Laminas\Mvc\Application;
+use Laminas\Router\Http\TreeRouteStack;
+use Laminas\View\Helper\EscapeJs;
+use Laminas\View\Helper\HeadTitle;
 use VuFind\RecordDriver\AbstractBase as RecordDriverBase;
 use VuFind\Search\Base\Results;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\GlobalsContainer;
+use VuFindTheme\View\Helper\AssetManager;
 
 use function intval;
 use function is_array;
@@ -44,7 +51,7 @@ use function is_array;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
  */
-class Matomo extends \Laminas\View\Helper\AbstractHelper
+class Matomo
 {
     /**
      * Matomo URL (empty if disabled).
@@ -90,20 +97,6 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
     protected $customDimensions;
 
     /**
-     * Request object.
-     *
-     * @var \Laminas\Http\PhpEnvironment\Request
-     */
-    protected $request;
-
-    /**
-     * Router object.
-     *
-     * @var \Laminas\Router\Http\RouteMatch
-     */
-    protected $router;
-
-    /**
      * A timestamp used to identify the init function to avoid name clashes when
      * opening lightboxes.
      *
@@ -128,26 +121,49 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
     /**
      * Constructor.
      *
-     * @param \VuFind\Config\Config                $config  VuFind configuration
-     * @param \Laminas\Router\Http\TreeRouteStack  $router  Router
-     * @param \Laminas\Http\PhpEnvironment\Request $request Request
+     * @param array            $config           VuFind configuration
+     * @param TreeRouteStack   $router           Router
+     * @param Application      $application      Application
+     * @param GlobalsContainer $globalsContainer Globals container
+     * @param AssetManager     $assetManager     AssetManager view helper
+     * @param EscapeJs         $escapejs         EscapeJs view helper
+     * @param CookieConsent    $cookieConsent    CookieConsent view helper
+     * @param Translate        $translate        Translate view helper
+     * @param HeadTitle        $headTitle        HeadTitle view helper
      */
     public function __construct(
-        \VuFind\Config\Config $config,
-        \Laminas\Router\Http\TreeRouteStack $router,
-        \Laminas\Http\PhpEnvironment\Request $request
+        #[Autowire(config: 'config', configType: 'array')]
+        array $config,
+        #[Autowire(service: 'HttpRouter')]
+        protected TreeRouteStack $router,
+        #[Autowire(service: 'Application')]
+        protected Application $application,
+        protected GlobalsContainer $globalsContainer,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected AssetManager $assetManager,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected EscapeJs $escapejs,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected CookieConsent $cookieConsent,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected Translate $translate,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected HeadTitle $headTitle,
     ) {
-        $this->url = $config->Matomo->url ?? '';
+        $matomoConfig = $config['Matomo'] ?? [];
+        // Fall back to legacy Piwik config if Matomo section is missing:
+        if (empty($matomoConfig)) {
+            $matomoConfig = $config['Piwik'] ?? [];
+        }
+        $this->url = $matomoConfig['url'] ?? '';
         if ($this->url && !str_ends_with($this->url, '/')) {
             $this->url .= '/';
         }
-        $this->siteId = $config->Matomo->site_id ?? 1;
-        $this->searchPrefix = $config->Matomo->searchPrefix ?? '';
-        $this->disableCookies = $config->Matomo->disableCookies ?? false;
-        $this->customVars = $config->Matomo->custom_variables ?? false;
-        $this->customDimensions = $config->Matomo->custom_dimensions ?? [];
-        $this->router = $router;
-        $this->request = $request;
+        $this->siteId = $matomoConfig['site_id'] ?? 1;
+        $this->searchPrefix = $matomoConfig['searchPrefix'] ?? '';
+        $this->disableCookies = $matomoConfig['disableCookies'] ?? false;
+        $this->customVars = $matomoConfig['custom_variables'] ?? false;
+        $this->customDimensions = $matomoConfig['custom_dimensions'] ?? [];
         $this->timestamp = round(microtime(true) * 1000);
     }
 
@@ -155,8 +171,6 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
      * Returns Matomo code (if active) or empty string if not.
      *
      * @param array $params Parameters
-     *
-     * @return string
      */
     public function __invoke(array $params = []): string
     {
@@ -177,7 +191,7 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
         } else {
             $code = $this->trackPageView();
         }
-        return $this->getView()->plugin('assetManager')->outputInlineScriptString($code);
+        return $this->assetManager->outputInlineScriptString($code);
     }
 
     /**
@@ -276,19 +290,15 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
      */
     protected function getSearchResults(): ?Results
     {
-        $viewModel = $this->getView()->plugin('view_model');
-        $current = $viewModel->getCurrent();
-        if (null === $current || 'layout/lightbox' === $current->getTemplate()) {
+        $viewModel = $this->globalsContainer['viewModel'] ?? null;
+        if (null === $viewModel || 'layout/lightbox' === $viewModel->getTemplate()) {
             return null;
         }
-        $children = $current->getChildren();
-        if (isset($children[0])) {
-            $template = $children[0]->getTemplate();
-            if (!strstr($template, '/home') && !strstr($template, 'facet-list')) {
-                $results = $children[0]->getVariable('results');
-                if ($results instanceof Results) {
-                    return $results;
-                }
+        $template = $viewModel->getTemplate();
+        if (!strstr($template, '/home') && !strstr($template, 'facet-list')) {
+            $results = $viewModel->getVariable('results');
+            if ($results instanceof Results) {
+                return $results;
             }
         }
         return null;
@@ -302,17 +312,13 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
      */
     protected function getCombinedSearchResults(): ?array
     {
-        $viewModel = $this->getView()->plugin('view_model');
-        $current = $viewModel->getCurrent();
-        if (null === $current) {
+        $viewModel = $this->globalsContainer['viewModel'] ?? null;
+        if (null === $viewModel) {
             return null;
         }
-        $children = $current->getChildren();
-        if (isset($children[0])) {
-            $results = $children[0]->getVariable('combinedResults');
-            if (is_array($results)) {
-                return $results;
-            }
+        $results = $viewModel->getVariable('combinedResults');
+        if (is_array($results)) {
+            return $results;
         }
         return null;
     }
@@ -324,22 +330,13 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
      */
     protected function getRecordDriver(): ?RecordDriverBase
     {
-        $view = $this->getView();
-        $viewModel = $view->plugin('view_model');
-        $current = $viewModel->getCurrent();
-        if (null === $current) {
-            $driver = $view->vars('driver');
-            if ($driver instanceof RecordDriverBase) {
-                return $driver;
-            }
+        $viewModel = $this->globalsContainer['viewModel'] ?? null;
+        if (null === $viewModel) {
             return null;
         }
-        $children = $current->getChildren();
-        if (isset($children[0])) {
-            $driver = $children[0]->getVariable('driver');
-            if ($driver instanceof RecordDriverBase) {
-                return $driver;
-            }
+        $driver = $viewModel->getVariable('driver');
+        if ($driver instanceof RecordDriverBase) {
+            return $driver;
         }
         return null;
     }
@@ -445,9 +442,7 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
      */
     protected function getOpeningTrackingCode(): string
     {
-        $escape = $this->getView()->plugin('escapejs');
-        $cookieConsent = $this->getView()->plugin('cookieConsent');
-        $pageUrl = $escape($this->getPageUrl());
+        $pageUrl = ($this->escapejs)($this->getPageUrl());
         $code = <<<EOT
             var _paq = window._paq = window._paq || [];
             _paq.push(['enableLinkTracking']);
@@ -456,10 +451,9 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
             EOT;
         if ($this->disableCookies) {
             $code .= "_paq.push(['disableCookies']);\n";
-        } elseif ($cookieConsent->isEnabled() && !$cookieConsent->isServiceAllowed('matomo')) {
+        } elseif ($this->cookieConsent->isEnabled() && !$this->cookieConsent->isServiceAllowed('matomo')) {
             $code .= "_paq.push(['requireCookieConsent']);\n";
         }
-
         return $code;
     }
 
@@ -470,9 +464,8 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
      */
     protected function getClosingTrackingCode(): string
     {
-        $escape = $this->getView()->plugin('escapejs');
-        $trackerUrl = $escape($this->getTrackerUrl());
-        $url = $escape($this->getTrackerJsUrl());
+        $trackerUrl = ($this->escapejs)($this->getTrackerUrl());
+        $url = ($this->escapejs)($this->getTrackerJsUrl());
         return <<<EOT
             (function() {
               var d=document;
@@ -491,17 +484,19 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
 
     /**
      * Get the URL for the current page.
-     *
-     * @return string
      */
     protected function getPageUrl(): string
     {
-        $path = $this->request->getUri()->toString();
+        $request = $this->application->getRequest();
+        if (!($request instanceof \Laminas\Http\PhpEnvironment\Request)) {
+            return '';
+        }
+        $path = $request->getUri()->toString();
         // Replace 'AjaxTab' with tab name in record page URLs:
-        $routeMatch = $this->router->match($this->request);
+        $routeMatch = $this->router->match($request);
         if (
             $routeMatch
-            && ($tab = $this->request->getPost('tab'))
+            && ($tab = $request->getPost('tab'))
             && str_ends_with($routeMatch->getMatchedRouteName(), '-ajaxtab')
             && null !== ($pos = strrpos($path, '/AjaxTab'))
         ) {
@@ -523,8 +518,6 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
         if (!$this->customVars) {
             return '';
         }
-
-        $escape = $this->getView()->plugin('escapejs');
         $code = <<<EOT
             _paq.push(['deleteCustomVariables','page']);
 
@@ -537,7 +530,7 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
             if ($i > 10) {
                 break;
             }
-            $value = $escape($value);
+            $value = ($this->escapejs)($value);
             $code .= <<<EOT
                 _paq.push(['setCustomVariable',$i,'$key','$value','page']);
 
@@ -582,10 +575,9 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
         Results $results,
         array $customData
     ): string {
-        $escape = $this->getView()->plugin('escapejs');
         $params = $results->getParams();
-        $searchTerms = $escape($params->getDisplayQuery());
-        $searchType = $escape($params->getSearchType());
+        $searchTerms = ($this->escapejs)($params->getDisplayQuery());
+        $searchType = ($this->escapejs)($params->getSearchType());
         $resultCount = $results->getResultTotal();
         $backendId = $results->getOptions()->getSearchClassId();
         $dimensions = $this->getCustomDimensionsCode($customData);
@@ -609,10 +601,9 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
         array $combinedResults,
         array $customData
     ): string {
-        $escape = $this->getView()->plugin('escapejs');
         $params = $results->getParams();
-        $searchTerms = $escape($params->getDisplayQuery());
-        $searchType = $escape($params->getSearchType());
+        $searchTerms = ($this->escapejs)($params->getDisplayQuery());
+        $searchType = ($this->escapejs)($params->getSearchType());
         $resultCount = 0;
         foreach ($combinedResults as $currentSearch) {
             if (!empty($currentSearch['ajax'])) {
@@ -621,8 +612,7 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
                 $resultCount = 'false';
                 break;
             }
-            $resultCount += $currentSearch['view']->results
-                ->getResultTotal();
+            $resultCount += $currentSearch['view']->results->getResultTotal();
         }
         $dimensions = $this->getCustomDimensionsCode($customData);
 
@@ -644,22 +634,17 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
         $dimensions = $this->getCustomDimensionsCode($customData);
         switch ($this->context) {
             case 'accordion':
-                $translate = $this->getView()->plugin('translate');
-                $escape = $this->getView()->plugin('escapejs');
-                $title = $translate('ajaxview_label_information');
+                $title = ($this->translate)('ajaxview_label_information');
                 if ($driver = $this->getRecordDriver()) {
                     $title .= ': ' . $driver->getBreadcrumb();
                 }
-                $titleJs = "var title = '" . $escape($title) . "';";
+                $titleJs = "var title = '" . ($this->escapejs)($title) . "';";
                 break;
             case 'tabs':
-                $escape = $this->getView()->plugin('escapejs');
-                $headTitle = $this->getView()->plugin('headTitle');
-                if ($title = $headTitle->renderTitle()) {
-                    $title = $escape($title);
-                    $titleJs = "var title = '$title';";
+                if ($title = $this->headTitle->renderTitle()) {
+                    $titleJs = "var title = '" . ($this->escapejs)($title) . "';";
                 } elseif ($driver = $this->getRecordDriver()) {
-                    $title = $escape($driver->getBreadcrumb());
+                    $title = ($this->escapejs)($driver->getBreadcrumb());
                     $titleJs = "var title = '$title';";
                     $titleJs .= <<<EOT
                         var a = document.querySelector('.record-tabs ul.nav-tabs li.active a');
@@ -686,8 +671,6 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
 
     /**
      * Get Matomo tracker URL.
-     *
-     * @return string
      */
     protected function getTrackerUrl(): string
     {
@@ -696,8 +679,6 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
 
     /**
      * Get Matomo tracker JS URL.
-     *
-     * @return string
      */
     protected function getTrackerJsUrl(): string
     {
@@ -706,8 +687,6 @@ class Matomo extends \Laminas\View\Helper\AbstractHelper
 
     /**
      * Get name of JS init function.
-     *
-     * @return string
      */
     protected function getInitFunctionName(): string
     {

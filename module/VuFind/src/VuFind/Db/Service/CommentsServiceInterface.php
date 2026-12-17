@@ -46,8 +46,6 @@ interface CommentsServiceInterface extends DbServiceInterface
 {
     /**
      * Create a comments entity object.
-     *
-     * @return CommentsEntityInterface
      */
     public function createEntity(): CommentsEntityInterface;
 
@@ -57,8 +55,6 @@ interface CommentsServiceInterface extends DbServiceInterface
      * @param string                      $comment      The comment to save.
      * @param UserEntityInterface|int     $userOrId     User object or identifier
      * @param ResourceEntityInterface|int $resourceOrId Resource object or identifier
-     *
-     * @return ?int
      */
     public function addComment(
         string $comment,
@@ -81,8 +77,6 @@ interface CommentsServiceInterface extends DbServiceInterface
      *
      * @param int                     $id       ID of row to delete
      * @param UserEntityInterface|int $userOrId User object or identifier
-     *
-     * @return bool
      */
     public function deleteIfOwnedByUser(int $id, UserEntityInterface|int $userOrId): bool;
 
@@ -90,8 +84,6 @@ interface CommentsServiceInterface extends DbServiceInterface
      * Deletes all comments by a user.
      *
      * @param UserEntityInterface|int $userOrId User object or identifier
-     *
-     * @return void
      */
     public function deleteByUser(UserEntityInterface|int $userOrId): void;
 
@@ -100,15 +92,11 @@ interface CommentsServiceInterface extends DbServiceInterface
      *
      * @param array $ids    Array of comment ids
      * @param int   $userId User ID
-     *
-     * @return void
      */
     public function deleteByIdsAndUserId(array $ids, int $userId): void;
 
     /**
      * Get statistics on use of comments.
-     *
-     * @return array
      */
     public function getStatistics(): array;
 
@@ -116,8 +104,6 @@ interface CommentsServiceInterface extends DbServiceInterface
      * Get a comment row by ID (or return null for no match).
      *
      * @param int $id ID of comment to retrieve.
-     *
-     * @return ?CommentsEntityInterface
      */
     public function getCommentById(int $id): ?CommentsEntityInterface;
 
@@ -128,8 +114,6 @@ interface CommentsServiceInterface extends DbServiceInterface
      * @param int    $limit  Limit
      * @param int    $page   Page
      * @param string $sort   Sort
-     *
-     * @return \Laminas\Paginator\Paginator
      */
     public function getCommentsPaginator(
         int $userId,
@@ -143,8 +127,6 @@ interface CommentsServiceInterface extends DbServiceInterface
      *
      * @param int $old Original resource ID
      * @param int $new New resource ID
-     *
-     * @return void
      */
     public function changeResourceId(int $old, int $new): void;
 }

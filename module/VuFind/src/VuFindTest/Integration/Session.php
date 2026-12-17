@@ -63,8 +63,6 @@ class Session extends \Behat\Mink\Session
 
     /**
      * API key token to request header.
-     *
-     * @var ?string
      */
     protected ?string $apiKeyToken = null;
 
@@ -73,8 +71,6 @@ class Session extends \Behat\Mink\Session
      *
      * @param string $testName    Test name
      * @param string $coverageDir Coverage data directory
-     *
-     * @return void
      */
     public function setRemoteCoverageConfig(
         string $testName,
@@ -85,11 +81,32 @@ class Session extends \Behat\Mink\Session
     }
 
     /**
+     * Reset session driver state.
+     *
+     * Calling any action before visiting a page is an undefined behavior.
+     * The only supported method calls on a fresh driver are
+     * - visit()
+     * - setRequestHeader()
+     * - setBasicAuth()
+     * - reset()
+     * - stop()
+     *
+     * @return void
+     */
+    public function reset()
+    {
+        parent::reset();
+
+        $this->testName = '';
+        $this->coverageDir = '';
+        $this->disableWhoops = false;
+        $this->apiKeyToken = null;
+    }
+
+    /**
      * Toggle HTTP header that disables Whoops.
      *
      * @param bool $disable Whether to disable Whoops
-     *
-     * @return void
      */
     public function setWhoopsDisabled(bool $disable): void
     {
@@ -100,8 +117,6 @@ class Session extends \Behat\Mink\Session
      * Set API key token to request header.
      *
      * @param string $token API key token
-     *
-     * @return static
      */
     public function setApiKeyToken(string $token): static
     {

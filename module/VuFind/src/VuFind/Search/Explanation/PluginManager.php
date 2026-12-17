@@ -45,26 +45,6 @@ namespace VuFind\Search\Explanation;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'solr' => \VuFind\Search\Solr\Explanation::class,
-        'search2' => \VuFind\Search\Search2\Explanation::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        \VuFind\Search\Solr\Explanation::class => ExplanationFactory::class,
-        \VuFind\Search\Search2\Explanation::class => ExplanationFactory::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

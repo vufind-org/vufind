@@ -40,7 +40,7 @@ use Closure;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org   Main Site
  */
-class CleanHtml extends \Laminas\View\Helper\AbstractHelper
+class CleanHtml
 {
     /**
      * Purifiers.
@@ -64,8 +64,6 @@ class CleanHtml extends \Laminas\View\Helper\AbstractHelper
      * @param string $html        HTML
      * @param bool   $targetBlank Whether to add target=_blank to outgoing links
      * @param string $context     Display context (e.g. 'heading')
-     *
-     * @return string
      */
     public function __invoke(string $html, bool $targetBlank = false, string $context = 'default'): string
     {

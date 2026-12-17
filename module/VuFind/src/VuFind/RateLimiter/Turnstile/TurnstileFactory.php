@@ -76,8 +76,9 @@ class TurnstileFactory implements FactoryInterface
 
         $this->serviceLocator = $container;
 
-        $yamlReader = $container->get(\VuFind\Config\YamlReader::class);
-        $config = $yamlReader->get('RateLimiter.yaml');
+        $config = $container
+            ->get(\VuFind\Config\ConfigManagerInterface::class)
+            ->getConfigArray('RateLimiter');
 
         return new $requestedName(
             $config,
@@ -89,8 +90,6 @@ class TurnstileFactory implements FactoryInterface
      * Create a cache for Turnstile results.
      *
      * @param array $config Rate limiter configuration
-     *
-     * @return ?StorageInterface
      */
     protected function createTurnstileCache(array $config): StorageInterface
     {

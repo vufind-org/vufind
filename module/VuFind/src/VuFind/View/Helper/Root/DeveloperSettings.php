@@ -29,8 +29,8 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Helper\AbstractHelper;
 use VuFind\DeveloperSettings\DeveloperSettingsService;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Developer settings helper.
@@ -41,24 +41,31 @@ use VuFind\DeveloperSettings\DeveloperSettingsService;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/ Wiki
  */
-class DeveloperSettings extends AbstractHelper
+class DeveloperSettings
 {
     /**
      * Constructor.
      *
      * @param DeveloperSettingsService $developerSettingsService Developer settings service
      */
+    #[Autowire]
     public function __construct(protected DeveloperSettingsService $developerSettingsService)
     {
     }
 
     /**
      * Are developer settings enabled? This includes in example: API keys.
-     *
-     * @return bool
      */
     public function isEnabled(): bool
     {
         return $this->developerSettingsService->apiKeysEnabled();
+    }
+
+    /**
+     * Make helper invokable.
+     */
+    public function __invoke(): static
+    {
+        return $this;
     }
 }

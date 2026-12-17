@@ -29,9 +29,9 @@
 
 namespace VuFind\AjaxHandler;
 
-use Laminas\Mvc\Controller\Plugin\Params;
-use Laminas\Stdlib\Parameters;
+use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Autocomplete\Suggester;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Session\Settings as SessionSettings;
 
 /**
@@ -51,22 +51,23 @@ class GetACSuggestions extends AbstractBase
      * @param SessionSettings $ss        Session settings
      * @param Suggester       $suggester Autocomplete suggester
      */
+    #[Autowire]
     public function __construct(SessionSettings $ss, protected Suggester $suggester)
     {
-        $this->sessionSettings = $ss;
+        parent::__construct($ss);
     }
 
     /**
      * Handle a request.
      *
-     * @param Params $params Parameter helper from controller
+     * @param ServerRequestInterface $request Request
      *
      * @return array [response data, HTTP status code]
      */
-    public function handleRequest(Params $params)
+    public function handleRequest(ServerRequestInterface $request): array
     {
         $this->disableSessionWrites();  // avoid session write timing bug
-        $query = new Parameters($params->fromQuery());
+        $query = $request->getQueryParams();
         $suggestions = $this->suggester->getSuggestions($query);
         return $this->formatResponse(compact('suggestions'));
     }

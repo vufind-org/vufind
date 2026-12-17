@@ -42,28 +42,24 @@ class CspTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test disablePolicy when the CSP is enabled.
-     *
-     * @return void
      */
     public function testDisablePolicyWithCspEnabled(): void
     {
-        $config = new \VuFind\Config\Config(
-            [
-                'CSP' => [
-                    'use_nonce' => true,
-                    'enabled' => [
-                        'development' => true,
-                        'production' => true,
-                        'testing' => true,
-                    ],
+        $config = [
+            'CSP' => [
+                'use_nonce' => true,
+                'enabled' => [
+                    'development' => true,
+                    'production' => true,
+                    'testing' => true,
                 ],
-                'Directives' => [
-                    'script-src' => [
-                        "'unsafe-inline'",
-                    ],
+            ],
+            'Directives' => [
+                'script-src' => [
+                    "'unsafe-inline'",
                 ],
-            ]
-        );
+            ],
+        ];
         $nonceGenerator = new \VuFind\Security\NonceGenerator();
         $cspHeaderGenerator
             = new \VuFind\Security\CspHeaderGenerator($config, $nonceGenerator);
@@ -79,33 +75,29 @@ class CspTest extends \PHPUnit\Framework\TestCase
         $added = $headers->get('Content-Security-Policy');
         $this->assertEquals(1, $added->count());
 
-        $csp = new \VuFind\View\Helper\Root\Csp($response, $nonceGenerator->getNonce());
+        $csp = new \VuFind\View\Helper\Root\Csp($response, $nonceGenerator);
         $csp->disablePolicy();
         $this->assertFalse($headers->get('Content-Security-Policy'));
     }
 
     /**
      * Test disablePolicy when the CSP is in "report only" mode.
-     *
-     * @return void
      */
     public function testDisablePolicyWithCspReportOnly(): void
     {
-        $config = new \VuFind\Config\Config(
-            [
-                'CSP' => [
-                    'use_nonce' => true,
-                    'enabled' => [
-                        'testing' => 'report_only',
-                    ],
+        $config = [
+            'CSP' => [
+                'use_nonce' => true,
+                'enabled' => [
+                    'testing' => 'report_only',
                 ],
-                'Directives' => [
-                    'script-src' => [
-                        "'unsafe-inline'",
-                    ],
+            ],
+            'Directives' => [
+                'script-src' => [
+                    "'unsafe-inline'",
                 ],
-            ]
-        );
+            ],
+        ];
         $nonceGenerator = new \VuFind\Security\NonceGenerator();
         $cspHeaderGenerator
             = new \VuFind\Security\CspHeaderGenerator($config, $nonceGenerator);
@@ -119,37 +111,33 @@ class CspTest extends \PHPUnit\Framework\TestCase
         );
         $headers->addHeader($header);
         $added = $headers->get('Content-Security-Policy-Report-Only');
-        $this->assertFalse(is_iterable($added));
+        $this->assertIsNotIterable($added);
 
-        $csp = new \VuFind\View\Helper\Root\Csp($response, $nonceGenerator->getNonce());
+        $csp = new \VuFind\View\Helper\Root\Csp($response, $nonceGenerator);
         $csp->disablePolicy();
         $this->assertFalse($headers->get('Content-Security-Policy-Report-Only'));
     }
 
     /**
      * Test disablePolicy when the CSP is disabled.
-     *
-     * @return void
      */
     public function testDisablePolicyWithCspDisabled(): void
     {
-        $config = new \VuFind\Config\Config(
-            [
-                'CSP' => [
-                    'use_nonce' => true,
-                    'enabled' => [
-                        'development' => false,
-                        'production' => false,
-                        'testing' => false,
-                    ],
+        $config = [
+            'CSP' => [
+                'use_nonce' => true,
+                'enabled' => [
+                    'development' => false,
+                    'production' => false,
+                    'testing' => false,
                 ],
-                'Directives' => [
-                    'script-src' => [
-                        "'unsafe-inline'",
-                    ],
+            ],
+            'Directives' => [
+                'script-src' => [
+                    "'unsafe-inline'",
                 ],
-            ]
-        );
+            ],
+        ];
         $nonceGenerator = new \VuFind\Security\NonceGenerator();
         $cspHeaderGenerator
             = new \VuFind\Security\CspHeaderGenerator($config, $nonceGenerator);
@@ -158,7 +146,7 @@ class CspTest extends \PHPUnit\Framework\TestCase
         $header = $cspHeaderGenerator->getCspHeader();
         $this->assertNull($header);
 
-        $csp = new \VuFind\View\Helper\Root\Csp($response, $nonceGenerator->getNonce());
+        $csp = new \VuFind\View\Helper\Root\Csp($response, $nonceGenerator);
         $csp->disablePolicy();
     }
 }

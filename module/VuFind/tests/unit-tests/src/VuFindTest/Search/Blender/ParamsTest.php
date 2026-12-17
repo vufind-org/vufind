@@ -29,8 +29,6 @@
 
 namespace VuFindTest\Search\Blender;
 
-use Laminas\Stdlib\Parameters;
-use VuFind\Config\Config;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Search\Blender\Options;
 use VuFind\Search\Blender\Params;
@@ -251,24 +249,20 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we get the correct search class ID.
-     *
-     * @return void
      */
     public function testGetSearchClassId(): void
     {
-        $this->assertEquals('Blender', $this->getParams()->getSearchClassId());
+        $this->assertSame('Blender', $this->getParams()->getSearchClassId());
     }
 
     /**
      * Test that facets and filters work as expected.
-     *
-     * @return void
      */
     public function testFacetsAndFilters(): void
     {
         // None by default:
         $params = $this->getParams();
-        $this->assertEquals([], $params->getCheckboxFacets());
+        $this->assertSame([], $params->getCheckboxFacets());
 
         // Adding one works:
         $params->addCheckboxFacet('format:bar', 'checkbox_label');
@@ -594,8 +588,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that hidden filters work as expected.
-     *
-     * @return void
      */
     public function testHiddenFilters(): void
     {
@@ -640,8 +632,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that special blender_backend filters work as expected.
-     *
-     * @return void
      */
     public function testBlenderFilters(): void
     {
@@ -680,8 +670,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that special blender_backend checkbox facets work as expected.
-     *
-     * @return void
      */
     public function testBlenderFacets(): void
     {
@@ -719,8 +707,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that ignoring filters works as expected.
-     *
-     * @return void
      */
     public function testIgnoredFilters(): void
     {
@@ -741,7 +727,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
         $mappings['Facets']['Fields']['format']['Mappings']['EDS'] = [
             'Ignore' => true,
         ];
-        $params = $this->getParams(null, $mappings);
+        $params = $this->getParams($mappings);
         $params->addHiddenFilter('format:bar');
         $backendParams = $params->getBackendParameters();
         // Make sure EDS is NOT disabled:
@@ -762,7 +748,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
                 'bar',
             ],
         ];
-        $params = $this->getParams(null, $mappings);
+        $params = $this->getParams($mappings);
         $params->addHiddenFilter('format:bar');
         $backendParams = $params->getBackendParameters();
         // Make sure EDS is NOT disabled but doesn't have filters either:
@@ -795,35 +781,31 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      *
      * Note: This just makes sure that things look the same as with Base\Params
      * without exercising Blender-specific functionality.
-     *
-     * @return void
      */
     public function testGetFacetLabel(): void
     {
         $params = $this->getParams();
         // If we haven't set up any facets yet, labels will be unrecognized:
-        $this->assertEquals('unrecognized_facet_label', $params->getFacetLabel('foo'));
+        $this->assertSame('unrecognized_facet_label', $params->getFacetLabel('foo'));
 
         // Now if we add a facet, we should get the label back:
         $params->addFacet('foo', 'foo_label');
-        $this->assertEquals('foo_label', $params->getFacetLabel('foo'));
+        $this->assertSame('foo_label', $params->getFacetLabel('foo'));
 
         // Make sure that a checkbox facet with correct value gets the label for the
         // checkbox:
         $params->addCheckboxFacet('foo:bar', 'checkbox_label');
-        $this->assertEquals('checkbox_label', $params->getFacetLabel('foo', 'bar'));
-        $this->assertEquals('foo_label', $params->getFacetLabel('foo', 'baz'));
-        $this->assertEquals('foo_label', $params->getFacetLabel('foo'));
+        $this->assertSame('checkbox_label', $params->getFacetLabel('foo', 'bar'));
+        $this->assertSame('foo_label', $params->getFacetLabel('foo', 'baz'));
+        $this->assertSame('foo_label', $params->getFacetLabel('foo'));
 
         // Check that reset works:
         $params->resetFacetConfig();
-        $this->assertEquals([], $params->getFacetConfig());
+        $this->assertSame([], $params->getFacetConfig());
     }
 
     /**
      * Test that facet mappings work as expected.
-     *
-     * @return void
      */
     public function testFacetMappings(): void
     {
@@ -911,8 +893,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that search type mappings work as expected.
-     *
-     * @return void
      */
     public function testSearchTypeMappings(): void
     {
@@ -951,8 +931,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that sort mappings work as expected.
-     *
-     * @return void
      */
     public function testSortMappings(): void
     {
@@ -974,8 +952,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that initFromRequest works as expected.
-     *
-     * @return void
      */
     public function testInitFromRequest(): void
     {
@@ -987,7 +963,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
             'hiddenFilters' => ['foo:"baz"'],
         ];
         $params = $this->getParams();
-        $params->initFromRequest(new Parameters($query));
+        $params->initFromRequest($query);
         $backendParams = $params->getBackendParameters();
 
         $solrParams = $backendParams->get('params_Solr')[0];
@@ -1014,7 +990,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
         // Test empty request:
         $params = $this->getParams();
-        $params->initFromRequest(new Parameters([]));
+        $params->initFromRequest([]);
         $backendParams = $params->getBackendParameters();
 
         $solrParams = $backendParams->get('params_Solr')[0];
@@ -1034,8 +1010,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that an invalid backend in configuration is handled properly.
-     *
-     * @return void
      */
     public function testInvalidBackend(): void
     {
@@ -1051,7 +1025,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
             [
                 'Base' => $baseParams,
             ],
-            new Config($this->config),
             $this->mappings
         );
 
@@ -1063,8 +1036,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get params classes for an array of backends.
-     *
-     * @return array
      */
     protected function getParamsClassesArray(): array
     {
@@ -1094,12 +1065,9 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
     /**
      * Get Params class.
      *
-     * @param array $config   Blender configuration, overrides defaults
      * @param array $mappings Blender mappings, overrides defaults
-     *
-     * @return Params
      */
-    protected function getParams($config = null, $mappings = null): Params
+    protected function getParams($mappings = null): Params
     {
         $mockConfigManager = $this->createMock(ConfigManagerInterface::class);
         return new Params(
@@ -1107,7 +1075,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
             $mockConfigManager,
             new HierarchicalFacetHelper(),
             $this->getParamsClassesArray(),
-            new Config($config ?? $this->config),
             $mappings ?? $this->mappings
         );
     }

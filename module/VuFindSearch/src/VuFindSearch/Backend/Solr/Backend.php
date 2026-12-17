@@ -324,8 +324,8 @@ class Backend extends AbstractBackend implements
         $params = $params ?: new ParamBag();
         $this->injectResponseWriter($params);
 
-        $params->mergeWith($this->getSimilarBuilder()->build($id));
-        $response   = $this->connector->similar($id, $params);
+        $params = $this->getSimilarBuilder()->build($id, $params);
+        $response = $this->connector->similar($id, $params);
         $collection = $this->createRecordCollection($response);
         $this->injectSourceIdentifier($collection);
         return $collection;
@@ -560,7 +560,7 @@ class Backend extends AbstractBackend implements
     {
         $response = json_decode($json, true);
         $error    = json_last_error();
-        if ($error != \JSON_ERROR_NONE) {
+        if ($error !== \JSON_ERROR_NONE) {
             throw new BackendException(
                 sprintf('JSON decoding error: %s -- %s', $error, $json)
             );
@@ -636,8 +636,6 @@ class Backend extends AbstractBackend implements
      * @param int           $offset        Search offset
      * @param int           $limit         Search limit
      * @param ?ParamBag     $defaultParams Search backend parameters
-     *
-     * @return RecordCollectionInterface
      */
     protected function workKeysSearch(
         WorkKeysQuery $query,

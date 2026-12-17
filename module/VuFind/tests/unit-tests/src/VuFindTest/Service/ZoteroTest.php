@@ -61,8 +61,6 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
 
     /**
      * OAuth params.
-     *
-     * @var array
      */
     protected array $oauthParams = [
         'oauth_token' => 'token',
@@ -71,29 +69,21 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Zotero export URL.
-     *
-     * @var string
      */
     protected string $zoteroExportUrl = 'https://api.zotero.org/users/zotero_user_id/items';
 
     /**
      * Cached access token.
-     *
-     * @var ?AccessToken
      */
     protected ?AccessToken $storedAccessToken = null;
 
     /**
      * Container id for session storage.
-     *
-     * @var int
      */
     protected static int $containerId = 0;
 
     /**
      * Test Zotero export.
-     *
-     * @return void
      */
     public function testExport(): void
     {
@@ -111,8 +101,6 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test authorization denied.
-     *
-     * @return void
      */
     public function testAuthorizationDenied(): void
     {
@@ -127,8 +115,6 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unexpected call to authorization callback.
-     *
-     * @return void
      */
     public function testUnexpectedAuthorization(): void
     {
@@ -143,8 +129,6 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool $expectCounts Expect normal call counts? (otherwise testing for failure situations)
      * @param bool $denyAuth     Deny authorization?
-     *
-     * @return ZoteroService
      */
     protected function getZoteroService(bool $expectCounts, bool $denyAuth = false): ZoteroService
     {
@@ -181,7 +165,7 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
         $accessTokenService = $this->createMock(AccessTokenService::class);
         $accessTokenService->expects($expectCounts ? $this->exactly(4) : $this->any())
             ->method('getByIdAndType')
-            ->willReturnCallback(function ($id, $type, $create = true) {
+            ->willReturnCallback(function (string $id, string $type, bool $create = true) {
                 if (null === $this->storedAccessToken && $create) {
                     $this->storedAccessToken = new AccessToken();
                     $this->storedAccessToken->setId($id)
@@ -217,7 +201,7 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
         $guzzleService = $this->createMock(GuzzleService::class);
         $guzzleService->expects($expectCounts ? $this->exactly(4) : $this->any())
             ->method('createClient')
-            ->willReturnCallback(fn ($url) => match ($url) {
+            ->willReturnCallback(fn (?string $url) => match ($url) {
                 'https://localhost/callback' => $callbackClient,
                 $this->zoteroExportUrl => $exportClient,
             });
@@ -246,8 +230,6 @@ class ZoteroTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get user entity.
-     *
-     * @return MockObject&User
      */
     protected function getUser(): MockObject&User
     {

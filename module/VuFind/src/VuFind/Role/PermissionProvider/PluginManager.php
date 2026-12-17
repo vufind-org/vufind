@@ -41,40 +41,6 @@ namespace VuFind\Role\PermissionProvider;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'insecureCookie' => InsecureCookie::class,
-        'ipRange' => IpRange::class,
-        'ipRegEx' => IpRegEx::class,
-        'role' => Role::class,
-        'serverParam' => ServerParam::class,
-        'sessionKey' => SessionKey::class,
-        'shibboleth' => Shibboleth::class,
-        'user' => User::class,
-        'username' => Username::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        InsecureCookie::class => InsecureCookieFactory::class,
-        IpRange::class => IpRangeFactory::class,
-        IpRegEx::class => IpRegExFactory::class,
-        Role::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
-        ServerParam::class => InjectRequestFactory::class,
-        SessionKey::class => SessionKeyFactory::class,
-        Shibboleth::class => ShibbolethFactory::class,
-        User::class => InjectAuthorizationServiceFactory::class,
-        Username::class => InjectAuthorizationServiceFactory::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

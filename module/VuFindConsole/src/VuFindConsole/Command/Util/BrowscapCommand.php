@@ -43,6 +43,7 @@ use Symfony\Component\Console\Logger\ConsoleLogger;
 use Symfony\Component\Console\Output\OutputInterface;
 use VuFind\Cache\Manager as CacheManager;
 use VuFind\Http\GuzzleService;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Console command: update browscap cache.
@@ -60,32 +61,17 @@ use VuFind\Http\GuzzleService;
 class BrowscapCommand extends Command
 {
     /**
-     * Cache manager.
-     *
-     * @var CacheManager
-     */
-    protected $cacheManager;
-
-    /**
-     * Guzzle service.
-     *
-     * @var GuzzleService
-     */
-    protected $guzzleService;
-
-    /**
      * Constructor.
      *
      * @param CacheManager  $cacheManager  Cache manager
      * @param GuzzleService $guzzleService Guzzle service
      */
+    #[Autowire]
     public function __construct(
-        CacheManager $cacheManager,
-        GuzzleService $guzzleService
+        protected CacheManager $cacheManager,
+        protected GuzzleService $guzzleService
     ) {
         parent::__construct();
-        $this->cacheManager = $cacheManager;
-        $this->guzzleService = $guzzleService;
     }
 
     /**

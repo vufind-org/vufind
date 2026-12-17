@@ -29,7 +29,6 @@
 
 namespace VuFindTest\ILS;
 
-use VuFind\Config\Config;
 use VuFind\ILS\Connection;
 use VuFindTest\Feature\ConfigRelatedServicesTrait;
 
@@ -55,14 +54,12 @@ class ConnectionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
-        $config = new Config(['driver' => 'Demo']);
+        $config = ['driver' => 'Demo'];
         $driverManager = $this->createMock(\VuFind\ILS\Driver\PluginManager::class);
-        $driverManager->method('has')->willReturn('Demo');
+        $driverManager->method('has')->willReturn(true);
         $mockConfigManager = $this->getMockConfigManager();
         $this->connection = new Connection(
             $config,
@@ -75,8 +72,6 @@ class ConnectionTest extends \PHPUnit\Framework\TestCase
      * Set TimedBlocks driver configuration.
      *
      * @param array $timedBlocks timed blocks as defined in Demo.ini
-     *
-     * @return void
      */
     public function setTimedBlocks(array $timedBlocks): void
     {
@@ -89,8 +84,6 @@ class ConnectionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsMethodBlocked.
-     *
-     * @return \Iterator
      */
     public static function isMethodBlockedProvider(): \Iterator
     {
@@ -229,8 +222,6 @@ class ConnectionTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $timedBlocks    timedBlocks as defined in Demo.ini
      * @param bool  $expectedResult The expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isMethodBlockedProvider')]
     public function testIsMethodBlocked(array $timedBlocks, array $expectedResult): void

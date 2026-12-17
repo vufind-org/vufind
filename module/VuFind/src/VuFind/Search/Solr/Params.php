@@ -30,7 +30,6 @@
 
 namespace VuFind\Search\Solr;
 
-use VuFind\Config\Config;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Exception\BadConfig;
 use VuFindSearch\ParamBag;
@@ -58,96 +57,70 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Search with facet.contains
      * cf. https://lucene.apache.org/solr/guide/7_3/faceting.html.
-     *
-     * @var string
      */
-    protected $facetContains = null;
+    protected ?string $facetContains = null;
 
     /**
      * Ignore Case when using facet.contains
      * cf. https://lucene.apache.org/solr/guide/7_3/faceting.html.
-     *
-     * @var bool
      */
-    protected $facetContainsIgnoreCase = null;
+    protected ?bool $facetContainsIgnoreCase = null;
 
     /**
      * Offset for facet results.
-     *
-     * @var int
      */
-    protected $facetOffset = null;
+    protected ?int $facetOffset = null;
 
     /**
      * Prefix for facet searching.
-     *
-     * @var string
      */
-    protected $facetPrefix = null;
+    protected ?string $facetPrefix = null;
 
     /**
      * Sorting order for facet search results.
-     *
-     * @var string
      */
-    protected $facetSort = null;
+    protected ?string $facetSort = null;
 
     /**
      * Sorting order of single facet by index.
-     *
-     * @var array
      */
-    protected $indexSortedFacets = null;
+    protected ?array $indexSortedFacets = null;
 
     /**
      * Fields for visual faceting.
-     *
-     * @var string
      */
-    protected $pivotFacets = null;
+    protected ?string $pivotFacets = null;
 
     /**
      * Hierarchical Facet Helper.
-     *
-     * @var HierarchicalFacetHelper
      */
-    protected $facetHelper;
+    protected ?HierarchicalFacetHelper $facetHelper;
 
     /**
      * Are we searching by ID only (instead of a normal query)?
-     *
-     * @var bool
      */
-    protected $searchingById = false;
+    protected bool $searchingById = false;
 
     /**
      * Config sections to search for facet labels if no override configuration
      * is set.
-     *
-     * @var array
      */
-    protected $defaultFacetLabelSections
+    protected array $defaultFacetLabelSections
         = ['Advanced', 'HomePage', 'ResultsTop', 'Results', 'ExtraFacetLabels'];
 
     /**
      * Config sections to search for checkbox facet labels if no override
      * configuration is set.
-     *
-     * @var array
      */
-    protected $defaultFacetLabelCheckboxSections = ['CheckboxFacets'];
+    protected array $defaultFacetLabelCheckboxSections = ['CheckboxFacets'];
 
     /**
      * Virtual field name used for custom filters.
-     *
-     * @var string
      */
-    protected $customFilterFieldName;
+    protected string $customFilterFieldName;
 
     /**
      * Default sort aliases.
-     *
-     * @var array
      */
     protected array $sortDefinitions =  [
         'year' => ['field' => 'publishDateSort', 'order' => 'desc'],
@@ -169,7 +142,7 @@ class Params extends \VuFind\Search\Base\Params
      * @throws BadConfig
      */
     public function __construct(
-        $options,
+        \VuFind\Search\Base\Options $options,
         ConfigManagerInterface $configManager,
         ?HierarchicalFacetHelper $facetHelper = null
     ) {
@@ -177,24 +150,19 @@ class Params extends \VuFind\Search\Base\Params
         $this->facetHelper = $facetHelper;
 
         // Use basic facet limit by default, if set:
-        $facetConfigName = $options->getFacetsIni();
-        $config = ($facetConfigName !== null)
-            ? $configManager->getConfigObject($facetConfigName)
-            : new Config([]);
-        $this->initFacetLimitsFromConfig($config->Results_Settings ?? null);
-        $this->initFacetRestrictionsFromConfig($config->Results_Settings ?? null);
-        if (isset($config->LegacyFields)) {
-            $this->facetAliases = $config->LegacyFields->toArray();
+        $config = $configManager->getConfigArray($options->getFacetsIni());
+        $resultsSettings = $config['Results_Settings'] ?? null;
+        $this->initFacetLimitsFromConfig($resultsSettings);
+        $this->initFacetRestrictionsFromConfig($resultsSettings);
+        if (isset($config['LegacyFields'])) {
+            $this->facetAliases = $config['LegacyFields'];
         }
-        if (
-            isset($config->Results_Settings->sorted_by_index)
-            && count($config->Results_Settings->sorted_by_index) > 0
-        ) {
+        if (count($config['Results_Settings']['sorted_by_index'] ?? []) > 0) {
             $this->setIndexSortedFacets(
-                $config->Results_Settings->sorted_by_index->toArray()
+                $config['Results_Settings']['sorted_by_index']
             );
         }
-        $this->customFilterFieldName = $config->CustomFilters->custom_filter_field ?? 'vufind';
+        $this->customFilterFieldName = $config['CustomFilters']['custom_filter_field'] ?? 'vufind';
         $searchConfig = $this->configManager->getConfigArray($this->getOptions()->getSearchIni());
         $localSortDefinitions = $searchConfig['LocalSortDefinitions'] ?? [];
         foreach ($localSortDefinitions as $alias => $localSortDefinition) {
@@ -218,7 +186,7 @@ class Params extends \VuFind\Search\Base\Params
      *
      * @return array $filterQuery
      */
-    public function getFilterSettings()
+    public function getFilterSettings(): array
     {
         // Define Filter Query
         $filterQuery = [];
@@ -264,7 +232,7 @@ class Params extends \VuFind\Search\Base\Params
      *
      * @return array $facetSet
      */
-    public function getFacetSettings()
+    public function getFacetSettings(): array
     {
         // Build a list of facets we want from the index
         $facetSet = [];
@@ -274,7 +242,7 @@ class Params extends \VuFind\Search\Base\Params
             $facetSet['limit'] = $this->facetLimit;
             foreach (array_keys($this->facetConfig) as $facetField) {
                 $fieldLimit = $this->getFacetLimitForField($facetField);
-                if ($fieldLimit != $this->facetLimit) {
+                if ($fieldLimit !== $this->facetLimit) {
                     $facetSet["f.{$facetField}.facet.limit"] = $fieldLimit;
                 }
                 $fieldPrefix = $this->getFacetPrefixForField($facetField);
@@ -297,7 +265,7 @@ class Params extends \VuFind\Search\Base\Params
                     $facetSet["f.{$facetField}.facet.range.gap"] = '+1YEAR';
                     $facetSet['range'][] = $facetField;
                 } else {
-                    if ($this->getFacetOperator($facetField) == 'OR') {
+                    if ($this->getFacetOperator($facetField) === 'OR') {
                         $facetField = '{!ex=' . $facetField . '_filter}' . $facetField;
                     }
                     $facetSet['field'][] = $facetField;
@@ -342,15 +310,13 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Initialize the object's search settings from a request object.
      *
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
-    protected function initSearch($request)
+    protected function initSearch(array $request): void
     {
         // Special case -- did we get a list of IDs instead of a standard query?
-        $ids = $request->get('overrideIds', null);
+        $ids = $request['overrideIds'] ?? null;
         if (is_array($ids)) {
             $this->setQueryIDs($ids);
         } else {
@@ -363,10 +329,8 @@ class Params extends \VuFind\Search\Base\Params
      * Set Facet Contains.
      *
      * @param string $p the new contains value
-     *
-     * @return void
      */
-    public function setFacetContains($p)
+    public function setFacetContains(string $p): void
     {
         $this->facetContains = $p;
     }
@@ -375,10 +339,8 @@ class Params extends \VuFind\Search\Base\Params
      * Set Facet Contains Ignore Case.
      *
      * @param bool $val the new boolean value
-     *
-     * @return void
      */
-    public function setFacetContainsIgnoreCase($val)
+    public function setFacetContainsIgnoreCase(bool $val): void
     {
         $this->facetContainsIgnoreCase = $val;
     }
@@ -387,10 +349,8 @@ class Params extends \VuFind\Search\Base\Params
      * Set Facet Offset.
      *
      * @param int $o the new offset value
-     *
-     * @return void
      */
-    public function setFacetOffset($o)
+    public function setFacetOffset(int $o): void
     {
         $this->facetOffset = $o;
     }
@@ -399,10 +359,8 @@ class Params extends \VuFind\Search\Base\Params
      * Set Facet Prefix.
      *
      * @param string $p the new prefix value
-     *
-     * @return void
      */
-    public function setFacetPrefix($p)
+    public function setFacetPrefix(string $p): void
     {
         $this->facetPrefix = $p;
     }
@@ -411,10 +369,8 @@ class Params extends \VuFind\Search\Base\Params
      * Set Facet Sorting.
      *
      * @param string $s the new sorting action value
-     *
-     * @return void
      */
-    public function setFacetSort($s)
+    public function setFacetSort(string $s): void
     {
         $this->facetSort = $s;
     }
@@ -423,10 +379,8 @@ class Params extends \VuFind\Search\Base\Params
      * Set Index Facet Sorting.
      *
      * @param array $s the facets sorted by index
-     *
-     * @return void
      */
-    public function setIndexSortedFacets(array $s)
+    public function setIndexSortedFacets(array $s): void
     {
         $this->indexSortedFacets = $s;
     }
@@ -434,37 +388,34 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Initialize facet settings for the specified configuration sections.
      *
-     * @param string $facetList     Config section containing fields to activate
-     * @param string $facetSettings Config section containing related settings
-     * @param string $cfgFile       Name of configuration to load (null to load
+     * @param string  $facetList     Config section containing fields to activate
+     * @param string  $facetSettings Config section containing related settings
+     * @param ?string $cfgFile       Name of configuration to load (null to load
      * default facets configuration).
      *
      * @return bool                 True if facets set, false if no settings found
      */
-    protected function initFacetList($facetList, $facetSettings, $cfgFile = null)
+    protected function initFacetList(string $facetList, string $facetSettings, ?string $cfgFile = null): bool
     {
         $facetConfigName = $cfgFile ?? $this->getOptions()->getFacetsIni();
-        $config = ($facetConfigName !== null) ? $this->configManager->getConfigObject($facetConfigName) : [];
-        $this->initFacetLimitsFromConfig($config->$facetSettings ?? null);
+        $config = ($facetConfigName !== null) ? $this->configManager->getConfigArray($facetConfigName) : [];
+        $facetSettingsConfig = $config['$facetSettings'] ?? null;
+        $this->initFacetLimitsFromConfig($facetSettingsConfig);
         return parent::initFacetList($facetList, $facetSettings, $cfgFile);
     }
 
     /**
      * Initialize facet settings for the advanced search screen.
-     *
-     * @return void
      */
-    public function initAdvancedFacets()
+    public function initAdvancedFacets(): void
     {
         $this->initFacetList('Advanced', 'Advanced_Settings');
     }
 
     /**
      * Initialize facet settings for the home page.
-     *
-     * @return void
      */
-    public function initHomePageFacets()
+    public function initHomePageFacets(): void
     {
         // Load Advanced settings if HomePage settings are missing (legacy support):
         if (!$this->initFacetList('HomePage', 'HomePage_Settings')) {
@@ -474,10 +425,8 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Initialize facet settings for the new items page.
-     *
-     * @return void
      */
-    public function initNewItemsFacets()
+    public function initNewItemsFacets(): void
     {
         // Load Advanced settings if NewItems settings are missing (fallback to defaults):
         if (!$this->initFacetList('NewItems', 'NewItems_Settings')) {
@@ -488,17 +437,15 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Add filters to the object based on values found in the request object.
      *
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
-    protected function initFilters($request)
+    protected function initFilters(array $request): void
     {
         // Use the default behavior of the parent class, but add support for the
         // special illustrations filter.
         parent::initFilters($request);
-        switch ($request->get('illustration', -1)) {
+        switch ($request['illustration'] ?? -1) {
             case 1:
                 $this->addFilter('illustrated:Illustrated');
                 break;
@@ -513,10 +460,8 @@ class Params extends \VuFind\Search\Base\Params
      * be retrieved.
      *
      * @param array $ids Record IDs to load
-     *
-     * @return void
      */
-    public function setQueryIDs($ids)
+    public function setQueryIDs(array $ids): void
     {
         // No need for spell checking or highlighting on an ID query!
         $this->getOptions()->spellcheckEnabled(false);
@@ -539,10 +484,8 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Get the maximum number of IDs that may be sent to setQueryIDs (-1 for no
      * limit).
-     *
-     * @return int
      */
-    public function getQueryIDLimit()
+    public function getQueryIDLimit(): int
     {
         $config = $this->configManager->getConfigArray($this->getOptions()->getMainIni());
         return $config['Index']['maxBooleanClauses'] ?? 1024;
@@ -552,10 +495,8 @@ class Params extends \VuFind\Search\Base\Params
      * Normalize sort parameters.
      *
      * @param string $sort Sort parameter
-     *
-     * @return string
      */
-    protected function normalizeSort($sort)
+    protected function normalizeSort(string $sort): string
     {
         $tieBreaker = $this->getOptions()->getSortTieBreaker();
         if ($tieBreaker) {
@@ -591,10 +532,8 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
-    public function getBackendParameters()
+    public function getBackendParameters(): ParamBag
     {
         $backendParams = new ParamBag();
 
@@ -668,6 +607,14 @@ class Params extends \VuFind\Search\Base\Params
             $backendParams->set('facet', 'true');
         }
 
+        if ($statsFields = $this->getStatsFields()) {
+            $backendParams->add('stats', 'true');
+
+            foreach ($statsFields as $statsField) {
+                $backendParams->add('stats.field', $statsField);
+            }
+        }
+
         return $backendParams;
     }
 
@@ -675,20 +622,16 @@ class Params extends \VuFind\Search\Base\Params
      * Set pivot facet fields to use for visual results.
      *
      * @param string $facets A comma-separated list of fields
-     *
-     * @return void
      */
-    public function setPivotFacets($facets)
+    public function setPivotFacets(string $facets): void
     {
         $this->pivotFacets = $facets;
     }
 
     /**
      * Get pivot facet information for visual facets.
-     *
-     * @return string
      */
-    public function getPivotFacets()
+    public function getPivotFacets(): ?string
     {
         return $this->pivotFacets;
     }
@@ -700,10 +643,8 @@ class Params extends \VuFind\Search\Base\Params
      * @param string $value     Field value
      * @param string $operator  Operator (AND/OR/NOT)
      * @param bool   $translate Should we translate the label?
-     *
-     * @return array
      */
-    protected function formatFilterListEntry($field, $value, $operator, $translate)
+    protected function formatFilterListEntry(string $field, string $value, string $operator, bool $translate): array
     {
         $filter = parent::formatFilterListEntry(
             $field,
@@ -724,8 +665,8 @@ class Params extends \VuFind\Search\Base\Params
             // Case insensitive case: [x TO y] OR [X TO Y]; convert
             // only if values in both ranges match up!
             if (
-                strtolower($matches[3]) == strtolower($matches[1])
-                && strtolower($matches[4]) == strtolower($matches[2])
+                strtolower($matches[3]) === strtolower($matches[1])
+                && strtolower($matches[4]) === strtolower($matches[2])
             ) {
                 $filter['displayText'] = $matches[1] . ' - ' . $matches[2];
             }
@@ -773,13 +714,11 @@ class Params extends \VuFind\Search\Base\Params
      * @param ?array $include        List of checkbox filters to return (null for all)
      * @param bool   $includeDynamic Should we include dynamically-generated
      * checkboxes that are not part of the include list above?
-     *
-     * @return array
      */
     public function getCheckboxFacets(
         ?array $include = null,
         bool $includeDynamic = true
-    ) {
+    ): array {
         // Grab checkbox facet details using the standard method:
         $facets = parent::getCheckboxFacets($include, $includeDynamic);
 

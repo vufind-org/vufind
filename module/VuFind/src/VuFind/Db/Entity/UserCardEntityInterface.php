@@ -44,8 +44,6 @@ interface UserCardEntityInterface extends EntityInterface
 {
     /**
      * ID getter (returns null if the entity has not been saved/populated yet).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
@@ -53,15 +51,11 @@ interface UserCardEntityInterface extends EntityInterface
      * Card name setter.
      *
      * @param string $cardName User card name.
-     *
-     * @return static
      */
     public function setCardName(string $cardName): static;
 
     /**
      * Get user card name.
-     *
-     * @return string
      */
     public function getCardName(): string;
 
@@ -69,15 +63,11 @@ interface UserCardEntityInterface extends EntityInterface
      * Catalog username setter.
      *
      * @param string $catUsername Catalog username
-     *
-     * @return static
      */
     public function setCatUsername(string $catUsername): static;
 
     /**
      * Get catalog username.
-     *
-     * @return string
      */
     public function getCatUsername(): string;
 
@@ -85,15 +75,11 @@ interface UserCardEntityInterface extends EntityInterface
      * Raw catalog password setter.
      *
      * @param ?string $catPassword Cat password
-     *
-     * @return static
      */
     public function setRawCatPassword(?string $catPassword): static;
 
     /**
      * Get raw catalog password.
-     *
-     * @return ?string
      */
     public function getRawCatPassword(): ?string;
 
@@ -101,15 +87,11 @@ interface UserCardEntityInterface extends EntityInterface
      * Encrypted catalog password setter.
      *
      * @param ?string $passEnc Encrypted password
-     *
-     * @return static
      */
     public function setCatPassEnc(?string $passEnc): static;
 
     /**
      * Get encrypted catalog password.
-     *
-     * @return ?string
      */
     public function getCatPassEnc(): ?string;
 
@@ -117,15 +99,11 @@ interface UserCardEntityInterface extends EntityInterface
      * Home library setter.
      *
      * @param ?string $homeLibrary Home library
-     *
-     * @return static
      */
     public function setHomeLibrary(?string $homeLibrary): static;
 
     /**
      * Get home library.
-     *
-     * @return ?string
      */
     public function getHomeLibrary(): ?string;
 
@@ -133,15 +111,11 @@ interface UserCardEntityInterface extends EntityInterface
      * Created date setter.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static;
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime;
 
@@ -149,15 +123,11 @@ interface UserCardEntityInterface extends EntityInterface
      * Set time the card is saved.
      *
      * @param DateTime $dateTime Saved date and time
-     *
-     * @return static
      */
     public function setSaved(DateTime $dateTime): static;
 
     /**
      * Get saved time.
-     *
-     * @return DateTime
      */
     public function getSaved(): DateTime;
 
@@ -165,15 +135,11 @@ interface UserCardEntityInterface extends EntityInterface
      * User setter.
      *
      * @param UserEntityInterface $user User that owns card
-     *
-     * @return static
      */
     public function setUser(UserEntityInterface $user): static;
 
     /**
      * User getter.
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface;
 }

@@ -32,11 +32,11 @@ namespace VuFind\Recommend;
 
 use VuFind\Search\Base\DateRangeOptionsInterface;
 use VuFind\Search\Solr\HierarchicalFacetHelper;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Solr\Utils as SolrUtils;
 
 use function get_class;
 use function in_array;
-use function intval;
 use function is_array;
 
 /**
@@ -80,6 +80,12 @@ class SideFacets extends AbstractFacets
      * @var array
      */
     protected $numericRangeFacets = [];
+
+    /**
+     * Associative array with range facets that should include values from stats as default range.
+     * Keys are the facets the stats should be used for. Values are the fields the stats are acquired from.
+     */
+    protected array $rangeStatFacets = [];
 
     /**
      * Main facet configuration.
@@ -152,6 +158,7 @@ class SideFacets extends AbstractFacets
      * @param ?HierarchicalFacetHelper              $hierarchicalFacetHelper Helper for handling
      * hierarchical facets
      */
+    #[Autowire]
     public function __construct(
         \VuFind\Config\ConfigManagerInterface $configManager,
         protected ?HierarchicalFacetHelper $hierarchicalFacetHelper = null
@@ -176,30 +183,33 @@ class SideFacets extends AbstractFacets
         $showDynamicCheckboxFacets = $settings[3] ?? true;
 
         // Load the desired facet information...
-        $config = $this->configManager->getConfigObject($iniName);
+        $config = $this->configManager->getConfigArray($iniName);
 
         // All standard facets to display:
-        $this->mainFacets = isset($config->$mainSection) ?
-            $config->$mainSection->toArray() : [];
+        $this->mainFacets = $config[$mainSection] ?? [];
 
         // Load boolean configurations:
         $this->loadBooleanConfigs($config, array_keys($this->mainFacets));
 
         // Get a list of fields that should be displayed as ranges rather than
         // standard facet lists.
-        if (isset($config->SpecialFacets->dateRange)) {
-            $this->dateFacets = $config->SpecialFacets->dateRange->toArray();
+        if (isset($config['SpecialFacets']['dateRange'])) {
+            $this->dateFacets = $config['SpecialFacets']['dateRange'];
         }
-        if (isset($config->SpecialFacets->fullDateRange)) {
-            $this->fullDateFacets = $config->SpecialFacets->fullDateRange->toArray();
+        if (isset($config['SpecialFacets']['fullDateRange'])) {
+            $this->fullDateFacets = $config['SpecialFacets']['fullDateRange'];
         }
-        if (isset($config->SpecialFacets->genericRange)) {
-            $this->genericRangeFacets
-                = $config->SpecialFacets->genericRange->toArray();
+        if (isset($config['SpecialFacets']['genericRange'])) {
+            $this->genericRangeFacets = $config['SpecialFacets']['genericRange'];
         }
-        if (isset($config->SpecialFacets->numericRange)) {
-            $this->numericRangeFacets
-                = $config->SpecialFacets->numericRange->toArray();
+        if (isset($config['SpecialFacets']['numericRange'])) {
+            $this->numericRangeFacets = $config['SpecialFacets']['numericRange'];
+        }
+        foreach ($config['SpecialFacets']['includeStats'] ?? [] as $includeStatsConfig) {
+            $configParts = explode(':', $includeStatsConfig);
+            $facetName = $configParts[0];
+            $statsField = $configParts[1] ?? $facetName;
+            $this->rangeStatFacets[$facetName] = $statsField;
         }
 
         // Checkbox facets:
@@ -208,9 +218,8 @@ class SideFacets extends AbstractFacets
             $checkboxSection = substr($checkboxSection, 1);
             $flipCheckboxes = true;
         }
-        $this->checkboxFacets
-            = ($checkboxSection && isset($config->$checkboxSection))
-            ? $config->$checkboxSection->toArray() : [];
+        $this->checkboxFacets = ($checkboxSection && isset($config[$checkboxSection]))
+            ? $config[$checkboxSection] : [];
         if ($flipCheckboxes) {
             $this->checkboxFacets = array_flip($this->checkboxFacets);
         }
@@ -220,33 +229,29 @@ class SideFacets extends AbstractFacets
         ) {
             $this->showDynamicCheckboxFacets = false;
         }
-        $this->showCheckboxFacetCounts = (bool)($config->Results_Settings->checkboxFacetCounts ?? false);
+        $this->showCheckboxFacetCounts = (bool)($config['Results_Settings']['checkboxFacetCounts'] ?? false);
 
         // Show more settings:
-        if (isset($config->Results_Settings->showMore)) {
-            $this->showMoreSettings
-                = $config->Results_Settings->showMore->toArray();
+        if (isset($config['Results_Settings']['showMore'])) {
+            $this->showMoreSettings = $config['Results_Settings']['showMore'];
         }
-        if (isset($config->Results_Settings->showMoreInLightbox)) {
-            $this->showInLightboxSettings
-                = $config->Results_Settings->showMoreInLightbox->toArray();
+        if (isset($config['Results_Settings']['showMoreInLightbox'])) {
+            $this->showInLightboxSettings = $config['Results_Settings']['showMoreInLightbox'];
         }
 
         // Collapsed facets:
-        if (isset($config->Results_Settings->collapsedFacets)) {
-            $this->collapsedFacets = $config->Results_Settings->collapsedFacets;
+        if (isset($config['Results_Settings']['collapsedFacets'])) {
+            $this->collapsedFacets = $config['Results_Settings']['collapsedFacets'];
         }
 
         // Hierarchical facets:
-        if (isset($config->SpecialFacets->hierarchical)) {
-            $this->hierarchicalFacets
-                = $config->SpecialFacets->hierarchical->toArray();
+        if (isset($config['SpecialFacets']['hierarchical'])) {
+            $this->hierarchicalFacets = $config['SpecialFacets']['hierarchical'];
         }
 
         // Hierarchical facet sort options:
-        if (isset($config->SpecialFacets->hierarchicalFacetSortOptions)) {
-            $this->hierarchicalFacetSortOptions
-                = $config->SpecialFacets->hierarchicalFacetSortOptions->toArray();
+        if (isset($config['SpecialFacets']['hierarchicalFacetSortOptions'])) {
+            $this->hierarchicalFacetSortOptions = $config['SpecialFacets']['hierarchicalFacetSortOptions'];
         }
     }
 
@@ -258,16 +263,14 @@ class SideFacets extends AbstractFacets
      * be needed.
      *
      * @param \VuFind\Search\Base\Params $params  Search parameter object
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
-    public function init($params, $request)
+    public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         $mainFacets = $this->mainFacets;
         $checkboxFacets = $this->checkboxFacets;
-        if ($request != null && ($enabledFacets = $request->get('enabledFacets', null)) !== null) {
+        if ($request != null && ($enabledFacets = $request['enabledFacets'] ?? null) !== null) {
             $mainFacets = array_intersect_key($mainFacets, array_flip($enabledFacets));
             $checkboxFacets = array_intersect_key($checkboxFacets, array_flip($enabledFacets));
         }
@@ -284,6 +287,9 @@ class SideFacets extends AbstractFacets
         }
         foreach ($checkboxFacets as $name => $desc) {
             $params->addCheckboxFacet($name, $desc);
+        }
+        foreach ($this->rangeStatFacets as $statsField) {
+            $params->addStatsField($statsField);
         }
         $params->toggleCheckboxFacetCounts($this->showCheckboxFacetCounts);
     }
@@ -432,9 +438,9 @@ class SideFacets extends AbstractFacets
         // default. If neither is found, initialize return value to null.
         $val = null;
         if (isset($this->showMoreSettings[$facetName])) {
-            $val = intval($this->showMoreSettings[$facetName]);
+            $val = (int)($this->showMoreSettings[$facetName]);
         } elseif (isset($this->showMoreSettings['*'])) {
-            $val = intval($this->showMoreSettings['*']);
+            $val = (int)($this->showMoreSettings['*']);
         }
 
         // Validate the return value, using default if missing/invalid
@@ -472,6 +478,7 @@ class SideFacets extends AbstractFacets
     protected function getRangeFacets($property)
     {
         $filters = $this->results->getParams()->getRawFilters();
+        $statFields = $this->results->getFieldStats();
         $result = [];
         if (isset($this->$property) && is_array($this->$property)) {
             foreach ($this->$property as $current) {
@@ -483,6 +490,23 @@ class SideFacets extends AbstractFacets
                             $to = $range['to'] == '*' ? '' : $range['to'];
                             break;
                         }
+                    }
+                } elseif (
+                    ($statField = $this->rangeStatFacets[$current] ?? null)
+                    && ($facetStats = $statFields[$statField] ?? null)
+                ) {
+                    $options =  $this->results->getParams()->getOptions();
+                    if ($min = $facetStats['min'] ?? null) {
+                        if ($minAllowedValue = $options->getDateRangeSliderMinValue($current)) {
+                            $min = max($minAllowedValue, $min);
+                        }
+                        $from = $min;
+                    }
+                    if ($max = $facetStats['max'] ?? null) {
+                        if ($maxAllowedValue = $options->getDateRangeSliderMaxValue($current)) {
+                            $max = min($maxAllowedValue, $max);
+                        }
+                        $to = $max;
                     }
                 }
                 $result[$current] = [$from, $to];
@@ -515,8 +539,6 @@ class SideFacets extends AbstractFacets
      * Get the result count for a checkbox facet.
      *
      * @param string $facet Facet
-     *
-     * @return ?int
      */
     public function getCheckboxFacetCount(string $facet): ?int
     {
@@ -548,8 +570,8 @@ class SideFacets extends AbstractFacets
                     $itemValue == $value
                     || ($truncate
                     && preg_match('/^' . preg_quote($value, '/') . '/', $item['value']))
-                    || ($item['value'] == 'true' && $value == '1')
-                    || ($item['value'] == 'false' && $value == '0')
+                    || ($item['value'] == 'true' && $value === '1')
+                    || ($item['value'] == 'false' && $value === '0')
                 ) {
                     $count += $item['count'];
                 }

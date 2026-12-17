@@ -120,7 +120,7 @@ trait MarcAdvancedTrait
      */
     public function getAllSubjectHeadings($extended = false)
     {
-        if (($this->mainConfig->Record->marcSubjectHeadingsSort ?? '') === 'numerical') {
+        if (($this->mainConfig['Record']['marcSubjectHeadingsSort'] ?? '') === 'numerical') {
             $returnValues = $this->getAllSubjectHeadingsNumericalOrder($extended);
         } else {
             // Default | value === 'record'
@@ -144,8 +144,6 @@ trait MarcAdvancedTrait
      *  - heading: the actual subject heading chunks
      *  - type: heading type
      *  - source: source vocabulary
-     *
-     * @return array
      */
     protected function getAllSubjectHeadingsRecordOrder(bool $extended = false): array
     {
@@ -174,8 +172,6 @@ trait MarcAdvancedTrait
      *  - heading: the actual subject heading chunks
      *  - type: heading type
      *  - source: source vocabulary
-     *
-     * @return array
      */
     protected function getAllSubjectHeadingsNumericalOrder(bool $extended = false): array
     {
@@ -207,8 +203,6 @@ trait MarcAdvancedTrait
      *                          - heading: the actual subject heading chunks - type:
      *                          heading type - source: source vocabulary
      * @param string $fieldType Type of the field
-     *
-     * @return ?array
      */
     protected function processSubjectHeadings(
         array $field,
@@ -407,8 +401,8 @@ trait MarcAdvancedTrait
     public function getNewerTitles()
     {
         // If the MARC links are being used, return blank array
-        $fieldsNames = isset($this->mainConfig->Record->marc_links)
-            ? array_map('trim', explode(',', $this->mainConfig->Record->marc_links))
+        $fieldsNames = isset($this->mainConfig['Record']['marc_links'])
+            ? array_map('trim', explode(',', $this->mainConfig['Record']['marc_links']))
             : [];
         return in_array('785', $fieldsNames) ? [] : parent::getNewerTitles();
     }
@@ -451,8 +445,8 @@ trait MarcAdvancedTrait
     public function getPreviousTitles()
     {
         // If the MARC links are being used, return blank array
-        $fieldsNames = isset($this->mainConfig->Record->marc_links)
-            ? array_map('trim', explode(',', $this->mainConfig->Record->marc_links))
+        $fieldsNames = isset($this->mainConfig['Record']['marc_links'])
+            ? array_map('trim', explode(',', $this->mainConfig['Record']['marc_links']))
             : [];
         return in_array('780', $fieldsNames) ? [] : parent::getPreviousTitles();
     }
@@ -720,10 +714,10 @@ trait MarcAdvancedTrait
     public function getAllRecordLinks()
     {
         // Load configurations:
-        $fieldsNames = isset($this->mainConfig->Record->marc_links)
-            ? explode(',', $this->mainConfig->Record->marc_links) : [];
+        $fieldsNames = isset($this->mainConfig['Record']['marc_links'])
+            ? explode(',', $this->mainConfig['Record']['marc_links']) : [];
         $useVisibilityIndicator
-            = $this->mainConfig->Record->marc_links_use_visibility_indicator ?? true;
+            = $this->mainConfig['Record']['marc_links_use_visibility_indicator'] ?? true;
 
         $retVal = [];
         foreach ($fieldsNames as $value) {
@@ -807,7 +801,7 @@ trait MarcAdvancedTrait
             return false;
         }
 
-        $linkTypeSetting = $this->mainConfig->Record->marc_links_link_types
+        $linkTypeSetting = $this->mainConfig['Record']['marc_links_link_types']
             ?? 'id,oclc,dlc,isbn,issn,title';
         $linkTypes = explode(',', $linkTypeSetting);
         $linkFields = $this->getSubfields($field, 'w');
@@ -845,7 +839,7 @@ trait MarcAdvancedTrait
                     if ($isbn = $this->getSubfield($field, 'z')) {
                         $link = [
                             'type' => 'isn', 'value' => $isbn,
-                            'exclude' => $this->getUniqueId(),
+                            'exclude' => $this->getUniqueID(),
                         ];
                     }
                     break;
@@ -853,7 +847,7 @@ trait MarcAdvancedTrait
                     if ($issn = $this->getSubfield($field, 'x')) {
                         $link = [
                             'type' => 'isn', 'value' => $issn,
-                            'exclude' => $this->getUniqueId(),
+                            'exclude' => $this->getUniqueID(),
                         ];
                     }
                     break;
@@ -972,7 +966,7 @@ trait MarcAdvancedTrait
         foreach ($instructions as $key => $details) {
             foreach ($fields[$details['field']] as $i => $currentField) {
                 if (!isset($matches[$i])) {
-                    $matches[$i] = ['id' => $this->getUniqueId()];
+                    $matches[$i] = ['id' => $this->getUniqueID()];
                 }
                 $matches[$i][$key] = $this->extractSingleMarcDetail(
                     $currentField,
@@ -1099,8 +1093,6 @@ trait MarcAdvancedTrait
 
     /**
      * Get the full titles of the record in alternative scripts.
-     *
-     * @return array
      */
     public function getTitlesAltScript(): array
     {
@@ -1111,8 +1103,6 @@ trait MarcAdvancedTrait
     /**
      * Get the full titles of the record including section and part information in
      * alternative scripts.
-     *
-     * @return array
      */
     public function getFullTitlesAltScript(): array
     {
@@ -1122,8 +1112,6 @@ trait MarcAdvancedTrait
 
     /**
      * Get the short (pre-subtitle) title of the record in alternative scripts.
-     *
-     * @return array
      */
     public function getShortTitlesAltScript(): array
     {
@@ -1132,8 +1120,6 @@ trait MarcAdvancedTrait
 
     /**
      * Get the subtitle of the record in alternative script.
-     *
-     * @return array
      */
     public function getSubtitlesAltScript(): array
     {
@@ -1142,8 +1128,6 @@ trait MarcAdvancedTrait
 
     /**
      * Get the text of the part/section portion of the title in alternative scripts.
-     *
-     * @return array
      */
     public function getTitleSectionsAltScript(): array
     {
@@ -1168,8 +1152,6 @@ trait MarcAdvancedTrait
      * @param array $indFilter Array with up to 2 keys ('1', and '2') with an array as their value
      * containing what to match on in the marc indicator.
      * ex: ['1' => ['0','1']] would filter ind1 with 0 or 1
-     *
-     * @return bool
      */
     protected function checkIndicatorFilter($marc_data, $indFilter): bool
     {
@@ -1189,8 +1171,6 @@ trait MarcAdvancedTrait
      *
      * @param array $marc_data MARC data for a specific field
      * @param array $indData   Indicator filters as described in getMarcFieldWithInd()
-     *
-     * @return bool
      */
     protected function checkIndicatorFilters($marc_data, $indData): bool
     {

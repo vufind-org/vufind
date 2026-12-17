@@ -44,8 +44,6 @@ class SummonTopicsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting topic results.
-     *
-     * @return void
      */
     public function testGetResults(): void
     {
@@ -59,19 +57,17 @@ class SummonTopicsTest extends \PHPUnit\Framework\TestCase
             ->willReturn('Summon');
         $obj->process($results);
         $results->expects($this->once())->method('getTopicRecommendations')
-            ->willReturn(false);
-        $this->assertFalse($obj->getResults());
+            ->willReturn([]);
+        $this->assertEquals([], $obj->getResults());
     }
 
     /**
      * Test init.
-     *
-     * @return void
      */
     public function testInit(): void
     {
         $parms = $this->createMock(\VuFind\Search\Base\Params::class);
-        $request = $this->createMock(\Laminas\Stdlib\Parameters::class);
+        $request = [];
         $options = $this->getMockBuilder(\VuFind\Search\Summon\Options::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['getSearchAction', 'setMaxTopicRecommendations'])
@@ -89,8 +85,6 @@ class SummonTopicsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test to configure SummonResults.
-     *
-     * @return void
      */
     public function testconfigureSummonResults(): void
     {

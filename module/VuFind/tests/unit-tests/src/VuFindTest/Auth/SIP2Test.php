@@ -32,7 +32,6 @@ namespace VuFindTest\Auth;
 use Laminas\Http\Request;
 use VuFind\Auth\ILSAuthenticator;
 use VuFind\Auth\SIP2;
-use VuFind\Config\Config;
 
 /**
  * SIP2 authentication test class.
@@ -49,20 +48,16 @@ class SIP2Test extends \PHPUnit\Framework\TestCase
      * Get an authentication object.
      *
      * @param ?array $config Configuration to use (null for default)
-     *
-     * @return SIP2
      */
     public function getAuthObject(?array $config = null): SIP2
     {
         $obj = new SIP2($this->createMock(ILSAuthenticator::class));
-        $obj->setConfig(new Config($config ?? $this->getAuthConfig()));
+        $obj->setConfig($config ?? $this->getAuthConfig());
         return $obj;
     }
 
     /**
      * Get a working configuration for the LDAP object.
-     *
-     * @return array
      */
     public function getAuthConfig(): array
     {
@@ -78,8 +73,6 @@ class SIP2Test extends \PHPUnit\Framework\TestCase
      * individual parameters so we can test different scenarios).
      *
      * @param array $overrides Associative array of parameters to override.
-     *
-     * @return Request
      */
     protected function getLoginRequest(array $overrides = []): Request
     {
@@ -93,8 +86,6 @@ class SIP2Test extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank username.
-     *
-     * @return void
      */
     public function testLoginWithBlankUsername(): void
     {
@@ -106,8 +97,6 @@ class SIP2Test extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank password.
-     *
-     * @return void
      */
     public function testLoginWithBlankPassword(): void
     {

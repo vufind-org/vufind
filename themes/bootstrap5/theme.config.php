@@ -71,6 +71,7 @@ return [
         ['file' => 'covers.js', 'priority' => 410],
         ['file' => 'validation.js', 'priority' => 420],
         ['file' => 'copy_to_clipboard.js', 'priority' => 430],
+        ['file' => 'show_password.js', 'priority' => 440],
     ],
     /**
      * Configuration for a single or multiple favicons.
@@ -98,22 +99,14 @@ return [
      */
     'favicon' => 'vufind-favicon.ico',
     'helpers' => [
-        'factories' => [
-            'VuFind\View\Helper\Bootstrap5\BulkAction' => 'VuFind\View\Helper\Root\BulkActionFactory',
-            'VuFind\View\Helper\Bootstrap5\CopyToClipboardButton' => 'Laminas\ServiceManager\Factory\InvokableFactory',
-            'VuFind\View\Helper\Bootstrap5\Flashmessages' => 'VuFind\View\Helper\Root\FlashmessagesFactory',
-            'VuFind\View\Helper\Bootstrap5\Highlight' => 'Laminas\ServiceManager\Factory\InvokableFactory',
-            'VuFind\View\Helper\Bootstrap5\LayoutClass' => 'VuFind\View\Helper\Bootstrap5\LayoutClassFactory',
-            'VuFind\View\Helper\Bootstrap5\Search' => 'Laminas\ServiceManager\Factory\InvokableFactory',
-        ],
         'aliases' => [
-            'bulkAction' => 'VuFind\View\Helper\Bootstrap5\BulkAction',
-            'copyToClipboardButton' => 'VuFind\View\Helper\Bootstrap5\CopyToClipboardButton',
-            'flashmessages' => 'VuFind\View\Helper\Bootstrap5\Flashmessages',
-            'highlight' => 'VuFind\View\Helper\Bootstrap5\Highlight',
-            'layoutClass' => 'VuFind\View\Helper\Bootstrap5\LayoutClass',
-            'notices' => VuFind\View\Helper\Bootstrap5\Notices::class,
-            'search' => 'VuFind\View\Helper\Bootstrap5\Search',
+            'bulkAction' => \VuFind\View\Helper\Bootstrap5\BulkAction::class,
+            'copyToClipboardButton' => \VuFind\View\Helper\Bootstrap5\CopyToClipboardButton::class,
+            'flashmessages' => \VuFind\View\Helper\Bootstrap5\Flashmessages::class,
+            'highlight' => \VuFind\View\Helper\Bootstrap5\Highlight::class,
+            'layoutClass' => \VuFind\View\Helper\Bootstrap5\LayoutClass::class,
+            'notices' => \VuFind\View\Helper\Bootstrap5\Notices::class,
+            'search' => \VuFind\View\Helper\Bootstrap5\Search::class,
         ],
     ],
     'icons' => [
@@ -186,6 +179,10 @@ return [
             'collapse' => 'Collapse:_', // uses the icons below
             'collapse-close' => 'FontAwesome:chevron-up',
             'collapse-open' => 'FontAwesome:chevron-down',
+            'content-delete' => 'FontAwesome:trash',
+            'content-disabled' => 'FontAwesome:eye-slash',
+            'content-edit' => 'FontAwesome:edit',
+            'content-enabled' => 'FontAwesome:eye',
             'user-content' => 'FontAwesome:comment',
             'cover-replacement' => 'FontAwesome:question',
             'currency-eur' => 'FontAwesome:euro-sign',
@@ -199,7 +196,9 @@ return [
             'currency-usd' => 'FontAwesome:dollar-sign',
             'currency-won' => 'FontAwesome:won-sign',
             'currency-yen' => 'FontAwesome:yen-sign',
-            'dropdown-caret' => 'FontAwesome:caret-down',
+            'dropdown-caret' => 'Alias:dropdown-open', // deprecated, use dropdown-open instead
+            'dropdown-close' => 'FontAwesome:caret-up',
+            'dropdown-open' => 'FontAwesome:caret-down',
             'explain' => 'FontAwesome:question-circle',
             'export' => 'FontAwesome:up-right-from-square',
             'external-link' => 'FontAwesome:link',
@@ -304,6 +303,8 @@ return [
             'page-next-rtl' => 'FontAwesome:angle-left',
             'page-prev' => 'FontAwesome:angle-left',
             'page-prev-rtl' => 'FontAwesome:angle-right',
+            'password-hidden' => 'FontAwesome:eye-slash',
+            'password-shown' => 'FontAwesome:eye',
             'place-hold' => 'FontAwesome:flag',
             'place-ill-request' => 'FontAwesome:right-left',
             'place-recall' => 'FontAwesome:flag',

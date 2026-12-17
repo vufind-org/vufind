@@ -35,6 +35,7 @@ use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\UserServiceInterface;
 use VuFind\Exception\Auth as AuthException;
 use VuFind\Exception\ILS as ILSException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * ILS authentication module.
@@ -62,6 +63,7 @@ class ILS extends AbstractBase
      * @param \VuFind\Auth\ILSAuthenticator $authenticator      ILS authenticator
      * @param ?EmailAuthenticator           $emailAuthenticator Email authenticator
      */
+    #[Autowire]
     public function __construct(
         \VuFind\ILS\Connection $connection,
         protected \VuFind\Auth\ILSAuthenticator $authenticator,
@@ -126,38 +128,31 @@ class ILS extends AbstractBase
         $username = trim($request->getPost()->get('username', ''));
         $password = trim($request->getPost()->get('password', ''));
         $loginMethod = $this->getILSLoginMethod();
-        $rememberMe = (bool)$request->getPost()->get('remember_me', false);
 
-        return $this->handleLogin($username, $password, $loginMethod, $rememberMe);
+        return $this->handleLogin($username, $password, $loginMethod);
     }
 
     /**
      * Does this authentication method support password recovery.
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function supportsPasswordRecovery(?string $target = null)
+    #[\Override]
+    public function supportsPasswordRecovery(?string $target = null): bool
     {
-        $recoveryConfig = $this->getCatalog()->checkFunction('resetPassword');
-        return (bool)$recoveryConfig;
+        return !empty($this->getCatalog()->checkFunction('resetPassword'));
     }
 
     /**
      * Does this authentication method support password changing.
-     *
-     * @return bool
      */
-    public function supportsPasswordChange()
+    public function supportsPasswordChange(): bool
     {
         try {
-            return false !== $this->getCatalog()->checkFunction(
+            return !empty($this->getCatalog()->checkFunction(
                 'changePassword',
                 ['patron' => $this->authenticator->getStoredCatalogCredentials()]
-            );
+            ));
         } catch (ILSException $e) {
             return false;
         }
@@ -167,15 +162,13 @@ class ILS extends AbstractBase
      * Password policy for a new password (e.g. minLength, maxLength).
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return array
      */
     public function getPasswordPolicy(?string $target = null): array
     {
         // If a target is specified, use an arbitrary cat_username with the current target prefix:
         $patron = $target ? ['cat_username' => "$target.123"] : $this->getLoggedInPatron();
-        $policy = $this->getCatalog()->getPasswordPolicy($patron);
-        if ($policy === false) {
+        $policy = $this->getCatalog()->getPasswordPolicy($patron ?? []);
+        if (!$policy) {
             return parent::getPasswordPolicy();
         }
         if (isset($policy['pattern']) && empty($policy['hint'])) {
@@ -308,8 +301,6 @@ class ILS extends AbstractBase
      * @param string $target      MultiILS login target
      * @param string $username    User name
      * @param string $loginMethod Login method
-     *
-     * @return ?array
      */
     protected function handlePreAuthentication(
         string $target,
@@ -350,12 +341,11 @@ class ILS extends AbstractBase
      * @param string $username    User name
      * @param string $password    Password
      * @param string $loginMethod Login method
-     * @param bool   $rememberMe  Whether to remember the login
      *
      * @throws AuthException
      * @return UserEntityInterface Processed User object.
      */
-    protected function handleLogin($username, $password, $loginMethod, $rememberMe)
+    protected function handleLogin($username, $password, $loginMethod)
     {
         if ($password == '') {
             throw new AuthException('authentication_error_blank');
@@ -456,7 +446,7 @@ class ILS extends AbstractBase
     protected function validatePasswordUpdate($params, ?string $target = null)
     {
         // Needs a password
-        if (trim($params['password']) == '') {
+        if (trim($params['password']) === '') {
             throw new AuthException('Password cannot be blank');
         }
         // Passwords don't match
@@ -488,6 +478,6 @@ class ILS extends AbstractBase
     protected function getUsernameField()
     {
         $config = $this->getConfig();
-        return $config->Authentication->ILS_username_field ?? 'cat_username';
+        return $config['Authentication']['ILS_username_field'] ?? 'cat_username';
     }
 }

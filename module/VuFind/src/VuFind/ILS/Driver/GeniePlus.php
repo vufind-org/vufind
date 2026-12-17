@@ -87,7 +87,6 @@ class GeniePlus extends AbstractAPI
     /**
      * Support method for init(): make sure we have a valid configuration.
      *
-     * @return void
      * @throws ILSException
      */
     protected function validateConfiguration(): void
@@ -147,7 +146,6 @@ class GeniePlus extends AbstractAPI
     /**
      * Renew the OAuth access token needed by the API.
      *
-     * @return void
      * @throws ILSException
      */
     protected function renewAccessToken(): void
@@ -231,8 +229,6 @@ class GeniePlus extends AbstractAPI
      * Extract display values from an API response field.
      *
      * @param array $field Array of values from API
-     *
-     * @return array
      */
     protected function extractDisplayValues($field): array
     {
@@ -247,8 +243,6 @@ class GeniePlus extends AbstractAPI
      * representing 852 fields (indexed by subfield code).
      *
      * @param array $record Record from API response
-     *
-     * @return array
      */
     protected function apiStatusRecordToArray($record): array
     {
@@ -324,8 +318,6 @@ class GeniePlus extends AbstractAPI
      * Get the search path to query a template.
      *
      * @param string $template Name of template to query
-     *
-     * @return string
      */
     protected function getTemplateQueryPath(string $template): string
     {
@@ -402,9 +394,8 @@ class GeniePlus extends AbstractAPI
      * @return mixed     On success, an associative array with the following keys:
      * id, availability (boolean), status, location, reserve, callnumber, duedate,
      * number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         return $this->getStatus($id);
@@ -419,9 +410,8 @@ class GeniePlus extends AbstractAPI
      * @param string $id The record id to retrieve the info for
      *
      * @return mixed     An array with the acquisitions data on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         // Not supported here:
@@ -436,10 +426,9 @@ class GeniePlus extends AbstractAPI
      * @param array  $params   Optional feature-specific parameters (array)
      *
      * @return array An array with key-value pairs.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getConfig($function, $params = [])
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    public function getConfig(string $function, array $params = []): array
     {
         if ('getMyTransactions' === $function) {
             return $this->config['Transactions'] ?? [
@@ -447,7 +436,7 @@ class GeniePlus extends AbstractAPI
             ];
         }
 
-        return false;
+        return [];
     }
 
     /**
@@ -459,7 +448,7 @@ class GeniePlus extends AbstractAPI
      * @param string $password The patron password
      *
      * @throws ILSException
-     * @return mixed           Associative array of patron info on successful login,
+     * @return ?array          Associative array of patron info on successful login,
      * null on unsuccessful login.
      */
     public function patronLogin($username, $password)

@@ -38,6 +38,7 @@ use VuFind\Db\Service\ResourceTagsServiceInterface;
 use VuFind\Db\Service\UserListServiceInterface;
 use VuFind\Db\Service\UserServiceInterface;
 use VuFind\Favorites\FavoritesService;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * User account service.
@@ -57,6 +58,7 @@ class UserAccountService implements DbServiceAwareInterface
      *
      * @param FavoritesService $favoritesService Favorites service
      */
+    #[Autowire]
     public function __construct(protected FavoritesService $favoritesService)
     {
     }
@@ -67,8 +69,6 @@ class UserAccountService implements DbServiceAwareInterface
      * @param UserEntityInterface $user           User to delete
      * @param bool                $removeComments Whether to remove user's comments
      * @param bool                $removeRatings  Whether to remove user's ratings
-     *
-     * @return void
      */
     public function purgeUserData(
         UserEntityInterface $user,

@@ -29,8 +29,6 @@
 
 namespace VuFind\UrlShortener;
 
-use Laminas\ServiceManager\Factory\InvokableFactory;
-
 /**
  * URL shortener plugin manager.
  *
@@ -42,26 +40,6 @@ use Laminas\ServiceManager\Factory\InvokableFactory;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'none' => None::class,
-        'database' => Database::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        None::class => InvokableFactory::class,
-        Database::class => DatabaseFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

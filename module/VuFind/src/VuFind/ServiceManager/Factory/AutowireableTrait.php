@@ -44,19 +44,14 @@ trait AutowireableTrait
 {
     /**
      * Autowireability of known services.
-     *
-     * @var array
      */
     protected array $autowireable = [
-        'DoctrineModule\Cache\LaminasStorageCache' => false,
     ];
 
     /**
      * Is the provided class name compatible with autowiring?
      *
      * @param string $requestedName Name of service
-     *
-     * @return bool
      */
     public function isAutowireable(string $requestedName): bool
     {

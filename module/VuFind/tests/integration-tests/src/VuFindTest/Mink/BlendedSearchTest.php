@@ -120,8 +120,6 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testSearch.
-     *
-     * @return \Iterator
      */
     public static function getSearchData(): \Iterator
     {
@@ -158,8 +156,6 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
      * @param array  $queryParams    Query parameters
      * @param string $path           URL path
      * @param string $searchBoxLabel Label of the active search box
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getSearchData')]
     public function testSearch(array $queryParams, string $path, string $searchBoxLabel): void
@@ -241,8 +237,6 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test checkbox filters.
-     *
-     * @return void
      */
     public function testSearchCheckboxFilter(): void
     {
@@ -277,8 +271,6 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test advanced search (and Blender as default).
-     *
-     * @return void
      */
     public function testAdvancedSearch(): void
     {
@@ -329,7 +321,7 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
         // Go back and add another search term:
         $this->clickCss($page, '.adv_search_links a');
-        $this->clickcss($page, '.add_search_link');
+        $this->clickCss($page, '.add_search_link');
         $this->findCssAndSetValue($page, '#search_lookfor0_1', 'Award');
         $this->findCssAndSetValue($page, '#search_type0_1', 'Subject');
         $this->clickCss($page, '.adv-submit .btn-primary');
@@ -352,8 +344,6 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test disabled advanced search.
-     *
-     * @return void
      */
     public function testDisabledAdvancedSearch(): void
     {
@@ -380,8 +370,6 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test facet default values.
-     *
-     * @return void
      */
     public function testFacetDefaultValues(): void
     {
@@ -440,8 +428,6 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
      * Get expected labels for the first result pages.
      *
      * @param int $page Page (1 or 2)
-     *
-     * @return array
      */
     protected function getExpectedLabels(int $page): array
     {

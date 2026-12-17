@@ -45,26 +45,7 @@ class CspHeaderGeneratorTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\FixtureTrait;
 
     /**
-     * Nonce generator mock.
-     *
-     * @var \PHPUnit\Framework\MockObject&\VuFind\Security\NonceGenerator
-     */
-    protected $nonceGenerator;
-
-    /**
-     * Set up the tests.
-     *
-     * @return void
-     */
-    public function setUp(): void
-    {
-        $this->nonceGenerator = $this->createMock(\VuFind\Security\NonceGenerator::class);
-    }
-
-    /**
      * Test a basic ReportTo header configuration.
-     *
-     * @return void
      */
     public function testReportToHeaderSimple(): void
     {
@@ -84,8 +65,6 @@ class CspHeaderGeneratorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a ReportTo header configuration with two endpoints and three urls.
-     *
-     * @return void
      */
     public function testReportToHeaderComplex(): void
     {
@@ -116,8 +95,6 @@ class CspHeaderGeneratorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a basic Network Error Logging header configuration.
-     *
-     * @return void
      */
     public function testNetworkErrorLoggingHeaderSimple(): void
     {
@@ -137,8 +114,6 @@ class CspHeaderGeneratorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a Network Error Logging header configuration with custom params.
-     *
-     * @return void
      */
     public function testNetworkErrorLoggingHeaderComplex(): void
     {
@@ -160,8 +135,6 @@ class CspHeaderGeneratorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a Network Error Logging header configuration with falsy values.
-     *
-     * @return void
      */
     public function testNetworkErrorLoggingHeaderFalsyValues(): void
     {
@@ -185,14 +158,10 @@ class CspHeaderGeneratorTest extends \PHPUnit\Framework\TestCase
     /**
      * Build the CspHeaderGenerator object.
      *
-     * @param array $configData The contentsecuritypolicy.ini config data as an array
-     *
-     * @return CspHeaderGenerator
+     * @param array $config The contentsecuritypolicy.ini config data as an array
      */
-    protected function buildGenerator($configData)
+    protected function buildGenerator(array $config): CspHeaderGenerator
     {
-        $config = new \VuFind\Config\Config($configData);
-        $generator = new CspHeaderGenerator($config, $this->nonceGenerator);
-        return $generator;
+        return new CspHeaderGenerator($config, $this->createStub(\VuFind\Security\NonceGenerator::class));
     }
 }

@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Db\Migration;
 
+use Doctrine\DBAL\Platforms\AbstractPlatform;
 use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Db\Connection;
 use VuFind\Db\Migration\MigrationLoader;
@@ -50,13 +51,12 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a default mock Connection for use in getMockMigrationManager.
-     *
-     * @return MockObject&Connection
      */
     protected function getMockConnection(): MockObject&Connection
     {
         $mockConnection = $this->createMock(Connection::class);
-        $mockConnection->expects($this->once())->method('getDatabasePlatform')->willReturn(new \stdClass());
+        $mockPlatform = $this->createMock(AbstractPlatform::class);
+        $mockConnection->expects($this->once())->method('getDatabasePlatform')->willReturn($mockPlatform);
         return $mockConnection;
     }
 
@@ -67,8 +67,6 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
      * @param ?Connection      $connection Database connection (null for default mock)
      * @param ?MigrationLoader $loader     Migration loader (null for default mock)
      * @param string           $version    Target version number
-     *
-     * @return MockObject&MigrationManager
      */
     protected function getMockMigrationManager(
         array $methods,
@@ -78,7 +76,7 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
     ): MockObject&MigrationManager {
         $constructorArgs = [
             $connection ?? $this->getMockConnection(),
-            $loader ?? $this->createMock(MigrationLoader::class),
+            $loader ?? $this->createStub(MigrationLoader::class),
             $version,
         ];
         return $this->getMockBuilder(MigrationManager::class)
@@ -89,8 +87,6 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getMigrations() sort behavior.
-     *
-     * @return void
      */
     public function testGetMigrationsSorting(): void
     {
@@ -125,15 +121,13 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that applyMigrations calls applyMigration appropriately.
-     *
-     * @return void
      */
     public function testApplyMigrations(): void
     {
         $connection = $this->createMock(Connection::class);
         $manager = $this->getMockMigrationManager(['applyMigration']);
         $manager->expects($this->exactly(3))->method('applyMigration')->willReturnCallback(
-            function (string $migration, ?Connection $incomingConnection) use ($connection) {
+            function (string $migration, ?Connection $incomingConnection) use ($connection): string {
                 $this->assertEquals($connection, $incomingConnection);
                 return $migration;
             }
@@ -143,8 +137,6 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test flow of applyMigration() while mocking all database interactions.
-     *
-     * @return void
      */
     public function testApplyMigration(): void
     {
@@ -157,7 +149,7 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
             ->willReturn(['execute chunk 1', 'execute chunk 2']);
         $manager = $this->getMockMigrationManager(['logMigrationEvent', 'cleanUpMigrationEvents'], loader: $loader);
         $manager->expects($this->exactly(4))->method('logMigrationEvent')->willReturnCallback(
-            function ($incomingConnection, $name, $msg) use ($connection) {
+            function (?\VuFind\Db\Connection $incomingConnection, string $name, string $msg) use ($connection): string {
                 $this->assertEquals($connection, $incomingConnection);
                 return "log $name : $msg\n";
             }
@@ -182,8 +174,6 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getShortMigrationName().
-     *
-     * @return void
      */
     public function testGetShortMigrationName(): void
     {
@@ -195,8 +185,6 @@ class MigrationManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test markMigrationApplied().
-     *
-     * @return void
      */
     public function testMarkMigrationApplied(): void
     {

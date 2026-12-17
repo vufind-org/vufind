@@ -31,6 +31,7 @@
 namespace VuFind\ILS\Driver;
 
 use VuFind\Exception\ILS as ILSException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function call_user_func_array;
 use function func_get_args;
@@ -100,9 +101,7 @@ class MultiBackend extends AbstractMultiDriver
         'findReserves',
         'getCourses',
         'getDepartments',
-        'getFunds',
         'getInstructors',
-        'getNewItems',
         'getOfflineMode',
         'getSuppressedAuthorityRecords',
         'getSuppressedRecords',
@@ -116,6 +115,7 @@ class MultiBackend extends AbstractMultiDriver
      * @param \VuFind\Auth\ILSAuthenticator         $ilsAuth       ILS authenticator
      * @param PluginManager                         $driverManager ILS driver manager
      */
+    #[Autowire]
     public function __construct(
         \VuFind\Config\ConfigManagerInterface $configManager,
         protected \VuFind\Auth\ILSAuthenticator $ilsAuth,
@@ -238,9 +238,8 @@ class MultiBackend extends AbstractMultiDriver
      * @return array         On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $source = $this->getSource($id);
@@ -277,6 +276,7 @@ class MultiBackend extends AbstractMultiDriver
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         $source = $this->getSource($id);
@@ -313,38 +313,6 @@ class MultiBackend extends AbstractMultiDriver
             return $drivers[0];
         }
         return '';
-    }
-
-    /**
-     * Get New Items.
-     *
-     * Retrieve the IDs of items recently added to the catalog.
-     *
-     * @param int     $page    Page number of results to retrieve (counting starts at 1)
-     * @param int     $limit   The size of each page of results to retrieve
-     * @param int     $daysOld The maximum age of records to retrieve in days (max. 30)
-     * @param ?string $fundId  optional fund ID to use for limiting results (use a value
-     * returned by getFunds, or exclude for no limit); note that "fund" may be a
-     * misnomer - if funds are not an appropriate way to limit your new item
-     * results, you can return a different set of values from getFunds. The
-     * important thing is that this parameter supports an ID returned by getFunds,
-     * whatever that may mean.
-     *
-     * @return array       Associative array with 'count' and 'results' keys
-     *
-     * @deprecated
-     */
-    public function getNewItems($page, $limit, $daysOld, $fundId = null)
-    {
-        if ($driver = $this->getDriver($this->defaultDriver)) {
-            $result = $driver->getNewItems($page, $limit, $daysOld, $fundId);
-            if (isset($result['results'])) {
-                $result['results']
-                    = $this->addIdPrefixes($result['results'], $this->defaultDriver);
-            }
-            return $result;
-        }
-        throw new ILSException('No suitable backend driver found');
     }
 
     /**
@@ -671,14 +639,13 @@ class MultiBackend extends AbstractMultiDriver
      *
      * Returns the default request group
      *
-     * @param array $patron      Patron information returned by the patronLogin
-     * method.
-     * @param array $holdDetails Optional array, only passed in when getting a list
+     * @param array  $patron      Patron information returned by the patronLogin method.
+     * @param ?array $holdDetails Optional array, only passed in when getting a list
      * in the context of placing a hold; contains most of the same values passed to
      * placeHold, minus the patron data. May be used to limit the request group
      * options or may be ignored.
      *
-     * @return string A location ID
+     * @return false|string       The default request group for the patron.
      */
     public function getDefaultRequestGroup($patron, $holdDetails = null)
     {
@@ -992,7 +959,7 @@ class MultiBackend extends AbstractMultiDriver
      *
      * @return array An array with key-value pairs.
      */
-    public function getConfig($function, $params = [])
+    public function getConfig(string $function, array $params = []): array
     {
         $source = null;
         if (!empty($params)) {
@@ -1031,10 +998,8 @@ class MultiBackend extends AbstractMultiDriver
      * @param string $username The patron username
      * @param string $password The patron password
      *
-     * @return mixed           Associative array of patron info on successful login,
+     * @return ?array          Associative array of patron info on successful login,
      * null on unsuccessful login.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function patronLogin($username, $password)
     {
@@ -1058,7 +1023,7 @@ class MultiBackend extends AbstractMultiDriver
      */
     public function supportsMethod(string $method, array $params)
     {
-        if ($method == 'getLoginDrivers' || $method == 'getDefaultLoginDriver') {
+        if ($method === 'getLoginDrivers' || $method === 'getDefaultLoginDriver') {
             return true;
         }
 
@@ -1131,8 +1096,6 @@ class MultiBackend extends AbstractMultiDriver
      *
      * @param string $method Method
      * @param array  $params Parameters
-     *
-     * @return string
      */
     protected function getSourceForMethod(string $method, array $params): string
     {
@@ -1285,7 +1248,7 @@ class MultiBackend extends AbstractMultiDriver
                 if (
                     (!is_array($data)
                     || (!ctype_digit((string)$key) && in_array($key, $modifyFields)))
-                    && strncmp("$source.", $value, $prefixLen) == 0
+                    && strncmp("$source.", $value, $prefixLen) === 0
                 ) {
                     $array[$key] = substr($value, $prefixLen);
                 }
@@ -1299,8 +1262,6 @@ class MultiBackend extends AbstractMultiDriver
      *
      * @param string $driverSource Driver's source identifier
      * @param string $id           Prefixed identifier to compare with
-     *
-     * @return bool
      */
     protected function driverSupportsSource(string $driverSource, string $id): bool
     {

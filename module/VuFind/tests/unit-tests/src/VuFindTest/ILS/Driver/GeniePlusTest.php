@@ -113,8 +113,6 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
      *
      * @param string $body   Body
      * @param int    $status HTTP status code
-     *
-     * @return Response
      */
     protected function getMockResponse($body, $status = 200): Response
     {
@@ -126,8 +124,6 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -135,9 +131,7 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
             APPLICATION_PATH . '/config/vufind/GeniePlus.ini',
             true
         );
-        $sessionFactory = function ($i) {
-            return $this->createMock(Container::class);
-        };
+        $sessionFactory = fn () => $this->createMock(Container::class);
         $this->driver = $this->getMockBuilder(GeniePlus::class)
             ->setConstructorArgs([$sessionFactory])
             ->onlyMethods(['makeRequest'])
@@ -146,8 +140,6 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test API failure.
-     *
-     * @return void
      */
     public function testAPIFailure(): void
     {
@@ -168,8 +160,6 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test token auto-renewal.
-     *
-     * @return void
      */
     public function testTokenAutoRenewal(): void
     {
@@ -217,8 +207,6 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test patron login.
-     *
-     * @return void
      */
     public function testPatronLogin(): void
     {
@@ -250,8 +238,6 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Configure the driver to respond to a getHolding() call.
-     *
-     * @return void
      */
     protected function setUpHoldingTest(): void
     {
@@ -291,8 +277,6 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test holdings lookup with default sort.
-     *
-     * @return void
      */
     public function testGetHoldingWithDefaultSort(): void
     {
@@ -341,8 +325,6 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test holdings lookup with custom ascending sort.
-     *
-     * @return void
      */
     public function testGetHoldingWithNonDefaultAscendingSort(): void
     {
@@ -392,8 +374,6 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test holdings lookup with custom descending sort.
-     *
-     * @return void
      */
     public function testGetHoldingWithNonDefaultDescendingSort(): void
     {
@@ -443,8 +423,6 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test profile retrieval.
-     *
-     * @return void
      */
     public function testGetMyProfile(): void
     {
@@ -504,8 +482,6 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test transaction retrieval.
-     *
-     * @return void
      */
     public function testGetMyTransactions(): void
     {

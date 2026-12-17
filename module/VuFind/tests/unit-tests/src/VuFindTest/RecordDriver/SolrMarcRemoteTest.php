@@ -31,7 +31,6 @@ namespace VuFindTest\RecordDriver;
 
 use Exception;
 use Laminas\Http\Response;
-use VuFind\Config\Config;
 use VuFind\RecordDriver\SolrMarcRemote;
 use VuFindHttp\HttpServiceInterface;
 
@@ -50,8 +49,6 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test config validation.
-     *
-     * @return void
      */
     public function testRequiredConfigException(): void
     {
@@ -62,8 +59,6 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test record ID validation (a record with no ID cannot be resolved).
-     *
-     * @return void
      */
     public function testMissingRecordId(): void
     {
@@ -74,8 +69,6 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test actually retrieving a record.
-     *
-     * @return void
      */
     public function testRecordRetrieval(): void
     {
@@ -87,21 +80,17 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a SolrMarcRemote driver preconfigured to load a record.
-     *
-     * @return SolrMarcRemote
      */
     protected function getDriver(): SolrMarcRemote
     {
         $url = 'http://foo/%s';
-        $config = new Config(['Record' => ['remote_marc_url' => $url]]);
+        $config = ['Record' => ['remote_marc_url' => $url]];
         $driver = new SolrMarcRemote($config);
         return $driver;
     }
 
     /**
      * Get a mock HttpService for testing.
-     *
-     * @return HttpServiceInterface
      */
     protected function getMockHttpService(): HttpServiceInterface
     {

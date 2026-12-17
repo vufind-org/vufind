@@ -30,6 +30,7 @@
 namespace VuFindConsole\Command\Util;
 
 use Symfony\Component\Console\Command\Command;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Solr\Writer;
 
 /**
@@ -44,22 +45,15 @@ use VuFind\Solr\Writer;
 abstract class AbstractSolrCommand extends Command
 {
     /**
-     * Solr writer.
-     *
-     * @var Writer
-     */
-    protected $solr;
-
-    /**
      * Constructor.
      *
-     * @param Writer      $solr Solr writer
-     * @param string|null $name The name of the command; passing null means it
+     * @param Writer  $solr Solr writer
+     * @param ?string $name The name of the command; passing null means it
      * must be set in configure()
      */
-    public function __construct(Writer $solr, $name = null)
+    #[Autowire]
+    public function __construct(protected Writer $solr, ?string $name = null)
     {
-        $this->solr = $solr;
         parent::__construct($name);
     }
 }

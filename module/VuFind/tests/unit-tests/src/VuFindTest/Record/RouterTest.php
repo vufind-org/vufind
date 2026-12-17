@@ -29,7 +29,7 @@
 
 namespace VuFindTest\Record;
 
-use VuFind\Config\Config;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Record\Router;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 
@@ -238,12 +238,10 @@ class RouterTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $id     Record ID
      * @param string $source Record source
-     *
-     * @return RecordDriver
      */
-    protected function getDriver($id = 'test', $source = 'Solr')
+    protected function getDriver($id = 'test', $source = 'Solr'): MockObject&RecordDriver
     {
-        $driver = $this->createMock(\VuFind\RecordDriver\AbstractBase::class);
+        $driver = $this->createMock(RecordDriver::class);
         $driver->method('getUniqueId')->willReturn($id);
         $driver->method('getSourceIdentifier')->willReturn($source);
         return $driver;
@@ -258,6 +256,6 @@ class RouterTest extends \PHPUnit\Framework\TestCase
      */
     protected function getRouter($config = [])
     {
-        return new Router(new Config($config));
+        return new Router($config);
     }
 }

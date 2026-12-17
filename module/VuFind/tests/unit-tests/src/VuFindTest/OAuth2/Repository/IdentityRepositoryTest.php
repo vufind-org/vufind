@@ -89,8 +89,6 @@ class IdentityRepositoryTest extends AbstractTokenRepositoryTestCase
 
     /**
      * Setup tests.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -100,8 +98,6 @@ class IdentityRepositoryTest extends AbstractTokenRepositoryTestCase
 
     /**
      * Data provider for testIdentityRepository.
-     *
-     * @return \Iterator
      */
     public static function getTestIdentityRepositoryData(): \Iterator
     {
@@ -114,8 +110,6 @@ class IdentityRepositoryTest extends AbstractTokenRepositoryTestCase
      * Test identity repository.
      *
      * @param ?bool $blocks Blocks status
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestIdentityRepositoryData')]
     public function testIdentityRepository(?bool $blocks): void
@@ -126,7 +120,7 @@ class IdentityRepositoryTest extends AbstractTokenRepositoryTestCase
         $repo = new IdentityRepository(
             $this->getMockUserService(),
             $accessTokenService,
-            $this->getMockILSConnection($blocks),
+            $this->getMockIlsConnection($blocks),
             $this->oauth2Config,
             $this->getMockILSAuthenticator()
         );
@@ -160,7 +154,6 @@ class IdentityRepositoryTest extends AbstractTokenRepositoryTestCase
     /**
      * Get a mock ILSAuthenticator.
      *
-     * @return ILSAuthenticator
      * @throws InvalidArgumentException
      * @throws Exception
      * @throws NoPreviousThrowableException
@@ -178,8 +171,6 @@ class IdentityRepositoryTest extends AbstractTokenRepositoryTestCase
 
     /**
      * Test identity repository with a failing ILS connection.
-     *
-     * @return void
      */
     public function testIdentityRepositoryWithFailingILS(): void
     {
@@ -187,7 +178,7 @@ class IdentityRepositoryTest extends AbstractTokenRepositoryTestCase
         $nonce = bin2hex(random_bytes(5));
         $accessTokenService->storeNonce(2, $nonce);
         $repo = new IdentityRepository(
-            $this->getMockUserService(),
+            $this->getMockUserService(1),
             $accessTokenService,
             $this->getMockFailingIlsConnection(),
             $this->oauth2Config,
@@ -235,13 +226,13 @@ class IdentityRepositoryTest extends AbstractTokenRepositoryTestCase
     /**
      * Create a mock user service that returns a fake user object.
      *
-     * @return MockObject&\VuFind\Db\Service\UserServiceInterface
+     * @param int $getCalls Number of expected calls to getUserByField.
      */
-    protected function getMockUserService(): MockObject&UserServiceInterface
+    protected function getMockUserService(int $getCalls = 2): MockObject&UserServiceInterface
     {
         $user = $this->getMockUser();
         $userService = $this->createMock(UserServiceInterface::class);
-        $userService->method('getUserByField')
+        $userService->expects($this->exactly($getCalls))->method('getUserByField')
             ->willReturnMap(
                 [
                     ['id', 1, null],
@@ -359,14 +350,12 @@ class IdentityRepositoryTest extends AbstractTokenRepositoryTestCase
      * Create a hash from a user name.
      *
      * @param string $username User name
-     *
-     * @return string
      */
     protected function getCatUsernameHash(string $username): string
     {
         return hash(
             'sha256',
-            'user' . $this->oauth2Config['Server']['hashSalt']
+            $username . $this->oauth2Config['Server']['hashSalt']
         );
     }
 }

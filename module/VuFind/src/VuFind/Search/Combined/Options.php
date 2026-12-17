@@ -32,6 +32,7 @@
 namespace VuFind\Search\Combined;
 
 use VuFind\Config\ConfigManagerInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Combined search model.
@@ -51,6 +52,7 @@ class Options extends \VuFind\Search\Base\Options
      * @param ConfigManagerInterface               $configManager  Config loader
      * @param \VuFind\Search\Options\PluginManager $optionsManager Options plugin manager
      */
+    #[Autowire]
     public function __construct(
         ConfigManagerInterface $configManager,
         protected \VuFind\Search\Options\PluginManager $optionsManager
@@ -62,10 +64,8 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
-    public function getSearchAction()
+    public function getSearchAction(): string
     {
         return 'combined-results';
     }
@@ -76,13 +76,12 @@ class Options extends \VuFind\Search\Base\Options
      * or side) and the value is the settings found in the file (which may be either
      * a single string or an array of strings).
      *
-     * @param string $handler Name of handler for which to load specific settings.
+     * @param ?string $handler Name of handler for which to load specific settings (null to load generic defaults).
      *
      * @return array associative: location (top/side/etc.) => search settings
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getRecommendationSettings($handler = null)
+    #[\Override]
+    public function getRecommendationSettings(?string $handler = null): array
     {
         $recommend = [];
         $config = $this->configManager->getConfigArray('combined');
@@ -97,10 +96,8 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Get tab configuration based on the full combined results configuration.
-     *
-     * @return array
      */
-    public function getTabConfig()
+    public function getTabConfig(): array
     {
         $config = $this->configManager->getConfigArray('combined');
 
@@ -115,10 +112,8 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Does this search option support the cart/book bag?
-     *
-     * @return bool
      */
-    public function supportsCart()
+    public function supportsCart(): bool
     {
         // Cart is supported if any of the tabs support cart:
         foreach (array_keys($this->getTabConfig()) as $current) {
