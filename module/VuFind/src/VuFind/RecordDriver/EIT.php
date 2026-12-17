@@ -307,7 +307,7 @@ class EIT extends DefaultRecord
             $links = [$this->fields['fields']['plink']];
             $desc = $this->translate('View this record in EBSCOhost');
             $filter = function ($url) use ($desc) {
-                return compact('url', 'desc');
+                return ['url' => $url, 'desc' => $desc];
             };
             return array_map($filter, $links);
         } else {

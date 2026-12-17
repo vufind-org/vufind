@@ -87,7 +87,7 @@ class HandleAction extends AbstractPaymentServiceAction
         return $this->renderTemplate(
             $request,
             $response,
-            compact('requestId', 'returnUrl'),
+            ['requestId' => $requestId, 'returnUrl' => $returnUrl],
             'devtools/payment/handle'
         );
     }

@@ -103,6 +103,6 @@ class GetRecordDetails extends AbstractBase
                     ->getBackgroundTabNames($driver),
             ]
         );
-        return $this->formatResponse(compact('html'));
+        return $this->formatResponse(['html' => $html]);
     }
 }

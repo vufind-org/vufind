@@ -159,7 +159,7 @@ class Holds
             // Does this ILS Driver handle consortial holdings?
             $config = $this->catalog->checkFunction(
                 'Holds',
-                compact('id', 'patron')
+                ['id' => $id, 'patron' => $patron]
             );
         } catch (ILSException $e) {
             $patron = false;
@@ -179,7 +179,7 @@ class Holds
 
         $grb = 'getRequestBlocks'; // use variable to shorten line below:
         $blocks
-            = $patron && $this->catalog->checkCapability($grb, compact('patron'))
+            = $patron && $this->catalog->checkCapability($grb, ['patron' => $patron])
             ? $this->catalog->getRequestBlocks($patron) : false;
 
         $mode = $this->catalog->getHoldsMode();
@@ -405,7 +405,7 @@ class Holds
         // Are storage retrieval requests allowed?
         $requestConfig = $this->catalog->checkFunction(
             'StorageRetrievalRequests',
-            compact('id', 'patron')
+            ['id' => $id, 'patron' => $patron]
         );
 
         if (!$requestConfig) {
@@ -460,7 +460,7 @@ class Holds
         // Are ILL requests allowed?
         $requestConfig = $this->catalog->checkFunction(
             'ILLRequests',
-            compact('id', 'patron')
+            ['id' => $id, 'patron' => $patron]
         );
 
         if (!$requestConfig) {

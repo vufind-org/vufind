@@ -88,7 +88,7 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
         $target = $this->baseFixtureDir . '/existing';
         $command = new ImportLokaliseCommand(new ExtendedIniNormalizer());
         $commandTester = new CommandTester($command);
-        $commandTester->execute(compact('source', 'target'));
+        $commandTester->execute(['source' => $source, 'target' => $target]);
         $this->assertSame(
             "{$source} does not exist or is not a directory.\n",
             $commandTester->getDisplay()
@@ -105,7 +105,7 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
         $target = $this->baseFixtureDir . '/doesNotExist';
         $command = new ImportLokaliseCommand(new ExtendedIniNormalizer());
         $commandTester = new CommandTester($command);
-        $commandTester->execute(compact('source', 'target'));
+        $commandTester->execute(['source' => $source, 'target' => $target]);
         $this->assertSame(
             "{$target} does not exist or is not a directory.\n",
             $commandTester->getDisplay()
@@ -132,7 +132,7 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
             ]
         );
         $commandTester = new CommandTester($command);
-        $commandTester->execute(compact('source', 'target'));
+        $commandTester->execute(['source' => $source, 'target' => $target]);
         $this->assertSame(
             "Warning: unexpected missing key in $source/en.ini - bar\nImport complete.\n",
             $commandTester->getDisplay()

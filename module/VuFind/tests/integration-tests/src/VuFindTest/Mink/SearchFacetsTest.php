@@ -1625,7 +1625,7 @@ class SearchFacetsTest extends \VuFindTest\Integration\MinkTestCase
             // (we're just testing that it applies to the URL correctly):
             $facets['CheckboxFacets']['title:*'] = 'Has Title';
         }
-        $this->changeConfigs(compact('facets'));
+        $this->changeConfigs(['facets' => $facets]);
         $path = '/Search/Advanced';
         $session = $this->getMinkSession();
         $session->visit($this->getVuFindUrl() . $path);

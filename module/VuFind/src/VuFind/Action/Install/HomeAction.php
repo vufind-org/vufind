@@ -120,7 +120,7 @@ class HomeAction extends AbstractInstallAction
                 $checks[] = $this->$method();
             }
         }
-        return $this->renderTemplate($request, $response, compact('checks'));
+        return $this->renderTemplate($request, $response, ['checks' => $checks]);
     }
 
     /**

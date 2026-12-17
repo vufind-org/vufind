@@ -186,7 +186,7 @@ class Generator
      */
     public function generate($title, $author, $callnumber = null)
     {
-        $details = compact('title', 'author', 'callnumber');
+        $details = ['title' => $title, 'author' => $author, 'callnumber' => $callnumber];
 
         // Build the image
         $this->getBackgroundLayer()->render($this->im, $details, $this->settings);

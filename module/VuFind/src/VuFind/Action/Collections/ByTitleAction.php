@@ -63,7 +63,7 @@ class ByTitleAction extends AbstractCollectionsAction
     ): ResponseInterface {
         $collections = $this->getCollectionsFromTitle($this->getQueryParam('title', ''));
         if (count($collections) !== 1) {
-            return $this->renderTemplate($request, $response, compact('collections'));
+            return $this->renderTemplate($request, $response, ['collections' => $collections]);
         }
         return $this->getHelper(RedirectHelper::class)
             ->redirectToRoute($response, 'collection', ['id' => $collections[0]->getUniqueID()]);

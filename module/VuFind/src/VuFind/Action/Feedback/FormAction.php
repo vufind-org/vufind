@@ -118,7 +118,7 @@ class FormAction extends AbstractTemplateRenderingAction
         }
 
         $user = $this->currentUser;
-        $templateParams = compact('form', 'formId', 'user');
+        $templateParams = ['form' => $form, 'formId' => $formId, 'user' => $user];
         $templateParams['useCaptcha'] = $form->useCaptcha() && $this->captchaService->active('feedback');
 
         $form->setData($request->getParsedBody());

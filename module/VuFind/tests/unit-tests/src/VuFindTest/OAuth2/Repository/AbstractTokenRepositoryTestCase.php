@@ -233,7 +233,7 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
             $user_id = null;
             return $create
                 ? $this->createAccessTokenEntity(
-                    compact('id', 'type', 'revoked', 'user_id')
+                    ['id' => $id, 'type' => $type, 'revoked' => $revoked, 'user_id' => $user_id]
                 ) : null;
         };
         $accessTokenService

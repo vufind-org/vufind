@@ -239,7 +239,7 @@ class ObalkyKnihService implements
                 ? $ids['uuid']
                 : ('uuid:' . $ids['uuid']);
         }
-        $query = array_filter(compact('isbn', 'oclc', 'ismn', 'nbn', 'uuid'), fn ($v) => null !== $v);
+        $query = array_filter(['isbn' => $isbn, 'oclc' => $oclc, 'ismn' => $ismn, 'nbn' => $nbn, 'uuid' => $uuid], fn ($v) => null !== $v);
 
         return $query;
     }

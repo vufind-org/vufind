@@ -94,7 +94,7 @@ class NormalizeCommandTest extends \PHPUnit\Framework\TestCase
             ->with($target);
         $command = new NormalizeCommand($normalizer);
         $commandTester = new CommandTester($command);
-        $commandTester->execute(compact('target'));
+        $commandTester->execute(['target' => $target]);
         $this->assertSame('', $commandTester->getDisplay());
         $this->assertSame(0, $commandTester->getStatusCode());
     }
@@ -132,7 +132,7 @@ class NormalizeCommandTest extends \PHPUnit\Framework\TestCase
             ->with($target);
         $command = new NormalizeCommand($normalizer);
         $commandTester = new CommandTester($command);
-        $commandTester->execute(compact('target'));
+        $commandTester->execute(['target' => $target]);
         $this->assertSame('', $commandTester->getDisplay());
         $this->assertSame(0, $commandTester->getStatusCode());
     }
@@ -147,7 +147,7 @@ class NormalizeCommandTest extends \PHPUnit\Framework\TestCase
         $target = realpath($this->languageFixtureDir) . '/foo/noexist.ini';
         $command = new NormalizeCommand($this->getMockNormalizer());
         $commandTester = new CommandTester($command);
-        $commandTester->execute(compact('target'));
+        $commandTester->execute(['target' => $target]);
         $this->assertSame(
             "{$target} does not exist.\n",
             $commandTester->getDisplay()
@@ -170,7 +170,7 @@ class NormalizeCommandTest extends \PHPUnit\Framework\TestCase
             "Cannot normalize a file with sections; $target line 1 contains: [Main]"
         );
 
-        $commandTester->execute(compact('target'));
+        $commandTester->execute(['target' => $target]);
     }
 
     /**

@@ -135,7 +135,7 @@ class FakeOverdriveConnector extends OverdriveConnector
                     'numberOfHolds' => $holds,
                 ];
             } else {
-                $data[$id] = (object)compact('code');
+                $data[$id] = (object)['code' => $code];
             }
         }
         return (object)[

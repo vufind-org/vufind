@@ -247,16 +247,7 @@ class IllRequestAction extends AbstractRecordAction implements TranslatorAwareIn
         $helpText = $helpTextHtml = $checkRequests['helpText'];
 
         $templateParams = $this->getTemplateParams(
-            compact(
-                'gatheredDetails',
-                'pickupLibraries',
-                'pickupLocations',
-                'homeLibrary',
-                'extraFields',
-                'defaultRequiredDate',
-                'helpText',
-                'helpTextHtml'
-            )
+            ['gatheredDetails' => $gatheredDetails, 'pickupLibraries' => $pickupLibraries, 'pickupLocations' => $pickupLocations, 'homeLibrary' => $homeLibrary, 'extraFields' => $extraFields, 'defaultRequiredDate' => $defaultRequiredDate, 'helpText' => $helpText, 'helpTextHtml' => $helpTextHtml]
         );
 
         return $this->renderTemplate($request, $response, $templateParams, 'record/illrequest');

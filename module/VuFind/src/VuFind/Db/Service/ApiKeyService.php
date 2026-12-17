@@ -64,7 +64,7 @@ class ApiKeyService extends AbstractDbService implements ApiKeyServiceInterface
             . 'FROM ' . ApiKeyEntityInterface::class . ' ak '
             . 'WHERE ak.user = :user';
         $query = $this->entityManager->createQuery($dql);
-        $query->setParameters(compact('user'));
+        $query->setParameters(['user' => $user]);
         return $query->getResult();
     }
 
@@ -82,7 +82,7 @@ class ApiKeyService extends AbstractDbService implements ApiKeyServiceInterface
             . 'FROM ' . ApiKeyEntityInterface::class . ' ak '
             . 'WHERE ak.id = :id AND ak.user = :user';
         $query = $this->entityManager->createQuery($dql);
-        $query->setParameters(compact('user', 'id'));
+        $query->setParameters(['user' => $user, 'id' => $id]);
         return $query->getOneOrNullResult();
     }
 

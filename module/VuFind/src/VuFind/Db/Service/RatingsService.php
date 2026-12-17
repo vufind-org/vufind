@@ -208,7 +208,7 @@ class RatingsService extends AbstractDbService implements
             . 'WHERE r.user = :user AND r.resource = :resource';
         $resource = $this->getDoctrineReference(ResourceEntityInterface::class, $resourceOrId);
         $user = $this->getDoctrineReference(UserEntityInterface::class, $userOrId);
-        $parameters = compact('resource', 'user');
+        $parameters = ['resource' => $resource, 'user' => $user];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         $query->setMaxResults(1); // SHOULD be unique, but just in case...

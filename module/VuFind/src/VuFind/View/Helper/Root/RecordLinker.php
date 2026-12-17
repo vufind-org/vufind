@@ -358,6 +358,6 @@ class RecordLinker
         }
         $sid = ($this->results ? $this->results->getSearchId() : null)
             ?? $this->memory->getLastSearchId();
-        return $sid ? compact('sid') : [];
+        return $sid ? ['sid' => $sid] : [];
     }
 }

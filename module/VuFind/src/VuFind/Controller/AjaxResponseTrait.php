@@ -70,7 +70,7 @@ trait AjaxResponseTrait
         switch ($type) {
             case 'application/javascript':
             case 'application/json':
-                return json_encode(compact('data'));
+                return json_encode(['data' => $data]);
             case 'text/plain':
                 return ((null !== $httpCode && $httpCode >= 400) ? 'ERROR ' : 'OK ')
                     . $data;

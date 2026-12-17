@@ -167,7 +167,7 @@ class ResourceService extends AbstractDbService implements
             . 'AND rt.user = :user';
 
         $user = $this->getDoctrineReference(UserEntityInterface::class, $user);
-        $parameters = compact('tag', 'user');
+        $parameters = ['tag' => $tag, 'user' => $user];
         if (null !== $list) {
             $list = $this->getDoctrineReference(UserListEntityInterface::class, $list);
             $dql .= ' AND rt.list = :list';
@@ -212,7 +212,7 @@ class ResourceService extends AbstractDbService implements
             . 'JOIN ' . UserResourceEntityInterface::class . ' ur WITH r.id = ur.resource ';
         $dqlWhere = [];
         $dqlWhere[] = 'ur.user = :user';
-        $parameters = compact('user');
+        $parameters = ['user' => $user];
         if (null !== $list) {
             $dqlWhere[] = 'ur.list = :list';
             $parameters['list'] = $list;
@@ -263,7 +263,7 @@ class ResourceService extends AbstractDbService implements
     {
         $dql = 'DELETE FROM ' . ResourceEntityInterface::class . ' r '
             . 'WHERE r.recordId = :id AND r.source = :source';
-        $parameters = compact('id', 'source');
+        $parameters = ['id' => $id, 'source' => $source];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         return $query->execute();
@@ -280,7 +280,7 @@ class ResourceService extends AbstractDbService implements
         $dql = 'UPDATE ' . ResourceEntityInterface::class . ' r '
             . 'SET r.source=:new WHERE r.source=:old';
         $query = $this->entityManager->createQuery($dql);
-        $query->setParameters(compact('new', 'old'));
+        $query->setParameters(['new' => $new, 'old' => $old]);
         return $query->execute();
     }
 

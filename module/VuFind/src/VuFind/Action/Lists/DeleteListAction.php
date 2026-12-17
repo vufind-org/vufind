@@ -95,7 +95,7 @@ class DeleteListAction extends AbstractListsAction
             $this->getRouteHelper()->getUrlFromRoute('lists-deletelist'),
             $this->getRouteHelper()->getUrlFromRoute('userList', ['id' => $listID]),
             'confirm_delete_list_text',
-            compact('listID')
+            ['listID' => $listID]
         );
     }
 }

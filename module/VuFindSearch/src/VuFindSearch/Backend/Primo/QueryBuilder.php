@@ -101,7 +101,7 @@ class QueryBuilder
             $index = $q->getHandler();
             $op = $q->getOperator();
             $lookfor = $q->getString();
-            $parts[] = compact('index', 'op', 'lookfor');
+            $parts[] = ['index' => $index, 'op' => $op, 'lookfor' => $lookfor];
         }
         return $parts;
     }
@@ -118,6 +118,6 @@ class QueryBuilder
         // Clean and validate input:
         $index = $query->getHandler();
         $lookfor = $query->getString();
-        return [compact('index', 'lookfor')];
+        return [['index' => $index, 'lookfor' => $lookfor]];
     }
 }

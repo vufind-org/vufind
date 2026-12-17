@@ -99,7 +99,7 @@ class GetRecordCover extends AbstractBase implements AjaxHandlerInterface
         );
 
         return ($metadata || !$this->renderer || !$this->useCoverFallbacksOnFail)
-            ? $this->formatResponse(array_merge($metadata, compact('size')))
+            ? $this->formatResponse(array_merge($metadata, ['size' => $size]))
             : $this->formatResponse(
                 [
                     'html' => $this->renderer->renderTemplateAsString(

@@ -199,7 +199,7 @@ class SaveAction extends AbstractRecordAction implements TranslatorAwareInterfac
             }
         }
 
-        $templateParams = $this->getTemplateParams(compact('containingLists', 'nonContainingLists'));
+        $templateParams = $this->getTemplateParams(['containingLists' => $containingLists, 'nonContainingLists' => $nonContainingLists]);
         return $this->renderTemplate($request, $response, $templateParams, 'record/save');
     }
 

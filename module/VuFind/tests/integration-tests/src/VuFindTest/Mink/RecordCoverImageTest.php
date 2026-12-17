@@ -144,12 +144,7 @@ class RecordCoverImageTest extends \VuFindTest\Integration\MinkTestCase
         $coverimages = $includeBacklink ? 'Demo:true' : 'Demo';
         $coverimagesBrowserCache = false;
         $this->changeConfigs(
-            ['config' => ['Content' => compact(
-                'coverimages',
-                'coverimagesBrowserCache',
-                'ajaxcovers',
-                'noCoverAvailableImage'
-            )]]
+            ['config' => ['Content' => ['coverimages' => $coverimages, 'coverimagesBrowserCache' => $coverimagesBrowserCache, 'ajaxcovers' => $ajaxcovers, 'noCoverAvailableImage' => $noCoverAvailableImage]]]
         );
 
         // Load a page with the specified record:

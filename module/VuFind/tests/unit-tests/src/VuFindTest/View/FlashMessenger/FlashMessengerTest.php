@@ -80,7 +80,7 @@ class FlashMessengerTest extends \PHPUnit\Framework\TestCase
         array $warning = [],
         array $custom = []
     ): void {
-        foreach (compact('error', 'info', 'success', 'warning', 'custom') as $type => $messages) {
+        foreach (['error' => $error, 'info' => $info, 'success' => $success, 'warning' => $warning, 'custom' => $custom] as $type => $messages) {
             foreach ($messages as $message) {
                 switch ($type) {
                     case 'error':

@@ -285,12 +285,12 @@ class IdentityRepositoryTest extends AbstractTokenRepositoryTestCase
         if (null === $blocks) {
             $ils->expects($this->once())
                 ->method('checkCapability')
-                ->with('getAccountBlocks', compact('patron'), false)
+                ->with('getAccountBlocks', ['patron' => $patron], false)
                 ->willReturn(false);
         } else {
             $ils->expects($this->once())
                 ->method('checkCapability')
-                ->with('getAccountBlocks', compact('patron'), false)
+                ->with('getAccountBlocks', ['patron' => $patron], false)
                 ->willReturn(true);
         }
 

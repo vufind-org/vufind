@@ -139,7 +139,7 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
     {
         $config = $this->defaultOaiConfig;
         $config['OAI']['use_cursor'] = $useCursor;
-        $this->changeConfigs(compact('config'));
+        $this->changeConfigs(['config' => $config]);
 
         // Get the first page of results. We expect 22 total results because we only turned on change
         // tracking in the demo setup for one 20-record file, plus we've created 2 fake deleted records

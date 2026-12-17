@@ -838,13 +838,7 @@ abstract class Results
                 $isApplied = $this->getParams()->hasFilter("$field:" . $value)
                     || $this->getParams()->hasFilter("~$field:" . $value);
                 $isExcluded = false;
-                $resultList[] = compact(
-                    'value',
-                    'count',
-                    'operator',
-                    'isApplied',
-                    'isExcluded'
-                );
+                $resultList[] = ['value' => $value, 'count' => $count, 'operator' => $operator, 'isApplied' => $isApplied, 'isExcluded' => $isExcluded];
             }
             $result[$field]['list'] = $resultList;
         }

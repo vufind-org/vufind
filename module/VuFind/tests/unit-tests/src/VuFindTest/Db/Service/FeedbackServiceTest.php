@@ -151,6 +151,6 @@ class FeedbackServiceTest extends \PHPUnit\Framework\TestCase
         $entityPluginManager = $this->createMock(\VuFind\Db\Entity\PluginManager::class);
         $persistenceManager = $this->createMock(PersistenceManager::class);
         $feedbackService = new FeedbackService($entityManager, $entityPluginManager, $persistenceManager);
-        return compact('entityManager', 'entityPluginManager', 'feedbackService');
+        return ['entityManager' => $entityManager, 'entityPluginManager' => $entityPluginManager, 'feedbackService' => $feedbackService];
     }
 }

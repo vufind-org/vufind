@@ -90,6 +90,6 @@ class PermissionsAction extends AbstractTemplateRenderingAction
             $permissions[$permission] = $this->permissionManager->isAuthorized($permission);
         }
         ksort($permissions);
-        return $this->renderTemplate($request, $response, compact('permissions'));
+        return $this->renderTemplate($request, $response, ['permissions' => $permissions]);
     }
 }

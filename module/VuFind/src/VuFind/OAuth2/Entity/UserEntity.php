@@ -107,7 +107,7 @@ class UserEntity implements OAuth2UserEntityInterface, ClaimSetInterface
                 );
                 $profile = $this->ils->getMyProfile($patron);
                 $blocksSupported = $this->ils
-                    ->checkCapability('getAccountBlocks', compact('patron'));
+                    ->checkCapability('getAccountBlocks', ['patron' => $patron]);
                 if ($blocksSupported) {
                     $blocks = $this->ils->getAccountBlocks($patron);
                     $blocked = !empty($blocks);

@@ -93,7 +93,7 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
             ->getMock();
         $recordLinker->method('getUrl')->willReturn('test/url');
 
-        return compact('currentPath', 'record', 'recordLinker');
+        return ['currentPath' => $currentPath, 'record' => $record, 'recordLinker' => $recordLinker];
     }
 
     /**

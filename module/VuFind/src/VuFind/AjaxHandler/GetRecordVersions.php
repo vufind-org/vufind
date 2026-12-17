@@ -85,7 +85,7 @@ class GetRecordVersions extends \VuFind\AjaxHandler\AbstractBase
 
         return ($this->recordPlugin)($driver)->renderTemplate(
             'versions-link.phtml',
-            compact('driver', 'tabs', 'full', 'searchId')
+            ['driver' => $driver, 'tabs' => $tabs, 'full' => $full, 'searchId' => $searchId]
         );
     }
 

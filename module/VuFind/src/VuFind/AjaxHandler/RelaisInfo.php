@@ -75,6 +75,6 @@ class RelaisInfo extends AbstractRelaisAction
         }
 
         $result = $this->relais->search($oclcNumber, $authorizationId, $lin);
-        return $this->formatResponse(compact('result'));
+        return $this->formatResponse(['result' => $result]);
     }
 }

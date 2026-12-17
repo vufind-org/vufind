@@ -188,7 +188,7 @@ class LoginHelper implements HelperInterface
                     ];
                     // Since we're using the email login method, no password is required here.
                     if ($patron = $this->ils->patronLogin($username, '')) {
-                        $data = compact('username', 'patron');
+                        $data = ['username' => $username, 'patron' => $patron];
                         $authData['authId']
                             = $this->emailAuthenticator->sendAuthenticationCode($patron['email'], $data);
                         $this->auditEventService->addEvent(
@@ -264,7 +264,7 @@ class LoginHelper implements HelperInterface
         } else {
             $loginMethod = $this->getILSLoginMethod();
         }
-        return compact('targets', 'defaultTarget', 'loginMethod', 'loginMethods');
+        return ['targets' => $targets, 'defaultTarget' => $defaultTarget, 'loginMethod' => $loginMethod, 'loginMethods' => $loginMethods];
     }
 
     /**

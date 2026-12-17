@@ -846,7 +846,7 @@ class Voyager extends AbstractBase implements TranslatorAwareInterface, \Psr\Log
         // Deduplicate data and format it:
         foreach (array_unique($raw) as $current) {
             [$holdings_id, $issue] = explode('||', $current, 2);
-            $processed[] = compact('issue', 'holdings_id');
+            $processed[] = ['issue' => $issue, 'holdings_id' => $holdings_id];
         }
         return $processed;
     }

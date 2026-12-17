@@ -256,7 +256,7 @@ class Backend extends AbstractBackend
     protected function createRecordCollection($records, $total = 0, $offset = 0)
     {
         return $this->getRecordCollectionFactory()
-            ->factory(compact('records', 'total', 'offset'));
+            ->factory(['records' => $records, 'total' => $total, 'offset' => $offset]);
     }
 
     /**

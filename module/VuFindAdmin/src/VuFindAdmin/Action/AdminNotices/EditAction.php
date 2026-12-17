@@ -68,7 +68,7 @@ class EditAction extends AbstractNoticeAction
             return $this->renderTemplate(
                 $request,
                 $response,
-                compact('formData'),
+                ['formData' => $formData],
                 'admin/notices/edit'
             );
         }

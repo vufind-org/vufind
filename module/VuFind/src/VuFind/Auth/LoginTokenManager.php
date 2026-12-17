@@ -144,7 +144,7 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
                 ) {
                     // Queue token update to be done after everything else is
                     // successfully processed:
-                    $this->tokenToUpdate = compact('user', 'token', 'sessionId');
+                    $this->tokenToUpdate = ['user' => $user, 'token' => $token, 'sessionId' => $sessionId];
                     $this->debug(
                         "Token login successful for user {$user->getId()}"
                         . ", token {$token->getToken()} series {$token->getSeries()}"
@@ -360,7 +360,7 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
         if ($toAddr = $user->getEmail()) {
             $message = $this->viewRenderer->render(
                 'Email/login-warning.phtml',
-                compact('title')
+                ['title' => $title]
             );
             $subject = $this->config['Authentication']['persistent_login_warning_email_subject']
                 ?? 'persistent_login_warning_email_subject';

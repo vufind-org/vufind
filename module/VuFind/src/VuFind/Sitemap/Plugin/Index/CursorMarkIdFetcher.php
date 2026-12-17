@@ -152,6 +152,6 @@ class CursorMarkIdFetcher extends AbstractIdFetcher
             $lastmods[] = $doc->get('last_indexed');
         }
         $nextOffset = $results->getCursorMark();
-        return compact('ids', 'nextOffset', 'lastmods');
+        return ['ids' => $ids, 'nextOffset' => $nextOffset, 'lastmods' => $lastmods];
     }
 }

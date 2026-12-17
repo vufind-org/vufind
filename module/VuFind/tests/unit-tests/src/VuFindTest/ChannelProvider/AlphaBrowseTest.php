@@ -327,6 +327,6 @@ class AlphaBrowseTest extends \PHPUnit\Framework\TestCase
         $alpha = new AlphaBrowse($search, $routeHelper, $options);
         $alpha->setRecordRouter($router);
 
-        return compact('search', 'routeHelper', 'router', 'alpha');
+        return ['search' => $search, 'routeHelper' => $routeHelper, 'router' => $router, 'alpha' => $alpha];
     }
 }

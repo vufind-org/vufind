@@ -118,6 +118,6 @@ class CriticalFixBlowfishAction extends AbstractUpgradeAction
 
         // Get new settings
         [$newAlgorithm, $exampleKey] = $this->getSecureAlgorithmAndKey();
-        return $this->renderTemplate($request, $response, compact('newAlgorithm', 'exampleKey', 'blowfishIsWorking'));
+        return $this->renderTemplate($request, $response, ['newAlgorithm' => $newAlgorithm, 'exampleKey' => $exampleKey, 'blowfishIsWorking' => $blowfishIsWorking]);
     }
 }

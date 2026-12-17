@@ -302,7 +302,7 @@ class MonitorCommand extends Command
             }
             $this->msg("Inform $errorCount expired payments to $recipient (source: $source)");
 
-            $params = compact('source', 'errorCount');
+            $params = ['source' => $source, 'errorCount' => $errorCount];
             $message = $this->templateRenderer
                 ->renderTemplateAsString(template: 'Email/online-payment-alert.phtml', params: $params);
 

@@ -164,6 +164,6 @@ class VerifyEmailAction extends AbstractAccountAction
             }
         }
 
-        return $this->renderTemplate($request, $response, compact('authData'));
+        return $this->renderTemplate($request, $response, ['authData' => $authData]);
     }
 }

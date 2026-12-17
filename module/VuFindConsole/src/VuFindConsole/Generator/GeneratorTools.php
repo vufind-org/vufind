@@ -962,7 +962,7 @@ class GeneratorTools
      */
     protected function writeNewConfig($path, $setting, $module, $backup = true)
     {
-        $this->writeNewConfigs([compact('path', 'setting')], $module, $backup);
+        $this->writeNewConfigs([['path' => $path, 'setting' => $setting]], $module, $backup);
     }
 
     /**

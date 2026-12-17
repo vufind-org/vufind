@@ -108,7 +108,7 @@ class AssetManager
      */
     public function appendStyleString(string $css, array $attributes = [], array $options = []): static
     {
-        $this->styles[] = compact('css', 'attributes', 'options');
+        $this->styles[] = ['css' => $css, 'attributes' => $attributes, 'options' => $options];
         return $this;
     }
 
@@ -128,7 +128,7 @@ class AssetManager
         array $extras = [],
         array $options = []
     ): static {
-        $this->stylesheets[] = compact('href', 'media', 'conditionalStylesheet', 'extras', 'options');
+        $this->stylesheets[] = ['href' => $href, 'media' => $media, 'conditionalStylesheet' => $conditionalStylesheet, 'extras' => $extras, 'options' => $options];
         return $this;
     }
 
@@ -148,7 +148,7 @@ class AssetManager
         array $extras = [],
         array $options = []
     ): static {
-        $newSheets = [compact('href', 'media', 'conditionalStylesheet', 'extras', 'options')];
+        $newSheets = [['href' => $href, 'media' => $media, 'conditionalStylesheet' => $conditionalStylesheet, 'extras' => $extras, 'options' => $options]];
         foreach ($this->stylesheets as $sheet) {
             if ($sheet['href'] !== $newSheets[0]['href']) {
                 $newSheets[] = $sheet;
@@ -201,7 +201,7 @@ class AssetManager
         string $position = 'header',
         array $options = []
     ): static {
-        $this->scripts[$position][] = compact('script', 'attrs', 'options');
+        $this->scripts[$position][] = ['script' => $script, 'attrs' => $attrs, 'options' => $options];
         return $this;
     }
 
@@ -219,7 +219,7 @@ class AssetManager
         string $position = 'header',
         array $options = []
     ): static {
-        $this->scripts[$position][] = compact('src', 'attrs', 'options');
+        $this->scripts[$position][] = ['src' => $src, 'attrs' => $attrs, 'options' => $options];
         return $this;
     }
 
@@ -237,7 +237,7 @@ class AssetManager
         string $position = 'header',
         array $options = []
     ): static {
-        $newScripts = [compact('src', 'attrs', 'options')];
+        $newScripts = [['src' => $src, 'attrs' => $attrs, 'options' => $options]];
         foreach ($this->scripts[$position] as $script) {
             if (($script['src'] ?? null) !== $newScripts[0]['src']) {
                 $newScripts[] = $script;
@@ -261,7 +261,7 @@ class AssetManager
         string $position = 'header',
         array $options = []
     ): static {
-        array_unshift($this->scripts[$position], compact('script', 'attrs', 'options'));
+        array_unshift($this->scripts[$position], ['script' => $script, 'attrs' => $attrs, 'options' => $options]);
         return $this;
     }
 

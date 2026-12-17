@@ -93,7 +93,7 @@ class AuthHashService extends AbstractDbService implements
             . 'WHERE ah.hash = :hash '
             . 'AND ah.type = :type';
         $query = $this->entityManager->createQuery($dql);
-        $query->setParameters(compact('hash', 'type'));
+        $query->setParameters(['hash' => $hash, 'type' => $type]);
         $result = $query->getOneOrNullResult();
         if ($result === null && $create) {
             $result = $this->createEntity()

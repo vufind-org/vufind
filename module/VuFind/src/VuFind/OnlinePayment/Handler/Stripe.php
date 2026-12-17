@@ -180,7 +180,7 @@ class Stripe extends AbstractBase implements
             $request = json_encode($sessionSettings, JSON_PRETTY_PRINT);
             $this->logPaymentError(
                 'Exception creating a Stripe session: ' . $e->getMessage(),
-                compact('user', 'patron', 'fines', 'request')
+                ['user' => $user, 'patron' => $patron, 'fines' => $fines, 'request' => $request]
             );
             throw new PaymentException('An error has occurred');
         }

@@ -102,7 +102,7 @@ class History
             }
         }
 
-        return compact('saved', 'schedule', 'unsaved');
+        return ['saved' => $saved, 'schedule' => $schedule, 'unsaved' => $unsaved];
     }
 
     /**

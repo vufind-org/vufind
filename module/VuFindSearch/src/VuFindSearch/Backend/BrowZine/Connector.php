@@ -128,7 +128,7 @@ class Connector implements \Psr\Log\LoggerAwareInterface
      */
     public function search($query)
     {
-        return $this->request('search', compact('query'));
+        return $this->request('search', ['query' => $query]);
     }
 
     /**

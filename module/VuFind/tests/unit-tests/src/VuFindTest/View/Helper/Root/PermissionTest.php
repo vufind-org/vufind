@@ -97,7 +97,7 @@ class PermissionTest extends \PHPUnit\Framework\TestCase
         $escapehtml = new EscapeHtml(new Escaper());
         $translate = new Translate();
         $transEsc = new TransEsc($translate, $escapehtml);
-        $helperPluginManager = $this->getHelperPluginManager(compact('translate', 'transEsc', 'escapehtml'));
+        $helperPluginManager = $this->getHelperPluginManager(['translate' => $translate, 'transEsc' => $transEsc, 'escapehtml' => $escapehtml]);
         $templateRenderer = $this->getTemplateRenderer($helperPluginManager);
         $realView = $this->getPhpRenderer($helperPluginManager);
         $context = new \VuFind\View\Helper\Root\Context($realView, $templateRenderer);

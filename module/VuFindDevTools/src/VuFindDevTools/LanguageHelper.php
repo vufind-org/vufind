@@ -349,7 +349,7 @@ class LanguageHelper
             APPLICATION_PATH, 'themes', 'root', 'templates', 'HelpTranslations',
         ];
         $dirLangParts = [APPLICATION_PATH, 'languages'];
-        return compact('details', 'main', 'includeOptional') + [
+        return ['details' => $details, 'main' => $main, 'includeOptional' => $includeOptional] + [
             'dirHelp' => implode(DIRECTORY_SEPARATOR, $dirHelpParts)
                 . DIRECTORY_SEPARATOR,
             'dirLang' => implode(DIRECTORY_SEPARATOR, $dirLangParts)

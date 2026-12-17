@@ -81,7 +81,7 @@ class OaiResumptionService extends AbstractDbService implements
         $dql = 'SELECT O FROM ' . OaiResumptionEntityInterface::class . ' O '
             . 'WHERE O.id = :id AND O.expires > :now';
         $now = $this->getDateTime();
-        $parameters = compact('id', 'now');
+        $parameters = ['id' => $id, 'now' => $now];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         return $query->getOneOrNullResult();
@@ -98,7 +98,7 @@ class OaiResumptionService extends AbstractDbService implements
         $dql = 'SELECT O FROM ' . OaiResumptionEntityInterface::class . ' O '
             . 'WHERE O.token = :token AND O.expires > :now';
         $now = $this->getDateTime();
-        $parameters = compact('token', 'now');
+        $parameters = ['token' => $token, 'now' => $now];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         return $query->getOneOrNullResult();
@@ -116,7 +116,7 @@ class OaiResumptionService extends AbstractDbService implements
         $dql = 'SELECT O FROM ' . OaiResumptionEntityInterface::class . ' O '
             . 'WHERE O.token IS NULL AND O.id = :id AND O.expires > :now';
         $now = $this->getDateTime();
-        $parameters = compact('id', 'now');
+        $parameters = ['id' => $id, 'now' => $now];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         return $query->getOneOrNullResult();

@@ -95,7 +95,7 @@ class BulkAction
         $attributes['data-item-limit'] = $limit;
         return $this->view->render(
             'Helpers/bulk-action-button.phtml',
-            compact('action', 'icon', 'content', 'limit', 'attributes')
+            ['action' => $action, 'icon' => $icon, 'content' => $content, 'limit' => $limit, 'attributes' => $attributes]
         );
     }
 

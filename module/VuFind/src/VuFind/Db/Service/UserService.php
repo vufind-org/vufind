@@ -143,7 +143,7 @@ class UserService extends AbstractDbService implements
                 : 'U.' . $legalFieldMap[$fieldName] . ' = :fieldValue';
             $dql = 'SELECT U FROM ' . UserEntityInterface::class . ' U '
                 . 'WHERE ' . $where;
-            $parameters = compact('fieldValue');
+            $parameters = ['fieldValue' => $fieldValue];
             $query = $this->entityManager->createQuery($dql);
             $query->setParameters($parameters);
             $query->setMaxResults(1); // Not every field is guaranteed unique, so be sure to get just one!

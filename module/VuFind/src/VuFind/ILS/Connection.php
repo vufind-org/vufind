@@ -1080,8 +1080,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
     {
         return $this->checkCapability(
             'getConfig',
-            ['changePassword', compact('patron')]
-        ) ? $this->getDriver()->getConfig('changePassword', compact('patron'))
+            ['changePassword', ['patron' => $patron]]
+        ) ? $this->getDriver()->getConfig('changePassword', ['patron' => $patron])
             : [];
     }
 
@@ -1150,7 +1150,7 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
     public function getHolding($id, $patron = null, $options = [])
     {
         // Get pagination options for holdings tab:
-        $params = compact('id', 'patron');
+        $params = ['id' => $id, 'patron' => $patron];
         $config = $this->checkCapability('getConfig', ['Holdings', $params])
             ? $this->getDriver()->getConfig('Holdings', $params) : [];
         if (empty($config['itemLimit'])) {
@@ -1165,7 +1165,7 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
         $offset = ($itemLimit && is_numeric($itemLimit))
             ? ($page * $itemLimit) - $itemLimit
             : null;
-        $defaultOptions = compact('page', 'itemLimit', 'offset');
+        $defaultOptions = ['page' => $page, 'itemLimit' => $itemLimit, 'offset' => $offset];
         $finalOptions = $options + $defaultOptions;
 
         // Get the holdings from the ILS
@@ -1442,7 +1442,7 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
             return null;
         }
         $key = $methodName . md5(serialize($params));
-        return compact('lifeTime', 'storage', 'key');
+        return ['lifeTime' => $lifeTime, 'storage' => $storage, 'key' => $key];
     }
 
     /**
@@ -1472,7 +1472,7 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
 
         $data = $this->callIlsWithFailover($methodName, $params);
         if ($cacheSettings) {
-            $this->putCachedData($cacheSettings, compact('data'));
+            $this->putCachedData($cacheSettings, ['data' => $data]);
         }
         return $data;
     }

@@ -132,7 +132,7 @@ class GetSourceVersionAction extends AbstractUpgradeAction
         }
 
         $oldVersion = $this->migrationManager->determineOldVersion();
-        return $this->renderTemplate($request, $response, compact('oldVersion'));
+        return $this->renderTemplate($request, $response, ['oldVersion' => $oldVersion]);
     }
 
     /**

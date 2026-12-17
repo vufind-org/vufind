@@ -176,7 +176,7 @@ class TitleHolds
         // Get Hold Details
         $checkHolds = $this->catalog->checkFunction(
             'Holds',
-            compact('id', 'patron')
+            ['id' => $id, 'patron' => $patron]
         );
 
         if (isset($checkHolds['HMACKeys'])) {
@@ -216,7 +216,7 @@ class TitleHolds
         // Are holds allows?
         $checkHolds = $this->catalog->checkFunction(
             'Holds',
-            compact('id', 'patron')
+            ['id' => $id, 'patron' => $patron]
         );
 
         if ($checkHolds) {

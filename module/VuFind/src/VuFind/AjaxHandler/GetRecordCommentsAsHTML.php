@@ -72,7 +72,7 @@ class GetRecordCommentsAsHTML extends AbstractBase
             $this->getQueryParam($request, 'id'),
             $this->getQueryParam($request, 'source', DEFAULT_SEARCH_BACKEND)
         );
-        $html = $this->renderer->renderTemplateAsString($request, 'record/comments-list.phtml', compact('driver'));
-        return $this->formatResponse(compact('html'));
+        $html = $this->renderer->renderTemplateAsString($request, 'record/comments-list.phtml', ['driver' => $driver]);
+        return $this->formatResponse(['html' => $html]);
     }
 }

@@ -127,7 +127,7 @@ class SearchRunner
         $this->getEventManager()->trigger(
             self::EVENT_CONFIGURED,
             $this,
-            compact('params', 'request', 'runningSearchId')
+            ['params' => $params, 'request' => $request, 'runningSearchId' => $runningSearchId]
         );
 
         // Attempt to perform the search; if there is a problem, inspect any Solr
@@ -153,7 +153,7 @@ class SearchRunner
         $this->getEventManager()->trigger(
             self::EVENT_COMPLETE,
             $this,
-            compact('results', 'runningSearchId')
+            ['results' => $results, 'runningSearchId' => $runningSearchId]
         );
 
         return $results;

@@ -158,7 +158,7 @@ class AuthorizeAction extends AbstractOAuth2Action
         return $this->renderTemplate(
             $request,
             $response,
-            compact('authRequest', 'user', 'patron', 'showCatalogLoginForm', 'userIdentifierField')
+            ['authRequest' => $authRequest, 'user' => $user, 'patron' => $patron, 'showCatalogLoginForm' => $showCatalogLoginForm, 'userIdentifierField' => $userIdentifierField]
         );
     }
 }

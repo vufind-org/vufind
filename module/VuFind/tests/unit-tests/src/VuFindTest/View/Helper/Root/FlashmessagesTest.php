@@ -251,6 +251,6 @@ class FlashmessagesTest extends \PHPUnit\Framework\TestCase
         $translate->setTranslator($translator);
         $escapeHtml = new EscapeHtml();
         $transEsc = new TransEsc($translate, $escapeHtml);
-        return compact('translate', 'escapeHtml', 'transEsc');
+        return ['translate' => $translate, 'escapeHtml' => $escapeHtml, 'transEsc' => $transEsc];
     }
 }

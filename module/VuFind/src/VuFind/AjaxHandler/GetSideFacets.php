@@ -127,7 +127,7 @@ class GetSideFacets extends \VuFind\AjaxHandler\AbstractBase implements \Psr\Log
                 (array)$enabledFacets,
                 $results
             );
-            return $this->formatResponse(compact('facets'));
+            return $this->formatResponse(['facets' => $facets]);
         }
 
         // Render full sidefacets
@@ -136,7 +136,7 @@ class GetSideFacets extends \VuFind\AjaxHandler\AbstractBase implements \Psr\Log
             'Recommend/SideFacets.phtml',
             $context
         );
-        return $this->formatResponse(compact('html'));
+        return $this->formatResponse(['html' => $html]);
     }
 
     /**

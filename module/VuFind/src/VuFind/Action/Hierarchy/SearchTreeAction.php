@@ -98,6 +98,6 @@ class SearchTreeAction extends AbstractAction
         $limitReached = ($limit > 0 && count($resultIDs) > $limit);
         $results = array_slice($resultIDs, 0, $limit);
 
-        return $responseHelper->getJsonResponse($response, compact('limitReached', 'results'), allowCaching: true);
+        return $responseHelper->getJsonResponse($response, ['limitReached' => $limitReached, 'results' => $results], allowCaching: true);
     }
 }

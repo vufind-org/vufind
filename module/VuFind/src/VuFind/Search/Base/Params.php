@@ -969,7 +969,7 @@ class Params
         // relevant information to the array.
         [$fieldName] = explode(':', $filter);
         $this->checkboxFacets[$fieldName][$filter]
-            = compact('desc', 'filter', 'dynamic');
+            = ['desc' => $desc, 'filter' => $filter, 'dynamic' => $dynamic];
     }
 
     /**
@@ -1179,7 +1179,7 @@ class Params
             ? $this->translateFacetValue($field, $rawDisplayText)
             : $rawDisplayText;
 
-        return compact('value', 'displayText', 'field', 'operator');
+        return ['value' => $value, 'displayText' => $displayText, 'field' => $field, 'operator' => $operator];
     }
 
     /**

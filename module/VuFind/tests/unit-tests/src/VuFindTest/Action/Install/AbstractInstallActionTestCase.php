@@ -72,7 +72,7 @@ abstract class AbstractInstallActionTestCase extends AbstractActionTestCase
         array $helpers = [],
         ?RouteHelper $routeHelper = null
     ): AbstractInstallAction {
-        $services[ConfigManagerInterface::class] ??= $this->getMockConfigManager(compact('config'));
+        $services[ConfigManagerInterface::class] ??= $this->getMockConfigManager(['config' => $config]);
         $services[PathResolver::class] ??= $this->getDefaultPathResolver();
         $action = $this->getAutowiredObject($class, $services);
         $this->initializeAction($action, $helpers, $routeHelper, $this->getCapturingRenderer());

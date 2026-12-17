@@ -81,7 +81,7 @@ class GetIlsStatus extends AbstractBase
         if ($this->ils->getOfflineMode(true) == 'ils-offline') {
             $offlineModeMsg = $this->getPostOrQueryParam($request, 'offlineModeMsg');
             $html = $this->renderer
-                ->renderTemplateAsString($request, 'Helpers/ils-offline.phtml', compact('offlineModeMsg'));
+                ->renderTemplateAsString($request, 'Helpers/ils-offline.phtml', ['offlineModeMsg' => $offlineModeMsg]);
         }
         return $this->formatResponse(['html' => $html ?? '']);
     }

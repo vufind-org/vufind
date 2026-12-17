@@ -104,8 +104,8 @@ class ExplainElement
         $shortValue = $explainElement['value'];
         $completeLine = $this->view->render(
             'RecordDriver/DefaultRecord/explain-line.phtml',
-            compact('explainElement', 'fieldName', 'fieldValue', 'fieldModifier', 'decimalPlaces', 'function')
+            ['explainElement' => $explainElement, 'fieldName' => $fieldName, 'fieldValue' => $fieldValue, 'fieldModifier' => $fieldModifier, 'decimalPlaces' => $decimalPlaces, 'function' => $function]
         );
-        return compact('shortLabel', 'shortValue', 'completeLine');
+        return ['shortLabel' => $shortLabel, 'shortValue' => $shortValue, 'completeLine' => $completeLine];
     }
 }

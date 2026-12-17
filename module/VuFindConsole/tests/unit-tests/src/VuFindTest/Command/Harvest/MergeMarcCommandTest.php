@@ -69,7 +69,7 @@ class MergeMarcCommandTest extends \PHPUnit\Framework\TestCase
         $command = new MergeMarcCommand();
         $commandTester = new CommandTester($command);
         $directory = $this->getFixtureDir('VuFindConsole') . 'xml';
-        $commandTester->execute(compact('directory'));
+        $commandTester->execute(['directory' => $directory]);
         $xmlns = MergeMarcCommand::MARC21_NAMESPACE;
         $expected = <<<EXPECTED
             <marc:collection xmlns:marc="$xmlns">
@@ -102,7 +102,7 @@ class MergeMarcCommandTest extends \PHPUnit\Framework\TestCase
         $expected = "Problem loading XML file: $filename\n"
             . "Premature end of data in tag open-without-close line 1 in $filename";
         $this->expectExceptionMessage($expected);
-        $commandTester->execute(compact('directory'));
+        $commandTester->execute(['directory' => $directory]);
     }
 
     /**
@@ -113,7 +113,7 @@ class MergeMarcCommandTest extends \PHPUnit\Framework\TestCase
         $command = new MergeMarcCommand();
         $commandTester = new CommandTester($command);
         $directory = $this->getFixtureDir('VuFindConsole') . 'does-not-exist';
-        $commandTester->execute(compact('directory'));
+        $commandTester->execute(['directory' => $directory]);
         $expected = "Cannot open directory: $directory\n";
         $this->assertSame($expected, $commandTester->getDisplay());
         $this->assertSame(1, $commandTester->getStatusCode());

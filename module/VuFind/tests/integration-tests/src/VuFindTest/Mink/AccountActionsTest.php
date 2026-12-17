@@ -244,7 +244,7 @@ final class AccountActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->changeConfigs(
             [
                 'config' => [
-                    'Session' => compact('type', 'secure'),
+                    'Session' => ['type' => $type, 'secure' => $secure],
                 ],
             ]
         );

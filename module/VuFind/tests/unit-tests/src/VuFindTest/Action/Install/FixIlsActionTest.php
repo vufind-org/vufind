@@ -74,7 +74,7 @@ class FixIlsActionTest extends AbstractInstallActionTestCase
     public function testForwardsToFixBasicConfigWhenConfigWriteFails(): void
     {
         $config = ['System' => ['autoConfigure' => true]];
-        $configManager = $this->getMockConfigManager(compact('config'));
+        $configManager = $this->getMockConfigManager(['config' => $config]);
         $configManager->method('writeConfig')->willThrowException(new \Exception('cannot write'));
 
         $expectedResponse = new Response();

@@ -505,7 +505,7 @@ class Manager implements ContainerInterface, LoggerAwareInterface
         if ('memcached' === strtolower($adapter)) {
             $options['servers'] ??= 'localhost:11211';
         }
-        $settings = compact('adapter', 'options');
+        $settings = ['adapter' => $adapter, 'options' => $options];
         $laminasCache = $this->factory->createFromArrayConfiguration($settings);
         return $laminasCache;
     }

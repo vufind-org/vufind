@@ -192,7 +192,7 @@ class EmailAction extends AbstractRecordAction implements TranslatorAwareInterfa
     ): void {
         $body = $this->templateRenderer->renderTemplateAsString(
             template: 'Email/record.phtml',
-            params: compact('driver', 'to', 'from', 'message')
+            params: ['driver' => $driver, 'to' => $to, 'from' => $from, 'message' => $message]
         );
         $subject ??= $this->getDefaultRecordSubject($driver);
         $this->mailer->send($to, $from, $subject, $body, $cc);

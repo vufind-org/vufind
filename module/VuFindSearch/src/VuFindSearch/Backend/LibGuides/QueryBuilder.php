@@ -140,6 +140,6 @@ class QueryBuilder
         // Clean and validate input:
         $index = $query->getHandler();
         $lookfor = $query->getString();
-        return [compact('index', 'lookfor')];
+        return [['index' => $index, 'lookfor' => $lookfor]];
     }
 }

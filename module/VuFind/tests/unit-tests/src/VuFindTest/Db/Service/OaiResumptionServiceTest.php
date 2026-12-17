@@ -390,12 +390,12 @@ class OaiResumptionServiceTest extends \PHPUnit\Framework\TestCase
         };
         $mockService->method('findWithToken')->willReturnCallback(
             function ($token) use ($lookupFunction) {
-                return $lookupFunction(compact('token'));
+                return $lookupFunction(['token' => $token]);
             }
         );
         $mockService->method('findWithLegacyIdToken')->willReturnCallback(
             function ($id) use ($lookupFunction) {
-                return $lookupFunction(compact('id'));
+                return $lookupFunction(['id' => $id]);
             }
         );
         $token = $mockService->findWithTokenOrLegacyIdToken($token);

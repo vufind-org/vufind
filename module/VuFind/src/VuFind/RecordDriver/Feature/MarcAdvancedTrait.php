@@ -1082,7 +1082,7 @@ trait MarcAdvancedTrait
     {
         $field = $this->getMarcReader()->getField('015');
         if ($field && $nbn = $this->getSubfield($field, 'a')) {
-            $result = compact('nbn');
+            $result = ['nbn' => $nbn];
             if ($source = $this->getSubfield($field, '7')) {
                 $result['source'] = $source;
             }

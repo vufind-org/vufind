@@ -273,7 +273,7 @@ class GetItemStatuses extends AbstractBase implements
             $html[] = $this->renderer->renderTemplateAsString(
                 $request,
                 'ajax/itemCallnumber',
-                compact('actualCallnumber', 'displayCallnumber', 'callnumberHandler')
+                ['actualCallnumber' => $actualCallnumber, 'displayCallnumber' => $displayCallnumber, 'callnumberHandler' => $callnumberHandler]
             );
         }
 
@@ -695,7 +695,7 @@ class GetItemStatuses extends AbstractBase implements
                 $fullStatusData = $this->getFullStatusData(
                     $status['record'],
                     $status,
-                    compact('searchId'),
+                    ['searchId' => $searchId],
                 );
                 $statuses[$i]['full_status'] = $this->renderer->renderTemplateAsString(
                     $request,
@@ -749,6 +749,6 @@ class GetItemStatuses extends AbstractBase implements
         }
 
         // Done
-        return $this->formatResponse(compact('statuses'));
+        return $this->formatResponse(['statuses' => $statuses]);
     }
 }

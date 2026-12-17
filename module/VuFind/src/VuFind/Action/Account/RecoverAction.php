@@ -198,7 +198,7 @@ class RecoverAction extends AbstractAccountAction
                 $recoveryData,
                 'recovery_email_subject',
                 $this->authViewHelper->getPasswordRecoveryCodeEmailTemplate(),
-                compact('target'),
+                ['target' => $target],
             );
 
             $this->auditEventService->addEvent(

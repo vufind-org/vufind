@@ -107,7 +107,7 @@ class RateLimiterTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         $useragent = 'Mozilla/5.0 (compatible; ' . ($crawler ? 'ResponseCodeTest/1.1' : 'VuFind') . ';)';
-        $http = new HttpService(defaults: compact('useragent'));
+        $http = new HttpService(defaults: ['useragent' => $useragent]);
         for ($current = 1; $current <= ($limit ?? 10); $current++) {
             $this->getAndCheckResponse($http, $path, $query, 200, $headers, $limit, $current);
         }

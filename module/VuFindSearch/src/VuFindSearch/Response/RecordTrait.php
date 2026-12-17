@@ -157,7 +157,7 @@ trait RecordTrait
      */
     public function addLabel(string $label, string $class)
     {
-        $this->labels[] = compact('label', 'class');
+        $this->labels[] = ['label' => $label, 'class' => $class];
     }
 
     /**

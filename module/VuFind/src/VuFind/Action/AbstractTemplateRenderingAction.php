@@ -82,7 +82,7 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction implements
         return $this->renderErrorPage(
             $this->request,
             $this->response,
-            compact('exception', 'message')
+            ['exception' => $exception, 'message' => $message]
         );
     }
 

@@ -216,7 +216,7 @@ class TabManager
     ): array {
         $tabs = $this->getTabsForRecord($driver, $request);
         $default = $this->getDefaultTabForRecord($driver, $tabs, $fallback);
-        return compact('tabs', 'default');
+        return ['tabs' => $tabs, 'default' => $default];
     }
 
     /**

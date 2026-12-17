@@ -72,7 +72,7 @@ class AccessTokenService extends AbstractDbService implements
             . 'WHERE at.id = :id '
             . 'AND at.type = :type';
         $query = $this->entityManager->createQuery($dql);
-        $query->setParameters(compact('id', 'type'));
+        $query->setParameters(['id' => $id, 'type' => $type]);
         $result = $query->getOneOrNullResult();
         if ($result === null && $create) {
             $result = $this->createEntity()

@@ -163,7 +163,7 @@ class IdentifierLinksLookup extends AbstractBase
         return $this->renderer->renderTemplateAsString(
             $request,
             'ajax/identifierLinks.phtml',
-            compact('data', 'newWindow')
+            ['data' => $data, 'newWindow' => $newWindow]
         );
     }
 

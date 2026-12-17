@@ -279,7 +279,7 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
         $action = $this->getAutowiredObject(
             HomeAction::class,
             [
-                ConfigManagerInterface::class => $this->getMockConfigManager(compact('config')),
+                ConfigManagerInterface::class => $this->getMockConfigManager(['config' => $config]),
                 UserServiceInterface::class => $userService,
                 UserCardServiceInterface::class => $userCardService,
             ]
@@ -299,7 +299,7 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
         $action = $this->getAutowiredObject(
             HomeAction::class,
             [
-                ConfigManagerInterface::class => $this->getMockConfigManager(compact('config')),
+                ConfigManagerInterface::class => $this->getMockConfigManager(['config' => $config]),
                 UserServiceInterface::class => $userService,
             ]
         );

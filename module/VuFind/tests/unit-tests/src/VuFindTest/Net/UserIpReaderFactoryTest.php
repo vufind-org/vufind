@@ -57,7 +57,7 @@ class UserIpReaderFactoryTest extends \PHPUnit\Framework\TestCase
         $container = new \VuFindTest\Container\MockContainer($this);
         $container->set(
             \VuFind\Config\ConfigManagerInterface::class,
-            $this->getMockConfigManager(compact('config'), [], $this->once())
+            $this->getMockConfigManager(['config' => $config], [], $this->once())
         );
         $mockRequest = $this->createMock(\Laminas\Http\PhpEnvironment\Request::class);
         $mockRequest->expects($this->once())->method('getServer')

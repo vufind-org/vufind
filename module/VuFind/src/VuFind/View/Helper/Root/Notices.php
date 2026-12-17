@@ -96,7 +96,7 @@ class Notices implements TranslatorAwareInterface
     {
         return $this->templateRenderer->renderTemplateAsString(
             template: 'Helpers/notices/notices.phtml',
-            params: compact('position')
+            params: ['position' => $position]
         );
     }
 
@@ -133,7 +133,7 @@ class Notices implements TranslatorAwareInterface
         }
         return $this->templateRenderer->renderTemplateAsString(
             template: 'Helpers/notices/notice.phtml',
-            params: compact('content', 'classes')
+            params: ['content' => $content, 'classes' => $classes]
         );
     }
 }

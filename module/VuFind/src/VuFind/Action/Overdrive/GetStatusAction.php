@@ -60,7 +60,7 @@ class GetStatusAction extends AbstractOverdriveAction
         $ids = (array)$this->getPostOrQueryParam('id', []);
         $result = $this->overdriveConnector->getAvailabilityBulk($ids);
 
-        $templateParams = compact('ids', 'result');
+        $templateParams = ['ids' => $ids, 'result' => $result];
         return $this->getHelper(ResponseHelper::class)->getAjaxResponse(
             $response,
             'text/html',

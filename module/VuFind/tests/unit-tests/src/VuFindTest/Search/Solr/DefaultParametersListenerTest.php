@@ -146,7 +146,7 @@ class DefaultParametersListenerTest extends \PHPUnit\Framework\TestCase
         $event = new Event(
             'pre',
             $searchBackend,
-            compact('command')
+            ['command' => $command]
         );
         $listener->onSearchPre($event);
 
@@ -154,7 +154,7 @@ class DefaultParametersListenerTest extends \PHPUnit\Framework\TestCase
         $event = new Event(
             'pre',
             $searchBackend,
-            compact('params', 'command')
+            ['params' => $params, 'command' => $command]
         );
         $listener->onSearchPre($event);
 

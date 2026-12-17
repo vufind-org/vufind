@@ -293,7 +293,7 @@ class Generator
                     $count = 1;
                 }
                 $dataToAdd = (($languages || $frequency) && is_string($url))
-                    ? compact('url', 'languages', 'frequency') : $url;
+                    ? ['url' => $url, 'languages' => $languages, 'frequency' => $frequency] : $url;
                 $sitemap->addUrl($dataToAdd);
             }
             // Unset the reference:

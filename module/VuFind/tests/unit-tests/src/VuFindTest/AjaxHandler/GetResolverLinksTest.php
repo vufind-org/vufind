@@ -58,7 +58,7 @@ class GetResolverLinksTest extends \VuFindTest\Unit\AjaxHandlerTestCase
     {
         $this->container->set(
             \VuFind\Config\ConfigManagerInterface::class,
-            $this->getMockConfigManager(compact('config'))
+            $this->getMockConfigManager(['config' => $config])
         );
     }
 

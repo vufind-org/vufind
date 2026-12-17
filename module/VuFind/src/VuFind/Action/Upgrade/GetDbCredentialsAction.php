@@ -139,6 +139,6 @@ class GetDbCredentialsAction extends AbstractUpgradeAction
             }
         }
 
-        return $this->renderTemplate($request, $response, compact('dbrootuser'));
+        return $this->renderTemplate($request, $response, ['dbrootuser' => $dbrootuser]);
     }
 }

@@ -136,7 +136,7 @@ class LoginTokenService extends AbstractDbService implements
      */
     public function deleteBySeries(string $series, ?int $currentTokenId = null): void
     {
-        $params = compact('series');
+        $params = ['series' => $series];
         $dql = 'DELETE FROM ' . LoginTokenEntityInterface::class . ' lt '
             . 'WHERE lt.series = :series';
         if ($currentTokenId !== null) {

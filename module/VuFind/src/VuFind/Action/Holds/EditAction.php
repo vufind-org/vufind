@@ -81,7 +81,7 @@ class EditAction extends AbstractHoldAction implements TranslatorAwareInterface
             return $patron;
         }
 
-        $holdConfig = $this->ilsConnection->checkFunction('Holds', compact('patron'));
+        $holdConfig = $this->ilsConnection->checkFunction('Holds', ['patron' => $patron]);
         $selectedIds = $this->getPostOrQueryParam('selectedIDS');
         if (empty($holdConfig['updateFields']) || empty($selectedIds)) {
             // Shouldn't be here. Redirect back to holds.
@@ -242,7 +242,7 @@ class EditAction extends AbstractHoldAction implements TranslatorAwareInterface
             }
         }
 
-        return compact('pickupLocations', 'differences');
+        return ['pickupLocations' => $pickupLocations, 'differences' => $differences];
     }
 
     /**

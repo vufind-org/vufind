@@ -81,7 +81,7 @@ class ImporterTest extends \PHPUnit\Framework\TestCase
             '/',
             array_slice(explode('/', realpath($this->csvFixtureDir)), -5)
         );
-        return new Importer($this->container, compact('configBaseDir'));
+        return new Importer($this->container, ['configBaseDir' => $configBaseDir]);
     }
 
     /**

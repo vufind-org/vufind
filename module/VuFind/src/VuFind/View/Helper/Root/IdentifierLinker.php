@@ -112,7 +112,7 @@ class IdentifierLinker
     {
         // Build parameters needed to display the control:
         $instance = $this->counter++;
-        $params = $this->getIdentifiers($driver) + compact('instance');
+        $params = $this->getIdentifiers($driver) + ['instance' => $instance];
 
         // Render the subtemplate:
         return $this->templateRenderer->renderTemplateAsString(

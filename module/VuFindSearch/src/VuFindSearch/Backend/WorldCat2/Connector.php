@@ -202,6 +202,6 @@ class Connector implements LoggerAwareInterface
         $facets = $result['searchFacets'] ?? [];
         $errors = $this->getErrorsFromResponse($response);
 
-        return compact('docs', 'offset', 'total', 'facets', 'errors');
+        return ['docs' => $docs, 'offset' => $offset, 'total' => $total, 'facets' => $facets, 'errors' => $errors];
     }
 }

@@ -89,6 +89,6 @@ trait ResourceSortTrait
             // Inject the sort preferences into the query object:
             $orderByClause = ' ORDER BY ' . implode(', ', $order);
         }
-        return compact('orderByClause', 'extraSelect');
+        return ['orderByClause' => $orderByClause, 'extraSelect' => $extraSelect];
     }
 }

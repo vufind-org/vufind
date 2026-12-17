@@ -138,12 +138,12 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
             $translate = $this->createMock(Translate::class);
             $expected = 'Title not available';
             $translate->expects($this->once())->method('__invoke')->with($expected)->willReturn($expected);
-            $helpers = compact('translate');
+            $helpers = ['translate' => $translate];
         } else {
             $truncate = $this->createMock(Truncate::class);
             $expected = $breadcrumb;
             $truncate->expects($this->once())->method('__invoke')->with($breadcrumb, 30)->willReturn($expected);
-            $helpers = compact('truncate');
+            $helpers = ['truncate' => $truncate];
         }
         $recordLinker = $this->getRecordLinker($helpers);
         $driver = new TestHarness();

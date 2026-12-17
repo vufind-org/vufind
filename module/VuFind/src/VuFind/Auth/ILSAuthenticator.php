@@ -367,7 +367,7 @@ class ILSAuthenticator implements DbServiceAwareInterface
                 AuditEventType::User,
                 $result ? AuditEventSubtype::ILSLogin : AuditEventSubtype::ILSLoginFailure,
                 $loggedInUser,
-                data: compact('username')
+                data: ['username' => $username]
             );
         }
 
@@ -404,7 +404,7 @@ class ILSAuthenticator implements DbServiceAwareInterface
         if ($userData) {
             $this->emailAuthenticator->sendAuthenticationLink(
                 $userData['email'],
-                compact('userData'),
+                ['userData' => $userData],
                 ['auth_method' => 'ILS'] + $urlParams,
                 $route,
                 $routeParams

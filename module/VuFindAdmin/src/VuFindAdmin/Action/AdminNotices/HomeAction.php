@@ -79,6 +79,6 @@ class HomeAction extends AbstractNoticeAction
                 $notice['dateTimeDisplayFunction'] = 'convertToDisplayTime';
             }
         }
-        return $this->renderTemplate($request, $response, compact('noticeList'), 'admin/notices/home');
+        return $this->renderTemplate($request, $response, ['noticeList' => $noticeList], 'admin/notices/home');
     }
 }

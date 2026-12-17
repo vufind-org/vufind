@@ -276,7 +276,7 @@ class Logger implements LoggerInterface, ExtendedLoggerInterface
         $this->log(
             $level ?? $this->getSeverityFromException($error),
             $details[1] ?? 'Exception/Detailed log. See context for levels.',
-            compact('details')
+            ['details' => $details]
         );
     }
 
