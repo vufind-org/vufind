@@ -1,7 +1,7 @@
 <?php
 
 /**
- * QR Code Loader Test Class
+ * QR Code Loader Test Class.
  *
  * PHP version 8
  *
@@ -29,14 +29,13 @@
 
 namespace VuFindTest\QRCode;
 
-use VuFind\Config\Config;
 use VuFind\QRCode\Loader;
 use VuFindTheme\ThemeInfo;
 
 use function strlen;
 
 /**
- * QR Code Loader Test Class
+ * QR Code Loader Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -55,10 +54,8 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that failure to load even the baseline image causes an exception.
-     *
-     * @return void
      */
-    public function testUtterFailure()
+    public function testUtterFailure(): void
     {
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('Could not load default fail image.');
@@ -67,7 +64,7 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
             ->setConstructorArgs(['foo', 'bar'])->getMock();
         $theme->expects($this->once())
             ->method('findContainingTheme')
-            ->with($this->equalTo(['images/noQRCode.gif']))
+            ->with(['images/noQRCode.gif'])
             ->willReturn(false);
         $loader = $this->getLoader([], $theme);
         $loader->getImage();
@@ -75,45 +72,36 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that requesting a blank QR code returns the fail image.
-     *
-     * @return void
      */
-    public function testDefaultLoadingForBlankText()
+    public function testDefaultLoadingForBlankText(): void
     {
         $loader = $this->getLoader();
         $loader->loadQRCode('');
         $this->assertEquals('image/gif', $loader->getContentType());
-        $this->assertEquals('483', strlen($loader->getImage()));
+        $this->assertSame(483, strlen($loader->getImage()));
     }
 
     /**
      * Test that requesting a too small image returns the fail image.
-     *
-     * @return void
      */
-    public function testDefaultLoadingForTooSmallImage()
+    public function testDefaultLoadingForTooSmallImage(): void
     {
         $loader = $this->getLoader();
         $loader->loadQRCode('foofoofoofoofoofoofoofoofoofoofoofoo', ['size' => 1]);
         $this->assertEquals('image/gif', $loader->getContentType());
-        $this->assertEquals('483', strlen($loader->getImage()));
+        $this->assertSame(483, strlen($loader->getImage()));
     }
 
     /**
      * Get a loader object to test.
      *
-     * @param array      $config Configuration
-     * @param ThemeInfo  $theme  Theme info object (null to create default)
-     * @param array|bool $mock   Array of functions to mock, or false for real object
-     *
-     * @return Loader
+     * @param array       $config Configuration
+     * @param ?ThemeInfo  $theme  Theme info object (null to create default)
+     * @param array|false $mock   Array of functions to mock, or false for real object
      */
-    protected function getLoader($config = [], $theme = null, $mock = false): Loader
+    protected function getLoader(array $config = [], ?ThemeInfo $theme = null, array|false $mock = false): Loader
     {
-        $config = new Config($config);
-        if (null === $theme) {
-            $theme = new ThemeInfo($this->getThemeDir(), $this->testTheme);
-        }
+        $theme ??= new ThemeInfo($this->getThemeDir(), $this->testTheme);
         if ($mock) {
             return $this->getMockBuilder(\VuFind\QRCode\Loader::class)
                 ->onlyMethods($mock)
@@ -125,10 +113,8 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get the theme directory.
-     *
-     * @return string
      */
-    protected function getThemeDir()
+    protected function getThemeDir(): string
     {
         return realpath(__DIR__ . '/../../../../../../../themes');
     }

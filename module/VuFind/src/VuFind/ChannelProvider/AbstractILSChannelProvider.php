@@ -32,8 +32,10 @@ namespace VuFind\ChannelProvider;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Results;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\RetrieveBatchCommand;
 
+use function array_slice;
 use function count;
 
 /**
@@ -65,33 +67,18 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
     protected $maxAge;
 
     /**
-     * ILS connection
+     * Constructor.
      *
-     * @var \VuFind\ILS\Connection
+     * @param \VuFindSearch\Service  $searchService Search service
+     * @param \VuFind\ILS\Connection $ils           ILS connection
+     * @param array                  $options       Settings (optional)
      */
-    protected $ils;
-
-    /**
-     * Search service
-     *
-     * @var \VuFindSearch\Service
-     */
-    protected $searchService;
-
-    /**
-     * Constructor
-     *
-     * @param \VuFindSearch\Service  $search  Search service
-     * @param \VuFind\ILS\Connection $ils     ILS connection
-     * @param array                  $options Settings (optional)
-     */
+    #[Autowire]
     public function __construct(
-        \VuFindSearch\Service $search,
-        \VuFind\ILS\Connection $ils,
+        protected \VuFindSearch\Service $searchService,
+        protected \VuFind\ILS\Connection $ils,
         array $options = []
     ) {
-        $this->searchService = $search;
-        $this->ils = $ils;
         $this->setOptions($options);
     }
 
@@ -112,15 +99,17 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
      * Return channel information derived from a record driver object.
      *
      * @param RecordDriver $driver       Record driver
-     * @param string       $channelToken Token identifying a single specific channel
+     * @param ?string      $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded) -- not used in this provider
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     * @param string       $context      Context of channel load ('default' for normal
+     * Channels page, 'tab' for record tab)
      */
-    public function getFromRecord(RecordDriver $driver, $channelToken = null)
-    {
+    #[\Override]
+    public function getFromRecord(
+        RecordDriver $driver,
+        ?string $channelToken = null,
+        string $context = 'default'
+    ): array {
         return $this->getChannel();
     }
 
@@ -128,14 +117,11 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
      * Return channel information derived from a search results object.
      *
      * @param Results $results      Search results
-     * @param string  $channelToken Token identifying a single specific channel
+     * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded) -- not used in this provider
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getFromSearch(Results $results, $channelToken = null)
+    #[\Override]
+    public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         return $this->getChannel();
     }
@@ -172,8 +158,15 @@ abstract class AbstractILSChannelProvider extends AbstractChannelProvider implem
             return [];
         }
         // Look up the record drivers for the recently returned IDs:
-        $command = new RetrieveBatchCommand('Solr', $ids);
-        $records = $this->searchService->invoke($command)->getResult()->getRecords();
+        $limit = $this->limit ?? $this->batchSize;
+        $start = ($this->page - 1) * $limit;
+        $idSlice = array_slice($ids, $start, $limit);
+        if ($idSlice) {
+            $command = new RetrieveBatchCommand('Solr', $idSlice);
+            $records = $this->searchService->invoke($command)->getResult()->getRecords();
+        } else {
+            $records = [];
+        }
         // Build the return value:
         $retVal = [
             'title' => $this->translate($this->channelTitle),

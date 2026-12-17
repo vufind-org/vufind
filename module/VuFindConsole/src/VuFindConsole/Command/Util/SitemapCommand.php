@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: generate sitemaps
+ * Console command: generate sitemaps.
  *
  * PHP version 8
  *
@@ -34,10 +34,11 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Sitemap\Generator;
 
 /**
- * Console command: generate sitemaps
+ * Console command: generate sitemaps.
  *
  * @category VuFind
  * @package  Console
@@ -52,20 +53,21 @@ use VuFind\Sitemap\Generator;
 class SitemapCommand extends Command
 {
     /**
-     * Sitemap generator
+     * Sitemap generator.
      *
      * @var Generator
      */
     protected $generator;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param Generator   $generator Sitemap generator
      * @param string|null $name      The name of the command; passing null means it
      * must be set in configure()
      */
-    public function __construct(Generator $generator, $name = null)
+    #[Autowire]
+    public function __construct(Generator $generator, ?string $name = null)
     {
         $this->generator = $generator;
         parent::__construct($name);

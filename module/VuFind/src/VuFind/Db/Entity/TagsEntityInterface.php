@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for tags table
+ * Entity model interface for tags table.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace VuFind\Db\Entity;
 
 /**
- * Entity model interface for tags table
+ * Entity model interface for tags table.
  *
  * @category VuFind
  * @package  Database
@@ -42,24 +42,18 @@ interface TagsEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
-     * Tag setter
+     * Tag setter.
      *
      * @param string $tag Tag
-     *
-     * @return static
      */
     public function setTag(string $tag): static;
 
     /**
-     * Tag getter
-     *
-     * @return string
+     * Tag getter.
      */
     public function getTag(): string;
 }

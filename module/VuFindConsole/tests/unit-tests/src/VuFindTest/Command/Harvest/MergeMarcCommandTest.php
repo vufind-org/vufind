@@ -47,8 +47,6 @@ class MergeMarcCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that missing parameters yield an error message.
-     *
-     * @return void
      */
     public function testWithoutParameters(): void
     {
@@ -65,8 +63,6 @@ class MergeMarcCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that merging a directory yields valid results.
-     *
-     * @return void
      */
     public function testMergingDirectory(): void
     {
@@ -90,14 +86,12 @@ class MergeMarcCommandTest extends \PHPUnit\Framework\TestCase
             </marc:collection>
 
             EXPECTED;
-        $this->assertEquals($expected, $commandTester->getDisplay());
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame($expected, $commandTester->getDisplay());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
-     * Test that merging an invalid MARC file generates an exception
-     *
-     * @return void
+     * Test that merging an invalid MARC file generates an exception.
      */
     public function testBadFile(): void
     {
@@ -113,8 +107,6 @@ class MergeMarcCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that merging a non-existent directory yields an error message.
-     *
-     * @return void
      */
     public function testMissingDirectory(): void
     {
@@ -123,7 +115,7 @@ class MergeMarcCommandTest extends \PHPUnit\Framework\TestCase
         $directory = $this->getFixtureDir('VuFindConsole') . 'does-not-exist';
         $commandTester->execute(compact('directory'));
         $expected = "Cannot open directory: $directory\n";
-        $this->assertEquals($expected, $commandTester->getDisplay());
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame($expected, $commandTester->getDisplay());
+        $this->assertSame(1, $commandTester->getStatusCode());
     }
 }

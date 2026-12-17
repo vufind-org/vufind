@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VuFind CSV importer configuration
+ * VuFind CSV importer configuration.
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace VuFind\CSV;
 
 /**
- * VuFind CSV importer configuration
+ * VuFind CSV importer configuration.
  *
  * @category VuFind
  * @package  CSV
@@ -41,35 +41,35 @@ namespace VuFind\CSV;
 class ImporterConfig
 {
     /**
-     * Column data
+     * Column data.
      *
      * @var array
      */
     protected $columns = [];
 
     /**
-     * Field data
+     * Field data.
      *
      * @var array
      */
     protected $fields = [];
 
     /**
-     * Batch size
+     * Batch size.
      *
      * @var int
      */
     protected $batchSize = 100;
 
     /**
-     * Input character encoding
+     * Input character encoding.
      *
      * @var string
      */
     protected $encoding = 'UTF-8';
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param array $options Config options
      */
@@ -84,9 +84,7 @@ class ImporterConfig
     }
 
     /**
-     * Get batch size setting
-     *
-     * @return int
+     * Get batch size setting.
      */
     public function getBatchSize(): int
     {
@@ -94,9 +92,7 @@ class ImporterConfig
     }
 
     /**
-     * Get encoding setting
-     *
-     * @return string
+     * Get encoding setting.
      */
     public function getEncoding(): string
     {
@@ -104,12 +100,10 @@ class ImporterConfig
     }
 
     /**
-     * Add column configuration
+     * Add column configuration.
      *
      * @param int   $column Column number
      * @param array $config Column configuration
-     *
-     * @return void
      */
     public function configureColumn(int $column, array $config): void
     {
@@ -128,12 +122,10 @@ class ImporterConfig
     }
 
     /**
-     * Add field configuration
+     * Add field configuration.
      *
      * @param string $name   Field name
      * @param array  $config Field configuration
-     *
-     * @return void
      */
     public function configureField(string $name, array $config): void
     {
@@ -145,8 +137,6 @@ class ImporterConfig
      * Get configuration for the specified column.
      *
      * @param int $column Column number
-     *
-     * @return array
      */
     public function getColumn(int $column): array
     {
@@ -157,8 +147,6 @@ class ImporterConfig
      * Get configuration for the specified field.
      *
      * @param string $name Field name
-     *
-     * @return array
      */
     public function getField(string $name): array
     {
@@ -166,7 +154,7 @@ class ImporterConfig
     }
 
     /**
-     * Get all field names
+     * Get all field names.
      *
      * @return string[]
      */

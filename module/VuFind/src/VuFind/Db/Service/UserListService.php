@@ -64,8 +64,6 @@ class UserListService extends AbstractDbService implements
 
     /**
      * Create a UserList entity object.
-     *
-     * @return UserListEntityInterface
      */
     public function createEntity(): UserListEntityInterface
     {
@@ -76,8 +74,6 @@ class UserListService extends AbstractDbService implements
      * Delete a user list entity.
      *
      * @param UserListEntityInterface|int $listOrId List entity object or ID to delete
-     *
-     * @return void
      */
     public function deleteUserList(UserListEntityInterface|int $listOrId): void
     {
@@ -89,7 +85,6 @@ class UserListService extends AbstractDbService implements
      *
      * @param int $id Numeric ID for existing list.
      *
-     * @return UserListEntityInterface
      * @throws RecordMissingException
      */
     public function getUserListById(int $id): UserListEntityInterface
@@ -142,7 +137,6 @@ class UserListService extends AbstractDbService implements
      * @param UserEntityInterface|int $userOrId User entity object or ID
      * @param string|string[]         $types    Types of user lists to get. Set to an empty array to get all.
      *
-     * @return array
      * @throws Exception
      */
     public function getUserListsAndCountsByUser(
@@ -265,12 +259,10 @@ class UserListService extends AbstractDbService implements
     }
 
     /**
-     * Retrieve a batch of list objects corresponding to the provided IDs
+     * Retrieve a batch of list objects corresponding to the provided IDs.
      *
      * @param int[]           $ids   List ids.
      * @param string|string[] $types Types of user lists to get. Set to an empty array to get all.
-     *
-     * @return array
      */
     protected function getUserListsById(
         array $ids,
@@ -325,13 +317,11 @@ class UserListService extends AbstractDbService implements
     }
 
     /**
-     * Helper function to append type check into a dql
+     * Helper function to append type check into a dql.
      *
      * @param string          $dql        Dql string
      * @param array           $parameters Parameters for dql
      * @param string|string[] $types      Types of user lists to get. Set to an empty array to get all.
-     *
-     * @return void
      */
     protected function addTypesCheck(string &$dql, array &$parameters, string|array $types): void
     {

@@ -44,7 +44,7 @@ use function in_array;
 class PropertyString implements PropertyStringInterface
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param string $string     String value
      * @param array  $properties Associative array of any additional properties. Use a custom prefix for locally
@@ -57,12 +57,10 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Create a PropertyString from an HTML string
+     * Create a PropertyString from an HTML string.
      *
      * @param string $html       HTML
      * @param array  $properties Any additional properties (see __construct)
-     *
-     * @return PropertyString
      */
     public static function fromHtml(string $html, array $properties = []): PropertyString
     {
@@ -71,11 +69,9 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Set string value
+     * Set string value.
      *
      * @param string $str String value
-     *
-     * @return static
      */
     public function setString(string $str): static
     {
@@ -84,9 +80,7 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Get string value
-     *
-     * @return string
+     * Get string value.
      */
     public function getString(): string
     {
@@ -94,11 +88,9 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Set HTML string
+     * Set HTML string.
      *
      * @param string $html HTML
-     *
-     * @return static
      */
     public function setHtml(string $html): static
     {
@@ -107,12 +99,10 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Get HTML string
+     * Get HTML string.
      *
      * Note: This could contain anything and must be sanitized for display unless marked trusted
      * (see setHtmlTrusted/isHtmlTrusted).
-     *
-     * @return ?string
      */
     public function getHtml(): ?string
     {
@@ -120,11 +110,9 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Set flag for trusted HTML
+     * Set flag for trusted HTML.
      *
      * @param bool $trusted Is the HTML content trusted?
-     *
-     * @return static
      */
     public function setHtmlTrusted(bool $trusted): static
     {
@@ -133,9 +121,7 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Get flag for trusted HTML
-     *
-     * @return ?bool
+     * Get flag for trusted HTML.
      */
     public function isHtmlTrusted(): ?bool
     {
@@ -143,11 +129,9 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Add an identifier
+     * Add an identifier.
      *
      * @param string $id Identifier
-     *
-     * @return static
      */
     public function addId(string $id): static
     {
@@ -160,11 +144,9 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Set identifiers
+     * Set identifiers.
      *
      * @param array $ids Identifiers
-     *
-     * @return static
      */
     public function setIds(array $ids): static
     {
@@ -173,9 +155,7 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Get identifiers
-     *
-     * @return ?array
+     * Get identifiers.
      */
     public function getIds(): ?array
     {
@@ -183,11 +163,9 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Check if offset exists
+     * Check if offset exists.
      *
      * @param mixed $offset Offset
-     *
-     * @return bool
      */
     public function offsetExists(mixed $offset): bool
     {
@@ -195,11 +173,9 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Return value of offset
+     * Return value of offset.
      *
      * @param mixed $offset Offset
-     *
-     * @return mixed
      */
     public function offsetGet(mixed $offset): mixed
     {
@@ -207,12 +183,10 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Set value of offset
+     * Set value of offset.
      *
      * @param mixed $offset Offset
      * @param mixed $value  Value
-     *
-     * @return void
      */
     public function offsetSet(mixed $offset, mixed $value): void
     {
@@ -220,11 +194,9 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Unset value of offset
+     * Unset value of offset.
      *
      * @param mixed $offset Offset
-     *
-     * @return void
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -232,9 +204,7 @@ class PropertyString implements PropertyStringInterface
     }
 
     /**
-     * Return string value
-     *
-     * @return string
+     * Return string value.
      */
     public function __toString(): string
     {

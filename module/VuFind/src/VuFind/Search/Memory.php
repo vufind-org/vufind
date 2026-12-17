@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VuFind Search Memory
+ * VuFind Search Memory.
  *
  * PHP version 8
  *
@@ -40,7 +40,7 @@ use function intval;
 use function strlen;
 
 /**
- * Wrapper class to handle search memory
+ * Wrapper class to handle search memory.
  *
  * @category VuFind
  * @package  Search
@@ -51,21 +51,21 @@ use function strlen;
 class Memory
 {
     /**
-     * Is memory currently active? (i.e. will we save new URLs?)
+     * Is memory currently active? (i.e. will we save new URLs?).
      *
      * @var bool
      */
     protected $active = true;
 
     /**
-     * Cached searches
+     * Cached searches.
      *
      * @var array
      */
     protected $searchCache = [];
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param Container              $session        Session container for storing URLs
      * @param string                 $sessionId      Current session ID
@@ -145,7 +145,7 @@ class Memory
             'view' => $params->getView(),
         ];
         // Special case: RSS view should not be persisted:
-        if (strtolower($settings['view']) == 'rss') {
+        if (strtolower($settings['view']) === 'rss') {
             unset($settings['view']);
         }
         $this->rememberLastSettings($params->getSearchClassId(), $settings);
@@ -204,9 +204,7 @@ class Memory
     }
 
     /**
-     * Get current search id
-     *
-     * @return ?int
+     * Get current search id.
      */
     public function getCurrentSearchId(): ?int
     {
@@ -216,9 +214,7 @@ class Memory
     }
 
     /**
-     * Get current search
-     *
-     * @return ?\VuFind\Search\Base\Results
+     * Get current search.
      */
     public function getCurrentSearch(): ?\VuFind\Search\Base\Results
     {
@@ -229,9 +225,7 @@ class Memory
     }
 
     /**
-     * Get latest search id from current request or session
-     *
-     * @return ?int
+     * Get latest search id from current request or session.
      */
     public function getLastSearchId(): ?int
     {
@@ -240,9 +234,7 @@ class Memory
     }
 
     /**
-     * Get latest search from current request or session
-     *
-     * @return ?\VuFind\Search\Base\Results
+     * Get latest search from current request or session.
      */
     public function getLastSearch(): ?\VuFind\Search\Base\Results
     {
@@ -253,12 +245,10 @@ class Memory
     }
 
     /**
-     * Get a search by id
+     * Get a search by id.
      *
      * @param int                  $id   Search ID
      * @param ?UserEntityInterface $user Currently logged-in user to also check saved searches
-     *
-     * @return ?\VuFind\Search\Base\Results
      */
     public function getSearchById(int $id, ?UserEntityInterface $user = null): ?\VuFind\Search\Base\Results
     {

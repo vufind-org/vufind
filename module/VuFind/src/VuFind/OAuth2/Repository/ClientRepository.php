@@ -32,6 +32,7 @@ namespace VuFind\OAuth2\Repository;
 use League\OAuth2\Server\Entities\ClientEntityInterface;
 use League\OAuth2\Server\Repositories\ClientRepositoryInterface;
 use VuFind\OAuth2\Entity\ClientEntity;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * OAuth2 client repository implementation.
@@ -45,28 +46,20 @@ use VuFind\OAuth2\Entity\ClientEntity;
 class ClientRepository implements ClientRepositoryInterface
 {
     /**
-     * OAuth2 server configuration
+     * Constructor.
      *
-     * @var array
+     * @param array $oauth2Config OAuth2 configuration
      */
-    protected $oauth2Config = [];
-
-    /**
-     * Constructor
-     *
-     * @param array $config OAuth2 configuration
-     */
-    public function __construct(array $config)
-    {
-        $this->oauth2Config = $config;
+    public function __construct(
+        #[Autowire(config: 'OAuth2Server', configType: 'yaml')]
+        protected array $oauth2Config
+    ) {
     }
 
     /**
      * Get a client.
      *
      * @param string $clientIdentifier The client's identifier
-     *
-     * @return ?ClientEntityInterface
      */
     public function getClientEntity($clientIdentifier): ?ClientEntityInterface
     {
@@ -83,17 +76,14 @@ class ClientRepository implements ClientRepositoryInterface
      * @param string  $clientIdentifier The client's identifier
      * @param ?string $clientSecret     The client's secret (if sent)
      * @param ?string $grantType        The type of grant the client is using (if sent)
-     *
-     * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function validateClient($clientIdentifier, $clientSecret, $grantType): bool
     {
         if (!($config = $this->oauth2Config['Clients'][$clientIdentifier] ?? null)) {
             return false;
         }
-        return !(($config['isConfidential'] ?? false)
-            && (empty($config['secret']) || !password_verify($clientSecret ?? '', $config['secret'])));
+        return !($config['isConfidential'] ?? false)
+            || !empty($config['secret']) && password_verify($clientSecret ?? '', $config['secret']);
     }
 }

@@ -55,8 +55,6 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -65,8 +63,6 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test audit events disabled.
-     *
-     * @return void
      */
     public function testEventsDisabled(): void
     {
@@ -94,7 +90,7 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Log in:
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl('/MyResearch/Profile'));
+        $session->visit($this->getVuFindUrl('/Account/Profile'));
         $page = $session->getPage();
         $this->findCssAndSetValue($page, '#login_ILS_username', 'username1');
         $this->findCssAndSetValue($page, '#login_ILS_password', 'catpass');
@@ -110,8 +106,6 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test login events.
-     *
-     * @return void
      */
     public function testLoginEvents(): void
     {
@@ -140,7 +134,7 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Log in:
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl('/MyResearch/Profile'));
+        $session->visit($this->getVuFindUrl('/Account/Profile'));
         $page = $session->getPage();
         $this->findCssAndSetValue($page, '#login_ILS_username', 'username2');
         $this->findCssAndSetValue($page, '#login_ILS_password', 'catpass');
@@ -150,13 +144,13 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickCss($page, '.logoutOptions a.logout');
 
         // Log in again:
-        $session->visit($this->getVuFindUrl('/MyResearch/Profile'));
+        $session->visit($this->getVuFindUrl('/Account/Profile'));
         $this->findCssAndSetValue($page, '#login_ILS_username', 'username2');
         $this->findCssAndSetValue($page, '#login_ILS_password', 'catpass');
         $this->clickCss($page, 'input.btn.btn-primary');
 
         // Delete the account:
-        $this->clickCss($page, '.fa-trash-o');
+        $this->clickCss($page, '.fa-trash-can');
         $this->clickCss($page, '.modal #delete-account-submit');
         $this->waitForPageLoad($page);
 
@@ -240,7 +234,7 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
                 'delete',
                 'username2',
                 null,
-                '{"user_id":<userid>,"__method":"VuFind\\\\Controller\\\\MyResearchController::deleteAccountAction"}',
+                '{"user_id":<userid>,"__method":"VuFind\\\\Action\\\\Account\\DeleteAccountAction::action"}',
                 true,
                 true,
                 true,
@@ -261,7 +255,11 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
 
         $eventData = array_map(
             function ($event) {
-                $data = preg_replace('/\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/', '<datetime>', $event->getData());
+                $data = preg_replace(
+                    '/\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/',
+                    '<datetime>',
+                    json_encode($event->getData())
+                );
                 $data = preg_replace('/"user_id":\d+/', '"user_id":<userid>', $data);
                 return [
                     $event->getType(),
@@ -287,8 +285,6 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test custom events.
-     *
-     * @return void
      */
     public function testCustomEvents(): void
     {
@@ -352,8 +348,6 @@ final class AuditEventsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

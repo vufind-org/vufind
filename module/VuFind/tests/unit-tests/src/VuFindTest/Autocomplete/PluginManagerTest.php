@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Autocomplete Plugin Manager Test Class
+ * Autocomplete Plugin Manager Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\Autocomplete;
 use VuFind\Autocomplete\PluginManager;
 
 /**
- * Autocomplete Plugin Manager Test Class
+ * Autocomplete Plugin Manager Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -43,15 +43,14 @@ use VuFind\Autocomplete\PluginManager;
 class PluginManagerTest extends \PHPUnit\Framework\TestCase
 {
     use \VuFindTest\Feature\ReflectionTrait;
+    use \VuFindTest\Feature\ServiceManagerTrait;
 
     /**
-     * Test results.
-     *
-     * @return void
+     * Test that the "shared by default" setting is correctly configured.
      */
-    public function testShareByDefault()
+    public function testSharedByDefault(): void
     {
-        $pm = new PluginManager(new \VuFindTest\Container\MockContainer($this));
+        $pm = $this->getServiceManager()->get(PluginManager::class);
         $this->assertTrue($this->getProperty($pm, 'sharedByDefault'));
     }
 

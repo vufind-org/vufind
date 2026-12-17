@@ -52,15 +52,11 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Container for building mocks.
-     *
-     * @var \VuFindTest\Container\MockContainer
      */
     protected \VuFindTest\Container\MockContainer $container;
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -69,8 +65,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test account creation is disallowed.
-     *
-     * @return void
      */
     public function testCreateIsDisallowed(): void
     {
@@ -79,8 +73,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with empty invalid target.
-     *
-     * @return void
      */
     public function testLoginWithEmptyTarget(): void
     {
@@ -92,8 +84,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with invalid target.
-     *
-     * @return void
      */
     public function testLoginWithInvalidTarget(): void
     {
@@ -105,8 +95,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank username.
-     *
-     * @return void
      */
     public function testLoginWithBlankUsername(): void
     {
@@ -118,8 +106,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank password.
-     *
-     * @return void
      */
     public function testLoginWithBlankPassword(): void
     {
@@ -131,8 +117,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with technical error.
-     *
-     * @return void
      */
     public function testBadLoginResponse(): void
     {
@@ -143,15 +127,13 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
         $response = [];
         $driver = $this->getMockMultiBackend();
         $driver->expects($this->once())->method('patronLogin')
-            ->with($this->equalTo('ils1.testuser'), $this->equalTo('testpass'))
+            ->with('ils1.testuser', 'testpass')
             ->willReturn($response);
         $this->getMultiILS($driver)->authenticate($this->getLoginRequest());
     }
 
     /**
      * Test successful login.
-     *
-     * @return void
      */
     public function testLogin(): void
     {
@@ -161,7 +143,7 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
         ];
         $driver = $this->getMockMultiBackend();
         $driver->expects($this->once())->method('patronLogin')
-            ->with($this->equalTo('ils1.testuser'), $this->equalTo('testpass'))
+            ->with('ils1.testuser', 'testpass')
             ->willReturn($response);
         $mockUser = $this->getMockUser();
         $mockUser->expects($this->once())->method('setCatUsername')->with('testuser');
@@ -174,8 +156,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test failure caused by missing cat_id.
-     *
-     * @return void
      */
     public function testLoginWithMissingCatId(): void
     {
@@ -188,13 +168,13 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
         ];
         $driver = $this->getMockMultiBackend();
         $driver->expects($this->once())->method('patronLogin')
-            ->with($this->equalTo('ils1.testuser'), $this->equalTo('testpass'))
+            ->with('ils1.testuser', 'testpass')
             ->willReturn($response);
         $auth = $this->getMultiILS($driver);
         // Configure the authenticator to look for a cat_id; since there is no
         // cat_id in the response above, this will throw an exception.
         $config = ['Authentication' => ['ILS_username_field' => 'cat_id']];
-        $auth->setConfig(new \VuFind\Config\Config($config));
+        $auth->setConfig($config);
         $auth->authenticate($this->getLoginRequest());
     }
 
@@ -203,8 +183,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
      * individual parameters so we can test different scenarios).
      *
      * @param array $overrides Associative array of parameters to override.
-     *
-     * @return \Laminas\Http\PhpEnvironment\Request
      */
     protected function getLoginRequest(array $overrides = []): \Laminas\Http\PhpEnvironment\Request
     {
@@ -217,11 +195,9 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get mock ILS authenticator
+     * Get mock ILS authenticator.
      *
      * @param ?array $patron Logged in patron to simulate (null for none).
-     *
-     * @return MockObject&ILSAuthenticator
      */
     protected function getMockILSAuthenticator(?array $patron = null): MockObject&ILSAuthenticator
     {
@@ -229,8 +205,7 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
             ->disableOriginalConstructor()
             ->onlyMethods(['storedCatalogLogin'])
             ->getMock();
-        $mock->expects($this->any())->method('storedCatalogLogin')
-            ->willReturn($patron);
+        $mock->method('storedCatalogLogin')->willReturn($patron);
         $mock->setDbServiceManager(new MockDbServicePluginManager($this));
         return $mock;
     }
@@ -239,8 +214,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
      * Get a mock MultiBackend driver to test.
      *
      * @param array $onlyMethods Existing methods to mock (in addition to supportsMethod)
-     *
-     * @return MockObject&MultiBackend
      */
     protected function getMockMultiBackend(array $onlyMethods = []): MockObject&MultiBackend
     {
@@ -249,9 +222,7 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
         $onlyMethods[] = 'getConfig';
         $onlyMethods[] = 'patronLogin';
         $configManager = $this->container->get(\VuFind\Config\ConfigManagerInterface::class);
-        $ilsAuth = $this->getMockBuilder(\VuFind\Auth\ILSAuthenticator::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $ilsAuth = $this->createMock(\VuFind\Auth\ILSAuthenticator::class);
         $driverManager
             = $this->getMockBuilder(\VuFind\ILS\Driver\PluginManager::class)
             ->setConstructorArgs([$this->container])
@@ -260,23 +231,15 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
             ->setConstructorArgs([$configManager, $ilsAuth, $driverManager])
             ->onlyMethods($onlyMethods)
             ->getMock();
-        $driver->expects($this->any())
-            ->method('getLoginDrivers')
-            ->willReturn(['ils1']);
-        $driver->expects($this->any())
-            ->method('supportsMethod')
-            ->willReturn(true);
-        $driver->expects($this->any())
-            ->method('getConfig')
-            ->willReturn(new \VuFind\Config\Config([]));
+        $driver->method('getLoginDrivers')->willReturn(['ils1']);
+        $driver->method('supportsMethod')->willReturn(true);
+        $driver->method('getConfig')->willReturn([]);
 
         return $driver;
     }
 
     /**
      * Get a mock UserEntityInterface.
-     *
-     * @return MockObject&UserEntityInterface
      */
     protected function getMockUser(): MockObject&UserEntityInterface
     {
@@ -290,8 +253,6 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
      * @param ?array               $patron   Logged in patron for mock
      * authenticator (null for none)
      * @param ?UserEntityInterface $mockUser Mock user object (null for default)
-     *
-     * @return MultiILS
      */
     protected function getMultiILS(
         ?MultiBackend $driver = null,
@@ -304,21 +265,27 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
         $mockAuthenticator = $this->getMockILSAuthenticator($patron);
         $mockUser ??= $this->getMockUser();
         $mockUserService = $this->createMock(UserServiceInterface::class);
-        $mockUserService->expects($this->any())
-            ->method('getUserByUsername')
-            ->willReturn($mockUser);
-        $mockUserService->expects($this->any())
-            ->method('updateUserEmail')
+        $mockUserService->method('getUserByUsername')->willReturn($mockUser);
+        $mockUserService->method('updateUserEmail')
             ->willReturnCallback(
-                function ($mockUser, $email): void {
+                function ($mockUser, string $email): void {
                     $mockUser->setEmail($email);
                 }
             );
         $mockDbServiceManager = new MockDbServicePluginManager($this);
         $mockDbServiceManager->set(UserServiceInterface::class, $mockUserService);
-        $this->container
-            ->set(\VuFind\Db\Service\PluginManager::class, $mockDbServiceManager);
-        $driverManager = new \VuFind\ILS\Driver\PluginManager($this->container);
+        $this->container->set(\VuFind\Db\Service\PluginManager::class, $mockDbServiceManager);
+        $driverManager = new \VuFind\ILS\Driver\PluginManager(
+            $this->container,
+            [
+                'abstract_factories' => [
+                    \VuFind\ILS\Driver\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+            ]
+        );
         $parts = explode('\\', $driver::class);
         $driverClass = end($parts);
         $mockConfigManager = $this->getMockConfigManager(
@@ -334,7 +301,7 @@ class MultiILSTest extends \PHPUnit\Framework\TestCase
             ],
         );
         $connection = new \VuFind\ILS\Connection(
-            new \VuFind\Config\Config(['driver' => 'MultiBackend']),
+            ['driver' => 'MultiBackend'],
             $driverManager,
             $mockConfigManager
         );

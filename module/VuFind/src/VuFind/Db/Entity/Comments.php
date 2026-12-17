@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model for comments table
+ * Entity model for comments table.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Feature\DateTimeTrait;
 
 /**
- * Entity model for comments table
+ * Entity model for comments table.
  *
  * @category VuFind
  * @package  Database
@@ -52,8 +52,6 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -62,24 +60,18 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Comment.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'comment', type: 'text', length: 65535, nullable: false)]
     protected string $comment;
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $created;
 
     /**
      * User ID.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -87,8 +79,6 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Resource ID.
-     *
-     * @var ResourceEntityInterface
      */
     #[ORM\JoinColumn(
         name: 'resource_id',
@@ -111,8 +101,6 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -121,8 +109,6 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Get comment.
-     *
-     * @return string
      */
     public function getComment(): string
     {
@@ -133,8 +119,6 @@ class Comments implements CommentsEntityInterface
      * Set comment.
      *
      * @param string $comment Comment
-     *
-     * @return static
      */
     public function setComment(string $comment): static
     {
@@ -144,20 +128,17 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
-        return $this->created;
+        // Return a clone to avoid indirect modification of the entity:
+        return $this->getDateTimeClone($this->created);
     }
 
     /**
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {
@@ -167,8 +148,6 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface
     {
@@ -179,8 +158,6 @@ class Comments implements CommentsEntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User that created comment
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static
     {
@@ -190,8 +167,6 @@ class Comments implements CommentsEntityInterface
 
     /**
      * Get resource.
-     *
-     * @return ResourceEntityInterface
      */
     public function getResource(): ResourceEntityInterface
     {
@@ -202,8 +177,6 @@ class Comments implements CommentsEntityInterface
      * Set resource.
      *
      * @param ResourceEntityInterface $resource Resource
-     *
-     * @return static
      */
     public function setResource(ResourceEntityInterface $resource): static
     {

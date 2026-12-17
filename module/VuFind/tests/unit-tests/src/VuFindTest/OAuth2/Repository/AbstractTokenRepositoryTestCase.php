@@ -101,9 +101,7 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
     }
 
     /**
-     * Create OAuth2 Config
-     *
-     * @return array
+     * Create OAuth2 Config.
      */
     protected function getOAuth2Config(): array
     {
@@ -122,9 +120,9 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
             ->onlyMethods(['createQuery','persist','flush'])
             ->getMock();
         $query = $this->createMock(\Doctrine\ORM\Query::class);
-        $entityManager->expects($this->any())->method('createQuery')->willReturn($query);
-        $entityManager->expects($this->any())->method('persist');
-        $entityManager->expects($this->any())->method('flush');
+        $entityManager->method('createQuery')->willReturn($query);
+        $entityManager->method('persist');
+        $entityManager->method('flush');
         return $entityManager;
     }
 
@@ -139,8 +137,8 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
     {
         $pluginManager = $this->createMock(\VuFind\Db\Entity\PluginManager::class);
         if ($setExpectation) {
-            $pluginManager->expects($this->any())->method('get')
-                ->with($this->equalTo(AccessToken::class))
+            $pluginManager->method('get')
+                ->with(AccessToken::class)
                 ->willReturn(new AccessToken());
         }
         return $pluginManager;
@@ -150,8 +148,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
      * Create a mock AccessTokenEntity from an array of values.
      *
      * @param array $fields Field values
-     *
-     * @return AccessTokenEntityInterface&MockObject
      */
     protected function createAccessTokenEntity(array $fields): AccessTokenEntityInterface&MockObject
     {
@@ -161,30 +157,30 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
             $this->accessTokenTable[] = $fields;
         }
         $mock = $this->createMock(AccessTokenEntityInterface::class);
-        $mock->method('getId')->willReturnCallback(fn () => (string)$this->accessTokenTable[$i]['id']);
-        $mock->method('getType')->willReturnCallback(fn () => $this->accessTokenTable[$i]['type'] ?? null);
-        $mock->method('getUser')->willReturnCallback(function () use ($i) {
+        $mock->method('getId')->willReturnCallback(fn (): ?string => (string)$this->accessTokenTable[$i]['id']);
+        $mock->method('getType')->willReturnCallback(fn (): ?string => $this->accessTokenTable[$i]['type'] ?? null);
+        $mock->method('getUser')->willReturnCallback(function () use ($i): ?\VuFind\Db\Entity\UserEntityInterface {
             $userId = $this->accessTokenTable[$i]['user_id'] ?? null;
             if ($userId) {
                 return $this->getMockUserService()->getUserByField('id', $userId);
             }
             return null;
         });
-        $mock->method('getData')->willReturnCallback(fn () => $this->accessTokenTable[$i]['data'] ?? null);
-        $mock->method('isRevoked')->willReturnCallback(fn () => $this->accessTokenTable[$i]['revoked'] ?? false);
-        $mock->method('setData')->willReturnCallback(function ($data) use ($i, $mock) {
+        $mock->method('getData')->willReturnCallback(fn (): ?string => $this->accessTokenTable[$i]['data'] ?? null);
+        $mock->method('isRevoked')->willReturnCallback(fn (): bool => $this->accessTokenTable[$i]['revoked'] ?? false);
+        $mock->method('setData')->willReturnCallback(function (?string $data) use ($i, $mock) {
             $this->accessTokenTable[$i]['data'] = $data;
             return $mock;
         });
-        $mock->method('setType')->willReturnCallback(function ($type) use ($i, $mock) {
+        $mock->method('setType')->willReturnCallback(function (?string $type) use ($i, $mock) {
             $this->accessTokenTable[$i]['type'] = $type;
             return $mock;
         });
-        $mock->method('setUser')->willReturnCallback(function ($user) use ($i, $mock) {
+        $mock->method('setUser')->willReturnCallback(function (?UserEntityInterface $user) use ($i, $mock) {
             $this->accessTokenTable[$i]['user_id'] = $user?->getId();
             return $mock;
         });
-        $mock->method('setRevoked')->willReturnCallback(function ($revoked) use ($i, $mock) {
+        $mock->method('setRevoked')->willReturnCallback(function (bool $revoked) use ($i, $mock) {
             $this->accessTokenTable[$i]['revoked'] = $revoked;
             return $mock;
         });
@@ -196,8 +192,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
      * if no match is found.
      *
      * @param array $data Data to match
-     *
-     * @return ?int
      */
     protected function findAccessTokenTableRow(array $data): ?int
     {
@@ -213,9 +207,7 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
     }
 
     /**
-     * Create Access token service
-     *
-     * @return MockObject&AccessTokenServiceInterface
+     * Create Access token service.
      */
     protected function getMockAccessTokenService(): AccessTokenServiceInterface&MockObject
     {
@@ -244,7 +236,7 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
                     compact('id', 'type', 'revoked', 'user_id')
                 ) : null;
         };
-        $accessTokenService->expects($this->any())
+        $accessTokenService
             ->method('getByIdAndType')
             ->willReturnCallback($getByIdAndTypeCallback);
         $persistEntityCallback = function (AccessTokenEntityInterface $entity): void {
@@ -261,7 +253,7 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
             }
             $this->accessTokenTable[] = $data;
         };
-        $accessTokenService->expects($this->any())
+        $accessTokenService
             ->method('persistEntity')
             ->willReturnCallback($persistEntityCallback);
 
@@ -273,7 +265,7 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
             }
             return null;
         };
-        $accessTokenService->expects($this->any())
+        $accessTokenService
             ->method('getNonce')
             ->willReturnCallback($getNonceCallback);
 
@@ -291,7 +283,7 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
             }
             $this->accessTokenTable[] = $data;
         };
-        $accessTokenService->expects($this->any())
+        $accessTokenService
             ->method('storeNonce')
             ->willReturnCallback($storeNonceCallback);
         return $accessTokenService;
@@ -309,10 +301,10 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
     {
         $mockUser = $this->createMock(UserEntityInterface::class);
         if ($id !== null) {
-            $mockUser->expects($this->any())
+            $mockUser
                 ->method('getId')
                 ->willReturn($id);
-            $mockUser->expects($this->any())
+            $mockUser
                 ->method('getUsername')
                 ->willReturn($username);
         }
@@ -320,17 +312,15 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
     }
 
     /**
-     * Create User service
-     *
-     * @return MockObject&UserServiceInterface
+     * Create User service.
      */
     protected function getMockUserService(): UserServiceInterface&MockObject
     {
         $mockUserService = $this->createMock(UserServiceInterface::class);
-        $mockUserService->expects($this->any())
+        $mockUserService
             ->method('getUserByField')
-            ->willReturnCallback(function (string $fieldName, $fieldValue) {
-                $this->assertEquals('id', $fieldName);
+            ->willReturnCallback(function (string $fieldName, int|string|null $fieldValue): ?UserEntityInterface {
+                $this->assertSame('id', $fieldName);
                 return $this->createMockUserEntity($fieldValue, 'test');
             });
 
@@ -341,8 +331,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
      * Create a token ID.
      *
      * Follows OAuth2 server's generateUniqueIdentifier.
-     *
-     * @return string
      */
     protected function createTokenId(): string
     {
@@ -351,8 +339,6 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
 
     /**
      * Create an expiry datetime.
-     *
-     * @return \DateTimeImmutable
      */
     protected function createExpiryDateTime(): \DateTimeImmutable
     {
@@ -360,9 +346,7 @@ abstract class AbstractTokenRepositoryTestCase extends \PHPUnit\Framework\TestCa
     }
 
     /**
-     * Create a client entity
-     *
-     * @return ClientEntity
+     * Create a client entity.
      */
     protected function createClientEntity(): ClientEntity
     {

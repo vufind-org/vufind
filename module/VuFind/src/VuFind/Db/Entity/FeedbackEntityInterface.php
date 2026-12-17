@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for feedback table
+ * Entity model interface for feedback table.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFind\Db\Entity;
 use DateTime;
 
 /**
- * Entity model interface for feedback table
+ * Entity model interface for feedback table.
  *
  * @category VuFind
  * @package  Database
@@ -44,24 +44,18 @@ interface FeedbackEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
-     * Message setter
+     * Message setter.
      *
      * @param string $message Message
-     *
-     * @return static
      */
     public function setMessage(string $message): static;
 
     /**
-     * Message getter
-     *
-     * @return string
+     * Message getter.
      */
     public function getMessage(): string;
 
@@ -69,15 +63,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Form data setter.
      *
      * @param ?array $data Form data
-     *
-     * @return static
      */
     public function setFormData(?array $data): static;
 
     /**
-     * Form data getter
-     *
-     * @return ?array
+     * Form data getter.
      */
     public function getFormData(): ?array;
 
@@ -85,15 +75,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Form name setter.
      *
      * @param string $name Form name
-     *
-     * @return static
      */
     public function setFormName(string $name): static;
 
     /**
-     * Form name getter
-     *
-     * @return string
+     * Form name getter.
      */
     public function getFormName(): string;
 
@@ -101,15 +87,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Created setter.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static;
 
     /**
-     * Created getter
-     *
-     * @return DateTime
+     * Created getter.
      */
     public function getCreated(): DateTime;
 
@@ -117,15 +99,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Updated setter.
      *
      * @param DateTime $dateTime Last update date
-     *
-     * @return static
      */
     public function setUpdated(DateTime $dateTime): static;
 
     /**
-     * Updated getter
-     *
-     * @return DateTime
+     * Updated getter.
      */
     public function getUpdated(): DateTime;
 
@@ -133,15 +111,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Status setter.
      *
      * @param string $status Status
-     *
-     * @return static
      */
     public function setStatus(string $status): static;
 
     /**
-     * Status getter
-     *
-     * @return string
+     * Status getter.
      */
     public function getStatus(): string;
 
@@ -149,15 +123,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Site URL setter.
      *
      * @param string $url Site URL
-     *
-     * @return static
      */
     public function setSiteUrl(string $url): static;
 
     /**
-     * Site URL getter
-     *
-     * @return string
+     * Site URL getter.
      */
     public function getSiteUrl(): string;
 
@@ -165,15 +135,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * User setter.
      *
      * @param ?UserEntityInterface $user User that created request
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static;
 
     /**
-     * User getter
-     *
-     * @return ?UserEntityInterface
+     * User getter.
      */
     public function getUser(): ?UserEntityInterface;
 
@@ -181,15 +147,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Updatedby setter.
      *
      * @param ?UserEntityInterface $user User that updated request
-     *
-     * @return static
      */
     public function setUpdatedBy(?UserEntityInterface $user): static;
 
     /**
-     * Updatedby getter
-     *
-     * @return ?UserEntityInterface
+     * Updatedby getter.
      */
     public function getUpdatedBy(): ?UserEntityInterface;
 }

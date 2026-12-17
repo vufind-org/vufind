@@ -46,20 +46,16 @@ class LibGuidesAZBackendFactory extends LibGuidesBackendFactory
 {
     /**
      * Return the service name.
-     *
-     * @return string
      */
-    protected function getServiceName()
+    protected function getServiceName(): string
     {
         return 'LibGuidesAZ';
     }
 
     /**
      * Create the LibGuides query builder.
-     *
-     * @return QueryBuilder
      */
-    protected function createQueryBuilder()
+    protected function createQueryBuilder(): QueryBuilder
     {
         $builder = new QueryBuilder();
 

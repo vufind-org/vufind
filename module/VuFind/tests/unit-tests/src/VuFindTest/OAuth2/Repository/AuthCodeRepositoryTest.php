@@ -41,9 +41,7 @@ namespace VuFindTest\OAuth2\Repository;
 class AuthCodeRepositoryTest extends AbstractTokenRepositoryTestCase
 {
     /**
-     * Test auth code repository
-     *
-     * @return void
+     * Test auth code repository.
      */
     public function testAuthCodeRepository(): void
     {

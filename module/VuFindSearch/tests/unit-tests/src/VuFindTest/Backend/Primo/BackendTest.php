@@ -51,8 +51,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving a record.
-     *
-     * @return void
      */
     public function testRetrieve(): void
     {
@@ -68,14 +66,13 @@ class BackendTest extends \PHPUnit\Framework\TestCase
         $this->assertCount(1, $coll);
         $this->assertEquals('test', $coll->getSourceIdentifier());
         $rec  = $coll->first();
+        $this->assertInstanceOf(\VuFindSearch\Response\RecordInterface::class, $rec);
         $this->assertEquals('test', $rec->getSourceIdentifier());
         $this->assertEquals('crossref10.5755/j01.ss.71.1.377', $rec->recordid);
     }
 
     /**
      * Test performing a search.
-     *
-     * @return void
      */
     public function testSearch(): void
     {
@@ -91,6 +88,7 @@ class BackendTest extends \PHPUnit\Framework\TestCase
         $this->assertCount(3, $coll);
         $this->assertEquals('test', $coll->getSourceIdentifier());
         $rec  = $coll->first();
+        $this->assertInstanceOf(\VuFindSearch\Response\RecordInterface::class, $rec);
         $this->assertEquals('test', $rec->getSourceIdentifier());
         $this->assertEquals('crossref10.5755/j01.ss.71.1.377', $rec->recordid);
         $recs = $coll->getRecords();
@@ -108,8 +106,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting a query builder.
-     *
-     * @return void
      */
     public function testSetQueryBuilder(): void
     {
@@ -121,8 +117,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting a custom record collection factory.
-     *
-     * @return void
      */
     public function testConstructorSetters(): void
     {
@@ -137,8 +131,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search exception handling.
-     *
-     * @return void
      */
     public function testSearchWrapsPrimoException(): void
     {
@@ -156,8 +148,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieve exception handling.
-     *
-     * @return void
      */
     public function testRetrieveWrapsPrimoException(): void
     {
@@ -175,8 +165,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test merged param bag.
-     *
-     * @return void
      */
     public function testMergedParamBag(): void
     {
@@ -196,58 +184,54 @@ class BackendTest extends \PHPUnit\Framework\TestCase
         $conn->expects($this->once())
             ->method('query')
             ->with(
-                $this->equalTo('inst-id'),
-                $this->equalTo($expectedParams['query']),
-                $this->equalTo($expectedParams)
+                'inst-id',
+                $expectedParams['query'],
+                $expectedParams
             )->willReturn(['recordCount' => 0, 'documents' => []]);
         $back = new Backend($conn);
         $back->search(new Query('baz'), 0, 10, $myParams);
     }
 
     /**
-     * Data provider for testPcAvailabilityFilter
-     *
-     * @return array
+     * Data provider for testPcAvailabilityFilter.
      */
-    public static function getPcAvailabilityData(): array
+    public static function getPcAvailabilityData(): \Iterator
     {
-        return [
-            [
-                '',
-                true,
-            ],
-            [
-                true,
-                true,
-            ],
-            [
-                1,
-                true,
-            ],
-            [
-                '1',
-                true,
-            ],
-            [
-                'true',
-                true,
-            ],
-            [
-                false,
-                false,
-            ],
-            [
-                0,
-                false,
-            ],
-            [
-                '0',
-                false,
-            ],
-            [
-                'false',
-                false,
-            ],
+        yield [
+            '',
+            true,
+        ];
+        yield [
+            true,
+            true,
+        ];
+        yield [
+            1,
+            true,
+        ];
+        yield [
+            '1',
+            true,
+        ];
+        yield [
+            'true',
+            true,
+        ];
+        yield [
+            false,
+            false,
+        ];
+        yield [
+            0,
+            false,
+        ];
+        yield [
+            '0',
+            false,
+        ];
+        yield [
+            'false',
+            false,
         ];
     }
 
@@ -256,8 +240,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      *
      * @param mixed $value    Input value of filter
      * @param bool  $expected Expected output value of filter
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getPcAvailabilityData')]
     public function testPcAvailabilityFilter(mixed $value, bool $expected): void
@@ -290,9 +272,9 @@ class BackendTest extends \PHPUnit\Framework\TestCase
         $conn->expects($this->once())
             ->method('query')
             ->with(
-                $this->equalTo('inst-id'),
-                $this->equalTo($expectedParams['query']),
-                $this->equalTo($expectedParams)
+                'inst-id',
+                $expectedParams['query'],
+                $expectedParams
             )->willReturn(['recordCount' => 0, 'documents' => []]);
         $back = new Backend($conn);
         $back->search(new Query('foo'), 0, 10, $params);
@@ -320,8 +302,6 @@ class BackendTest extends \PHPUnit\Framework\TestCase
      * Return connector mock.
      *
      * @param array $mock Functions to mock
-     *
-     * @return MockObject&ConnectorInterface
      */
     protected function getConnectorMock(array $mock = []): MockObject&ConnectorInterface
     {

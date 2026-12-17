@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for comments table
+ * Entity model interface for comments table.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFind\Db\Entity;
 use DateTime;
 
 /**
- * Entity model interface for comments table
+ * Entity model interface for comments table.
  *
  * @category VuFind
  * @package  Database
@@ -44,15 +44,11 @@ interface CommentsEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get comment.
-     *
-     * @return string
      */
     public function getComment(): string;
 
@@ -60,15 +56,11 @@ interface CommentsEntityInterface extends EntityInterface
      * Set comment.
      *
      * @param string $comment Comment
-     *
-     * @return static
      */
     public function setComment(string $comment): static;
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime;
 
@@ -76,15 +68,11 @@ interface CommentsEntityInterface extends EntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static;
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface;
 
@@ -92,15 +80,11 @@ interface CommentsEntityInterface extends EntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User that created comment
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static;
 
     /**
      * Get resource.
-     *
-     * @return ResourceEntityInterface
      */
     public function getResource(): ResourceEntityInterface;
 
@@ -108,8 +92,6 @@ interface CommentsEntityInterface extends EntityInterface
      * Set resource.
      *
      * @param ResourceEntityInterface $resource Resource
-     *
-     * @return static
      */
     public function setResource(ResourceEntityInterface $resource): static;
 }

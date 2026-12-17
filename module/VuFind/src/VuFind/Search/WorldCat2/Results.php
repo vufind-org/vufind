@@ -1,7 +1,7 @@
 <?php
 
 /**
- * WorldCat v2 Search Results
+ * WorldCat v2 Search Results.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use VuFindSearch\Command\SearchCommand;
 use function count;
 
 /**
- * WorldCat v2 Search Parameters
+ * WorldCat v2 Search Parameters.
  *
  * @category VuFind
  * @package  Search_WorldCat2
@@ -46,24 +46,18 @@ class Results extends \VuFind\Search\Base\Results
 {
     /**
      * Search backend identifier.
-     *
-     * @var string
      */
-    protected $backendId = 'WorldCat2';
+    protected ?string $backendId = 'WorldCat2';
 
     /**
-     * Facet list
-     *
-     * @var array|null
+     * Facet list.
      */
-    protected $responseFacets = null;
+    protected ?array $responseFacets = null;
 
     /**
      * Store an empty response with an error message instead of performing a search.
      *
      * @param string|array $error Error message(s) to display to user.
-     *
-     * @return void
      */
     protected function storeErrorResponse(string|array $error): void
     {
@@ -74,10 +68,8 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
-    protected function performSearch()
+    protected function performSearch(): void
     {
         $query  = $this->getParams()->getQuery();
         $allTerms = $query->getAllTerms();
@@ -117,14 +109,14 @@ class Results extends \VuFind\Search\Base\Results
     }
 
     /**
-     * Returns the stored list of facets for the last search
+     * Returns the stored list of facets for the last search.
      *
-     * @param array $filter Array of field => on-screen description listing
+     * @param ?array $filter Array of field => on-screen description listing
      * all of the desired facet fields; set to null to get all configured values.
      *
      * @return array        Facets data arrays
      */
-    public function getFacetList($filter = null)
+    public function getFacetList(?array $filter = null): array
     {
         if (null === $this->responseFacets) {
             $this->performAndProcessSearch();

@@ -32,7 +32,6 @@ namespace VuFindTest\Command\Util;
 use Closure;
 use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
-use VuFind\Config\Config;
 use VuFind\Config\Writer;
 use VuFind\Crypt\BlockCipher;
 use VuFind\Db\Entity\UserCardEntityInterface;
@@ -56,23 +55,21 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\WithConsecutiveTrait;
 
     /**
-     * Expected path to config.ini
+     * Expected path to config.ini.
      *
      * @var string
      */
     protected $expectedConfigIniPath;
 
     /**
-     * Encryption algorithm to use
+     * Encryption algorithm to use.
      *
      * @var string
      */
     protected $encryptionAlgorithm = 'aes';
 
     /**
-     * Get mock user database service object
-     *
-     * @return MockObject&UserServiceInterface
+     * Get mock user database service object.
      */
     protected function getMockUserService(): MockObject&UserServiceInterface
     {
@@ -80,9 +77,7 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get mock card table object
-     *
-     * @return MockObject&UserCardServiceInterface
+     * Get mock card table object.
      */
     protected function getMockCardService(): MockObject&UserCardServiceInterface
     {
@@ -90,13 +85,11 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get mock command object
+     * Get mock command object.
      *
      * @param array                     $config      Config settings
      * @param ?UserServiceInterface     $userService User table gateway
      * @param ?UserCardServiceInterface $cardService User table gateway
-     *
-     * @return MockObject&SwitchDbHashCommand
      */
     protected function getMockCommand(
         array $config = [],
@@ -106,7 +99,7 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
         return $this->getMockBuilder(SwitchDbHashCommand::class)
             ->setConstructorArgs(
                 [
-                    new Config($config),
+                    $config,
                     $userService ?? $this->getMockUserService(),
                     $cardService ?? $this->getMockCardService(),
                     Closure::fromCallable(
@@ -121,9 +114,7 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock config writer
-     *
-     * @return MockObject&Writer
+     * Get a mock config writer.
      */
     protected function getMockConfigWriter(): MockObject&Writer
     {
@@ -132,8 +123,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -143,8 +132,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that missing parameters yield an error message.
-     *
-     * @return void
      */
     public function testWithoutParameters(): void
     {
@@ -161,16 +148,14 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test missing key parameter (not in config or on command line).
-     *
-     * @return void
      */
     public function testWithoutKeyParameter(): void
     {
         $command = $this->getMockCommand();
         $commandTester = new CommandTester($command);
         $commandTester->execute(['newmethod' => $this->encryptionAlgorithm]);
-        $this->assertEquals(1, $commandTester->getStatusCode());
-        $this->assertEquals(
+        $this->assertSame(1, $commandTester->getStatusCode());
+        $this->assertSame(
             "Please specify a key as the second parameter.\n",
             $commandTester->getDisplay()
         );
@@ -178,8 +163,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test no action needed because no changes requested.
-     *
-     * @return void
      */
     public function testNoActionNeeded(): void
     {
@@ -196,8 +179,8 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
         $commandTester->execute(
             ['newmethod' => $this->encryptionAlgorithm, 'newkey' => 'bar']
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
-        $this->assertEquals(
+        $this->assertSame(0, $commandTester->getStatusCode());
+        $this->assertSame(
             "No changes requested -- no action needed.\n",
             $commandTester->getDisplay()
         );
@@ -205,8 +188,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test failed configuration write.
-     *
-     * @return void
      */
     public function testFailedConfigWrite(): void
     {
@@ -218,8 +199,8 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
         $commandTester->execute(
             ['newmethod' => $this->encryptionAlgorithm, 'newkey' => 'foo']
         );
-        $this->assertEquals(1, $commandTester->getStatusCode());
-        $this->assertEquals(
+        $this->assertSame(1, $commandTester->getStatusCode());
+        $this->assertSame(
             "\tUpdating {$this->expectedConfigIniPath}...\n\tWrite failed!\n",
             $commandTester->getDisplay()
         );
@@ -227,8 +208,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test success with no users to update.
-     *
-     * @return void
      */
     public function testSuccessNoUsers(): void
     {
@@ -257,8 +236,8 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
         $commandTester->execute(
             ['newmethod' => $this->encryptionAlgorithm, 'newkey' => 'foo']
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
-        $this->assertEquals(
+        $this->assertSame(0, $commandTester->getStatusCode());
+        $this->assertSame(
             "\tUpdating {$this->expectedConfigIniPath}...\n\tConverting hashes for"
             . " 0 user(s).\n\tFinished.\n",
             $commandTester->getDisplay()
@@ -267,8 +246,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock row representing a user.
-     *
-     * @return MockObject&UserEntityInterface
      */
     protected function getMockUserObject(): MockObject&UserEntityInterface
     {
@@ -304,8 +281,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock row representing a card.
-     *
-     * @return MockObject&UserCardEntityInterface
      */
     protected function getMockUserCardEntity(): MockObject&UserCardEntityInterface
     {
@@ -337,8 +312,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
      * Decode a hash to confirm that it was encoded correctly.
      *
      * @param string $hash Hash to decode
-     *
-     * @return string
      */
     protected function decode(string $hash): string
     {
@@ -349,8 +322,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test success with a user to update.
-     *
-     * @return void
      */
     public function testSuccessWithUser(): void
     {
@@ -381,20 +352,18 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
         $commandTester->execute(
             ['newmethod' => $this->encryptionAlgorithm, 'newkey' => 'foo']
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
-        $this->assertEquals(
+        $this->assertSame(0, $commandTester->getStatusCode());
+        $this->assertSame(
             "\tUpdating {$this->expectedConfigIniPath}...\n\tConverting hashes for"
             . " 1 user(s).\n\tFinished.\n",
             $commandTester->getDisplay()
         );
         $this->assertEquals(null, $user->getRawCatPassword());
-        $this->assertEquals('mypassword', $this->decode($user->getCatPassEnc()));
+        $this->assertSame('mypassword', $this->decode($user->getCatPassEnc()));
     }
 
     /**
      * Test success with a card to update.
-     *
-     * @return void
      */
     public function testSuccessWithCard(): void
     {
@@ -419,20 +388,20 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
         $cardService = $this->getMockCardService();
         $cardService->expects($this->once())->method('getAllRowsWithUsernames')->willReturn([$card]);
         $cardService->expects($this->once())->method('persistEntity')
-            ->with($this->equalTo($card));
+            ->with($card);
         $command = $this->getMockCommand([], $userService, $cardService);
         $command->expects($this->once())->method('getConfigWriter')->willReturn($writer);
         $commandTester = new CommandTester($command);
         $commandTester->execute(
             ['newmethod' => $this->encryptionAlgorithm, 'newkey' => 'foo']
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
-        $this->assertEquals(
+        $this->assertSame(0, $commandTester->getStatusCode());
+        $this->assertSame(
             "\tUpdating {$this->expectedConfigIniPath}...\n\tConverting hashes for"
             . " 0 user(s).\n\tConverting hashes for 1 card(s).\n\tFinished.\n",
             $commandTester->getDisplay()
         );
         $this->assertEquals(null, $card->getRawCatPassword());
-        $this->assertEquals('mypassword', $this->decode($card->getCatPassEnc()));
+        $this->assertSame('mypassword', $this->decode($card->getCatPassEnc()));
     }
 }

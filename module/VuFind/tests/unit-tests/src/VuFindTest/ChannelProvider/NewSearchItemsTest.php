@@ -1,11 +1,11 @@
 <?php
 
 /**
- * NewSearchItems Test Class
+ * NewSearchItems Test Class.
  *
  * PHP version 8
  *
- * Copyright (C) Villanova University 2024.
+ * Copyright (C) Villanova University 2024-2025.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -29,14 +29,15 @@
 
 namespace VuFindTest\ChannelProvider;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\ChannelProvider\NewSearchItems;
-use VuFind\Controller\Plugin\NewItems;
+use VuFind\Search\NewItemsHelper;
 use VuFindSearch\ParamBag;
 use VuFindSearch\Query\Query;
 use VuFindTest\RecordDriver\TestHarness;
 
 /**
- * NewSearchItems Test Class
+ * NewSearchItems Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,8 +49,6 @@ class NewSearchItemsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test deriving channel information from a record driver object.
-     *
-     * @return void
      */
     public function testGetFromRecord(): void
     {
@@ -61,8 +60,6 @@ class NewSearchItemsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test deriving channel information from a search results object.
-     *
-     * @return void
      */
     public function testGetFromSearch(): void
     {
@@ -84,12 +81,12 @@ class NewSearchItemsTest extends \PHPUnit\Framework\TestCase
         $params = $this->getConfiguredParamsMock($query, $paramBag);
         $search = $this->createMock(\VuFindSearch\Service::class);
         $paramManager = $this->createMock(\VuFind\Search\Params\PluginManager::class);
-        $newItemsHelper = $this->createMock(NewItems::class);
+        $newItemsHelper = $this->createMock(NewItemsHelper::class);
         $newItemsHelper->expects($this->once())->method('getSolrFilter')->with(30)->willReturn('foo-filter');
         $options = ['mode' => 'notRetain'];
-        $newSearchItems =  new NewSearchItems($search, $paramManager, $newItemsHelper, $options);
+        $newSearchItems = new NewSearchItems($search, $paramManager, $newItemsHelper, $options);
         $paramManager->expects($this->once())->method('get')
-            ->with($this->equalTo('Solr'))
+            ->with('Solr')
             ->willReturn($params);
         $commandObj = $this->createMock(\VuFindSearch\Command\AbstractBase::class);
         $rci = $this->createMock(\VuFindSearch\Response\RecordCollectionInterface::class);
@@ -118,21 +115,23 @@ class NewSearchItemsTest extends \PHPUnit\Framework\TestCase
         $recordRouter = $this->getConfiguredRecordRouterMock($recordDriver);
         $newSearchItems->setCoverRouter($coverRouter);
         $newSearchItems->setRecordRouter($recordRouter);
-        return [$newSearchItems, $expectedResult, $params];
+        return [
+            $newSearchItems,
+            $expectedResult,
+            $params,
+        ];
     }
 
     /**
      * Get a configured cover router mock.
      *
      * @param mixed $recordDriver expected input record driver for getUrl method.
-     *
-     * @return MockObject
      */
-    protected function getConfiguredCoverRouterMock($recordDriver)
+    protected function getConfiguredCoverRouterMock($recordDriver): MockObject&\VuFind\Cover\Router
     {
         $coverRouter = $this->createMock(\VuFind\Cover\Router::class);
         $coverRouter->expects($this->once())->method('getUrl')
-            ->with($this->equalTo($recordDriver), $this->equalTo('medium'))
+            ->with($recordDriver, 'medium')
             ->willReturn('foo_Thumbnail');
         return $coverRouter;
     }
@@ -142,14 +141,12 @@ class NewSearchItemsTest extends \PHPUnit\Framework\TestCase
      *
      * @param mixed $recordDriver expected input record driver for
      * getTabRouteDetails method.
-     *
-     * @return MockObject
      */
-    protected function getConfiguredRecordRouterMock($recordDriver)
+    protected function getConfiguredRecordRouterMock($recordDriver): MockObject&\VuFind\Record\Router
     {
         $recordRouter = $this->createMock(\VuFind\Record\Router::class);
         $recordRouter->expects($this->once())->method('getTabRouteDetails')
-            ->with($this->equalTo($recordDriver))
+            ->with($recordDriver)
             ->willReturn('foo_Route');
         return $recordRouter;
     }
@@ -169,7 +166,7 @@ class NewSearchItemsTest extends \PHPUnit\Framework\TestCase
         $target = 'Solr'
     ) {
         return function ($command) use ($class, $args, $target) {
-            $this->assertSame($class, $command::class);
+            $this->assertSame($command::class, $class);
             $this->assertEquals($args, $command->getArguments());
             $this->assertSame($target, $command->getTargetIdentifier());
             return true;
@@ -183,10 +180,8 @@ class NewSearchItemsTest extends \PHPUnit\Framework\TestCase
      * returned by getQuery method.
      * @param \VuFindSearch\ParamBag    $paramBag Request parameters to be returned by
      * getBackendParameters method.
-     *
-     * @return MockObject
      */
-    protected function getConfiguredParamsMock($query, $paramBag)
+    protected function getConfiguredParamsMock($query, $paramBag): MockObject&\VuFind\Search\Solr\Params
     {
         $params = $this->createMock(\VuFind\Search\Solr\Params::class);
         $params->expects($this->once())->method('getQuery')->willReturn($query);
@@ -197,7 +192,7 @@ class NewSearchItemsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a fake record driver
+     * Get a fake record driver.
      *
      * @return TestHarness
      */

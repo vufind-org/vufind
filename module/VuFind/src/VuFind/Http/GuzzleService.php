@@ -31,6 +31,7 @@ namespace VuFind\Http;
 
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\ResponseInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function array_is_list;
 use function strlen;
@@ -48,13 +49,6 @@ use function strlen;
 class GuzzleService implements HttpServiceInterface
 {
     /**
-     * VuFind configuration
-     *
-     * @var array
-     */
-    protected $config;
-
-    /**
      * Regular expression matching a request to localhost or hosts
      * that are not proxied.
      *
@@ -65,7 +59,7 @@ class GuzzleService implements HttpServiceInterface
     protected $localAddressesRegEx = self::LOCAL_ADDRESS_RE;
 
     /**
-     * Mappings from VuFind HTTP settings to Guzzle
+     * Mappings from VuFind HTTP settings to Guzzle.
      *
      * @var array
      */
@@ -81,9 +75,10 @@ class GuzzleService implements HttpServiceInterface
      *
      * @return void
      */
-    public function __construct(array $config)
-    {
-        $this->config = $config;
+    public function __construct(
+        #[Autowire(config: 'config')]
+        protected array $config
+    ) {
         if (isset($config['Proxy']['localAddressesRegEx'])) {
             $this->localAddressesRegEx = $config['Proxy']['localAddressesRegEx'];
         }
@@ -94,8 +89,6 @@ class GuzzleService implements HttpServiceInterface
      *
      * @param ?string $url     Target URL (required for proper proxy setup for non-local addresses)
      * @param ?float  $timeout Request timeout in seconds (overrides configuration)
-     *
-     * @return ClientInterface
      */
     public function createClient(?string $url = null, ?float $timeout = null): ClientInterface
     {
@@ -107,8 +100,6 @@ class GuzzleService implements HttpServiceInterface
      *
      * @param ?string $url     Target URL (required for proper proxy setup for non-local addresses)
      * @param ?float  $timeout Request timeout in seconds (overrides configuration)
-     *
-     * @return \GuzzleHttp\ClientInterface
      */
     public function createGuzzleClient(?string $url = null, ?float $timeout = null): \GuzzleHttp\ClientInterface
     {
@@ -122,8 +113,6 @@ class GuzzleService implements HttpServiceInterface
      * @param array  $params  Request parameters (query string)
      * @param float  $timeout Request timeout in seconds
      * @param array  $headers Request HTTP headers
-     *
-     * @return ResponseInterface
      */
     public function get(
         string $url,
@@ -148,8 +137,6 @@ class GuzzleService implements HttpServiceInterface
      * @param string  $type    Request body content type
      * @param float   $timeout Request timeout in seconds
      * @param array   $headers Request HTTP headers
-     *
-     * @return ResponseInterface
      */
     public function post(
         string $url,
@@ -165,7 +152,7 @@ class GuzzleService implements HttpServiceInterface
             'headers' => array_merge(
                 [
                     'Content-Type' => $type,
-                    'Content-Length' => strlen($body ?? ''),
+                    'Content-Length' => (string)strlen($body ?? ''),
                 ],
                 $headers
             ),
@@ -179,8 +166,6 @@ class GuzzleService implements HttpServiceInterface
      *
      * @param array $params Parameters (either an associative key=>value array,
      * or a regular array of preformatted key=value strings)
-     *
-     * @return string
      */
     protected function createQueryString(array $params = []): string
     {
@@ -190,12 +175,10 @@ class GuzzleService implements HttpServiceInterface
     }
 
     /**
-     * Get Guzzle options
+     * Get Guzzle options.
      *
      * @param ?string $url     Target URL (required for proper proxy setup for non-local addresses)
      * @param ?float  $timeout Request timeout in seconds
-     *
-     * @return array
      */
     protected function getGuzzleConfig(?string $url, ?float $timeout): array
     {
@@ -253,30 +236,26 @@ class GuzzleService implements HttpServiceInterface
         if (!$this->isLocal($url)) {
             $proxyConfig = $this->config['Proxy'] ?? [];
             if (!empty($proxyConfig['host'])) {
-                $guzzleConfig['curl'][CURLOPT_PROXY] = $proxyConfig['host'];
-            }
-            if (!empty($proxyConfig['port'])) {
-                $guzzleConfig['curl'][CURLOPT_PROXYPORT] = $proxyConfig['port'];
-            }
-            // HTTP is default, so handle only the SOCKS 5 proxy types
-            switch ($proxyConfig['type'] ?? '') {
-                case 'socks5':
-                    $guzzleConfig['curl'][CURLOPT_PROXYTYPE] = CURLPROXY_SOCKS5;
-                    break;
-                case 'socks5_hostname':
-                    $guzzleConfig['curl'][CURLOPT_PROXYTYPE] = CURLPROXY_SOCKS5_HOSTNAME;
-                    break;
+                $scheme = match ($proxyConfig['type'] ?? '') {
+                    'socks5'          => 'socks5://',
+                    'socks5_hostname' => 'socks5h://',
+                    default           => 'http://',
+                };
+                $proxyUrl = $scheme . $proxyConfig['host'];
+
+                if (!empty($proxyConfig['port'])) {
+                    $proxyUrl .= ':' . $proxyConfig['port'];
+                }
+                $guzzleConfig['proxy'] = $proxyUrl;
             }
         }
         return $guzzleConfig;
     }
 
     /**
-     * Check if given URL is a local address
+     * Check if given URL is a local address.
      *
      * @param ?string $url URL to check
-     *
-     * @return bool
      */
     protected function isLocal(?string $url): bool
     {

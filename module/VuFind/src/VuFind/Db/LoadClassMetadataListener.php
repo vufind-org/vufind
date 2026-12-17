@@ -48,21 +48,17 @@ use function is_array;
 class LoadClassMetadataListener
 {
     /**
-     * Reverse lookup array for aliased entities
-     *
-     * @var array
+     * Reverse lookup array for aliased entities.
      */
     protected array $aliases;
 
     /**
-     * Cache for loaded metadata
-     *
-     * @var array
+     * Cache for loaded metadata.
      */
     protected array $loadedMetadata = [];
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param EntityManagerInterface $entityManager Entity manager
      * @param array                  $aliases       Entity aliases
@@ -73,11 +69,9 @@ class LoadClassMetadataListener
     }
 
     /**
-     * Event listener for loadClassMetadata event
+     * Event listener for loadClassMetadata event.
      *
      * @param LoadClassMetadataEventArgs $eventArgs Event arguments
-     *
-     * @return void
      */
     public function loadClassMetadata(LoadClassMetadataEventArgs $eventArgs): void
     {

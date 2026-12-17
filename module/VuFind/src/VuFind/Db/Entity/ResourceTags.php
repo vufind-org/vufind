@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model for resource_tags table
+ * Entity model for resource_tags table.
  *
  * PHP version 8
  *
@@ -30,10 +30,12 @@
 namespace VuFind\Db\Entity;
 
 use DateTime;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\ORM\Mapping as ORM;
+use VuFind\Db\Feature\DateTimeTrait;
 
 /**
- * Entity model for resource_tags table
+ * Entity model for resource_tags table.
  *
  * @category VuFind
  * @package  Database
@@ -49,10 +51,10 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity]
 class ResourceTags implements ResourceTagsEntityInterface
 {
+    use DateTimeTrait;
+
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -61,16 +63,12 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Posted time.
-     *
-     * @var DateTime
      */
-    #[ORM\Column(name: 'posted', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'posted', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
     protected DateTime $posted;
 
     /**
      * Resource ID.
-     *
-     * @var ?ResourceEntityInterface
      */
     #[ORM\JoinColumn(name: 'resource_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: ResourceEntityInterface::class)]
@@ -78,8 +76,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Tag ID.
-     *
-     * @var TagsEntityInterface
      */
     #[ORM\JoinColumn(
         name: 'tag_id',
@@ -93,8 +89,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * List ID.
-     *
-     * @var ?UserListEntityInterface
      */
     #[ORM\JoinColumn(name: 'list_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     #[ORM\ManyToOne(targetEntity: UserListEntityInterface::class)]
@@ -102,15 +96,13 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * User ID.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
     protected ?UserEntityInterface $user = null;
 
     /**
-     * Constructor
+     * Constructor.
      */
     public function __construct()
     {
@@ -120,8 +112,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -130,8 +120,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Get resource.
-     *
-     * @return ?ResourceEntityInterface
      */
     public function getResource(): ?ResourceEntityInterface
     {
@@ -142,8 +130,6 @@ class ResourceTags implements ResourceTagsEntityInterface
      * Set resource.
      *
      * @param ?ResourceEntityInterface $resource Resource
-     *
-     * @return static
      */
     public function setResource(?ResourceEntityInterface $resource): static
     {
@@ -153,8 +139,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Get tag.
-     *
-     * @return TagsEntityInterface
      */
     public function getTag(): TagsEntityInterface
     {
@@ -165,8 +149,6 @@ class ResourceTags implements ResourceTagsEntityInterface
      * Set tag.
      *
      * @param TagsEntityInterface $tag Tag
-     *
-     * @return static
      */
     public function setTag(TagsEntityInterface $tag): static
     {
@@ -176,8 +158,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Get user list.
-     *
-     * @return ?UserListEntityInterface
      */
     public function getUserList(): ?UserListEntityInterface
     {
@@ -188,8 +168,6 @@ class ResourceTags implements ResourceTagsEntityInterface
      * Set user list.
      *
      * @param ?UserListEntityInterface $list User list
-     *
-     * @return static
      */
     public function setUserList(?UserListEntityInterface $list): static
     {
@@ -199,8 +177,6 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface
     {
@@ -211,8 +187,6 @@ class ResourceTags implements ResourceTagsEntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User object
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static
     {
@@ -222,20 +196,17 @@ class ResourceTags implements ResourceTagsEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getPosted(): DateTime
     {
-        return $this->posted;
+        // Return a clone to avoid indirect modification of the entity:
+        return $this->getDateTimeClone($this->posted);
     }
 
     /**
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setPosted(DateTime $dateTime): static
     {

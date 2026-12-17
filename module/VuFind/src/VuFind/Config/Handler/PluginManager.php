@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Config handler plugin manager
+ * Config handler plugin manager.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFind\Config\Handler;
 use VuFind\Config\Location\ConfigLocationInterface;
 
 /**
- * Config handler plugin manager
+ * Config handler plugin manager.
  *
  * @category VuFind
  * @package  Config_Handlers
@@ -42,26 +42,6 @@ use VuFind\Config\Location\ConfigLocationInterface;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'ini' => Ini::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        Dir::class => DirFactory::class,
-        GenericFile::class => DefaultHandlerFactory::class,
-        Ini::class => DefaultHandlerFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
@@ -77,8 +57,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      * Check if there is a configuration handler for a specific location.
      *
      * @param ConfigLocationInterface $configLocation Config location
-     *
-     * @return bool
      */
     public function hasForLocation(ConfigLocationInterface $configLocation): bool
     {
@@ -89,8 +67,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      * Get the configuration handler for a specific location.
      *
      * @param ConfigLocationInterface $configLocation Config location
-     *
-     * @return HandlerInterface
      */
     public function getForLocation(ConfigLocationInterface $configLocation): HandlerInterface
     {

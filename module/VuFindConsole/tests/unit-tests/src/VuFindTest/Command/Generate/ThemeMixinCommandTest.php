@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Generate;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFindConsole\Command\Generate\ThemeMixinCommand;
 use VuFindTheme\MixinGenerator;
@@ -54,18 +55,18 @@ class ThemeMixinCommandTest extends \PHPUnit\Framework\TestCase
         $generator = $this->getMockGenerator();
         $generator->expects($this->once())
             ->method('generate')
-            ->with($this->equalTo('custom'))
+            ->with('custom')
             ->willReturn(true);
         $command = new ThemeMixinCommand($generator);
         $commandTester = new CommandTester($command);
         $commandTester->execute([]);
-        $this->assertEquals(
+        $this->assertSame(
             "\tNo theme mixin name provided, using \"custom\"\n"
             . "\tFinished. Add to your theme.config.php 'mixins' setting "
             . "to activate.\n",
             $commandTester->getDisplay()
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
@@ -78,7 +79,7 @@ class ThemeMixinCommandTest extends \PHPUnit\Framework\TestCase
         $generator = $this->getMockGenerator();
         $generator->expects($this->once())
             ->method('generate')
-            ->with($this->equalTo('foo'))
+            ->with('foo')
             ->willReturn(false);
         $generator->expects($this->once())
             ->method('getLastError')
@@ -86,19 +87,15 @@ class ThemeMixinCommandTest extends \PHPUnit\Framework\TestCase
         $command = new ThemeMixinCommand($generator);
         $commandTester = new CommandTester($command);
         $commandTester->execute(['name' => 'foo']);
-        $this->assertEquals("fake error\n", $commandTester->getDisplay());
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame("fake error\n", $commandTester->getDisplay());
+        $this->assertSame(1, $commandTester->getStatusCode());
     }
 
     /**
      * Create a mock generator object.
-     *
-     * @return ThemeGenerator
      */
-    protected function getMockGenerator()
+    protected function getMockGenerator(): MockObject&MixinGenerator
     {
-        return $this->getMockBuilder(MixinGenerator::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        return $this->createMock(MixinGenerator::class);
     }
 }

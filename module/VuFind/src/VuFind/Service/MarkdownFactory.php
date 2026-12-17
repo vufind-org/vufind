@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class MarkdownFactory
+ * Class MarkdownFactory.
  *
  * PHP version 8
  *
@@ -55,7 +55,7 @@ use function sprintf;
 class MarkdownFactory implements FactoryInterface
 {
     /**
-     * Array of config keys for extensions classes
+     * Array of config keys for extensions classes.
      *
      * @var string[]
      */
@@ -73,7 +73,7 @@ class MarkdownFactory implements FactoryInterface
     ];
 
     /**
-     * Default set of extensions
+     * Default set of extensions.
      *
      * @var string[]
      */
@@ -82,28 +82,28 @@ class MarkdownFactory implements FactoryInterface
     ];
 
     /**
-     * Markdown processor configuration
+     * Markdown processor configuration.
      *
      * @var array
      */
     protected $config;
 
     /**
-     * Enabled extensions
+     * Enabled extensions.
      *
      * @var array
      */
     protected $extensions;
 
     /**
-     * Dependency injection container
+     * Dependency injection container.
      *
      * @var ContainerInterface
      */
     protected $container;
 
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -139,8 +139,6 @@ class MarkdownFactory implements FactoryInterface
 
     /**
      * Get Markdown environment.
-     *
-     * @return EnvironmentBuilderInterface
      */
     protected function getEnvironment(): EnvironmentBuilderInterface
     {
@@ -160,8 +158,6 @@ class MarkdownFactory implements FactoryInterface
 
     /**
      * Get Markdown base config.
-     *
-     * @return array
      */
     protected function getBaseConfig(): array
     {
@@ -183,11 +179,9 @@ class MarkdownFactory implements FactoryInterface
     }
 
     /**
-     * Get full class name for given extension
+     * Get full class name for given extension.
      *
      * @param string $extension Extension name
-     *
-     * @return string
      */
     protected function getExtensionClass(string $extension): string
     {
@@ -210,11 +204,9 @@ class MarkdownFactory implements FactoryInterface
     }
 
     /**
-     * Get config for given extension
+     * Get config for given extension.
      *
      * @param string $extension Extension name
-     *
-     * @return array
      */
     protected function getConfigForExtension(string $extension): array
     {
@@ -231,9 +223,7 @@ class MarkdownFactory implements FactoryInterface
     }
 
     /**
-     * Get config for core extension
-     *
-     * @return array
+     * Get config for core extension.
      */
     protected function getConfigForCoreExtension(): array
     {
@@ -261,11 +251,9 @@ class MarkdownFactory implements FactoryInterface
     }
 
     /**
-     * Sanitize some config options
+     * Sanitize some config options.
      *
      * @param array $config Full config
-     *
-     * @return array
      */
     protected function sanitizeConfig(array $config): array
     {
@@ -324,9 +312,7 @@ class MarkdownFactory implements FactoryInterface
     }
 
     /**
-     * Create full config for markdown converter
-     *
-     * @return array
+     * Create full config for markdown converter.
      */
     protected function createConfig(): array
     {

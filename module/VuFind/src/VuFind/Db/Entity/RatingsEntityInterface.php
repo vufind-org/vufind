@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for ratings table
+ * Entity model interface for ratings table.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFind\Db\Entity;
 use DateTime;
 
 /**
- * Entity model interface for ratings table
+ * Entity model interface for ratings table.
  *
  * @category VuFind
  * @package  Database
@@ -44,15 +44,11 @@ interface RatingsEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface;
 
@@ -60,15 +56,11 @@ interface RatingsEntityInterface extends EntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static;
 
     /**
      * Get resource.
-     *
-     * @return ResourceEntityInterface
      */
     public function getResource(): ResourceEntityInterface;
 
@@ -76,15 +68,11 @@ interface RatingsEntityInterface extends EntityInterface
      * Set resource.
      *
      * @param ResourceEntityInterface $resource Resource
-     *
-     * @return static
      */
     public function setResource(ResourceEntityInterface $resource): static;
 
     /**
      * Get rating.
-     *
-     * @return int
      */
     public function getRating(): int;
 
@@ -92,15 +80,11 @@ interface RatingsEntityInterface extends EntityInterface
      * Set rating.
      *
      * @param int $rating Rating
-     *
-     * @return static
      */
     public function setRating(int $rating): static;
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime;
 
@@ -108,8 +92,6 @@ interface RatingsEntityInterface extends EntityInterface
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static;
 }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * HelpText View Helper Test Class
+ * HelpText View Helper Test Class.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use VuFind\View\Helper\Root\Content;
 use VuFind\View\Helper\Root\HelpText;
 
 /**
- * HelpText View Helper Test Class
+ * HelpText View Helper Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -51,36 +51,32 @@ class HelpTextTest extends \PHPUnit\Framework\TestCase
      * @param array  $mockPageDetails The reference data set by renderTranslated
      * @param string $topic           The topic expected by renderTranslated
      * @param array  $context         The context expected by renderTranslated
-     *
-     * @return Content
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getMockContentHelper(
         string $mockReturnValue,
         array $mockPageDetails = [],
         string $topic = 'foo',
         array $context = []
     ): Content {
-        $helper = $this->getMockBuilder(Content::class)
-            ->disableOriginalConstructor()->getMock();
+        $helper = $this->createMock(Content::class);
         $callback = function ($unused1, $unused2, $unused3, &$pageDetails) use ($mockPageDetails, $mockReturnValue) {
             $pageDetails = $mockPageDetails;
             return $mockReturnValue;
         };
         $helper->expects($this->once())->method('renderTranslated')
             ->with(
-                $this->equalTo($topic),
-                $this->equalTo('HelpTranslations'),
-                $this->equalTo($context),
-                $this->equalTo(null),
-                $this->equalTo('%pathPrefix%/%language%/%pageName%')
+                $topic,
+                'HelpTranslations',
+                $context,
+                null,
+                '%pathPrefix%/%language%/%pageName%'
             )->willReturnCallback($callback);
         return $helper;
     }
 
     /**
      * Test that an appropriate warning is set when help is missing.
-     *
-     * @return void
      */
     public function testMissingHelp(): void
     {
@@ -93,8 +89,6 @@ class HelpTextTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that an appropriate warning is set when help is not found in the
      * requested language.
-     *
-     * @return void
      */
     public function testMissingLanguageHelp(): void
     {
@@ -108,8 +102,6 @@ class HelpTextTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an entirely successful render operation.
-     *
-     * @return void
      */
     public function testSuccess(): void
     {

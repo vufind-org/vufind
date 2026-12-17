@@ -84,7 +84,7 @@ class CopyStringCommand extends AbstractCommand
     }
 
     /**
-     * Add a line to a language file
+     * Add a line to a language file.
      *
      * @param string $filename File to update
      * @param string $key      Name of language key
@@ -108,8 +108,6 @@ class CopyStringCommand extends AbstractCommand
      * @param string $text Text to transform
      * @param array  $rule Replacement rule (empty for no change; [text to replace,
      * replacement] array to apply a transformation)
-     *
-     * @return string
      */
     protected function applyReplaceRule(string $text, array $rule): string
     {

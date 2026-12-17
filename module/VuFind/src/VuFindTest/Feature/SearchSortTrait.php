@@ -45,14 +45,14 @@ use Behat\Mink\Element\Element;
 trait SearchSortTrait
 {
     /**
-     * Selector for sort control
+     * Selector for sort control.
      *
      * @var string
      */
     protected $sortControlSelector = '#sort_options_1';
 
     /**
-     * VuFind default sort options
+     * VuFind default sort options.
      *
      * @var string[]
      */
@@ -65,15 +65,13 @@ trait SearchSortTrait
     ];
 
     /**
-     * Check that first and last record of the results are correct
+     * Check that first and last record of the results are correct.
      *
      * @param Element $page   Current page
      * @param int     $count  Expected total result count
      * @param string  $first  Expected first title
      * @param string  $last   Expected last title
      * @param ?string $second Expected second title, if any
-     *
-     * @return void
      */
     protected function assertResultTitles(
         Element $page,
@@ -97,16 +95,15 @@ trait SearchSortTrait
     }
 
     /**
-     * Change sort order of search results
+     * Change sort order of search results.
      *
      * @param Element $page  Current page
      * @param string  $value Sort option
-     *
-     * @return void
      */
     protected function sortResults(Element $page, string $value): void
     {
-        $this->findCssAndSetValue($page, $this->sortControlSelector, $value);
+        $select = $this->findCss($page, $this->sortControlSelector);
+        $select->selectOption($value);
     }
 
     /**
@@ -114,8 +111,6 @@ trait SearchSortTrait
      *
      * @param Element $page   Current page
      * @param string  $active Selected sort option
-     *
-     * @return void
      */
     protected function assertSelectedSort(Element $page, string $active): void
     {

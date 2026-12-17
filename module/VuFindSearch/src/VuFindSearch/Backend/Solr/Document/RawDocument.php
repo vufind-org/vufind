@@ -41,21 +41,21 @@ namespace VuFindSearch\Backend\Solr\Document;
 class RawDocument implements DocumentInterface
 {
     /**
-     * Raw document text
+     * Raw document text.
      *
      * @var string
      */
     protected $content;
 
     /**
-     * MIME type
+     * MIME type.
      *
      * @var string
      */
     protected $mime;
 
     /**
-     * Text encoding
+     * Text encoding.
      *
      * @var string
      */
@@ -80,8 +80,6 @@ class RawDocument implements DocumentInterface
 
     /**
      * Return content MIME type.
-     *
-     * @return string
      */
     public function getContentType(): string
     {
@@ -91,8 +89,6 @@ class RawDocument implements DocumentInterface
 
     /**
      * Return serialized representation.
-     *
-     * @return string
      */
     public function getContent(): string
     {

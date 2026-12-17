@@ -34,9 +34,10 @@ use Doctrine\ORM\EntityManager;
 use Laminas\Session\Container as SessionContainer;
 use VuFind\Auth\UserSessionPersistenceInterface;
 use VuFind\Db\Entity\PluginManager as EntityPluginManager;
-use VuFind\Db\Entity\User;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\PersistenceManager;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Session\SessionContainerRegistry;
 
 /**
  * Database service for user.
@@ -52,7 +53,7 @@ class UserService extends AbstractDbService implements
     UserSessionPersistenceInterface
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param EntityManager       $entityManager        Doctrine ORM entity manager
      * @param EntityPluginManager $entityPluginManager  VuFind entity plugin manager
@@ -63,6 +64,7 @@ class UserService extends AbstractDbService implements
         EntityManager $entityManager,
         EntityPluginManager $entityPluginManager,
         PersistenceManager $persistenceManager,
+        #[Autowire(container: SessionContainerRegistry::class, service: 'Account')]
         protected SessionContainer $userSessionContainer
     ) {
         parent::__construct($entityManager, $entityPluginManager, $persistenceManager);
@@ -70,8 +72,6 @@ class UserService extends AbstractDbService implements
 
     /**
      * Create an access_token entity object.
-     *
-     * @return UserEntityInterface
      */
     public function createEntity(): UserEntityInterface
     {
@@ -82,8 +82,6 @@ class UserService extends AbstractDbService implements
      * Create an entity for the specified username.
      *
      * @param string $username Username
-     *
-     * @return UserEntityInterface
      */
     public function createEntityForUsername(string $username): UserEntityInterface
     {
@@ -98,8 +96,6 @@ class UserService extends AbstractDbService implements
      * Delete a user entity.
      *
      * @param UserEntityInterface|int $userOrId User entity object or ID to delete
-     *
-     * @return void
      */
     public function deleteUser(UserEntityInterface|int $userOrId): void
     {
@@ -112,8 +108,6 @@ class UserService extends AbstractDbService implements
      * Retrieve a user object from the database based on ID.
      *
      * @param int $id ID value.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserById(int $id): ?UserEntityInterface
     {
@@ -126,8 +120,6 @@ class UserService extends AbstractDbService implements
      *
      * @param string          $fieldName  Field name
      * @param int|string|null $fieldValue Field value
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserByField(string $fieldName, int|string|null $fieldValue): ?UserEntityInterface
     {
@@ -154,6 +146,7 @@ class UserService extends AbstractDbService implements
             $parameters = compact('fieldValue');
             $query = $this->entityManager->createQuery($dql);
             $query->setParameters($parameters);
+            $query->setMaxResults(1); // Not every field is guaranteed unique, so be sure to get just one!
             return $query->getOneOrNullResult();
         }
         throw new \InvalidArgumentException('Field name must be id, username, email or cat_id');
@@ -163,8 +156,6 @@ class UserService extends AbstractDbService implements
      * Retrieve a user object by catalog ID. Returns null if no match is found.
      *
      * @param string $catId Catalog ID
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserByCatId(string $catId): ?UserEntityInterface
     {
@@ -175,8 +166,6 @@ class UserService extends AbstractDbService implements
      * Retrieve a user object by email address. Returns null if no match is found.
      *
      * @param string $email Email address
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserByEmail(string $email): ?UserEntityInterface
     {
@@ -187,8 +176,6 @@ class UserService extends AbstractDbService implements
      * Retrieve a user object by username. Returns null if no match is found.
      *
      * @param string $username Username
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserByUsername(string $username): ?UserEntityInterface
     {
@@ -199,8 +186,6 @@ class UserService extends AbstractDbService implements
      * Retrieve a user object by verify hash. Returns null if no match is found.
      *
      * @param string $hash Verify hash
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserByVerifyHash(string $hash): ?UserEntityInterface
     {
@@ -216,8 +201,6 @@ class UserService extends AbstractDbService implements
      * @param string              $email        New email address
      * @param bool                $userProvided Was this email provided by the user (true) or
      * an automated lookup (false)?
-     *
-     * @return void
      */
     public function updateUserEmail(
         UserEntityInterface $user,
@@ -238,7 +221,6 @@ class UserService extends AbstractDbService implements
      *
      * @param UserEntityInterface $user User to store in session.
      *
-     * @return void
      * @throws Exception
      */
     public function addUserDataToSession(UserEntityInterface $user): void
@@ -250,8 +232,6 @@ class UserService extends AbstractDbService implements
      * Update session container to store user ID (used outside of privacy mode).
      *
      * @param int $id User ID
-     *
-     * @return void
      */
     public function addUserIdToSession(int $id): void
     {
@@ -260,20 +240,19 @@ class UserService extends AbstractDbService implements
 
     /**
      * Clear the user data from the session.
-     *
-     * @return void
      */
     public function clearUserFromSession(): void
     {
         unset($this->userSessionContainer->userId);
         unset($this->userSessionContainer->userDetails);
+        unset($this->userSessionContainer->preAuthData);
+        unset($this->userSessionContainer->cardAuthData);
+        unset($this->userSessionContainer->emailVerificationData);
     }
 
     /**
      * Build a user entity using data from a session container. Return null if user
      * data cannot be found.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserFromSession(): ?UserEntityInterface
     {
@@ -291,13 +270,91 @@ class UserService extends AbstractDbService implements
 
     /**
      * Is there user data currently stored in the session container?
-     *
-     * @return bool
      */
     public function hasUserSessionData(): bool
     {
         return isset($this->userSessionContainer->userId)
             || isset($this->userSessionContainer->userDetails);
+    }
+
+    /**
+     * Store pre-authentication data in session.
+     *
+     * @param ?array $data Pre-authentication data, or null for none
+     *
+     * @throws Exception
+     */
+    public function setPreAuthenticationData(?array $data): void
+    {
+        $this->userSessionContainer->preAuthData = $data;
+    }
+
+    /**
+     * Get pre-authentication data, if any, from session.
+     */
+    public function getPreAuthenticationData(): ?array
+    {
+        return $this->userSessionContainer->preAuthData ?? null;
+    }
+
+    /**
+     * Store library card authentication data in session.
+     *
+     * @param ?array $data Library card authentication data, or null for none
+     *
+     * @throws Exception
+     */
+    public function setLibraryCardAuthenticationData(?array $data): void
+    {
+        $this->userSessionContainer->libraryCardAuthData = $data;
+    }
+
+    /**
+     * Get library card authentication data, if any, from session.
+     */
+    public function getLibraryCardAuthenticationData(): ?array
+    {
+        return $this->userSessionContainer->libraryCardAuthData ?? null;
+    }
+
+    /**
+     * Store account recovery data in session.
+     *
+     * @param ?array $data Account recovery data, or null for none
+     *
+     * @throws Exception
+     */
+    public function setAccountRecoveryData(?array $data): void
+    {
+        $this->userSessionContainer->accountRecoveryData = $data;
+    }
+
+    /**
+     * Get account recovery data, if any, from session.
+     */
+    public function getAccountRecoveryData(): ?array
+    {
+        return $this->userSessionContainer->accountRecoveryData ?? null;
+    }
+
+    /**
+     * Store email verification data in session.
+     *
+     * @param ?array $data Email verification data, or null for none
+     *
+     * @throws Exception
+     */
+    public function setEmailVerificationData(?array $data): void
+    {
+        $this->userSessionContainer->emailVerificationData = $data;
+    }
+
+    /**
+     * Get email verification data, if any, from session.
+     */
+    public function getEmailVerificationData(): ?array
+    {
+        return $this->userSessionContainer->emailVerificationData ?? null;
     }
 
     /**

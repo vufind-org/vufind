@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Zotero OAuth TokenCredentials
+ * Zotero OAuth TokenCredentials.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ namespace VuFind\Export\Zotero;
 use League\OAuth1\Client\Credentials\TokenCredentials;
 
 /**
- * Zotero OAuth TokenCredentials
+ * Zotero OAuth TokenCredentials.
  *
  * Class for authenticating with Zotero using OAuth.
  *
@@ -47,16 +47,12 @@ use League\OAuth1\Client\Credentials\TokenCredentials;
 class ZoteroTokenCredentials extends TokenCredentials
 {
     /**
-     * User ID
-     *
-     * @var ?string
+     * User ID.
      */
     protected ?string $userId = null;
 
     /**
      * Get user ID.
-     *
-     * @return ?string
      */
     public function getUserId(): ?string
     {
@@ -67,8 +63,6 @@ class ZoteroTokenCredentials extends TokenCredentials
      * Set user ID.
      *
      * @param ?string $id User ID
-     *
-     * @return void
      */
     public function setUserId(?string $id): void
     {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Metadata Test Class
+ * Metadata Test Class.
  *
  * PHP version 8
  *
@@ -30,14 +30,14 @@
 namespace VuFindTest\View\Helper\Root;
 
 use Laminas\View\Helper\HeadMeta;
-use VuFind\Config\Config;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\MetadataVocabulary\PluginManager;
 use VuFind\MetadataVocabulary\PRISM;
 use VuFind\View\Helper\Root\Metadata;
 use VuFindTest\RecordDriver\TestHarness;
 
 /**
- * Metadata Test Class
+ * Metadata Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,7 +48,7 @@ use VuFindTest\RecordDriver\TestHarness;
 class MetadataTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Get a fake record driver
+     * Get a fake record driver.
      *
      * @param array $data Test data
      *
@@ -62,11 +62,9 @@ class MetadataTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock HeadMeta helper
-     *
-     * @return HeadMeta
+     * Get a mock HeadMeta helper.
      */
-    protected function getMetaHelper()
+    protected function getMetaHelper(): MockObject&HeadMeta
     {
         $mock = $this->createMock(HeadMeta::class);
         $mock->expects($this->once())->method('__call')
@@ -84,18 +82,16 @@ class MetadataTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock plugin manager
-     *
-     * @return PluginManager
+     * Get a mock plugin manager.
      */
-    protected function getPluginManager()
+    protected function getPluginManager(): MockObject&PluginManager
     {
         $mock = $this->getMockBuilder(PluginManager::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['get'])
             ->getMock();
         $mock->expects($this->once())->method('get')
-            ->with($this->equalTo('PRISM'))
+            ->with('PRISM')
             ->willReturn(new PRISM());
         return $mock;
     }
@@ -109,7 +105,7 @@ class MetadataTest extends \PHPUnit\Framework\TestCase
     {
         $helper = new Metadata(
             $this->getPluginManager(),
-            new Config(['Vocabularies' => [TestHarness::class => ['PRISM']]]),
+            ['Vocabularies' => [TestHarness::class => ['PRISM']]],
             $this->getMetaHelper()
         );
         $helper->generateMetatags(

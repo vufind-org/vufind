@@ -1,7 +1,7 @@
 <?php
 
 /**
- * GoogleTagManager view helper Test Class
+ * GoogleTagManager view helper Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\View\Helper\Root;
 use VuFind\View\Helper\Root\GoogleTagManager;
 
 /**
- * GoogleTagManager view helper Test Class
+ * GoogleTagManager view helper Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -45,9 +45,7 @@ class GoogleTagManagerTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\ViewTrait;
 
     /**
-     * Test getHeadCode()
-     *
-     * @return void
+     * Test getHeadCode().
      */
     public function testHeadCode(): void
     {
@@ -57,9 +55,7 @@ class GoogleTagManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getBodyCode()
-     *
-     * @return void
+     * Test getBodyCode().
      */
     public function testBodyCode(): void
     {
@@ -69,41 +65,33 @@ class GoogleTagManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test the helper (disabled mode)
-     *
-     * @return void
+     * Test the helper (disabled mode).
      */
     public function testDisabled(): void
     {
-        $this->assertEquals('', $this->renderGTMHeadCode(false));
-        $this->assertEquals('', $this->renderGTMBodyCode(false));
+        $this->assertSame('', $this->renderGTMHeadCode(false));
+        $this->assertSame('', $this->renderGTMBodyCode(false));
     }
 
     /**
-     * Render the GTM Head element code
+     * Render the GTM Head element code.
      *
      * @param string $gtmContainerId GTM Container ID (false for disabled)
-     *
-     * @return string
      */
     protected function renderGTMHeadCode(string $gtmContainerId): string
     {
-        $helper = new GoogleTagManager($gtmContainerId);
-        $helper->setView($this->getPhpRenderer());
-        return (string)$helper->getHeadCode();
+        $helper = new GoogleTagManager($gtmContainerId, $this->getAssetManager($this->getHelperPluginManager()));
+        return $helper->getHeadCode();
     }
 
     /**
-     * Render the GTM Body element code
+     * Render the GTM Body element code.
      *
      * @param string $gtmContainerId GTM Container ID (false for disabled)
-     *
-     * @return string
      */
     protected function renderGTMBodyCode(string $gtmContainerId): string
     {
-        $helper = new GoogleTagManager($gtmContainerId);
-        $helper->setView($this->getPhpRenderer());
-        return (string)$helper->getBodyCode();
+        $helper = new GoogleTagManager($gtmContainerId, $this->getAssetManager($this->getHelperPluginManager()));
+        return $helper->getBodyCode();
     }
 }

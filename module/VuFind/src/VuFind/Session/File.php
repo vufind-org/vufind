@@ -1,7 +1,7 @@
 <?php
 
 /**
- * File-based session handler
+ * File-based session handler.
  *
  * PHP version 8
  *
@@ -29,13 +29,11 @@
 
 namespace VuFind\Session;
 
-use VuFind\Config\Config;
-
 use function function_exists;
 use function strlen;
 
 /**
- * File-based session handler
+ * File-based session handler.
  *
  * @category VuFind
  * @package  Session_Handlers
@@ -46,25 +44,25 @@ use function strlen;
 class File extends AbstractBase
 {
     /**
-     * Path to session file
+     * Path to session file.
      *
      * @var string
      */
     protected $path;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param ?Config $config Session configuration ([Session] section of
+     * @param ?array $config Session configuration ([Session] section of
      * config.ini)
      */
-    public function __construct(?Config $config = null)
+    public function __construct(?array $config = null)
     {
         parent::__construct($config);
 
         // Set defaults if nothing set in config file.
-        if (isset($config->file_save_path)) {
-            $this->path = $config->file_save_path;
+        if (isset($config['file_save_path'])) {
+            $this->path = $config['file_save_path'];
         } else {
             $tempdir = function_exists('sys_get_temp_dir')
                 ? sys_get_temp_dir() : DIRECTORY_SEPARATOR . 'tmp';
@@ -85,8 +83,6 @@ class File extends AbstractBase
      * expected. Return empty string if there is no data to read.
      *
      * @param string $sessId The session ID to read
-     *
-     * @return string
      */
     public function read($sessId): string
     {
@@ -109,8 +105,6 @@ class File extends AbstractBase
      * session_destroy() and takes the session id as its only parameter.
      *
      * @param string $sessId The session ID to destroy
-     *
-     * @return bool
      */
     public function destroy($sessId): bool
     {
@@ -130,8 +124,6 @@ class File extends AbstractBase
      * is executed and takes the max session lifetime as its only parameter.
      *
      * @param int $maxlifetime Maximum session lifetime.
-     *
-     * @return int|false
      */
     public function gc($maxlifetime): int|false
     {
@@ -150,8 +142,6 @@ class File extends AbstractBase
      *
      * @param string $sessId The current session ID
      * @param string $data   The session data to write
-     *
-     * @return bool
      */
     protected function saveSession($sessId, $data): bool
     {

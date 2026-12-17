@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Abstract base CAPTCHA
+ * Abstract base CAPTCHA.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use Laminas\Mvc\Controller\Plugin\Params;
 use function get_class;
 
 /**
- * Abstract base CAPTCHA
+ * Abstract base CAPTCHA.
  *
  * @category VuFind
  * @package  CAPTCHA
@@ -46,8 +46,6 @@ abstract class AbstractBase
 {
     /**
      * Get list of URLs with JS dependencies to load for the active CAPTCHA type.
-     *
-     * @return array
      */
     public function getJsIncludes(): array
     {
@@ -55,9 +53,7 @@ abstract class AbstractBase
     }
 
     /**
-     * Get ID for current CAPTCHA (to use e.g. in HTML forms)
-     *
-     * @return string
+     * Get ID for current CAPTCHA (to use e.g. in HTML forms).
      */
     public function getId(): string
     {
@@ -67,8 +63,6 @@ abstract class AbstractBase
     /**
      * Get any error message after a failed captcha verification. The message can be
      * displayed to the user.
-     *
-     * @return string
      */
     public function getErrorMessage(): string
     {
@@ -76,11 +70,10 @@ abstract class AbstractBase
     }
 
     /**
-     * Pull the captcha field from controller params and check them for accuracy
+     * Pull the captcha fields from request params and check them for accuracy.
      *
-     * @param Params $params Controller params
-     *
-     * @return bool
+     * @param array $postParams  POST params
+     * @param array $queryParams Query params
      */
-    abstract public function verify(Params $params): bool;
+    abstract public function verify(array $postParams, array $queryParams): bool;
 }

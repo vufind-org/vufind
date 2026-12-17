@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Solr Authority aspect of the Search Multi-class (Params)
+ * Solr Authority aspect of the Search Multi-class (Params).
  *
  * PHP version 8
  *
@@ -30,7 +30,7 @@
 namespace VuFind\Search\SolrAuth;
 
 /**
- * Solr Authority Search Parameters
+ * Solr Authority Search Parameters.
  *
  * @category VuFind
  * @package  Search_SolrAuth
@@ -43,8 +43,6 @@ class Params extends \VuFind\Search\Solr\Params
     /**
      * Config sections to search for facet labels if no override configuration
      * is set.
-     *
-     * @var array
      */
-    protected $defaultFacetLabelSections = ['Facets'];
+    protected array $defaultFacetLabelSections = ['Facets'];
 }

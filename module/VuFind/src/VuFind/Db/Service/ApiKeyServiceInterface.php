@@ -45,8 +45,6 @@ interface ApiKeyServiceInterface extends DbServiceInterface
 {
     /**
      * Create an api_key entity object.
-     *
-     * @return ApiKeyEntityInterface
      */
     public function createEntity(): ApiKeyEntityInterface;
 
@@ -64,8 +62,6 @@ interface ApiKeyServiceInterface extends DbServiceInterface
      *
      * @param UserEntityInterface $user User
      * @param int                 $id   API key id
-     *
-     * @return ?ApiKeyEntityInterface
      */
     public function getByUserAndId(UserEntityInterface $user, int $id): ?ApiKeyEntityInterface;
 
@@ -73,17 +69,13 @@ interface ApiKeyServiceInterface extends DbServiceInterface
      * Retrieve an API key from the database based on token.
      *
      * @param string $token API key token.
-     *
-     * @return ?ApiKeyEntityInterface
      */
     public function getByToken(string $token): ?ApiKeyEntityInterface;
 
     /**
-     * Delete API key
+     * Delete API key.
      *
      * @param ApiKeyEntityInterface $apiKey API key entity
-     *
-     * @return void
      */
     public function deleteApiKey(ApiKeyEntityInterface $apiKey): void;
 }

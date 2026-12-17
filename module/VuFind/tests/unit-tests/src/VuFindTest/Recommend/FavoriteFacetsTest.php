@@ -1,7 +1,7 @@
 <?php
 
 /**
- * FavoriteFacets recommendation module Test Class
+ * FavoriteFacets recommendation module Test Class.
  *
  * PHP version 8
  *
@@ -29,10 +29,11 @@
 
 namespace VuFindTest\Recommend;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Recommend\FavoriteFacets;
 
 /**
- * FavoriteFacets recommendation module Test Class
+ * FavoriteFacets recommendation module Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -67,17 +68,15 @@ class FavoriteFacetsTest extends \PHPUnit\Framework\TestCase
         $results = $this->getMockResults();
         $params = $results->getParams();
         $params->expects($this->once())->method('addFacet')
-            ->with($this->equalTo('tags'), $this->equalTo('Your Tags'), $this->equalTo(false));
+            ->with('tags', 'Your Tags', false);
         $this->getFavoriteFacets($results);
     }
 
     /**
-     * Get a fully configured module
+     * Get a fully configured module.
      *
      * @param ?\VuFind\Search\Solr\Results $results    results object
      * @param string                       $tagSetting Are tags enabled?
-     *
-     * @return FavoriteFacets
      */
     protected function getFavoriteFacets(
         ?\VuFind\Search\Solr\Results $results = null,
@@ -93,7 +92,7 @@ class FavoriteFacetsTest extends \PHPUnit\Framework\TestCase
         $sf->setConfig('');
         $sf->init(
             $results->getParams(),
-            new \Laminas\Stdlib\Parameters([])
+            []
         );
         $sf->process($results);
         return $sf;
@@ -103,18 +102,14 @@ class FavoriteFacetsTest extends \PHPUnit\Framework\TestCase
      * Get a mock results object.
      *
      * @param \VuFind\Search\Solr\Params $params Params to include in container.
-     *
-     * @return \VuFind\Search\Solr\Results
      */
-    protected function getMockResults($params = null)
+    protected function getMockResults($params = null): MockObject&\VuFind\Search\Solr\Results
     {
         if (null === $params) {
             $params = $this->getMockParams();
         }
-        $results = $this->getMockBuilder(\VuFind\Search\Solr\Results::class)
-            ->disableOriginalConstructor()->getMock();
-        $results->expects($this->any())->method('getParams')
-            ->willReturn($params);
+        $results = $this->createMock(\VuFind\Search\Solr\Results::class);
+        $results->method('getParams')->willReturn($params);
         return $results;
     }
 
@@ -122,18 +117,14 @@ class FavoriteFacetsTest extends \PHPUnit\Framework\TestCase
      * Get a mock params object.
      *
      * @param \VuFindSearch\Query\Query $query Query to include in container.
-     *
-     * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($query = null)
+    protected function getMockParams($query = null): MockObject&\VuFind\Search\Solr\Params
     {
         if (null === $query) {
             $query = new \VuFindSearch\Query\Query('foo', 'bar');
         }
-        $params = $this->getMockBuilder(\VuFind\Search\Solr\Params::class)
-            ->disableOriginalConstructor()->getMock();
-        $params->expects($this->any())->method('getQuery')
-            ->willReturn($query);
+        $params = $this->createMock(\VuFind\Search\Solr\Params::class);
+        $params->method('getQuery')->willReturn($query);
         return $params;
     }
 }

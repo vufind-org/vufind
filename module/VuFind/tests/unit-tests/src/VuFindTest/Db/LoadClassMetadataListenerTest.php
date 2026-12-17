@@ -1,7 +1,7 @@
 <?php
 
 /**
- * LoadClassMetadata event listener test class
+ * LoadClassMetadata event listener test class.
  *
  * PHP version 8
  *
@@ -36,7 +36,7 @@ use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\LoadClassMetadataListener;
 
 /**
- * LoadClassMetadata event listener test class
+ * LoadClassMetadata event listener test class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,8 +48,6 @@ class LoadClassMetadataListenerTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Simplest test: the listener should not take any action on a base entity class.
-     *
-     * @return void
      */
     public function testBaseEntityIsUnaffected(): void
     {

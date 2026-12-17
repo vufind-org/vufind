@@ -45,17 +45,13 @@ class GetQueryBuilderCommandTest extends TestCase
 {
     /**
      * Test that an error is thrown for mismatched backend IDs.
-     *
-     * @return void
      */
     public function testMismatchedBackendId(): void
     {
         $command = new GetQueryBuilderCommand('foo');
         $this
             ->expectExceptionMessage('Expected backend instance foo instead of bar');
-        $backend = $this
-            ->getMockBuilder(\VuFindSearch\Backend\BrowZine\Backend::class)
-            ->disableOriginalConstructor()->getMock();
+        $backend = $this->createMock(\VuFindSearch\Backend\BrowZine\Backend::class);
         $backend->expects($this->once())->method('getIdentifier')
             ->willReturn('bar');
         $command->execute($backend);
@@ -63,17 +59,11 @@ class GetQueryBuilderCommandTest extends TestCase
 
     /**
      * Test that a supported backend behaves as expected.
-     *
-     * @return void
      */
     public function testSupportedBackend(): void
     {
-        $builder = $this
-            ->getMockBuilder(\VuFindSearch\Backend\Solr\QueryBuilder::class)
-            ->disableOriginalConstructor()->getMock();
-        $backend = $this
-            ->getMockBuilder(\VuFindSearch\Backend\Solr\Backend::class)
-            ->disableOriginalConstructor()->getMock();
+        $builder = $this->createMock(\VuFindSearch\Backend\Solr\QueryBuilder::class);
+        $backend = $this->createMock(\VuFindSearch\Backend\Solr\Backend::class);
         $backend->expects($this->once())->method('getIdentifier')
             ->willReturn('bar');
         $backend->expects($this->once())->method('getQueryBuilder')

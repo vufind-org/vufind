@@ -34,6 +34,7 @@ use Doctrine\DBAL\Exception as DBALException;
 use Exception;
 use VuFind\Config\Version;
 use VuFind\Db\Migration\MigrationLoader;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function in_array;
 
@@ -49,13 +50,14 @@ use function in_array;
 class DbBuilder
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param ConnectionFactory $dbFactory       Database connection factory
      * @param MigrationLoader   $migrationLoader Migration file loader
      *
      * @return void
      */
+    #[Autowire]
     public function __construct(protected ConnectionFactory $dbFactory, protected MigrationLoader $migrationLoader)
     {
     }
@@ -69,8 +71,6 @@ class DbBuilder
      * @param string $vufindHost  Name of VuFind host (for use in creating users)
      * @param string $newUser     Username for connecting to new database (will be created)
      * @param string $escapedPass Password to set for new DB (escaped appropriately for target database).
-     *
-     * @return array
      */
     protected function getPreCommands(
         string $driver,
@@ -81,7 +81,7 @@ class DbBuilder
     ): array {
         $create = 'CREATE DATABASE ' . $newName;
         // Special case: PostgreSQL:
-        if ($driver == 'pgsql') {
+        if ($driver === 'pgsql') {
             $escape = 'ALTER DATABASE ' . $newName
                 . " SET bytea_output='escape'";
             $cuser = 'CREATE USER ' . $newUser
@@ -107,14 +107,12 @@ class DbBuilder
      *
      * @param string $driver  Database driver to use
      * @param string $newUser Username for connecting to new database (will be created)
-     *
-     * @return array
      */
     protected function getPostCommands(string $driver, string $newUser): array
     {
         $postCommands = [];
         // Special case: PostgreSQL requires extra steps:
-        if ($driver == 'pgsql') {
+        if ($driver === 'pgsql') {
             $grantTables = 'GRANT ALL PRIVILEGES ON ALL TABLES IN '
                 . "SCHEMA public TO {$newUser}";
             $grantSequences = 'GRANT ALL PRIVILEGES ON ALL SEQUENCES'
@@ -149,8 +147,6 @@ class DbBuilder
      * Load the main blob of SQL to initialize the database.
      *
      * @param string $driver Database driver to use
-     *
-     * @return string
      */
     protected function getMainSql(string $driver): string
     {
@@ -171,7 +167,6 @@ class DbBuilder
      * @param ?string $dbPort   Port for the database host
      * @param ?string $dbName   Database to connect to (null = default)
      *
-     * @return Connection
      * @throws Exception
      */
     protected function getRootDatabaseConnection(
@@ -183,7 +178,7 @@ class DbBuilder
         ?string $dbName = null
     ): Connection {
         // We need a default database name to use to establish a connection:
-        $dbName ??= ($driver == 'pgsql') ? 'template1' : 'mysql';
+        $dbName ??= ($driver === 'pgsql') ? 'template1' : 'mysql';
         return $this->dbFactory->getConnectionFromOptions(
             [
                 'driver' => $this->dbFactory->getDriverName($driver),
@@ -210,7 +205,6 @@ class DbBuilder
      * @param bool     $returnSqlOnly Set to true to return SQL without actually manipulating the database
      * @param string[] $steps         Array of steps to run (legal values: pre, main, post); omit for all steps
      *
-     * @return string
      * @throws Exception
      * @throws DBALException
      */

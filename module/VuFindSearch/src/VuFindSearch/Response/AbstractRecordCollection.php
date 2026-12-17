@@ -52,14 +52,14 @@ abstract class AbstractRecordCollection implements RecordCollectionInterface
     protected $records = [];
 
     /**
-     * Source identifier
+     * Source identifier.
      *
      * @var string
      */
     protected $source;
 
     /**
-     * Array pointer
+     * Array pointer.
      *
      * @var int
      */
@@ -110,8 +110,6 @@ abstract class AbstractRecordCollection implements RecordCollectionInterface
      *
      * @param int $offset Offset
      * @param int $limit  Limit
-     *
-     * @return void
      */
     public function slice(int $offset, int $limit): void
     {
@@ -224,7 +222,7 @@ abstract class AbstractRecordCollection implements RecordCollectionInterface
     }
 
     /**
-     * Check if the collection contains the given record
+     * Check if the collection contains the given record.
      *
      * @param RecordInterface $record Record to check
      *
@@ -255,8 +253,6 @@ abstract class AbstractRecordCollection implements RecordCollectionInterface
 
     /**
      * Return true if current collection index is valid.
-     *
-     * @return bool
      */
     public function valid(): bool
     {
@@ -275,8 +271,6 @@ abstract class AbstractRecordCollection implements RecordCollectionInterface
 
     /**
      * Rewind collection index.
-     *
-     * @return void
      */
     public function rewind(): void
     {
@@ -285,8 +279,6 @@ abstract class AbstractRecordCollection implements RecordCollectionInterface
 
     /**
      * Move to next collection index.
-     *
-     * @return void
      */
     public function next(): void
     {
@@ -304,11 +296,8 @@ abstract class AbstractRecordCollection implements RecordCollectionInterface
     }
 
     /// Countable interface
-
     /**
      * Return number of records in collection.
-     *
-     * @return integer
      */
     public function count(): int
     {

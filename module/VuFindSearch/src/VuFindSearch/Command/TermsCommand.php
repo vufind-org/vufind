@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Fetch terms from the backend (currently only supported by Solr)
+ * Fetch terms from the backend (currently only supported by Solr).
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use VuFindSearch\Backend\Solr\Backend;
 use VuFindSearch\ParamBag;
 
 /**
- * Fetch terms from the backend (currently only supported by Solr)
+ * Fetch terms from the backend (currently only supported by Solr).
  *
  * @category VuFind
  * @package  Search
@@ -45,22 +45,16 @@ class TermsCommand extends CallMethodCommand
 {
     /**
      * Index field.
-     *
-     * @var ?string
      */
     protected ?string $field;
 
     /**
      * Starting term.
-     *
-     * @var ?string
      */
     protected ?string $start;
 
     /**
      * Maximum number of terms.
-     *
-     * @var ?int
      */
     protected ?int $limit;
 
@@ -93,8 +87,6 @@ class TermsCommand extends CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {
@@ -108,8 +100,6 @@ class TermsCommand extends CallMethodCommand
 
     /**
      * Return index field.
-     *
-     * @return ?string
      */
     public function getField(): ?string
     {
@@ -118,8 +108,6 @@ class TermsCommand extends CallMethodCommand
 
     /**
      * Return starting term.
-     *
-     * @return ?string
      */
     public function getStart(): ?string
     {
@@ -128,8 +116,6 @@ class TermsCommand extends CallMethodCommand
 
     /**
      * Return maximum number of terms.
-     *
-     * @return ?int
      */
     public function getLimit(): ?int
     {

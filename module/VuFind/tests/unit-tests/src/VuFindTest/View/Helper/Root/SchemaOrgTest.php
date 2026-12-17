@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SchemaOrg View Helper Test Class
+ * SchemaOrg View Helper Test Class.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use VuFind\View\Helper\Root\SchemaOrg;
 use VuFindTest\RecordDriver\TestHarness;
 
 /**
- * SchemaOrg View Helper Test Class
+ * SchemaOrg View Helper Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,8 +48,6 @@ class SchemaOrgTest extends \PHPUnit\Framework\TestCase
      * Get a helper to test.
      *
      * @param bool $enabled Should schema.org be enabled in the helper?
-     *
-     * @return SchemaOrg
      */
     public function getHelper(bool $enabled): SchemaOrg
     {
@@ -58,19 +56,17 @@ class SchemaOrgTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the helper outputs content if enabled.
-     *
-     * @return void
      */
     public function testEnabled(): void
     {
         $helper = $this->getHelper(true);
-        $this->assertEquals(' foo="bar"', $helper->getAttributes(['foo' => 'bar']));
-        $this->assertEquals('<foo bar="baz">', $helper->getTag('foo', ['bar' => 'baz']));
-        $this->assertEquals(
+        $this->assertSame(' foo="bar"', $helper->getAttributes(['foo' => 'bar']));
+        $this->assertSame('<foo bar="baz">', $helper->getTag('foo', ['bar' => 'baz']));
+        $this->assertSame(
             '<link href="http&#x3A;&#x2F;&#x2F;foo" property="bar" baz="xyzzy">',
             $helper->getLink('http://foo', 'bar', ['baz' => 'xyzzy'])
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<meta property="foo" content="bar" baz="xyzzy">',
             $helper->getMeta('foo', 'bar', ['baz' => 'xyzzy'])
         );
@@ -78,30 +74,24 @@ class SchemaOrgTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the helper outputs nothing if disabled.
-     *
-     * @return void
      */
     public function testDisabled(): void
     {
         $helper = $this->getHelper(false);
-        $this->assertEquals('', $helper->getAttributes(['foo' => 'bar']));
-        $this->assertEquals('', $helper->getTag('foo', ['bar' => 'baz']));
-        $this->assertEquals('', $helper->getLink('http://foo', 'bar', ['baz' => 'xyzzy']));
-        $this->assertEquals('', $helper->getMeta('foo', 'bar', ['baz' => 'xyzzy']));
+        $this->assertSame('', $helper->getAttributes(['foo' => 'bar']));
+        $this->assertSame('', $helper->getTag('foo', ['bar' => 'baz']));
+        $this->assertSame('', $helper->getLink('http://foo', 'bar', ['baz' => 'xyzzy']));
+        $this->assertSame('', $helper->getMeta('foo', 'bar', ['baz' => 'xyzzy']));
     }
 
     /**
      * Data provider for testGetRecordTypes().
-     *
-     * @return void
      */
-    public static function getRecordTypesProvider(): array
+    public static function getRecordTypesProvider(): \Iterator
     {
-        return [
-            'no types' => [[], ''],
-            'one type' => [['foo'], 'foo'],
-            'two types' => [['foo', 'bar'], 'foo bar'],
-        ];
+        yield 'no types' => [[], ''];
+        yield 'one type' => [['foo'], 'foo'];
+        yield 'two types' => [['foo', 'bar'], 'foo bar'];
     }
 
     /**
@@ -109,8 +99,6 @@ class SchemaOrgTest extends \PHPUnit\Framework\TestCase
      *
      * @param string[] $types    Types to test with
      * @param string   $expected Expected return value
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getRecordTypesProvider')]
     public function testGetRecordTypes(array $types, string $expected): void
@@ -120,6 +108,6 @@ class SchemaOrgTest extends \PHPUnit\Framework\TestCase
         $driver->setRawData(
             ['SchemaOrgFormatsArray' => $types]
         );
-        $this->assertEquals($expected, $helper->getRecordTypes($driver));
+        $this->assertSame($expected, $helper->getRecordTypes($driver));
     }
 }

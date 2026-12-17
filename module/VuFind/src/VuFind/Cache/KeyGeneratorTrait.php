@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VuFind Cache Key Generator Trait
+ * VuFind Cache Key Generator Trait.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use Laminas\Cache\Storage\StorageInterface;
 use function get_class;
 
 /**
- * VuFind Cache Key Generator Trait
+ * VuFind Cache Key Generator Trait.
  *
  * Provides functions for generating uniform cache keys.
  *
@@ -52,8 +52,6 @@ trait KeyGeneratorTrait
      * @param ?string           $suffix Optional suffix that will get appended to the
      * object class name calling getCacheKey()
      * @param ?StorageInterface $cache  Optional non-default cache
-     *
-     * @return string
      */
     protected function getCacheKey(?string $suffix = null, ?StorageInterface $cache = null): string
     {

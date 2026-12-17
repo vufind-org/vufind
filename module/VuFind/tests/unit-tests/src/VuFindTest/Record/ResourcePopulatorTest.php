@@ -47,28 +47,24 @@ use VuFindTest\RecordDriver\TestHarness;
 class ResourcePopulatorTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Data provider for testCreateAndPersistResourceForRecordId
-     *
-     * @return array
+     * Data provider for testCreateAndPersistResourceForRecordId.
      */
-    public static function createAndPersistResourceForRecordIdProvider(): array
+    public static function createAndPersistResourceForRecordIdProvider(): \Iterator
     {
-        return [
-            [['1999'], 1999],
-            [['1999?'], 1999],
-            [['2025-10-10'], 2025],
-            [['-100'], -100],
-            [['0'], 0],
-            [['foo', '1999'], 1999],
-            [['©1999'], 1999],
-            [['Ⓟ1999'], 1999],
-            [['copyright 1999'], 1999],
-            [['2020-2025'], 2025],
-            [['2020 - 2025'], 2025],
-            [['copyright 2020-2025'], 2025],
-            [['copyright 2020 -2025'], 2025],
-            [['copyright 2020?-2025?'], 2025],
-        ];
+        yield [['1999'], 1999];
+        yield [['1999?'], 1999];
+        yield [['2025-10-10'], 2025];
+        yield [['-100'], -100];
+        yield [['0'], 0];
+        yield [['foo', '1999'], 1999];
+        yield [['©1999'], 1999];
+        yield [['Ⓟ1999'], 1999];
+        yield [['copyright 1999'], 1999];
+        yield [['2020-2025'], 2025];
+        yield [['2020 - 2025'], 2025];
+        yield [['copyright 2020-2025'], 2025];
+        yield [['copyright 2020 -2025'], 2025];
+        yield [['copyright 2020?-2025?'], 2025];
     }
 
     /**
@@ -77,8 +73,6 @@ class ResourcePopulatorTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $pubDates     Publication dates
      * @param int   $expectedYear Expected parsed year
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('createAndPersistResourceForRecordIdProvider')]
     public function testCreateAndPersistResourceForRecordId(array $pubDates, int $expectedYear): void

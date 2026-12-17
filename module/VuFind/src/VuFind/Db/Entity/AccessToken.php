@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model for access_token table
+ * Entity model for access_token table.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Feature\DateTimeTrait;
 
 /**
- * Entity model for access_token table
+ * Entity model for access_token table.
  *
  * @category VuFind
  * @package  Database
@@ -51,8 +51,6 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'id', type: 'string', length: 255, nullable: false)]
     #[ORM\Id]
@@ -61,8 +59,6 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * Token type.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'type', type: 'string', length: 128, nullable: false)]
     #[ORM\Id]
@@ -71,8 +67,6 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * User.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -80,24 +74,18 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $created;
 
     /**
      * Data.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'data', type: 'text', length: 16777215, nullable: true)]
     protected ?string $data = null;
 
     /**
      * Flag indicating status of the token.
-     *
-     * @var bool
      */
     #[ORM\Column(name: 'revoked', type: 'boolean', nullable: false, options: ['default' => false])]
     protected bool $revoked = false;
@@ -115,8 +103,6 @@ class AccessToken implements AccessTokenEntityInterface
      * Set access token identifier.
      *
      * @param string $id Access Token Identifier
-     *
-     * @return static
      */
     public function setId(string $id): static
     {
@@ -126,8 +112,6 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?string
      */
     public function getId(): ?string
     {
@@ -136,8 +120,6 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * Get type of access token.
-     *
-     * @return ?string
      */
     public function getType(): ?string
     {
@@ -148,8 +130,6 @@ class AccessToken implements AccessTokenEntityInterface
      * Set type of access token.
      *
      * @param ?string $type Access Token Type
-     *
-     * @return static
      */
     public function setType(?string $type): static
     {
@@ -161,8 +141,6 @@ class AccessToken implements AccessTokenEntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User owning token
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static
     {
@@ -172,8 +150,6 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface
     {
@@ -182,20 +158,17 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
-        return $this->created;
+        // Return a clone to avoid indirect modification of the entity:
+        return $this->getDateTimeClone($this->created);
     }
 
     /**
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {
@@ -205,8 +178,6 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * Get data.
-     *
-     * @return ?string
      */
     public function getData(): ?string
     {
@@ -217,8 +188,6 @@ class AccessToken implements AccessTokenEntityInterface
      * Set data.
      *
      * @param ?string $data Data
-     *
-     * @return static
      */
     public function setData(?string $data): static
     {
@@ -228,8 +197,6 @@ class AccessToken implements AccessTokenEntityInterface
 
     /**
      * Is the access token revoked?
-     *
-     * @return bool
      */
     public function isRevoked(): bool
     {
@@ -240,8 +207,6 @@ class AccessToken implements AccessTokenEntityInterface
      * Set revoked status.
      *
      * @param bool $revoked Revoked
-     *
-     * @return static
      */
     public function setRevoked(bool $revoked): static
     {

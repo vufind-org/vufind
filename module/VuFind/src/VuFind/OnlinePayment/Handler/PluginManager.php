@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Online payment handler plugin manager
+ * Online payment handler plugin manager.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ declare(strict_types=1);
 namespace VuFind\OnlinePayment\Handler;
 
 /**
- * Online payment handler plugin manager
+ * Online payment handler plugin manager.
  *
  * @category VuFind
  * @package  OnlinePayment
@@ -42,28 +42,6 @@ namespace VuFind\OnlinePayment\Handler;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'paytrail' => Paytrail::class,
-        'stripe' => Stripe::class,
-        'test' => Test::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        Paytrail::class => AbstractBaseFactory::class,
-        Stripe::class => AbstractBaseFactory::class,
-        Test::class => AbstractBaseFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

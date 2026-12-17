@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model for audit_event table
+ * Entity model for audit_event table.
  *
  * PHP version 8
  *
@@ -30,6 +30,7 @@
 namespace VuFind\Db\Entity;
 
 use DateTime;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Feature\DateTimeTrait;
 use VuFind\Db\Type\AuditEventSubtype;
@@ -38,7 +39,7 @@ use VuFind\Db\Type\AuditEventType;
 use function is_string;
 
 /**
- * Entity model for audit_event table
+ * Entity model for audit_event table.
  *
  * @category VuFind
  * @package  Database
@@ -56,8 +57,6 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
     #[ORM\Id]
@@ -66,32 +65,24 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Date.
-     *
-     * @var DateTime
      */
-    #[ORM\Column(name: 'date', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'date', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
     protected DateTime $date;
 
     /**
      * Event type.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'type', type: 'string', length: 50, nullable: false)]
     protected string $type;
 
     /**
      * Event subtype.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'subtype', type: 'string', length: 50, nullable: false)]
     protected string $subtype;
 
     /**
      * User.
-     *
-     * @var ?UserEntityInterface
      */
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
@@ -103,67 +94,53 @@ class AuditEvent implements AuditEventEntityInterface
      * @var ?Payment
      */
     #[ORM\JoinColumn(name: 'payment_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
-    #[ORM\ManyToOne(targetEntity: \VuFind\Db\Entity\Payment::class)]
+    #[ORM\ManyToOne(targetEntity: \VuFind\Db\Entity\PaymentEntityInterface::class)]
     protected ?PaymentEntityInterface $payment = null;
 
     /**
      * Session ID.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'session_id', type: 'string', length: 128, nullable: true)]
     protected ?string $sessionId = null;
 
     /**
      * Username.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'username', type: 'string', length: 255, nullable: true)]
     protected ?string $username = null;
 
     /**
      * Client IP address.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'client_ip', type: 'string', length: 255, nullable: true)]
     protected ?string $clientIp = null;
 
     /**
      * Server IP address.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'server_ip', type: 'string', length: 255, nullable: true)]
     protected ?string $serverIp = null;
 
     /**
      * Server name.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'server_name', type: 'string', length: 255, nullable: true)]
     protected ?string $serverName = null;
 
     /**
      * Log message.
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'message', type: 'string', length: 255, nullable: true)]
     protected ?string $message = null;
 
     /**
      * Additional data (JSON).
-     *
-     * @var ?string
      */
     #[ORM\Column(name: 'data', type: 'json', nullable: true)]
-    protected ?string $data = null;
+    protected ?array $data = null;
 
     /**
-     * Constructor
+     * Constructor.
      */
     public function __construct()
     {
@@ -173,20 +150,17 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Get date.
-     *
-     * @return DateTime
      */
     public function getDate(): DateTime
     {
-        return $this->date;
+        // Return a clone to avoid indirect modification of the entity:
+        return $this->getDateTimeClone($this->date);
     }
 
     /**
      * Set date.
      *
      * @param DateTime $dateTime Date
-     *
-     * @return static
      */
     public function setDate(DateTime $dateTime): static
     {
@@ -196,8 +170,6 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Get type.
-     *
-     * @return ?string
      */
     public function getType(): ?string
     {
@@ -208,8 +180,6 @@ class AuditEvent implements AuditEventEntityInterface
      * Set type.
      *
      * @param AuditEventType $type Type
-     *
-     * @return static
      */
     public function setType(AuditEventType|string $type): static
     {
@@ -219,8 +189,6 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Get subtype.
-     *
-     * @return ?string
      */
     public function getSubtype(): ?string
     {
@@ -231,8 +199,6 @@ class AuditEvent implements AuditEventEntityInterface
      * Set subtype.
      *
      * @param AuditEventSubtype|string $subtype Subtype
-     *
-     * @return static
      */
     public function setSubtype(AuditEventSubtype|string $subtype): static
     {
@@ -242,8 +208,6 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Get user.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface
     {
@@ -254,8 +218,6 @@ class AuditEvent implements AuditEventEntityInterface
      * Set user.
      *
      * @param ?UserEntityInterface $user User
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static
     {
@@ -268,8 +230,6 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Get payment.
-     *
-     * @return ?PaymentEntityInterface
      */
     public function getPayment(): ?PaymentEntityInterface
     {
@@ -280,8 +240,6 @@ class AuditEvent implements AuditEventEntityInterface
      * Set payment.
      *
      * @param ?PaymentEntityInterface $payment Payment
-     *
-     * @return static
      */
     public function setPayment(?PaymentEntityInterface $payment): static
     {
@@ -291,8 +249,6 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Get username.
-     *
-     * @return ?string
      */
     public function getUsername(): ?string
     {
@@ -301,8 +257,6 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Get session ID.
-     *
-     * @return ?string
      */
     public function getSessionId(): ?string
     {
@@ -313,8 +267,6 @@ class AuditEvent implements AuditEventEntityInterface
      * Set session ID.
      *
      * @param ?string $sessionId Session ID
-     *
-     * @return static
      */
     public function setSessionId(?string $sessionId): static
     {
@@ -324,8 +276,6 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Get client IP address.
-     *
-     * @return ?string
      */
     public function getClientIp(): ?string
     {
@@ -336,8 +286,6 @@ class AuditEvent implements AuditEventEntityInterface
      * Set client IP address.
      *
      * @param ?string $clientIp Client IP address
-     *
-     * @return static
      */
     public function setClientIp(?string $clientIp): static
     {
@@ -347,8 +295,6 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Get server IP address.
-     *
-     * @return ?string
      */
     public function getServerIp(): ?string
     {
@@ -359,8 +305,6 @@ class AuditEvent implements AuditEventEntityInterface
      * Set server IP address.
      *
      * @param ?string $serverIp Server IP address
-     *
-     * @return static
      */
     public function setServerIp(?string $serverIp): static
     {
@@ -370,8 +314,6 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Get server name.
-     *
-     * @return ?string
      */
     public function getServerName(): ?string
     {
@@ -382,8 +324,6 @@ class AuditEvent implements AuditEventEntityInterface
      * Set server name.
      *
      * @param ?string $serverName Server name
-     *
-     * @return static
      */
     public function setServerName(?string $serverName): static
     {
@@ -393,8 +333,6 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Get message.
-     *
-     * @return ?string
      */
     public function getMessage(): ?string
     {
@@ -405,8 +343,6 @@ class AuditEvent implements AuditEventEntityInterface
      * Set message.
      *
      * @param ?string $message Message
-     *
-     * @return static
      */
     public function setMessage(?string $message): static
     {
@@ -416,10 +352,8 @@ class AuditEvent implements AuditEventEntityInterface
 
     /**
      * Get additional data.
-     *
-     * @return ?string
      */
-    public function getData(): ?string
+    public function getData(): ?array
     {
         return $this->data;
     }
@@ -427,11 +361,9 @@ class AuditEvent implements AuditEventEntityInterface
     /**
      * Set additional data.
      *
-     * @param ?string $data Data
-     *
-     * @return static
+     * @param ?array $data Data
      */
-    public function setData(?string $data): static
+    public function setData(?array $data): static
     {
         $this->data = $data;
         return $this;

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VuFind Directory Utility Trait
+ * VuFind Directory Utility Trait.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ namespace VuFind\Feature;
 use VuFind\Exception\FileAccess;
 
 /**
- * VuFind Directory Utility Trait
+ * VuFind Directory Utility Trait.
  *
  * @category VuFind
  * @package  Feature
@@ -49,8 +49,6 @@ trait DirUtilityTrait
      *
      * @param string $src  Source directory
      * @param string $dest Target directory
-     *
-     * @return void
      *
      * @throws FileAccess
      */
@@ -82,8 +80,6 @@ trait DirUtilityTrait
      * Recursively delete a directory and its contents.
      *
      * @param string $path Directory to delete.
-     *
-     * @return void
      *
      * @throws FileAccess
      */

@@ -49,7 +49,7 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\WithConsecutiveTrait;
 
     /**
-     * Base fixture directory
+     * Base fixture directory.
      *
      * @var string
      */
@@ -57,8 +57,6 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -67,8 +65,6 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that missing parameters yield an error message.
-     *
-     * @return void
      */
     public function testWithoutParameters(): void
     {
@@ -85,8 +81,6 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test bad input parameter.
-     *
-     * @return void
      */
     public function testBadInputParameter(): void
     {
@@ -95,17 +89,15 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
         $command = new ImportLokaliseCommand(new ExtendedIniNormalizer());
         $commandTester = new CommandTester($command);
         $commandTester->execute(compact('source', 'target'));
-        $this->assertEquals(
+        $this->assertSame(
             "{$source} does not exist or is not a directory.\n",
             $commandTester->getDisplay()
         );
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame(1, $commandTester->getStatusCode());
     }
 
     /**
      * Test bad output parameter.
-     *
-     * @return void
      */
     public function testBadOutputParameter(): void
     {
@@ -114,17 +106,15 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
         $command = new ImportLokaliseCommand(new ExtendedIniNormalizer());
         $commandTester = new CommandTester($command);
         $commandTester->execute(compact('source', 'target'));
-        $this->assertEquals(
+        $this->assertSame(
             "{$target} does not exist or is not a directory.\n",
             $commandTester->getDisplay()
         );
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame(1, $commandTester->getStatusCode());
     }
 
     /**
      * Test a successful load.
-     *
-     * @return void
      */
     public function testDataLoad(): void
     {
@@ -143,7 +133,7 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
         );
         $commandTester = new CommandTester($command);
         $commandTester->execute(compact('source', 'target'));
-        $this->assertEquals(
+        $this->assertSame(
             "Warning: unexpected missing key in $source/en.ini - bar\nImport complete.\n",
             $commandTester->getDisplay()
         );
@@ -151,8 +141,6 @@ class ImportLokaliseCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock command (with file writing stubbed out).
-     *
-     * @return MockObject&ImportLokaliseCommand
      */
     protected function getMockCommand(): MockObject&ImportLokaliseCommand
     {

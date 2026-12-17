@@ -112,9 +112,8 @@ class Backend extends AbstractBackend
      * @param ?ParamBag $params Search backend parameters
      *
      * @return RecordCollectionInterface
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function retrieve($id, ?ParamBag $params = null)
     {
         $response   = $this->connector->getRecord($id);
@@ -171,7 +170,6 @@ class Backend extends AbstractBackend
      * @param ParamBag $params Parameters to look up
      *
      * @throws \Exception
-     * @return array
      */
     public function getHoldings(ParamBag $params): array
     {

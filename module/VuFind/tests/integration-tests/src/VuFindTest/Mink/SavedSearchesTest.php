@@ -30,6 +30,7 @@
 namespace VuFindTest\Mink;
 
 use Behat\Mink\Element\Element;
+use Behat\Mink\Element\NodeElement;
 
 /**
  * Mink saved searches test class.
@@ -49,8 +50,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -61,8 +60,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
      * Click on the "Save Search" link in a search result set (or fail trying).
      *
      * @param Element $page Current page
-     *
-     * @return void
      */
     protected function clickSaveLink(Element $page): void
     {
@@ -82,8 +79,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test saving and clearing a search.
-     *
-     * @return void
      */
     public function testSaveSearch(): void
     {
@@ -95,7 +90,7 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
         $this->fillInAccountForm($page);
         $this->clickCss($page, 'input.btn.btn-primary');
 
-        $this->assertEquals(
+        $this->assertSame(
             'Search saved successfully.',
             $this->findCssAndGetText($page, '.alert.alert-success')
         );
@@ -107,8 +102,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string[] $expected Array of search strings
      * @param Element  $page     Page object to check
-     *
-     * @return void
      */
     protected function assertSavedSearchList(array $expected, Element $page): void
     {
@@ -128,13 +121,11 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
         $expectedLinkText = implode("\n", array_map($expectedCallback, $expected));
 
         // Compare the expected and actual strings:
-        $this->assertEquals($expectedLinkText, $linkText);
+        $this->assertSame($expectedLinkText, $linkText);
     }
 
     /**
      * Test that saving a search while logging in does not create a duplicate.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testSaveSearch')]
     public function testSavedSearchDeduplication(): void
@@ -159,8 +150,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test search history.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testSaveSearch')]
     public function testSearchHistory(): void
@@ -181,7 +170,7 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
             $this->hasElementsMatchingText($page, 'a', 'log in')
         );
         $this->waitForPageLoad($page);
-        $this->assertNull($page->findLink('test'));
+        $this->assertNotInstanceOf(NodeElement::class, $page->findLink('test'));
 
         // Now log in and see if our saved search shows up (without making the
         // unsaved search go away):
@@ -210,7 +199,7 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
         // but saved search is still present:
         $this->findAndAssertLink($page, 'Purge unsaved searches')->click();
         $this->waitForPageLoad($page);
-        $this->assertNull($page->findLink('foo \ bar'));
+        $this->assertNotInstanceOf(NodeElement::class, $page->findLink('foo \ bar'));
         $this->assertEquals(
             'test',
             $this->findAndAssertLink($page, 'test')->getText()
@@ -219,15 +208,13 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that user A cannot delete user B's favorites.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testSaveSearch')]
     public function testSavedSearchSecurity(): void
     {
         // Log in as user A and get the ID of their saved search:
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/Search/History');
+        $session->visit($this->getVuFindUrl() . '/SearchHistory/List');
         $page = $session->getPage();
         $this->clickCss($page, '#loginOptions a');
         $this->fillInLoginForm($page, 'username1', 'test');
@@ -240,7 +227,7 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
         [, $params] = explode('?', $delete);
         // We expect an error, so let's act like production mode for realistic testing:
         $session->setWhoopsDisabled(true);
-        $session->visit($this->getVuFindUrl() . '/MyResearch/SaveSearch?' . $params);
+        $session->visit($this->getVuFindUrl() . '/SearchHistory/SaveSearch?' . $params);
         $page = $session->getPage();
         $this->clickCss($page, '.createAccountLink');
         $this->fillInAccountForm(
@@ -275,8 +262,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Turn on notifications and reload the page.
-     *
-     * @return Element
      */
     protected function activateNotifications(): Element
     {
@@ -294,8 +279,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that notification settings work correctly.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testSaveSearch')]
     public function testNotificationSettings(): void
@@ -312,7 +295,7 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
         // By default, there should be no alert option at all:
         $scheduleSelector = 'select[name="schedule"]';
-        $this->assertNull($page->find('css', $scheduleSelector));
+        $this->unFindCss($page, $scheduleSelector);
 
         // Now reconfigure to allow notifications, and refresh the page:
         $page = $this->activateNotifications();
@@ -332,7 +315,7 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
         // At this point, our journals search should be in the unsaved list; let's
         // set it up for alerts and confirm that this auto-saves it.
         $select = $this->findCss($page, '#recent-searches ' . $scheduleSelector);
-        $select->selectOption(7);
+        $select->selectOption('7');
         $this->waitForPageLoad($page);
         $this->assertCount(
             2,
@@ -348,7 +331,7 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test that notifications are accessible via the search toolbar
+     * Test that notifications are accessible via the search toolbar.
      *
      * @return void
      */
@@ -378,12 +361,12 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
         // We should now be on a page with a schedule selector; let's pick something:
         $scheduleSelector = 'select[name="schedule"]';
         $select = $this->findCss($page, $scheduleSelector);
-        $select->selectOption(7);
+        $select->selectOption('7');
         $this->waitForPageLoad($page);
 
         // Let's confirm that if we repeat the search, the alert will now be set:
         $page = $this->performSearch('employment');
-        $this->assertEquals('Alert schedule: Weekly', $this->findCssAndGetText($page, '.searchtools .manageSchedule'));
+        $this->assertSame('Alert schedule: Weekly', $this->findCssAndGetText($page, '.searchtools .manageSchedule'));
     }
 
     /**
@@ -449,7 +432,7 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
         // Let's set up our search for alerts and make sure it's handled correctly:
         $select = $this->findCss($page, '#recent-searches ' . $scheduleSelector);
-        $select->selectOption(1);
+        $select->selectOption('1');
         $this->waitForPageLoad($page);
 
         // We should now be prompted to log in:
@@ -473,8 +456,6 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

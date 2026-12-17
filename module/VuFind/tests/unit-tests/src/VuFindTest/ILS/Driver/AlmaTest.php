@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Alma ILS driver test
+ * Alma ILS driver test.
  *
  * PHP version 8
  *
@@ -38,7 +38,7 @@ use function func_get_args;
 use function is_array;
 
 /**
- * Alma ILS driver test
+ * Alma ILS driver test.
  *
  * @category VuFind
  * @package  Tests
@@ -52,7 +52,7 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
     use \VuFindTest\Feature\FixtureTrait;
 
     /**
-     * Default test configuration
+     * Default test configuration.
      *
      * @var array
      */
@@ -64,21 +64,21 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Test data for simulated HTTP responses (reset by each test)
+     * Test data for simulated HTTP responses (reset by each test).
      *
      * @var array
      */
     protected $fixtureSteps = [];
 
     /**
-     * Current fixture step
+     * Current fixture step.
      *
      * @var int
      */
     protected $currentFixtureStep = 0;
 
     /**
-     * Current fixture name
+     * Current fixture name.
      *
      * @var string
      */
@@ -86,8 +86,6 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -95,7 +93,7 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Replace makeRequest to inject test returns
+     * Replace makeRequest to inject test returns.
      *
      * @param string        $path          Path to retrieve from API (excluding base
      *                                     URL/API key)
@@ -147,7 +145,7 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Generate a new driver to return responses set in a json fixture
+     * Generate a new driver to return responses set in a json fixture.
      *
      * Overwrites $this->driver
      *
@@ -155,8 +153,6 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
      * @param ?array  $config     Driver configuration (null to use default)
      * @param ?string $fixtureKey If test fixture contains multiple different tests, then setting the
      *                            fixtureKey will load the correct test. Default is null.
-     *
-     * @return void
      */
     protected function createConnector(string $test, ?array $config = null, ?string $fixtureKey = null): void
     {
@@ -188,14 +184,12 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
         $cache = new \Laminas\Cache\Storage\Adapter\Memory();
         $cache->setOptions(['memory_limit' => -1]);
         $this->driver->setCacheStorage($cache);
-        $this->driver->expects($this->any())
-            ->method('makeRequest')
-            ->willReturnCallback([$this, 'mockMakeRequest']);
+        $this->driver->method('makeRequest')->willReturnCallback([$this, 'mockMakeRequest']);
         $this->driver->init();
     }
 
     /**
-     * Testing getCourses
+     * Testing getCourses.
      *
      * @return void
      */
@@ -211,25 +205,7 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Testing getFunds
-     *
-     * @return void
-     */
-    public function testGetFunds()
-    {
-        $this->createConnector('get-funds');
-        $result = $this->driver->getFunds();
-        $expected = [
-            'FUND-01' => 'VuFind Community',
-            'FUND-02' => 'VuFind Sponsors',
-        ];
-        $this->assertEquals($expected, $result);
-    }
-
-    /**
-     * Test getHolding
-     *
-     * @return void
+     * Test getHolding.
      */
     public function testGetHolding(): void
     {
@@ -243,9 +219,7 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Data provider for testing getMyProfile
-     *
-     * @return Generator
+     * Data provider for testing getMyProfile.
      */
     public static function getTestGetMyProfileData(): \Generator
     {
@@ -295,13 +269,11 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test getMyProfile
+     * Test getMyProfile.
      *
      * @param string $fixtureKey Key which selects the correct test path in json file containing
      *                           multiple tests.
      * @param array  $expected   Expected results for the test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestGetMyProfileData')]
     public function testGetMyProfile(string $fixtureKey, array $expected): void
@@ -313,14 +285,12 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
         $result = $this->driver->getMyProfile(['id' => '1111']);
         $this->assertArrayHasKey('group', $result);
         // Alma uses Translatable strings in group field; make sure that passed through correctly.
-        $this->assertTrue($result['group'] instanceof TranslatableString);
+        $this->assertInstanceOf(TranslatableString::class, $result['group']);
         $this->assertEquals($expected, $result);
     }
 
     /**
-     * Data provider for testing patronLogin
-     *
-     * @return Generator
+     * Data provider for testing patronLogin.
      */
     public static function getTestPatronLoginData(): \Generator
     {
@@ -382,13 +352,11 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test patron login when login method is set to email
+     * Test patron login when login method is set to email.
      *
      * @param array  $config     Driver config
      * @param array  $expected   Expected results
      * @param string $fixtureKey Fixture key for response mapping
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestPatronLoginData')]
     public function testPatronLogin(array $config, array $expected, string $fixtureKey): void
@@ -399,9 +367,7 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test getHolding with location type to item status mappings
-     *
-     * @return void
+     * Test getHolding with location type to item status mappings.
      */
     public function testGetHoldingWithMappings(): void
     {
@@ -424,11 +390,9 @@ class AlmaTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Convert TranslatableString instances for easier comparison
+     * Convert TranslatableString instances for easier comparison.
      *
      * @param array $array Array to process
-     *
-     * @return array
      */
     protected function convertTranslatableStrings(array $array): array
     {

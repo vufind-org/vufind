@@ -53,57 +53,49 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\FixtureTrait;
 
     /**
-     * Tested service
-     *
-     * @var OpenIDConnect
+     * Tested service.
      */
     protected OpenIDConnect $openid;
 
     /**
-     * GetAttributeMappings test data provider
-     *
-     * @return array
+     * GetAttributeMappings test data provider.
      */
-    public static function getAttributesMappingsProvider(): array
+    public static function getAttributesMappingsProvider(): \Iterator
     {
-        return [
-            'User configured attributes' => [
-                [
-                    'Default' => [
-                        'url' => 'openidconnect.provider.url',
-                        'client_id' => 'test_cliend_id',
-                        'client_secret' => 'test_client_secret',
-                        'attributes' => [
-                            'firstname' => 'test_given_name',
-                            'lastname' => 'test_family_name',
-                            'email' => 'test_email',
-                        ],
+        yield 'User configured attributes' => [
+            [
+                'Default' => [
+                    'url' => 'openidconnect.provider.url',
+                    'client_id' => 'test_cliend_id',
+                    'client_secret' => 'test_client_secret',
+                    'attributes' => [
+                        'firstname' => 'test_given_name',
+                        'lastname' => 'test_family_name',
+                        'email' => 'test_email',
                     ],
                 ],
-                [
-                    'firstname' => 'test_given_name',
-                    'lastname' => 'test_family_name',
-                    'email' => 'test_email',
-                ],
             ],
-            'Default attributes' => [
-                [],
-                [
-                    'firstname' => 'given_name',
-                    'lastname' => 'family_name',
-                    'email' => 'email',
-                ],
+            [
+                'firstname' => 'test_given_name',
+                'lastname' => 'test_family_name',
+                'email' => 'test_email',
+            ],
+        ];
+        yield 'Default attributes' => [
+            [],
+            [
+                'firstname' => 'given_name',
+                'lastname' => 'family_name',
+                'email' => 'email',
             ],
         ];
     }
 
     /**
-     * Test GetAttributeMappings
+     * Test GetAttributeMappings.
      *
      * @param array $config  Auth module configuration
      * @param array $results Expected mappings
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getAttributesMappingsProvider')]
     public function testGetAttributesMappings(array $config, array $results): void
@@ -113,9 +105,7 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getProviderFromConfig
-     *
-     * @return void
+     * Test getProviderFromConfig.
      */
     public function testGetProviderFromConfig(): void
     {
@@ -143,9 +133,7 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getProvider
-     *
-     * @return void
+     * Test getProvider.
      */
     public function testGetProvider(): void
     {
@@ -265,11 +253,9 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get auth module instance
+     * Get auth module instance.
      *
      * @param array $config Configuration
-     *
-     * @return OpenIDConnect
      */
     protected function getOpenIDConnectObject(array $config = []): OpenIDConnect
     {
@@ -288,11 +274,10 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Mock fixture as HTTP client response
+     * Mock fixture as HTTP client response.
      *
      * @param string|array|null $fixture Fixture file
      *
-     * @return void
      * @throws InvalidArgumentException Fixture file could not be loaded as HTTP response
      * @throws RuntimeException         Fixture file does not exist
      */
@@ -315,7 +300,7 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Load response from file
+     * Load response from file.
      *
      * @param string $filename File name of raw HTTP response
      *
@@ -332,9 +317,8 @@ class OpenIDConnectTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock ILS authenticator
+     * Get a mock ILS authenticator.
      *
-     * @return ILSAuthenticator
      * @throws Exception
      */
     protected function getMockILSAuthenticator(): ILSAuthenticator

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Abstract Configuration Module
+ * Abstract Configuration Module.
  *
  * PHP version 8
  *
@@ -29,8 +29,10 @@
 
 namespace VuFind\GeoFeatures;
 
+use VuFind\ServiceManager\Factory\Autowire;
+
 /**
- * MapTab Configuration Class
+ * MapTab Configuration Class.
  *
  * @category VuFind
  * @package  GeoFeatures
@@ -41,10 +43,11 @@ namespace VuFind\GeoFeatures;
 class AbstractConfig
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \VuFind\Config\ConfigManagerInterface $configManager Configuration manager
      */
+    #[Autowire]
     public function __construct(protected \VuFind\Config\ConfigManagerInterface $configManager)
     {
     }

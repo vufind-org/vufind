@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Content Security Policy view helper
+ * Content Security Policy view helper.
  *
  * PHP version 8
  *
@@ -30,9 +30,11 @@
 namespace VuFind\View\Helper\Root;
 
 use Laminas\Http\Response;
+use VuFind\Security\NonceGenerator;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
- * Content Security Policy view helper
+ * Content Security Policy view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -40,22 +42,29 @@ use Laminas\Http\Response;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class Csp extends \Laminas\View\Helper\AbstractHelper
+class Csp
 {
     /**
-     * Constructor
-     *
-     * @param ?Response $response HTTP Response, if any
-     * @param string    $nonce    CSP nonce
+     * CSP nonce.
      */
-    public function __construct(protected ?Response $response, protected string $nonce)
-    {
+    protected string $nonce;
+
+    /**
+     * Constructor.
+     *
+     * @param ?Response      $response  HTTP Response, if any
+     * @param NonceGenerator $generator Nonce generator
+     */
+    public function __construct(
+        #[Autowire(service: 'Response')]
+        protected ?Response $response,
+        NonceGenerator $generator
+    ) {
+        $this->nonce = $generator->getNonce();
     }
 
     /**
-     * Disable Content Security Policy by removing the headers
-     *
-     * @return void
+     * Disable Content Security Policy by removing the headers.
      */
     public function disablePolicy(): void
     {
@@ -81,14 +90,20 @@ class Csp extends \Laminas\View\Helper\AbstractHelper
     }
 
     /**
-     * Return the current nonce
+     * Return the current nonce.
      *
      * Result is a base64 encoded string that does not need escaping.
-     *
-     * @return string
      */
     public function getNonce(): string
     {
         return $this->nonce;
+    }
+
+    /**
+     * Make helper invokable.
+     */
+    public function __invoke(): static
+    {
+        return $this;
     }
 }

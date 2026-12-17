@@ -50,23 +50,17 @@ class DatabaseCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for SQL-only or non-SQL-only scenarios.
-     *
-     * @return array[]
      */
-    public static function sqlOnlyProvider(): array
+    public static function sqlOnlyProvider(): \Iterator
     {
-        return [
-            'sql-only' => [true],
-            'not sql-only' => [false],
-        ];
+        yield 'sql-only' => [true];
+        yield 'not sql-only' => [false];
     }
 
     /**
      * Test the simplest possible success case.
      *
      * @param bool $sqlOnly Test in sql-only mode?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('sqlOnlyProvider')]
     public function testSimpleSuccess(bool $sqlOnly): void
@@ -104,13 +98,11 @@ class DatabaseCommandTest extends \PHPUnit\Framework\TestCase
             $expectedMsg,
             $commandTester->getDisplay()
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
      * Test the "nothing to do" scenario.
-     *
-     * @return void
      */
     public function testNothingToDo(): void
     {
@@ -120,10 +112,10 @@ class DatabaseCommandTest extends \PHPUnit\Framework\TestCase
         $command = new DatabaseCommand(Closure::fromCallable(fn () => $manager), $factory, $cacheManager);
         $commandTester = new CommandTester($command);
         $commandTester->execute([]);
-        $this->assertEquals(
+        $this->assertSame(
             "Nothing to do.\n",
             $commandTester->getDisplay()
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 }

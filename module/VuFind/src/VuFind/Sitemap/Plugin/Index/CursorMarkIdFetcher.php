@@ -46,14 +46,14 @@ use VuFindSearch\Query\Query;
 class CursorMarkIdFetcher extends AbstractIdFetcher
 {
     /**
-     * Previous cursor mark
+     * Previous cursor mark.
      *
      * @var string
      */
     protected $prevCursorMark = '';
 
     /**
-     * Default parameters to send to Solr with each request
+     * Default parameters to send to Solr with each request.
      *
      * @var array
      */
@@ -67,9 +67,7 @@ class CursorMarkIdFetcher extends AbstractIdFetcher
     ];
 
     /**
-     * Get the initial offset to seed the search process
-     *
-     * @return string
+     * Get the initial offset to seed the search process.
      */
     public function getInitialOffset(): string
     {
@@ -80,8 +78,6 @@ class CursorMarkIdFetcher extends AbstractIdFetcher
      * Set up the backend.
      *
      * @param string $backend Search backend ID
-     *
-     * @return void
      */
     public function setupBackend(string $backend): void
     {
@@ -113,8 +109,6 @@ class CursorMarkIdFetcher extends AbstractIdFetcher
      * @param string $cursorMark   String representing progress through set
      * @param int    $countPerPage Page size
      * @param array  $filters      Filters to apply to the search
-     *
-     * @return array
      */
     public function getIdsFromBackend(
         string $backend,

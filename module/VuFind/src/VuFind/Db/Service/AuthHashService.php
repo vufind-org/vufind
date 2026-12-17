@@ -47,8 +47,6 @@ class AuthHashService extends AbstractDbService implements
 {
     /**
      * Create an auth_hash entity object.
-     *
-     * @return AuthHashEntityInterface
      */
     public function createEntity(): AuthHashEntityInterface
     {
@@ -59,8 +57,6 @@ class AuthHashService extends AbstractDbService implements
      * Delete an auth_hash entity object.
      *
      * @param AuthHashEntityInterface|int $authHashOrId Object or ID value representing auth_hash to delete
-     *
-     * @return void
      */
     public function deleteAuthHash(AuthHashEntityInterface|int $authHashOrId): void
     {
@@ -73,14 +69,22 @@ class AuthHashService extends AbstractDbService implements
     }
 
     /**
+     * Retrieve an object from the database based on id.
+     *
+     * @param string $id Hash ID
+     */
+    public function getById(string $id): ?AuthHashEntityInterface
+    {
+        return $this->entityManager->find(AuthHashEntityInterface::class, $id);
+    }
+
+    /**
      * Retrieve an object from the database based on hash and type; possibly create a new
      * row if no existing match is found.
      *
      * @param string $hash   Hash
      * @param string $type   Hash type
      * @param bool   $create Should we create rows that don't already exist?
-     *
-     * @return ?AuthHashEntityInterface
      */
     public function getByHashAndType(string $hash, string $type, bool $create = true): ?AuthHashEntityInterface
     {
@@ -106,8 +110,6 @@ class AuthHashService extends AbstractDbService implements
      * Retrieve last object from the database based on session id.
      *
      * @param string $sessionId Session ID
-     *
-     * @return ?AuthHashEntityInterface
      */
     public function getLatestBySessionId(string $sessionId): ?AuthHashEntityInterface
     {
@@ -117,8 +119,8 @@ class AuthHashService extends AbstractDbService implements
             . 'ORDER BY ah.created DESC';
         $query = $this->entityManager->createQuery($dql);
         $query->setParameter('sessionId', $sessionId);
-        $result = $query->getOneOrNullResult();
-        return $result;
+        $query->setMaxResults(1);
+        return $query->getOneOrNullResult();
     }
 
     /**

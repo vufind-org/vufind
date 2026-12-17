@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Import;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFind\XSLT\Importer;
 use VuFindConsole\Command\Import\ImportXslCommand;
@@ -74,10 +75,10 @@ class ImportXslCommandTest extends \PHPUnit\Framework\TestCase
         $importer = $this->getMockImporter();
         $importer->expects($this->once())->method('save')
             ->with(
-                $this->equalTo('foo.xml'),
-                $this->equalTo('bar.properties'),
-                $this->equalTo('Solr'),
-                $this->equalTo(false)
+                'foo.xml',
+                'bar.properties',
+                'Solr',
+                false
             );
         $command = new ImportXslCommand($importer);
         $commandTester = new CommandTester($command);
@@ -87,15 +88,15 @@ class ImportXslCommandTest extends \PHPUnit\Framework\TestCase
                 'properties_file' => 'bar.properties',
             ]
         );
-        $this->assertEquals(
+        $this->assertSame(
             "Successfully imported foo.xml...\n",
             $commandTester->getDisplay()
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
-     * Test a failure scenario
+     * Test a failure scenario.
      *
      * @return void
      */
@@ -105,10 +106,10 @@ class ImportXslCommandTest extends \PHPUnit\Framework\TestCase
         $importer = $this->getMockImporter();
         $importer->expects($this->once())->method('save')
             ->with(
-                $this->equalTo('foo.xml'),
-                $this->equalTo('bar.properties'),
-                $this->equalTo('SolrTest'),
-                $this->equalTo(true)
+                'foo.xml',
+                'bar.properties',
+                'SolrTest',
+                true
             )->willThrowException($e);
         $command = new ImportXslCommand($importer);
         $commandTester = new CommandTester($command);
@@ -120,21 +121,19 @@ class ImportXslCommandTest extends \PHPUnit\Framework\TestCase
                 '--test-only' => true,
             ]
         );
-        $this->assertEquals(
+        $this->assertSame(
             "Fatal error: foo\nPrevious exception: bar\n",
             $commandTester->getDisplay()
         );
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame(1, $commandTester->getStatusCode());
     }
 
     /**
-     * Get a mock importer object
+     * Get a mock importer object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return Importer
      */
-    protected function getMockImporter($methods = [])
+    protected function getMockImporter($methods = []): MockObject&Importer
     {
         $builder = $this->getMockBuilder(Importer::class)
             ->disableOriginalConstructor();

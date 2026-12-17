@@ -46,8 +46,6 @@ class TagTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test real suggestions.
-     *
-     * @return void
      */
     public function testSuggestions(): void
     {
@@ -58,8 +56,6 @@ class TagTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get tagService mock.
-     *
-     * @return MockObject&TagsService
      */
     public function getTagsServiceMock(): MockObject&TagsService
     {
@@ -69,7 +65,7 @@ class TagTest extends \PHPUnit\Framework\TestCase
             ['tag' => 'bar2'],
         ];
         $tagService->expects($this->once())->method('getNonListTagsFuzzilyMatchingString')
-            ->with($this->equalTo('foo'))
+            ->with('foo')
             ->willReturn($tags);
         return $tagService;
     }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * LibGuides aspect of the Search Multi-class (Options)
+ * LibGuides aspect of the Search Multi-class (Options).
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFind\Search\LibGuides;
 use VuFind\Config\ConfigManagerInterface;
 
 /**
- * LibGuides Search Options
+ * LibGuides Search Options.
  *
  * @category VuFind
  * @package  Search_LibGuides
@@ -44,13 +44,11 @@ class Options extends \VuFind\Search\Base\Options
 {
     /**
      * Name of .ini file to use for LibGuides API and display settings.
-     *
-     * @var string
      */
     protected string $iniName = 'LibGuides';
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param ConfigManagerInterface $configManager Config manager
      */
@@ -62,32 +60,26 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
-    public function getSearchAction()
+    public function getSearchAction(): string
     {
         return 'libguides-results';
     }
 
     /**
      * Return the route name of the action used for performing advanced searches.
-     * Returns false if the feature is not supported.
-     *
-     * @return string|bool
+     * Returns null if the feature is not supported.
      */
-    public function getAdvancedSearchAction()
+    public function getAdvancedSearchAction(): ?string
     {
         // Not currently supported:
-        return false;
+        return null;
     }
 
     /**
      * Does this search option support the cart/book bag?
-     *
-     * @return bool
      */
-    public function supportsCart()
+    public function supportsCart(): bool
     {
         // Not currently supported
         return false;
