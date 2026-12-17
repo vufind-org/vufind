@@ -99,8 +99,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testStripBadChars.
-     *
-     * @return \Iterator
      */
     public static function stripBadCharsProvider(): \Iterator
     {
@@ -118,8 +116,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $input    Input to test
      * @param string $expected Expected output of test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('stripBadCharsProvider')]
     public function testStripBadChars(string $input, string $expected): void
@@ -363,15 +359,13 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the Tika command is built without exposing its input to a shell.
-     *
-     * @return void
      */
     public function testGetTikaCommand(): void
     {
         $container = $this->getMockContainer();
         $configManager = $this->createMock(\VuFind\Config\ConfigManagerInterface::class);
-        $configManager->method('getConfigObject')->with('fulltext')
-            ->willReturn(new \VuFind\Config\Config(['Tika' => ['path' => '/opt/my tika/tika.jar']]));
+        $configManager->method('getConfigArray')->with('fulltext')
+            ->willReturn(['Tika' => ['path' => '/opt/my tika/tika.jar']]);
         $container->set(\VuFind\Config\ConfigManagerInterface::class, $configManager);
         VuFind::setServiceLocator($container);
         $url = 'http://localhost/a.pdf?x=1&y=2;echo $(id)';
@@ -384,8 +378,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetApertureCommand.
-     *
-     * @return \Iterator
      */
     public static function getApertureCommandProvider(): \Iterator
     {
@@ -398,8 +390,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $extraArgs       Extra arguments for getApertureCommand
      * @param string $expectedProgram Expected program to run
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getApertureCommandProvider')]
     public function testGetApertureCommand(array $extraArgs, string $expectedProgram): void
@@ -407,8 +397,8 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
         $container = $this->getMockContainer();
         $configManager = $this->createMock(\VuFind\Config\ConfigManagerInterface::class);
         $config = ['Aperture' => ['webcrawler' => '/opt/my aperture/webcrawler.sh']];
-        $configManager->method('getConfigObject')->with('fulltext')
-            ->willReturn(new \VuFind\Config\Config($config));
+        $configManager->method('getConfigArray')->with('fulltext')
+            ->willReturn($config);
         $container->set(\VuFind\Config\ConfigManagerInterface::class, $configManager);
         VuFind::setServiceLocator($container);
         $url = 'http://localhost/a file.pdf?x=1&y=2';

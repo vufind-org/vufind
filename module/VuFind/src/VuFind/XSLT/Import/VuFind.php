@@ -228,8 +228,8 @@ class VuFind
         $method = 'webcrawler'
     ) {
         // get the path to our sh/bat from the config
-        $settings = static::getConfig('fulltext');
-        if (!isset($settings->Aperture->webcrawler)) {
+        $settings = static::getConfigArray('fulltext');
+        if (!isset($settings['Aperture']['webcrawler'])) {
             return [];
         }
         $cmd = $settings['Aperture']['webcrawler'];

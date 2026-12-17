@@ -133,8 +133,6 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
      * Test the ListRecords verb.
      *
      * @param bool $useCursor OAI server use_cursor setting during test
-     *
-     * @return void
      */
     #[DataProvider('listRecordsProvider')]
     public function testListRecords(bool $useCursor): void
