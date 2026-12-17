@@ -68,7 +68,14 @@ class MetadataTest extends \VuFindTest\Integration\MinkTestCase
         ];
         yield 'OpenGraph' => [
             'OpenGraph',
-            ['og:title' => $atitle, 'og:type' => 'article'],
+            [
+                'og:image' => '%%baseUrl%%/Cover/Show?author=&amp;callnumber=&amp;size=small&amp;title=Adding%20is'
+                    . '%20Commutative&amp;recordid=jnl1-1&amp;source=Solr',
+                'og:site_name' => 'Library Catalog',
+                'og:title' => $atitle,
+                'og:type' => 'article',
+                'og:url' => '%%baseUrl%%/Record/jnl1-1',
+            ],
         ];
         yield 'PRISM' => ['PRISM', ['prism.title' => $atitle]];
     }
@@ -77,7 +84,8 @@ class MetadataTest extends \VuFindTest\Integration\MinkTestCase
      * Test that metadata plugins inject expected meta tags.
      *
      * @param string $format           Metadata format to test
-     * @param array  $expectedMetadata Expected metadata (name => content format)
+     * @param array  $expectedMetadata Expected metadata (name => content format); content may contain %%baseUrl%%
+     * placeholder, which will be substituted automatically with current base URL
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('metadataProvider')]
     public function testMetadata(string $format, array $expectedMetadata): void
@@ -92,6 +100,11 @@ class MetadataTest extends \VuFindTest\Integration\MinkTestCase
             $metadata[$key] = $matches[2][$i] ?? null;
         }
         $fieldsToCheck = array_intersect_key($metadata, $expectedMetadata);
+        $baseUrl = $this->getVuFindUrl();
+        $expectedMetadata = array_map(
+            fn ($val) => str_replace('%%baseUrl%%', $baseUrl, $val),
+            $expectedMetadata
+        );
         $this->assertSame($expectedMetadata, $fieldsToCheck, 'Actual metadata: ' . var_export($metadata, true));
     }
 

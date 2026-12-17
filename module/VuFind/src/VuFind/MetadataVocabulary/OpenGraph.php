@@ -94,11 +94,9 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
         protected array $config,
         #[Autowire(config: 'OpenGraph')]
         array $openGraphConfig,
-        #[Autowire(container: RecordLinker::class)]
+        #[Autowire(container: 'ViewHelperManager')]
         protected RecordLinker $recordLinker,
-        #[Autowire(container: RouteHelper::class)]
         protected RouteHelper $routeHelper,
-        #[Autowire(container: ServerUrlHelper::class)]
         protected ServerUrlHelper $serverUrlHelper,
         #[Autowire(container: \VuFind\Application\CurrentContext::class, service: 'AbsoluteBaseUrl')]
         protected string $absoluteBaseUrl
@@ -139,7 +137,7 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
             $genericData['thumbnail'] = $thumbnail;
         } elseif (is_array($thumbnail)) {
             $genericData['thumbnail'] = $this->serverUrlHelper->getUrlForPath(
-                $this->routeHelper->getUrlFromRoute('cover/show', queryParams: $thumbnail)
+                $this->routeHelper->getUrlFromRoute('cover-show', queryParams: $thumbnail)
             );
         }
 
