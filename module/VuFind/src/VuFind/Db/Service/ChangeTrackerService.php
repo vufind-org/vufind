@@ -56,8 +56,6 @@ class ChangeTrackerService extends AbstractDbService implements ChangeTrackerSer
      *
      * @param string $indexName The name of the Solr index holding the record.
      * @param string $id        The ID of the record being indexed.
-     *
-     * @return ?ChangeTrackerEntityInterface
      */
     public function getChangeTrackerEntity(string $indexName, string $id): ?ChangeTrackerEntityInterface
     {
@@ -76,8 +74,6 @@ class ChangeTrackerService extends AbstractDbService implements ChangeTrackerSer
      * @param string   $indexName The name of the Solr index holding the record.
      * @param DateTime $from      The beginning date of the range to search.
      * @param DateTime $until     The end date of the range to search.
-     *
-     * @return int
      */
     public function getDeletedCount(string $indexName, DateTime $from, DateTime $until): int
     {
@@ -129,8 +125,6 @@ class ChangeTrackerService extends AbstractDbService implements ChangeTrackerSer
      *
      * @param string $core The Solr core holding the record.
      * @param string $id   The ID of the record being indexed.
-     *
-     * @return ChangeTracker
      */
     protected function retrieveOrCreate(string $core, string $id): ChangeTracker
     {
@@ -154,8 +148,6 @@ class ChangeTrackerService extends AbstractDbService implements ChangeTrackerSer
      *
      * @param string $core The Solr core holding the record.
      * @param string $id   The ID of the record being indexed.
-     *
-     * @return ChangeTrackerEntityInterface
      */
     public function markDeleted(string $core, string $id): ChangeTrackerEntityInterface
     {
@@ -184,8 +176,6 @@ class ChangeTrackerService extends AbstractDbService implements ChangeTrackerSer
      * @param string $core   The Solr core holding the record.
      * @param string $id     The ID of the record being indexed.
      * @param int    $change The timestamp of the last record change.
-     *
-     * @return ChangeTrackerEntityInterface
      */
     public function index(string $core, string $id, int $change): ChangeTrackerEntityInterface
     {
@@ -238,8 +228,6 @@ class ChangeTrackerService extends AbstractDbService implements ChangeTrackerSer
      *
      * @param ?string $core The Solr core holding the record.
      * @param ?string $id   The ID of the record being indexed.
-     *
-     * @return void
      */
     public function deleteRows(?string $core = null, ?string $id = null): void
     {
@@ -263,8 +251,6 @@ class ChangeTrackerService extends AbstractDbService implements ChangeTrackerSer
 
     /**
      * Create a change tracker entity object.
-     *
-     * @return ChangeTrackerEntityInterface
      */
     public function createEntity(): ChangeTrackerEntityInterface
     {

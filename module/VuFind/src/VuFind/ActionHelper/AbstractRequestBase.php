@@ -85,8 +85,6 @@ abstract class AbstractRequestBase implements HelperInterface
 
     /**
      * Reset the array of valid IDs in the session (used for form submission validation).
-     *
-     * @return void
      */
     public function resetValidation(): void
     {
@@ -97,8 +95,6 @@ abstract class AbstractRequestBase implements HelperInterface
      * Add an ID to the validation array.
      *
      * @param string $id ID to remember
-     *
-     * @return void
      */
     public function rememberValidId(string $id): void
     {
@@ -114,8 +110,6 @@ abstract class AbstractRequestBase implements HelperInterface
      * false.
      *
      * @param array $ids IDs to validate
-     *
-     * @return bool
      */
     public function validateIds(array $ids): bool
     {
@@ -128,8 +122,6 @@ abstract class AbstractRequestBase implements HelperInterface
      *
      * @param ServerRequestInterface $request  Request
      * @param array                  $linkData An array of keys to check
-     *
-     * @return array|false
      */
     public function validateRequest(ServerRequestInterface $request, array $linkData): array|false
     {
@@ -166,8 +158,6 @@ abstract class AbstractRequestBase implements HelperInterface
      * @param string $pickup          User-specified pickup location
      * @param array  $extraHoldFields Hold form fields enabled by configuration/driver
      * @param array  $pickUpLibs      Pickup library list from driver
-     *
-     * @return bool
      */
     public function validatePickUpInput(string $pickup, array $extraHoldFields, array $pickUpLibs): bool
     {
@@ -185,8 +175,6 @@ abstract class AbstractRequestBase implements HelperInterface
      *
      * @param string $location   Location to check
      * @param array  $pickUpLibs Pickup locations list from driver
-     *
-     * @return bool
      */
     public function validatePickUpLocation(string $location, array $pickUpLibs): bool
     {
@@ -206,8 +194,6 @@ abstract class AbstractRequestBase implements HelperInterface
      * @param array $gatheredDetails User hold parameters
      * @param array $extraHoldFields Form fields enabled by configuration/driver
      * @param array $requestGroups   Request group list from driver
-     *
-     * @return bool
      */
     public function validateRequestGroupInput(
         array $gatheredDetails,
@@ -237,8 +223,6 @@ abstract class AbstractRequestBase implements HelperInterface
      *
      * @param string $requestGroupId Id of the request group to check
      * @param array  $requestGroups  Request group list from driver
-     *
-     * @return bool
      */
     public function validateRequestGroup(string $requestGroupId, array $requestGroups): bool
     {
@@ -304,8 +288,6 @@ abstract class AbstractRequestBase implements HelperInterface
 
     /**
      * Grab the Container object for storing helper-specific session data.
-     *
-     * @return Container
      */
     protected function getSession(): Container
     {
@@ -343,8 +325,6 @@ abstract class AbstractRequestBase implements HelperInterface
 
     /**
      * Get remembered valid IDs.
-     *
-     * @return array
      */
     public function getValidIds(): array
     {

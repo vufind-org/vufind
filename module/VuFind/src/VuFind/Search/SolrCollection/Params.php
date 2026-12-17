@@ -60,8 +60,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param \VuFind\RecordDriver\AbstractBase $driver    Record driver
      * @param bool                              $hasSearch Is the user performing a search?
-     *
-     * @return void
      */
     public function initFromRecordDriver(\VuFind\RecordDriver\AbstractBase $driver, bool $hasSearch = false): void
     {
@@ -101,8 +99,6 @@ class Params extends \VuFind\Search\Solr\Params
 
     /**
      * Get collection field.
-     *
-     * @return string
      */
     public function getCollectionField(): string
     {
@@ -111,8 +107,6 @@ class Params extends \VuFind\Search\Solr\Params
 
     /**
      * Get collection id.
-     *
-     * @return string
      */
     public function getCollectionId(): string
     {

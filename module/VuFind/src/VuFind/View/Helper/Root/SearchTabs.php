@@ -87,8 +87,6 @@ class SearchTabs implements LoggerAwareInterface
 
     /**
      * Invoke the helper.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -124,12 +122,19 @@ class SearchTabs implements LoggerAwareInterface
             $filters = isset($allFilters[$key]) ? (array)$allFilters[$key] : [];
             $selected = $class == $activeSearchClass
                 && $this->helper->filtersMatch($class, $hiddenFilters, $filters);
+            $tab = [
+                'id' => $key,
+                'class' => $class,
+                'label' => $label,
+                'permission' => $permissionName,
+                'selected' => $selected,
+            ];
             try {
                 if ($type == 'basic') {
                     if (!isset($activeOptions)) {
                         $activeOptions = $this->results->get($activeSearchClass)->getOptions();
                     }
-                    $url = $this->remapBasicSearch(
+                    $tab['url'] = $this->remapBasicSearch(
                         $activeOptions,
                         $class,
                         $query,
@@ -137,12 +142,12 @@ class SearchTabs implements LoggerAwareInterface
                         $filters,
                     );
                 } elseif ($type == 'advanced') {
-                    $url = $this->getAdvancedTabUrl(
+                    $tab['url'] = $this->getAdvancedTabUrl(
                         $class,
                         $filters,
                     );
                 } else {
-                    $url = $this->getHomeTabUrl(
+                    $tab['url'] = $this->getHomeTabUrl(
                         $class,
                         $filters,
                     );
@@ -151,16 +156,8 @@ class SearchTabs implements LoggerAwareInterface
                 // Log the error and just don't add tabs that we couldn't get the data for
                 $this->logError("Could not add tab for {$key}.");
                 $this->logException($e);
-                continue;
+                $tab['disabled'] = true;
             }
-            $tab = [
-                'id' => $key,
-                'class' => $class,
-                'label' => $label,
-                'permission' => $permissionName,
-                'selected' => $selected,
-                'url' => $url,
-            ];
             $retVal['tabs'][] = $tab;
             if ($selected) {
                 $retVal['selected'] = $tab;
@@ -367,8 +364,6 @@ class SearchTabs implements LoggerAwareInterface
     /**
      * Force getCurrentHiddenFilterParams() to return an empty string (used in contexts like
      * New Items where we don't want to persist hidden filters through links).
-     *
-     * @return void
      */
     public function disableCurrentHiddenFilterParams(): void
     {

@@ -74,8 +74,6 @@ class DatabaseHandler extends AbstractProcessingHandler
      * Set column mapping.
      *
      * @param array $mapping Associative array of field-column mappings
-     *
-     * @return void
      */
     public function setColumnMapping(array $mapping): void
     {
@@ -86,8 +84,6 @@ class DatabaseHandler extends AbstractProcessingHandler
      * Write log record to database.
      *
      * @param LogRecord $record Log record to write to database
-     *
-     * @return void
      */
     protected function write(LogRecord $record): void
     {

@@ -50,8 +50,6 @@ final class EmailAuthenticationTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -60,8 +58,6 @@ final class EmailAuthenticationTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test the (non-ILS) email authentication process.
-     *
-     * @return void
      */
     public function testEmailAuthentication(): void
     {
@@ -105,8 +101,6 @@ final class EmailAuthenticationTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test the (non-ILS) email authentication process with invalid email address.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testEmailAuthentication')]
     public function testEmailAuthenticationBadEmail(): void
@@ -134,8 +128,6 @@ final class EmailAuthenticationTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testEmailAuthenticationAttemptLimit.
-     *
-     * @return \Iterator
      */
     public static function emailAuthenticationAttemptLimitProvider(): \Iterator
     {
@@ -150,8 +142,6 @@ final class EmailAuthenticationTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param ?int $configuredLimit Limit to set in configuration, or null for default
      * @param int  $limit           Limit to test for
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testEmailAuthentication')]
     #[DataProvider('emailAuthenticationAttemptLimitProvider')]
@@ -201,8 +191,6 @@ final class EmailAuthenticationTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testILSEmailAuthentication.
-     *
-     * @return \Iterator
      */
     public static function ilsEmailAuthenticationProvider(): \Iterator
     {
@@ -214,8 +202,6 @@ final class EmailAuthenticationTest extends \VuFindTest\Integration\MinkTestCase
      * Test the ILS email authentication process.
      *
      * @param bool $multiIls Use MultiILS driver?
-     *
-     * @return void
      */
     #[DataProvider('ilsEmailAuthenticationProvider')]
     public function testILSEmailAuthentication(bool $multiIls): void
@@ -319,8 +305,6 @@ final class EmailAuthenticationTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {
@@ -331,8 +315,6 @@ final class EmailAuthenticationTest extends \VuFindTest\Integration\MinkTestCase
      * Set up configuration for Database+Email authentication.
      *
      * @param array $config Any configuration to augment or override defaults
-     *
-     * @return void
      */
     protected function setUpDatabaseEmailConfig(array $config = []): void
     {

@@ -60,8 +60,6 @@ abstract class AbstractRedirectToEBookAction extends AbstractRecordAction
      * @param ResponseInterface      $response Response
      * @param ?string                $format   Format of eBook to request from API.
      * @param string                 $method   Record driver method to use to obtain target URL.
-     *
-     * @return ResponseInterface
      */
     protected function redirectToEbook(
         ServerRequestInterface $request,

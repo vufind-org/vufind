@@ -71,8 +71,6 @@ abstract class AbstractCoverAction extends AbstractAction
      * @param ResponseInterface $response Response
      * @param ?string           $type     Content type of image (null to access loader)
      * @param ?string           $image    Image data (null to access loader)
-     *
-     * @return ResponseInterface
      */
     protected function displayImage(
         ResponseInterface $response,

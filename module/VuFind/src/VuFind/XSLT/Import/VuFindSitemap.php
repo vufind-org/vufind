@@ -56,7 +56,9 @@ class VuFindSitemap extends VuFind
     {
         $xmlFile = tempnam('/tmp', 'apt');
         $cmd = static::getApertureCommand($htmlFile, $xmlFile, 'filecrawler');
-        exec($cmd);
+        if ($process = proc_open(...$cmd)) {
+            proc_close($process);
+        }
 
         // If we failed to process the file, give up now:
         if (!file_exists($xmlFile)) {

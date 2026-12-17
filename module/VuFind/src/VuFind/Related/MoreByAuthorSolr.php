@@ -99,8 +99,6 @@ class MoreByAuthorSolr implements RelatedInterface
 
     /**
      * Get name of author being searched for.
-     *
-     * @return string
      */
     public function getName(): string
     {
@@ -110,8 +108,6 @@ class MoreByAuthorSolr implements RelatedInterface
     /**
      * Get an array of Record Driver objects representing items similar to the one
      * passed to the constructor.
-     *
-     * @return array
      */
     public function getResults(): array
     {

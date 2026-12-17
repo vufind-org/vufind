@@ -44,8 +44,6 @@ class SolrAuthDefault extends SolrDefault
 {
     /**
      * Get the full record.
-     *
-     * @return string
      */
     public function getFullRecord(): string
     {

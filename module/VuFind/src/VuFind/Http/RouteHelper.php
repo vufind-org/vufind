@@ -91,8 +91,6 @@ class RouteHelper
 
     /**
      * Get URL helper.
-     *
-     * @return Url
      */
     protected function getUrlHelper(): Url
     {

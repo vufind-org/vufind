@@ -79,8 +79,6 @@ class Export
      *
      * @param string $format Export format being used
      * @param array  $ids    Array of IDs to export (in source|id format)
-     *
-     * @return string
      */
     public function getBulkUrl(string $format, array $ids): string
     {
@@ -101,8 +99,6 @@ class Export
      *
      * @param string $format   Export format being used
      * @param string $callback Callback URL for retrieving record(s)
-     *
-     * @return string
      */
     public function getRedirectUrl(string $format, string $callback): string
     {
@@ -145,8 +141,6 @@ class Export
      * Does the requested format require a redirect?
      *
      * @param string $format Format to check
-     *
-     * @return bool
      */
     public function needsRedirect(string $format): bool
     {
@@ -159,8 +153,6 @@ class Export
      *
      * @param string $format Format of records to process
      * @param array  $parts  Multiple records to process
-     *
-     * @return string
      */
     public function processGroup(string $format, array $parts): string
     {
@@ -210,8 +202,6 @@ class Export
      *
      * @param RecordDriver $driver Record driver
      * @param string       $format Format to check
-     *
-     * @return bool
      */
     public function recordSupportsFormat(RecordDriver $driver, string $format): bool
     {
@@ -273,8 +263,6 @@ class Export
      * export configuration and to list only values supported by a set of records.
      *
      * @param array $drivers Array of record drivers
-     *
-     * @return array
      */
     public function getFormatsForRecords(array $drivers): array
     {
@@ -296,8 +284,6 @@ class Export
      * Get headers for the requested format.
      *
      * @param string $format Selected export format
-     *
-     * @return array
      */
     public function getHeaders(string $format): array
     {
@@ -308,8 +294,6 @@ class Export
      * Get the display label for the specified export format.
      *
      * @param string $format Format identifier
-     *
-     * @return string
      */
     public function getLabelForFormat(string $format): string
     {
@@ -320,8 +304,6 @@ class Export
      * Get the bulk export type for the specified export format.
      *
      * @param string $format Format identifier
-     *
-     * @return string
      */
     public function getBulkExportType(string $format): string
     {
@@ -335,8 +317,6 @@ class Export
      * Get active export formats for the given context.
      *
      * @param string $context Export context (i.e. record, bulk)
-     *
-     * @return array
      */
     public function getActiveFormats(string $context = 'record'): array
     {
@@ -376,8 +356,6 @@ class Export
      * Get the export POST field name.
      *
      * @param string $format Format identifier
-     *
-     * @return string
      */
     public function getPostField(string $format): string
     {
@@ -389,8 +367,6 @@ class Export
      * Get the export target window.
      *
      * @param string $format Format identifier
-     *
-     * @return string
      */
     public function getTargetWindow(string $format): string
     {

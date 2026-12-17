@@ -83,8 +83,6 @@ trait LiveDatabaseTrait
      * Set up minimum Doctrine dependencies in the provided container.
      *
      * @param object $container Container to populate
-     *
-     * @return void
      */
     protected function addDoctrineDependenciesToContainer($container): void
     {
@@ -143,8 +141,6 @@ trait LiveDatabaseTrait
      * Get a container with database-related services configured.
      *
      * NOTE: Make sure to call tearDownLiveDatabaseContainer when done to avoid dangling database connections.
-     *
-     * @return MockContainer
      */
     public function getLiveDatabaseContainer(): MockContainer
     {
@@ -179,8 +175,6 @@ trait LiveDatabaseTrait
 
     /**
      * Get a real, working database service manager.
-     *
-     * @return DbServiceManager
      */
     public function getLiveDbServiceManager(): DbServiceManager
     {
@@ -191,8 +185,6 @@ trait LiveDatabaseTrait
      * Get a database service.
      *
      * @param string $service Name of service to load
-     *
-     * @return DbServiceInterface
      */
     public function getDbService(string $service): DbServiceInterface
     {
@@ -201,8 +193,6 @@ trait LiveDatabaseTrait
 
     /**
      * Get the favorites service.
-     *
-     * @return FavoritesService
      */
     public function getFavoritesService(): FavoritesService
     {
@@ -214,8 +204,6 @@ trait LiveDatabaseTrait
      * database. We want to ensure a clean state for each test!
      *
      * @param ?string $failMessage Failure message to display if data exists (null for default).
-     *
-     * @return void
      */
     protected static function failIfDataExists(?string $failMessage = null): void
     {
@@ -263,8 +251,6 @@ trait LiveDatabaseTrait
      *
      * @param string[]|string $users User(s) to delete
      *
-     * @return void
-     *
      * @throws \Exception
      */
     protected static function removeUsers(array|string $users): void
@@ -299,8 +285,6 @@ trait LiveDatabaseTrait
 
     /**
      * Tear down the live database container and database connection to avoid dangling connections.
-     *
-     * @return void
      */
     protected function tearDownLiveDatabaseContainer(): void
     {

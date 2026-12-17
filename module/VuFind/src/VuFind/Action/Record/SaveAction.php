@@ -125,8 +125,6 @@ class SaveAction extends AbstractRecordAction implements TranslatorAwareInterfac
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -211,8 +209,6 @@ class SaveAction extends AbstractRecordAction implements TranslatorAwareInterfac
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
      * @param UserEntityInterface    $user     User
-     *
-     * @return mixed
      */
     protected function processSave(
         ServerRequestInterface $request,

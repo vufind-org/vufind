@@ -69,8 +69,6 @@ abstract class AbstractAdminAction extends AbstractTemplateRenderingAction
 
     /**
      * Initialize the action.
-     *
-     * @return void
      */
     protected function init(): void
     {

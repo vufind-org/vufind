@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use VuFindSearch\Backend\Solr\Backend;
 use VuFindSearch\Command\SimilarCommand;
@@ -47,8 +48,6 @@ class SimilarCommandTest extends TestCase
 {
     /**
      * Test that the command works as expected.
-     *
-     * @return void
      */
     public function testCommand(): void
     {
@@ -112,8 +111,6 @@ class SimilarCommandTest extends TestCase
 
     /**
      * Test that the command throws an exception results are requested before execute.
-     *
-     * @return void
      */
     public function testTooEarlyResults(): void
     {
@@ -124,8 +121,6 @@ class SimilarCommandTest extends TestCase
 
     /**
      * Test for getArguments method.
-     *
-     * @return void
      */
     public function testgetArguments(): void
     {
@@ -152,10 +147,8 @@ class SimilarCommandTest extends TestCase
 
     /**
      * Get test backend Object.
-     *
-     * @return Backend
      */
-    public function getBackend()
+    public function getBackend(): MockObject&Backend
     {
         $backend = $this->createMock(Backend::class);
         return $backend;

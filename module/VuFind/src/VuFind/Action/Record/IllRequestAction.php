@@ -123,8 +123,6 @@ class IllRequestAction extends AbstractRecordAction implements TranslatorAwareIn
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,

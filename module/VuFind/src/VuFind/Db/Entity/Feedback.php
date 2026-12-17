@@ -30,6 +30,7 @@
 namespace VuFind\Db\Entity;
 
 use DateTime;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Feature\DateTimeTrait;
 
@@ -82,13 +83,13 @@ class Feedback implements FeedbackEntityInterface
     /**
      * Creation date.
      */
-    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
     protected DateTime $created;
 
     /**
      * Last update date.
      */
-    #[ORM\Column(name: 'updated', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'updated', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
     protected DateTime $updated;
 
     /**
@@ -129,8 +130,6 @@ class Feedback implements FeedbackEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -141,8 +140,6 @@ class Feedback implements FeedbackEntityInterface
      * Message setter.
      *
      * @param string $message Message
-     *
-     * @return static
      */
     public function setMessage(string $message): static
     {
@@ -152,8 +149,6 @@ class Feedback implements FeedbackEntityInterface
 
     /**
      * Message getter.
-     *
-     * @return string
      */
     public function getMessage(): string
     {
@@ -164,8 +159,6 @@ class Feedback implements FeedbackEntityInterface
      * Form data setter.
      *
      * @param ?array $data Form data
-     *
-     * @return static
      */
     public function setFormData(?array $data): static
     {
@@ -175,8 +168,6 @@ class Feedback implements FeedbackEntityInterface
 
     /**
      * Form data getter.
-     *
-     * @return ?array
      */
     public function getFormData(): ?array
     {
@@ -187,8 +178,6 @@ class Feedback implements FeedbackEntityInterface
      * Form name setter.
      *
      * @param string $name Form name
-     *
-     * @return static
      */
     public function setFormName(string $name): static
     {
@@ -198,8 +187,6 @@ class Feedback implements FeedbackEntityInterface
 
     /**
      * Form name getter.
-     *
-     * @return string
      */
     public function getFormName(): string
     {
@@ -210,8 +197,6 @@ class Feedback implements FeedbackEntityInterface
      * Created setter.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {
@@ -221,8 +206,6 @@ class Feedback implements FeedbackEntityInterface
 
     /**
      * Created getter.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
@@ -234,8 +217,6 @@ class Feedback implements FeedbackEntityInterface
      * Updated setter.
      *
      * @param DateTime $dateTime Last update date
-     *
-     * @return static
      */
     public function setUpdated(DateTime $dateTime): static
     {
@@ -245,8 +226,6 @@ class Feedback implements FeedbackEntityInterface
 
     /**
      * Updated getter.
-     *
-     * @return DateTime
      */
     public function getUpdated(): DateTime
     {
@@ -257,8 +236,6 @@ class Feedback implements FeedbackEntityInterface
      * Status setter.
      *
      * @param string $status Status
-     *
-     * @return static
      */
     public function setStatus(string $status): static
     {
@@ -268,8 +245,6 @@ class Feedback implements FeedbackEntityInterface
 
     /**
      * Status getter.
-     *
-     * @return string
      */
     public function getStatus(): string
     {
@@ -280,8 +255,6 @@ class Feedback implements FeedbackEntityInterface
      * Site URL setter.
      *
      * @param string $url Site URL
-     *
-     * @return static
      */
     public function setSiteUrl(string $url): static
     {
@@ -291,8 +264,6 @@ class Feedback implements FeedbackEntityInterface
 
     /**
      * Site URL getter.
-     *
-     * @return string
      */
     public function getSiteUrl(): string
     {
@@ -303,8 +274,6 @@ class Feedback implements FeedbackEntityInterface
      * User setter.
      *
      * @param ?UserEntityInterface $user User that created request
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static
     {
@@ -314,8 +283,6 @@ class Feedback implements FeedbackEntityInterface
 
     /**
      * User getter.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface
     {
@@ -326,8 +293,6 @@ class Feedback implements FeedbackEntityInterface
      * Updatedby setter.
      *
      * @param ?UserEntityInterface $user User that updated request
-     *
-     * @return static
      */
     public function setUpdatedBy(?UserEntityInterface $user): static
     {
@@ -337,8 +302,6 @@ class Feedback implements FeedbackEntityInterface
 
     /**
      * Updatedby getter.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUpdatedBy(): ?UserEntityInterface
     {
