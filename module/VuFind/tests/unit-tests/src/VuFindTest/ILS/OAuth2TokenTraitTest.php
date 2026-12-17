@@ -59,10 +59,9 @@ class OAuth2TokenTraitTest extends \PHPUnit\Framework\TestCase
     /**
      * Test for getNewOauth2Token.
      *
-     * @return void
      * @throws \VuFind\Exception\ILS
      */
-    public function testGetNewOAuth2Token()
+    public function testGetNewOAuth2Token(): void
     {
         $response = <<<END
             HTTP/1.1 200 OK

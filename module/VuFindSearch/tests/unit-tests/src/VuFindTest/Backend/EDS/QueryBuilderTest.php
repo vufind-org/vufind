@@ -62,10 +62,8 @@ class QueryBuilderTest extends TestCase
 
     /**
      * Test special case for blank queries.
-     *
-     * @return void
      */
-    public function testBlankSearch()
+    public function testBlankSearch(): void
     {
         $qb = new QueryBuilder();
         $params = $qb->build(new \VuFindSearch\Query\Query());
@@ -87,10 +85,8 @@ class QueryBuilderTest extends TestCase
 
     /**
      * Test query parsing.
-     *
-     * @return void
      */
-    public function testParsing()
+    public function testParsing(): void
     {
         // Set up an array of expected inputs (serialized objects) and outputs
         // (queries):

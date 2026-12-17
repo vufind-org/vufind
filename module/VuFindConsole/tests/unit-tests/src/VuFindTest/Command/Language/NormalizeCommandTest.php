@@ -65,10 +65,8 @@ class NormalizeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that missing parameters yield an error message.
-     *
-     * @return void
      */
-    public function testWithoutParameters()
+    public function testWithoutParameters(): void
     {
         $this->expectException(
             \Symfony\Component\Console\Exception\RuntimeException::class
@@ -83,10 +81,8 @@ class NormalizeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test normalizing a directory.
-     *
-     * @return void
      */
-    public function testNormalizingDirectory()
+    public function testNormalizingDirectory(): void
     {
         $target = realpath($this->languageFixtureDir);
         $normalizer = $this->getMockNormalizer();
@@ -101,10 +97,8 @@ class NormalizeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test normalizing a directory.
-     *
-     * @return void
      */
-    public function testNormalizingDirectoryWithBadFilter()
+    public function testNormalizingDirectoryWithBadFilter(): void
     {
         $target = realpath($this->languageFixtureDir);
         $filter = '*.ini';
@@ -121,10 +115,8 @@ class NormalizeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test normalizing a file.
-     *
-     * @return void
      */
-    public function testNormalizingFile()
+    public function testNormalizingFile(): void
     {
         $target = realpath($this->languageFixtureDir) . '/foo/en.ini';
         $normalizer = $this->getMockNormalizer();
@@ -139,10 +131,8 @@ class NormalizeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an attempt to normalize a file that does not exist.
-     *
-     * @return void
      */
-    public function testNormalizingNonExistentFile()
+    public function testNormalizingNonExistentFile(): void
     {
         $target = realpath($this->languageFixtureDir) . '/foo/noexist.ini';
         $command = new NormalizeCommand($this->getMockNormalizer());
@@ -157,10 +147,8 @@ class NormalizeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an attempt to normalize a file that contains bad content.
-     *
-     * @return void
      */
-    public function testNormalizingNonLanguageFile()
+    public function testNormalizingNonLanguageFile(): void
     {
         $target = realpath($this->languageFixtureDir) . '/non-language-file.ini';
         $command = new NormalizeCommand(new ExtendedIniNormalizer());

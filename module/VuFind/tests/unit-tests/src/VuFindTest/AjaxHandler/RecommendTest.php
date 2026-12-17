@@ -85,10 +85,8 @@ class RecommendTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's basic response.
-     *
-     * @return void
      */
-    public function testResponse()
+    public function testResponse(): void
     {
         // Set up session settings:
         $ss = $this->container->createMock(Settings::class, ['disableWrite']);

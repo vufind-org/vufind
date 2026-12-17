@@ -47,10 +47,8 @@ class ThemeMixinCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test the simplest possible success case.
-     *
-     * @return void
      */
-    public function testSuccessWithMinimalParameters()
+    public function testSuccessWithMinimalParameters(): void
     {
         $generator = $this->getMockGenerator();
         $generator->expects($this->once())
@@ -71,10 +69,8 @@ class ThemeMixinCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a failure scenario.
-     *
-     * @return void
      */
-    public function testFailure()
+    public function testFailure(): void
     {
         $generator = $this->getMockGenerator();
         $generator->expects($this->once())

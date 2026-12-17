@@ -79,10 +79,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a record driver with no thumbnail data.
-     *
-     * @return void
      */
-    public function testUnsupportedThumbnail()
+    public function testUnsupportedThumbnail(): void
     {
         $this->assertFalse(
             $this->getRouter()->getUrl($this->getDriver([]))
@@ -91,10 +89,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a record driver with static thumbnail data.
-     *
-     * @return void
      */
-    public function testStaticUrl()
+    public function testStaticUrl(): void
     {
         $url = 'http://foo/bar';
         $this->assertEquals(
@@ -105,10 +101,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a record driver with dynamic thumbnail data.
-     *
-     * @return void
      */
-    public function testDynamicUrl()
+    public function testDynamicUrl(): void
     {
         $params = ['foo' => 'bar'];
         $this->assertEquals(

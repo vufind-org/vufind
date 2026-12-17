@@ -47,10 +47,8 @@ class UpdateDocumentTest extends TestCase
 {
     /**
      * Test creation of XML document.
-     *
-     * @return void
      */
-    public function testAsXML()
+    public function testAsXML(): void
     {
         $record = $this->createMock(\VuFindSearch\Backend\Solr\Record\SerializableRecordInterface::class);
         $record->expects($this->once())

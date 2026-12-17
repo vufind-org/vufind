@@ -54,10 +54,8 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test performing a search.
-     *
-     * @return void
      */
-    public function testPerformSearch()
+    public function testPerformSearch(): void
     {
         $callback = function (CommandInterface $command): CommandInterface {
             $this->assertInstanceOf(SearchCommand::class, $command);

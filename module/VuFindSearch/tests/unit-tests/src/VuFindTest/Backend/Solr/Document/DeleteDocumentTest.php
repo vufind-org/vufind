@@ -47,10 +47,8 @@ class DeleteDocumentTest extends TestCase
 {
     /**
      * Test creation of XML document.
-     *
-     * @return void
      */
-    public function testAsXML()
+    public function testAsXML(): void
     {
         $document = new DeleteDocument();
         $document->addKey('foobar');
@@ -68,10 +66,8 @@ class DeleteDocumentTest extends TestCase
 
     /**
      * Test creation of XML document with multiple keys.
-     *
-     * @return void
      */
-    public function testAsXMLMultiKey()
+    public function testAsXMLMultiKey(): void
     {
         $document = new DeleteDocument();
         $document->addKeys(['foo', 'bar']);

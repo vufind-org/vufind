@@ -42,10 +42,8 @@ class SummonDatabasesDeferredTest extends \VuFindTest\Unit\RecommendDeferredTest
 {
     /**
      * Test standard operation.
-     *
-     * @return void
      */
-    public function testStandardOperation()
+    public function testStandardOperation(): void
     {
         $this->assertEquals(
             'mod=SummonDatabases&params=lookfor&lookfor=foo',

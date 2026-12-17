@@ -45,10 +45,8 @@ class RejectAllTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test that using reserve() throws an exception.
-     *
-     * @return void
      */
-    public function testReserve()
+    public function testReserve(): void
     {
         $policy = new RejectAll();
         $this->expectException(ReserveNotSupportedException::class);
@@ -57,10 +55,8 @@ class RejectAllTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that using consume() returns an empty limit.
-     *
-     * @return void
      */
-    public function testConsume()
+    public function testConsume(): void
     {
         $policy = new RejectAll();
         $limit = $policy->consume();

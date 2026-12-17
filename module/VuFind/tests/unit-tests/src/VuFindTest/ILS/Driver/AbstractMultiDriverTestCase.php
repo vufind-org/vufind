@@ -58,10 +58,8 @@ abstract class AbstractMultiDriverTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the driver can be properly initialized.
-     *
-     * @return void
      */
-    public function testInitialization()
+    public function testInitialization(): void
     {
         $driver = $this->initDriver();
         $driverList = $this->getProperty($driver, 'drivers');
@@ -70,10 +68,8 @@ abstract class AbstractMultiDriverTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that driver complains about missing configuration.
-     *
-     * @return void
      */
-    public function testMissingConfiguration()
+    public function testMissingConfiguration(): void
     {
         $this->expectException(\VuFind\Exception\ILS::class);
 
@@ -88,10 +84,8 @@ abstract class AbstractMultiDriverTestCase extends \PHPUnit\Framework\TestCase
     /**
      * Test that driver handles ILS driver configuration loading properly when
      * drivers_config_path is not defined.
-     *
-     * @return void
      */
-    public function testILSConfigurationPathWithoutDriverConfigPath()
+    public function testILSConfigurationPathWithoutDriverConfigPath(): void
     {
         $mockConfigManager = $this->getMockConfigManager(
             ['d1' => ['config' => 'values']],
@@ -113,10 +107,8 @@ abstract class AbstractMultiDriverTestCase extends \PHPUnit\Framework\TestCase
     /**
      * Test that driver handles ILS driver configuration loading properly when
      * drivers_config_path is defined.
-     *
-     * @return void
      */
-    public function testILSConfigurationPathWithDriverConfigPath()
+    public function testILSConfigurationPathWithDriverConfigPath(): void
     {
         $mockConfigManager = $this->getMockConfigManager(
             ['configpath/d1' => ['config' => 'values']],
@@ -138,10 +130,8 @@ abstract class AbstractMultiDriverTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      *  Tests that logging works correctly.
-     *
-     * @return array
      */
-    public function testLogging()
+    public function testLogging(): array
     {
         $testHandler = new \Monolog\Handler\TestHandler();
         $logger = new \Monolog\Logger('test', [$testHandler]);
@@ -166,10 +156,8 @@ abstract class AbstractMultiDriverTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that MultiBackend can properly retrieve a new driver.
-     *
-     * @return void
      */
-    public function testGetDriver()
+    public function testGetDriver(): void
     {
         //Set up the mock driver to be retrieved
         $ILS = $this->getMockILS('Voyager', ['init', 'setConfig']);
@@ -197,10 +185,8 @@ abstract class AbstractMultiDriverTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      *  Tests that getDriverConfig works correctly.
-     *
-     * @return void
      */
-    public function testGetDriverConfig()
+    public function testGetDriverConfig(): void
     {
         $configData = ['config' => 'values'];
         $driver = $this->initDriver();

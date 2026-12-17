@@ -53,11 +53,9 @@ class LanguageTest extends AbstractActionTestCase
 {
     /**
      * Test language action.
-     *
-     * @return void
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
-    public function testLanguageAction()
+    public function testLanguageAction(): void
     {
         $localeSettings = $this->createMock(LocaleSettings::class);
         $localeSettings->expects($this->once())->method('getEnabledLocales')

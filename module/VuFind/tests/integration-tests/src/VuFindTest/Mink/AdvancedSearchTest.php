@@ -112,10 +112,8 @@ class AdvancedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the advanced search form is operational.
-     *
-     * @return void
      */
-    public function testAdvancedSearchForm()
+    public function testAdvancedSearchForm(): void
     {
         $session = $this->getMinkSession();
         $page = $this->goToAdvancedSearch($session);
@@ -200,10 +198,8 @@ class AdvancedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the advanced search breadcrumb is operational.
-     *
-     * @return void
      */
-    public function testAdvancedSearchBreadcrumb()
+    public function testAdvancedSearchBreadcrumb(): void
     {
         $session = $this->getMinkSession();
         $page = $this->goToAdvancedSearch($session);
@@ -233,10 +229,8 @@ class AdvancedSearchTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test that the advanced search form works correctly with a NOT group combined
      * with another group.
-     *
-     * @return void
      */
-    public function testAdvancedMultiGroupSearchWithNotOperator()
+    public function testAdvancedMultiGroupSearchWithNotOperator(): void
     {
         $session = $this->getMinkSession();
         $page = $this->goToAdvancedSearch($session);
@@ -267,10 +261,8 @@ class AdvancedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that a pure NOT search gives us results.
-     *
-     * @return void
      */
-    public function testAdvancedSingleGroupSearchWithNotOperator()
+    public function testAdvancedSingleGroupSearchWithNotOperator(): void
     {
         $session = $this->getMinkSession();
         $page = $this->goToAdvancedSearch($session);

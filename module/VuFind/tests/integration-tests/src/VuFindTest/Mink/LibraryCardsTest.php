@@ -235,11 +235,9 @@ final class LibraryCardsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that disabling the allowUserLogin setting disables the "add card" button.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testAddCards')]
-    public function testAllowUserLoginDisablesButton()
+    public function testAllowUserLoginDisablesButton(): void
     {
         $this->setUpLibraryCardConfigs(true, ['allowUserLogin' => false]);
         $session = $this->getMinkSession();

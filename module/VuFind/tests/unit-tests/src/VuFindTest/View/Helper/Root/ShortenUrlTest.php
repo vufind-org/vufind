@@ -45,10 +45,8 @@ class ShortenUrlTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test that helper proxies to appropriate service.
-     *
-     * @return void
      */
-    public function testHelper()
+    public function testHelper(): void
     {
         $container = new \VuFindTest\Container\MockContainer($this);
         $service = $container->createMock(Database::class, ['shorten']);

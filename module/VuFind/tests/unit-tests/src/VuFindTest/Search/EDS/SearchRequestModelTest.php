@@ -44,10 +44,8 @@ class SearchRequestModelTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test filter values in AND mode.
-     *
-     * @return void
      */
-    public function testAndFilters()
+    public function testAndFilters(): void
     {
         $parameters = [
             'filters' => [
@@ -101,10 +99,8 @@ class SearchRequestModelTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test filter values in OR mode.
-     *
-     * @return void
      */
-    public function testOrFilters()
+    public function testOrFilters(): void
     {
         $parameters = [
             'filters' => [
@@ -152,10 +148,8 @@ class SearchRequestModelTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test limiter values, always in OR mode.
-     *
-     * @return void
      */
-    public function testLimiters()
+    public function testLimiters(): void
     {
         $parameters = [
             'filters' => [

@@ -45,10 +45,8 @@ class RecordCollectionTest extends TestCase
 {
     /**
      * Test defaults when given empty data.
-     *
-     * @return void
      */
-    public function testDefaults()
+    public function testDefaults(): void
     {
         $rc = new RecordCollection([]);
         $this->assertEquals(0, $rc->getTotal());
@@ -58,10 +56,8 @@ class RecordCollectionTest extends TestCase
 
     /**
      * Test non-default values.
-     *
-     * @return void
      */
-    public function testNonDefaults()
+    public function testNonDefaults(): void
     {
         $rc = new RecordCollection(['total' => 5, 'offset' => 2]);
         $this->assertEquals(5, $rc->getTotal());

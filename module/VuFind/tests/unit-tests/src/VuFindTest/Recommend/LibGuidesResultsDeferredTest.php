@@ -44,10 +44,8 @@ class LibGuidesResultsDeferredTest extends \VuFindTest\Unit\RecommendDeferredTes
 {
     /**
      * Test standard operation.
-     *
-     * @return void
      */
-    public function testStandardOperation()
+    public function testStandardOperation(): void
     {
         $mod = $this->getRecommend(
             \VuFind\Recommend\LibGuidesResultsDeferred::class,

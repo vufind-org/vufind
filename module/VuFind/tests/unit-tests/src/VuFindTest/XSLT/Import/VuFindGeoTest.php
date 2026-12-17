@@ -44,10 +44,8 @@ class VuFindGeoTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test basic data extraction using valid values.
-     *
-     * @return void
      */
-    public function testDataExtraction()
+    public function testDataExtraction(): void
     {
         $coverage = 'name=Dehradun; westlimit=77.8884; southlimit=30.2259; '
             . 'eastlimit=78.2234; northlimit=30.4511';
@@ -98,10 +96,8 @@ class VuFindGeoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test bad or missing coordinate data.
-     *
-     * @return void
      */
-    public function testMissingData()
+    public function testMissingData(): void
     {
         $badInputs = [
             [

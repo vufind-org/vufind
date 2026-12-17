@@ -47,10 +47,8 @@ class CurrencyFormatterTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test the class.
-     *
-     * @return void
      */
-    public function testFormatting()
+    public function testFormatting(): void
     {
         // test default settings
         $formatter = new NumberFormatter('', NumberFormatter::CURRENCY);

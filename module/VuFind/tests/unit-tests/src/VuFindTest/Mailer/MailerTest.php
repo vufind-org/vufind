@@ -56,10 +56,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the factory configures the object correctly.
-     *
-     * @return void
      */
-    public function testFactoryConfiguration()
+    public function testFactoryConfiguration(): void
     {
         $config = [
             'Mail' => [
@@ -94,10 +92,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sending an email.
-     *
-     * @return void
      */
-    public function testSend()
+    public function testSend(): void
     {
         $callback = function ($message): bool {
             return 'to@example.com' == $message->getTo()[0]->toString()
@@ -111,10 +107,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sending an email using an address object for the From field.
-     *
-     * @return void
      */
-    public function testSendWithAddressObjectInSender()
+    public function testSendWithAddressObjectInSender(): void
     {
         $callback = function ($message): bool {
             return 'to@example.com' == $message->getTo()[0]->toString()
@@ -129,10 +123,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sending an email using an address object for the To field.
-     *
-     * @return void
      */
-    public function testSendWithAddressObjectInRecipient()
+    public function testSendWithAddressObjectInRecipient(): void
     {
         $callback = function ($message): bool {
             return '"Recipient TextName" <to@example.com>' == $message->getTo()[0]->toString()
@@ -147,10 +139,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sending an email using an address list for the To field.
-     *
-     * @return void
      */
-    public function testSendWithAddressListInRecipient()
+    public function testSendWithAddressListInRecipient(): void
     {
         $callback = function ($message): bool {
             return '"Recipient TextName" <to@example.com>' == $message->getTo()[0]->toString()
@@ -167,10 +157,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sending an email using a from address override.
-     *
-     * @return void
      */
-    public function testSendWithFromOverride()
+    public function testSendWithFromOverride(): void
     {
         $callback = function ($message): bool {
             return 'to@example.com' == $message->getTo()[0]->toString()
@@ -187,10 +175,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sending an email using an explicitly set reply-to address.
-     *
-     * @return void
      */
-    public function testSendWithReplyTo()
+    public function testSendWithReplyTo(): void
     {
         $callback = function ($message): bool {
             return 'to@example.com' == $message->getTo()[0]->toString()
@@ -207,10 +193,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test sending an email using a from address override
      * and an explicitly set reply-to address.
-     *
-     * @return void
      */
-    public function testSendWithFromOverrideAndReplyTo()
+    public function testSendWithFromOverrideAndReplyTo(): void
     {
         $callback = function ($message): bool {
             $fromString = $message->getFrom()[0]->toString();
@@ -228,10 +212,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sending an email with subject in the body.
-     *
-     * @return void
      */
-    public function testSendWithSubjectInBody()
+    public function testSendWithSubjectInBody(): void
     {
         $callback = function ($message): bool {
             return 'to@example.com' == $message->getTo()[0]->toString()
@@ -254,10 +236,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sending an email with subject not allowed in the body.
-     *
-     * @return void
      */
-    public function testSendWithSubjectNotAllowedInBody()
+    public function testSendWithSubjectNotAllowedInBody(): void
     {
         $body = <<<EOT
             Subject: overridden subject
@@ -286,10 +266,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test bad to address.
-     *
-     * @return void
      */
-    public function testBadTo()
+    public function testBadTo(): void
     {
         $this->expectException(\VuFind\Exception\Mail::class);
         $this->expectExceptionMessage('Invalid Recipient Email Address');
@@ -301,10 +279,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test bad reply-to address.
-     *
-     * @return void
      */
-    public function testBadReplyTo()
+    public function testBadReplyTo(): void
     {
         $this->expectException(\VuFind\Exception\Mail::class);
         $this->expectExceptionMessage('Invalid Reply-To Email Address');
@@ -323,10 +299,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test empty to address.
-     *
-     * @return void
      */
-    public function testEmptyTo()
+    public function testEmptyTo(): void
     {
         $this->expectException(\VuFind\Exception\Mail::class);
         $this->expectExceptionMessage('Invalid Recipient Email Address');
@@ -338,10 +312,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we only accept one recipient by default.
-     *
-     * @return void
      */
-    public function testTooManyRecipients()
+    public function testTooManyRecipients(): void
     {
         $this->expectException(\VuFind\Exception\Mail::class);
         $this->expectExceptionMessage('Too Many Email Recipients');
@@ -353,10 +325,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test bad from address.
-     *
-     * @return void
      */
-    public function testBadFrom()
+    public function testBadFrom(): void
     {
         $this->expectException(\VuFind\Exception\Mail::class);
         $this->expectExceptionMessage('Invalid Sender Email Address');
@@ -368,10 +338,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test transport exception.
-     *
-     * @return void
      */
-    public function testTransportException()
+    public function testTransportException(): void
     {
         $this->expectException(\VuFind\Exception\Mail::class);
         $this->expectExceptionMessage('Boom');
@@ -384,10 +352,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unknown exception.
-     *
-     * @return void
      */
-    public function testUnknownException()
+    public function testUnknownException(): void
     {
         // Behavior of getDisplayMessage() in VuFind\Exception\Mail depends on
         // environment
@@ -410,11 +376,9 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sendLink.
-     *
-     * @return void
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
-    public function testSendLink()
+    public function testSendLink(): void
     {
         $renderer = $this->createMock(TemplateRendererInterface::class);
         $renderer->method('renderTemplateAsString')
@@ -453,10 +417,8 @@ class MailerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sendRecord.
-     *
-     * @return void
      */
-    public function testSendRecord()
+    public function testSendRecord(): void
     {
         $driver = $this->createMock(\VuFind\RecordDriver\AbstractBase::class);
         $driver->expects($this->once())->method('getBreadcrumb')->willReturn('breadcrumb');
@@ -495,10 +457,9 @@ class MailerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test sending an email using with text part and html part and multipart content type.
      *
-     * @return void
      * @throws \VuFind\Exception\Mail
      */
-    public function testSendMimeMessageWithMultipartAlternativeContentType()
+    public function testSendMimeMessageWithMultipartAlternativeContentType(): void
     {
         $html = '<!DOCTYPE html><head><title>html</title></head><body>html body part</body></html>';
         $text = 'this is the text part';

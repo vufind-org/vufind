@@ -66,10 +66,8 @@ class BackendTest extends TestCase
 
     /**
      * Test retrieving a record.
-     *
-     * @return void
      */
-    public function testRetrieve()
+    public function testRetrieve(): void
     {
         $conn = $this->getConnectorMock(['getRecord']);
         $conn->expects($this->once())
@@ -89,10 +87,8 @@ class BackendTest extends TestCase
 
     /**
      * Test retrieving multiple records.
-     *
-     * @return void
      */
-    public function testRetrieveBatch()
+    public function testRetrieveBatch(): void
     {
         $conn = $this->getConnectorMock(['query']);
         $expected1 = new SummonQuery(null, ['idsToFetch' => range(1, 50), 'pageNumber' => 1, 'pageSize' => 50]);
@@ -121,10 +117,8 @@ class BackendTest extends TestCase
 
     /**
      * Test retrieve exception handling.
-     *
-     * @return void
      */
-    public function testRetrieveWrapsSummonException()
+    public function testRetrieveWrapsSummonException(): void
     {
         $this->expectException(\VuFindSearch\Backend\Exception\BackendException::class);
 
@@ -139,10 +133,8 @@ class BackendTest extends TestCase
 
     /**
      * Test performing a search.
-     *
-     * @return void
      */
-    public function testSearch()
+    public function testSearch(): void
     {
         $conn = $this->getConnectorMock(['query']);
         $conn->expects($this->once())
@@ -174,10 +166,8 @@ class BackendTest extends TestCase
 
     /**
      * Test search exception handling.
-     *
-     * @return void
      */
-    public function testSearchWrapsSummonException()
+    public function testSearchWrapsSummonException(): void
     {
         $this->expectException(\VuFindSearch\Backend\Exception\BackendException::class);
 
@@ -192,10 +182,8 @@ class BackendTest extends TestCase
 
     /**
      * Test merged param bag.
-     *
-     * @return void
      */
-    public function testMergedParamBag()
+    public function testMergedParamBag(): void
     {
         $myParams = new ParamBag(['maxTopics' => 32]);
         $expectedParams = new SummonQuery('boo:(baz)', ['pageSize' => 10, 'pageNumber' => 1.0, 'maxTopics' => 32]);
@@ -210,10 +198,8 @@ class BackendTest extends TestCase
 
     /**
      * Test setting a custom record collection factory.
-     *
-     * @return void
      */
-    public function testConstructorSetters()
+    public function testConstructorSetters(): void
     {
         $fact = $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
         $conn = $this->getConnectorMock();
@@ -224,10 +210,8 @@ class BackendTest extends TestCase
 
     /**
      * Test setting a query builder.
-     *
-     * @return void
      */
-    public function testSetQueryBuilder()
+    public function testSetQueryBuilder(): void
     {
         $qb = new QueryBuilder();
         $back = new Backend($this->getConnectorMock());

@@ -46,10 +46,8 @@ class ShibbolethTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test option alias idpentityid for Shib-Identity-Provider.
-     *
-     * @return void
      */
-    public function testAliasIdpentityidTrue()
+    public function testAliasIdpentityidTrue(): void
     {
         $this->checkShibboleth(
             ['Shib-Identity-Provider' => 'https://example.org/shibboleth-idp'],
@@ -60,10 +58,8 @@ class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test multi-valued option with matching header.
-     *
-     * @return void
      */
-    public function testMultivaluedOptionTrue()
+    public function testMultivaluedOptionTrue(): void
     {
         $this->checkShibboleth(
             ['Shib-Identity-Provider' => 'https://example.org/shibboleth-idp',
@@ -75,10 +71,8 @@ class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test multi-valued option with matching no header.
-     *
-     * @return void
      */
-    public function testMultivaluedOptionFalse()
+    public function testMultivaluedOptionFalse(): void
     {
         $this->checkShibboleth(
             ['Shib-Identity-Provider' => 'https://example.org/shibboleth-idp',

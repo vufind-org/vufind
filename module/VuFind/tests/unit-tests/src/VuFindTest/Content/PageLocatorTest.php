@@ -47,10 +47,8 @@ class PageLocatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test determining a template and renderer.
-     *
-     * @return void
      */
-    public function testDetermineTemplateAndRenderer()
+    public function testDetermineTemplateAndRenderer(): void
     {
         $language  = 'aa';
         $defaultLanguage = 'bb';

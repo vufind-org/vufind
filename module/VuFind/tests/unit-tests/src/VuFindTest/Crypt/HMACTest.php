@@ -44,10 +44,8 @@ class HMACTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test hashing.
-     *
-     * @return void
      */
-    public function testHash()
+    public function testHash(): void
     {
         $hmac = new HMAC('secret');
         $this->assertEquals(

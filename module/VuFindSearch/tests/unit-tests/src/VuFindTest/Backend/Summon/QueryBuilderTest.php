@@ -47,10 +47,8 @@ class QueryBuilderTest extends TestCase
 
     /**
      * Test query parsing.
-     *
-     * @return void
      */
-    public function testParsing()
+    public function testParsing(): void
     {
         // Set up an array of expected inputs (serialized objects) and outputs
         // (queries):

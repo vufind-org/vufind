@@ -47,10 +47,8 @@ class ExtendServiceCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test that missing parameters yield an error message.
-     *
-     * @return void
      */
-    public function testWithoutParameters()
+    public function testWithoutParameters(): void
     {
         $this->expectException(
             \Symfony\Component\Console\Exception\RuntimeException::class
@@ -67,10 +65,8 @@ class ExtendServiceCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the simplest possible success case.
-     *
-     * @return void
      */
-    public function testSuccessWithMinimalParameters()
+    public function testSuccessWithMinimalParameters(): void
     {
         $tools = $this->getMockGeneratorTools(
             ['extendService', 'setOutputInterface']
@@ -94,10 +90,8 @@ class ExtendServiceCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test exception handling.
-     *
-     * @return void
      */
-    public function testError()
+    public function testError(): void
     {
         $tools = $this->getMockGeneratorTools(
             ['extendService', 'setOutputInterface']

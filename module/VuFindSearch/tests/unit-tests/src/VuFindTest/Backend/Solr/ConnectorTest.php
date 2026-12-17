@@ -62,10 +62,8 @@ class ConnectorTest extends TestCase
 
     /**
      * Test record retrieval.
-     *
-     * @return void
      */
-    public function testRetrieve()
+    public function testRetrieve(): void
     {
         $conn = $this->createConnector('single-record');
         $resp = $conn->retrieve('id');
@@ -76,10 +74,8 @@ class ConnectorTest extends TestCase
 
     /**
      * Test retrieving a non-existent record returns a response.
-     *
-     * @return void
      */
-    public function testRetrieveMissingRecord()
+    public function testRetrieveMissingRecord(): void
     {
         $conn = $this->createConnector('no-match');
         $resp = $conn->retrieve('id');
@@ -88,10 +84,8 @@ class ConnectorTest extends TestCase
 
     /**
      * Test RemoteErrorException is thrown on a remote 5xx error.
-     *
-     * @return void
      */
-    public function testInternalServerError()
+    public function testInternalServerError(): void
     {
         $this->expectException(\VuFindSearch\Backend\Exception\RemoteErrorException::class);
         $this->expectExceptionCode(500);
@@ -102,10 +96,8 @@ class ConnectorTest extends TestCase
 
     /**
      * Test RequestErrorException is thrown on a remote 4xx error.
-     *
-     * @return void
      */
-    public function testBadRequestError()
+    public function testBadRequestError(): void
     {
         $this->expectException(\VuFindSearch\Backend\Exception\RequestErrorException::class);
         $this->expectExceptionCode(400);
@@ -116,10 +108,8 @@ class ConnectorTest extends TestCase
 
     /**
      * Test writing a CSV document.
-     *
-     * @return void
      */
-    public function testWriteCSV()
+    public function testWriteCSV(): void
     {
         $csvData = 'a,b,c';
         $client = $this->getMockBuilder(HttpClient::class)
@@ -139,10 +129,8 @@ class ConnectorTest extends TestCase
 
     /**
      * Test writing a JSON document.
-     *
-     * @return void
      */
-    public function testWriteJSON()
+    public function testWriteJSON(): void
     {
         $jsonData = '[1,2,3]';
         $client = $this->getMockBuilder(HttpClient::class)
@@ -169,10 +157,8 @@ class ConnectorTest extends TestCase
 
     /**
      * Test caching.
-     *
-     * @return void
      */
-    public function testCaching()
+    public function testCaching(): void
     {
         $conn = $this->createConnector('single-record');
 
@@ -209,10 +195,8 @@ class ConnectorTest extends TestCase
 
     /**
      * Test simple getters.
-     *
-     * @return void
      */
-    public function testGetters()
+    public function testGetters(): void
     {
         $url = 'http://example.tld/';
         $map  = new HandlerMap(['select' => ['fallback' => true]]);
@@ -232,10 +216,8 @@ class ConnectorTest extends TestCase
 
     /**
      * Test callWithHttpOptions.
-     *
-     * @return void
      */
-    public function testCallWithHttpOptions()
+    public function testCallWithHttpOptions(): void
     {
         $this->response
             = $this->getFixture('solr/response/single-record', 'VuFindSearch');
@@ -271,10 +253,8 @@ class ConnectorTest extends TestCase
 
     /**
      * Test that making a request calls the HTTP client factory.
-     *
-     * @return void
      */
-    public function testClientCreation()
+    public function testClientCreation(): void
     {
         $this->response
             = $this->getFixture('solr/response/single-record', 'VuFindSearch');

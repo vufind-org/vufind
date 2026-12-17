@@ -70,10 +70,8 @@ class HoldingsILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getUniqueCallNumbers.
-     *
-     * @return void
      */
-    public function testGetUniqueCallNumbers()
+    public function testGetUniqueCallNumbers(): void
     {
         $obj = new HoldingsILS();
 
@@ -116,10 +114,8 @@ class HoldingsILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test isVisible true, when driver supports holdings tab.
-     *
-     * @return void
      */
-    public function testIsVisibleTrue()
+    public function testIsVisibleTrue(): void
     {
         $searchObj = $this->createMock(\VuFind\ILS\Connection::class);
         $obj = new HoldingsILS($searchObj);
@@ -137,10 +133,8 @@ class HoldingsILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test isVisible false, when driver doesn't support holdings tab.
-     *
-     * @return void
      */
-    public function testIsVisibleFalse()
+    public function testIsVisibleFalse(): void
     {
         $searchObj = $this->createMock(\VuFind\ILS\Connection::class);
         $obj = new HoldingsILS($searchObj);

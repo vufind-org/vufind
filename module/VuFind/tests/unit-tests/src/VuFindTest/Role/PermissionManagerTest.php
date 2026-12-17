@@ -116,10 +116,8 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a denied permission.
-     *
-     * @return void
      */
-    public function testDeniedPermission()
+    public function testDeniedPermission(): void
     {
         $pm = new PermissionManager($this->permissionConfig);
         $mockAuth = $this->createMock(\VuFind\Service\AuthorizationService::class);
