@@ -59,12 +59,9 @@ class Stripe extends AbstractBase implements
 {
     use \VuFind\Log\LoggerAwareTrait;
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
-    use \VuFind\OnlinePayment\OnlinePaymentEventTrait;
 
     /**
      * Mappings from fine tax percentages to tax codes.
-     *
-     * @var array
      */
     protected array $taxPercentToTaxCodeMappings = [];
 
@@ -72,8 +69,6 @@ class Stripe extends AbstractBase implements
      * Initialize the handler.
      *
      * @param array $paymentConfig Online payment configuration
-     *
-     * @return void
      */
     public function init(array $paymentConfig): void
     {
@@ -95,12 +90,9 @@ class Stripe extends AbstractBase implements
      * @param array               $fines         Fines data
      * @param string              $paymentParam  Payment status URL parameter
      *
-     * @return Response
-     *
      * @throws PaymentException
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function startPayment(
         string $returnBaseUrl,
         string $notifyBaseUrl,
@@ -216,9 +208,8 @@ class Stripe extends AbstractBase implements
      * @return int One of the result codes defined in AbstractBase
      *
      * @throws PaymentException
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function processPaymentResponse(
         PaymentEntityInterface $payment,
         \Laminas\Http\Request $request

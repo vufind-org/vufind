@@ -146,8 +146,6 @@ class Solr extends AbstractBase
 
     /**
      * Get default search parameters shared by cursorMark and legacy methods.
-     *
-     * @return array
      */
     protected function getDefaultSearchParams(): array
     {
@@ -167,8 +165,6 @@ class Solr extends AbstractBase
      *
      * @param Query $query Search query
      * @param int   $rows  Page size
-     *
-     * @return array
      */
     protected function searchSolrLegacy(Query $query, $rows): array
     {
@@ -189,8 +185,6 @@ class Solr extends AbstractBase
      *
      * @param Query $query Search query
      * @param int   $rows  Page size
-     *
-     * @return array
      */
     protected function searchSolrCursor(Query $query, $rows): array
     {
@@ -235,8 +229,6 @@ class Solr extends AbstractBase
      * @param string $q    Search query
      * @param int    $rows Max rows to retrieve (default = int max / 2 since Solr
      * may choke with higher values)
-     *
-     * @return array
      */
     protected function searchSolr($q, $rows = 1073741823): array
     {

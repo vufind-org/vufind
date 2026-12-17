@@ -178,7 +178,7 @@ class Amicus extends AbstractBase implements TranslatorAwareInterface
 
         // If we found other statuses or if we failed to find "Not Charged,"
         // the item is not available!
-        $available = (count($otherStatuses) == 0 && $notCharged);
+        $available = (count($otherStatuses) === 0 && $notCharged);
         return ['available' => $available, 'otherStatuses' => $otherStatuses];
     }
 
@@ -377,7 +377,7 @@ class Amicus extends AbstractBase implements TranslatorAwareInterface
             }
             // If we found any information, break out of the foreach loop;
             // we don't need to try any more queries.
-            if (count($data) == 0) {
+            if (count($data) === 0) {
                 $data[$id] = [
                     'id' => $id,
                     'status' => $prestados,
@@ -445,9 +445,8 @@ class Amicus extends AbstractBase implements TranslatorAwareInterface
      * @return array         On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $items = 'select CPY_ID.BRCDE_NBR, CPY_ID.BIB_ITM_NBR, ' .
@@ -753,115 +752,11 @@ class Amicus extends AbstractBase implements TranslatorAwareInterface
      * @param array  $details  Item details from getHoldings return array
      *
      * @return string          URL to ILS's OPAC's place hold screen.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getHoldLink($recordId, $details)
     {
         return $this->config['Catalog']['hold'] . $recordId;
-    }
-
-    /**
-     * Get New Items.
-     *
-     * Retrieve the IDs of items recently added to the catalog.
-     *
-     * @param int     $page    Page number of results to retrieve (counting starts at 1)
-     * @param int     $limit   The size of each page of results to retrieve
-     * @param int     $daysOld The maximum age of records to retrieve in days (max. 30)
-     * @param ?string $fundId  optional fund ID to use for limiting results (use a value
-     * returned by getFunds, or exclude for no limit); note that "fund" may be a
-     * misnomer - if funds are not an appropriate way to limit your new item
-     * results, you can return a different set of values from getFunds. The
-     * important thing is that this parameter supports an ID returned by getFunds,
-     * whatever that may mean.
-     *
-     * @throws ILSException
-     * @return array       Associative array with 'count' and 'results' keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
-     * @deprecated
-     */
-    public function getNewItems($page, $limit, $daysOld, $fundId = null)
-    {
-        $items = [];
-
-        // Prevent unnecessary load on voyager
-        if ($daysOld > 30) {
-            $daysOld = 30;
-        }
-
-        $enddate = date('d-m-Y', strtotime('now'));
-        $startdate = date('d-m-Y', strtotime("-$daysOld day"));
-
-        $sql = 'select count(distinct BIB_ITM_NBR) as count ' .
-               'from CPY_ID ' .
-               "where CPY_ID.CRTN_DTE >= to_date('$startdate', 'dd-mm-yyyy') " .
-               "and CPY_ID.CRTN_DTE < to_date('$enddate', 'dd-mm-yyyy')";
-        try {
-            $sqlStmt = $this->db->prepare($sql);
-            $sqlStmt->execute();
-            $row = $sqlStmt->fetch(PDO::FETCH_ASSOC);
-            $items['count'] = $row['COUNT'];
-        } catch (PDOException $e) {
-            $this->throwAsIlsException($e);
-        }
-
-        $page = ($page) ? $page : 1;
-        $limit = ($limit) ? $limit : 20;
-        $startRow = (($page - 1) * $limit) + 1;
-        $endRow = ($page * $limit);
-        $sql = 'select * from ' .
-               '(select a.*, rownum rnum from ' .
-               '(select  CPY_ID.BIB_ITM_NBR  as BIB_ID, CPY_ID.CRTN_DTE ' .
-               'as CREATE_DATE ' .
-               'from CPY_ID ' .
-               "where CPY_ID.CRTN_DTE >= to_date('$startdate', 'dd-mm-yyyy') " .
-               "and CPY_ID.CRTN_DTE < to_date('$enddate', 'dd-mm-yyyy') " .
-               'group by CPY_ID.BIB_ITM_NBR, CPY_ID.CRTN_DTE ' .
-               'order by CPY_ID.CRTN_DTE desc) a ' .
-               "where rownum <= $endRow) " .
-               "where rnum >= $startRow";
-        try {
-            $sqlStmt = $this->db->prepare($sql);
-            $sqlStmt->execute();
-            while ($row = $sqlStmt->fetch(PDO::FETCH_ASSOC)) {
-                $items['results'][]['id'] = $row['BIB_ID'];
-            }
-        } catch (PDOException $e) {
-            $this->throwAsIlsException($e);
-        }
-        return $items;
-    }
-
-    /**
-     * Get Funds.
-     *
-     * Return a list of funds which may be used to limit the getNewItems list.
-     *
-     * @throws ILSException
-     * @return array An associative array with key = fund ID, value = fund name.
-     *
-     * @deprecated
-     */
-    public function getFunds()
-    {
-        $list = [];
-
-        $sql = 'select distinct * from ' .
-               '(select initcap(lower(FUND.FUND_NME)) as name from FUND) ' .
-               'order by name';
-        try {
-            $sqlStmt = $this->db->prepare($sql);
-            $sqlStmt->execute();
-            while ($row = $sqlStmt->fetch(PDO::FETCH_ASSOC)) {
-                $list[] = $row['NAME'];
-            }
-        } catch (PDOException $e) {
-            $this->throwAsIlsException($e);
-        }
-
-        return $list;
     }
 
     /**
@@ -875,9 +770,8 @@ class Amicus extends AbstractBase implements TranslatorAwareInterface
      *
      * @throws ILSException
      * @return array An array of associative arrays representing reserve items.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function findReserves($course, $inst, $dept)
     {
         $recordList = [];

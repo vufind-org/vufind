@@ -30,8 +30,8 @@
 namespace VuFind\Search\Solr;
 
 use VuFindSearch\Command\SearchCommand;
-use VuFindSearch\Query\AbstractQuery;
 use VuFindSearch\Query\QueryGroup;
+use VuFindSearch\Query\QueryInterface;
 
 use function count;
 
@@ -49,73 +49,55 @@ class Results extends \VuFind\Search\Base\Results
 {
     /**
      * Field facets.
-     *
-     * @var array
      */
-    protected $responseFacets = null;
+    protected ?array $responseFacets = null;
 
     /**
      * Query facets.
-     *
-     * @var array
      */
-    protected $responseQueryFacets = null;
+    protected ?array $responseQueryFacets = null;
 
     /**
      * Pivot facets.
-     *
-     * @var array
      */
-    protected $responsePivotFacets = null;
+    protected ?array $responsePivotFacets = null;
 
     /**
      * Counts of filtered-out facet values, indexed by field name.
      */
-    protected $filteredFacetCounts = null;
+    protected ?array $filteredFacetCounts = null;
 
     /**
      * Search backend identifier.
-     *
-     * @var string
      */
-    protected $backendId = 'Solr';
+    protected ?string $backendId = 'Solr';
 
     /**
      * Currently used spelling query, if any.
-     *
-     * @var string
      */
-    protected $spellingQuery = '';
+    protected string $spellingQuery = '';
 
     /**
      * Class to process spelling.
-     *
-     * @var SpellingProcessor
      */
-    protected $spellingProcessor = null;
+    protected ?SpellingProcessor $spellingProcessor = null;
 
     /**
      * CursorMark used for deep paging (e.g. OAI-PMH Server).
      * Set to '*' to start paging a request and use the new value returned from the
      * search request for the next request.
-     *
-     * @var null|string
      */
-    protected $cursorMark = null;
+    protected ?string $cursorMark = null;
 
     /**
      * Highest relevance of all the results.
-     *
-     * @var null|float
      */
-    protected $maxScore = null;
+    protected ?float $maxScore = null;
 
     /**
      * Get spelling processor.
-     *
-     * @return SpellingProcessor
      */
-    public function getSpellingProcessor()
+    public function getSpellingProcessor(): SpellingProcessor
     {
         if (null === $this->spellingProcessor) {
             $this->spellingProcessor = new SpellingProcessor();
@@ -127,20 +109,16 @@ class Results extends \VuFind\Search\Base\Results
      * Set spelling processor.
      *
      * @param SpellingProcessor $processor Spelling processor
-     *
-     * @return void
      */
-    public function setSpellingProcessor(SpellingProcessor $processor)
+    public function setSpellingProcessor(SpellingProcessor $processor): void
     {
         $this->spellingProcessor = $processor;
     }
 
     /**
      * Get cursorMark.
-     *
-     * @return null|string
      */
-    public function getCursorMark()
+    public function getCursorMark(): ?string
     {
         return $this->cursorMark;
     }
@@ -148,36 +126,30 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Set cursorMark.
      *
-     * @param null|string $cursorMark New cursor mark
-     *
-     * @return void
+     * @param ?string $cursorMark New cursor mark
      */
-    public function setCursorMark($cursorMark)
+    public function setCursorMark(?string $cursorMark): void
     {
         $this->cursorMark = $cursorMark;
     }
 
     /**
      * Get an array of the record ID mapped to its score, or to null if it has no score.
-     *
-     * @return array
      */
-    public function getScores()
+    public function getScores(): array
     {
         $scoreMap = [];
         foreach ($this->results as $record) {
             $data = $record->getRawData();
-            $scoreMap[$record->getUniqueId()] = $data['score'] ?? null;
+            $scoreMap[$record->getUniqueID()] = $data['score'] ?? null;
         }
         return $scoreMap;
     }
 
     /**
      * Getting the highest relevance of all the results.
-     *
-     * @return null|float
      */
-    public function getMaxScore()
+    public function getMaxScore(): ?float
     {
         return $this->maxScore;
     }
@@ -185,10 +157,8 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
-    protected function performSearch()
+    protected function performSearch(): void
     {
         $query  = $this->getParams()->getQuery();
         $limit  = $this->getParams()->getLimit();
@@ -241,6 +211,7 @@ class Results extends \VuFind\Search\Base\Results
         $this->filteredFacetCounts = $collection->getFilteredFacetCounts();
         $this->responseQueryFacets = $collection->getQueryFacets();
         $this->responsePivotFacets = $collection->getPivotFacets();
+        $this->fieldStats = $collection->getFieldStats();
         $this->resultTotal = $collection->getTotal();
         $this->maxScore = $collection->getMaxScore();
 
@@ -265,11 +236,11 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Try to fix a query that caused a parser error.
      *
-     * @param AbstractQuery $query Bad query
+     * @param QueryInterface $query Bad query
      *
-     * @return bool|AbstractQuery  Fixed query, or false if no solution is found.
+     * @return ?QueryInterface  Fixed query, or null if no solution is found.
      */
-    protected function fixBadQuery(AbstractQuery $query)
+    protected function fixBadQuery(QueryInterface $query): ?QueryInterface
     {
         if ($query instanceof QueryGroup) {
             return $this->fixBadQueryGroup($query);
@@ -286,7 +257,7 @@ class Results extends \VuFind\Search\Base\Results
                 return $query;
             }
         }
-        return false;
+        return null;
     }
 
     /**
@@ -294,9 +265,9 @@ class Results extends \VuFind\Search\Base\Results
      *
      * @param QueryGroup $query Query to fix
      *
-     * @return bool|QueryGroup  Fixed query, or false if no solution is found.
+     * @return ?QueryGroup  Fixed query, or null if no solution is found.
      */
-    protected function fixBadQueryGroup(QueryGroup $query)
+    protected function fixBadQueryGroup(QueryGroup $query): ?QueryGroup
     {
         $newQueries = [];
         $fixed = false;
@@ -321,7 +292,7 @@ class Results extends \VuFind\Search\Base\Results
         }
 
         // If we got this far, nothing was changed -- report failure:
-        return false;
+        return null;
     }
 
     /**
@@ -330,7 +301,7 @@ class Results extends \VuFind\Search\Base\Results
      *
      * @return array Spelling suggestion data arrays
      */
-    public function getSpellingSuggestions()
+    public function getSpellingSuggestions(): array
     {
         return $this->getSpellingProcessor()->processSuggestions(
             $this->getRawSuggestions(),
@@ -342,12 +313,12 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Returns the stored list of facets for the last search.
      *
-     * @param array $filter Array of field => on-screen description listing
+     * @param ?array $filter Array of field => on-screen description listing
      * all of the desired facet fields; set to null to get all configured values.
      *
      * @return array        Facets data arrays
      */
-    public function getFacetList($filter = null)
+    public function getFacetList(?array $filter = null): array
     {
         if (null === $this->responseFacets) {
             $this->performAndProcessSearch();
@@ -358,8 +329,6 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Get counts of facet values filtered out by the HideFacetValueListener,
      * indexed by field name.
-     *
-     * @return array
      */
     public function getFilteredFacetCounts(): array
     {
@@ -372,26 +341,26 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Get complete facet counts for several index fields.
      *
-     * @param array  $facetfields  name of the Solr fields to return facets for
-     * @param bool   $removeFilter Clear existing filters from selected fields (true)
+     * @param array   $facetfields  name of the Solr fields to return facets for
+     * @param bool    $removeFilter Clear existing filters from selected fields (true)
      * or retain them (false)?
-     * @param int    $limit        A limit for the number of facets returned, this
+     * @param int     $limit        A limit for the number of facets returned, this
      * may be useful for very large amounts of facets that can break the JSON parse
      * method because of PHP out of memory exceptions (default = -1, no limit).
-     * @param string $facetSort    A facet sort value to use (null to retain current)
-     * @param int    $page         1 based. Offsets results by limit.
-     * @param bool   $ored         Whether or not facet is an OR facet or not
+     * @param ?string $facetSort    A facet sort value to use (null to retain current)
+     * @param ?int    $page         1 based. Offsets results by limit.
+     * @param bool    $ored         Whether or not facet is an OR facet or not
      *
      * @return array list facet values for each index field with label and more bool
      */
     public function getPartialFieldFacets(
-        $facetfields,
-        $removeFilter = true,
-        $limit = -1,
-        $facetSort = null,
-        $page = null,
-        $ored = false
-    ) {
+        array $facetfields,
+        bool $removeFilter = true,
+        int $limit = -1,
+        ?string $facetSort = null,
+        ?int $page = null,
+        bool $ored = false
+    ): array {
         $clone = clone $this;
         $params = $clone->getParams();
 
@@ -400,7 +369,7 @@ class Results extends \VuFind\Search\Base\Results
         $params->setFacetLimit($limit);
         // Clear field-specific limits, as they can interfere with retrieval:
         $params->setFacetLimitByField([]);
-        if (null !== $page && $limit != -1) {
+        if (null !== $page && $limit !== -1) {
             $offset = ($page - 1) * $limit;
             $params->setFacetOffset($offset);
             // Return limit plus one so we know there's another page
@@ -455,9 +424,9 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Returns data on pivot facets for the last search.
      *
-     * @return ArrayObject        Flare-formatted object
+     * @return array Flare-formatted array
      */
-    public function getPivotFacetList()
+    public function getPivotFacetList(): array
     {
         // Make sure we have processed the search before proceeding:
         if (null === $this->responseFacets) {
@@ -465,10 +434,10 @@ class Results extends \VuFind\Search\Base\Results
         }
 
         // Start building the flare object:
-        $flare = new \stdClass();
-        $flare->name = 'flare';
-        $flare->total = $this->resultTotal;
-        $flare->children = $this->responsePivotFacets;
-        return $flare;
+        return [
+            'name' => 'flare',
+            'total' => $this->resultTotal,
+            'children' => $this->responsePivotFacets,
+        ];
     }
 }

@@ -30,8 +30,8 @@
 namespace VuFind\View\Helper\Root;
 
 use Laminas\Cache\Storage\StorageInterface;
-use Laminas\View\Helper\AbstractHelper;
 use Laminas\View\Helper\EscapeHtmlAttr;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function in_array;
 use function is_string;
@@ -45,15 +45,8 @@ use function is_string;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class Icon extends AbstractHelper
+class Icon
 {
-    /**
-     * Icon config from theme.config.php.
-     *
-     * @var array
-     */
-    protected $config;
-
     /**
      * Default icon set.
      *
@@ -76,27 +69,6 @@ class Icon extends AbstractHelper
     protected $iconMap;
 
     /**
-     * Cache for icons.
-     *
-     * @var StorageInterface
-     */
-    protected $cache;
-
-    /**
-     * Escape helper.
-     *
-     * @var EscapeHtmlAttr
-     */
-    protected $esc;
-
-    /**
-     * Are we in right to left text mode?
-     *
-     * @var bool
-     */
-    protected $rtl;
-
-    /**
      * Prevent extra work by only appending the stylesheet once.
      *
      * @var bool
@@ -106,24 +78,22 @@ class Icon extends AbstractHelper
     /**
      * Constructor.
      *
-     * @param array            $config  Icon configuration
-     * @param StorageInterface $cache   Cache instance
-     * @param EscapeHtmlAttr   $escAttr EscapeHtmlAttr view helper
-     * @param bool             $rtl     Are we in right to left text mode?
+     * @param array                     $config           Icon configuration
+     * @param StorageInterface          $cache            Cache instance
+     * @param EscapeHtmlAttr            $esc              EscapeHtmlAttr view helper
+     * @param TemplateRendererInterface $templateRenderer Template renderer
+     * @param bool                      $rtl              Are we in right to left text mode?
      */
     public function __construct(
-        array $config,
-        StorageInterface $cache,
-        EscapeHtmlAttr $escAttr,
-        bool $rtl = false
+        protected array $config,
+        protected StorageInterface $cache,
+        protected EscapeHtmlAttr $esc,
+        protected TemplateRendererInterface $templateRenderer,
+        protected bool $rtl = false
     ) {
-        $this->config = $config;
         $this->defaultSet = $this->config['defaultSet'] ?? 'FontAwesome';
         $this->defaultTemplate = $this->config['defaultTemplate'] ?? 'font';
         $this->iconMap = $this->config['aliases'] ?? [];
-        $this->cache = $cache;
-        $this->esc = $escAttr;
-        $this->rtl = $rtl;
     }
 
     /**
@@ -132,8 +102,6 @@ class Icon extends AbstractHelper
      *
      * @param string $name       Icon name or key from theme.config.php
      * @param array  $aliasTrail Safety mechanism to prevent circular aliases
-     *
-     * @return array
      */
     protected function mapIcon(string $name, $aliasTrail = []): array
     {
@@ -172,8 +140,6 @@ class Icon extends AbstractHelper
      * Broken out for easier customization.
      *
      * @param array $attrs Additional HTML attributes for the HTML tag
-     *
-     * @return string
      */
     protected function compileAttrs(array $attrs): string
     {
@@ -193,8 +159,6 @@ class Icon extends AbstractHelper
      *
      * @param string $name  Icon name or key from theme.config.php
      * @param array  $attrs Additional HTML attributes for the HTML tag
-     *
-     * @return string
      */
     protected function cacheKey(string $name, $attrs = []): string
     {
@@ -210,8 +174,6 @@ class Icon extends AbstractHelper
      *
      * @param string       $name  Which icon?
      * @param array|string $attrs Additional HTML attributes
-     *
-     * @return string
      */
     public function __invoke(string $name, $attrs = []): string
     {
@@ -223,15 +185,15 @@ class Icon extends AbstractHelper
         $cacheKey = $this->cacheKey($name, $attrs);
         $cached = $this->cache->getItem($cacheKey);
 
-        if ($cached == null) {
+        if ($cached === null) {
             [$icon, $set, $template, $class] = $this->mapIcon($name);
             $attrs['class'] = trim(($attrs['class'] ?? '') . ' ' . $class);
 
             // Surface set config and add icon and attrs
             $cached = trim(
-                $this->getView()->render(
-                    'Helpers/icons/' . $template,
-                    array_merge(
+                $this->templateRenderer->renderTemplateAsString(
+                    template: 'Helpers/icons/' . $template,
+                    params: array_merge(
                         $this->config['sets'][$set] ?? [],
                         [
                             'icon' => $icon,

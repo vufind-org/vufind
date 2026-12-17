@@ -32,6 +32,7 @@
 
 namespace VuFind\ILS\Driver;
 
+use Composer\Semver\Comparator;
 use VuFind\Date\DateException;
 use VuFind\Exception\AuthToken as AuthTokenException;
 use VuFind\Exception\ILS as ILSException;
@@ -276,6 +277,13 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
     protected $includeSuspendedHoldsInQueueLength = false;
 
     /**
+     * Koha version.
+     *
+     * 20.05 is the oldest we support and is used as default.
+     */
+    protected string $kohaVersion = '20.05';
+
+    /**
      * Constructor.
      *
      * @param \VuFind\Date\Converter $dateConverter     Date converter object
@@ -364,6 +372,10 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
         $this->includeSuspendedHoldsInQueueLength
             = $this->config['Holdings']['includeSuspendedHoldsInQueueLength'] ?? false;
 
+        if ($kohaVersion = $this->config['Catalog']['kohaVersion'] ?? null) {
+            $this->kohaVersion = $kohaVersion;
+        }
+
         // Init session cache for session-specific data
         $namespace = md5($this->config['Catalog']['host']);
         $factory = $this->sessionFactory;
@@ -434,9 +446,8 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * @return array         On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         return $this->getItemStatusesForBiblio($id, $patron, $options);
@@ -451,36 +462,11 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * @param string $id The record id to retrieve the info for
      *
      * @return mixed     An array with the acquisitions data on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         return [];
-    }
-
-    /**
-     * Get New Items.
-     *
-     * Retrieve the IDs of items recently added to the catalog.
-     *
-     * @param int     $page    Page number of results to retrieve (counting starts at 1)
-     * @param int     $limit   The size of each page of results to retrieve
-     * @param int     $daysOld The maximum age of records to retrieve in days (max. 30)
-     * @param ?string $fundId  optional fund ID to use for limiting results (use a value
-     * returned by getFunds, or exclude for no limit); note that "fund" may be a
-     * misnomer - if funds are not an appropriate way to limit your new item
-     * results, you can return a different set of values from getFunds. The
-     * important thing is that this parameter supports an ID returned by getFunds,
-     * whatever that may mean.
-     *
-     * @return array       Associative array with 'count' and 'results' keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
-     */
-    public function getNewItems($page, $limit, $daysOld, $fundId = null)
-    {
-        return ['count' => 0, 'results' => []];
     }
 
     /**
@@ -605,8 +591,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      *
      * @return ?array          Associative array of patron info on successful login,
      * null on unsuccessful login.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function patronLogin($username, $password)
     {
@@ -878,6 +862,20 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      */
     public function getMyHolds($patron)
     {
+        $embedBiblios = Comparator::greaterThanOrEqualTo($this->kohaVersion, '23.11');
+        $embedItems = Comparator::greaterThanOrEqualTo($this->kohaVersion, '25.11');
+
+        $embed = [];
+        if ($embedBiblios) {
+            $embed[] = 'biblio';
+        }
+        if ($embedItems) {
+            $embed[] = 'item';
+        }
+        $headers = $embed ? [
+            'x-koha-embed' => implode(',', $embed),
+        ] : [];
+
         $result = $this->makeRequest(
             [
                 'path' => 'v1/holds',
@@ -886,16 +884,17 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
                     '_match' => 'exact',
                     '_per_page' => -1,
                 ],
+                'headers' => $headers,
             ]
         );
 
         $holds = [];
         foreach ($result['data'] as $entry) {
-            $biblio = $this->getBiblio($entry['biblio_id']);
+            $biblio = $embedBiblios ? $entry['biblio'] : $this->getBiblio($entry['biblio_id']);
             $frozen = !empty($entry['suspended']);
             $volume = '';
             if ($entry['item_id'] ?? null) {
-                $item = $this->getItem($entry['item_id']);
+                $item = $embedItems ? $entry['item'] : $this->getItem($entry['item_id']);
                 $volume = $item['serial_issue_number'];
             }
             $available = !empty($entry['waiting_date']);
@@ -1061,8 +1060,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * @throws ILSException
      * @return array        An array of associative arrays with locationID and
      * locationDisplay keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getPickUpLocations($patron = false, $holdDetails = null)
     {
@@ -1181,9 +1178,8 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      *
      * @return false|string      The default pickup location for the patron or false
      * if the user has to choose.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getDefaultPickUpLocation($patron = false, $holdDetails = null)
     {
         return $this->defaultPickUpLocation;
@@ -1357,9 +1353,8 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * @param array $patron       Patron array
      *
      * @return array Associative array of the results
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function updateHolds(
         array $holdsDetails,
         array $fields,
@@ -1494,9 +1489,8 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * @param array $patron  Patron information from patronLogin
      *
      * @return string Data for use in a form field
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getCancelStorageRetrievalRequestDetails($details, $patron)
     {
         return $details['item_id'];
@@ -1733,9 +1727,8 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      *
      * @throws ILSException
      * @return array Associative array with keys success (bool, always) and reason (string, on error)
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function registerPayment(
         array $patron,
         int $amount,
@@ -1932,8 +1925,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * driver's getURLs method) for the specified bibliographic record.
      *
      * @param string $id Bibliographic record ID
-     *
-     * @return array
      */
     public function getUrlsForRecord(string $id): array
     {
@@ -1957,14 +1948,12 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * @param array  $params   Optional feature-specific parameters (array)
      *
      * @return array An array with key-value pairs.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getConfig($function, $params = [])
+    public function getConfig(string $function, array $params = []): array
     {
         if ('getMyTransactionHistory' === $function) {
             if (empty($this->config['TransactionHistory']['enabled'])) {
-                return false;
+                return [];
             }
             $limit = $this->config['TransactionHistory']['max_page_size'] ?? 100;
             return [
@@ -2009,10 +1998,10 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
         }
         if ('getPasswordRecoveryData' === $function || 'resetPassword' === $function) {
             $config = $this->config['PasswordRecovery'] ?? [];
-            return ($config['enabled'] ?? false) ? $config : false;
+            return ($config['enabled'] ?? false) ? $config : [];
         }
 
-        return $this->config[$function] ?? false;
+        return $this->config[$function] ?? [];
     }
 
     /**
@@ -2024,9 +2013,8 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      *
      * @return bool True if the method can be called with the given parameters,
      * false otherwise.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function supportsMethod($method, $params)
     {
         // Special case: change password is only available if properly configured.
@@ -2438,9 +2426,8 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * @param array  $item Item
      *
      * @return string
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getStatusCodeItemCheckedOut($code, $data, $item)
     {
         $overdue = false;
@@ -2463,21 +2450,18 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * @param array  $item Item
      *
      * @return string
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getStatusCodeItemNotForLoanOrLost($code, $data, $item)
     {
-        // NotForLoan and Lost are special: status has a library-specific
-        // status number. Allow mapping of different status numbers
-        // separately (e.g. Item::NotForLoan with status number 4
-        // is mapped with key Item::NotForLoan4):
+        // NotForLoan and Lost are special: status has a library-specific status number. Allow mapping of different
+        // status numbers separately (e.g. Item::NotForLoan with status number 4 is mapped with key Item::NotForLoan4):
         $statusKey = $code . ($data['status'] ?? '-');
-        // Replace ':' in status key if used as status since ':' is
-        // the namespace separator in translatable strings:
-        return $this->itemStatusMappings[$statusKey]
-            ?? $this->getPrefixedMessage($data['code'])
-            ?? $this->getPrefixedMessage(str_replace(':', '_', $statusKey));
+        if (null !== ($status = $this->itemStatusMappings[$statusKey] ?? null)) {
+            return $status;
+        }
+        // Replace ':' in status key if used as status since ':' is the namespace separator in translatable strings:
+        return $this->getPrefixedMessage($data['code'] ?? str_replace(':', '_', $statusKey));
     }
 
     /**
@@ -2488,9 +2472,8 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * @param array  $item Item
      *
      * @return string
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getStatusCodeItemTransfer($code, $data, $item)
     {
         if (isset($data['to_library'])) {
@@ -3123,8 +3106,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * Check if a fine is payable.
      *
      * @param array $fine Fine
-     *
-     * @return bool
      */
     protected function fineIsPayable(array $fine): bool
     {
@@ -3139,8 +3120,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * Check if a fine should completely block payment.
      *
      * @param array $fine Fine
-     *
-     * @return bool
      */
     protected function fineBlocksPayment(array $fine): bool
     {
@@ -3158,9 +3137,8 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * @param array $kohaFine Koha fine entry
      *
      * @return int 1/100ths of a percent
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getFineTaxRate(array $fine, array $kohaFine): int
     {
         $code = trim($kohaFine['debit_type']) ?? '';
@@ -3171,8 +3149,6 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
      * Add translation prefix to a given message.
      *
      * @param string $msg Message
-     *
-     * @return string
      */
     protected function getPrefixedMessage(string $msg): string
     {

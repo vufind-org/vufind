@@ -29,6 +29,8 @@
 
 namespace VuFindTest\Integration\View\Helper\Root;
 
+use VuFind\Http\RouteHelper;
+use VuFind\Http\ServerUrlHelper;
 use VuFind\View\Helper\Root\ResultFeed;
 
 /**
@@ -49,22 +51,17 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
         // Give up if we're not running in CI:
         if (!$this->continuousIntegrationRunning()) {
             $this->markTestSkipped('Continuous integration not running.');
-            return;
         }
     }
 
     /**
      * Get plugins to register to support view helper being tested.
-     *
-     * @return array
      */
     protected function getPlugins(): array
     {
@@ -74,27 +71,33 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
         $record = $this->createMock(\VuFind\View\Helper\Root\Record::class);
         $record->method('__invoke')->willReturn($record);
         $record->method('getLinkDetails')->willReturn([['url' => 'http://driver-url']]);
+        $router = new \VuFind\Record\Router([]);
+        $memory = $this->createMock(\VuFind\Search\Memory::class);
+        $url = $this->createMock(\VuFind\View\Helper\Root\Url::class);
+        $url->method('__invoke')->willReturn('test/url');
+        $searchOptionsManager = $this->createMock(\VuFind\Search\Options\PluginManager::class);
+        $translate = $this->createMock(\VuFind\View\Helper\Root\Translate::class);
+        $truncate = $this->createMock(\VuFind\View\Helper\Root\Truncate::class);
+        $escapeHtml = $this->createMock(\Laminas\View\Helper\EscapeHtml::class);
 
         $recordLinker = $this->getMockBuilder(\VuFind\View\Helper\Root\RecordLinker::class)
-            ->setConstructorArgs(
-                [
-                    new \VuFind\Record\Router(
-                        new \VuFind\Config\Config([])
-                    ),
-                ]
-            )->getMock();
+            ->setConstructorArgs([
+                $router,
+                $memory,
+                new RouteHelper(fn () => $url),
+                $searchOptionsManager,
+                $translate,
+                $truncate,
+                $escapeHtml,
+            ])
+            ->getMock();
         $recordLinker->method('getUrl')->willReturn('test/url');
 
-        $serverUrl = $this->createMock(\Laminas\View\Helper\ServerUrl::class);
-        $serverUrl->method('__invoke')->willReturn('http://server/url');
-
-        return compact('currentPath', 'record', 'recordLinker') + ['serverurl' => $serverUrl];
+        return compact('currentPath', 'record', 'recordLinker');
     }
 
     /**
      * Data provider for testRSS.
-     *
-     * @return \Iterator
      */
     public static function rssProvider(): \Iterator
     {
@@ -110,8 +113,6 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $options      Options to pass to the ResultFeed object.
      * @param string $expectedLink The link URL we expect to find in the first result in the feed.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('rssProvider')]
     public function testRSS(array $options, string $expectedLink): void
@@ -119,16 +120,26 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
         // Set up a request -- we'll sort by title to ensure a predictable order
         // for the result list (relevance or last_indexed may lead to unstable test
         // cases).
-        $request = new \Laminas\Stdlib\Parameters();
-        $request->set('lookfor', 'id:testbug2 OR id:testsample1');
-        $request->set('skip_rss_sort', 1);
-        $request->set('sort', 'title');
-        $request->set('view', 'rss');
+        $request = [
+            'lookfor' => 'id:testbug2 OR id:testsample1',
+            'skip_rss_sort' => 1,
+            'sort' => 'title',
+            'view' => 'rss',
+        ];
 
         $results = $this->getResultsObject();
         $results->getParams()->initFromRequest($request);
+        $plugins = $this->getPlugins();
+        $serverUrlHelper = $this->createMock(ServerUrlHelper::class);
+        $serverUrlHelper->method('getUrlForPath')->willReturn('http://server/url');
 
-        $helper = new ResultFeed($options);
+        $helper = new ResultFeed(
+            $serverUrlHelper,
+            $plugins['currentPath'],
+            $plugins['recordLinker'],
+            $plugins['record'],
+            $options
+        );
         $helper->registerExtensions(new \VuFindTest\Container\MockContainer($this));
         $translator = $this->getMockTranslator(
             [
@@ -140,7 +151,6 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
             ]
         );
         $helper->setTranslator($translator);
-        $helper->setView($this->getPhpRenderer($this->getPlugins()));
         $feed = $helper($results, '/test/path');
         $this->assertIsObject($feed);
         $rss = $feed->export('rss');

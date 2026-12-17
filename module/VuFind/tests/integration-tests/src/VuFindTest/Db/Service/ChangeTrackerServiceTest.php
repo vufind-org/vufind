@@ -49,22 +49,17 @@ final class ChangeTrackerServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
         // Give up if we're not running in CI:
         if (!$this->continuousIntegrationRunning()) {
             $this->markTestSkipped('Continuous integration not running.');
-            return;
         }
     }
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -73,8 +68,6 @@ final class ChangeTrackerServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that appropriate values were created by the standard test environment setup.
-     *
-     * @return void
      */
     public function testMarcIndexingSucceeded(): void
     {
@@ -92,8 +85,6 @@ final class ChangeTrackerServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test change tracking.
-     *
-     * @return void
      */
     public function testChangeTracker(): void
     {

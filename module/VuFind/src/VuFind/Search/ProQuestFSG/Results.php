@@ -44,25 +44,19 @@ class Results extends \VuFind\Search\Base\Results
 {
     /**
      * Search backend identifier.
-     *
-     * @var string
      */
-    protected $backendId = 'ProQuestFSG';
+    protected ?string $backendId = 'ProQuestFSG';
 
     /**
      * Facets returned in search response.
-     *
-     * @var array
      */
-    protected $responseFacets = null;
+    protected ?array $responseFacets = null;
 
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
-    protected function performSearch()
+    protected function performSearch(): void
     {
         $query  = $this->getParams()->getQuery();
         $allTerms = $query->getAllTerms();
@@ -96,8 +90,6 @@ class Results extends \VuFind\Search\Base\Results
      * Store an empty response with an error message instead of performing a search.
      *
      * @param string|array $error Error message(s) to display to user.
-     *
-     * @return void
      */
     protected function storeErrorResponse(string|array $error): void
     {
@@ -108,12 +100,12 @@ class Results extends \VuFind\Search\Base\Results
     /**
      * Returns the stored list of facets for the last search.
      *
-     * @param array $filter Array of field => on-screen description listing
+     * @param ?array $filter Array of field => on-screen description listing
      * all of the desired facet fields; set to null to get all configured values.
      *
      * @return array        Facets data arrays
      */
-    public function getFacetList($filter = null)
+    public function getFacetList(?array $filter = null): array
     {
         $activeFacets = $filter ?? $this->getParams()->getFacetConfig();
         if (!empty($activeFacets) && empty($this->responseFacets)) {

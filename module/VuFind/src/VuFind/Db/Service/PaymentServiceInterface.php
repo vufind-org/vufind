@@ -49,15 +49,11 @@ interface PaymentServiceInterface extends DbServiceInterface
 {
     /**
      * Create a Payment entity object.
-     *
-     * @return PaymentEntityInterface
      */
     public function createEntity(): PaymentEntityInterface;
 
     /**
      * Create a Payment entity object with "in progress" status.
-     *
-     * @return PaymentEntityInterface
      */
     public function createInProgressPayment(): PaymentEntityInterface;
 
@@ -65,8 +61,6 @@ interface PaymentServiceInterface extends DbServiceInterface
      * Retrieve a payment object.
      *
      * @param int $id Numeric ID for existing payment.
-     *
-     * @return ?PaymentEntityInterface
      */
     public function getPaymentById(int $id): ?PaymentEntityInterface;
 
@@ -74,8 +68,6 @@ interface PaymentServiceInterface extends DbServiceInterface
      * Get payment by local identifier.
      *
      * @param string $localIdentifier Payment identifier
-     *
-     * @return ?PaymentEntityInterface
      */
     public function getPaymentByLocalIdentifier(string $localIdentifier): ?PaymentEntityInterface;
 
@@ -83,8 +75,6 @@ interface PaymentServiceInterface extends DbServiceInterface
      * Get last paid payment for a patron.
      *
      * @param string $catUsername Patron's catalog username
-     *
-     * @return ?PaymentEntityInterface
      */
     public function getLastPaidPaymentForPatron(string $catUsername): ?PaymentEntityInterface;
 
@@ -92,8 +82,6 @@ interface PaymentServiceInterface extends DbServiceInterface
      * Get latest paid payment that requires registration for the patron.
      *
      * @param string $catUsername Patron's catalog username
-     *
-     * @return ?PaymentEntityInterface
      */
     public function getPaidPaymentInProgressForPatron(string $catUsername): ?PaymentEntityInterface;
 
@@ -102,8 +90,6 @@ interface PaymentServiceInterface extends DbServiceInterface
      *
      * @param string $catUsername        Patron's catalog username
      * @param int    $paymentMaxDuration Max duration for a payment in minutes
-     *
-     * @return ?PaymentEntityInterface
      */
     public function getStartedPaymentForPatron(
         string $catUsername,
@@ -142,8 +128,6 @@ interface PaymentServiceInterface extends DbServiceInterface
      * @param ?DateTime       $paidUntil        End of payment date range (optional filter)
      * @param ?int            $page             Current page (optional)
      * @param int             $limit            Limit per page (optional)
-     *
-     * @return Paginator
      */
     public function getPaymentPaginator(
         array $statuses = [],
@@ -161,8 +145,6 @@ interface PaymentServiceInterface extends DbServiceInterface
 
     /**
      * Get a list of unique source ILS values.
-     *
-     * @return array
      */
     public function getUniqueSourceIlsList(): array;
 
@@ -170,8 +152,6 @@ interface PaymentServiceInterface extends DbServiceInterface
      * Refresh an entity from the database.
      *
      * @param PaymentEntityInterface $entity Entity to refresh.
-     *
-     * @return void
      */
     public function refreshEntity(PaymentEntityInterface $entity): void;
 }

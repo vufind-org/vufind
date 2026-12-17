@@ -35,8 +35,6 @@
 
 namespace VuFind\Session;
 
-use VuFind\Config\Config;
-
 /**
  * Redis session handler.
  *
@@ -70,13 +68,13 @@ class Redis extends AbstractBase
      * Constructor.
      *
      * @param \Credis_Client $connection Redis connection object
-     * @param ?Config        $config     Session configuration ([Session] section of
+     * @param ?array         $config     Session configuration ([Session] section of
      * config.ini)
      */
-    public function __construct(\Credis_Client $connection, ?Config $config = null)
+    public function __construct(\Credis_Client $connection, ?array $config = null)
     {
         parent::__construct($config);
-        $this->redisVersion = (int)($config->redis_version ?? 3);
+        $this->redisVersion = (int)($config['redis_version'] ?? 3);
         $this->connection = $connection;
         $this->retryOptions['retryCount'] = 2;
     }
@@ -86,8 +84,6 @@ class Redis extends AbstractBase
      * expected. Return empty string if there is no data to read.
      *
      * @param string $sessId The session ID to read
-     *
-     * @return string
      */
     public function read($sessId): string
     {
@@ -104,8 +100,6 @@ class Redis extends AbstractBase
      *
      * @param string $sessId The current session ID
      * @param string $data   The session data to write
-     *
-     * @return bool
      */
     protected function saveSession($sessId, $data): bool
     {
@@ -125,8 +119,6 @@ class Redis extends AbstractBase
      * session_destroy() and takes the session id as its only parameter.
      *
      * @param string $sessId The session ID to destroy
-     *
-     * @return bool
      */
     public function destroy($sessId): bool
     {

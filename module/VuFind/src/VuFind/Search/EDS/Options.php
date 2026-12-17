@@ -31,6 +31,7 @@
 
 namespace VuFind\Search\EDS;
 
+use Closure;
 use VuFind\Config\ConfigManagerInterface;
 
 use function in_array;
@@ -52,104 +53,80 @@ class Options extends AbstractEDSOptions
 
     /**
      * Default limit option.
-     *
-     * @var ?int
      */
-    protected $defaultLimit = null;
+    protected ?int $defaultLimit = null;
 
     /**
      * Available search mode options.
-     *
-     * @var array
      */
-    protected $modeOptions = [];
+    protected array $modeOptions = [];
 
     /**
      * Default search mode options.
-     *
-     * @var string
      */
-    protected $defaultMode = 'all';
+    protected string $defaultMode = 'all';
 
     /**
      * The search mode (null to use default mode).
-     *
-     * @var ?string
      */
-    protected $searchMode = null;
+    protected ?string $searchMode = null;
 
     /**
      * Default expanders to apply.
-     *
-     * @var array
      */
-    protected $defaultExpanders = [];
+    protected array $defaultExpanders = [];
 
     /**
      * Available expander options.
-     *
-     * @var array
      */
-    protected $expanderOptions = [];
+    protected array $expanderOptions = [];
 
     /**
      * Available limiter options.
-     *
-     * @var array
      */
-    protected $limiterOptions = [];
+    protected array $limiterOptions = [];
 
     /**
      * Limiters enabled on advanced search screen (empty for all available).
      *
      * @var string[]
      */
-    protected $advancedLimiters = [];
+    protected array $advancedLimiters = [];
 
     /**
      * Available Search Options from the API or null if not yet initialized.
-     *
-     * @var ?array
      */
-    protected $apiInfo;
+    protected ?array $apiInfo;
 
     /**
      * Callback to get available Search Options from the API.
-     *
-     * @var ?callable
      */
-    protected $apiInfoCallback = null;
+    protected ?Closure $apiInfoCallback = null;
 
     /**
      * Whether settings based on API info have been initialized.
-     *
-     * @var bool
      */
-    protected $apiOptionsInitialized = false;
+    protected bool $apiOptionsInitialized = false;
 
     /**
      * Limiters to display on the basic search screen.
-     *
-     * @var array
      */
-    protected $commonLimiters = [];
+    protected array $commonLimiters = [];
 
     /**
      * Expanders to display on the basic search screen.
-     *
-     * @var array
      */
-    protected $commonExpanders = [];
+    protected array $commonExpanders = [];
 
     /**
      * Constructor.
      *
      * @param ConfigManagerInterface $configManager Config manager
-     * @param array|callable         $apiInfo       API information or callback to retrieve it
+     * @param array|callable|null    $apiInfo       API information or callback to retrieve it
      */
     public function __construct(
         ConfigManagerInterface $configManager,
-        $apiInfo = null
+        array|callable|null $apiInfo = null
     ) {
         $this->searchIni = $this->facetsIni = 'EDS';
         $this->advancedFacetSettingsSection = 'Advanced_Facet_Settings';
@@ -159,7 +136,7 @@ class Options extends AbstractEDSOptions
         // avoid calling the API:
         if (is_callable($apiInfo)) {
             $this->apiInfo = null;
-            $this->apiInfoCallback = $apiInfo;
+            $this->apiInfoCallback = $apiInfo(...);
         } else {
             $this->apiInfo = $apiInfo ?? [];
             $this->setOptionsFromApi();
@@ -171,30 +148,24 @@ class Options extends AbstractEDSOptions
 
     /**
      * Basic 'getter' for advanced search handlers.
-     *
-     * @return array
      */
-    public function getAdvancedHandlers()
+    public function getAdvancedHandlers(): array
     {
         return $this->getApiProperty('advancedHandlers');
     }
 
     /**
      * Basic 'getter' for basic search handlers.
-     *
-     * @return array
      */
-    public function getBasicHandlers()
+    public function getBasicHandlers(): array
     {
         return $this->getApiProperty('basicHandlers');
     }
 
     /**
      * Get default search handler.
-     *
-     * @return string
      */
-    public function getDefaultHandler()
+    public function getDefaultHandler(): string
     {
         $this->setOptionsFromApi();
         return parent::getDefaultHandler();
@@ -202,20 +173,16 @@ class Options extends AbstractEDSOptions
 
     /**
      * Get an array of sort options.
-     *
-     * @return array
      */
-    public function getSortOptions()
+    public function getSortOptions(): array
     {
         return $this->getApiProperty('sortOptions');
     }
 
     /**
      * Get default limit setting.
-     *
-     * @return int
      */
-    public function getDefaultLimit()
+    public function getDefaultLimit(): int
     {
         return $this->getApiProperty('defaultLimit');
     }
@@ -225,7 +192,7 @@ class Options extends AbstractEDSOptions
      *
      * @return string the search mode
      */
-    public function getSearchMode()
+    public function getSearchMode(): string
     {
         return $this->searchMode ?? $this->getDefaultMode();
     }
@@ -234,71 +201,57 @@ class Options extends AbstractEDSOptions
      * Set the search mode.
      *
      * @param string $mode Mode
-     *
-     * @return void
      */
-    public function setSearchMode($mode)
+    public function setSearchMode(string $mode): void
     {
         $this->searchMode = $mode;
     }
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
-    public function getSearchAction()
+    public function getSearchAction(): string
     {
         return 'eds-search';
     }
 
     /**
      * Get an array of search mode options.
-     *
-     * @return array
      */
-    public function getModeOptions()
+    public function getModeOptions(): array
     {
         return $this->getApiProperty('modeOptions');
     }
 
     /**
      * Get the default search mode.
-     *
-     * @return string
      */
-    public function getDefaultMode()
+    public function getDefaultMode(): string
     {
         return $this->getApiProperty('defaultMode');
     }
 
     /**
      * Return the expander ids that have the default on flag set in admin.
-     *
-     * @return array
      */
-    public function getDefaultExpanders()
+    public function getDefaultExpanders(): array
     {
         return $this->getApiProperty('defaultExpanders');
     }
 
     /**
      * Return the route name of the action used for performing advanced searches.
-     * Returns false if the feature is not supported.
-     *
-     * @return string|bool
+     * Returns null if the feature is not supported.
      */
-    public function getAdvancedSearchAction()
+    public function getAdvancedSearchAction(): ?string
     {
         return 'eds-advanced';
     }
 
     /**
      * Set the search options from the Eds API Info methods results.
-     *
-     * @return void
      */
-    public function setOptionsFromApi()
+    public function setOptionsFromApi(): void
     {
         if ($this->apiOptionsInitialized) {
             return;
@@ -329,12 +282,12 @@ class Options extends AbstractEDSOptions
         $this->filterAndReorderProperty('Sorting', 'sortOptions');
 
         // Apply overrides from configuration:
-        $defaultMode = $this->searchSettings->General->default_mode ?? null;
+        $defaultMode = $this->searchSettings['General']['default_mode'] ?? null;
         if (null !== $defaultMode && isset($this->modeOptions[$defaultMode])) {
             $this->defaultMode = $defaultMode;
         }
 
-        $defaultSort = $this->searchSettings->General->default_sort ?? null;
+        $defaultSort = $this->searchSettings['General']['default_sort'] ?? null;
         if (null !== $defaultSort && isset($this->sortOptions[$defaultSort])) {
             $this->defaultSort = $defaultSort;
         }
@@ -360,8 +313,6 @@ class Options extends AbstractEDSOptions
      *
      * @param string $section  Configuration section to read
      * @param string $property Property of this object to read and/or modify.
-     *
-     * @return void
      */
     protected function filterAndReorderProperty(
         string $section,
@@ -392,8 +343,6 @@ class Options extends AbstractEDSOptions
      * @param string $setting Name of common setting
      * @param string $list    Name of property containing valid values
      * @param string $target  Name of property to populate
-     *
-     * @return void
      */
     protected function setCommonSettings(
         string $setting,
@@ -420,16 +369,14 @@ class Options extends AbstractEDSOptions
 
     /**
      * Load options from the configuration file.
-     *
-     * @return void
      */
-    protected function setOptionsFromConfig()
+    protected function setOptionsFromConfig(): void
     {
         if (null !== ($limit = $this->searchSettings['General']['default_limit'] ?? null)) {
             $this->defaultLimit = $limit;
         }
         if (null !== ($limitOptions = $this->searchSettings['General']['limit_options'] ?? null)) {
-            $this->limitOptions = $this->explodeListSetting($limitOptions);
+            $this->limitOptions = $this->explodeListSetting($limitOptions, 'intval');
         }
 
         // Set up highlighting preference
@@ -440,9 +387,6 @@ class Options extends AbstractEDSOptions
                 ? false
                 : (bool)$highlighting;
         }
-
-        // View preferences
-        $this->initViewOptions($this->searchSettings);
 
         // Load autocomplete preferences:
         $this->configureAutocomplete($this->searchSettings);
@@ -455,10 +399,8 @@ class Options extends AbstractEDSOptions
      * Map EBSCO sort labels to standard VuFind text.
      *
      * @param string $label Label to transform
-     *
-     * @return string
      */
-    protected function mapSortLabel($label)
+    protected function mapSortLabel(string $label): string
     {
         switch ($label) {
             case 'Date Newest':
@@ -472,10 +414,8 @@ class Options extends AbstractEDSOptions
 
     /**
      * Populate available search criteria from the EDS API Info method.
-     *
-     * @return void
      */
-    protected function populateSearchCriteria()
+    protected function populateSearchCriteria(): void
     {
         if (isset($this->apiInfo['AvailableSearchCriteria'])) {
             // Reference for readability:
@@ -562,10 +502,8 @@ class Options extends AbstractEDSOptions
      * Populate limiter values from the EDS API INFO method data.
      *
      * @param array $limiterValues Limiter values from the API
-     *
-     * @return array
      */
-    protected function populateLimiterValues(array $limiterValues)
+    protected function populateLimiterValues(array $limiterValues): ?array
     {
         $availableLimiterValues = [];
         foreach ($limiterValues as $limiterValue) {
@@ -585,10 +523,8 @@ class Options extends AbstractEDSOptions
      * in a member property.
      *
      * @param string $propertyName Name of the member property
-     *
-     * @return mixed
      */
-    protected function getApiProperty(string $propertyName)
+    protected function getApiProperty(string $propertyName): mixed
     {
         $this->setOptionsFromApi();
         return $this->$propertyName;
@@ -596,20 +532,16 @@ class Options extends AbstractEDSOptions
 
     /**
      * Returns the available limiters.
-     *
-     * @return array
      */
-    public function getAvailableLimiters()
+    public function getAvailableLimiters(): array
     {
         return $this->getApiProperty('limiterOptions');
     }
 
     /**
      * Returns the enabled limiters for the advanced search.
-     *
-     * @return array
      */
-    public function getAdvancedLimiters()
+    public function getAdvancedLimiters(): array
     {
         // Make sure that everything is labeled with an appropriate translation
         // string:
@@ -640,29 +572,29 @@ class Options extends AbstractEDSOptions
 
     /**
      * Returns the available expanders.
-     *
-     * @return array
      */
-    public function getAvailableExpanders()
+    public function getAvailableExpanders(): array
     {
         return $this->getApiProperty('expanderOptions');
     }
 
     /**
      * Sets the view settings from EDS API info method call data.
-     *
-     * @return void
      */
-    protected function populateViewSettings()
+    protected function populateViewSettings(): void
     {
         $settings = $this->apiInfo['ViewResultSettings'] ?? [];
         // default result Limit
         $this->defaultLimit ??= $settings['ResultsPerPage'] ?? 20;
 
+        $searchSettings = $this->searchSettings ?? [];
+
         // default view
-        if (null === $this->defaultView) {
-            $this->setConfiguredDefaultView('list_' . ($settings['ResultListView'] ?? 'brief'));
+        if (!isset($searchSettings['General']['default_view']) && $defaultView = $settings['ResultListView'] ?? null) {
+            $searchSettings['General']['default_view'] = 'list_' . $defaultView;
         }
+
+        $this->initViewOptions($searchSettings);
     }
 
     /**
@@ -670,10 +602,8 @@ class Options extends AbstractEDSOptions
      *
      * @param string $label   Translation string to look up
      * @param string $default Default to use if no translation found
-     *
-     * @return string
      */
-    protected function getLabelForCheckboxFilter($label, $default)
+    protected function getLabelForCheckboxFilter(string $label, string $default): string
     {
         // If translation doesn't change the label, we don't want to
         // display the non-human-readable version so we should instead
@@ -684,10 +614,8 @@ class Options extends AbstractEDSOptions
 
     /**
      * Obtain limiters to display on the basic search screen.
-     *
-     * @return array
      */
-    public function getSearchScreenLimiters()
+    public function getSearchScreenLimiters(): array
     {
         $ssLimiterOptions = [];
         $limiterOptions = $this->getApiProperty('limiterOptions');
@@ -707,10 +635,8 @@ class Options extends AbstractEDSOptions
 
     /**
      * Obtain expanders to display on the basic search screen.
-     *
-     * @return array
      */
-    public function getSearchScreenExpanders()
+    public function getSearchScreenExpanders(): array
     {
         $ssExpanderOptions = [];
         $expanderOptions = $this->getApiProperty('expanderOptions');
@@ -729,10 +655,8 @@ class Options extends AbstractEDSOptions
 
     /**
      * Get default filters to apply to an empty search.
-     *
-     * @return array
      */
-    public function getDefaultFilters()
+    public function getDefaultFilters(): array
     {
         // Populate defaults if not already set:
         if (!$this->defaultFilters) {
@@ -758,12 +682,18 @@ class Options extends AbstractEDSOptions
 
     /**
      * Get default view setting.
-     *
-     * @return string
      */
     protected function getConfiguredDefaultView(): string
     {
         // Note that getApiProperty() will retrieve any defaultView value set by setConfiguredDefaultView().
         return $this->getApiProperty('defaultView');
+    }
+
+    /**
+     * Get an array of view options.
+     */
+    public function getViewOptions(): array
+    {
+        return $this->getApiProperty('viewOptions');
     }
 }

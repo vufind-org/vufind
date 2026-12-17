@@ -56,7 +56,9 @@ class VuFindSitemap extends VuFind
     {
         $xmlFile = tempnam('/tmp', 'apt');
         $cmd = static::getApertureCommand($htmlFile, $xmlFile, 'filecrawler');
-        exec($cmd);
+        if ($process = proc_open(...$cmd)) {
+            proc_close($process);
+        }
 
         // If we failed to process the file, give up now:
         if (!file_exists($xmlFile)) {
@@ -285,6 +287,9 @@ class VuFindSitemap extends VuFind
         // Add other key values:
         $fields['url'] = $url;
         $fields['last_indexed'] = date('Y-m-d\TH:i:s\Z');
+
+        // Format the sortable title:
+        $fields['title_sort'] = static::stripArticles($fields['title'] ?? '');
 
         return $fields;
     }

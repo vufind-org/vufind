@@ -31,11 +31,10 @@ declare(strict_types=1);
 
 namespace VuFindTest\Auth;
 
+use Laminas\Session\ManagerInterface;
 use Laminas\Session\SaveHandler\SaveHandlerInterface;
-use Laminas\Session\SessionManager;
 use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Auth\LoginTokenManager;
-use VuFind\Config\Config;
 use VuFind\Cookie\CookieManager;
 use VuFind\Db\Entity\LoginTokenEntityInterface;
 use VuFind\Db\Entity\UserEntityInterface;
@@ -127,10 +126,8 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock user.
-     *
-     * @return User
      */
-    protected function getMockUser()
+    protected function getMockUser(): MockObject&UserEntityInterface
     {
         $user = $this->createMock(UserEntityInterface::class);
         $user->method('getId')->willReturn(0);
@@ -139,8 +136,6 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock Login Token.
-     *
-     * @return MockObject&LoginTokenEntityInterface
      */
     protected function getMockLoginToken(): MockObject&LoginTokenEntityInterface
     {
@@ -155,10 +150,8 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock user table.
-     *
-     * @return LoginTokenServiceInterface
      */
-    protected function getMockLoginTokenService()
+    protected function getMockLoginTokenService(): MockObject&LoginTokenServiceInterface
     {
         return $this->createMock(LoginTokenServiceInterface::class);
     }
@@ -167,8 +160,6 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
      * Get cookie manager.
      *
      * @param array $cookies Cookies
-     *
-     * @return CookieManager
      */
     protected function getCookieManager(array $cookies): CookieManager
     {
@@ -184,18 +175,18 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
     /**
      * Get login token.
      *
-     * @param CookieManager $cookieManager cookie manager
-     * @param LoginToken    $tokenTable    Login token table
-     * @param User          $userTable     User table
-     * @param bool          $browscapOk    Whether to emulate working browscap
+     * @param CookieManager              $cookieManager cookie manager
+     * @param LoginTokenServiceInterface $tokenTable    Login token table
+     * @param UserServiceInterface       $userTable     User table
+     * @param bool                       $browscapOk    Whether to emulate working browscap
      *
      * @return LoginTokenManager
      */
     protected function getLoginToken($cookieManager, $tokenTable, $userTable, $browscapOk)
     {
-        $config = new Config([]);
+        $config = [];
         $saveHandler = $this->createMock(SaveHandlerInterface::class);
-        $sessionManager = $this->createMock(SessionManager::class);
+        $sessionManager = $this->createMock(ManagerInterface::class);
         $sessionManager->method('getSaveHandler')->willReturn($saveHandler);
         $mailer = $this->createMock(\VuFind\Mailer\Mailer::class);
         $viewRenderer = $this->createMock(\Laminas\View\Renderer\RendererInterface::class);

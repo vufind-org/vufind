@@ -29,7 +29,6 @@
 
 namespace VuFindTest\Cover;
 
-use VuFind\Config\Config;
 use VuFind\Cover\Loader;
 use VuFind\Cover\Router;
 use VuFindHttp\HttpService;
@@ -125,8 +124,6 @@ class RouterTest extends \PHPUnit\Framework\TestCase
      * @param ?\VuFind\Content\Covers\PluginManager $manager     Plugin manager (null to create mock)
      * @param ?ThemeInfo                            $theme       Theme info object (null to create default)
      * @param ?HttpService                          $httpService HTTP client factory
-     *
-     * @return Loader
      */
     protected function getCoverLoader(
         array $config = [],
@@ -134,7 +131,6 @@ class RouterTest extends \PHPUnit\Framework\TestCase
         ?ThemeInfo $theme = null,
         ?HttpService $httpService = null
     ): Loader {
-        $config = new Config($config);
         $manager ??= $this->createMock(\VuFind\Content\Covers\PluginManager::class);
         $theme ??= new ThemeInfo($this->getThemeDir(), $this->testTheme);
         $httpService ??= $this->createMock(\VuFindHttp\HttpService::class);

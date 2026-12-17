@@ -29,7 +29,7 @@
 
 namespace VuFindTest\Cover;
 
-use VuFind\Config\Config;
+use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\Cover\Loader;
 use VuFindHttp\HttpService;
 use VuFindTheme\ThemeInfo;
@@ -165,6 +165,35 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
+     * Data provider for testPartialRecordIdentifiers().
+     *
+     * @return \Iterator<(int | string), mixed>
+     */
+    public static function partialRecordIdentifiersProvider(): \Iterator
+    {
+        yield 'recordid without source' => [['recordid' => 'foo']];
+        yield 'source without recordid' => [['source' => 'Solr']];
+    }
+
+    /**
+     * Test that having only one of recordid and source does not cause
+     * fetchFromAPI to throw an exception, and falls back to the fail image.
+     *
+     * @param array $settings Settings to pass to loadImage()
+     */
+    #[DataProvider('partialRecordIdentifiersProvider')]
+    public function testPartialRecordIdentifiers(array $settings): void
+    {
+        $manager = $this->createMock(\VuFind\Content\Covers\PluginManager::class);
+        // No identifiers should be usable, so no cover API lookups should occur.
+        $manager->expects($this->never())->method('get');
+        $loader = $this->getLoader([], $manager);
+        $loader->loadImage($settings);
+        $this->assertTrue($loader->hasLoadedUnavailable());
+        $this->assertSame(64, strlen($loader->getImage()));
+    }
+
+    /**
      * Get a loader object to test (may be a mock).
      *
      * @param array                                 $config      Configuration
@@ -172,8 +201,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
      * @param ?ThemeInfo                            $theme       Theme info object (null to create default)
      * @param ?HttpService                          $httpService HTTP client factory
      * @param array|false                           $mock        Array of functions to mock, or false for real object
-     *
-     * @return Loader
      */
     protected function getLoader(
         array $config = [],
@@ -182,7 +209,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
         ?HttpService $httpService = null,
         array|false $mock = false
     ): Loader {
-        $config = new Config($config);
         $manager ??= $this->createMock(\VuFind\Content\Covers\PluginManager::class);
         $theme ??= new ThemeInfo($this->getThemeDir(), $this->testTheme);
         $httpService ??= $this->createMock(\VuFindHttp\HttpService::class);

@@ -69,10 +69,8 @@ class Results extends BaseResults
      * Process a fuzzy tag query.
      *
      * @param string $q Raw query
-     *
-     * @return string
      */
-    protected function formatFuzzyQuery($q)
+    protected function formatFuzzyQuery(string $q): string
     {
         // Change unescaped asterisks to percent signs to translate more common
         // wildcard character into format used by database.
@@ -83,10 +81,8 @@ class Results extends BaseResults
      * Return resources associated with the user tag query.
      *
      * @param bool $fuzzy Is this a fuzzy query or an exact match?
-     *
-     * @return array
      */
-    protected function performTagSearch($fuzzy)
+    protected function performTagSearch(bool $fuzzy): array
     {
         $query = $fuzzy
             ? $this->formatFuzzyQuery($this->getParams()->getDisplayQuery())
@@ -122,10 +118,8 @@ class Results extends BaseResults
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
-    protected function performSearch()
+    protected function performSearch(): void
     {
         // There are two possibilities here: either we are in "fuzzy" mode because
         // we are coming in from a search, in which case we want to do a fuzzy
@@ -144,12 +138,12 @@ class Results extends BaseResults
     /**
      * Returns the stored list of facets for the last search.
      *
-     * @param array $filter Array of field => on-screen description listing
+     * @param ?array $filter Array of field => on-screen description listing
      * all of the desired facet fields; set to null to get all configured values.
      *
      * @return array        Facets data arrays
      */
-    public function getFacetList($filter = null)
+    public function getFacetList(?array $filter = null): array
     {
         // Facets not supported:
         return [];

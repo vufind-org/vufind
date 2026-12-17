@@ -29,7 +29,6 @@
 
 namespace VuFindTest\Search\Summon;
 
-use VuFind\Config\Config;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Search\Summon\Options;
 use VuFindTest\Feature\ReflectionTrait;
@@ -49,44 +48,36 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting facet list action.
-     *
-     * @return void
      */
     public function testGetFacetListAction(): void
     {
-        $this->assertEquals('summon-facetlist', $this->getOptions()->getFacetListAction());
+        $this->assertSame('summon-facetlist', $this->getOptions()->getFacetListAction());
     }
 
     /**
      * Test getting search action.
-     *
-     * @return void
      */
     public function testGetSearchAction(): void
     {
-        $this->assertEquals('summon-search', $this->getOptions()->getSearchAction());
+        $this->assertSame('summon-search', $this->getOptions()->getSearchAction());
     }
 
     /**
      * Test getting advanced search action.
-     *
-     * @return void
      */
     public function testGetAdvancedSearchAction(): void
     {
-        $this->assertEquals('summon-advanced', $this->getOptions()->getAdvancedSearchAction());
+        $this->assertSame('summon-advanced', $this->getOptions()->getAdvancedSearchAction());
     }
 
     /**
      * Test getTranslatedFacets().
-     *
-     * @return void
      */
     public function testGetTranslatedFacets(): void
     {
         $facets = ['foo', 'bar'];
         $config = ['Advanced_Facet_Settings' => ['translated_facets' => $facets]];
-        $this->assertEquals(
+        $this->assertSame(
             $facets,
             $this->getOptions($config)->getTranslatedFacets()
         );
@@ -94,14 +85,12 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getSpecialAdvancedFacets().
-     *
-     * @return void
      */
     public function testGetSpecialAdvancedFacets(): void
     {
         $facets = 'foo,bar';
         $config = ['Advanced_Facet_Settings' => ['special_facets' => $facets]];
-        $this->assertEquals(
+        $this->assertSame(
             $facets,
             $this->getOptions($config)->getSpecialAdvancedFacets()
         );
@@ -109,20 +98,16 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test limit settings.
-     *
-     * @return void
      */
     public function testLimits(): void
     {
         $options = $this->getOptions(['General' => ['default_limit' => 10, 'limit_options' => '10,20']]);
-        $this->assertEquals(10, $options->getDefaultLimit());
-        $this->assertEquals([10, 20], $options->getLimitOptions());
+        $this->assertSame(10, $options->getDefaultLimit());
+        $this->assertSame([10, 20], $options->getLimitOptions());
     }
 
     /**
      * Test spelling and highlighting settings.
-     *
-     * @return void
      */
     public function testSpellingAndHighlighting(): void
     {
@@ -137,20 +122,16 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test default filters.
-     *
-     * @return void
      */
     public function testDefaultFilters(): void
     {
         $filters = ['foo', 'bar'];
         $config = ['General' => ['default_filters' => $filters]];
-        $this->assertEquals($filters, $this->getOptions($config)->getDefaultFilters());
+        $this->assertSame($filters, $this->getOptions($config)->getDefaultFilters());
     }
 
     /**
      * Test result limit.
-     *
-     * @return void
      */
     public function testResultLimit(): void
     {
@@ -162,8 +143,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test handler configuration.
-     *
-     * @return void
      */
     public function testHandlerConfigs(): void
     {
@@ -172,14 +151,12 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
             'Advanced_Searches' => ['afoo' => 'abar', 'abaz' => 'axyzzy'],
         ];
         $options = $this->getOptions($config);
-        $this->assertEquals($config['Basic_Searches'], $options->getBasicHandlers());
-        $this->assertEquals($config['Advanced_Searches'], $options->getAdvancedHandlers());
+        $this->assertSame($config['Basic_Searches'], $options->getBasicHandlers());
+        $this->assertSame($config['Advanced_Searches'], $options->getAdvancedHandlers());
     }
 
     /**
      * Test sort options.
-     *
-     * @return void
      */
     public function testSort(): void
     {
@@ -189,45 +166,37 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
             'DefaultSortingByType' => ['type' => 'baz'],
         ];
         $options = $this->getOptions($config);
-        $this->assertEquals($config['Sorting'], $options->getSortOptions());
-        $this->assertEquals('baz', $options->getDefaultSortByHandler('type'));
-        $this->assertEquals('foo', $options->getDefaultSortByHandler('test'));
+        $this->assertSame($config['Sorting'], $options->getSortOptions());
+        $this->assertSame('baz', $options->getDefaultSortByHandler('type'));
+        $this->assertSame('foo', $options->getDefaultSortByHandler('test'));
     }
 
     /**
      * Test empty search relevance override.
-     *
-     * @return void
      */
     public function testEmptySearchRelevanceOverride(): void
     {
         $options = $this->getOptions(['General' => ['empty_search_relevance_override' => 'foo']]);
-        $this->assertEquals('foo', $options->getEmptySearchRelevanceOverride());
+        $this->assertSame('foo', $options->getEmptySearchRelevanceOverride());
     }
 
     /**
      * Test list views.
-     *
-     * @return void
      */
     public function testListView(): void
     {
         $config = ['List' => ['view' => 'foo']];
-        $this->assertEquals('foo', $this->getOptions($config)->getListViewOption());
+        $this->assertSame('foo', $this->getOptions($config)->getListViewOption());
     }
 
     /**
      * Get Params object.
      *
      * @param array $config Configuration to get from config manager
-     *
-     * @return Options
      */
     protected function getOptions(array $config = []): Options
     {
         $mockConfigManager = $this->createMock(ConfigManagerInterface::class);
-        $configObj = new Config($config);
-        $mockConfigManager->method('getConfigObject')->willReturn($configObj);
         $mockConfigManager->method('getConfigArray')->willReturn($config);
         return new Options($mockConfigManager);
     }

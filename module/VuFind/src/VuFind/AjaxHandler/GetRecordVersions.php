@@ -29,9 +29,10 @@
 
 namespace VuFind\AjaxHandler;
 
-use Laminas\Mvc\Controller\Plugin\Params;
+use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Record\Loader;
 use VuFind\RecordTab\TabManager;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Session\Settings as SessionSettings;
 use VuFind\View\Helper\Root\Record;
 
@@ -50,44 +51,21 @@ use function is_array;
 class GetRecordVersions extends \VuFind\AjaxHandler\AbstractBase
 {
     /**
-     * Record loader.
-     *
-     * @var Loader
-     */
-    protected $recordLoader;
-
-    /**
-     * Record plugin.
-     *
-     * @var Record
-     */
-    protected $recordPlugin;
-
-    /**
-     * Tab manager.
-     *
-     * @var TabManager
-     */
-    protected $tabManager;
-
-    /**
      * Constructor.
      *
-     * @param SessionSettings $ss     Session settings
-     * @param Loader          $loader Record loader
-     * @param Record          $rp     Record plugin
-     * @param TabManager      $tm     Tab manager
+     * @param SessionSettings $ss           Session settings
+     * @param Loader          $recordLoader Record loader
+     * @param Record          $recordPlugin Record view helper
+     * @param TabManager      $tabManager   Tab manager
      */
     public function __construct(
         SessionSettings $ss,
-        Loader $loader,
-        Record $rp,
-        TabManager $tm
+        protected Loader $recordLoader,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected Record $recordPlugin,
+        protected TabManager $tabManager
     ) {
-        $this->sessionSettings = $ss;
-        $this->recordLoader = $loader;
-        $this->recordPlugin = $rp;
-        $this->tabManager = $tm;
+        parent::__construct($ss);
     }
 
     /**
@@ -114,17 +92,17 @@ class GetRecordVersions extends \VuFind\AjaxHandler\AbstractBase
     /**
      * Handle a request.
      *
-     * @param Params $params Parameter helper from controller
+     * @param ServerRequestInterface $request Request
      *
      * @return array [response data, HTTP status code]
      */
-    public function handleRequest(Params $params)
+    public function handleRequest(ServerRequestInterface $request): array
     {
         $this->disableSessionWrites(); // avoid session write timing bug
 
-        $id = $params->fromPost('id') ?: $params->fromQuery('id');
-        $source = $params->fromPost('source') ?: $params->fromQuery('source');
-        $searchId = $params->fromPost('sid') ?: $params->fromQuery('sid');
+        $id = $this->getPostOrQueryParam($request, 'id');
+        $source = $this->getPostOrQueryParam($request, 'source');
+        $searchId = $this->getPostOrQueryParam($request, 'sid');
 
         if (!is_array($id)) {
             return $this->formatResponse(

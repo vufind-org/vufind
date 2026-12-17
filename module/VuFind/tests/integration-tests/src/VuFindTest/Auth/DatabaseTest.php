@@ -30,6 +30,7 @@
 namespace VuFindTest\Auth;
 
 use VuFind\Auth\Database;
+use VuFind\Validator\EmailAddressValidator;
 
 /**
  * Database authentication test class.
@@ -56,8 +57,6 @@ final class DatabaseTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -66,24 +65,19 @@ final class DatabaseTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
         // Give up if we're not running in CI:
         if (!$this->continuousIntegrationRunning()) {
             $this->markTestSkipped('Continuous integration not running.');
-            return;
         }
-        $this->auth = new Database();
+        $this->auth = new Database(new EmailAddressValidator());
         $this->auth->setDbServiceManager($this->getLiveDbServiceManager());
     }
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -310,8 +304,6 @@ final class DatabaseTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

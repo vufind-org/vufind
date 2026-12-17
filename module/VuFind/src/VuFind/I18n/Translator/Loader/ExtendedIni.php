@@ -167,7 +167,9 @@ class ExtendedIni implements FileLoaderInterface
         $data = $this->loadLanguageLocale($locale, $filename, $this->useAliases);
 
         // Set up a reference to the current domain for use in alias processing:
-        $this->aliasDomains[$currentDomain] = $data;
+        // We need to include both locale and current domain to avoid collisions when multiple locales are loaded
+        // during a single session -- e.g. the special purpose native domain.
+        $this->aliasDomains[$locale][$currentDomain] = $data;
 
         // Apply aliases:
         if ($this->useAliases) {
@@ -256,7 +258,6 @@ class ExtendedIni implements FileLoaderInterface
      * @param string $locale        The locale currently being loaded
      * @param array  $breadcrumbs   Previously-resolved aliases (to prevent infinite loops)
      *
-     * @return ?string
      * @throws \Exception
      */
     protected function resolveAlias(
@@ -273,11 +274,11 @@ class ExtendedIni implements FileLoaderInterface
         [$domain, $key] = $alias;
 
         // If the alias references another TextDomain, we need to load that now.
-        if (!isset($this->aliasDomains[$domain])) {
-            $this->aliasDomains[$domain] = $this->loadLanguageLocale($locale, $domain, true);
+        if (!isset($this->aliasDomains[$locale][$domain])) {
+            $this->aliasDomains[$locale][$domain] = $this->loadLanguageLocale($locale, $domain, true);
         }
-        if ($this->aliasDomains[$domain]->offsetExists($key)) {
-            return $this->aliasDomains[$domain]->offsetGet($key);
+        if ($this->aliasDomains[$locale][$domain]->offsetExists($key)) {
+            return $this->aliasDomains[$locale][$domain]->offsetGet($key);
         } elseif (isset($this->aliases[$domain][$key])) {
             // Circular alias infinite loop prevention:
             $breadcrumbKey = "$domain::$key";
@@ -296,8 +297,6 @@ class ExtendedIni implements FileLoaderInterface
      * @param TextDomain $data          Text domain to update
      * @param string     $currentLocale The locale currently being loaded
      * @param string     $currentDomain The name of the text domain currently being loaded
-     *
-     * @return void
      */
     protected function applyAliases(TextDomain $data, string $currentLocale, string $currentDomain): void
     {
@@ -315,8 +314,6 @@ class ExtendedIni implements FileLoaderInterface
 
     /**
      * Reset all collected alias data.
-     *
-     * @return void
      */
     protected function resetAliases(): void
     {
@@ -325,8 +322,6 @@ class ExtendedIni implements FileLoaderInterface
 
     /**
      * Disable aliasing functionality.
-     *
-     * @return void
      */
     public function disableAliases(): void
     {
@@ -335,8 +330,6 @@ class ExtendedIni implements FileLoaderInterface
 
     /**
      * Enable aliasing functionality.
-     *
-     * @return void
      */
     public function enableAliases(): void
     {
@@ -360,8 +353,6 @@ class ExtendedIni implements FileLoaderInterface
      *
      * @param string $aliasDomain Domain for which aliases are being loaded
      * @param string $filename    Filename to load
-     *
-     * @return void
      */
     protected function markAndLoadAliases(string $aliasDomain, string $filename): void
     {

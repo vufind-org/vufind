@@ -29,6 +29,7 @@
 
 namespace VuFind\Recommend;
 
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\RandomCommand;
 
 use function count;
@@ -105,31 +106,16 @@ class RandomRecommend implements RecommendInterface
     protected $settings;
 
     /**
-     * Search Service.
-     *
-     * @var \VuFindSearch\Service
-     */
-    protected $searchService;
-
-    /**
-     * Params manager.
-     *
-     * @var \VuFind\Search\Params\PluginManager
-     */
-    protected $paramManager;
-
-    /**
      * Constructor.
      *
      * @param \VuFindSearch\Service               $searchService VuFind Search Service
      * @param \VuFind\Search\Params\PluginManager $paramManager  Params manager
      */
+    #[Autowire]
     public function __construct(
-        \VuFindSearch\Service $searchService,
-        \VuFind\Search\Params\PluginManager $paramManager
+        protected \VuFindSearch\Service $searchService,
+        protected \VuFind\Search\Params\PluginManager $paramManager
     ) {
-        $this->searchService = $searchService;
-        $this->paramManager = $paramManager;
     }
 
     /**
@@ -169,12 +155,10 @@ class RandomRecommend implements RecommendInterface
      * be needed.
      *
      * @param \VuFind\Search\Base\Params $params  Search parameter object
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
-    public function init($params, $request)
+    public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         $randomParams = 'retain' !== $this->mode
             ? $this->paramManager->get($params->getSearchClassId())

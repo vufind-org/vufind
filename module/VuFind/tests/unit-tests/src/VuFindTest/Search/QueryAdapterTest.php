@@ -50,8 +50,6 @@ class QueryAdapterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testConversions.
-     *
-     * @return \Iterator
      */
     public static function conversionsProvider(): \Iterator
     {
@@ -139,8 +137,7 @@ class QueryAdapterTest extends \PHPUnit\Framework\TestCase
      */
     public function testEmptyRequest()
     {
-        $req = new \Laminas\Stdlib\Parameters([]);
-        $this->assertEquals(new Query(), $this->getQueryAdapter()->fromRequest($req, 'AllFields'));
+        $this->assertEquals(new Query(), $this->getQueryAdapter()->fromRequest([], 'AllFields'));
     }
 
     /**
@@ -171,8 +168,6 @@ class QueryAdapterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Create a query adapter.
-     *
-     * @return QueryAdapterInterface
      */
     protected function getQueryAdapter(): QueryAdapterInterface
     {

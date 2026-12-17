@@ -112,8 +112,6 @@ class NormalizedSearch
 
     /**
      * Get raw search object provided to constructor.
-     *
-     * @return Results
      */
     public function getRawResults(): Results
     {
@@ -122,8 +120,6 @@ class NormalizedSearch
 
     /**
      * Get minified version of search.
-     *
-     * @return Minified
      */
     public function getMinified(): Minified
     {
@@ -132,8 +128,6 @@ class NormalizedSearch
 
     /**
      * Get normalized version of search object.
-     *
-     * @return Results
      */
     public function getNormalizedResults(): Results
     {
@@ -142,8 +136,6 @@ class NormalizedSearch
 
     /**
      * Get search URL from normalized search object.
-     *
-     * @return string
      */
     public function getUrl(): string
     {
@@ -152,8 +144,6 @@ class NormalizedSearch
 
     /**
      * Get checksum of normalized search URL.
-     *
-     * @return string
      */
     public function getChecksum(): string
     {
@@ -164,13 +154,20 @@ class NormalizedSearch
      * Is this search equivalent to the provided minified search?
      *
      * @param Minified $otherSearch Search to compare against
-     *
-     * @return bool
      */
     public function isEquivalentToMinifiedSearch(Minified $otherSearch): bool
     {
+        // Check class to avoid deminification if they don't match:
+        if ($otherSearch->cl !== $this->minified->cl) {
+            return false;
+        }
         // Deminify the other search:
-        $searchToCheck = $otherSearch->deminify($this->resultsManager);
+        try {
+            $searchToCheck = $otherSearch->deminify($this->resultsManager);
+        } catch (\Exception $e) {
+            // If we can't deminify a search, assume it's not equivalent:
+            return false;
+        }
         // Check if classes and URLs match:
         return $searchToCheck::class === get_class($this->raw)
             && $this->url === $searchToCheck->getUrlQuery()->getParams();

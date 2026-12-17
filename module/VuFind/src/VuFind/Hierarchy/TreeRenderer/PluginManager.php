@@ -41,26 +41,6 @@ namespace VuFind\Hierarchy\TreeRenderer;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'htmltree' => HTMLTree::class,
-        // Keep jstree as an alias for legacy back-compatibility:
-        'jstree' => 'htmltree',
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        HTMLTree::class => HTMLTreeFactory::class,
-    ];
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

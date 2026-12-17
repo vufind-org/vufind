@@ -81,25 +81,8 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function emergency(Stringable|string $message, array $context = []): void
-    {
-        $this->__call(__FUNCTION__, func_get_args());
-    }
-
-    /**
-     * Log an emergency.
-     *
-     * @param Stringable|string $message Message
-     * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
-     *
-     * @deprecated
-     */
-    public function emerg(Stringable|string $message, array $context = []): void
     {
         $this->__call(__FUNCTION__, func_get_args());
     }
@@ -109,8 +92,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function alert(Stringable|string $message, array $context = []): void
     {
@@ -122,8 +103,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function critical(Stringable|string $message, array $context = []): void
     {
@@ -131,27 +110,10 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
     }
 
     /**
-     * Log a critical error.
-     *
-     * @param Stringable|string $message Message
-     * @param array             $context Extra params
-     *
-     * @return void
-     *
-     * @deprecated
-     */
-    public function crit(Stringable|string $message, array $context = []): void
-    {
-        $this->__call(__FUNCTION__, func_get_args());
-    }
-
-    /**
      * Log an error.
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function error(Stringable|string $message, array $context = []): void
     {
@@ -159,44 +121,12 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
     }
 
     /**
-     * Log an error.
-     *
-     * @param Stringable|string $message Message
-     * @param array             $context Extra params
-     *
-     * @return void
-     *
-     * @deprecated
-     */
-    public function err(Stringable|string $message, array $context = []): void
-    {
-        $this->__call(__FUNCTION__, func_get_args());
-    }
-
-    /**
      * Log a warning.
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function warning(Stringable|string $message, array $context = []): void
-    {
-        $this->__call(__FUNCTION__, func_get_args());
-    }
-
-    /**
-     * Log a warning.
-     *
-     * @param Stringable|string $message Message
-     * @param array             $context Extra params
-     *
-     * @return void
-     *
-     * @deprecated
-     */
-    public function warn(Stringable|string $message, array $context = []): void
     {
         $this->__call(__FUNCTION__, func_get_args());
     }
@@ -206,8 +136,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function notice(Stringable|string $message, array $context = []): void
     {
@@ -219,8 +147,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function info(Stringable|string $message, array $context = []): void
     {
@@ -232,8 +158,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function debug(Stringable|string $message, array $context = []): void
     {
@@ -246,8 +170,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      * @param mixed             $level   PSR-3 log level (LogLevel constant or string)
      * @param Stringable|string $message Message
      * @param array             $context Extra params (context from PSR-3)
-     *
-     * @return void
      */
     public function log($level, Stringable|string $message, array $context = []): void
     {
@@ -258,12 +180,11 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      * Log an exception triggered by the framework for administrative purposes.
      * (Part of ExtendedLoggerInterface).
      *
-     * @param \Exception                 $error  Exception to log
-     * @param \Laminas\Stdlib\Parameters $server Server metadata
-     *
-     * @return void
+     * @param \Throwable $error  Exception to log
+     * @param array      $server Server metadata
+     * @param ?string    $level  Optional log level
      */
-    public function logException($error, $server): void
+    public function logException(\Throwable $error, array $server = [], ?string $level = null): void
     {
         $this->__call(__FUNCTION__, func_get_args());
     }
@@ -283,8 +204,6 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
 
     /**
      * Get logger.
-     *
-     * @return Logger
      */
     protected function getLogger(): Logger
     {

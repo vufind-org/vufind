@@ -45,12 +45,11 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Get condition manager.
-     *
-     * @return ConditionManager
      */
     protected function getManager(): ConditionManager
     {
         $handlerManager = $this->createMock(\VuFind\Condition\Handler\PluginManager::class);
+        $handlerManager->method('has')->willReturn(true);
         $handlerManager->method('get')->willReturn(new StringHandler());
         return new ConditionManager($handlerManager);
     }
@@ -149,8 +148,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $conditions     Conditions
      * @param bool  $expectedResult The expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('evaluateConditionsProvider')]
     public function testEvaluateConditions(array $conditions, bool $expectedResult): void
@@ -371,8 +368,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $condition      Condition
      * @param bool  $expectedResult The expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('comparatorsTestProvider')]
     public function testComparators(array $condition, bool $expectedResult): void

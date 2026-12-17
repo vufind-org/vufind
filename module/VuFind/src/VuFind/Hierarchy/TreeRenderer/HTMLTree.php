@@ -31,8 +31,8 @@
 
 namespace VuFind\Hierarchy\TreeRenderer;
 
-use Laminas\Mvc\Controller\Plugin\Url as UrlPlugin;
 use Laminas\View\Renderer\RendererInterface;
+use VuFind\Http\RouteHelper;
 
 use function in_array;
 
@@ -53,38 +53,17 @@ class HTMLTree extends AbstractBase implements \VuFind\I18n\Translator\Translato
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
 
     /**
-     * Router plugin.
-     *
-     * @var UrlPlugin
-     */
-    protected $router = null;
-
-    /**
-     * Whether the collections functionality is enabled.
-     *
-     * @var bool
-     */
-    protected $collectionsEnabled;
-
-    /**
-     * View renderer.
-     *
-     * @var RendererInterface
-     */
-    protected $viewRenderer;
-
-    /**
      * Constructor.
      *
-     * @param UrlPlugin         $router             Router plugin for urls
+     * @param RouteHelper       $routeHelper        Router plugin for urls
      * @param bool              $collectionsEnabled Whether the collections functionality is enabled
-     * @param RendererInterface $renderer           View renderer
+     * @param RendererInterface $viewRenderer       View renderer
      */
-    public function __construct(UrlPlugin $router, bool $collectionsEnabled, RendererInterface $renderer)
-    {
-        $this->router = $router;
-        $this->collectionsEnabled = $collectionsEnabled;
-        $this->viewRenderer = $renderer;
+    public function __construct(
+        protected RouteHelper $routeHelper,
+        protected bool $collectionsEnabled,
+        protected RendererInterface $viewRenderer,
+    ) {
     }
 
     /**
@@ -143,9 +122,8 @@ class HTMLTree extends AbstractBase implements \VuFind\I18n\Translator\Translato
      * @param array   $options     Additional options
      *
      * @return mixed The desired hierarchy tree output (or false on error)
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function render(
         string $context,
         string $mode,
@@ -199,9 +177,8 @@ class HTMLTree extends AbstractBase implements \VuFind\I18n\Translator\Translato
      * @param string $context Record or Collection
      *
      * @return string
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getContextualUrl($node, $context)
     {
         $type = $node->type;
@@ -231,15 +208,13 @@ class HTMLTree extends AbstractBase implements \VuFind\I18n\Translator\Translato
                 'id' => '__record_id__',
                 'tab' => 'HierarchyTree',
             ];
-            $options = [
-                'query' => [
-                    'recordID' => '__record_id__',
-                ],
+            $query = [
+                'recordID' => '__record_id__',
             ];
-            $cache[$route] = $this->router->fromRoute(
+            $cache[$route] = $this->routeHelper->getUrlFromRoute(
                 $this->getRouteNameFromDataSource($route),
                 $params,
-                $options
+                $query
             );
         }
         return str_replace('__record_id__', urlencode($id), $cache[$route]);

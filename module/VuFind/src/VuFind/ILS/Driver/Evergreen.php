@@ -231,9 +231,8 @@ class Evergreen extends AbstractBase implements \Psr\Log\LoggerAwareInterface
      * @return array         On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $holding = [];
@@ -316,9 +315,8 @@ class Evergreen extends AbstractBase implements \Psr\Log\LoggerAwareInterface
      *
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         // TODO
@@ -419,7 +417,7 @@ class Evergreen extends AbstractBase implements \Psr\Log\LoggerAwareInterface
             while ($row = $sqlStmt->fetch(PDO::FETCH_ASSOC)) {
                 $due_date = $this->formatDate($row['due_date']);
                 $_due_time = new \DateTime($row['due_date']);
-                if ($_due_time->format('H:i:s') == '23:59:59') {
+                if ($_due_time->format('H:i:s') === '23:59:59') {
                     $dueTime = ''; // don't display due time for non-hourly loans
                 } else {
                     $dueTime = $this->dateConverter->convertToDisplayTime(
@@ -699,107 +697,6 @@ class Evergreen extends AbstractBase implements \Psr\Log\LoggerAwareInterface
     //}
 
     /**
-     * Get New Items.
-     *
-     * Retrieve the IDs of items recently added to the catalog.
-     *
-     * @param int     $page    Page number of results to retrieve (counting starts at 1)
-     * @param int     $limit   The size of each page of results to retrieve
-     * @param int     $daysOld The maximum age of records to retrieve in days (max. 30)
-     * @param ?string $fundId  optional fund ID to use for limiting results (use a value
-     * returned by getFunds, or exclude for no limit); note that "fund" may be a
-     * misnomer - if funds are not an appropriate way to limit your new item
-     * results, you can return a different set of values from getFunds. The
-     * important thing is that this parameter supports an ID returned by getFunds,
-     * whatever that may mean.
-     *
-     * @throws ILSException
-     * @return array       Associative array with 'count' and 'results' keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
-     * @deprecated
-     */
-    public function getNewItems($page, $limit, $daysOld, $fundId = null)
-    {
-        $items = [];
-
-        $enddate = date('Y-m-d', strtotime('now'));
-        $startdate = date('Y-m-d', strtotime("-$daysOld day"));
-
-        $sql = 'select count(distinct copy.id) as count ' .
-               'from asset.copy ' .
-               "where copy.create_date >= '$startdate' " .
-               'and copy.status = 0 ' .
-               "and copy.create_date < '$enddate' LIMIT 50";
-
-        try {
-            $sqlStmt = $this->db->prepare($sql);
-            $sqlStmt->execute();
-            $row = $sqlStmt->fetch(PDO::FETCH_ASSOC);
-            $items['count'] = $row['count'];
-        } catch (PDOException $e) {
-            $this->logError((string)$e);
-            $this->throwAsIlsException($e);
-        }
-
-        // TODO: implement paging support
-        //$page = ($page) ? $page : 1;
-        //$limit = ($limit) ? $limit : 20;
-        //$startRow = (($page-1)*$limit)+1;
-        //$endRow = ($page*$limit);
-
-        $sql = 'select copy.id, call_number.record from asset.copy ' .
-               'join asset.call_number on (call_number.id = copy.call_number) ' .
-               "where copy.create_date >= '$startdate' " .
-               'and copy.status = 0 ' .
-               "and copy.create_date < '$enddate' LIMIT 50";
-
-        try {
-            $sqlStmt = $this->db->prepare($sql);
-            $sqlStmt->execute();
-            while ($row = $sqlStmt->fetch(PDO::FETCH_ASSOC)) {
-                $items['results'][]['id'] = $row['record'];
-            }
-        } catch (PDOException $e) {
-            $this->logError((string)$e);
-            $this->throwAsIlsException($e);
-        }
-        return $items;
-    }
-
-    /**
-     * Get Funds.
-     *
-     * Return a list of funds which may be used to limit the getNewItems list.
-     *
-     * @throws ILSException
-     * @return array An associative array with key = fund ID, value = fund name.
-     *
-     * @deprecated
-     */
-    public function getFunds()
-    {
-        $list = [];
-
-        /* TODO:
-        $sql = "";
-
-        try {
-            $sqlStmt = $this->db->prepare($sql);
-            $sqlStmt->execute();
-            while ($row = $sqlStmt->fetch(PDO::FETCH_ASSOC)) {
-                $list[] = $row['name'];
-            }
-        } catch (PDOException $e) {
-            $this->logError((string)$e);
-            $this->throwAsIlsException($e);
-        }
-        */
-
-        return $list;
-    }
-
-    /**
      * Get suppressed records.
      *
      * @throws ILSException
@@ -882,9 +779,8 @@ class Evergreen extends AbstractBase implements \Psr\Log\LoggerAwareInterface
      *
      * @throws ILSException
      * @return array An array of associative arrays representing reserve items.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function findReserves($course, $inst, $dept)
     {
         // TODO

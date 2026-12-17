@@ -32,6 +32,7 @@ namespace VuFindTest\ILS\Driver;
 use PDOStatement;
 use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\ILS\Driver\Voyager;
+use VuFind\Validator\EmailAddressValidator;
 
 /**
  * ILS driver test.
@@ -49,18 +50,14 @@ class VoyagerTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
-        $this->driver = new Voyager(new \VuFind\Date\Converter());
+        $this->driver = new Voyager(new \VuFind\Date\Converter(), new EmailAddressValidator());
     }
 
     /**
      * Test MARC holdings parsing.
-     *
-     * @return void
      */
     public function testMarcParsing(): void
     {
@@ -115,8 +112,6 @@ class VoyagerTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test that patron usernames are correctly encoded during login.
-     *
-     * @return void
      */
     public function testUsernameEncodingDuringLogin(): void
     {
@@ -140,23 +135,17 @@ class VoyagerTest extends \VuFindTest\Unit\ILSDriverTestCase
      * Get a Voyager driver customized to return a mock SQL response.
      *
      * @param MockObject&PDOStatement $mockResult Mock result to return from executeSQL
-     *
-     * @return Voyager
      */
     protected function getDriverWithMockSqlResponse(MockObject&PDOStatement $mockResult): Voyager
     {
         return new class ($mockResult) extends Voyager {
             /**
              * Last SQL statement passed to executeSQL.
-             *
-             * @var string
              */
             public string $lastSql = '';
 
             /**
              * Last bind array passed to executeSQL.
-             *
-             * @var array
              */
             public array $lastBind = [];
 
@@ -167,7 +156,7 @@ class VoyagerTest extends \VuFindTest\Unit\ILSDriverTestCase
              */
             public function __construct(protected MockObject&PDOStatement $mockResult)
             {
-                parent::__construct(new \VuFind\Date\Converter());
+                parent::__construct(new \VuFind\Date\Converter(), new EmailAddressValidator());
             }
 
             /**

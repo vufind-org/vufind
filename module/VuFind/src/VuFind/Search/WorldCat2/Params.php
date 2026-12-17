@@ -45,19 +45,15 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Some facet fields are named differently than the corresponding filter parameters;
      * this map lists those exceptions.
-     *
-     * @var array
      */
-    protected $facetToFilterFieldMap = [
+    protected array $facetToFilterFieldMap = [
         'language' => 'inLanguage',
     ];
 
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
-    public function getBackendParameters()
+    public function getBackendParameters(): ParamBag
     {
         $backendParams = new ParamBag();
 
@@ -78,8 +74,6 @@ class Params extends \VuFind\Search\Base\Params
      * Given a facet field name, return the filter parameter to use to apply the filter.
      *
      * @param string $field Name of facet field.
-     *
-     * @return string
      */
     protected function mapFacetFieldToFilterParam(string $field): string
     {
@@ -90,27 +84,21 @@ class Params extends \VuFind\Search\Base\Params
      * Set up filters based on VuFind settings.
      *
      * @param ParamBag $params Parameter collection to update
-     *
-     * @return void
      */
     protected function createBackendFilterParameters(ParamBag $params): void
     {
         // Which filters should be applied to our query?
         $filterList = $this->getFilterList();
         $hiddenFilterList = $this->getHiddenFilters();
-        if (!empty($filterList)) {
-            // Loop through all filters and add appropriate values to request:
-            foreach ($filterList as $filterArray) {
-                foreach ($filterArray as $filt) {
-                    $params->add($this->mapFacetFieldToFilterParam($filt['field']), $filt['value']);
-                }
+        // Loop through all filters and add appropriate values to request:
+        foreach ($filterList as $filterArray) {
+            foreach ($filterArray as $filt) {
+                $params->add($this->mapFacetFieldToFilterParam($filt['field']), $filt['value']);
             }
         }
-        if (!empty($hiddenFilterList)) {
-            foreach ($hiddenFilterList as $field => $hiddenFilters) {
-                foreach ($hiddenFilters as $value) {
-                    $params->add($this->mapFacetFieldToFilterParam($field), $value);
-                }
+        foreach ($hiddenFilterList as $field => $hiddenFilters) {
+            foreach ($hiddenFilters as $value) {
+                $params->add($this->mapFacetFieldToFilterParam($field), $value);
             }
         }
     }

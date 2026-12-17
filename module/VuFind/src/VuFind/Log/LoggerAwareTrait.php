@@ -52,8 +52,6 @@ trait LoggerAwareTrait
 
     /**
      * This property will hold the logger instance injected by the ServiceManager.
-     *
-     * @var LoggerInterface
      */
     protected ?LoggerInterface $logger = null;
 
@@ -62,8 +60,6 @@ trait LoggerAwareTrait
      * This method fulfills the contract of Psr\Log\LoggerAwareInterface.
      *
      * @param LoggerInterface $logger The logger instance, adhering to PSR-3 standard.
-     *
-     * @return void
      */
     public function setLogger(LoggerInterface $logger): void
     {
@@ -87,14 +83,15 @@ trait LoggerAwareTrait
     /**
      * Log an exception.
      *
-     * @param \Exception $exception Exception to log
-     *
-     * @return void
+     * @param \Throwable $exception Exception to log
+     * @param array      $server    Optional server metadata
+     * @param ?string    $level     Optional log level. Will determine from the
+     * exception if not provided. (e.g., 'err', 'warn')
      */
-    public function logException(\Exception $exception): void
+    public function logException(\Throwable $exception, array $server = [], ?string $level = null): void
     {
         if ($this->logger instanceof ExtendedLoggerInterface) {
-            $this->logger->logException($exception, new \Laminas\Stdlib\Parameters());
+            $this->logger->logException($exception, $server, $level);
         }
     }
 

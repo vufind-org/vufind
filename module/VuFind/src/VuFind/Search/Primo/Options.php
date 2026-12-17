@@ -44,10 +44,8 @@ class Options extends \VuFind\Search\Base\Options
 {
     /**
      * Advanced search operators.
-     *
-     * @var array
      */
-    protected $advancedOperators = [];
+    protected array $advancedOperators = [];
 
     /**
      * Constructor.
@@ -64,7 +62,7 @@ class Options extends \VuFind\Search\Base\Options
 
         parent::__construct($configManager);
 
-        $this->highlight = !empty($this->searchSettings->General->highlighting);
+        $this->highlight = !empty($this->searchSettings['General']['highlighting']);
 
         // Advanced operators:
         $this->advancedOperators = $this->searchSettings['Advanced_Operators'] ?? [];
@@ -72,53 +70,43 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
-    public function getSearchAction()
+    public function getSearchAction(): string
     {
         return 'primo-search';
     }
 
     /**
      * Return the route name of the action used for performing advanced searches.
-     * Returns false if the feature is not supported.
-     *
-     * @return string|bool
+     * Returns null if the feature is not supported.
      */
-    public function getAdvancedSearchAction()
+    public function getAdvancedSearchAction(): ?string
     {
         return 'primo-advanced';
     }
 
     /**
-     * Return the route name for the "cites" search action. Returns false to cover
+     * Return the route name for the "cites" search action. Returns null to cover
      * unimplemented support.
-     *
-     * @return string|bool
      */
-    public function getCitesAction()
+    public function getCitesAction(): ?string
     {
         return 'primo-cites';
     }
 
     /**
-     * Return the route name for the "cited by" search action. Returns false to cover
+     * Return the route name for the "cited by" search action. Returns null to cover
      * unimplemented support.
-     *
-     * @return string|bool
      */
-    public function getCitedByAction()
+    public function getCitedByAction(): ?string
     {
         return 'primo-citedby';
     }
 
     /**
      * Basic 'getter' for Primo advanced search operators.
-     *
-     * @return array
      */
-    public function getAdvancedOperators()
+    public function getAdvancedOperators(): array
     {
         return $this->advancedOperators;
     }

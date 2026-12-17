@@ -29,7 +29,6 @@
 
 namespace VuFindConsole\Command\OnlinePayment;
 
-use Laminas\View\Renderer\PhpRenderer;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -42,8 +41,8 @@ use VuFind\Db\Service\AuditEventServiceInterface;
 use VuFind\Db\Service\PaymentServiceInterface;
 use VuFind\Db\Type\AuditEventSubtype;
 use VuFind\Mailer\Mailer;
-use VuFind\OnlinePayment\OnlinePaymentEventTrait;
 use VuFind\OnlinePayment\OnlinePaymentManager;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function count;
 
@@ -62,7 +61,6 @@ use function count;
 class MonitorCommand extends Command
 {
     use EmailSettingsTrait;
-    use OnlinePaymentEventTrait;
 
     /**
      * Minimum time after payment was paid for it to be considered for retry (SECONDS).
@@ -115,8 +113,6 @@ class MonitorCommand extends Command
 
     /**
      * Output interface.
-     *
-     * @var ?OutputInterface
      */
     protected ?OutputInterface $output = null;
 
@@ -125,7 +121,7 @@ class MonitorCommand extends Command
      *
      * @param PaymentServiceInterface    $paymentService       Payment database service
      * @param OnlinePaymentManager       $onlinePaymentManager Online payment manager
-     * @param PhpRenderer                $viewRenderer         View renderer
+     * @param TemplateRendererInterface  $templateRenderer     Template renderer
      * @param Mailer                     $mailer               Mailer
      * @param array                      $config               VuFind configuration
      * @param AuditEventServiceInterface $auditEventService    Audit event database service
@@ -133,12 +129,11 @@ class MonitorCommand extends Command
     public function __construct(
         protected PaymentServiceInterface $paymentService,
         protected OnlinePaymentManager $onlinePaymentManager,
-        protected PhpRenderer $viewRenderer,
+        protected TemplateRendererInterface $templateRenderer,
         protected Mailer $mailer,
         protected array $config,
-        AuditEventServiceInterface $auditEventService,
+        protected AuditEventServiceInterface $auditEventService,
     ) {
-        $this->auditEventService = $auditEventService;
         parent::__construct();
     }
 
@@ -243,8 +238,6 @@ class MonitorCommand extends Command
      * Try to register a payment that wasn't previously registered successfully.
      *
      * @param PaymentEntityInterface $payment Payment
-     *
-     * @return void
      */
     protected function processPayment(PaymentEntityInterface $payment): void
     {
@@ -277,7 +270,7 @@ class MonitorCommand extends Command
                 . ", card {$payment->getCatUsername()}: "
                 . (string)$e
             );
-            $this->addPaymentEvent(
+            $this->auditEventService->addPaymentEvent(
                 $payment,
                 AuditEventSubtype::PaymentRegistration,
                 'Exception processing payment',
@@ -292,8 +285,6 @@ class MonitorCommand extends Command
      * Send email reports of unresolved payments that need to be resolved manually.
      *
      * @param PaymentEntityInterface[] $payments Payments to be reported.
-     *
-     * @return void
      */
     protected function sendReports(array $payments): void
     {
@@ -312,7 +303,8 @@ class MonitorCommand extends Command
             $this->msg("Inform $errorCount expired payments to $recipient (source: $source)");
 
             $params = compact('source', 'errorCount');
-            $message = $this->viewRenderer->render('Email/online-payment-alert.phtml', $params);
+            $message = $this->templateRenderer
+                ->renderTemplateAsString(template: 'Email/online-payment-alert.phtml', params: $params);
 
             try {
                 $this->mailer->setMaxRecipients(0);
@@ -340,8 +332,6 @@ class MonitorCommand extends Command
      * Get error email recipient address for a source ILS.
      *
      * @param string $sourceIls Source ILS
-     *
-     * @return string
      */
     protected function getErrorEmail(string $sourceIls): string
     {

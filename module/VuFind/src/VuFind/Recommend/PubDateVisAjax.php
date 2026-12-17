@@ -48,36 +48,26 @@ class PubDateVisAjax implements RecommendInterface
 
     /**
      * Raw settings string.
-     *
-     * @var string
      */
     protected string $settings;
 
     /**
      * Search results object.
-     *
-     * @var \VuFind\Search\Base\Results
      */
     protected \VuFind\Search\Base\Results $searchObject;
 
     /**
      * Should we allow zooming?
-     *
-     * @var bool
      */
     protected bool $zooming = false;
 
     /**
      * Should we initially hide controls?
-     *
-     * @var bool
      */
     protected bool $initiallyHideControls = false;
 
     /**
      * Facet fields to use.
-     *
-     * @var array
      */
     protected array $dateFacets = [];
 
@@ -114,12 +104,10 @@ class PubDateVisAjax implements RecommendInterface
      * be needed.
      *
      * @param \VuFind\Search\Base\Params $params  Search parameter object
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
-    public function init($params, $request)
+    public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         // No action needed.
     }
@@ -140,26 +128,23 @@ class PubDateVisAjax implements RecommendInterface
 
     /**
      * Get visual facet details.
-     *
-     * @return array
      */
     public function getVisFacets(): array
     {
+        $results = $this->getSearchResults();
         // Don't bother processing if the result set is empty:
-        if ($this->searchObject->getResultTotal() <= 0) {
+        if ($results->getResultTotal() <= 0) {
             return [];
         }
         return $this->processDateFacets(
-            $this->searchObject,
-            $this->searchObject->getParams()->getRawFilters(),
+            $results,
+            $results->getParams()->getRawFilters(),
             $this->dateFacets
         );
     }
 
     /**
      * Get zoom setting.
-     *
-     * @return bool
      */
     public function getZooming(): bool
     {
@@ -168,8 +153,6 @@ class PubDateVisAjax implements RecommendInterface
 
     /**
      * Get zoom setting.
-     *
-     * @return bool
      */
     public function getInitiallyHideControlsSetting(): bool
     {
@@ -178,8 +161,6 @@ class PubDateVisAjax implements RecommendInterface
 
     /**
      * Get facet fields.
-     *
-     * @return string
      */
     public function getFacetFields(): string
     {
@@ -194,6 +175,17 @@ class PubDateVisAjax implements RecommendInterface
     public function getSearchParams(): string
     {
         // Get search parameters and return them minus the leading ?:
-        return substr($this->searchObject->getUrlQuery()->getParams(false), 1);
+        return substr($this->getSearchResults()->getUrlQuery()->getParams(false), 1);
+    }
+
+    /**
+     * Get search results object.
+     */
+    public function getSearchResults(): \VuFind\Search\Base\Results
+    {
+        if (!$this->searchObject) {
+            throw new \Exception('getSearchResults called before initialization.');
+        }
+        return $this->searchObject;
     }
 }

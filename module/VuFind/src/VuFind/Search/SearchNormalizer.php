@@ -35,6 +35,7 @@ use VuFind\Db\Entity\SearchEntityInterface;
 use VuFind\Db\Service\SearchServiceInterface;
 use VuFind\Search\Base\Results;
 use VuFind\Search\Results\PluginManager as ResultsManager;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 
@@ -57,6 +58,7 @@ class SearchNormalizer
      */
     public function __construct(
         protected ResultsManager $resultsManager,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected SearchServiceInterface $searchService
     ) {
     }
@@ -65,8 +67,6 @@ class SearchNormalizer
      * Normalize a search.
      *
      * @param Results $results Search results object
-     *
-     * @return NormalizedSearch
      */
     public function normalizeSearch(Results $results): NormalizedSearch
     {
@@ -77,8 +77,6 @@ class SearchNormalizer
      * Normalize a minified search.
      *
      * @param Minified $minified Minified search results object
-     *
-     * @return NormalizedSearch
      */
     public function normalizeMinifiedSearch(Minified $minified): NormalizedSearch
     {
@@ -126,7 +124,6 @@ class SearchNormalizer
      * @param string                      $sessionId Current session ID
      * @param ?int                        $userId    Current user ID
      *
-     * @return SearchEntityInterface
      * @throws Exception
      */
     public function saveNormalizedSearch(

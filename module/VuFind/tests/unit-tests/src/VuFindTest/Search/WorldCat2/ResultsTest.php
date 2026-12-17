@@ -55,8 +55,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that empty searches are blocked.
-     *
-     * @return void
      */
     public function testEmptySearch(): void
     {
@@ -65,15 +63,13 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
         $params->setQuery($query);
         $results = $this->getResults($params);
         // Test getting facets first, see testOverlongSearch for a different approach
-        $this->assertEquals([], $results->getFacetList());
-        $this->assertEquals([], $results->getResults());
-        $this->assertEquals(['empty_search_disallowed'], $results->getErrors());
+        $this->assertSame([], $results->getFacetList());
+        $this->assertSame([], $results->getResults());
+        $this->assertSame(['empty_search_disallowed'], $results->getErrors());
     }
 
     /**
      * Test that overlong searches are blocked.
-     *
-     * @return void
      */
     public function testOverlongSearch(): void
     {
@@ -82,9 +78,9 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
         $params->setQuery($query);
         $results = $this->getResults($params);
         // Test getting results first, as a variation of testEmptySearch()
-        $this->assertEquals([], $results->getResults());
-        $this->assertEquals([], $results->getFacetList());
-        $this->assertEquals(
+        $this->assertSame([], $results->getResults());
+        $this->assertSame([], $results->getFacetList());
+        $this->assertSame(
             [
                 [
                     'msg' => 'too_many_query_terms',
@@ -97,8 +93,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a successful search.
-     *
-     * @return void
      */
     public function testSuccessfulSearch(): void
     {
@@ -118,7 +112,7 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
         $mockCommand->method('getResult')->willReturn($records);
         $searchService->expects($this->once())->method('invoke')->with($expectedCommand)->willReturn($mockCommand);
         $results = $this->getResults($params, $searchService);
-        $this->assertEquals(5, $results->getResultTotal());
+        $this->assertSame(5, $results->getResultTotal());
     }
 
     /**
@@ -126,8 +120,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?Options                $options           Options object (null to create)
      * @param ?ConfigManagerInterface $mockConfigManager Mock ConfigManager (null to create)
-     *
-     * @return Params
      */
     protected function getParams(
         ?Options $options = null,
@@ -146,8 +138,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
      * @param ?Params                $params Params object (null to create)
      * @param ?\VuFindSearch\Service $search Search service (null to create)
      * @param ?Loader                $loader Record loader (null to create)
-     *
-     * @return Results
      */
     protected function getResults(
         ?Params $params = null,
@@ -156,8 +146,8 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
     ): Results {
         return new Results(
             $params ?? $this->getParams(),
-            $search ?? $this->createMock(\VuFindSearch\Service::class),
-            $loader ?? $this->createMock(Loader::class)
+            $search ?? $this->createStub(\VuFindSearch\Service::class),
+            $loader ?? $this->createStub(Loader::class)
         );
     }
 }

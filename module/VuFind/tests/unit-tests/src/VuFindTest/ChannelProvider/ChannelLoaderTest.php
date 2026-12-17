@@ -53,8 +53,6 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for testGetRecordContext().
-     *
-     * @return \Iterator
      */
     public static function getRecordContextProvider(): \Iterator
     {
@@ -116,8 +114,6 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
      * @param array $expectedChannelData The channel data we expect to retrieve
      * @param array $expectedTokenData   The token data we expect to retrieve
      * @param array $sections            Config sections to look at for provider settings
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getRecordContextProvider')]
     public function testGetRecordContext(
@@ -131,7 +127,7 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
         $recordLoader->expects($this->once())->method('load')->with('foo', 'Solr')->willReturn($mockRecord);
         $loader = $this->getChannelLoader($config, $recordLoader);
         $context = $loader->getRecordContext('foo', configSections: $sections);
-        $this->assertSame(['driver', 'channels', 'token', 'relatedTokens'], array_keys($context));
+        $this->assertSame(['driver', 'channels', 'token', 'configSections', 'relatedTokens'], array_keys($context));
         $this->assertEquals($mockRecord, $context['driver']);
         $this->assertEquals($expectedChannelData, $context['channels']);
         $this->assertEquals($expectedTokenData, $context['relatedTokens']);
@@ -140,8 +136,6 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock record loader.
-     *
-     * @return MockObject&RecordLoader
      */
     protected function getMockRecordLoader(): MockObject&RecordLoader
     {
@@ -150,8 +144,6 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock plugin manager that creates fake providers that can be used for testing behavior.
-     *
-     * @return MockObject&PluginManager
      */
     protected function getMockPluginManager(): MockObject&PluginManager
     {
@@ -188,11 +180,14 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
                      * @param RecordDriver $driver       Record driver
                      * @param string       $channelToken Token identifying a single specific channel
                      * to load (if omitted, all channels will be loaded)
-                     *
-                     * @return array
+                     * @param string       $context      Context of channel load ('default' for normal
+                     * Channels page, 'tab' for record tab)
                      */
-                    public function getFromRecord(\VuFind\RecordDriver\AbstractBase $driver, $channelToken = null)
-                    {
+                    public function getFromRecord(
+                        \VuFind\RecordDriver\AbstractBase $driver,
+                        ?string $channelToken = null,
+                        string $context = 'default'
+                    ): array {
                         return [['contents' => $this->settings, 'providerId' => 'mock']];
                     }
 
@@ -200,12 +195,10 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
                      * Return channel information derived from a search results object.
                      *
                      * @param Results $results      Search results
-                     * @param string  $channelToken Token identifying a single specific channel
+                     * @param ?string $channelToken Token identifying a single specific channel
                      * to load (if omitted, all channels will be loaded)
-                     *
-                     * @return array
                      */
-                    public function getFromSearch(Results $results, $channelToken = null)
+                    public function getFromSearch(Results $results, ?string $channelToken = null): array
                     {
                         return [['contents' => $this->settings, 'providerId' => 'mock']];
                     }
@@ -220,8 +213,6 @@ class ChannelLoaderTest extends \PHPUnit\Framework\TestCase
      *
      * @param array         $config       Configuration
      * @param ?RecordLoader $recordLoader Record loader (null to create default mock)
-     *
-     * @return ChannelLoader
      */
     protected function getChannelLoader(array $config = [], ?RecordLoader $recordLoader = null): ChannelLoader
     {

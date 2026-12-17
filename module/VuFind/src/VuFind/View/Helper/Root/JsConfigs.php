@@ -29,8 +29,6 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Helper\AbstractHelper;
-
 /**
  * JsConfigs helper for passing configs to Javascript.
  *
@@ -40,12 +38,10 @@ use Laminas\View\Helper\AbstractHelper;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class JsConfigs extends AbstractHelper
+class JsConfigs
 {
     /**
      * Config.
-     *
-     * @var array
      */
     protected array $config = [];
 
@@ -54,8 +50,6 @@ class JsConfigs extends AbstractHelper
      *
      * @param string $key   Config key
      * @param mixed  $value Config value
-     *
-     * @return void
      */
     public function add(string $key, mixed $value): void
     {
@@ -64,8 +58,6 @@ class JsConfigs extends AbstractHelper
 
     /**
      * Generate JSON from the internal array.
-     *
-     * @return string
      */
     public function getJSON(): string
     {
@@ -73,5 +65,13 @@ class JsConfigs extends AbstractHelper
             return '{}';
         }
         return json_encode($this->config);
+    }
+
+    /**
+     * Return this helper instance.
+     */
+    public function __invoke(): static
+    {
+        return $this;
     }
 }

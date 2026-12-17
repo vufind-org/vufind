@@ -29,8 +29,10 @@
 
 namespace VuFind;
 
-use Laminas\View\Renderer\PhpRenderer;
+use VuFind\Http\RouteHelper;
+use VuFind\Http\ServerUrlHelper;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function in_array;
 use function is_callable;
@@ -57,14 +59,18 @@ class Export
     /**
      * Constructor.
      *
-     * @param array       $mainConfig   Main VuFind configuration
-     * @param array       $exportConfig Export-specific configuration
-     * @param PhpRenderer $viewRenderer View renderer
+     * @param array           $mainConfig      Main VuFind configuration
+     * @param array           $exportConfig    Export-specific configuration
+     * @param ServerUrlHelper $serverUrlHelper Server URL helper
+     * @param RouteHelper     $routeHelper     Route helper
      */
     public function __construct(
+        #[Autowire(config: 'config')]
         protected array $mainConfig,
+        #[Autowire(config: 'export')]
         protected array $exportConfig,
-        protected PhpRenderer $viewRenderer
+        protected ServerUrlHelper $serverUrlHelper,
+        protected RouteHelper $routeHelper,
     ) {
     }
 
@@ -73,18 +79,15 @@ class Export
      *
      * @param string $format Export format being used
      * @param array  $ids    Array of IDs to export (in source|id format)
-     *
-     * @return string
      */
     public function getBulkUrl(string $format, array $ids): string
     {
+        // Build query params here so that they conform to the expected format (no numbered array params etc.):
         $params = ['f=' . urlencode($format)];
         foreach ($ids as $id) {
             $params[] = urlencode('i[]') . '=' . urlencode($id);
         }
-        $serverUrlHelper = $this->viewRenderer->plugin('serverurl');
-        $urlHelper = $this->viewRenderer->plugin('url');
-        $url = $serverUrlHelper($urlHelper('cart-doexport'))
+        $url = $this->serverUrlHelper->getUrlForPath($this->routeHelper->getUrlFromRoute('cart-doexport'))
             . '?' . implode('&', $params);
 
         return $this->needsRedirect($format)
@@ -96,8 +99,6 @@ class Export
      *
      * @param string $format   Export format being used
      * @param string $callback Callback URL for retrieving record(s)
-     *
-     * @return string
      */
     public function getRedirectUrl(string $format, string $callback): string
     {
@@ -108,8 +109,11 @@ class Export
             $parts = explode('|', $current);
             switch ($parts[0]) {
                 case 'route':
-                    $urlHelper = $this->viewRenderer->plugin('url');
-                    $template = str_replace('{' . $current . '}', $urlHelper($parts[1] ?? '??'), $template);
+                    $template = str_replace(
+                        '{' . $current . '}',
+                        $this->routeHelper->getUrlFromRoute($parts[1] ?? '??'),
+                        $template
+                    );
                     break;
                 case 'config':
                 case 'encodedConfig':
@@ -137,8 +141,6 @@ class Export
      * Does the requested format require a redirect?
      *
      * @param string $format Format to check
-     *
-     * @return bool
      */
     public function needsRedirect(string $format): bool
     {
@@ -151,8 +153,6 @@ class Export
      *
      * @param string $format Format of records to process
      * @param array  $parts  Multiple records to process
-     *
-     * @return string
      */
     public function processGroup(string $format, array $parts): string
     {
@@ -202,8 +202,6 @@ class Export
      *
      * @param RecordDriver $driver Record driver
      * @param string       $format Format to check
-     *
-     * @return bool
      */
     public function recordSupportsFormat(RecordDriver $driver, string $format): bool
     {
@@ -265,8 +263,6 @@ class Export
      * export configuration and to list only values supported by a set of records.
      *
      * @param array $drivers Array of record drivers
-     *
-     * @return array
      */
     public function getFormatsForRecords(array $drivers): array
     {
@@ -288,8 +284,6 @@ class Export
      * Get headers for the requested format.
      *
      * @param string $format Selected export format
-     *
-     * @return array
      */
     public function getHeaders(string $format): array
     {
@@ -300,8 +294,6 @@ class Export
      * Get the display label for the specified export format.
      *
      * @param string $format Format identifier
-     *
-     * @return string
      */
     public function getLabelForFormat(string $format): string
     {
@@ -312,8 +304,6 @@ class Export
      * Get the bulk export type for the specified export format.
      *
      * @param string $format Format identifier
-     *
-     * @return string
      */
     public function getBulkExportType(string $format): string
     {
@@ -327,8 +317,6 @@ class Export
      * Get active export formats for the given context.
      *
      * @param string $context Export context (i.e. record, bulk)
-     *
-     * @return array
      */
     public function getActiveFormats(string $context = 'record'): array
     {
@@ -340,7 +328,7 @@ class Export
             foreach ($formatSettings as $format => $allowedContexts) {
                 if (
                     str_contains($allowedContexts, $context)
-                    || ($context == 'record' && $allowedContexts == 1)
+                    || ($context === 'record' && $allowedContexts == 1)
                 ) {
                     $active[] = $format;
                 }
@@ -348,7 +336,7 @@ class Export
 
             // for legacy settings [BulkExport]
             if (
-                $context == 'bulk'
+                $context === 'bulk'
                 && ($this->mainConfig['BulkExport']['enabled'] ?? false)
                 && $bulkOptions = $this->mainConfig['BulkExport']['options'] ?? null
             ) {
@@ -368,8 +356,6 @@ class Export
      * Get the export POST field name.
      *
      * @param string $format Format identifier
-     *
-     * @return string
      */
     public function getPostField(string $format): string
     {
@@ -381,8 +367,6 @@ class Export
      * Get the export target window.
      *
      * @param string $format Format identifier
-     *
-     * @return string
      */
     public function getTargetWindow(string $format): string
     {

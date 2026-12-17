@@ -29,8 +29,6 @@
 
 namespace VuFind\Cover\Layer;
 
-use Laminas\ServiceManager\Factory\InvokableFactory;
-
 /**
  * Cover layer plugin manager.
  *
@@ -42,30 +40,6 @@ use Laminas\ServiceManager\Factory\InvokableFactory;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'defaulttext' => DefaultText::class,
-        'gridbackground' => GridBackground::class,
-        'initialtext' => InitialText::class,
-        'solidbackground' => SolidBackground::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        DefaultText::class => InvokableFactory::class,
-        GridBackground::class => InvokableFactory::class,
-        InitialText::class => InvokableFactory::class,
-        SolidBackground::class => InvokableFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

@@ -47,8 +47,6 @@ class IndexTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that nothing happens if configuration is empty.
-     *
-     * @return void
      */
     public function testEmptyConfigs(): void
     {
@@ -58,8 +56,6 @@ class IndexTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving data from the index.
-     *
-     * @return void
      */
     public function testRetrieval(): void
     {
@@ -95,8 +91,6 @@ class IndexTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock ID fetcher.
-     *
-     * @return AbstractIdFetcher
      */
     protected function getMockIdFetcher(): AbstractIdFetcher
     {

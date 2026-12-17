@@ -60,8 +60,6 @@ class BrowseTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Go to the Browse page.
-     *
-     * @return DocumentElement
      */
     protected function goToBrowse(): DocumentElement
     {
@@ -72,8 +70,6 @@ class BrowseTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testFirstColumnConfig().
-     *
-     * @return \Iterator
      */
     public static function firstColumnConfigProvider(): \Iterator
     {
@@ -106,8 +102,6 @@ class BrowseTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string[] $expected Expected option list
      * @param array    $settings Settings to adjust in config.ini [Browse] section
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('firstColumnConfigProvider')]
     public function testFirstColumnConfig(array $expected, array $settings): void
@@ -126,8 +120,6 @@ class BrowseTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testSecondColumnBehavior().
-     *
-     * @return \Iterator
      */
     public static function secondColumnConfigProvider(): \Iterator
     {
@@ -150,8 +142,6 @@ class BrowseTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string[] $expected    Expected option list
      * @param string   $typeToClick First-column option to click
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('secondColumnConfigProvider')]
     public function testSecondColumnBehavior(array $expected, string $typeToClick): void
@@ -175,8 +165,6 @@ class BrowseTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test LC browse behavior.
-     *
-     * @return void
      */
     public function testLCBrowse(): void
     {
@@ -203,8 +191,6 @@ class BrowseTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test Dewey browse behavior, jumping to results from the penultimate column.
-     *
-     * @return void
      */
     public function testDeweyBrowseShallowBrowse(): void
     {
@@ -242,8 +228,6 @@ class BrowseTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test Dewey browse behavior, going all the way to the last column.
-     *
-     * @return void
      */
     public function testDeweyBrowseDeepBrowse(): void
     {
@@ -284,8 +268,6 @@ class BrowseTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test alphabetical tag browse.
-     *
-     * @return void
      */
     public function testTagAlphaBrowse(): void
     {
@@ -298,8 +280,6 @@ class BrowseTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test alphabetical author browse.
-     *
-     * @return void
      */
     public function testAuthorAlphaBrowse(): void
     {
@@ -327,8 +307,6 @@ class BrowseTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test genre/topic cross-reference.
-     *
-     * @return void
      */
     public function testGenreTopicBrowse(): void
     {

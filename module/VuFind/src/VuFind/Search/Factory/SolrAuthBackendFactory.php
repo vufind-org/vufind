@@ -45,9 +45,8 @@ class SolrAuthBackendFactory extends AbstractSolrBackendFactory
      */
     public function __construct()
     {
-        parent::__construct();
         $this->searchConfig = 'authority';
-        $this->searchYaml = 'authsearchspecs.yaml';
+        $this->searchSpecsConfig = 'authsearchspecs';
         $this->facetConfig = 'authority';
         $this->indexNameSetting = 'default_authority_core';
         $this->defaultIndexName = 'authority';
@@ -58,8 +57,6 @@ class SolrAuthBackendFactory extends AbstractSolrBackendFactory
      * Get the callback for creating a record.
      *
      * Returns a callable or null to use RecordCollectionFactory's default method.
-     *
-     * @return callable|null
      */
     protected function getCreateRecordCallback(): ?callable
     {

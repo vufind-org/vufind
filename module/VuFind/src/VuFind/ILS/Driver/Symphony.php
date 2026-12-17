@@ -37,6 +37,7 @@ use SoapHeader;
 use VuFind\Cache\Manager as CacheManager;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\Record\Loader;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 use function in_array;
@@ -71,29 +72,16 @@ class Symphony extends AbstractBase implements LoggerAwareInterface
     protected $policies;
 
     /**
-     * Cache manager.
-     *
-     * @var CacheManager
-     */
-    protected $cacheManager;
-
-    /**
-     * Record loader.
-     *
-     * @var Loader
-     */
-    protected $recordLoader;
-
-    /**
      * Constructor.
      *
-     * @param Loader        $loader       Record loader
+     * @param Loader        $recordLoader Record loader
      * @param ?CacheManager $cacheManager Cache manager (optional)
      */
-    public function __construct(Loader $loader, ?CacheManager $cacheManager = null)
-    {
-        $this->recordLoader = $loader;
-        $this->cacheManager = $cacheManager;
+    #[Autowire]
+    public function __construct(
+        protected Loader $recordLoader,
+        protected ?CacheManager $cacheManager = null
+    ) {
     }
 
     /**
@@ -469,7 +457,7 @@ class Symphony extends AbstractBase implements LoggerAwareInterface
         // the use of something other than catkeys as record IDs).
         $invalid = preg_grep('/^[1-9][0-9]*$/', $ids, PREG_GREP_INVERT);
         if (count($invalid) > 0) {
-            $titleIDs = count($invalid) == 1 ? 'titleID' : 'titleIDs';
+            $titleIDs = count($invalid) === 1 ? 'titleID' : 'titleIDs';
             $msg = "Invalid $titleIDs: " . implode(', ', $invalid);
             throw new ILSException($msg);
         }
@@ -497,7 +485,7 @@ class Symphony extends AbstractBase implements LoggerAwareInterface
 
         // If only one library is being exclusively included,
         // filtering can be done within Web Services.
-        if (count($this->config['LibraryFilter']['include_only']) == 1) {
+        if (count($this->config['LibraryFilter']['include_only']) === 1) {
             $params['libraryFilter']
                 = $this->config['LibraryFilter']['include_only'][0];
         }
@@ -623,7 +611,7 @@ class Symphony extends AbstractBase implements LoggerAwareInterface
                      * it is insufficient to provide just the location
                      * description as the "location."
                      */
-                    if (count($this->config['LibraryFilter']['include_only']) != 1) {
+                    if (count($this->config['LibraryFilter']['include_only']) !== 1) {
                         $location = "$library - $location";
                     }
                 }
@@ -1056,9 +1044,8 @@ class Symphony extends AbstractBase implements LoggerAwareInterface
      * @return array         On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         return $this->getStatus($id);
@@ -1075,6 +1062,7 @@ class Symphony extends AbstractBase implements LoggerAwareInterface
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         return [];
@@ -1212,9 +1200,9 @@ class Symphony extends AbstractBase implements LoggerAwareInterface
             $zip         = $addressInfo[2]->addressValue;
             $phone       = $addressInfo[3]->addressValue;
 
-            if (strcmp($userProfileGroupField, 'GROUP_ID') == 0) {
+            if (strcmp($userProfileGroupField, 'GROUP_ID') === 0) {
                 $group = $result->patronInfo->groupID;
-            } elseif (strcmp($userProfileGroupField, 'USER_PROFILE_ID') == 0) {
+            } elseif (strcmp($userProfileGroupField, 'USER_PROFILE_ID') === 0) {
                 $group = $this->makeRequest(
                     'security',
                     'lookupSessionInfo',
@@ -1224,9 +1212,9 @@ class Symphony extends AbstractBase implements LoggerAwareInterface
                         'password' => $patron['cat_password'],
                     ]
                 )->userProfileID;
-            } elseif (strcmp($userProfileGroupField, 'PATRON_LIBRARY_ID') == 0) {
+            } elseif (strcmp($userProfileGroupField, 'PATRON_LIBRARY_ID') === 0) {
                 $group = $result->patronInfo->patronLibraryID;
-            } elseif (strcmp($userProfileGroupField, 'DEPARTMENT') == 0) {
+            } elseif (strcmp($userProfileGroupField, 'DEPARTMENT') === 0) {
                 $group = $result->patronInfo->department;
             } else {
                 $group = null;
@@ -1426,9 +1414,8 @@ class Symphony extends AbstractBase implements LoggerAwareInterface
      * @param array $patron      Patron information from patronLogin
      *
      * @return string  Data for use in a form field
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getCancelHoldDetails($holdDetails, $patron = [])
     {
         return $holdDetails['reqnum'];
@@ -1490,22 +1477,17 @@ class Symphony extends AbstractBase implements LoggerAwareInterface
      * @param array  $params   Optional feature-specific parameters (array)
      *
      * @return array An array with key-value pairs.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getConfig($function, $params = [])
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    public function getConfig(string $function, array $params = []): array
     {
-        $functionConfig = $this->config[$function] ?? false;
-        return $functionConfig;
+        return $this->config[$function] ?? [];
     }
 
     /**
      * Get Renew Details.
      *
-     * In order to renew an item, Symphony requires the patron details and an item
-     * id. This function returns the item id as a string which is then used
-     * as submitted form data in checkedOut.php. This value is then extracted by
-     * the RenewMyItems function.
+     * This function returns the details required to renew items.
      *
      * @param array $checkOutDetails An array of item data
      *
@@ -1695,9 +1677,8 @@ class Symphony extends AbstractBase implements LoggerAwareInterface
      *
      * @return array        An array of associative arrays with locationID and
      * locationDisplay keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getPickUpLocations($patron = false, $holdDetails = null)
     {
         $libraries = [];
@@ -1725,9 +1706,8 @@ class Symphony extends AbstractBase implements LoggerAwareInterface
      * or may be ignored.
      *
      * @return string       The default pickup location for the patron.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getDefaultPickUpLocation($patron = false, $holdDetails = null)
     {
         if (isset($patron['library'])) {

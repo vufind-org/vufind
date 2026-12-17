@@ -38,6 +38,7 @@ use VuFind\Exception\FileAccess as FileAccessException;
 
 use function in_array;
 use function is_array;
+use function is_string;
 
 /**
  * Ini config handler.
@@ -58,8 +59,6 @@ class Ini extends AbstractBase
      *
      * @param ConfigLocationInterface $configLocation     Config location
      * @param bool                    $handleParentConfig If parent configuration should be handled
-     *
-     * @return array
      */
     public function parseConfig(ConfigLocationInterface $configLocation, bool $handleParentConfig = true): array
     {
@@ -81,6 +80,9 @@ class Ini extends AbstractBase
 
             if ($parentPath !== null) {
                 $parentConfigLocation = $this->getParentLocationOnPath($configLocation, $parentPath);
+                if ($parentConfigLocation === null) {
+                    throw new FileAccessException("Error: $parentPath does not exist.");
+                }
                 $parentConfigLocation->setSubsection($configLocation->getSubsection());
                 $config['parentLocation'] = $parentConfigLocation;
             } elseif ($parentConfig['use_parent_dir'] ?? false) {
@@ -103,8 +105,6 @@ class Ini extends AbstractBase
      * Load from file.
      *
      * @param string $path Config file path
-     *
-     * @return array
      */
     protected function loadFromFile(string $path): array
     {
@@ -120,8 +120,6 @@ class Ini extends AbstractBase
      *
      * @param array  $data     Config data
      * @param string $basePath Config file base path
-     *
-     * @return array
      */
     protected function handleIncludeStatements(array $data, string $basePath): array
     {
@@ -142,8 +140,6 @@ class Ini extends AbstractBase
      *
      * @param array $overrideFullSections Array with sections that should not be merged
      * @param bool  $mergeArraySettings   If arrays should be merged
-     *
-     * @return callable
      */
     protected function getMergeCallback(array $overrideFullSections, bool $mergeArraySettings): callable
     {
@@ -184,8 +180,6 @@ class Ini extends AbstractBase
      * @param array|string             $config              Config to write
      * @param ?ConfigLocationInterface $baseLocation        Location of a base configuration that can provide additional
      * structure (e.g. comments)
-     *
-     * @return void
      */
     public function writeConfig(
         ConfigLocationInterface $destinationLocation,
@@ -196,15 +190,54 @@ class Ini extends AbstractBase
             throw new ConfigException('Ini handler can only write array config.');
         }
 
+        $this->checkIfConfigIsWritable($destinationLocation);
+
         // If target file already exists, back it up:
         $outfile = $destinationLocation->getPath();
         $this->backupFile($outfile);
 
-        $comments = [];
-        if ($baseLocation !== null) {
-            $comments = $this->extractComments($baseLocation->getPath());
+        if ($baseLocation !== null && file_exists($baseLocation->getPath()) && $baseLocation->getPath() !== $outfile) {
+            // Copy from base to provide structure
+            $outfileDirectory = $destinationLocation->getBasePath();
+            if (!is_dir($outfileDirectory) && !mkdir($outfileDirectory, recursive: true)) {
+                throw new FileAccessException(
+                    "Error: Creating directory for {$outfile}."
+                );
+            }
+            if (!copy($baseLocation->getPath(), $outfile)) {
+                throw new FileAccessException(
+                    "Error: Problem copying to {$outfile}."
+                );
+            }
         }
-        $writer = $this->getConfigWriter($outfile, $config, $comments);
+
+        if (file_exists($outfile) && $currentConfig = parse_ini_file($outfile, true)) {
+            // If file already exists, only update changed lines
+            $writer = new ConfigWriter(
+                $outfile
+            );
+            // override current config with new config
+            foreach ($config as $section => $sectionConfig) {
+                foreach ($sectionConfig as $setting => $value) {
+                    if (!isset($currentConfig[$section][$setting]) || $currentConfig[$section][$setting] !== $value) {
+                        $writer->set($section, $setting, $value);
+                    }
+                    unset($currentConfig[$section][$setting]);
+                }
+            }
+            // remove current config not included in new config
+            foreach ($currentConfig as $section => $sectionConfig) {
+                foreach ($sectionConfig as $setting => $value) {
+                    $writer->clear($section, $setting);
+                }
+            }
+        } else {
+            // If no file exists yet, create it from scratch
+            $writer = new ConfigWriter(
+                $outfile,
+                $config,
+            );
+        }
         if (!$writer->save()) {
             throw new FileAccessException(
                 "Error: Problem writing to {$outfile}."
@@ -213,32 +246,38 @@ class Ini extends AbstractBase
     }
 
     /**
-     * Get writer object.
+     * Check if a config location is writable. Otherwise, throw an exception.
      *
-     * @param string $outfile  Path to output file
-     * @param array  $config   Configuration to write
-     * @param array  $comments Comments
-     *
-     * @return ConfigWriter
+     * @param ConfigLocationInterface $configLocation Config location
      */
-    protected function getConfigWriter(string $outfile, array $config, array $comments): ConfigWriter
+    protected function checkIfConfigIsWritable(ConfigLocationInterface $configLocation): void
     {
-        return new ConfigWriter(
-            $outfile,
-            $config,
-            $comments
-        );
-    }
+        if (!file_exists($configLocation->getPath())) {
+            return;
+        }
 
-    /**
-     * Extract comments of a file.
-     *
-     * @param string $filename Name of ini file to read.
-     *
-     * @return array
-     */
-    protected function extractComments($filename)
-    {
-        return ConfigWriter::extractComments($filename);
+        $config = parse_ini_file($configLocation->getPath(), true);
+
+        if (isset($config['@include'])) {
+            throw new ConfigException('Can not write INI configuration with @include statement.');
+        }
+        foreach ($config as $section => $sectionConfig) {
+            if (is_string($sectionConfig) && str_starts_with($sectionConfig, 'include::')) {
+                throw new ConfigException('Can not write INI configuration with include:: statement.');
+            }
+            if (isset($sectionConfig['@include'])) {
+                throw new ConfigException('Can not write INI configuration with @include statement.');
+            }
+            foreach ((array)$sectionConfig as $value) {
+                // We only check for this inside the loop so that an empty, harmless [Parent_Config]
+                // section does not trigger an exception:
+                if ($section === 'Parent_Config') {
+                    throw new ConfigException('Can not write INI configuration with inheritance.');
+                }
+                if (is_string($value) && str_starts_with($value, 'include::')) {
+                    throw new ConfigException('Can not write INI configuration with include:: statement.');
+                }
+            }
+        }
     }
 }
