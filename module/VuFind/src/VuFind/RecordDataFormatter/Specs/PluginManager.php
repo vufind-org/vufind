@@ -1,7 +1,7 @@
 <?php
 
 /**
- * RecordDataFormatter spec plugin manager
+ * RecordDataFormatter spec plugin manager.
  *
  * PHP version 8
  *
@@ -31,7 +31,7 @@
 namespace VuFind\RecordDataFormatter\Specs;
 
 /**
- * RecordDataFormatter spec plugin manager
+ * RecordDataFormatter spec plugin manager.
  *
  * @category VuFind
  * @package  RecordDataFormatter
@@ -42,17 +42,6 @@ namespace VuFind\RecordDataFormatter\Specs;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        DefaultRecord::class => DefaultRecordFactory::class,
-        EDS::class => EDSFactory::class,
-        EPF::class => EPFFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

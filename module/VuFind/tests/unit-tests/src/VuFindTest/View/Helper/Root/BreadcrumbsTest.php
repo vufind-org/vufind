@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Breadcrumbs view helper Test Class
+ * Breadcrumbs view helper Test Class.
  *
  * PHP version 8
  *
@@ -29,13 +29,13 @@
 
 namespace VuFindTest\View\Helper\Root;
 
-use Laminas\View\Helper\Layout;
-use Laminas\View\Model\ViewModel;
+use Laminas\View\Renderer\RendererInterface;
 use PHPUnit\Framework\MockObject\MockObject;
+use VuFind\View\GlobalsContainer;
 use VuFind\View\Helper\Root\Breadcrumbs;
 
 /**
- * Breadcrumbs view helper Test Class
+ * Breadcrumbs view helper Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -50,11 +50,15 @@ class BreadcrumbsTest extends \PHPUnit\Framework\TestCase
     /**
      * Get a breadcrumb helper with the formatBreadcrumb method mocked.
      *
-     * @return Breadcrumbs&MockObject
+     * @param \Laminas\View\Renderer\RendererInterface $view             View renderer
+     * @param GlobalsContainer                         $globalsContainer Global data container
      */
-    protected function getHelperWithFormatMocked(): Breadcrumbs&MockObject
-    {
+    protected function getHelperWithFormatMocked(
+        RendererInterface $view,
+        GlobalsContainer $globalsContainer
+    ): Breadcrumbs&MockObject {
         $builder = $this->getMockBuilder(Breadcrumbs::class)
+            ->setConstructorArgs([$view, $globalsContainer])
             ->onlyMethods(['formatBreadcrumb'])
             ->getMock();
         $builder->method('formatBreadcrumb')->willReturnCallback(
@@ -67,26 +71,21 @@ class BreadcrumbsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test building and deconstructing a chain of breadcrumbs.
-     *
-     * @return void
      */
     public function testChainBuilding(): void
     {
-        $layoutModel = new ViewModel();
-        $layout = $this->createMock(Layout::class);
-        $layout->method('__invoke')->willReturn($layoutModel);
-        $view = $this->getPhpRenderer(compact('layout'));
-        $helper = $this->getHelperWithFormatMocked();
-        $helper->setView($view);
+        $globalsContainer = new GlobalsContainer();
+        $view = $this->getPhpRenderer();
+        $helper = $this->getHelperWithFormatMocked($view, $globalsContainer);
         $helper->disable();
-        $this->assertFalse($layoutModel->breadcrumbs);
+        $this->assertFalse($globalsContainer['breadcrumbs']);
         $helper->add('a', 'b');
         $helper->add('c', active: true);
         $helper->prepend('d');
-        $this->assertEquals('d|-|F>a|b|F>c|-|T>', $layoutModel->breadcrumbs);
+        $this->assertSame('d|-|F>a|b|F>c|-|T>', $globalsContainer['breadcrumbs']);
         $helper->set('z', 'y', true);
-        $this->assertEquals('z|y|T>', $layoutModel->breadcrumbs);
+        $this->assertSame('z|y|T>', $globalsContainer['breadcrumbs']);
         $helper->reset();
-        $this->assertEquals('', $layoutModel->breadcrumbs);
+        $this->assertSame('', $globalsContainer['breadcrumbs']);
     }
 }

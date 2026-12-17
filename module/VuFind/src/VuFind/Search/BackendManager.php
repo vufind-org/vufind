@@ -34,6 +34,7 @@ use Laminas\EventManager\SharedEventManagerInterface;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use SplObjectStorage;
 use UnexpectedValueException;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Backend\BackendInterface;
 use VuFindSearch\Service;
 
@@ -73,8 +74,10 @@ class BackendManager
      *
      * @return void
      */
-    public function __construct(ServiceLocatorInterface $registry)
-    {
+    public function __construct(
+        #[Autowire(service: BackendRegistry::class)]
+        ServiceLocatorInterface $registry
+    ) {
         $this->registry  = $registry;
         $this->listeners = new SplObjectStorage();
     }
@@ -163,7 +166,7 @@ class BackendManager
         if (!$this->listeners->offsetExists($events)) {
             $listener = [$this, 'onResolve'];
             $events->attach(Service::class, Service::EVENT_RESOLVE, $listener);
-            $this->listeners->attach($events, $listener);
+            $this->listeners->offsetSet($events, $listener);
         }
     }
 
@@ -179,7 +182,7 @@ class BackendManager
         if ($this->listeners->offsetExists($events)) {
             $listener = $this->listeners->offsetGet($events);
             $events->detach($listener, Service::class);
-            $this->listeners->detach($events);
+            $this->listeners->offsetUnset($events);
         }
     }
 }

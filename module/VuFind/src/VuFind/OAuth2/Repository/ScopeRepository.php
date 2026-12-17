@@ -33,6 +33,7 @@ use League\OAuth2\Server\Entities\ClientEntityInterface;
 use League\OAuth2\Server\Entities\ScopeEntityInterface;
 use League\OAuth2\Server\Repositories\ScopeRepositoryInterface;
 use VuFind\OAuth2\Entity\ScopeEntity;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function in_array;
 
@@ -48,28 +49,20 @@ use function in_array;
 class ScopeRepository implements ScopeRepositoryInterface
 {
     /**
-     * OAuth2 server configuration
+     * Constructor.
      *
-     * @var array
+     * @param array $oauth2Config OAuth2 configuration
      */
-    protected $oauth2Config = [];
-
-    /**
-     * Constructor
-     *
-     * @param array $config OAuth2 configuration
-     */
-    public function __construct(array $config)
-    {
-        $this->oauth2Config = $config;
+    public function __construct(
+        #[Autowire(container: \VuFind\Config\YamlReader::class, service: 'OAuth2Server.yaml')]
+        protected array $oauth2Config
+    ) {
     }
 
     /**
      * Return information about a scope.
      *
      * @param string $identifier The scope identifier
-     *
-     * @return ?ScopeEntityInterface
      */
     public function getScopeEntityByIdentifier($identifier): ?ScopeEntityInterface
     {
@@ -93,9 +86,8 @@ class ScopeRepository implements ScopeRepositoryInterface
      * @param ?string                $authCodeId     Auth code ID
      *
      * @return ScopeEntityInterface[]
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function finalizeScopes(
         array $scopes,
         $grantType,

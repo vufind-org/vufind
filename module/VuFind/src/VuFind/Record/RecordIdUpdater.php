@@ -33,6 +33,7 @@ use VuFind\Db\Service\CommentsServiceInterface;
 use VuFind\Db\Service\ResourceServiceInterface;
 use VuFind\Db\Service\ResourceTagsServiceInterface;
 use VuFind\Db\Service\UserResourceServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Class for updating the database when a record ID changes.
@@ -46,7 +47,7 @@ use VuFind\Db\Service\UserResourceServiceInterface;
 class RecordIdUpdater
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param ResourceServiceInterface     $resourceService     Resource database service
      * @param CommentsServiceInterface     $commentsService     Comments database service
@@ -54,9 +55,13 @@ class RecordIdUpdater
      * @param ResourceTagsServiceInterface $resourceTagsService Resource/Tags database service
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ResourceServiceInterface $resourceService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected CommentsServiceInterface $commentsService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected UserResourceServiceInterface $userResourceService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ResourceTagsServiceInterface $resourceTagsService
     ) {
     }
@@ -67,8 +72,6 @@ class RecordIdUpdater
      * @param string $oldId  Original record ID
      * @param string $newId  Revised record ID
      * @param string $source Record source
-     *
-     * @return void
      */
     public function updateRecordId(string $oldId, string $newId, string $source = DEFAULT_SEARCH_BACKEND): void
     {

@@ -46,15 +46,11 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Path of DirLocations.ini.
-     *
-     * @var string
      */
     protected string $dirLocationsIni;
 
     /**
      * Test that the ini configs of the local dir stack are processed.
-     *
-     * @return void
      */
     public function testIniConfigs(): void
     {
@@ -75,8 +71,6 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test "use_parent_dir" parent setting in ini configs.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testIniConfigs')]
     public function testParentIniConfigs(): void
@@ -105,8 +99,6 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
      * @param DocumentElement $page   Page
      * @param string          $value  Search type value
      * @param bool            $unFind If the value is unexpected
-     *
-     * @return void
      */
     protected function checkSearchType(DocumentElement $page, string $value, bool $unFind = false): void
     {
@@ -120,13 +112,11 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the yaml configs of the local dir stack are processed.
-     *
-     * @return void
      */
     public function testYamlConfigs(): void
     {
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/Search/History');
+        $session->visit($this->getVuFindUrl() . '/SearchHistory/List');
         $page = $session->getPage();
         $this->findCss($page, '.account-menu .parent-test');
         $this->changeYamlConfigs(
@@ -136,14 +126,14 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
                         [
                             'name' => 'child-test',
                             'label' => 'child test',
-                            'route' => 'myresearch-favorites',
+                            'route' => 'lists-allitems',
                             'icon' => 'user-favorites',
                         ],
                     ],
                 ],
             ]
         );
-        $session->visit($this->getVuFindUrl() . '/Search/History');
+        $session->visit($this->getVuFindUrl() . '/SearchHistory/List');
         $page = $session->getPage();
         $this->unFindCss($page, '.account-menu a.parent-test');
         $this->findCss($page, '.account-menu a.child-test');
@@ -151,8 +141,6 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the text domains of the local dir stack and the base languages are processed.
-     *
-     * @return void
      */
     public function testTranslations(): void
     {
@@ -168,8 +156,6 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the text domains of the local dir stack and the base languages are processed.
-     *
-     * @return void
      */
     public function testTextDomains(): void
     {
@@ -187,8 +173,6 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
      * Setup custom translation keys using the search type configuration.
      *
      * @param array $translations Translations
-     *
-     * @return DocumentElement
      */
     protected function setupTranslations(array $translations): DocumentElement
     {
@@ -215,12 +199,10 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
      * @param DocumentElement $page     Page
      * @param string          $expected Expected translation
      * @param string          $field    Value of option that contains the translation
-     *
-     * @return void
      */
     protected function checkTranslation(DocumentElement $page, string $expected, string $field): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->findCssAndGetText($page, '#searchForm_type option[value="' . $field . '"]')
         );
@@ -228,8 +210,6 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Setup DirLocations.ini.
-     *
-     * @return void
      */
     protected function setupDirLocationsIni(): void
     {
@@ -250,8 +230,6 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -261,8 +239,6 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Reset DirLocations.ini.
-     *
-     * @return void
      */
     protected function resetDirLocationsIni(): void
     {
@@ -279,8 +255,6 @@ class DirLocationsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public function tearDown(): void
     {

@@ -11,10 +11,10 @@
   );
 
   // Call the standard search template:
-  echo $this->render('search/results.phtml');
+  echo $this->context($this)->renderInContext('search/results.phtml');
 
   // Override searchbox:
-  $this->layout()->searchbox = $this->context($this)->renderInContext(
+  $this->globals()['searchbox'] = $this->context($this)->renderInContext(
       'search/versions-searchbox.phtml',
       [
         'searchType' => 'basic',
@@ -35,5 +35,8 @@
   );
 
   // Override breadcrumbs:
-  $this->breadcrumbs()->set($this->driver->getBreadcrumb(), $this->recordLinker()->getUrl($this->driver))
-    ->add($this->translate('Versions'), active: true);
+  $this->breadcrumbs()->reset();
+  if ($this->driver) {
+    $this->breadcrumbs()->add($this->driver->getBreadcrumb(), $this->recordLinker()->getUrl($this->driver));
+  }
+  $this->breadcrumbs()->add($this->translate('Versions'), active: true);

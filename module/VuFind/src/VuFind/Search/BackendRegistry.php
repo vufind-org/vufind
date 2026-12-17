@@ -29,6 +29,9 @@
 
 namespace VuFind\Search;
 
+use Psr\Container\ContainerInterface;
+use VuFind\ServiceManager\Factory\Autowire;
+
 /**
  * Registry for search backends.
  *
@@ -41,45 +44,20 @@ namespace VuFind\Search;
 class BackendRegistry extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
+     * Constructor.
      *
-     * @var array
+     * @param mixed $configOrContainerInstance Configuration or container instance
+     * @param array $v3config                  If $configOrContainerInstance is a
+     * container, this value will be passed to the parent constructor.
      */
-    protected $aliases = [
-        // Allow Solr core names to be used as aliases for services:
-        'authority' => 'SolrAuth',
-        'biblio' => 'Solr',
-        'reserves' => 'SolrReserves',
-        // Legacy:
-        'VuFind' => 'Solr',
-        'WorldCat' => 'WorldCat2',
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        'Blender' => Factory\BlenderBackendFactory::class,
-        'BrowZine' => Factory\BrowZineBackendFactory::class,
-        'EDS' => Factory\EdsBackendFactory::class,
-        'EIT' => Factory\EITBackendFactory::class,
-        'EPF' => Factory\EPFBackendFactory::class,
-        'LibGuides' => Factory\LibGuidesBackendFactory::class,
-        'LibGuidesAZ' => Factory\LibGuidesAZBackendFactory::class,
-        'Pazpar2' => Factory\Pazpar2BackendFactory::class,
-        'Primo' => Factory\PrimoBackendFactory::class,
-        'ProQuestFSG' => Factory\ProQuestFSGBackendFactory::class,
-        'Search2' => Factory\Search2BackendFactory::class,
-        'Search2Collection' => Factory\Search2BackendFactory::class,
-        'Solr' => Factory\SolrDefaultBackendFactory::class,
-        'SolrAuth' => Factory\SolrAuthBackendFactory::class,
-        'SolrReserves' => Factory\SolrReservesBackendFactory::class,
-        'SolrWeb' => Factory\SolrWebBackendFactory::class,
-        'Summon' => Factory\SummonBackendFactory::class,
-        'WorldCat2' => Factory\WorldCat2BackendFactory::class,
-    ];
+    public function __construct(
+        #[Autowire(service: ContainerInterface::class)]
+        $configOrContainerInstance = null,
+        #[Autowire(service: 'Config', path: 'vufind/plugin_managers/search_backend', default: [])]
+        array $v3config = []
+    ) {
+        parent::__construct($configOrContainerInstance, $v3config);
+    }
 
     /**
      * Return the name of the base class or interface that plug-ins must conform

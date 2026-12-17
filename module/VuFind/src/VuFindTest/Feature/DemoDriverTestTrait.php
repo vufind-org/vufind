@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Trait with utility methods for configuring the demo driver in a test
+ * Trait with utility methods for configuring the demo driver in a test.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\Feature;
 use Behat\Mink\Element\Element;
 
 /**
- * Trait with utility methods for configuring the demo driver in a test
+ * Trait with utility methods for configuring the demo driver in a test.
  *
  * @category VuFind
  * @package  Tests
@@ -124,8 +124,6 @@ trait DemoDriverTestTrait
      * Get fine JSON for Demo.ini.
      *
      * @param string $bibId Bibliographic record ID to create fake item info for.
-     *
-     * @return string
      */
     protected function getFakeFines(string $bibId): string
     {
@@ -306,8 +304,6 @@ trait DemoDriverTestTrait
      * @param Element $page     Page element.
      * @param string  $username Username
      * @param string  $password Password
-     *
-     * @return void
      */
     protected function submitCatalogLoginForm(
         Element $page,

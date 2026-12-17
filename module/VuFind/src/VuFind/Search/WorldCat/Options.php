@@ -2,7 +2,7 @@
 
 /**
  * WorldCat Search Options (legacy -- retained only for compatibility
- * with stored searches, which will be redirected to WorldCat v2)
+ * with stored searches, which will be redirected to WorldCat v2).
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFind\Search\WorldCat;
 
 /**
  * WorldCat Search Options (legacy -- retained only for compatibility
- * with stored searches, which will be redirected to WorldCat v2)
+ * with stored searches, which will be redirected to WorldCat v2).
  *
  * @category VuFind
  * @package  Search_WorldCat
@@ -44,21 +44,17 @@ class Options extends \VuFind\Search\Base\Options
 {
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
-    public function getSearchAction()
+    public function getSearchAction(): string
     {
         return 'worldcat-search';
     }
 
     /**
      * Return the route name of the action used for performing advanced searches.
-     * Returns false if the feature is not supported.
-     *
-     * @return string|bool
+     * Returns null if the feature is not supported.
      */
-    public function getAdvancedSearchAction()
+    public function getAdvancedSearchAction(): ?string
     {
         return 'worldcat-advanced';
     }

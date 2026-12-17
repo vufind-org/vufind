@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for resource table
+ * Entity model interface for resource table.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFind\Db\Entity;
 use DateTime;
 
 /**
- * Entity model interface for resource table
+ * Entity model interface for resource table.
  *
  * @category VuFind
  * @package  Database
@@ -44,120 +44,90 @@ interface ResourceEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
-     * Record Id setter
+     * Record Id setter.
      *
      * @param string $recordId recordId
-     *
-     * @return static
      */
     public function setRecordId(string $recordId): static;
 
     /**
-     * Record Id getter
-     *
-     * @return string
+     * Record Id getter.
      */
     public function getRecordId(): string;
 
     /**
-     * Title setter
+     * Title setter.
      *
      * @param string $title Title of the record.
-     *
-     * @return static
      */
     public function setTitle(string $title): static;
 
     /**
-     * Title getter
-     *
-     * @return string
+     * Title getter.
      */
     public function getTitle(): string;
 
     /**
-     * Display title setter
+     * Display title setter.
      *
      * @param string $title Display title of the record.
-     *
-     * @return static
      */
     public function setDisplayTitle(string $title): static;
 
     /**
-     * Display title getter
-     *
-     * @return ?string
+     * Display title getter.
      */
     public function getDisplayTitle(): ?string;
 
     /**
-     * Author setter
+     * Author setter.
      *
      * @param ?string $author Author of the title.
-     *
-     * @return static
      */
     public function setAuthor(?string $author): static;
 
     /**
-     * Author getter
-     *
-     * @return ?string
+     * Author getter.
      */
     public function getAuthor(): ?string;
 
     /**
-     * Year setter
+     * Year setter.
      *
      * @param ?int $year Year title is published.
-     *
-     * @return static
      */
     public function setYear(?int $year): static;
 
     /**
-     * Year getter
-     *
-     * @return ?int
+     * Year getter.
      */
     public function getYear(): ?int;
 
     /**
-     * Source setter
+     * Source setter.
      *
      * @param string $source Source (a search backend ID).
-     *
-     * @return static
      */
     public function setSource(string $source): static;
 
     /**
-     * Source getter
-     *
-     * @return string
+     * Source getter.
      */
     public function getSource(): string;
 
     /**
-     * Extra Metadata setter
+     * Extra Metadata setter.
      *
      * @param ?string $extraMetadata ExtraMetadata.
-     *
-     * @return static
      */
     public function setExtraMetadata(?string $extraMetadata): static;
 
     /**
-     * Extra Metadata getter
-     *
-     * @return ?string
+     * Extra Metadata getter.
      */
     public function getExtraMetadata(): ?string;
 
@@ -165,15 +135,11 @@ interface ResourceEntityInterface extends EntityInterface
      * Set last update date.
      *
      * @param DateTime $date Update date
-     *
-     * @return static
      */
     public function setUpdated(DateTime $date): static;
 
     /**
      * Get last update date.
-     *
-     * @return ?DateTime
      */
     public function getUpdated(): ?DateTime;
 }

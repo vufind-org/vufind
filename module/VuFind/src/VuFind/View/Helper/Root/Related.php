@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Related records view helper
+ * Related records view helper.
  *
  * PHP version 8
  *
@@ -29,12 +29,15 @@
 
 namespace VuFind\View\Helper\Root;
 
+use Laminas\View\Resolver\ResolverInterface;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Related\PluginManager as RelatedManager;
 use VuFind\Search\Options\PluginManager as OptionsManager;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
- * Related records view helper
+ * Related records view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -42,30 +45,36 @@ use VuFind\Search\Options\PluginManager as OptionsManager;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class Related extends \Laminas\View\Helper\AbstractHelper
+class Related
 {
     use ClassBasedTemplateRendererTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param RelatedManager         $relatedPluginManager Plugin manager for related record modules
-     * @param ConfigManagerInterface $configManager        Configuration manager
-     * @param OptionsManager         $optionsManager       Search options plugin manager
+     * @param RelatedManager            $relatedPluginManager Plugin manager for related record modules
+     * @param ConfigManagerInterface    $configManager        Configuration manager
+     * @param OptionsManager            $optionsManager       Search options plugin manager
+     * @param Context                   $contextHelper        Context helper
+     * @param TemplateRendererInterface $templateRenderer     Template renderer
+     * @param ResolverInterface         $viewResolver         View resolver
      */
     public function __construct(
         protected RelatedManager $relatedPluginManager,
         protected ConfigManagerInterface $configManager,
-        protected OptionsManager $optionsManager
+        protected OptionsManager $optionsManager,
+        #[Autowire(container: 'ViewHelperManager')]
+        Context $contextHelper,
+        TemplateRendererInterface $templateRenderer,
+        ResolverInterface $viewResolver
     ) {
+        $this->setClassBasedTemplateRendererDependencies($templateRenderer, $viewResolver, $contextHelper);
     }
 
     /**
      * Given a record source ID, return the appropriate related record configuration.
      *
      * @param string $source Source identifier
-     *
-     * @return array
      */
     protected function getConfigForSource(string $source): array
     {
@@ -83,8 +92,6 @@ class Related extends \Laminas\View\Helper\AbstractHelper
      * Get a list of related records modules.
      *
      * @param \VuFind\RecordDriver\AbstractBase $driver Record driver
-     *
-     * @return array
      */
     public function getList(\VuFind\RecordDriver\AbstractBase $driver): array
     {
@@ -110,8 +117,6 @@ class Related extends \Laminas\View\Helper\AbstractHelper
      *
      * @param \VuFind\Related\RelatedInterface $related The related records object to
      * render
-     *
-     * @return string
      */
     public function render(\VuFind\Related\RelatedInterface $related): string
     {
@@ -119,5 +124,13 @@ class Related extends \Laminas\View\Helper\AbstractHelper
         $className = $related::class;
         $context = ['related' => $related];
         return $this->renderClassTemplate($template, $className, $context);
+    }
+
+    /**
+     * Make helper invokable.
+     */
+    public function __invoke(): static
+    {
+        return $this;
     }
 }

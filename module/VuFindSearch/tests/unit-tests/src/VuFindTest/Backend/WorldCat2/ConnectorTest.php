@@ -54,19 +54,16 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
      * @param string $expectedUri URI expected by client.
      * @param string $body        Response body returned by client.
      * @param int    $status      Response status
-     *
-     * @return MockObject&Client
      */
     protected function getMockClient($expectedUri, $body = '{ "foo": "bar" }', $status = 200): MockObject&Client
     {
         $client = $this->createMock(\Laminas\Http\Client::class);
         $client->expects($this->once())->method('setUri')
-            ->with($this->equalTo($expectedUri));
+            ->with($expectedUri);
         $response = $this->createMock(\Laminas\Http\Response::class);
         $response->expects($this->once())->method('getBody')
             ->willReturn($body);
-        $response->expects($this->any())->method('isSuccess')
-            ->willReturn($status === 200);
+        $response->method('isSuccess')->willReturn($status === 200);
         $response->method('getStatusCode')->willReturn($status);
         $client->expects($this->once())->method('send')
             ->willReturn($response);
@@ -77,8 +74,6 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
      * Get a mock OAuth2 provider.
      *
      * @param string $token Token to return
-     *
-     * @return MockObject&GenericProvider
      */
     protected function getMockAuthProvider($token = 'fakeToken'): MockObject&GenericProvider
     {
@@ -93,8 +88,6 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
      * Get a connector.
      *
      * @param Client $client HTTP client
-     *
-     * @return Connector
      */
     protected function getConnector(Client $client): Connector
     {
@@ -109,9 +102,7 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getHoldings()
-     *
-     * @return void
+     * Test getHoldings().
      */
     public function testGetHoldings(): void
     {
@@ -126,9 +117,7 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test "get record" success
-     *
-     * @return void
+     * Test "get record" success.
      */
     public function testGetRecordSuccess(): void
     {
@@ -147,9 +136,7 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test "get record" 429 response
-     *
-     * @return void
+     * Test "get record" 429 response.
      */
     public function testGetRecord429Response(): void
     {
@@ -168,9 +155,7 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test "get record" with error
-     *
-     * @return void
+     * Test "get record" with error.
      */
     public function testGetRecordWithError(): void
     {
@@ -189,9 +174,7 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test successful search
-     *
-     * @return void
+     * Test successful search.
      */
     public function testSearch(): void
     {
@@ -208,9 +191,7 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test unsuccessful search
-     *
-     * @return void
+     * Test unsuccessful search.
      */
     public function testSearchWithError(): void
     {

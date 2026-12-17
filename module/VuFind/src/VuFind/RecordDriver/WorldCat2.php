@@ -171,8 +171,6 @@ class WorldCat2 extends DefaultRecord
      * Convert an author array into a string.
      *
      * @param array $data Author data
-     *
-     * @return string
      */
     protected function formatCreatorName(array $data): string
     {
@@ -601,7 +599,7 @@ class WorldCat2 extends DefaultRecord
      */
     public function getURLs()
     {
-        if (!($this->recordConfig->Record->show_urls ?? false)) {
+        if (!($this->recordConfig['Record']['show_urls'] ?? false)) {
             return [];
         }
         $raw = array_map(

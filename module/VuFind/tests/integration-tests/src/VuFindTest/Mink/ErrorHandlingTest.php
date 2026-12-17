@@ -42,15 +42,13 @@ class ErrorHandlingTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Test error message when site email is displayed.
-     *
-     * @return void
      */
     public function testErrorWithEmail(): void
     {
         $session = $this->getMinkSession();
         $session->visit($this->getVuFindUrl('/Record/does_not_exist'));
         $page = $session->getPage();
-        $this->assertEquals(
+        $this->assertSame(
             'An error has occurred An error occurred during execution; please try again later. Please contact the'
             . ' Library Reference Department for assistance support@myuniversity.edu',
             $this->findCssAndGetText($page, '.alert-danger')
@@ -59,8 +57,6 @@ class ErrorHandlingTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test error message when site email is hidden.
-     *
-     * @return void
      */
     public function testErrorWithoutEmail(): void
     {
@@ -77,7 +73,7 @@ class ErrorHandlingTest extends \VuFindTest\Integration\MinkTestCase
         $session = $this->getMinkSession();
         $session->visit($this->getVuFindUrl('/Record/does_not_exist'));
         $page = $session->getPage();
-        $this->assertEquals(
+        $this->assertSame(
             'An error has occurred An error occurred during execution; please try again later. Please contact the'
             . ' Library Reference Department for assistance',
             $this->findCssAndGetText($page, '.alert-danger')

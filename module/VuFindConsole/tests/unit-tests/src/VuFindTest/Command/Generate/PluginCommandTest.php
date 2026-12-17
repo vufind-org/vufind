@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Generate;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFindConsole\Command\Generate\PluginCommand;
@@ -81,14 +82,14 @@ class PluginCommandTest extends \PHPUnit\Framework\TestCase
             ->willReturn($tools);
         $tools->expects($this->once())->method('createPlugin')
             ->with(
-                $this->equalTo($container),
-                $this->equalTo('Foo'),
-                $this->equalTo(null)
+                $container,
+                'Foo',
+                null
             );
         $command = new PluginCommand($tools, $container);
         $commandTester = new CommandTester($command);
         $commandTester->execute(['class_name' => 'Foo']);
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
@@ -106,16 +107,16 @@ class PluginCommandTest extends \PHPUnit\Framework\TestCase
             ->willReturn($tools);
         $tools->expects($this->once())->method('createPlugin')
             ->with(
-                $this->equalTo($container),
-                $this->equalTo('Foo'),
-                $this->equalTo('Factory')
+                $container,
+                'Foo',
+                'Factory'
             );
         $command = new PluginCommand($tools, $container);
         $commandTester = new CommandTester($command);
         $commandTester->execute(
             ['class_name' => 'Foo', 'factory' => 'Factory']
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
@@ -138,18 +139,16 @@ class PluginCommandTest extends \PHPUnit\Framework\TestCase
         $commandTester->execute(
             ['class_name' => 'Foo', 'factory' => 'Factory']
         );
-        $this->assertEquals("Foo!\n", $commandTester->getDisplay());
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame("Foo!\n", $commandTester->getDisplay());
+        $this->assertSame(1, $commandTester->getStatusCode());
     }
 
     /**
-     * Get a mock generator tools object
+     * Get a mock generator tools object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return GeneratorTools
      */
-    protected function getMockGeneratorTools($methods = [])
+    protected function getMockGeneratorTools($methods = []): MockObject&GeneratorTools
     {
         return $this->getMockBuilder(GeneratorTools::class)
             ->disableOriginalConstructor()
@@ -158,13 +157,11 @@ class PluginCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock container object
+     * Get a mock container object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ContainerInterface
      */
-    protected function getMockContainer($methods = [])
+    protected function getMockContainer($methods = []): MockObject&ContainerInterface
     {
         return $this->getMockBuilder(ContainerInterface::class)
             ->disableOriginalConstructor()

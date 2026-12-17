@@ -29,7 +29,12 @@
 
 namespace VuFind\Search\Factory;
 
+use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
+use Laminas\ServiceManager\Exception\ServiceNotFoundException;
+use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
+use Psr\Log\LoggerInterface;
+use VuFind\Service\AuthorizationServiceInterface;
 use VuFindSearch\Backend\EDS\Backend;
 use VuFindSearch\Backend\EDS\Connector;
 use VuFindSearch\Backend\EDS\QueryBuilder;
@@ -50,59 +55,51 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Logger.
-     *
-     * @var \Psr\Log\LoggerInterface
      */
-    protected $logger = null;
+    protected ?LoggerInterface $logger = null;
 
     /**
-     * EDS configuration
-     *
-     * @var \VuFind\Config\Config
+     * EDS configuration.
      */
-    protected $edsConfig;
-
-    /**
-     * EDS Account data
-     *
-     * @var array
-     */
-    protected $accountData;
+    protected array $edsConfig;
 
     /**
      * Default URL for the EDS Backend.  Set here for the EDS API.
-     *
-     * @var str
      */
-    protected $defaultApiUrl = 'https://eds-api.ebscohost.com/edsapi/rest';
+    protected string $defaultApiUrl = 'https://eds-api.ebscohost.com/edsapi/rest';
 
     /**
      * Get the service name. This is used for both configuration
      * and record driver retrieval.
-     *
-     * @return str
      */
-    protected function getServiceName()
+    protected function getServiceName(): string
     {
         return 'EDS';
     }
 
     /**
-     * Create service
+     * Create an object.
      *
-     * @param ContainerInterface $sm      Service manager
-     * @param string             $name    Requested service name (unused)
-     * @param array              $options Extra options (unused)
+     * @param ContainerInterface $container     Service manager
+     * @param string             $requestedName Service being created
+     * @param null|array         $options       Extra options (optional)
      *
-     * @return Backend
+     * @return object
      *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     * @throws ServiceNotFoundException if unable to resolve the service.
+     * @throws ServiceNotCreatedException if an exception is raised when
+     * creating a service.
+     * @throws ContainerException&\Throwable if any other error occurs
      */
-    public function __invoke(ContainerInterface $sm, $name, ?array $options = null)
-    {
-        $this->setup($sm);
+    #[\Override]
+    public function __invoke(
+        ContainerInterface $container,
+        $requestedName,
+        ?array $options = null
+    ) {
+        $this->setup($container);
         $this->edsConfig = $this->getService(\VuFind\Config\ConfigManagerInterface::class)
-            ->getConfigObject($this->getServiceName());
+            ->getConfigArray($this->getServiceName());
         if ($this->serviceLocator->has(\VuFind\Log\Logger::class)) {
             $this->logger = $this->getService(\VuFind\Log\Logger::class);
         }
@@ -116,16 +113,14 @@ class EdsBackendFactory extends AbstractBackendFactory
      * Create the EDS backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
-    protected function createBackend(Connector $connector)
+    protected function createBackend(Connector $connector): Backend
     {
-        $auth = $this->getService(\Lmc\Rbac\Mvc\Service\AuthorizationService::class);
+        $auth = $this->getService(AuthorizationServiceInterface::class);
         $isGuest = !$auth->isGranted('access.EDSExtendedResults');
         $session = new \Laminas\Session\Container(
             'EBSCO',
-            $this->getService(\Laminas\Session\SessionManager::class)
+            $this->getService(\Laminas\Session\ManagerInterface::class)
         );
         $backend = new Backend(
             $connector,
@@ -147,20 +142,18 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the EDS connector.
-     *
-     * @return Connector
      */
-    protected function createConnector()
+    protected function createConnector(): Connector
     {
         $options = $this->createConnectorOptions();
         $httpOptions = [
             'sslverifypeer'
-                => (bool)($this->edsConfig->General->sslverifypeer ?? true),
+                => (bool)($this->edsConfig['General']['sslverifypeer'] ?? true),
         ];
         $connector = new Connector(
             $options,
             $this->createHttpClient(
-                $this->edsConfig->General->timeout ?? 120,
+                $this->edsConfig['General']['timeout'] ?? 120,
                 $httpOptions
             )
         );
@@ -173,31 +166,29 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the options array for the EDS connector.
-     *
-     * @return array
      */
-    protected function createConnectorOptions()
+    protected function createConnectorOptions(): array
     {
-        $auth = $this->getService(\Lmc\Rbac\Mvc\Service\AuthorizationService::class);
+        $auth = $this->getService(AuthorizationServiceInterface::class);
         $options = [
-            'search_http_method' => $this->edsConfig->General->search_http_method
+            'search_http_method' => $this->edsConfig['General']['search_http_method']
                 ?? 'POST',
-            'api_url' => $this->edsConfig->General->api_url
+            'api_url' => $this->edsConfig['General']['api_url']
                 ?? $this->defaultApiUrl,
             'is_guest' => !$auth->isGranted('access.EDSExtendedResults'),
-            'send_user_ip' => $this->edsConfig->AdditionalHeaders->send_user_ip ?? false,
+            'send_user_ip' => $this->edsConfig['AdditionalHeaders']['send_user_ip'] ?? false,
         ];
-        if (isset($this->edsConfig->General->auth_url)) {
-            $options['auth_url'] = $this->edsConfig->General->auth_url;
+        if (isset($this->edsConfig['General']['auth_url'])) {
+            $options['auth_url'] = $this->edsConfig['General']['auth_url'];
         }
-        if (isset($this->edsConfig->General->session_url)) {
-            $options['session_url'] = $this->edsConfig->General->session_url;
+        if (isset($this->edsConfig['General']['session_url'])) {
+            $options['session_url'] = $this->edsConfig['General']['session_url'];
         }
-        if (!empty($this->edsConfig->EBSCO_Account->api_key)) {
-            $options['api_key'] = $this->edsConfig->EBSCO_Account->api_key;
+        if (!empty($this->edsConfig['EBSCO_Account']['api_key'])) {
+            $options['api_key'] = $this->edsConfig['EBSCO_Account']['api_key'];
         }
-        if (!empty($this->edsConfig->EBSCO_Account->api_key_guest)) {
-            $options['api_key_guest'] = $this->edsConfig->EBSCO_Account->api_key_guest;
+        if (!empty($this->edsConfig['EBSCO_Account']['api_key_guest'])) {
+            $options['api_key_guest'] = $this->edsConfig['EBSCO_Account']['api_key_guest'];
         }
         if ($options['send_user_ip']) {
             $options['ip_to_report'] = $this->getService(\VuFind\Net\UserIpReader::class)->getUserIp();
@@ -212,21 +203,16 @@ class EdsBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the EDS query builder.
-     *
-     * @return QueryBuilder
      */
-    protected function createQueryBuilder()
+    protected function createQueryBuilder(): QueryBuilder
     {
-        $builder = new QueryBuilder();
-        return $builder;
+        return new QueryBuilder();
     }
 
     /**
-     * Create the record collection factory
-     *
-     * @return RecordCollectionFactory
+     * Create the record collection factory.
      */
-    protected function createRecordCollectionFactory()
+    protected function createRecordCollectionFactory(): RecordCollectionFactory
     {
         $manager = $this->getService(\VuFind\RecordDriver\PluginManager::class);
         $callback = function ($data) use ($manager) {
@@ -241,10 +227,8 @@ class EdsBackendFactory extends AbstractBackendFactory
      * Create listeners.
      *
      * @param Backend $backend Backend
-     *
-     * @return void
      */
-    protected function createListeners(Backend $backend)
+    protected function createListeners(Backend $backend): void
     {
         $events = $this->getService('SharedEventManager');
 

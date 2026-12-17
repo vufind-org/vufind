@@ -56,8 +56,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test exception for missing record.
-     *
-     * @return void
      */
     public function testMissingRecord(): void
     {
@@ -79,8 +77,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the fallback loader gets called successfully for a missing record.
-     *
-     * @return void
      */
     public function testMissingRecordWithFallback(): void
     {
@@ -105,8 +101,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test "tolerate missing records" feature.
-     *
-     * @return void
      */
     public function testToleratedMissingRecord(): void
     {
@@ -121,7 +115,7 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
         $missing = $this->getDriver('missing', 'Missing');
         $factory = $this->createMock(\VuFind\RecordDriver\PluginManager::class);
         $factory->expects($this->once())->method('get')
-            ->with($this->equalTo('Missing'))
+            ->with('Missing')
             ->willReturn($missing);
         $loader = $this->getLoader($service, $factory);
         $record = $loader->load('test', 'Solr', true);
@@ -130,8 +124,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test single record.
-     *
-     * @return void
      */
     public function testSingleRecord(): void
     {
@@ -151,8 +143,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test single record with backend parameters.
-     *
-     * @return void
      */
     public function testSingleRecordWithBackendParameters(): void
     {
@@ -175,8 +165,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test batch load.
-     *
-     * @return void
      */
     public function testBatchLoad(): void
     {
@@ -197,7 +185,7 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
         $factory = $this->createMock(\VuFind\RecordDriver\PluginManager::class);
         $factory->expects($this->once())->method('get')
-            ->with($this->equalTo('Missing'))
+            ->with('Missing')
             ->willReturn($missing);
 
         $commandObj = $this->createMock(\VuFindSearch\Command\AbstractBase::class);
@@ -239,8 +227,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test batch load with fallback loader.
-     *
-     * @return void
      */
     public function testBatchLoadWithFallback(): void
     {
@@ -295,8 +281,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
      * @param array  $args   Command arguments
      * @param string $class  Command class
      * @param string $target Target identifier
-     *
-     * @return callable
      */
     protected function getCommandChecker(
         array $args = [],
@@ -311,18 +295,16 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get test record driver object
+     * Get test record driver object.
      *
      * @param string $id     Record ID
      * @param string $source Record source
-     *
-     * @return MockObject&RecordDriver
      */
     protected function getDriver(string $id = 'test', string $source = 'Solr'): MockObject&RecordDriver
     {
         $driver = $this->createMock(\VuFind\RecordDriver\AbstractBase::class);
-        $driver->expects($this->any())->method('getUniqueId')->willReturn($id);
-        $driver->expects($this->any())->method('getSourceIdentifier')->willReturn($source);
+        $driver->method('getUniqueId')->willReturn($id);
+        $driver->method('getSourceIdentifier')->willReturn($source);
         return $driver;
     }
 
@@ -333,8 +315,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
      * @param ?RecordFactory  $factory        Record factory (optional)
      * @param ?Cache          $recordCache    Record Cache (optional)
      * @param ?FallbackLoader $fallbackLoader Fallback record loader (optional)
-     *
-     * @return Loader
      */
     protected function getLoader(
         SearchService $service,
@@ -352,8 +332,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
      * Get a fallback loader (currently assumes Summon plugin will be used).
      *
      * @param array $records Records to return from the fallback plugin
-     *
-     * @return MockObject&FallbackLoader
      */
     protected function getFallbackLoader($records): MockObject&FallbackLoader
     {
@@ -363,21 +341,21 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
             ->onlyMethods(['load'])
             ->getMock();
         $callback = function ($r) {
-            return $r->getUniqueId();
+            return $r->getUniqueID();
         };
         $expectedIds = array_map($callback, $records);
         $fallbackPlugin->expects($this->once())->method('load')
-            ->with($this->equalTo($expectedIds))
+            ->with($expectedIds)
             ->willReturn($records);
         $fallbackLoader = $this->getMockBuilder(FallbackLoader::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['get', 'has'])
             ->getMock();
         $fallbackLoader->expects($this->once())->method('has')
-            ->with($this->equalTo('Summon'))
+            ->with('Summon')
             ->willReturn(true);
         $fallbackLoader->expects($this->once())->method('get')
-            ->with($this->equalTo('Summon'))
+            ->with('Summon')
             ->willReturn($fallbackPlugin);
         return $fallbackLoader;
     }
@@ -392,8 +370,8 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
     protected function getCollection(array $records): MockObject&RecordCollectionInterface
     {
         $collection = $this->createMock(RecordCollectionInterface::class);
-        $collection->expects($this->any())->method('getRecords')->willReturn($records);
-        $collection->expects($this->any())->method('count')->willReturn(count($records));
+        $collection->method('getRecords')->willReturn($records);
+        $collection->method('count')->willReturn(count($records));
         return $collection;
     }
 }

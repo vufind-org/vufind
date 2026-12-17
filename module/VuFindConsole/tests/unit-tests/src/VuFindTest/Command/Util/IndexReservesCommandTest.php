@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Util;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFind\ILS\Connection;
 use VuFind\Solr\Writer;
@@ -52,14 +53,10 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock ILS connection.
-     *
-     * @return Connection
      */
-    protected function getMockIlsConnection()
+    protected function getMockIlsConnection(): MockObject&Connection
     {
-        return $this->getMockBuilder(Connection::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        return $this->createMock(Connection::class);
     }
 
     /**
@@ -70,8 +67,6 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
      * @param array  $departments Departments returned from getDepartments
      * @param array  $reserves    Reserves returned from findReserves
      * @param string $expectedXml Data to expect for the Solr document
-     *
-     * @return Symfony\Component\Console\Tester\CommandTester
      */
     protected function getMockIlsCommandTesterWithCourseData(
         $instructors = [],
@@ -79,7 +74,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
         $departments = [],
         $reserves = [],
         $expectedXml = null
-    ) {
+    ): CommandTester {
         $ils = $this->getMockIlsConnection();
         $this->expectConsecutiveCalls(
             $ils,
@@ -105,15 +100,15 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
             };
             $writer->expects($this->once())->method('save')
                 ->with(
-                    $this->equalTo('SolrReserves'),
+                    'SolrReserves',
                     $this->callback($updateValidator)
                 );
             $writer->expects($this->once())->method('deleteAll')
-                ->with($this->equalTo('SolrReserves'));
+                ->with('SolrReserves');
             $writer->expects($this->once())->method('commit')
-                ->with($this->equalTo('SolrReserves'));
+                ->with('SolrReserves');
             $writer->expects($this->once())->method('optimize')
-                ->with($this->equalTo('SolrReserves'));
+                ->with('SolrReserves');
         }
         $command = $this->getCommand($writer, $ils);
         $commandTester = new CommandTester($command);
@@ -122,14 +117,10 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock Solr writer.
-     *
-     * @return Writer
      */
-    protected function getMockSolrWriter()
+    protected function getMockSolrWriter(): MockObject&Writer
     {
-        return $this->getMockBuilder(Writer::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        return $this->createMock(Writer::class);
     }
 
     /**
@@ -158,7 +149,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
         $command = $this->getCommand();
         $commandTester = new CommandTester($command);
         $commandTester->execute(['--template' => '|']);
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame(1, $commandTester->getStatusCode());
         $this->assertStringContainsString(
             '-t (template) is meaningless without -f (filename)',
             $commandTester->getDisplay()
@@ -175,7 +166,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
         $command = $this->getCommand();
         $commandTester = new CommandTester($command);
         $commandTester->execute(['--delimiter' => '|']);
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame(1, $commandTester->getStatusCode());
         $this->assertStringContainsString(
             '-d (delimiter) is meaningless without -f (filename)',
             $commandTester->getDisplay()
@@ -192,7 +183,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
         $command = $this->getCommand();
         $commandTester = new CommandTester($command);
         $commandTester->execute(['--filename' => '/does/not/exist']);
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame(1, $commandTester->getStatusCode());
         $this->assertStringContainsString(
             'Could not open /does/not/exist!',
             $commandTester->getDisplay()
@@ -208,7 +199,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
     {
         $writer = $this->getMockSolrWriter();
         $writer->expects($this->once())->method('deleteAll')
-            ->with($this->equalTo('SolrReserves'));
+            ->with('SolrReserves');
         $that = $this;
         $updateValidator = function ($update) use ($that) {
             $expectedXml = "<?xml version=\"1.0\"?>\n"
@@ -244,18 +235,18 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
                 . '<field name="department">dept3</field>'
                 . '</doc>'
                 . '</add>';
-            $that->assertEquals($expectedXml, trim($update->getContent()));
+            $that->assertSame($expectedXml, trim($update->getContent()));
             return true;
         };
         $writer->expects($this->once())->method('save')
             ->with(
-                $this->equalTo('SolrReserves'),
+                'SolrReserves',
                 $this->callback($updateValidator)
             );
         $writer->expects($this->once())->method('commit')
-            ->with($this->equalTo('SolrReserves'));
+            ->with('SolrReserves');
         $writer->expects($this->once())->method('optimize')
-            ->with($this->equalTo('SolrReserves'));
+            ->with('SolrReserves');
         $command = $this->getCommand($writer);
         $commandTester = new CommandTester($command);
         $fixture1 = $this->getFixtureDir('VuFindConsole') . 'reserves/fixture1';
@@ -267,7 +258,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
                 '--template' => 'BIB_ID,SKIP,COURSE,DEPARTMENT,INSTRUCTOR',
             ]
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
         $this->assertStringContainsString(
             'Successfully loaded 3 rows.',
             $commandTester->getDisplay()
@@ -283,7 +274,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
     {
         $commandTester = $this->getMockIlsCommandTesterWithCourseData();
         $commandTester->execute([]);
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame(1, $commandTester->getStatusCode());
         $this->assertStringContainsString(
             'Unable to load data. No data found for: '
             . 'instructors, courses, departments, reserves',
@@ -365,7 +356,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
         );
         $commandTester->execute([]);
 
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
         $this->assertStringContainsString(
             'Successfully loaded 3 rows.',
             $commandTester->getDisplay()
@@ -412,7 +403,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
         );
         $commandTester->execute([]);
 
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
         $this->assertStringContainsString(
             'Successfully loaded 1 rows.',
             $commandTester->getDisplay()
@@ -471,7 +462,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
         );
         $commandTester->execute([]);
 
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
         $this->assertStringContainsString(
             'Successfully loaded 1 rows.',
             $commandTester->getDisplay()
@@ -483,7 +474,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test successful ILS loading with some missing required fields
+     * Test successful ILS loading with some missing required fields.
      *
      * @return void
      */
@@ -510,7 +501,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test unsuccessful ILS call that raises exception
+     * Test unsuccessful ILS call that raises exception.
      *
      * @return void
      */
@@ -533,7 +524,7 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
         $command = $this->getCommand($writer, $ils);
         $commandTester = new CommandTester($command);
         $commandTester->execute([]);
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame(1, $commandTester->getStatusCode());
         $this->assertStringContainsString(
             $exception->getMessage(),
             $commandTester->getDisplay()

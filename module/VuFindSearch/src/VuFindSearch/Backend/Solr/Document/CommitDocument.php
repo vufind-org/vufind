@@ -45,7 +45,7 @@ use XMLWriter;
 class CommitDocument implements DocumentInterface
 {
     /**
-     * Value for commitWithin attribute
+     * Value for commitWithin attribute.
      *
      * @var int
      */
@@ -63,8 +63,6 @@ class CommitDocument implements DocumentInterface
 
     /**
      * Return content MIME type.
-     *
-     * @return string
      */
     public function getContentType(): string
     {
@@ -73,8 +71,6 @@ class CommitDocument implements DocumentInterface
 
     /**
      * Return serialized representation.
-     *
-     * @return string
      */
     public function getContent(): string
     {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Online payment manager
+ * Online payment manager.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ namespace VuFind\OnlinePayment;
 
 use Laminas\Http\PhpEnvironment\Response;
 use Laminas\Session\Container as SessionContainer;
-use Laminas\Session\SessionManager;
+use Laminas\Session\ManagerInterface;
 use Laminas\Stdlib\RequestInterface;
 use Psr\Log\LoggerAwareInterface;
 use VuFind\Auth\ILSAuthenticator;
@@ -53,7 +53,7 @@ use VuFind\OnlinePayment\Handler\HandlerInterface;
 use VuFind\OnlinePayment\Handler\PluginManager as HandlerPluginManager;
 
 /**
- * Online payment manager
+ * Online payment manager.
  *
  * @category VuFind
  * @package  OnlinePayment
@@ -64,7 +64,6 @@ use VuFind\OnlinePayment\Handler\PluginManager as HandlerPluginManager;
 class OnlinePaymentManager implements LoggerAwareInterface
 {
     use LoggerAwareTrait;
-    use OnlinePaymentEventTrait;
 
     /**
      * Constructor.
@@ -77,7 +76,7 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * @param UserCardServiceInterface   $userCardService   User card database service
      * @param AuditEventServiceInterface $auditEventService Audit event database service
      * @param Receipt                    $receipt           Receipt handler
-     * @param SessionManager             $sessionManager    Session manager
+     * @param ManagerInterface           $sessionManager    Session manager
      * @param bool                       $testHandlerUsable Is the test payment handler available?
      */
     public function __construct(
@@ -87,20 +86,17 @@ class OnlinePaymentManager implements LoggerAwareInterface
         protected PaymentServiceInterface $paymentService,
         protected PaymentFeeServiceInterface $paymentFeeService,
         protected UserCardServiceInterface $userCardService,
-        AuditEventServiceInterface $auditEventService,
+        protected AuditEventServiceInterface $auditEventService,
         protected Receipt $receipt,
-        protected SessionManager $sessionManager,
+        protected ManagerInterface $sessionManager,
         protected bool $testHandlerUsable
     ) {
-        $this->auditEventService = $auditEventService;
     }
 
     /**
-     * Get online payment handler
+     * Get online payment handler.
      *
      * @param string $sourceIls Source ILS
-     *
-     * @return HandlerInterface
      *
      * @throws PaymentException
      */
@@ -122,8 +118,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * Get online payment handler name.
      *
      * @param string $sourceIls Source ILS
-     *
-     * @return string
      */
     public function getHandlerName(string $sourceIls): string
     {
@@ -137,8 +131,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * Check if online payment is enabled for an ILS.
      *
      * @param string $sourceIls Source ILS
-     *
-     * @return bool
      */
     public function isEnabled(string $sourceIls): bool
     {
@@ -158,8 +150,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * @param int                 $amount        Amount (excluding service fee)
      * @param array               $fines         Fines data
      * @param string              $paymentParam  Payment status URL parameter
-     *
-     * @return Response
      *
      * @throws PaymentException
      */
@@ -192,7 +182,7 @@ class OnlinePaymentManager implements LoggerAwareInterface
     }
 
     /**
-     * Process a response from a payment handler
+     * Process a response from a payment handler.
      *
      * @param PaymentEntityInterface $payment    Payment
      * @param RequestInterface       $request    Request
@@ -237,7 +227,8 @@ class OnlinePaymentManager implements LoggerAwareInterface
                 }
                 break;
             case BaseHandler::PAYMENT_PENDING:
-                $this->addPaymentEvent($payment, AuditEventSubtype::Payment, 'Payment still pending');
+                $this->auditEventService
+                    ->addPaymentEvent($payment, AuditEventSubtype::Payment, 'Payment still pending');
                 break;
         }
 
@@ -255,7 +246,7 @@ class OnlinePaymentManager implements LoggerAwareInterface
                     $this->ils->getMyProfile($patron)
                 );
                 $res = $this->receipt->sendEmail($payment->getUser(), $patronProfile, $payment, $paymentConfig);
-                $this->addPaymentEvent(
+                $this->auditEventService->addPaymentEvent(
                     $payment,
                     AuditEventSubtype::PaymentReceipt,
                     $res ? 'Receipt sent' : 'Receipt not sent (no email address)'
@@ -264,7 +255,7 @@ class OnlinePaymentManager implements LoggerAwareInterface
                 $this->logError(
                     'Failed to send email receipt for ' . $payment->getLocalIdentifier() . ': ' . (string)$e
                 );
-                $this->addPaymentEvent(
+                $this->auditEventService->addPaymentEvent(
                     $payment,
                     AuditEventSubtype::PaymentReceipt,
                     'Sending of receipt failed',
@@ -277,7 +268,7 @@ class OnlinePaymentManager implements LoggerAwareInterface
     }
 
     /**
-     * Find patron for a payment
+     * Find patron for a payment.
      *
      * @param PaymentEntityInterface $payment Payment
      *
@@ -292,7 +283,7 @@ class OnlinePaymentManager implements LoggerAwareInterface
         // Check if user's current credentials match (typical case):
         $catPassword = $this->ilsAuthenticator->getCatPasswordForUser($user);
         if (
-            mb_strtolower($user->getCatUsername(), 'UTF-8') === mb_strtolower($payment->getCatUsername(), 'UTF-8')
+            mb_strtolower($user->getCatUsername() ?? '', 'UTF-8') === mb_strtolower($payment->getCatUsername(), 'UTF-8')
             && ($patron = $this->ils->patronLogin($user->getCatUsername(), $catPassword))
         ) {
             // Success!
@@ -325,11 +316,9 @@ class OnlinePaymentManager implements LoggerAwareInterface
     }
 
     /**
-     * Register the given payment with ILS
+     * Register the given payment with ILS.
      *
      * @param PaymentEntityInterface $payment Payment
-     *
-     * @return bool
      */
     public function registerPaymentWithILS(PaymentEntityInterface $payment): bool
     {
@@ -359,7 +348,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * @param array  $fines           Patron's fines
      * @param ?array $selectedFineIds Selected fines
      *
-     * @throws ILSException
      * @return array Associative array of payment details
      */
     public function getAndCheckOnlinePaymentDetails(array $patron, array $fines, ?array $selectedFineIds): array
@@ -395,12 +383,10 @@ class OnlinePaymentManager implements LoggerAwareInterface
     }
 
     /**
-     * Register a payment with ILS for the given patron
+     * Register a payment with ILS for the given patron.
      *
      * @param PaymentEntityInterface $payment Payment
      * @param array                  $patron  Patron information
-     *
-     * @return bool
      */
     public function registerPaymentForPatron(PaymentEntityInterface $payment, array $patron): bool
     {
@@ -412,7 +398,7 @@ class OnlinePaymentManager implements LoggerAwareInterface
                 '    Payment ' . $payment->getLocalIdentifier() . ' already being registered since '
                 . ($payment->getRegistrationStartDate()?->format('Y-m-d H:i:s') ?? '[date missing]')
             );
-            $this->addPaymentEvent(
+            $this->auditEventService->addPaymentEvent(
                 $payment,
                 AuditEventSubtype::PaymentRegistration,
                 'Payment already being registered'
@@ -540,8 +526,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * Get online payment configuration for an ILS.
      *
      * @param string $sourceIls Source ILS
-     *
-     * @return array
      */
     public function getOnlinePaymentConfig(string $sourceIls): array
     {
@@ -553,8 +537,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * Get and validate online payment configuration for an ILS patron.
      *
      * @param array $patron Patron
-     *
-     * @return array
      */
     public function getAndValidateOnlinePaymentConfig(array $patron): array
     {
@@ -591,8 +573,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * @param string              $currencyCode     Currency code
      * @param int                 $serviceFee       Service fee
      * @param array               $fines            Fines data
-     *
-     * @return PaymentEntityInterface
      */
     public function createPaymentEntity(
         string $localIdentifier,
@@ -632,7 +612,7 @@ class OnlinePaymentManager implements LoggerAwareInterface
                 $this->paymentFeeService->persistEntity($fee);
             }
 
-            $this->addPaymentEvent($payment, AuditEventSubtype::Payment, 'Payment created');
+            $this->auditEventService->addPaymentEvent($payment, AuditEventSubtype::Payment, 'Payment created');
         } catch (\Exception $e) {
             $this->paymentService->rollbackTransaction();
             throw $e;
@@ -648,8 +628,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      *
      * @param array $patron Patron
      * @param int   $amount Total payable amount excluding fees
-     *
-     * @return void
      */
     public function storePayableAmount(array $patron, int $amount): void
     {
@@ -659,7 +637,7 @@ class OnlinePaymentManager implements LoggerAwareInterface
     }
 
     /**
-     * Get stored payable amount from session
+     * Get stored payable amount from session.
      *
      * @param array $patron Patron
      *
@@ -683,9 +661,7 @@ class OnlinePaymentManager implements LoggerAwareInterface
     }
 
     /**
-     * Get any successful payment flag from session and clear the session
-     *
-     * @return bool
+     * Get any successful payment flag from session and clear the session.
      */
     public function getAndClearPaymentSuccessFlag(): bool
     {
@@ -702,8 +678,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
      * @param AuditEventSubtype      $eventSubtype Audit event subtype
      * @param string                 $auditMessage Audit message
      * @param array                  $eventData    Any additional audit event data
-     *
-     * @return void
      */
     public function persistEntityWithAuditEvent(
         PaymentEntityInterface $payment,
@@ -724,11 +698,9 @@ class OnlinePaymentManager implements LoggerAwareInterface
     }
 
     /**
-     * Get patron's source ILS
+     * Get patron's source ILS.
      *
      * @param array $patron Patron
-     *
-     * @return string
      */
     protected function getSourceIls(array $patron): string
     {
@@ -736,9 +708,7 @@ class OnlinePaymentManager implements LoggerAwareInterface
     }
 
     /**
-     * Store a flag for successful payment in the session
-     *
-     * @return void
+     * Store a flag for successful payment in the session.
      */
     protected function storePaymentSuccessFlag(): void
     {
@@ -747,8 +717,6 @@ class OnlinePaymentManager implements LoggerAwareInterface
 
     /**
      * Get session for storing payment data.
-     *
-     * @return SessionContainer
      */
     protected function getOnlinePaymentSession(): SessionContainer
     {

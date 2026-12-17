@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Holdings view helper Test Class
+ * Holdings view helper Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\View\Helper\Root;
 use VuFind\ILS\Logic\AvailabilityStatus;
 
 /**
- * Holdings view helper Test Class
+ * Holdings view helper Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -43,17 +43,13 @@ use VuFind\ILS\Logic\AvailabilityStatus;
 class HoldingsTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Data provider for testBarcodeVisibilityBehavior()
-     *
-     * @return array
+     * Data provider for testBarcodeVisibilityBehavior().
      */
-    public static function barcodeVisibilityBehaviorProvider(): array
+    public static function barcodeVisibilityBehaviorProvider(): \Iterator
     {
-        return [
-            'default' => [[], true, true],
-            'enabled' => [['display_items_without_barcodes' => true], true, true],
-            'disabled' => [['display_items_without_barcodes' => false], true, false],
-        ];
+        yield 'default' => [[], true, true];
+        yield 'enabled' => [['display_items_without_barcodes' => true], true, true];
+        yield 'disabled' => [['display_items_without_barcodes' => false], true, false];
     }
 
     /**
@@ -63,8 +59,6 @@ class HoldingsTest extends \PHPUnit\Framework\TestCase
      * @param bool  $expectedBarcodeResult   Expected result for items with barcodes
      * @param bool  $expectedNoBarcodeResult Expected result for items without
      * barcodes
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('barcodeVisibilityBehaviorProvider')]
     public function testBarcodeVisibilityBehavior(
@@ -74,7 +68,7 @@ class HoldingsTest extends \PHPUnit\Framework\TestCase
     ): void {
         // Create a helper object:
         $helper = new \VuFind\View\Helper\Root\Holdings(['Catalog' => $config]);
-        $this->assertEquals(
+        $this->assertSame(
             $expectedBarcodeResult,
             $helper->holdingIsVisible(
                 [
@@ -83,7 +77,7 @@ class HoldingsTest extends \PHPUnit\Framework\TestCase
                 ]
             )
         );
-        $this->assertEquals(
+        $this->assertSame(
             $expectedNoBarcodeResult,
             $helper->holdingIsVisible(['availability' => new AvailabilityStatus(true, 'Available')])
         );

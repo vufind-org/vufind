@@ -49,18 +49,14 @@ use VuFindConsole\Command\Util\PurgeCachedRecordCommand;
 class PurgeCachedRecordCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Data provider for testBasicOperation
-     *
-     * @return array
+     * Data provider for testBasicOperation.
      */
-    public static function basicOperationProvider(): array
+    public static function basicOperationProvider(): \Iterator
     {
-        return [
-            ['Solr', '123', false, true, null],
-            ['Solr', '123', false, false, null],
-            ['Solr', '123', true, true, true],
-            ['Solr', '123', true, true, false],
-        ];
+        yield ['Solr', '123', false, true, null];
+        yield ['Solr', '123', false, false, null];
+        yield ['Solr', '123', true, true, true];
+        yield ['Solr', '123', true, true, false];
     }
 
     /**
@@ -71,8 +67,6 @@ class PurgeCachedRecordCommandTest extends \PHPUnit\Framework\TestCase
      * @param bool   $purgeResource  Whether to purge the resource as well
      * @param bool   $recordRetVal   What the record delete method is expected to return
      * @param ?bool  $resourceRetVal What, if anything the resource delete method is expected to return
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('basicOperationProvider')]
     public function testBasicOperation(
@@ -103,6 +97,6 @@ class PurgeCachedRecordCommandTest extends \PHPUnit\Framework\TestCase
             $expected .= $resourceRetVal ? "Resource deleted\n" : "No resource found\n";
         }
         $this->assertEquals($expected, $commandTester->getDisplay());
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 }

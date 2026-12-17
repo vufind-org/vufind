@@ -1,7 +1,7 @@
 <?php
 
 /**
- * MapSelection recommendation module Test Class
+ * MapSelection recommendation module Test Class.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use VuFind\Recommend\MapSelection;
 use VuFindSearch\Service;
 
 /**
- * MapSelection recommendation module Test Class
+ * MapSelection recommendation module Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -45,21 +45,16 @@ class MapSelectionTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Get a mock search service.
-     *
-     * @return Service
      */
     protected function getMockSearchService(): Service
     {
-        return $this->getMockBuilder(Service::class)
-            ->disableOriginalConstructor()->getMock();
+        return $this->createMock(Service::class);
     }
 
     /**
      * Get the class to test.
      *
      * @param ?Service $ss Search service
-     *
-     * @return MapSelection
      */
     protected function getMapSelection(?Service $ss = null): MapSelection
     {
@@ -81,9 +76,7 @@ class MapSelectionTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getter for geofield
-     *
-     * @return void
+     * Test getter for geofield.
      */
     public function testGetGeoField(): void
     {
@@ -91,9 +84,7 @@ class MapSelectionTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getter for height
-     *
-     * @return void
+     * Test getter for height.
      */
     public function testGetHeight(): void
     {
@@ -102,8 +93,6 @@ class MapSelectionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getter for default coordinates.
-     *
-     * @return void
      */
     public function testGetDefaultCoordinates(): void
     {
@@ -114,9 +103,7 @@ class MapSelectionTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getter for basemap
-     *
-     * @return void
+     * Test getter for basemap.
      */
     public function testGetBasemap(): void
     {

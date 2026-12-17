@@ -1,7 +1,7 @@
 <?php
 
 /**
- * MarkdownFactory Test Class
+ * MarkdownFactory Test Class.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use League\CommonMark\ConverterInterface;
 use VuFind\Service\MarkdownFactory;
 
 /**
- * MarkdownFactory Test Class
+ * MarkdownFactory Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,9 +48,7 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test to ensure the markdown factory is using right config for markdown
-     * service
-     *
-     * @return void
+     * service.
      */
     public function testConfig(): void
     {
@@ -209,6 +207,7 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
                 'normalize' => 'relative',
                 'html_class' => 'table-of-contents',
                 'placeholder' => null,
+                'max_placeholder_entries' => null,
             ],
             'heading_permalink' => [
                 'min_heading_level' => 3,
@@ -242,9 +241,7 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test that extensions are added based on configuration
-     *
-     * @return void
+     * Test that extensions are added based on configuration.
      */
     public function testExtensions(): void
     {
@@ -319,11 +316,9 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Return config of created markdown service environment
+     * Return config of created markdown service environment.
      *
      * @param array $config Configuration settings
-     *
-     * @return \League\Config\ReadOnlyConfiguration
      */
     protected function getMarkdownEnvironmentConfig(array $config): \League\Config\ReadOnlyConfiguration
     {
@@ -332,11 +327,9 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Return config of created markdown service environment
+     * Return config of created markdown service environment.
      *
      * @param array $config Configuration settings
-     *
-     * @return array
      */
     protected function getMarkdownEnvironmentExtensions(array $config): array
     {
@@ -345,11 +338,10 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Create markdown converter
+     * Create markdown converter.
      *
      * @param array $config Configuration
      *
-     * @return ConverterInterface
      * @throws \Psr\Container\ContainerExceptionInterface
      * @throws \Throwable
      */

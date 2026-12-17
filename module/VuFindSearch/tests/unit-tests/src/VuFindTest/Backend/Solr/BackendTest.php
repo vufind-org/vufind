@@ -61,8 +61,6 @@ class BackendTest extends TestCase
 
     /**
      * Test retrieving a record.
-     *
-     * @return void
      */
     public function testRetrieve(): void
     {
@@ -78,14 +76,13 @@ class BackendTest extends TestCase
         $this->assertCount(1, $coll);
         $this->assertEquals('test', $coll->getSourceIdentifier());
         $rec  = $coll->first();
+        $this->assertInstanceOf(\VuFindSearch\Response\RecordInterface::class, $rec);
         $this->assertEquals('test', $rec->getSourceIdentifier());
         $this->assertEquals('690250223', $rec->id);
     }
 
     /**
      * Test retrieving a batch of records.
-     *
-     * @return void
      */
     public function testRetrieveBatch(): void
     {
@@ -103,8 +100,6 @@ class BackendTest extends TestCase
      * to test two different versions of the same scenario.
      *
      * @param Backend $back Backend
-     *
-     * @return void
      */
     protected function runRetrieveBatchTests(Backend $back): void
     {
@@ -113,6 +108,7 @@ class BackendTest extends TestCase
         $this->assertCount(3, $coll);
         $this->assertEquals('test', $coll->getSourceIdentifier());
         $rec  = $coll->first();
+        $this->assertInstanceOf(\VuFindSearch\Response\RecordInterface::class, $rec);
         $this->assertEquals('test', $rec->getSourceIdentifier());
         $this->assertEquals('12345', $rec->id);
         $recs = $coll->getRecords();
@@ -124,8 +120,6 @@ class BackendTest extends TestCase
 
     /**
      * Test retrieving a batch of records, using a non-default page size.
-     *
-     * @return void
      */
     public function testRetrieveBatchWithNonDefaultPageSize(): void
     {
@@ -144,8 +138,6 @@ class BackendTest extends TestCase
 
     /**
      * Test retrieving similar records.
-     *
-     * @return void
      */
     public function testSimilar(): void
     {
@@ -161,14 +153,13 @@ class BackendTest extends TestCase
         $this->assertCount(5, $coll);
         $this->assertEquals('test', $coll->getSourceIdentifier());
         $rec  = $coll->first();
+        $this->assertInstanceOf(\VuFindSearch\Response\RecordInterface::class, $rec);
         $this->assertEquals('test', $rec->getSourceIdentifier());
         $this->assertEquals('704635', $rec->id);
     }
 
     /**
      * Test terms component.
-     *
-     * @return void
      */
     public function testTerms(): void
     {
@@ -186,8 +177,6 @@ class BackendTest extends TestCase
 
     /**
      * Test facets.
-     *
-     * @return void
      */
     public function testFacets(): void
     {
@@ -200,7 +189,7 @@ class BackendTest extends TestCase
         $response = $back->search(new Query(), 0, 0);
         $facets = $response->getFacets();
         $this->assertIsArray($facets);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'topic_facet' => [
                     'Research' => 16,
@@ -216,8 +205,6 @@ class BackendTest extends TestCase
 
     /**
      * Test pivot facets.
-     *
-     * @return void
      */
     public function testPivotFacets(): void
     {
@@ -231,7 +218,7 @@ class BackendTest extends TestCase
         $facets = $response->getPivotFacets();
         $this->assertIsArray($facets);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'A - General Works' => [
                     'field' => 'callnumber-first',
@@ -353,8 +340,6 @@ class BackendTest extends TestCase
 
     /**
      * Test query facets.
-     *
-     * @return void
      */
     public function testQueryFacets(): void
     {
@@ -367,7 +352,7 @@ class BackendTest extends TestCase
         $response = $back->search(new Query(), 0, 0);
         $facets = $response->getQueryFacets();
         $this->assertIsArray($facets);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'publishDate:[* TO 2000]' => 45,
                 'publishDate:[2001 TO 2010]' => 11,
@@ -378,8 +363,6 @@ class BackendTest extends TestCase
 
     /**
      * Test terms component (using ParamBag as first param).
-     *
-     * @return void
      */
     public function testTermsWithParamBagAsFirstParameter(): void
     {
@@ -401,8 +384,6 @@ class BackendTest extends TestCase
 
     /**
      * Test handling of a bad JSON response.
-     *
-     * @return void
      */
     public function testBadJson(): void
     {
@@ -419,8 +400,6 @@ class BackendTest extends TestCase
 
     /**
      * Test injectResponseWriter throws on incompatible response writer.
-     *
-     * @return void
      */
     public function testInjectResponseWriterThrownOnIncompabileResponseWriter(): void
     {
@@ -434,8 +413,6 @@ class BackendTest extends TestCase
 
     /**
      * Test injectResponseWriter throws on incompatible named list setting.
-     *
-     * @return void
      */
     public function testInjectResponseWriterThrownOnIncompabileNamedListSetting(): void
     {
@@ -449,8 +426,6 @@ class BackendTest extends TestCase
 
     /**
      * Test getting a connector.
-     *
-     * @return void
      */
     public function testGetConnector(): void
     {
@@ -461,8 +436,6 @@ class BackendTest extends TestCase
 
     /**
      * Test getting an identifier.
-     *
-     * @return void
      */
     public function testGetIdentifier(): void
     {
@@ -473,16 +446,12 @@ class BackendTest extends TestCase
     }
 
     /**
-     * Data provider for testGetIds
-     *
-     * @return array
+     * Data provider for testGetIds.
      */
-    public static function getIdsProvider(): array
+    public static function getIdsProvider(): \Iterator
     {
-        return [
-            'default field list' => [null, 'id'],
-            'customized field list' => ['last_indexed', 'id,last_indexed'],
-        ];
+        yield 'default field list' => [null, 'id'];
+        yield 'customized field list' => ['last_indexed', 'id,last_indexed'];
     }
 
     /**
@@ -490,8 +459,6 @@ class BackendTest extends TestCase
      *
      * @param ?string $flIn          Additional field list in input (null = none)
      * @param string  $expectedFlOut Expected field list in output
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getIdsProvider')]
     public function testGetIds(?string $flIn, string $expectedFlOut): void
@@ -533,8 +500,6 @@ class BackendTest extends TestCase
 
     /**
      * Test refining an alphabrowse exception (string 1).
-     *
-     * @return void
      */
     public function testRefineAlphaBrowseException(): void
     {
@@ -546,8 +511,6 @@ class BackendTest extends TestCase
 
     /**
      * Test refining an alphabrowse exception (string 2).
-     *
-     * @return void
      */
     public function testRefineAlphaBrowseExceptionWithAltString(): void
     {
@@ -559,8 +522,6 @@ class BackendTest extends TestCase
 
     /**
      * Test that we don't refine a non-alphabrowse-related exception.
-     *
-     * @return void
      */
     public function testRefineAlphaBrowseExceptionWithNonBrowseString(): void
     {
@@ -571,9 +532,7 @@ class BackendTest extends TestCase
     }
 
     /**
-     * Test random method
-     *
-     * @return void
+     * Test random method.
      */
     public function testRandom(): void
     {
@@ -581,7 +540,7 @@ class BackendTest extends TestCase
         $params = $this->getMockBuilder(\VuFindSearch\ParamBag::class)
             ->onlyMethods(['set'])->getMock();
         $params->expects($this->once())->method('set')
-            ->with($this->equalTo('sort'), $this->matchesRegularExpression('/[0-9]+_random asc/'));
+            ->with('sort', $this->matchesRegularExpression('/[0-9]+_random asc/'));
 
         // Test that random proxies search; stub out injectResponseWriter() to prevent it
         // from injecting unwanted extra parameters into $params:
@@ -596,9 +555,7 @@ class BackendTest extends TestCase
     }
 
     /**
-     * Test writeDocument
-     *
-     * @return void
+     * Test writeDocument.
      */
     public function testWriteDocument(): void
     {
@@ -611,8 +568,8 @@ class BackendTest extends TestCase
         $connector = $this->getConnectorMock(['getUrl', 'write'], $client);
         $connector->expects($this->once())->method('write')
             ->with(
-                $this->equalTo($doc),
-                $this->equalTo('update'),
+                $doc,
+                'update',
                 $this->isNull()
             )
             ->willReturnCallback(
@@ -633,9 +590,7 @@ class BackendTest extends TestCase
     }
 
     /**
-     * Test extra request details
-     *
-     * @return void
+     * Test extra request details.
      */
     public function testExtraRequestDetails(): void
     {
@@ -650,9 +605,7 @@ class BackendTest extends TestCase
     }
 
     /**
-     * Test reset extra request details
-     *
-     * @return void
+     * Test reset extra request details.
      */
     public function testResetExtraRequestDetails(): void
     {
@@ -679,15 +632,13 @@ class BackendTest extends TestCase
      * Support method to run a "refine exception" test.
      *
      * @param string $msg Error message
-     *
-     * @return void
      */
     protected function runRefineExceptionCall($msg): void
     {
         $conn = $this->getConnectorMock(['query']);
         $e = new RemoteErrorException($msg, 400, new \Laminas\Http\Response());
         $conn->expects($this->once())->method('query')
-            ->with($this->equalTo('browse'))
+            ->with('browse')
             ->willThrowException($e);
         $back = new Backend($conn);
         $back->alphabeticBrowse('foo', 'bar', 1);
@@ -697,8 +648,6 @@ class BackendTest extends TestCase
      * Load a SOLR response as fixture.
      *
      * @param string $fixture Fixture file
-     *
-     * @return Response
      *
      * @throws InvalidArgumentException Fixture files does not exist
      */
@@ -714,8 +663,6 @@ class BackendTest extends TestCase
      *
      * @param array      $mock   Functions to mock
      * @param HttpClient $client HTTP Client (optional)
-     *
-     * @return MockObject&Connector
      */
     protected function getConnectorMock(array $mock = [], $client = null): MockObject&Connector
     {

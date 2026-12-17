@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: delete from Solr
+ * Console command: delete from Solr.
  *
  * PHP version 8
  *
@@ -41,7 +41,7 @@ use function count;
 use function strlen;
 
 /**
- * Console command: delete from Solr
+ * Console command: delete from Solr.
  *
  * @category VuFind
  * @package  Console
@@ -96,8 +96,6 @@ class DeletesCommand extends AbstractSolrCommand
      * Load IDs from a flat file.
      *
      * @param string $filename Filename to load from
-     *
-     * @return array
      */
     protected function getIdsFromFlatFile(string $filename): array
     {
@@ -111,12 +109,10 @@ class DeletesCommand extends AbstractSolrCommand
     }
 
     /**
-     * Load IDs from a MARC file
+     * Load IDs from a MARC file.
      *
      * @param string          $filename MARC file
      * @param OutputInterface $output   Output object
-     *
-     * @return array
      */
     protected function getIdsFromMarcFile(
         string $filename,

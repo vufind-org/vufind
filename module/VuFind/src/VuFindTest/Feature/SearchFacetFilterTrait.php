@@ -48,7 +48,7 @@ use function count;
 trait SearchFacetFilterTrait
 {
     /**
-     * CSS selector for finding the active filter nodes
+     * CSS selector for finding the active filter nodes.
      *
      * @var string
      */
@@ -56,56 +56,56 @@ trait SearchFacetFilterTrait
         = '.active-filters--uncollapsible .filters > a, .active-filters--uncollapsible .filters > div';
 
     /**
-     * CSS selector for finding the active filter values
+     * CSS selector for finding the active filter values.
      *
      * @var string
      */
     protected $activeFilterSelector = '.active-filters--uncollapsible .filters .filter-value';
 
     /**
-     * CSS selector for finding the active filter list
+     * CSS selector for finding the active filter list.
      *
      * @var string
      */
     protected $activeFilterListSelector = '.active-filters--uncollapsible .filters .title-value-pair';
 
     /**
-     * CSS selector for finding the first hierarchical facet expand button
+     * CSS selector for finding the first hierarchical facet expand button.
      *
      * @var string
      */
     protected $facetExpandSelector = '.facet-tree .facet-tree__toggle-expanded .facet-tree__expand';
 
     /**
-     * CSS selector for finding the first expanded hierarchical facet
+     * CSS selector for finding the first expanded hierarchical facet.
      *
      * @var string
      */
     protected $facetExpandedSelector = '.facet-tree button[aria-expanded=true] ~ ul';
 
     /**
-     * CSS selector for finding the first second level hierarchical facet
+     * CSS selector for finding the first second level hierarchical facet.
      *
      * @var string
      */
     protected $facetSecondLevelLinkSelector = '.facet-tree button[aria-expanded=true] ~ ul a';
 
     /**
-     * CSS selector for finding the first active second level hierarchical facet
+     * CSS selector for finding the first active second level hierarchical facet.
      *
      * @var string
      */
     protected $facetSecondLevelActiveLinkSelector = '.facet-tree button[aria-expanded=true] ~ ul .active a';
 
     /**
-     * CSS selector for finding the first second level hierarchical facet
+     * CSS selector for finding the first second level hierarchical facet.
      *
      * @var string
      */
     protected $facetSecondLevelExcludeLinkSelector = '.facet-tree button[aria-expanded=true] ~ ul a.exclude';
 
     /**
-     * Expected hierarchical facet options by sort setting
+     * Expected hierarchical facet options by sort setting.
      *
      * @var array
      */
@@ -311,14 +311,12 @@ trait SearchFacetFilterTrait
     ];
 
     /**
-     * Check that a filter is applied
+     * Check that a filter is applied.
      *
      * @param Element $page           Page
      * @param int     $index          Filter index (0-based)
      * @param string  $expectedType   Filter type or empty string for checkbox filter
      * @param string  $expectedFilter Filter description
-     *
-     * @return void
      */
     protected function assertAppliedFilter(
         Element $page,
@@ -336,12 +334,10 @@ trait SearchFacetFilterTrait
     }
 
     /**
-     * Check that a set of filters (and nothing more) is applied
+     * Check that a set of filters (and nothing more) is applied.
      *
      * @param Element $page    Page
      * @param array   $filters Filters (array of 'type:filter')
-     *
-     * @return void
      */
     protected function assertAppliedFilters(Element $page, array $filters): void
     {
@@ -353,12 +349,10 @@ trait SearchFacetFilterTrait
     }
 
     /**
-     * Get textual content of a facet element by facet link CSS selector
+     * Get textual content of a facet element by facet link CSS selector.
      *
      * @param Element $page     Page
      * @param string  $selector CSS selector for facet link
-     *
-     * @return string
      */
     protected function getFacetTextByLinkSelector(Element $page, string $selector): string
     {
@@ -375,8 +369,6 @@ trait SearchFacetFilterTrait
      * Assert that no filters are applied.
      *
      * @param Element $page Mink page object
-     *
-     * @return void
      */
     protected function assertNoFilters(Element $page): void
     {
@@ -388,8 +380,6 @@ trait SearchFacetFilterTrait
      *
      * @param Element $page     Mink page object
      * @param int     $expected Expected filter count
-     *
-     * @return void
      */
     protected function assertFilterCount(Element $page, int $expected): void
     {
@@ -397,21 +387,19 @@ trait SearchFacetFilterTrait
             $this->unFindCss($page, $this->activeFilterSelector);
             return;
         }
-        // Ensure that enough page has loaded:
-        $this->findCss($page, $this->activeFilterSelector);
-        $items = $page->findAll('css', $this->activeFilterSelector);
-        $this->assertCount($expected, $items);
+        $this->assertCountWithTimeout(
+            $expected,
+            fn () => $page->findAll('css', $this->activeFilterSelector)
+        );
     }
 
     /**
-     * Assert that the given number of facets are present in the full facet list
+     * Assert that the given number of facets are present in the full facet list.
      *
      * @param Element $page            Mink page object
      * @param string  $list            List type ('count' or 'index')
      * @param int     $expected        Expected filter count
      * @param bool    $exclusionActive Should exclude links be present?
-     *
-     * @return void
      */
     protected function assertFullListFacetCount(
         Element $page,
@@ -419,22 +407,24 @@ trait SearchFacetFilterTrait
         int $expected,
         bool $exclusionActive
     ): void {
-        $items = $page->findAll('css', "#modal #facet-list-$list .js-facet-item");
-        $this->assertCount($expected, $items);
-        $excludes = $page->findAll('css', "#modal #facet-list-$list .exclude");
-        $this->assertCount($exclusionActive ? $expected : 0, $excludes);
+        $this->assertCountWithTimeout(
+            $expected,
+            fn () => $page->findAll('css', "#modal #facet-list-$list .js-facet-item")
+        );
+        $this->assertCountWithTimeout(
+            $exclusionActive ? $expected : 0,
+            fn () => $page->findAll('css', "#modal #facet-list-$list .exclude")
+        );
     }
 
     /**
-     * Apply a range facet and load results
+     * Apply a range facet and load results.
      *
      * @param Element $page           Mink page object
      * @param string  $facet          Facet name (e.g. 'publishDate')
      * @param ?string $from           "From" value
      * @param ?string $to             "To" value
      * @param bool    $multiselection Use multi-facet selection?
-     *
-     * @return void
      */
     protected function applyRangeFacet(
         Element $page,
@@ -467,11 +457,9 @@ trait SearchFacetFilterTrait
     }
 
     /**
-     * Get expected <select> field options for a hierarchical facet
+     * Get expected <select> field options for a hierarchical facet.
      *
      * @param string $sort Sort setting
-     *
-     * @return array
      */
     protected function getExpectedHierarchicalFacetOptions(string $sort): array
     {
@@ -488,11 +476,9 @@ trait SearchFacetFilterTrait
     }
 
     /**
-     * Get expected facet tree contents as a list for a hierarchical facet
+     * Get expected facet tree contents as a list for a hierarchical facet.
      *
      * @param string $sort Sort setting
-     *
-     * @return array
      */
     protected function getExpectedHierarchicalFacetTreeItems(string $sort): array
     {
@@ -507,12 +493,10 @@ trait SearchFacetFilterTrait
     }
 
     /**
-     * Get expected display text for a hierarchical facet filter
+     * Get expected display text for a hierarchical facet filter.
      *
      * @param string $sort  Sort setting
      * @param int    $index Item index
-     *
-     * @return string
      */
     protected function getExpectedHierarchicalFacetFilterText(string $sort, int $index): string
     {
@@ -537,7 +521,7 @@ trait SearchFacetFilterTrait
     }
 
     /**
-     * Flatten a hierarchical facet list to a simple array
+     * Flatten a hierarchical facet list to a simple array.
      *
      * @param array $facetList Facet list
      *
@@ -563,12 +547,10 @@ trait SearchFacetFilterTrait
     }
 
     /**
-     * Return a displayed hierarchical facet as a list of items
+     * Return a displayed hierarchical facet as a list of items.
      *
      * @param Element $page                  Mink page object
      * @param string  $treeContainerSelector Tree container element selector (ul needs to be an immediate child of this)
-     *
-     * @return array
      */
     protected function getHierarchicalFacetTreeItems(Element $page, string $treeContainerSelector): array
     {
@@ -576,11 +558,9 @@ trait SearchFacetFilterTrait
     }
 
     /**
-     * Recursive helper for getHierarchicalFacetTreeItems to return a facet level and its children
+     * Recursive helper for getHierarchicalFacetTreeItems to return a facet level and its children.
      *
      * @param Element $node Container element for the list
-     *
-     * @return array
      */
     protected function processFacetLevel(Element $node): array
     {
@@ -593,12 +573,11 @@ trait SearchFacetFilterTrait
     }
 
     /**
-     * Toggle the state of multi facet selection
+     * Toggle the state of multi facet selection.
      *
      * @param Element   $container Container containing the checkbox
      * @param bool|null $activate  True to activate, false to deactivate, null to toggle
      *
-     * @return void
      * @throws \Exception
      */
     protected function multiFilterSelectionToggle(Element $container, ?bool $activate = null): void
@@ -611,11 +590,10 @@ trait SearchFacetFilterTrait
     }
 
     /**
-     * Deactivate multi facet selection
+     * Deactivate multi facet selection.
      *
      * @param Element $container Container containing the checkbox
      *
-     * @return void
      * @throws \Exception
      */
     protected function deactivateMultiFilterSelection(Element $container): void
@@ -624,11 +602,10 @@ trait SearchFacetFilterTrait
     }
 
     /**
-     * Activate multi facet selection
+     * Activate multi facet selection.
      *
      * @param Element $container Container containing the checkbox
      *
-     * @return void
      * @throws \Exception
      */
     protected function activateMultiFilterSelection(Element $container): void

@@ -45,9 +45,7 @@ class GuzzleServiceTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\ReflectionTrait;
 
     /**
-     * Test GET request with associative array parameters
-     *
-     * @return void
+     * Test GET request with associative array parameters.
      */
     public function testGetWithAssociativeParams(): void
     {
@@ -60,9 +58,7 @@ class GuzzleServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test GET request with pre-formatted parameter strings
-     *
-     * @return void
+     * Test GET request with pre-formatted parameter strings.
      */
     public function testGetWithPreformattedParams(): void
     {
@@ -75,9 +71,7 @@ class GuzzleServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test GET request with special characters in associative array
-     *
-     * @return void
+     * Test GET request with special characters in associative array.
      */
     public function testGetWithSpecialCharacters(): void
     {
@@ -90,9 +84,7 @@ class GuzzleServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test GET request with empty params
-     *
-     * @return void
+     * Test GET request with empty params.
      */
     public function testGetWithEmptyParams(): void
     {
@@ -102,9 +94,7 @@ class GuzzleServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test client creation
-     *
-     * @return void
+     * Test client creation.
      */
     public function testCreateClient(): void
     {
@@ -115,9 +105,7 @@ class GuzzleServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test Guzzle client creation
-     *
-     * @return void
+     * Test Guzzle client creation.
      */
     public function testCreateGuzzleClient(): void
     {

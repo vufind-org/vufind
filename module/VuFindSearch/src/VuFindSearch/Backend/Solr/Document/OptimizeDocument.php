@@ -45,14 +45,14 @@ use XMLWriter;
 class OptimizeDocument implements DocumentInterface
 {
     /**
-     * Value for waitFlush attribute
+     * Value for waitFlush attribute.
      *
      * @var ?bool
      */
     protected $waitFlush;
 
     /**
-     * Value for waitSearch attribute
+     * Value for waitSearch attribute.
      *
      * @var ?bool
      */
@@ -72,8 +72,6 @@ class OptimizeDocument implements DocumentInterface
 
     /**
      * Return content MIME type.
-     *
-     * @return string
      */
     public function getContentType(): string
     {
@@ -82,8 +80,6 @@ class OptimizeDocument implements DocumentInterface
 
     /**
      * Return serialized representation.
-     *
-     * @return string
      */
     public function getContent(): string
     {

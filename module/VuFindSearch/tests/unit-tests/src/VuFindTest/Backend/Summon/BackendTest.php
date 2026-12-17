@@ -27,12 +27,16 @@
  * @link     https://vufind.org
  */
 
-namespace VuFindSearch\Backend\Summon;
+namespace VuFindTest\Backend\Summon;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use SerialsSolutions_Summon_Exception as SummonException;
 use SerialsSolutions_Summon_Query as SummonQuery;
+use VuFindSearch\Backend\Summon\Backend;
+use VuFindSearch\Backend\Summon\GuzzleConnector;
+use VuFindSearch\Backend\Summon\QueryBuilder;
 use VuFindSearch\ParamBag;
 use VuFindSearch\Query\Query;
 
@@ -52,8 +56,6 @@ class BackendTest extends TestCase
 
     /**
      * Setup method.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -80,6 +82,7 @@ class BackendTest extends TestCase
         $this->assertCount(1, $coll);
         $this->assertEquals('test', $coll->getSourceIdentifier());
         $rec  = $coll->first();
+        $this->assertInstanceOf(\VuFindSearch\Response\RecordInterface::class, $rec);
         $this->assertEquals('test', $rec->getSourceIdentifier());
         $this->assertEquals('FETCH-gale_primary_3281657081', $rec->ID[0]);
     }
@@ -107,6 +110,7 @@ class BackendTest extends TestCase
         $this->assertCount(60, $coll);
         $this->assertEquals('test', $coll->getSourceIdentifier());
         $rec  = $coll->first();
+        $this->assertInstanceOf(\VuFindSearch\Response\RecordInterface::class, $rec);
         $this->assertEquals('test', $rec->getSourceIdentifier());
         $this->assertEquals('FETCH-gale_primary_3281657083', $rec->ID[0]);
         $recs = $coll->getRecords();
@@ -151,6 +155,7 @@ class BackendTest extends TestCase
         $this->assertCount(3, $coll);
         $this->assertEquals('test', $coll->getSourceIdentifier());
         $rec  = $coll->first();
+        $this->assertInstanceOf(\VuFindSearch\Response\RecordInterface::class, $rec);
         $this->assertEquals('test', $rec->getSourceIdentifier());
         $this->assertEquals('FETCH-proquest_dll_23240310011', $rec->ID[0]);
         $recs = $coll->getRecords();
@@ -163,8 +168,8 @@ class BackendTest extends TestCase
         $this->assertEquals('Language', $facets[0]['displayName']);
         $this->assertEquals(0, $coll->getOffset());
         $this->assertEquals([], $coll->getSpellcheck());
-        $this->assertEquals(false, $coll->getBestBets());
-        $this->assertEquals(false, $coll->getDatabaseRecommendations());
+        $this->assertEquals([], $coll->getBestBets());
+        $this->assertEquals([], $coll->getDatabaseRecommendations());
     }
 
     /**
@@ -197,7 +202,7 @@ class BackendTest extends TestCase
         $conn = $this->getConnectorMock(['query']);
         $conn->expects($this->once())
             ->method('query')
-            ->with($this->equalTo($expectedParams))
+            ->with($expectedParams)
             ->willReturn(['recordCount' => 0, 'documents' => []]);
         $back = new Backend($conn);
         $back->search(new Query('baz', 'boo'), 0, 10, $myParams);
@@ -252,12 +257,10 @@ class BackendTest extends TestCase
      * Return connector mock.
      *
      * @param array $mock Functions to mock
-     *
-     * @return array
      */
-    protected function getConnectorMock(array $mock = [])
+    protected function getConnectorMock(array $mock = []): MockObject&GuzzleConnector
     {
-        return $this->getMockBuilder(\VuFindSearch\Backend\Summon\GuzzleConnector::class)
+        return $this->getMockBuilder(GuzzleConnector::class)
             ->onlyMethods($mock)
             ->setConstructorArgs(['id', 'key'])
             ->getMock();

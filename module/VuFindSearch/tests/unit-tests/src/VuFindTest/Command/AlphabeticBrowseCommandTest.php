@@ -44,27 +44,23 @@ use VuFindSearch\Command\AlphabeticBrowseCommand;
 class AlphabeticBrowseCommandTest extends TestCase
 {
     /**
-     * Test that the command works as expected
-     *
-     * @return void
+     * Test that the command works as expected.
      */
     public function testCommand(): void
     {
         $params = new \VuFindSearch\ParamBag([]);
         $backendId = 'bar';
-        $backend = $this
-            ->getMockBuilder(\VuFindSearch\Backend\Solr\Backend::class)
-            ->disableOriginalConstructor()->getMock();
+        $backend = $this->createMock(\VuFindSearch\Backend\Solr\Backend::class);
         $backend->expects($this->once())->method('getIdentifier')
             ->willReturn($backendId);
         $backend->expects($this->once())->method('alphabeticBrowse')
             ->with(
-                $this->equalTo('source'),
-                $this->equalTo('from'),
-                $this->equalTo(0),
-                $this->equalTo(10),
-                $this->equalTo($params),
-                $this->equalTo(-1)
+                'source',
+                'from',
+                0,
+                10,
+                $params,
+                -1
             )->willReturn('result');  // not a realistic value!
         $command = new AlphabeticBrowseCommand(
             $backendId,

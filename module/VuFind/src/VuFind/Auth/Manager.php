@@ -29,13 +29,11 @@
 
 namespace VuFind\Auth;
 
+use Closure;
 use Laminas\Http\PhpEnvironment\Request;
-use Laminas\Session\SessionManager;
-use Laminas\View\Renderer\RendererInterface;
+use Laminas\Session\ManagerInterface;
 use Lmc\Rbac\Identity\IdentityInterface;
-use Lmc\Rbac\Mvc\Identity\IdentityProviderInterface;
 use Psr\Log\LoggerAwareInterface;
-use VuFind\Config\Config;
 use VuFind\Cookie\CookieManager;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\AuditEventServiceInterface;
@@ -58,100 +56,94 @@ use function is_callable;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
  */
-class Manager implements IdentityProviderInterface, LoggerAwareInterface
+class Manager implements LoggerAwareInterface
 {
     use \VuFind\Log\LoggerAwareTrait;
 
     /**
-     * Authentication modules
+     * Default life time for recovery hashes (one hour).
+     *
+     * @var int
+     */
+    public const DEFAULT_RECOVERY_HASH_LIFE_TIME = 3600;
+
+    /**
+     * Authentication modules.
      *
      * @var AuthInterface[]
      */
     protected array $auth = [];
 
     /**
-     * Currently selected authentication module
-     *
-     * @var string
+     * Currently selected authentication module.
      */
     protected string $activeAuth;
 
     /**
-     * List of values allowed to be set into $activeAuth
-     *
-     * @var array
+     * List of values allowed to be set into $activeAuth.
      */
-    protected array $legalAuthOptions;
+    protected array $legalAuthOptions = [];
 
     /**
-     * Cache for current logged in user object
-     *
-     * @var ?UserEntityInterface
+     * Cache for current logged in user object.
      */
     protected ?UserEntityInterface $currentUser = null;
 
     /**
-     * Cache for hideLogin setting
-     *
-     * @var ?bool
+     * Cache for hideLogin setting.
      */
     protected ?bool $hideLogin = null;
 
     /**
-     * ILS Authenticator
-     *
-     * @var ?ILSAuthenticator
+     * ILS Authenticator.
      */
     protected ?ILSAuthenticator $ilsAuthenticator = null;
 
     /**
-     * Default session initiator target
-     *
-     * @var ?string
+     * Default session initiator target.
      */
     protected ?string $defaultSessionInitiatorTarget = null;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param Config                          $config            VuFind configuration
-     * @param UserServiceInterface            $userService       User database service
-     * @param UserSessionPersistenceInterface $userSession       User session persistence service
-     * @param SessionManager                  $sessionManager    Session manager
-     * @param PluginManager                   $pluginManager     Authentication plugin manager
-     * @param CookieManager                   $cookieManager     Cookie manager
-     * @param CsrfInterface                   $csrf              CSRF validator
-     * @param LoginTokenManager               $loginTokenManager Login Token manager
-     * @param Connection                      $ils               ILS connection
-     * @param RendererInterface               $viewRenderer      View renderer
-     * @param AuditEventServiceInterface      $auditEventService Event database service
+     * @param array                           $config                         VuFind configuration
+     * @param UserServiceInterface            $userService                    User database service
+     * @param UserSessionPersistenceInterface $userSession                    User session persistence service
+     * @param ManagerInterface                $sessionManager                 Session manager
+     * @param PluginManager                   $pluginManager                  Authentication plugin manager
+     * @param CookieManager                   $cookieManager                  Cookie manager
+     * @param CsrfInterface                   $csrf                           CSRF validator
+     * @param LoginTokenManager               $loginTokenManager              Login Token manager
+     * @param Connection                      $ils                            ILS connection
+     * @param Closure                         $accountHomeAbsoluteUrlCallback Factory callback for account home page
+     * absolute URL
+     * @param AuditEventServiceInterface      $auditEventService              Event database service
      */
     public function __construct(
-        protected Config $config,
+        protected array $config,
         protected UserServiceInterface $userService,
         protected UserSessionPersistenceInterface $userSession,
-        protected SessionManager $sessionManager,
+        protected ManagerInterface $sessionManager,
         protected PluginManager $pluginManager,
         protected CookieManager $cookieManager,
         protected CsrfInterface $csrf,
         protected LoginTokenManager $loginTokenManager,
         protected Connection $ils,
-        protected RendererInterface $viewRenderer,
+        protected Closure $accountHomeAbsoluteUrlCallback,
         protected AuditEventServiceInterface $auditEventService
     ) {
         // Initialize active authentication setting (defaulting to Database
         // if no setting passed in):
-        $method = $config->Authentication->method ?? 'Database';
-        $this->legalAuthOptions = [$method];   // mark it as legal
-        $this->setAuthMethod($method);         // load it
+        $method = $this->getPreAuthenticationData()['authMethod'] ?? $config['Authentication']['method'] ?? 'Database';
+        // Set the active authentication method and force it legal:
+        $this->setAuthMethod($method, true);
     }
 
     /**
-     * Set ILS Authenticator
+     * Set ILS Authenticator.
      *
      * @param ILSAuthenticator $ilsAuthenticator ILS authenticator
-     *
-     * @return void
      */
     public function setILSAuthenticator(ILSAuthenticator $ilsAuthenticator): void
     {
@@ -162,8 +154,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      * Get the authentication handler.
      *
      * @param ?string $name Auth module to load (null for currently active one)
-     *
-     * @return AuthInterface
      */
     protected function getAuth(?string $name = null): AuthInterface
     {
@@ -174,7 +164,7 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
             // need to be replaced by "getLogoutRedirectUrl" and "clearLoginState".
             if (is_callable([$this->auth[$name], 'logout']) || is_callable([$this->auth[$name], 'resetState'])) {
                 throw new \Exception(
-                    'Deprecated methods "logout" and "resetState" need'
+                    'Deprecated methods "logout" and "resetState" need '
                     . 'to be replaced by "getLogoutRedirectUrl" and "clearLoginState"'
                 );
             }
@@ -183,11 +173,9 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
     }
 
     /**
-     * Helper
+     * Helper.
      *
      * @param string $method auth method to instantiate
-     *
-     * @return AuthInterface
      */
     protected function makeAuth(string $method): AuthInterface
     {
@@ -206,8 +194,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      *
      * @param ?string $authMethod optional; check this auth method rather than
      *  the one in config file
-     *
-     * @return bool
      */
     public function supportsCreation(?string $authMethod = null): bool
     {
@@ -219,12 +205,10 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      *
      * @param ?string $authMethod optional; check this auth method rather than the one in config file
      * @param ?string $target     Login target (only for MultiILS)
-     *
-     * @return bool
      */
     public function supportsRecovery(?string $authMethod = null, ?string $target = null): bool
     {
-        return ($this->config->Authentication->recover_password ?? false)
+        return ($this->config['Authentication']['recover_password'] ?? false)
             && $this->getAuth($authMethod)->supportsPasswordRecovery($target);
     }
 
@@ -255,14 +239,11 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      *
      * @param ?string $authMethod optional; check this auth method rather than
      * the one in config file
-     *
-     * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function supportsEmailChange(?string $authMethod = null): bool
     {
-        return $this->config->Authentication->change_email ?? false;
+        return $this->config['Authentication']['change_email'] ?? false;
     }
 
     /**
@@ -270,12 +251,10 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      *
      * @param ?string $authMethod optional; check this auth method rather than
      * the one in config file
-     *
-     * @return bool
      */
     public function supportsPasswordChange(?string $authMethod = null): bool
     {
-        return ($this->config->Authentication->change_password ?? false)
+        return ($this->config['Authentication']['change_password'] ?? false)
             && $this->getAuth($authMethod)->supportsPasswordChange();
     }
 
@@ -284,12 +263,10 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      *
      * @param ?string $authMethod optional; check this auth method rather than
      * the one in config file
-     *
-     * @return bool
      */
     public function supportsConnectingLibraryCard(?string $authMethod = null): bool
     {
-        return ($this->config->Catalog->auth_based_library_cards ?? false)
+        return ($this->config['Catalog']['auth_based_library_cards'] ?? false)
             && $this->getAuth($authMethod)->supportsConnectingLibraryCard();
     }
 
@@ -297,37 +274,31 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      * Is persistent login supported by the authentication method?
      *
      * @param ?string $authMethod Authentication method (overrides currently selected method)
-     *
-     * @return bool
      */
     public function supportsPersistentLogin(?string $authMethod = null): bool
     {
-        if (!empty($this->config->Authentication->persistent_login)) {
+        if (!empty($this->config['Authentication']['persistent_login'])) {
             return in_array(
                 strtolower($authMethod ?? $this->getSelectedAuthMethod() ?? ''),
-                explode(',', strtolower($this->config->Authentication->persistent_login))
+                explode(',', strtolower($this->config['Authentication']['persistent_login']))
             );
         }
         return false;
     }
 
     /**
-     * Get persistent login lifetime in days
-     *
-     * @return int
+     * Get persistent login lifetime in days.
      */
     public function getPersistentLoginLifetime(): int
     {
-        return $this->config->Authentication->persistent_login_lifetime ?? 14;
+        return $this->config['Authentication']['persistent_login_lifetime'] ?? 14;
     }
 
     /**
-     * Username policy for a new account (e.g. minLength, maxLength)
+     * Username policy for a new account (e.g. minLength, maxLength).
      *
      * @param ?string $authMethod optional; check this auth method rather than
      * the one in config file
-     *
-     * @return array
      */
     public function getUsernamePolicy(?string $authMethod = null): array
     {
@@ -337,12 +308,10 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
     }
 
     /**
-     * Password policy for a new password (e.g. minLength, maxLength)
+     * Password policy for a new password (e.g. minLength, maxLength).
      *
      * @param ?string $authMethod optional; check this auth method rather than the one in config file
      * @param ?string $target     Authentication target for methods that support target selection
-     *
-     * @return array
      */
     public function getPasswordPolicy(?string $authMethod = null, ?string $target = null): array
     {
@@ -353,8 +322,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
 
     /**
      * Check if session initiator is used.
-     *
-     * @return bool
      */
     public function hasSessionInitiator(): bool
     {
@@ -367,8 +334,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      *
      * @param ?string $target Full URL where external authentication method should
      * send user after login (some drivers may override this).
-     *
-     * @return ?string
      */
     public function getSessionInitiator(?string $target = null): ?string
     {
@@ -393,15 +358,11 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
 
     /**
      * Get default session initiator target.
-     *
-     * @return string
      */
     protected function getDefaultSessionInitiatorTarget(): string
     {
         if ($this->defaultSessionInitiatorTarget === null) {
-            $serverHelper = $this->viewRenderer->plugin('serverurl');
-            $urlHelper = $this->viewRenderer->plugin('url');
-            $this->defaultSessionInitiatorTarget = $serverHelper($urlHelper('myresearch-home'));
+            $this->defaultSessionInitiatorTarget = ($this->accountHomeAbsoluteUrlCallback)();
         }
         return $this->defaultSessionInitiatorTarget;
     }
@@ -411,8 +372,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      * This method returns that name so that an appropriate template can be
      * selected. It supports authentication methods that proxy other authentication
      * methods (see ChoiceAuth for an example).
-     *
-     * @return string
      */
     public function getAuthClassForTemplateRendering(): string
     {
@@ -430,8 +389,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      * Return an array of all the authentication options supported by the
      * current auth class. In most cases (except for ChoiceAuth), this will
      * just contain a single value.
-     *
-     * @return array
      */
     public function getSelectableAuthOptions(): array
     {
@@ -448,8 +405,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      * Does the current auth class allow for authentication from more than
      * one target? (e.g. MultiILS)
      * If so return an array that lists the targets.
-     *
-     * @return array
      */
     public function getLoginTargets(): array
     {
@@ -462,8 +417,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      * Does the current auth class allow for authentication from more than
      * one target? (e.g. MultiILS)
      * If so return the default target.
-     *
-     * @return ?string
      */
     public function getDefaultLoginTarget(): ?string
     {
@@ -474,8 +427,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
 
     /**
      * Get the name of the current authentication method.
-     *
-     * @return string
      */
     public function getAuthMethod(): string
     {
@@ -485,8 +436,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
     /**
      * Get the name of the currently selected authentication method (if applicable)
      * or the active authentication method.
-     *
-     * @return ?string
      */
     public function getSelectedAuthMethod(): ?string
     {
@@ -502,14 +451,12 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
 
     /**
      * Is login currently allowed?
-     *
-     * @return bool
      */
     public function loginEnabled(): bool
     {
         if (null === $this->hideLogin) {
             // Assume login is enabled unless explicitly turned off:
-            $this->hideLogin = ($this->config->Authentication->hideLogin ?? false);
+            $this->hideLogin = ($this->config['Authentication']['hideLogin'] ?? false);
 
             if (!$this->hideLogin) {
                 try {
@@ -531,43 +478,20 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
 
     /**
      * Is login currently allowed?
-     *
-     * @return bool
      */
     public function ajaxEnabled(): bool
     {
         // Assume ajax is enabled unless explicitly turned off:
-        return $this->config->Authentication->enableAjax ?? true;
+        return $this->config['Authentication']['enableAjax'] ?? true;
     }
 
     /**
      * Is login currently allowed?
-     *
-     * @return bool
      */
     public function dropdownEnabled(): bool
     {
         // Assume dropdown is disabled unless explicitly turned on:
-        return $this->config->Authentication->enableDropdown ?? false;
-    }
-
-    /**
-     * Legacy method that logs out the current user.
-     *
-     * @param string $url     URL to redirect user to after logging out.
-     * @param bool   $destroy Should we destroy the session (true) or just reset it
-     * (false); destroy is for log out, reset is for expiration.
-     *
-     * @return string     Redirect URL (usually same as $url, but modified in
-     * some authentication modules).
-     *
-     * @deprecated Use clearLoginState() and getLogoutRedirectUrl() instead.
-     */
-    public function logout(string $url, bool $destroy = true): string
-    {
-        $url = $this->getLogoutRedirectUrl($url);
-        $this->clearLoginState($destroy);
-        return $url;
+        return $this->config['Authentication']['enableDropdown'] ?? false;
     }
 
     /**
@@ -575,8 +499,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      *
      * @param bool $destroy Should we destroy the session (true) or just reset it
      * (false); destroy is for log out, reset is for expiration.
-     *
-     * @return void
      */
     public function clearLoginState(bool $destroy = true): void
     {
@@ -589,6 +511,7 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
 
         // Reset authentication state
         $this->getAuth()->clearLoginState();
+        $this->userSession->setPreAuthenticationData(null);
 
         // Clear out the cached user object and session entry.
         $this->currentUser = null;
@@ -621,8 +544,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
 
     /**
      * Checks whether the user has recently logged out.
-     *
-     * @return bool
      */
     public function userHasLoggedOut(): bool
     {
@@ -666,15 +587,31 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
     }
 
     /**
-     * Retrieve CSRF token
+     * Get pre-authentication data.
+     *
+     * @return ?array Data array, or null if pre-authentication has not been performed
+     */
+    public function getPreAuthenticationData(): ?array
+    {
+        if ($data = $this->userSession->getPreAuthenticationData()) {
+            // Check that the data has not expired:
+            $hashLifetime = $this->getRecoveryHashLifeTime();
+            if (time() - $data['timestamp'] > $hashLifetime) {
+                $data = null;
+                $this->userSession->setPreAuthenticationData(null);
+            }
+        }
+        return $data;
+    }
+
+    /**
+     * Retrieve CSRF token.
      *
      * If no CSRF token currently exists, or should be regenerated, generates one.
      *
      * @param bool $regenerate Should we regenerate token? (default false)
      * @param int  $maxTokens  The maximum number of tokens to store in the
      * session.
-     *
-     * @return string
      */
     public function getCsrfHash(bool $regenerate = false, int $maxTokens = 5): string
     {
@@ -684,9 +621,7 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
     }
 
     /**
-     * Get the logged-in user's identity (null if not logged in)
-     *
-     * @return ?IdentityInterface
+     * Get the logged-in user's identity (null if not logged in).
      */
     public function getIdentity(): ?IdentityInterface
     {
@@ -709,20 +644,16 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
 
     /**
      * Are we in privacy mode?
-     *
-     * @return bool
      */
     public function inPrivacyMode(): bool
     {
-        return $this->config->Authentication->privacy ?? false;
+        return $this->config['Authentication']['privacy'] ?? false;
     }
 
     /**
      * Updates the user information in the session.
      *
      * @param UserEntityInterface $user User object to store in the session
-     *
-     * @return void
      */
     public function updateSession(UserEntityInterface $user): void
     {
@@ -790,6 +721,11 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
     public function resetPassword(array $recoveryData, array $params)
     {
         $this->getAuth()->resetPassword($recoveryData, $params);
+        $this->auditEventService->addEvent(
+            AuditEventType::User,
+            AuditEventSubType::PasswordReset,
+            data: compact('recoveryData', 'params')
+        );
     }
 
     /**
@@ -799,15 +735,12 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      * @param string              $email New email address to set (must be pre-validated!).
      *
      * @throws AuthException
-     * @return void
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function updateEmail(UserEntityInterface $user, string $email): void
     {
         // Depending on verification setting, either do a direct update or else
         // put the new address into a pending state.
-        if ($this->config->Authentication->verify_email ?? false) {
+        if ($this->config['Authentication']['verify_email'] ?? false) {
             // If new email address is the current address, just reset any pending
             // email address:
             $user->setPendingEmail($email === $user->getEmail() ? '' : $email);
@@ -832,8 +765,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      * Update the verification hash for the provided user.
      *
      * @param UserEntityInterface $user User to update
-     *
-     * @return void
      */
     public function updateUserVerifyHash(UserEntityInterface $user): void
     {
@@ -859,12 +790,18 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      * @throws AuthException
      * @throws \VuFind\Exception\PasswordSecurity
      * @throws \VuFind\Exception\AuthInProgress
-     * @return UserEntityInterface Object representing logged-in user.
+     * @return ?UserEntityInterface Object representing logged-in user, or null if user has only been pre-authenticated.
      */
-    public function login(Request $request): UserEntityInterface
+    public function login(Request $request): ?UserEntityInterface
     {
         // Wrap everything in try-catch so that we can reset the state on failure:
         try {
+            if ($request->getPost()->get('processCancel')) {
+                $this->getAuth()->clearLoginState();
+                $this->userSession->setPreAuthenticationData(null);
+                return null;
+            }
+
             // Allow the auth module to inspect the request (used by ChoiceAuth,
             // for example):
             $this->getAuth()->preLoginCheck($request);
@@ -885,17 +822,42 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
             ) {
                 if (!$this->csrf->isValid($request->getPost()->get('csrf'))) {
                     $this->getAuth()->clearLoginState();
+                    $this->userSession->setPreAuthenticationData(null);
                     $this->logWarning('Invalid CSRF token passed to login');
                     throw new AuthException('authentication_error_technical');
-                } else {
-                    // After successful token verification, clear list to shrink session:
-                    $this->csrf->trimTokenList(0);
                 }
+                // After successful token verification, clear list to shrink session:
+                $this->csrf->trimTokenList(0);
             }
 
             // Perform authentication:
+            $user = null;
             try {
+                // Continue to full authentication only if we don't get a pre-authenticated user for multi-factor
+                // authentication:
+                $this->getAuth()->setPreAuthenticationData($this->getPreAuthenticationData());
+                if ($preAuthData = $this->getAuth()->preAuthenticate($request)) {
+                    // Store pre-authentication data without actually logging the user in:
+                    $preAuthData['authMethod'] = $mainAuthMethod;
+                    $preAuthData['timestamp'] = time();
+                    $this->auditEventService->addEvent(
+                        AuditEventType::User,
+                        AuditEventSubtype::Login,
+                        null,
+                        data: [
+                            'main_method' => $mainAuthMethod,
+                            'delegate_method' => $delegate,
+                            'request' => $request->getPost()->toArray(),
+                            'pre_auth_data' => $preAuthData,
+                        ]
+                    );
+                    $this->userSession->setPreAuthenticationData($preAuthData);
+                    return null;
+                }
+                // Pre-authentication completed or bypassed, try to authenticate the user:
                 $user = $this->getAuth()->authenticate($request);
+                // Clear pre-authentication data after successful authentication:
+                $this->userSession->setPreAuthenticationData(null);
             } catch (AuthException $e) {
                 $this->auditEventService->addEvent(
                     AuditEventType::User,
@@ -933,7 +895,7 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
             // Attempt catalog login so that any bad credentials are cleared before further processing
             // (avoids e.g. multiple login attempts by account AJAX checks).
             if (
-                ($this->config->Catalog->checkILSCredentialsOnLogin ?? true)
+                ($this->config['Catalog']['checkILSCredentialsOnLogin'] ?? true)
                 && $this->ilsAuthenticator
                 && $this->allowsUserIlsLogin()
                 && ($catUsername = $user->getCatUsername())
@@ -995,16 +957,17 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
             return $user;
         } catch (\Exception $e) {
             $this->getAuth()->clearLoginState();
+            if ($e->getMessage() !== 'authentication_error_invalid') {
+                $this->userSession->setPreAuthenticationData(null);
+            }
             throw $e;
         }
     }
 
     /**
-     * Delete a login token
+     * Delete a login token.
      *
      * @param string $series Series to identify the token
-     *
-     * @return void
      */
     public function deleteToken(string $series): void
     {
@@ -1012,11 +975,9 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
     }
 
     /**
-     * Delete all login tokens for a user
+     * Delete all login tokens for a user.
      *
      * @param int $userId User identifier
-     *
-     * @return void
      */
     public function deleteUserLoginTokens(int $userId): void
     {
@@ -1024,12 +985,10 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
     }
 
     /**
-     * Setter
+     * Setter.
      *
      * @param string $method     The auth class to proxy
      * @param bool   $forceLegal Whether to force the new method legal
-     *
-     * @return void
      */
     public function setAuthMethod(string $method, bool $forceLegal = false): void
     {
@@ -1068,7 +1027,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      * @param Request $request Request object containing account credentials.
      *
      * @throws AuthException
-     * @return bool
      */
     public function validateCredentials(Request $request): bool
     {
@@ -1076,11 +1034,9 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
     }
 
     /**
-     * What login method does the ILS use (password, email, vufind)
+     * What login method does the ILS use (password, email, vufind).
      *
      * @param string $target Login target (MultiILS only)
-     *
-     * @return ?string
      */
     public function getILSLoginMethod(string $target = ''): ?string
     {
@@ -1098,7 +1054,6 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
      * @param UserEntityInterface $user    Connect newly created
      * library card to this user.
      *
-     * @return void
      * @throws \Exception
      */
     public function connectLibraryCard(Request $request, UserEntityInterface $user): void
@@ -1117,12 +1072,18 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
     }
 
     /**
-     * Update common user attributes on login
+     * Get recovery hash life time in seconds.
+     */
+    public function getRecoveryHashLifeTime(): int
+    {
+        return $this->config['Authentication']['recover_hash_lifetime'] ?? static::DEFAULT_RECOVERY_HASH_LIFE_TIME;
+    }
+
+    /**
+     * Update common user attributes on login.
      *
      * @param UserEntityInterface $user       User object
      * @param ?string             $authMethod Authentication method to user
-     *
-     * @return void
      */
     protected function updateUser(UserEntityInterface $user, ?string $authMethod): void
     {
@@ -1144,20 +1105,16 @@ class Manager implements IdentityProviderInterface, LoggerAwareInterface
 
     /**
      * Is the user allowed to log directly into the ILS?
-     *
-     * @return bool
      */
     public function allowsUserIlsLogin(): bool
     {
-        return $this->config->Catalog->allowUserLogin ?? true;
+        return $this->config['Catalog']['allowUserLogin'] ?? true;
     }
 
     /**
-     * Process a raw policy configuration
+     * Process a raw policy configuration.
      *
      * @param array $policy Policy configuration
-     *
-     * @return array
      */
     protected function processPolicyConfig(array $policy): array
     {

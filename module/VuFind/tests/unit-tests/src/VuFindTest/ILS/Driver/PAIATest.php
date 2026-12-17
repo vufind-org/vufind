@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * PHP version 8
  *
@@ -33,10 +33,11 @@ namespace VuFindTest\ILS\Driver;
 use InvalidArgumentException;
 use Laminas\Http\Client\Adapter\Test as TestAdapter;
 use Laminas\Http\Response as HttpResponse;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\ILS\Driver\PAIA;
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * @category VuFind
  * @package  Tests
@@ -359,8 +360,6 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -368,7 +367,7 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test
+     * Test.
      *
      * @return void
      */
@@ -388,7 +387,7 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test
+     * Test.
      *
      * @return void
      */
@@ -401,7 +400,7 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test
+     * Test.
      *
      * @return void
      */
@@ -414,7 +413,7 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test
+     * Test.
      *
      * @return void
      */
@@ -427,7 +426,7 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test
+     * Test.
      *
      * @return void
      */
@@ -440,7 +439,7 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test
+     * Test.
      *
      * @return void
      */
@@ -453,7 +452,7 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test
+     * Test.
      *
      * @return void
      */
@@ -501,7 +500,7 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test
+     * Test.
      *
      * @return void
      */
@@ -514,7 +513,7 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test
+     * Test.
      *
      * @return void
      */
@@ -533,7 +532,7 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test
+     * Test.
      *
      * @return void
      */
@@ -552,7 +551,7 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test
+     * Test.
      *
      * @return void
      */
@@ -583,7 +582,7 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test getAccountBlocks
+     * Test getAccountBlocks.
      *
      * @return void
      */
@@ -646,20 +645,18 @@ class PAIATest extends \VuFindTest\Unit\ILSDriverTestCase
      *
      * @param string $fixture Fixture file
      *
-     * @return Connector
-     *
      * @throws InvalidArgumentException Fixture file does not exist
      */
-    protected function createMockConnector($fixture = null)
+    protected function createMockConnector($fixture = null): MockObject&PAIA
     {
         $service = $this->getHttpService($fixture);
         $dateConverter = new \VuFind\Date\Converter();
         $sessionManager = new \Laminas\Session\SessionManager();
-        $conn = $this->getMockBuilder(\VuFind\ILS\Driver\PAIA::class)
+        $conn = $this->getMockBuilder(PAIA::class)
             ->setConstructorArgs([$dateConverter, $sessionManager])
             ->onlyMethods(['getScope'])
             ->getMock();
-        $conn->expects($this->any())->method('getScope')
+        $conn->method('getScope')
             ->willReturn(
                 [
                 'write_items',

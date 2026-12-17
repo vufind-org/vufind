@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model for external_session table
+ * Entity model for external_session table.
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Feature\DateTimeTrait;
 
 /**
- * Entity model for external_session table
+ * Entity model for external_session table.
  *
  * @category VuFind
  * @package  Database
@@ -52,8 +52,6 @@ class ExternalSession implements ExternalSessionEntityInterface
 
     /**
      * Unique ID.
-     *
-     * @var int
      */
     #[ORM\Column(name: 'id', type: 'bigint', nullable: false, options: ['unsigned' => true])]
     #[ORM\Id]
@@ -62,24 +60,18 @@ class ExternalSession implements ExternalSessionEntityInterface
 
     /**
      * Session ID.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'session_id', type: 'string', length: 128, nullable: false)]
     protected string $sessionId;
 
     /**
      * External session ID.
-     *
-     * @var string
      */
     #[ORM\Column(name: 'external_session_id', type: 'string', length: 255, nullable: false)]
     protected string $externalSessionId;
 
     /**
      * Creation date.
-     *
-     * @var DateTime
      */
     #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
     protected DateTime $created;
@@ -95,8 +87,6 @@ class ExternalSession implements ExternalSessionEntityInterface
 
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int
     {
@@ -105,8 +95,6 @@ class ExternalSession implements ExternalSessionEntityInterface
 
     /**
      * Get PHP session id string.
-     *
-     * @return string
      */
     public function getSessionId(): string
     {
@@ -117,8 +105,6 @@ class ExternalSession implements ExternalSessionEntityInterface
      * Set PHP session id string.
      *
      * @param string $sessionId PHP session id string
-     *
-     * @return static
      */
     public function setSessionId(string $sessionId): static
     {
@@ -128,8 +114,6 @@ class ExternalSession implements ExternalSessionEntityInterface
 
     /**
      * Get external session id string.
-     *
-     * @return string
      */
     public function getExternalSessionId(): string
     {
@@ -140,8 +124,6 @@ class ExternalSession implements ExternalSessionEntityInterface
      * Set external session id string.
      *
      * @param string $externalSessionId External session id string
-     *
-     * @return static
      */
     public function setExternalSessionId(string $externalSessionId): static
     {
@@ -151,20 +133,17 @@ class ExternalSession implements ExternalSessionEntityInterface
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime
     {
-        return $this->created;
+        // Return a clone to avoid indirect modification of the entity:
+        return $this->getDateTimeClone($this->created);
     }
 
     /**
      * Set created date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static
     {

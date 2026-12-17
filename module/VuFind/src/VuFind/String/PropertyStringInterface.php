@@ -41,78 +41,60 @@ namespace VuFind\String;
 interface PropertyStringInterface extends \ArrayAccess, \Stringable
 {
     /**
-     * Set string value
+     * Set string value.
      *
      * @param string $str String value
-     *
-     * @return static
      */
     public function setString(string $str): static;
 
     /**
-     * Get string value
-     *
-     * @return string
+     * Get string value.
      */
     public function getString(): string;
 
     /**
-     * Set HTML string
+     * Set HTML string.
      *
      * @param string $html HTML
-     *
-     * @return static
      */
     public function setHtml(string $html): static;
 
     /**
-     * Get HTML string
+     * Get HTML string.
      *
      * Note: This could contain anything and must be sanitized for display unless marked trusted
      * (see setHtmlTrusted/isHtmlTrusted).
-     *
-     * @return ?string
      */
     public function getHtml(): ?string;
 
     /**
-     * Set flag for trusted HTML
+     * Set flag for trusted HTML.
      *
      * @param bool $trusted Is the HTML content trusted?
-     *
-     * @return static
      */
     public function setHtmlTrusted(bool $trusted): static;
 
     /**
-     * Get flag for trusted HTML
-     *
-     * @return ?bool
+     * Get flag for trusted HTML.
      */
     public function isHtmlTrusted(): ?bool;
 
     /**
-     * Add an identifier
+     * Add an identifier.
      *
      * @param string $id Identifier
-     *
-     * @return static
      */
     public function addId(string $id): static;
 
     /**
-     * Set identifiers
+     * Set identifiers.
      *
      * @param array $ids Identifiers
-     *
-     * @return static
      */
     public function setIds(array $ids): static;
 
     /**
-     * Get identifiers
-     *
-     * @return ?array
+     * Get identifiers.
      */
     public function getIds(): ?array;
 }

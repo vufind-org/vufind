@@ -1,7 +1,7 @@
 <?php
 
 /**
- * LibGuidesProfile recommendation module Test Class
+ * LibGuidesProfile recommendation module Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,6 @@ namespace VuFindTest\Recommend;
 
 use Laminas\Cache\Storage\StorageInterface as CacheAdapter;
 use PHPUnit\Framework\MockObject\MockObject;
-use VuFind\Config\Config;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Connection\LibGuides;
 use VuFind\Recommend\LibGuidesProfile;
@@ -41,7 +40,7 @@ use VuFind\Search\Base\Params;
 use VuFindTest\Search\TestHarness\Results;
 
 /**
- * LibGuidesProfile recommendation module Test Class
+ * LibGuidesProfile recommendation module Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -55,21 +54,17 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\FixtureTrait;
 
     /**
-     * LibGuides connection object
-     *
-     * @var LibGuides
+     * LibGuides connection object.
      */
-    protected $connector;
+    protected MockObject&LibGuides $connector;
 
     /**
-     * Cache adapter object
-     *
-     * @var CacheAdapter
+     * Cache adapter object.
      */
-    protected $cacheAdapter;
+    protected null|(MockObject&CacheAdapter) $cacheAdapter = null;
 
     /**
-     * LibGuidesProfile object
+     * LibGuidesProfile object.
      *
      * @var LibGuidesProfile
      */
@@ -77,8 +72,6 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Set up mocks for tests.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -90,9 +83,7 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test search term that is an exact match for a subject specialty
-     *
-     * @return void
+     * Test search term that is an exact match for a subject specialty.
      */
     public function testSubjectExactMatch(): void
     {
@@ -107,9 +98,7 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test search term that is a substring of a subject specialty
-     *
-     * @return void
+     * Test search term that is a substring of a subject specialty.
      */
     public function testSubjectSubstring(): void
     {
@@ -125,9 +114,7 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test search term that is a loose match for a subject specialty
-     *
-     * @return void
+     * Test search term that is a loose match for a subject specialty.
      */
     public function testSubjectLooseMatch(): void
     {
@@ -143,9 +130,7 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test call number match
-     *
-     * @return void
+     * Test call number match.
      */
     public function testCallNumberMatch(): void
     {
@@ -187,11 +172,9 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Build a partially mocked LibGuidesProfile object
+     * Build a partially mocked LibGuidesProfile object.
      *
      * @param array $config The config object
-     *
-     * @return LibGuidesProfile&MockObject
      */
     protected function buildProfile(array $config): LibGuidesProfile&MockObject
     {
@@ -201,7 +184,7 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
 
         // For the target class LibGuidesProfile, only mock the caching methods
         $libGuidesProfile = $this->getMockBuilder(LibGuidesProfile::class)
-            ->setConstructorArgs([$this->connector, new Config($config), $this->cacheAdapter])
+            ->setConstructorArgs([$this->connector, $config, $this->cacheAdapter])
             ->onlyMethods(['getCachedData', 'putCachedData'])
             ->getMock();
         $libGuidesProfile->method('getCachedData')->willReturn(null);
@@ -209,7 +192,7 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Build a partially mocked Results object for a given query string
+     * Build a partially mocked Results object for a given query string.
      *
      * @param string $queryString The query string
      * @param array  $facets      The result facets
@@ -230,8 +213,7 @@ class LibGuidesProfileTest extends \PHPUnit\Framework\TestCase
             $queryParams,
             $this->createStub(\VuFindSearch\Service::class),
             $this->createMock(\VuFind\Record\Loader::class),
-            null,
-            $facets
+            facets: $facets
         );
         return $queryResults;
     }

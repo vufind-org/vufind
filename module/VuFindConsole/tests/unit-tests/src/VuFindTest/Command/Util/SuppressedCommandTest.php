@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Util;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFind\ILS\Connection;
 use VuFind\Solr\Writer;
@@ -47,26 +48,18 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Get mock ILS connection.
-     *
-     * @return Connection
      */
-    protected function getMockIlsConnection()
+    protected function getMockIlsConnection(): MockObject&Connection
     {
-        return $this->getMockBuilder(Connection::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        return $this->createMock(Connection::class);
     }
 
     /**
      * Get mock Solr writer.
-     *
-     * @return Writer
      */
-    protected function getMockSolrWriter()
+    protected function getMockSolrWriter(): MockObject&Writer
     {
-        return $this->getMockBuilder(Writer::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        return $this->createMock(Writer::class);
     }
 
     /**
@@ -74,10 +67,8 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?Writer     $solr Solr writer
      * @param ?Connection $ils  ILS connection
-     *
-     * @return SuppressedCommand
      */
-    protected function getCommand(?Writer $solr = null, ?Connection $ils = null)
+    protected function getCommand(?Writer $solr = null, ?Connection $ils = null): MockObject&SuppressedCommand
     {
         $args = [
             $solr ?? $this->getMockSolrWriter(),
@@ -90,7 +81,7 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test no results coming back from ILS
+     * Test no results coming back from ILS.
      *
      * @return void
      */
@@ -98,13 +89,13 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
     {
         $ils = $this->getMockIlsConnection();
         $ils->expects($this->once())->method('__call')
-            ->with($this->equalTo('getSuppressedRecords'))
+            ->with('getSuppressedRecords')
             ->willReturn([]);
         $command = $this->getCommand(null, $ils);
         $commandTester = new CommandTester($command);
         $commandTester->execute([]);
-        $this->assertEquals(0, $commandTester->getStatusCode());
-        $this->assertEquals(
+        $this->assertSame(0, $commandTester->getStatusCode());
+        $this->assertSame(
             "No suppressed records to delete.\n",
             $commandTester->getDisplay()
         );
@@ -119,24 +110,24 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
     {
         $ils = $this->getMockIlsConnection();
         $ils->expects($this->once())->method('__call')
-            ->with($this->equalTo('getSuppressedRecords'))
+            ->with('getSuppressedRecords')
             ->willReturn([1, 2]);
         $solr = $this->getMockSolrWriter();
         $solr->expects($this->once())->method('deleteRecords')
-            ->with($this->equalTo('Solr'), $this->equalTo([1, 2]));
+            ->with('Solr', [1, 2]);
         $solr->expects($this->once())->method('commit')
-            ->with($this->equalTo('Solr'));
+            ->with('Solr');
         $solr->expects($this->once())->method('optimize')
-            ->with($this->equalTo('Solr'));
+            ->with('Solr');
         $command = $this->getCommand($solr, $ils);
         $commandTester = new CommandTester($command);
         $commandTester->execute([]);
-        $this->assertEquals(0, $commandTester->getStatusCode());
-        $this->assertEquals('', $commandTester->getDisplay());
+        $this->assertSame(0, $commandTester->getStatusCode());
+        $this->assertSame('', $commandTester->getDisplay());
     }
 
     /**
-     * Test no results coming back from ILS
+     * Test no results coming back from ILS.
      *
      * @return void
      */
@@ -144,13 +135,13 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
     {
         $ils = $this->getMockIlsConnection();
         $ils->expects($this->once())->method('__call')
-            ->with($this->equalTo('getSuppressedAuthorityRecords'))
+            ->with('getSuppressedAuthorityRecords')
             ->willReturn([]);
         $command = $this->getCommand(null, $ils);
         $commandTester = new CommandTester($command);
         $commandTester->execute(['--authorities' => true]);
-        $this->assertEquals(0, $commandTester->getStatusCode());
-        $this->assertEquals(
+        $this->assertSame(0, $commandTester->getStatusCode());
+        $this->assertSame(
             "No suppressed records to delete.\n",
             $commandTester->getDisplay()
         );
@@ -165,16 +156,16 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
     {
         $ils = $this->getMockIlsConnection();
         $ils->expects($this->once())->method('__call')
-            ->with($this->equalTo('getSuppressedRecords'))
+            ->with('getSuppressedRecords')
             ->willReturn([1, 2]);
         $command = $this->getCommand(null, $ils);
         $command->expects($this->once())->method('writeToDisk')
-            ->with($this->equalTo('foo'), $this->equalTo("1\n2"))
+            ->with('foo', "1\n2")
             ->willReturn(true);
         $commandTester = new CommandTester($command);
         $commandTester->execute(['--outfile' => 'foo']);
-        $this->assertEquals(0, $commandTester->getStatusCode());
-        $this->assertEquals('', $commandTester->getDisplay());
+        $this->assertSame(0, $commandTester->getStatusCode());
+        $this->assertSame('', $commandTester->getDisplay());
     }
 
     /**
@@ -186,16 +177,16 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
     {
         $ils = $this->getMockIlsConnection();
         $ils->expects($this->once())->method('__call')
-            ->with($this->equalTo('getSuppressedRecords'))
+            ->with('getSuppressedRecords')
             ->willReturn([1, 2]);
         $command = $this->getCommand(null, $ils);
         $command->expects($this->once())->method('writeToDisk')
-            ->with($this->equalTo('foo'), $this->equalTo("1\n2"))
+            ->with('foo', "1\n2")
             ->willReturn(false);
         $commandTester = new CommandTester($command);
         $commandTester->execute(['--outfile' => 'foo']);
-        $this->assertEquals(1, $commandTester->getStatusCode());
-        $this->assertEquals(
+        $this->assertSame(1, $commandTester->getStatusCode());
+        $this->assertSame(
             "Problem writing to foo\n",
             $commandTester->getDisplay()
         );

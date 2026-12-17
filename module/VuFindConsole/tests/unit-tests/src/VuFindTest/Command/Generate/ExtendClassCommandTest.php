@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Generate;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFindConsole\Command\Generate\ExtendClassCommand;
@@ -80,10 +81,10 @@ class ExtendClassCommandTest extends \PHPUnit\Framework\TestCase
         $tools->expects($this->once())->method('setOutputInterface');
         $tools->expects($this->once())->method('extendClass')
             ->with(
-                $this->equalTo($container),
-                $this->equalTo('Foo'),
-                $this->equalTo('Bar'),
-                $this->equalTo(null)
+                $container,
+                'Foo',
+                'Bar',
+                null
             );
         $command = new ExtendClassCommand($tools, $container);
         $commandTester = new CommandTester($command);
@@ -93,7 +94,7 @@ class ExtendClassCommandTest extends \PHPUnit\Framework\TestCase
                 'target_module' => 'Bar',
             ]
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
@@ -110,10 +111,10 @@ class ExtendClassCommandTest extends \PHPUnit\Framework\TestCase
         $tools->expects($this->once())->method('setOutputInterface');
         $tools->expects($this->once())->method('extendClass')
             ->with(
-                $this->equalTo($container),
-                $this->equalTo('Foo'),
-                $this->equalTo('Bar'),
-                $this->equalTo(true)
+                $container,
+                'Foo',
+                'Bar',
+                true
             );
         $command = new ExtendClassCommand($tools, $container);
         $commandTester = new CommandTester($command);
@@ -124,7 +125,7 @@ class ExtendClassCommandTest extends \PHPUnit\Framework\TestCase
                 '--extendfactory' => true,
             ]
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
@@ -149,18 +150,16 @@ class ExtendClassCommandTest extends \PHPUnit\Framework\TestCase
                 'target_module' => 'Bar',
             ]
         );
-        $this->assertEquals("Foo!\n", $commandTester->getDisplay());
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame("Foo!\n", $commandTester->getDisplay());
+        $this->assertSame(1, $commandTester->getStatusCode());
     }
 
     /**
-     * Get a mock generator tools object
+     * Get a mock generator tools object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return GeneratorTools
      */
-    protected function getMockGeneratorTools($methods = [])
+    protected function getMockGeneratorTools($methods = []): MockObject&GeneratorTools
     {
         return $this->getMockBuilder(GeneratorTools::class)
             ->disableOriginalConstructor()
@@ -169,13 +168,11 @@ class ExtendClassCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock container object
+     * Get a mock container object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ContainerInterface
      */
-    protected function getMockContainer($methods = [])
+    protected function getMockContainer($methods = []): MockObject&ContainerInterface
     {
         return $this->getMockBuilder(ContainerInterface::class)
             ->disableOriginalConstructor()

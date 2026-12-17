@@ -1,7 +1,7 @@
 <?php
 
 /**
- * PermissionProvider Username Test Class
+ * PermissionProvider Username Test Class.
  *
  * PHP version 8
  *
@@ -29,11 +29,11 @@
 
 namespace VuFindTest\Role\PermissionProvider;
 
-use Lmc\Rbac\Mvc\Service\AuthorizationService;
 use VuFind\Db\Entity\UserEntityInterface;
+use VuFind\Service\AuthorizationServiceInterface;
 
 /**
- * PermissionProvider Username Test Class
+ * PermissionProvider Username Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -45,8 +45,6 @@ class UsernameTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test permissions with allowed username.
-     *
-     * @return void
      */
     public function testGetPermissionsGranted(): void
     {
@@ -59,8 +57,6 @@ class UsernameTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test permissions without allowed username.
-     *
-     * @return void
      */
     public function testGetPermissionsDenied(): void
     {
@@ -75,15 +71,13 @@ class UsernameTest extends \PHPUnit\Framework\TestCase
      * Get a username permission provider object.
      *
      * @param string $username Username of mocked user
-     *
-     * @return \VuFind\Role\PermissionProvider\Username
      */
     protected function getPermissionProvider(string $username): \VuFind\Role\PermissionProvider\Username
     {
         $user = $this->createMock(UserEntityInterface::class);
         $user->method('getUsername')->willReturn($username);
 
-        $authorizationService = $this->createMock(AuthorizationService::class);
+        $authorizationService = $this->createMock(AuthorizationServiceInterface::class);
         $authorizationService
             ->method('getIdentity')
             ->willReturn($user);

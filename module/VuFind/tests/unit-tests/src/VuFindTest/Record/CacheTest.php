@@ -32,7 +32,6 @@
 namespace VuFindTest\Record;
 
 use PHPUnit\Framework\MockObject\MockObject;
-use VuFind\Config\Config;
 use VuFind\Db\Entity\RecordEntityInterface;
 use VuFind\Db\Service\RecordServiceInterface;
 use VuFind\Record\Cache;
@@ -65,8 +64,6 @@ class CacheTest extends \PHPUnit\Framework\TestCase
      * @param string $source  Record source
      * @param string $data    Data
      * @param string $version Version
-     *
-     * @return MockObject&RecordEntityInterface
      */
     protected function getMockRecord(
         string $id,
@@ -83,9 +80,7 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Set up everything for testing
-     *
-     * @return void
+     * Set up everything for testing.
      */
     protected function setUp(): void
     {
@@ -97,9 +92,7 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test lookup
-     *
-     * @return void
+     * Test lookup.
      */
     public function testLookup(): void
     {
@@ -119,9 +112,7 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test lookupBatch
-     *
-     * @return void
+     * Test lookupBatch.
      */
     public function testLookupBatch(): void
     {
@@ -141,9 +132,7 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test isFallback
-     *
-     * @return void
+     * Test isFallback.
      */
     public function testIsFallback(): void
     {
@@ -156,9 +145,7 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test isPrimary
-     *
-     * @return void
+     * Test isPrimary.
      */
     public function testIsPrimary(): void
     {
@@ -171,9 +158,7 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test IsCachable
-     *
-     * @return void
+     * Test IsCachable.
      */
     public function testIsCachable(): void
     {
@@ -185,9 +170,7 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test setContext
-     *
-     * @return void
+     * Test setContext.
      */
     public function testSetContext(): void
     {
@@ -207,9 +190,7 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test createOrUpdate
-     *
-     * @return void
+     * Test createOrUpdate.
      */
     public function testCreateOrUpdate(): void
     {
@@ -221,11 +202,9 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Create configuration
-     *
-     * @return Config
+     * Create configuration.
      */
-    protected function getConfig(): Config
+    protected function getConfig(): array
     {
         $configArr = [
             'Default' => [
@@ -240,13 +219,11 @@ class CacheTest extends \PHPUnit\Framework\TestCase
             ],
         ];
 
-        return new Config($configArr);
+        return $configArr;
     }
 
     /**
-     * Create Record Table
-     *
-     * @return MockObject&RecordServiceInterface
+     * Create Record Table.
      */
     protected function getRecordService(): MockObject&RecordServiceInterface
     {
@@ -284,9 +261,7 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Create a Record Factory Manager
-     *
-     * @return MockObject&\VuFind\RecordDriver\PluginManager
+     * Create a Record Factory Manager.
      */
     protected function getRecordFactoryManager(): MockObject&\VuFind\RecordDriver\PluginManager
     {
@@ -297,9 +272,7 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Create a Cache object
-     *
-     * @return Cache
+     * Create a Cache object.
      */
     protected function getRecordCache(): Cache
     {
@@ -313,12 +286,10 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Create a record driver
+     * Create a record driver.
      *
      * @param string $id     id
      * @param string $source source
-     *
-     * @return MockObject&\VuFind\RecordDriver\AbstractBase
      */
     protected function getDriver(
         $id = 'test',

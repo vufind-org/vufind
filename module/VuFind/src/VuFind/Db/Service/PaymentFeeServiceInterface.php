@@ -47,8 +47,6 @@ interface PaymentFeeServiceInterface extends DbServiceInterface
 {
     /**
      * Create a PaymentFee entity object.
-     *
-     * @return PaymentFeeEntityInterface
      */
     public function createEntity(): PaymentFeeEntityInterface;
 
@@ -62,7 +60,7 @@ interface PaymentFeeServiceInterface extends DbServiceInterface
     public function getFeesForPayment(PaymentEntityInterface $payment): array;
 
     /**
-     * Get IDs from fines associated with a payment
+     * Get IDs from fines associated with a payment.
      *
      * @param PaymentEntityInterface $payment Payment
      *

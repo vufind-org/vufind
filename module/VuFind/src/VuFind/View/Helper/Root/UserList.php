@@ -1,7 +1,7 @@
 <?php
 
 /**
- * List view helper
+ * List view helper.
  *
  * PHP version 8
  *
@@ -29,14 +29,13 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Helper\AbstractHelper;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Entity\UserListEntityInterface;
 use VuFind\Db\Service\UserListServiceInterface;
 use VuFind\Favorites\FavoritesService;
 
 /**
- * List view helper
+ * List view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -44,10 +43,10 @@ use VuFind\Favorites\FavoritesService;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class UserList extends AbstractHelper
+class UserList
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param FavoritesService         $favoritesService Favorites service
      * @param UserListServiceInterface $userListService  List database service
@@ -64,8 +63,6 @@ class UserList extends AbstractHelper
      * Get lists with counts for the provided user.
      *
      * @param UserEntityInterface $user User owning lists
-     *
-     * @return array
      */
     public function getUserListsAndCountsByUser(UserEntityInterface $user): array
     {
@@ -73,7 +70,7 @@ class UserList extends AbstractHelper
     }
 
     /**
-     * Get mode
+     * Get mode.
      *
      * @return string
      */
@@ -97,11 +94,17 @@ class UserList extends AbstractHelper
      *
      * @param ?UserEntityInterface    $user Logged-in user (null if none)
      * @param UserListEntityInterface $list List to check
-     *
-     * @return bool
      */
     public function userCanEditList(?UserEntityInterface $user, UserListEntityInterface $list): bool
     {
         return $this->favoritesService->userCanEditList($user, $list);
+    }
+
+    /**
+     * Make helper invokable.
+     */
+    public function __invoke(): static
+    {
+        return $this;
     }
 }

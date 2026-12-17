@@ -1,7 +1,7 @@
 <?php
 
 /**
- * WorldCat v2 Similar Related Items Test Class
+ * WorldCat v2 Similar Related Items Test Class.
  *
  * PHP version 8
  *
@@ -35,7 +35,7 @@ use VuFind\Related\WorldCat2Similar;
 use VuFindSearch\ParamBag;
 
 /**
- * WorldCat v2 Similar Related Items Test Class
+ * WorldCat v2 Similar Related Items Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -49,8 +49,6 @@ class WorldCat2SimilarTest extends \PHPUnit\Framework\TestCase
      * Create a mock record driver object.
      *
      * @param string $id ID of mock object.
-     *
-     * @return MockObject&WorldCat2
      */
     protected function getMockRecordDriver(string $id): MockObject&WorldCat2
     {
@@ -78,18 +76,14 @@ class WorldCat2SimilarTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider for testGetResults()
-     *
-     * @return void
+     * Data provider for testGetResults().
      */
-    public static function getResultsProvider(): array
+    public static function getResultsProvider(): \Iterator
     {
-        return [
-            'default limit' => ['"fakesh1a fakesh1b" "fakesh2" "fakepa" "faketitle"', null],
-            'limit of 1' => ['"fakesh2"', 1],
-            'limit of 2' => ['"fakesh1a fakesh1b"', 2],
-            'limit of 3' => ['"fakesh1a fakesh1b" "fakesh2"', 3],
-        ];
+        yield 'default limit' => ['"fakesh1a fakesh1b" "fakesh2" "fakepa" "faketitle"', null];
+        yield 'limit of 1' => ['"fakesh2"', 1];
+        yield 'limit of 2' => ['"fakesh1a fakesh1b"', 2];
+        yield 'limit of 3' => ['"fakesh1a fakesh1b" "fakesh2"', 3];
     }
 
     /**
@@ -97,8 +91,6 @@ class WorldCat2SimilarTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $expectedTerms Terms expected in generated query
      * @param ?int   $termLimit     Term limit setting (null = default)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getResultsProvider')]
     public function testGetResults(string $expectedTerms, ?int $termLimit): void
@@ -133,10 +125,13 @@ class WorldCat2SimilarTest extends \PHPUnit\Framework\TestCase
             ->with($this->callback($checkCommand))
             ->willReturn($commandObj);
 
-        $similar = new WorldCat2Similar($service);
-        if ($termLimit) {
-            $similar->setTermLimit($termLimit);
+        if ($options = $termLimit ? $this->createMock(\VuFind\Search\WorldCat2\Options::class) : null) {
+            $options->expects($this->once())
+                ->method('getQueryTermsLimit')
+                ->willReturn($termLimit);
         }
+
+        $similar = new WorldCat2Similar($service, $options);
         $similar->init('', $driver1);
         $this->assertEquals([$driver2, $driver3], $similar->getResults());
     }

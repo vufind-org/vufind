@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: database builder
+ * Console command: database builder.
  *
  * PHP version 8
  *
@@ -36,11 +36,12 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use VuFind\Db\DbBuilder;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function is_callable;
 
 /**
- * Console command: database builder
+ * Console command: database builder.
  *
  * @category VuFind
  * @package  Console
@@ -55,14 +56,17 @@ use function is_callable;
 class DatabaseCommand extends Command
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param DbBuilder   $builder Database builder
      * @param string|null $name    The name of the command; passing null means it
      * must be set in configure()
      */
-    public function __construct(protected DbBuilder $builder, $name = null)
-    {
+    #[Autowire]
+    public function __construct(
+        protected DbBuilder $builder,
+        ?string $name = null
+    ) {
         parent::__construct($name);
     }
 

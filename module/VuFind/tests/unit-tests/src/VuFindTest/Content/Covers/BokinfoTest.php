@@ -53,64 +53,46 @@ class BokinfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock request/headers to expect key setting.
-     *
-     * @return Request
      */
     protected function getMockRequest(): Request
     {
-        $request = $this->getMockBuilder(Request::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $headers = $this->getMockBuilder(Headers::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $request = $this->createMock(Request::class);
+        $headers = $this->createMock(Headers::class);
         $request->expects($this->once())->method('getHeaders')
             ->willReturn($headers);
         $headers->expects($this->once())->method('addHeaderLine')
             ->with(
-                $this->equalTo('Ocp-Apim-Subscription-Key'),
-                $this->equalTo('mykey')
+                'Ocp-Apim-Subscription-Key',
+                'mykey'
             );
         return $request;
     }
 
     /**
-     * Get mock response object
-     *
-     * @return Response
+     * Get mock response object.
      */
     protected function getMockResponse(): Response
     {
-        return $this->getMockBuilder(Response::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        return $this->createMock(Response::class);
     }
 
     /**
      * Get a mock HTTP client.
-     *
-     * @return Client
      */
     protected function getMockClient(): Client
     {
-        $client = $this->getMockBuilder(Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $client = $this->createMock(Client::class);
         $client->expects($this->once())->method('setOptions')
-            ->with($this->equalTo(['useragent' => 'VuFind', 'keepalive' => true]));
+            ->with(['useragent' => 'VuFind', 'keepalive' => true]);
         return $client;
     }
 
     /**
      * Get a mock HTTP service to support testValidCoverLoading().
-     *
-     * @return HttpService
      */
     protected function getMockService(): HttpService
     {
-        $service = $this->getMockBuilder(HttpService::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $service = $this->createMock(HttpService::class);
         $url1 = 'https://api.bokinfo.se/book/get/9789129697285';
         $url2 = 'https://fake-url';
         $client1 = $this->getMockClient();
@@ -139,9 +121,7 @@ class BokinfoTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test cover loading
-     *
-     * @return void
+     * Test cover loading.
      */
     public function testValidCoverLoading(): void
     {
@@ -158,9 +138,7 @@ class BokinfoTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test missing ISBN
-     *
-     * @return void
+     * Test missing ISBN.
      */
     public function testMissingIsbn(): void
     {
@@ -169,9 +147,7 @@ class BokinfoTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test missing API key
-     *
-     * @return void
+     * Test missing API key.
      */
     public function testMissingKey(): void
     {

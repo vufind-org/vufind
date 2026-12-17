@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Database authentication class
+ * Database authentication class.
  *
  * PHP version 8
  *
@@ -39,12 +39,14 @@ use VuFind\Db\Service\UserServiceInterface;
 use VuFind\Exception\Auth as AuthException;
 use VuFind\Exception\AuthEmailNotVerified as AuthEmailNotVerifiedException;
 use VuFind\Exception\DuplicateKeyException;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Validator\EmailAddressValidator;
 
 use function in_array;
 use function is_object;
 
 /**
- * Database authentication class
+ * Database authentication class.
  *
  * @category VuFind
  * @package  Authentication
@@ -57,33 +59,37 @@ use function is_object;
 class Database extends AbstractBase
 {
     /**
-     * Password hasher
+     * Password hasher.
      *
      * @var PasswordHasher
      */
     protected $hasher;
 
     /**
-     * Username
+     * Username.
      *
      * @var string
      */
     protected $username;
 
     /**
-     * Password
+     * Password.
      *
      * @var string
      */
     protected $password;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param ?PasswordHasher $hasher Password hash service (null to create one)
+     * @param EmailAddressValidator $emailValidator Email address validator
+     * @param ?PasswordHasher       $hasher         Password hash service (null to create one)
      */
-    public function __construct(?PasswordHasher $hasher = null)
-    {
+    #[Autowire]
+    public function __construct(
+        protected EmailAddressValidator $emailValidator,
+        ?PasswordHasher $hasher = null,
+    ) {
         $this->hasher = $hasher ?? new PasswordHasher();
     }
 
@@ -100,7 +106,7 @@ class Database extends AbstractBase
         // Make sure the credentials are non-blank:
         $this->username = trim($request->getPost()->get('username', ''));
         $this->password = trim($request->getPost()->get('password', ''));
-        if ($this->username == '' || $this->password == '') {
+        if ($this->username === '' || $this->password === '') {
             throw new AuthException('authentication_error_blank');
         }
 
@@ -126,7 +132,7 @@ class Database extends AbstractBase
     protected function passwordHashingEnabled()
     {
         $config = $this->getConfig();
-        return $config->Authentication->hash_passwords ?? false;
+        return $config['Authentication']['hash_passwords'] ?? false;
     }
 
     /**
@@ -134,8 +140,6 @@ class Database extends AbstractBase
      *
      * @param UserEntityInterface $user User to update
      * @param string              $pass Password to store
-     *
-     * @return void
      */
     protected function setUserPassword(UserEntityInterface $user, string $pass): void
     {
@@ -233,7 +237,7 @@ class Database extends AbstractBase
     protected function validateUsername($params, $checkPolicy = true)
     {
         // Needs a username
-        if (trim($params['username']) == '') {
+        if (trim($params['username']) === '') {
             throw new AuthException('Username cannot be blank');
         }
         if ($checkPolicy) {
@@ -252,7 +256,7 @@ class Database extends AbstractBase
     protected function validatePassword($params)
     {
         // Needs a password
-        if (trim($params['password']) == '') {
+        if (trim($params['password']) === '') {
             throw new AuthException('Password cannot be blank');
         }
         // Passwords don't match
@@ -275,7 +279,7 @@ class Database extends AbstractBase
     protected function checkEmailVerified($user)
     {
         $config = $this->getConfig();
-        $verify_email = $config->Authentication->verify_email ?? false;
+        $verify_email = $config['Authentication']['verify_email'] ?? false;
         if ($verify_email && !$user->getEmailVerified()) {
             throw new AuthEmailNotVerifiedException(
                 $user,
@@ -322,8 +326,7 @@ class Database extends AbstractBase
     {
         // If no inclusion list is configured, all emails are allowed:
         $fullConfig = $this->getConfig();
-        $config = isset($fullConfig->Authentication)
-            ? $fullConfig->Authentication->toArray() : [];
+        $config = $fullConfig['Authentication'] ?? [];
         $rawIncludeList = $config['legal_domains']
             ?? $config['domain_whitelist']  // deprecated configuration
             ?? null;
@@ -356,25 +359,20 @@ class Database extends AbstractBase
     }
 
     /**
-     * Does this authentication method support password changing
-     *
-     * @return bool
+     * Does this authentication method support password changing.
      */
-    public function supportsPasswordChange()
+    public function supportsPasswordChange(): bool
     {
         return true;
     }
 
     /**
-     * Does this authentication method support password recovery
+     * Does this authentication method support password recovery.
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return bool
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function supportsPasswordRecovery(?string $target = null)
+    #[\Override]
+    public function supportsPasswordRecovery(?string $target = null): bool
     {
         return true;
     }
@@ -392,6 +390,7 @@ class Database extends AbstractBase
     public function getPasswordRecoveryData(array $params): ?array
     {
         $userService = $this->getUserService();
+        $user = null;
         if ($email = $params['email'] ?? null) {
             $user = $userService->getUserByEmail($email);
         } elseif ($username = $params['username'] ?? null) {
@@ -429,7 +428,7 @@ class Database extends AbstractBase
     }
 
     /**
-     * Username policy for a new account (e.g. minLength, maxLength)
+     * Username policy for a new account (e.g. minLength, maxLength).
      *
      * @return array
      */
@@ -444,14 +443,11 @@ class Database extends AbstractBase
     }
 
     /**
-     * Password policy for a new password (e.g. minLength, maxLength)
+     * Password policy for a new password (e.g. minLength, maxLength).
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getPasswordPolicy(?string $target = null): array
     {
         $policy = parent::getPasswordPolicy();
@@ -491,14 +487,11 @@ class Database extends AbstractBase
      * @param UserServiceInterface $userService User service
      *
      * @throws AuthException
-     *
-     * @return void
      */
     protected function validateParams(array $params, UserServiceInterface $userService): void
     {
         // Invalid Email Check
-        $validator = new \Laminas\Validator\EmailAddress();
-        if (!$validator->isValid($params['email'])) {
+        if (!$this->emailValidator->isValid($params['email'])) {
             throw new AuthException('Email address is invalid');
         }
 

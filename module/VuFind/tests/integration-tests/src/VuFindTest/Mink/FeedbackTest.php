@@ -49,8 +49,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing feedback.
-     *
-     * @return array
      */
     public function getConfigIniOverrides(): array
     {
@@ -79,8 +77,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
      * Set up the page for testing.
      *
      * @param array $extraConfigs Top-level config.ini overrides
-     *
-     * @return Element
      */
     protected function setupPage(array $extraConfigs = []): Element
     {
@@ -102,8 +98,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
      * @param Element $page  Page element
      * @param string  $email Email to fill in
      * @param string  $msg   Message to fill in
-     *
-     * @return void
      */
     protected function fillInAndSubmitFeedbackForm(
         Element $page,
@@ -118,20 +112,16 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Data provider for testFeedbackForm
-     *
-     * @return array
+     * Data provider for testFeedbackForm.
      */
-    public static function feedbackFormProvider(): array
+    public static function feedbackFormProvider(): \Iterator
     {
-        return [
-            ['test@test.com', true, true],
-            ['foobar@spam.com', true, true],
-            ['test@blockeddomain.com', false, false],
-            ['bar@bad.com', false, false],
-            ['test@ignoreddomain.com', true, false],
-            ['bar@spam.com', true, false],
-        ];
+        yield ['test@test.com', true, true];
+        yield ['foobar@spam.com', true, true];
+        yield ['test@blockeddomain.com', false, false];
+        yield ['bar@bad.com', false, false];
+        yield ['test@ignoreddomain.com', true, false];
+        yield ['bar@spam.com', true, false];
     }
 
     /**
@@ -140,8 +130,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $sender        Sender email address
      * @param bool   $expectSuccess Expect successful send?
      * @param bool   $expectEmail   Expect email to be received?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('feedbackFormProvider')]
     public function testFeedbackForm(string $sender, bool $expectSuccess, bool $expectEmail): void
@@ -150,12 +138,12 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
         $page = $this->setupPage();
         $this->fillInAndSubmitFeedbackForm($page, $sender);
         if ($expectSuccess) {
-            $this->assertEquals(
+            $this->assertSame(
                 'Thank you for your feedback.',
                 $this->findCssAndGetText($page, '#modal .alert-success')
             );
         } else {
-            $this->assertEquals(
+            $this->assertSame(
                 'Could not process your feedback. Please try again later.',
                 $this->findCssAndGetText($page, '#modal .alert-danger')
             );
@@ -163,7 +151,7 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
         if ($expectEmail) {
             $this->assertStringContainsString(
                 'Comments',
-                $this->getLoggedEmail()->getBody()->getBody()
+                (string)$this->getLoggedEmail()->getBody()->getBody()
             );
         } else {
             $this->expectExceptionMessage('No serialized email message data found');
@@ -173,8 +161,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that feedback form can save to the database.
-     *
-     * @return void
      */
     public function testFeedbackFormDatabaseStorage(): void
     {
@@ -197,7 +183,7 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
         ];
         foreach ($feedbackEntries as $feedbackParams) {
             $this->fillInAndSubmitFeedbackForm($page, ...$feedbackParams);
-            $this->assertEquals(
+            $this->assertSame(
                 'Thank you for your feedback.',
                 $this->findCssAndGetText($page, '#modal .alert-success')
             );
@@ -207,14 +193,12 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the feedback admin module works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testFeedbackFormDatabaseStorage')]
     public function testFeedbackAdmin(): void
     {
         // Go to admin page:
-        $this->changeConfigs(['config' => ['Site' => ['admin_enabled' => 1]]]);
+        $this->changeConfigs($this->getAdminPermissionConfig() + ['config' => ['Site' => ['admin_enabled' => 1]]]);
         $session = $this->getMinkSession();
         $session->visit($this->getVuFindUrl('/Admin/Feedback'));
         $page = $session->getPage();
@@ -278,12 +262,9 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that feedback form can be successfully populated and submitted.
-     *
-     * @return void
      */
     public function testFeedbackFormWithCaptcha(): void
     {
-        // By default, no OpenURL on record page:
         $page = $this->setupPage(
             [
                 'Captcha' => ['types' => ['demo'], 'forms' => 'feedback'],
@@ -291,7 +272,7 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
         );
         $this->fillInAndSubmitFeedbackForm($page);
         // CAPTCHA should have failed...
-        $this->assertEquals(
+        $this->assertSame(
             'CAPTCHA not passed',
             $this->findCssAndGetText($page, '.modal-body .alert-danger')
         );
@@ -299,7 +280,7 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
         $this->findCss($page, 'form [name="demo_captcha"]')
             ->setValue('demo');
         $this->clickCss($page, '#modal input[type="submit"]');
-        $this->assertEquals(
+        $this->assertSame(
             'Thank you for your feedback.',
             $this->findCssAndGetText($page, '#modal .alert-success')
         );
@@ -307,8 +288,6 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test feedback form with the interval captcha.
-     *
-     * @return void
      */
     public function testIntervalCaptcha(): void
     {
@@ -339,7 +318,39 @@ class FeedbackTest extends \VuFindTest\Integration\MinkTestCase
             ]
         );
         $this->fillInAndSubmitFeedbackForm($page);
-        $this->assertEquals(
+        $this->assertSame(
+            'Thank you for your feedback.',
+            $this->findCssAndGetText($page, '#modal .alert-success')
+        );
+    }
+
+    /**
+     * Test feedback form with a choice of two CAPTCHAs.
+     */
+    public function testCaptchaChoice(): void
+    {
+        $page = $this->setupPage(
+            [
+                'Captcha' => [
+                    'types' => ['demo', 'dumb'],
+                    'forms' => 'feedback',
+                ],
+            ]
+        );
+        $this->fillInAndSubmitFeedbackForm($page);
+        // CAPTCHA should have failed...
+        $this->assertSame(
+            'CAPTCHA not passed',
+            $this->findCssAndGetText($page, '.modal-body .alert-danger')
+        );
+        // Now fix the second CAPTCHA:
+        $this->clickCss($page, '#modal .nav-link[aria-controls="Dumb"]');
+        $prompt = $this->findCssAndGetText($page, '#Dumb pre');
+        $this->findCss($page, '#modal #captcha-input-Dumb')->setValue(strrev($prompt));
+        $this->clickCss($page, '#modal input[type="submit"]');
+        // Ensure that no errors leaked through from the unpassed CAPTCHA:
+        $this->unFindCss($page, '#modal .alert-danger');
+        $this->assertSame(
             'Thank you for your feedback.',
             $this->findCssAndGetText($page, '#modal .alert-success')
         );

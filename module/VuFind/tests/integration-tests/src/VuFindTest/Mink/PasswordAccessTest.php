@@ -49,33 +49,48 @@ final class PasswordAccessTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Get config.ini override settings for testing SSO login.
      *
-     * @return array
+     * @param bool $hashedPassword If password is hashed in configuration
      */
-    public function getConfigIniOverrides(): array
+    public function getConfigIniOverrides(bool $hashedPassword = false): array
     {
+        $passwordAccessConfig = $hashedPassword ? [
+            'access_user_hashed' => [
+                'username' => password_hash('password', PASSWORD_DEFAULT),
+            ],
+        ] : [
+            'access_user' => [
+                'username' => 'password',
+            ],
+        ];
         return [
             'config' => [
                 'Authentication' => [
                     'method' => 'PasswordAccess',
                 ],
-                'PasswordAccess' => [
-                    'access_user' => [
-                        'username' => 'password',
-                    ],
-                ],
+                'PasswordAccess' => $passwordAccessConfig,
             ],
         ];
     }
 
     /**
+     * Data provider for testLogin.
+     */
+    public static function loginProvider(): \Iterator
+    {
+        yield 'unhashed password' => [false];
+        yield 'hashed password' => [true];
+    }
+
+    /**
      * Test logging in with a password.
      *
-     * @return void
+     * @param bool $hashedPassword If password is hashed in configuration
      */
-    public function testLogin(): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('loginProvider')]
+    public function testLogin(bool $hashedPassword): void
     {
         // Set up configs
-        $this->changeConfigs($this->getConfigIniOverrides());
+        $this->changeConfigs($this->getConfigIniOverrides($hashedPassword));
         $session = $this->getMinkSession();
         $session->visit($this->getVuFindUrl());
         $page = $session->getPage();
@@ -88,7 +103,7 @@ final class PasswordAccessTest extends \VuFindTest\Integration\MinkTestCase
         $this->findCssAndSetValue($page, '#login_PasswordAccess_password', 'bad');
         $this->clickCss($page, '.modal-content input[type="submit"]');
         $this->waitForPageLoad($page);
-        $this->assertEquals(
+        $this->assertSame(
             'Invalid login -- please try again.',
             $this->findCssAndGetText($page, '.modal-content .alert-danger')
         );
@@ -104,8 +119,6 @@ final class PasswordAccessTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test logging in when no password is set.
-     *
-     * @return void
      */
     public function testLoginWithMissingConfiguration(): void
     {
@@ -125,7 +138,7 @@ final class PasswordAccessTest extends \VuFindTest\Integration\MinkTestCase
         $this->findCssAndSetValue($page, '#login_PasswordAccess_password', 'bad');
         $this->clickCss($page, '.modal-content input[type="submit"]');
         $this->waitForPageLoad($page);
-        $this->assertEquals(
+        $this->assertSame(
             'Invalid login -- please try again.',
             $this->findCssAndGetText($page, '.modal-content .alert-danger')
         );
@@ -134,18 +147,16 @@ final class PasswordAccessTest extends \VuFindTest\Integration\MinkTestCase
         $this->findCssAndSetValue($page, '#login_PasswordAccess_password', 'password');
         $this->clickCss($page, '.modal-content input[type="submit"]');
         $this->waitForPageLoad($page);
-        $this->assertEquals(
+        $this->assertSame(
             'Invalid login -- please try again.',
             $this->findCssAndGetText($page, '.modal-content .alert-danger')
         );
     }
 
     /**
-     * Logs out on the current page and checks if logout was successful
+     * Logs out on the current page and checks if logout was successful.
      *
      * @param Element $page Current page object
-     *
-     * @return void
      */
     protected function logoutAndAssertSuccess(Element $page): void
     {
@@ -153,13 +164,11 @@ final class PasswordAccessTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickCss($page, '.logoutOptions a.logout');
 
         // Check that login link is back
-        $this->assertNotEmpty($this->findCss($page, '#loginOptions a'));
+        $this->findCss($page, '#loginOptions a');
     }
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

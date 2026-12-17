@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Solr Writer service
+ * Solr Writer service.
  *
  * PHP version 8
  *
@@ -30,6 +30,7 @@
 namespace VuFind\Solr;
 
 use VuFind\Db\Service\ChangeTrackerServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Backend\Solr\Command\WriteDocumentCommand;
 use VuFindSearch\Backend\Solr\Document\CommitDocument;
 use VuFindSearch\Backend\Solr\Document\DeleteDocument;
@@ -41,7 +42,7 @@ use VuFindSearch\Service;
 use function func_get_args;
 
 /**
- * Solr Writer service
+ * Solr Writer service.
  *
  * @category VuFind
  * @package  Solr
@@ -52,13 +53,14 @@ use function func_get_args;
 class Writer
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param Service                       $searchService Search service
      * @param ChangeTrackerServiceInterface $changeTracker Change tracker database service
      */
     public function __construct(
         protected Service $searchService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ChangeTrackerServiceInterface $changeTracker
     ) {
     }
@@ -108,7 +110,7 @@ class Writer
     }
 
     /**
-     * Delete an array of IDs from the specified search backend
+     * Delete an array of IDs from the specified search backend.
      *
      * @param string $backend Backend ID
      * @param array  $idList  Record IDs to delete

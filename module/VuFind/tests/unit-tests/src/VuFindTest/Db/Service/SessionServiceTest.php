@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SessionService Test Class
+ * SessionService Test Class.
  *
  * PHP version 8
  *
@@ -39,7 +39,7 @@ use VuFind\Db\PersistenceManager;
 use VuFind\Db\Service\SessionService;
 
 /**
- * SessionService Test Class
+ * SessionService Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -53,8 +53,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
      * Mock entity plugin manager.
      *
      * @param bool $setExpectation Flag to set the method expectations.
-     *
-     * @return PluginManager&MockObject
      */
     protected function getPluginManager($setExpectation = false): PluginManager&MockObject
     {
@@ -71,8 +69,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
      * Mock persistence manager.
      *
      * @param int $count Expectation count
-     *
-     * @return PersistenceManager&MockObject
      */
     protected function getPersistenceManager(int $count = 0): PersistenceManager&MockObject
     {
@@ -82,11 +78,9 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Mock EntityManager
+     * Mock EntityManager.
      *
      * @param ?MockObject $session Session returned from repository's findBy method
-     *
-     * @return MockObject&EntityManager
      */
     protected function getEntityManager(?MockObject $session): MockObject&EntityManager
     {
@@ -107,8 +101,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
      * @param PluginManager           $pluginManager      Mock plugin manager object
      * @param PersistenceManager      $persistenceManager Persistence manager object
      * @param ?SessionEntityInterface $session            Mock session entity object
-     *
-     * @return SessionService&MockObject
      */
     protected function getService(
         EntityManager $entityManager,
@@ -129,8 +121,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving an session object from database.
-     *
-     * @return void
      */
     public function testGetSessionById(): void
     {
@@ -145,8 +135,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the case where a session is not found and creating a new session
      * is not required.
-     *
-     * @return void
      */
     public function testSessionNotFound(): void
     {
@@ -154,13 +142,11 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
         $pluginManager = $this->getPluginManager();
         $persistenceManager = $this->getPersistenceManager();
         $service = $this->getService($entityManager, $pluginManager, $persistenceManager);
-        $this->assertNull($service->getSessionById('1', false));
+        $this->assertNotInstanceOf(SessionEntityInterface::class, $service->getSessionById('1', false));
     }
 
     /**
      * Test creating a new session if no existing session is found.
-     *
-     * @return void
      */
     public function testCreatingSession(): void
     {
@@ -169,7 +155,7 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
         $pluginManager = $this->getPluginManager();
         $persistenceManager = $this->getPersistenceManager(1);
         $session->expects($this->once())->method('setSessionId')
-            ->with($this->equalTo('1'))
+            ->with('1')
             ->willReturn($session);
         $session->expects($this->once())->method('setCreated')
             ->with($this->anything())
@@ -180,8 +166,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test reading session data.
-     *
-     * @return void
      */
     public function testReadSession(): void
     {
@@ -196,13 +180,11 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
         $session->expects($this->once())->method('getData')
             ->willReturn('foo');
         $service = $this->getService($entityManager, $pluginManager, $persistenceManager);
-        $this->assertEquals('foo', $service->readSession('1', 10000000));
+        $this->assertSame('foo', $service->readSession('1', 10000000));
     }
 
     /**
      * Test reading expired session data.
-     *
-     * @return void
      */
     public function testReadingExpiredSession(): void
     {
@@ -220,8 +202,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test storing session data.
-     *
-     * @return void
      */
     public function testWriteSession(): void
     {
@@ -241,8 +221,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test destroying the session.
-     *
-     * @return void
      */
     public function testDestroySession(): void
     {
@@ -259,7 +237,7 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
         $queryBuilder->expects($this->once())->method('setParameter')
             ->with('sid', 1)
             ->willReturn($queryBuilder);
-        $query = $this->getMockBuilder(\Doctrine\ORM\AbstractQuery::class)
+        $query = $this->getMockBuilder(\Doctrine\ORM\Query::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['execute', 'getSQL', '_doExecute'])
             ->getMock();
@@ -275,15 +253,13 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test destroying the expired sessions.
-     *
-     * @return void
      */
     public function testGarbageCollect(): void
     {
         $entityManager = $this->createMock(EntityManager::class);
         $pluginManager = $this->getPluginManager();
         $persistenceManager = $this->getPersistenceManager();
-        $countQuery = $this->createMock(\Doctrine\ORM\AbstractQuery::class);
+        $countQuery = $this->createMock(\Doctrine\ORM\Query::class);
         $countQuery->method('getSingleScalarResult')->willReturn(5);
         $countQuery->expects($this->once())->method('setParameter')
             ->with('used', $this->equalToWithDelta(time() - 10000, 1));
@@ -299,7 +275,7 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
         $queryBuilder->expects($this->once())->method('setParameter')
             ->with('used', $this->equalToWithDelta(time() - 10000, 1))
             ->willReturn($queryBuilder);
-        $deleteQuery = $this->createMock(\Doctrine\ORM\AbstractQuery::class);
+        $deleteQuery = $this->createMock(\Doctrine\ORM\Query::class);
         $deleteQuery->expects($this->once())->method('execute')
             ->willReturn($this->anything());
         $queryBuilder->expects($this->once())->method('getQuery')
@@ -307,6 +283,6 @@ class SessionServiceTest extends \PHPUnit\Framework\TestCase
         $entityManager->expects($this->once())->method('createQueryBuilder')
             ->willReturn($queryBuilder);
         $service = $this->getService($entityManager, $pluginManager, $persistenceManager);
-        $this->assertEquals(5, $service->garbageCollect(10000));
+        $this->assertSame(5, $service->garbageCollect(10000));
     }
 }

@@ -46,15 +46,11 @@ class WriteDocumentCommandTest extends TestCase
 {
     /**
      * Test that an error is thrown for unsupported backends.
-     *
-     * @return void
      */
     public function testUnsupportedBackend(): void
     {
         $command = new WriteDocumentCommand('foo', new CommitDocument());
-        $backend = $this
-            ->getMockBuilder(\VuFindSearch\Backend\BrowZine\Backend::class)
-            ->disableOriginalConstructor()->getMock();
+        $backend = $this->createMock(\VuFindSearch\Backend\BrowZine\Backend::class);
         $backend->expects($this->once())->method('getIdentifier')
             ->willReturn('foo');
         $this->expectExceptionMessage('foo does not support writeDocument()');
@@ -63,19 +59,15 @@ class WriteDocumentCommandTest extends TestCase
 
     /**
      * Test that a supported backend behaves as expected.
-     *
-     * @return void
      */
     public function testSupportedBackend(): void
     {
         $doc = new CommitDocument();
-        $backend = $this
-            ->getMockBuilder(\VuFindSearch\Backend\Solr\Backend::class)
-            ->disableOriginalConstructor()->getMock();
+        $backend = $this->createMock(\VuFindSearch\Backend\Solr\Backend::class);
         $backend->expects($this->once())->method('getIdentifier')
             ->willReturn('Solr');
         $backend->expects($this->once())->method('writeDocument')
-            ->with($this->equalTo($doc), $this->equalTo(60), $this->equalTo('update'))
+            ->with($doc, 60, 'update')
             ->willReturn(['core' => 'biblio']);
         $command = new WriteDocumentCommand('Solr', $doc, 60);
         $this->assertEquals(

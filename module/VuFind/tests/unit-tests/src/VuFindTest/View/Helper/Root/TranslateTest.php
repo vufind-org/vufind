@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Translate view helper Test Class (and by extension, the TranslatorAwareTrait)
+ * Translate view helper Test Class (and by extension, the TranslatorAwareTrait).
  *
  * PHP version 8
  *
@@ -34,7 +34,7 @@ use VuFind\View\Helper\Root\Translate;
 use VuFindTest\Feature\TranslatorTrait;
 
 /**
- * Translate view helper Test Class (and by extension, the TranslatorAwareTrait)
+ * Translate view helper Test Class (and by extension, the TranslatorAwareTrait).
  *
  * @category VuFind
  * @package  Tests
@@ -47,15 +47,13 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     use TranslatorTrait;
 
     /**
-     * Test translation without a loaded translator
-     *
-     * @return void
+     * Test translation without a loaded translator.
      */
     public function testTranslateWithoutTranslator(): void
     {
         $translate = new Translate();
         // Simple case that tests default values and tokens in a single pass:
-        $this->assertEquals(
+        $this->assertSame(
             'baz',
             $translate(
                 'foo',
@@ -66,9 +64,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test invalid translation array
-     *
-     * @return void
+     * Test invalid translation array.
      */
     public function testTranslateWithEmptyArray(): void
     {
@@ -80,9 +76,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test invalid translation array
-     *
-     * @return void
+     * Test invalid translation array.
      */
     public function testTranslateWithOverfilledArray(): void
     {
@@ -94,9 +88,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test translation with a loaded translator
-     *
-     * @return void
+     * Test translation with a loaded translator.
      */
     public function testTranslateWithTranslator(): void
     {
@@ -106,7 +98,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
         );
 
         // Simple case that tests default values and tokens in a single pass:
-        $this->assertEquals(
+        $this->assertSame(
             'baz',
             $translate(
                 'foo',
@@ -115,7 +107,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
             )
         );
         // Test namespace syntax:
-        $this->assertEquals(
+        $this->assertSame(
             'baz',
             $translate(
                 'default::foo',
@@ -124,7 +116,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
             )
         );
         // Test array syntax:
-        $this->assertEquals(
+        $this->assertSame(
             'baz',
             $translate(
                 ['foo'],
@@ -132,7 +124,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
                 'failure'
             )
         );
-        $this->assertEquals(
+        $this->assertSame(
             'baz',
             $translate(
                 [null, 'foo'],
@@ -140,7 +132,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
                 'failure'
             )
         );
-        $this->assertEquals(
+        $this->assertSame(
             'baz',
             $translate(
                 ['default', 'foo'],
@@ -152,8 +144,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test TranslatableString default values.
-     *
-     * @return void
      */
     public function testTranslateTranslatableStringDefaultValues(): void
     {
@@ -163,16 +153,14 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
         );
 
         $s = new TranslatableString('foo', 'bar');
-        $this->assertEquals('bar', $translate($s));
+        $this->assertSame('bar', $translate($s));
 
         $s = new TranslatableString('foo', new TranslatableString('bar', 'baz'));
-        $this->assertEquals('baz', $translate($s));
+        $this->assertSame('baz', $translate($s));
     }
 
     /**
      * Test translation with domain fallback.
-     *
-     * @return void
      */
     public function testTranslationWithDomainFallback(): void
     {
@@ -190,22 +178,22 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
         for ($x = 1; $x <= 4; $x++) {
             // Check using default namespace:
-            $this->assertEquals(
+            $this->assertSame(
                 'success',
                 $translate((string)$x, fallbackDomains: ['domain1', 'domain2', 'domain3'])
             );
             // String format with no default:
-            $this->assertEquals(
+            $this->assertSame(
                 'success',
                 $translate("domain1::$x", fallbackDomains: ['domain2', 'domain3', 'default'])
             );
             // String format with default set:
-            $this->assertEquals(
+            $this->assertSame(
                 'success',
                 $translate("domain1::$x", default: 'foo', fallbackDomains: ['domain2', 'domain3', 'default'])
             );
             // Array format:
-            $this->assertEquals(
+            $this->assertSame(
                 'success',
                 $translate(['domain1', $x], fallbackDomains: ['domain2', 'domain3', 'default'])
             );
@@ -214,8 +202,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translation of a key with illegal characters.
-     *
-     * @return void
      */
     public function testTranslationWithIllegalKeyCharacters(): void
     {
@@ -224,14 +210,12 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
             $this->getMockTranslator(['default' => ['_28_29_3F_21' => 'success']])
         );
 
-        $this->assertEquals('success', $translate('()?!'));
+        $this->assertSame('success', $translate('()?!'));
     }
 
     /**
      * Test default fallback after translation of a key with illegal characters when
      * no matching translations are found.
-     *
-     * @return void
      */
     public function testTranslationDefaultsWithIllegalKeyCharacters(): void
     {
@@ -240,13 +224,11 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
             $this->getMockTranslator(['default' => []])
         );
 
-        $this->assertEquals('()?!', $translate('()?!'));
+        $this->assertSame('()?!', $translate('()?!'));
     }
 
     /**
-     * Test translation of a TranslatableString object with a loaded translator
-     *
-     * @return void
+     * Test translation of a TranslatableString object with a loaded translator.
      */
     public function testTranslateTranslatableStringWithTranslator(): void
     {
@@ -263,7 +245,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
         // Test a TranslatableString with a translation.
         $str1 = new TranslatableString('foo', 'bar');
         // Simple case that tests default values and tokens in a single pass:
-        $this->assertEquals(
+        $this->assertSame(
             'baz',
             $translate(
                 $str1,
@@ -275,7 +257,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
         // Test a TranslatableString with a fallback.
         $str2 = new TranslatableString('bar', 'foo');
         // Simple case that tests default values and tokens in a single pass:
-        $this->assertEquals(
+        $this->assertSame(
             'baz',
             $translate(
                 $str2,
@@ -287,7 +269,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
         // Test a TranslatableString with no fallback.
         $str3 = new TranslatableString('xyzzy', 'bar');
         // Simple case that tests default values and tokens in a single pass:
-        $this->assertEquals(
+        $this->assertSame(
             'failure',
             $translate(
                 $str3,
@@ -301,25 +283,23 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
             'xyzzy',
             new TranslatableString('bar', 'baz')
         );
-        $this->assertEquals('baz', $translate($str4));
+        $this->assertSame('baz', $translate($str4));
         $str5 = new TranslatableString(
             'xyzzy',
             new TranslatableString('foo', 'baz')
         );
-        $this->assertEquals('%%token%%', $translate($str5));
+        $this->assertSame('%%token%%', $translate($str5));
 
         // Test a TranslatableString with translation forbidden
         $str6 = new TranslatableString('foo', 'bar', false);
-        $this->assertEquals('bar', $translate($str6));
+        $this->assertSame('bar', $translate($str6));
         $str7 = new TranslatableString('foo', '', false);
-        $this->assertEquals('', $translate($str7));
+        $this->assertSame('', $translate($str7));
     }
 
     /**
      * Test translation of a TranslatableString object using text domains with a
-     * loaded translator
-     *
-     * @return void
+     * loaded translator.
      */
     public function testTranslateTranslatableStringAndTextDomainsWithTranslator(): void
     {
@@ -335,32 +315,32 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
         // Primary string translatable
         $str1 = new TranslatableString('d1::f1', 'd2::f2');
-        $this->assertEquals('str1', $translate($str1));
+        $this->assertSame('str1', $translate($str1));
         // Secondary string translatable
         $str2 = new TranslatableString('d1::f2', 'd2::f2');
-        $this->assertEquals('str2', $translate($str2));
+        $this->assertSame('str2', $translate($str2));
         // No string translatable
         $str3 = new TranslatableString('d1::f2', 'd2::f1');
-        $this->assertEquals('failure', $translate($str3, [], 'failure'));
+        $this->assertSame('failure', $translate($str3, [], 'failure'));
 
         // Secondary string a translatable TranslatableString
         $str4 = new TranslatableString(
             'd1::f2',
             new TranslatableString('d2::f2', 'd3::f3')
         );
-        $this->assertEquals('str2', $translate($str4));
+        $this->assertSame('str2', $translate($str4));
         // Secondary string a TranslatableString with no translation
         $str5 = new TranslatableString(
             'd1::f2',
             new TranslatableString('d2::f1', 'failure')
         );
-        $this->assertEquals('failure', $translate($str5));
+        $this->assertSame('failure', $translate($str5));
         // Secondary string a non-translatable TranslatableString
         $str6 = new TranslatableString(
             'd1::f2',
             new TranslatableString('d2::f2', 'failure', false)
         );
-        $this->assertEquals('failure', $translate($str6));
+        $this->assertSame('failure', $translate($str6));
 
         // Three levels of TranslatableString with the last one translatable
         $str7 = new TranslatableString(
@@ -370,7 +350,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
                 new TranslatableString('d2::f2', 'failure')
             )
         );
-        $this->assertEquals('str2', $translate($str7));
+        $this->assertSame('str2', $translate($str7));
 
         // Three levels of TranslatableString with no translation
         $str8 = new TranslatableString(
@@ -380,13 +360,11 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
                 new TranslatableString('d3::f2', 'failure')
             )
         );
-        $this->assertEquals('failure', $translate($str8));
+        $this->assertSame('failure', $translate($str8));
     }
 
     /**
-     * Test translation with a loaded translator and a text domain
-     *
-     * @return void
+     * Test translation with a loaded translator and a text domain.
      */
     public function testTranslateTextDomainWithTranslator(): void
     {
@@ -396,7 +374,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
         );
 
         // This one will work -- TextDomain defined above
-        $this->assertEquals(
+        $this->assertSame(
             'baz',
             $translate(
                 'zap::foo',
@@ -406,7 +384,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
         );
 
         // This one will use incoming string -- TextDomain undefined
-        $this->assertEquals(
+        $this->assertSame(
             'failure',
             $translate(
                 'undefined::foo',
@@ -417,9 +395,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test nested translation with potential text domain conflict
-     *
-     * @return void
+     * Test nested translation with potential text domain conflict.
      */
     public function testTranslateNestedTextDomainWithConflict(): void
     {
@@ -435,13 +411,11 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
             'd1::baz',
             new TranslatableString('d2::foo', 'failure')
         );
-        $this->assertEquals('failure', $translate($str));
+        $this->assertSame('failure', $translate($str));
     }
 
     /**
-     * Test locale retrieval without a loaded translator
-     *
-     * @return void
+     * Test locale retrieval without a loaded translator.
      */
     public function testLocaleWithoutTranslator(): void
     {
@@ -450,9 +424,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test locale retrieval without a loaded translator
-     *
-     * @return void
+     * Test locale retrieval without a loaded translator.
      */
     public function testLocaleWithTranslator(): void
     {
@@ -463,8 +435,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test translator retrieval.
-     *
-     * @return void
      */
     public function testGetTranslator(): void
     {
@@ -476,8 +446,6 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test ICU translation with a translator object.
-     *
-     * @return void
      */
     public function testIcuMessageTranslation(): void
     {
@@ -486,7 +454,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
             $this->getMockTranslator(['default' => ['foo' => '{bar, plural, =1 {one} other {many = #}}']])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'one',
             $translate(
                 'foo',
@@ -495,7 +463,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
                 true
             )
         );
-        $this->assertEquals(
+        $this->assertSame(
             'many = 7',
             $translate(
                 'foo',
@@ -511,7 +479,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
                 'cs-CZ'
             )
         );
-        $this->assertEquals(
+        $this->assertSame(
             'jeden',
             $translate(
                 'foo',
@@ -520,7 +488,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
                 true
             )
         );
-        $this->assertEquals(
+        $this->assertSame(
             'několik',
             $translate(
                 'foo',
@@ -529,7 +497,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
                 true
             )
         );
-        $this->assertEquals(
+        $this->assertSame(
             'několik',
             $translate(
                 'foo',
@@ -538,7 +506,7 @@ class TranslateTest extends \PHPUnit\Framework\TestCase
                 true
             )
         );
-        $this->assertEquals(
+        $this->assertSame(
             'mnoho = 12',
             $translate(
                 'foo',

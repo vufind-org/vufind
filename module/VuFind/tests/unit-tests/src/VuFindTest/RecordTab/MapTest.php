@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Map Test Class
+ * Map Test Class.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use VuFind\RecordTab\Map;
 use VuFindTest\Feature\ConfigRelatedServicesTrait;
 
 /**
- * Map Test Class
+ * Map Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -47,7 +47,7 @@ class MapTest extends \PHPUnit\Framework\TestCase
     use ConfigRelatedServicesTrait;
 
     /**
-     * Get a Map object
+     * Get a Map object.
      *
      * @return Map
      */
@@ -69,8 +69,6 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
@@ -81,8 +79,6 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test if the tab loaded via AJAX.
-     *
-     * @return void
      */
     public function testSupportsAjax(): void
     {
@@ -92,8 +88,6 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting Graticule.
-     *
-     * @return void
      */
     public function testGetMapGraticule(): void
     {
@@ -105,8 +99,6 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting basemap Configuration.
-     *
-     * @return void
      */
     public function testGetBasemap(): void
     {
@@ -117,17 +109,13 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test if the tab is Active.
-     *
-     * @return void
      */
     public function testIsActive(): void
     {
         $obj = $this->getMap();
-        $recordDriver = $this->getMockBuilder(\VuFind\RecordDriver\SolrDefault::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $recordDriver = $this->createMock(\VuFind\RecordDriver\SolrDefault::class);
         $recordDriver->expects($this->exactly(2))->method('tryMethod')
-            ->with($this->equalTo('getGeoLocation'))
+            ->with('getGeoLocation')
             ->willReturnOnConsecutiveCalls('555', null);
         $obj->setRecordDriver($recordDriver);
         $this->assertTrue($obj->isActive());
@@ -136,18 +124,14 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test get map display coordinates.
-     *
-     * @return void
      */
     public function testGetDisplayCoords(): void
     {
         $obj = $this->getMap();
         $coordinates = ['00 00 56 56', '45 56 87 89'];
-        $recordDriver = $this->getMockBuilder(\VuFind\RecordDriver\SolrDefault::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $recordDriver = $this->createMock(\VuFind\RecordDriver\SolrDefault::class);
         $recordDriver->expects($this->once())->method('tryMethod')
-            ->with($this->equalTo('getDisplayCoordinates'))
+            ->with('getDisplayCoordinates')
             ->willReturn($coordinates);
         $obj->setRecordDriver($recordDriver);
         $value = ['56 00', '89 87 45 56'];
@@ -156,18 +140,14 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test geo-location coordinates.
-     *
-     * @return void
      */
     public function testGetGeoLocationCoords(): void
     {
         $obj = $this->getMap();
         $coordinates = ['ENVELOPE(25.8,43.9,5.0,4.6)'];
-        $recordDriver = $this->getMockBuilder(\VuFind\RecordDriver\SolrDefault::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $recordDriver = $this->createMock(\VuFind\RecordDriver\SolrDefault::class);
         $recordDriver->expects($this->once())->method('tryMethod')
-            ->with($this->equalTo('getGeoLocation'))
+            ->with('getGeoLocation')
             ->willReturn($coordinates);
         $obj->setRecordDriver($recordDriver);
         $value = [[25.8,4.6,43.9,5.0]];
@@ -176,17 +156,13 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test construction of map-coordinates and labels.
-     *
-     * @return void
      */
     public function testGetMapTabData(): void
     {
         $obj = $this->getMap();
         $coordinates = ['ENVELOPE(25.8,43.9,5.0,4.6)'];
         $displayCoord = ['45 56 87 89'];
-        $recordDriver = $this->getMockBuilder(\VuFind\RecordDriver\SolrDefault::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $recordDriver = $this->createMock(\VuFind\RecordDriver\SolrDefault::class);
         $this->expectConsecutiveCalls(
             $recordDriver,
             'tryMethod',

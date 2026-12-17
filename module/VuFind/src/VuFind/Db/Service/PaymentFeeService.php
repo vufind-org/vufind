@@ -47,8 +47,6 @@ class PaymentFeeService extends AbstractDbService implements PaymentFeeServiceIn
 {
     /**
      * Create a PaymentFee entity object.
-     *
-     * @return PaymentFeeEntityInterface
      */
     public function createEntity(): PaymentFeeEntityInterface
     {
@@ -56,7 +54,7 @@ class PaymentFeeService extends AbstractDbService implements PaymentFeeServiceIn
     }
 
     /**
-     * Get fines associated with a payment
+     * Get fines associated with a payment.
      *
      * @param PaymentEntityInterface $payment Payment
      *
@@ -73,7 +71,7 @@ class PaymentFeeService extends AbstractDbService implements PaymentFeeServiceIn
     }
 
     /**
-     * Get IDs from fines associated with a payment
+     * Get IDs from fines associated with a payment.
      *
      * @param PaymentEntityInterface $payment Payment
      *

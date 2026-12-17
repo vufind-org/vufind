@@ -48,8 +48,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -58,8 +56,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing ChoiceAuth.
-     *
-     * @return array
      */
     protected function getConfigIniOverrides(): array
     {
@@ -78,8 +74,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing ChoiceAuth with SSO.
-     *
-     * @return array
      */
     protected function getConfigIniSSOOverrides(): array
     {
@@ -92,8 +86,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing ChoiceAuth with Email authentication.
-     *
-     * @return array
      */
     protected function getConfigIniEmailOverrides(): array
     {
@@ -105,14 +97,13 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
                 'testOnly' => true,
                 'message_log' => $this->getEmailLogPath(),
                 'message_log_format' => $this->getEmailLogFormat(),
+                'default_from' => 'noreply@vufind.org',
             ],
         ];
     }
 
     /**
      * Get Demo.ini override settings for testing ILS functions.
-     *
-     * @return array
      */
     protected function getDemoIniOverrides(): array
     {
@@ -123,8 +114,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get SimulatedSSO.ini override settings for testing ChoiceAuth with SSO.
-     *
-     * @return array
      */
     protected function getSimulatedSSOIniOverrides(): array
     {
@@ -137,8 +126,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test creating a DB user....
-     *
-     * @return void
      */
     public function testCreateDatabaseUser(): void
     {
@@ -176,8 +163,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test user profile action.
-     *
-     * @return void
      */
     public function testProfile(): void
     {
@@ -190,7 +175,7 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
         // Go to user profile screen:
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/MyResearch/Profile');
+        $session->visit($this->getVuFindUrl() . '/Account/Profile');
         $page = $session->getPage();
 
         // Log in
@@ -207,9 +192,7 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test login on record page with ILS and SSO authentication
-     *
-     * @return void
+     * Test login on record page with ILS and SSO authentication.
      */
     public function testRecordPageWithILSAndSSO(): void
     {
@@ -235,7 +218,7 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
         // Check that we're still on the same page after login
         $this->findCss($page, '.logoutOptions');
-        $this->assertEquals($recordUrl, $this->getCurrentUrlWithoutSid());
+        $this->assertSame($recordUrl, $this->getCurrentUrlWithoutSid());
 
         // Log out
         $this->clickCss($page, '.logoutOptions a.logout');
@@ -244,7 +227,7 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickCss($page, '#loginOptions a');
 
         // Login with SSO
-        $this->assertEquals(
+        $this->assertSame(
             'Institutional Login',
             $this->findCssAndGetText($page, '.modal-body .authmethod1 .btn.btn-link')
         );
@@ -252,7 +235,7 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
         // Check that we're still on the same page after login
         $this->findCss($page, '.logoutOptions');
-        $this->assertEquals($recordUrl, $this->getCurrentUrlWithoutSid());
+        $this->assertSame($recordUrl, $this->getCurrentUrlWithoutSid());
 
         // Log out
         $this->clickCss($page, '.logoutOptions a.logout');
@@ -260,8 +243,6 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test login with Email authentication.
-     *
-     * @return void
      */
     public function testEmailAuthentication(): void
     {
@@ -269,6 +250,8 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
         $this->changeConfigs(
             [
                 'config' => $this->getConfigIniEmailOverrides() + $this->getConfigIniOverrides(),
+                // Include Demo config to avoid exceptions:
+                'Demo' => $this->getDemoIniOverrides(),
             ]
         );
         $session = $this->getMinkSession();
@@ -280,25 +263,34 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickCss($page, '#loginOptions a');
         $this->findCssAndSetValue($page, '#login_Email_username', 'username1@ignore.com');
         $this->clickCss($page, '.authmethod1 input[type="submit"]');
-        $this->assertEquals(
-            'We have sent a login link to your email address. It may take a few moments for the link to arrive. '
-            . "If you don't receive the link shortly, please check also your spam filter.",
-            $this->findCssAndGetText($page, '.modal .alert-success')
+        $this->assertSame(
+            'We have sent a login code to your email address. It may take a few moments for the code to arrive. '
+            . "If you don't receive the code shortly, please check also your spam filter.",
+            $this->findCssAndGetText($page, '.modal .alert-info')
         );
 
-        // Extract the link from the provided message:
-        $email = $this->getLoggedEmail();
-        preg_match('/Link to login: <(http.*)>/', $email->getBody()->getBody(), $matches);
-        $session->visit($matches[1]);
+        // Try wrong code first:
+        $this->findCssAndSetValue($page, '#login_Email_password', '123');
+        $this->clickCss($page, '.form-login .btn-primary');
+        $this->assertSame(
+            'Invalid login -- please try again.',
+            $this->findCssAndGetText($page, '.modal .alert-danger')
+        );
 
-        // Log out
+        // Enter the one-time code:
+        $code = $this->extractLoginCodeFromEmail('username1@ignore.com');
+        $this->findCssAndSetValue($page, '#login_Email_password', $code);
+        $this->clickCss($page, '.form-login .btn-primary');
+
+        // Log out (we can't log out unless we successfully logged in):
         $this->clickCss($page, '.logoutOptions a.logout');
+
+        // Clean up the email log:
+        $this->resetEmailLog();
     }
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

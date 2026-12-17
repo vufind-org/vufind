@@ -53,8 +53,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -63,8 +61,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get a reference to a standard search results page.
-     *
-     * @return DocumentElement
      */
     protected function getSearchResultsPage(): DocumentElement
     {
@@ -80,8 +76,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
      * Get a reference to a standard search results page.
      *
      * @param string $id Record ID to load.
-     *
-     * @return DocumentElement
      */
     protected function getRecordPage(string $id): DocumentElement
     {
@@ -99,8 +93,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param Element $page         Page element
      * @param string  $updateCartId ID of Add to cart button
-     *
-     * @return void
      */
     protected function tryAddingNothingToCart(
         Element $page,
@@ -129,8 +121,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param Element $page         Page element
      * @param string  $updateCartId ID of Add to cart button
-     *
-     * @return void
      */
     protected function tryAddingDuplicatesToCart(
         Element $page,
@@ -160,8 +150,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
      * @param Element $page         Page element
      * @param string  $updateCartId ID of Add to cart button
      * @param string  $selectAllId  ID of select all checkbox
-     *
-     * @return void
      */
     protected function addCurrentPageToCart(
         Element $page,
@@ -183,8 +171,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
      * buttons).
      *
      * @param Element $page Page element
-     *
-     * @return void
      */
     protected function addCurrentPageToCartUsingButtons(Element $page): void
     {
@@ -197,8 +183,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
      * Open the cart lightbox.
      *
      * @param Element $page Page element
-     *
-     * @return void
      */
     protected function openCartLightbox(Element $page): void
     {
@@ -212,8 +196,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param array $extraConfigs Extra config settings
      * @param bool  $inLightbox   Should we open the cart in a lightbox, or as a separate page?
-     *
-     * @return DocumentElement
      */
     protected function setUpGenericCartTest($extraConfigs = [], $inLightbox = true): DocumentElement
     {
@@ -242,8 +224,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param Element $page       Page element
      * @param bool    $inLightbox Should we assume the cart is in a lightbox?
-     *
-     * @return void
      */
     protected function checkEmptyCart(Element $page, bool $inLightbox = true): void
     {
@@ -257,8 +237,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param Element $page       Page element
      * @param bool    $inLightbox Should we assume the cart is in a lightbox when checking for messages?
-     *
-     * @return void
      */
     protected function checkForNonSelectedMessage(Element $page, bool $inLightbox = true): void
     {
@@ -274,8 +252,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
      * Assert that the "login required" message is visible in the cart lightbox.
      *
      * @param Element $page Page element
-     *
-     * @return void
      */
     protected function checkForLoginMessage(Element $page): void
     {
@@ -292,8 +268,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param Element $page       Page element
      * @param bool    $inLightbox Should we assume the cart is in a lightbox?
-     *
-     * @return void
      */
     protected function selectAllItemsInCart(Element $page, bool $inLightbox = true): void
     {
@@ -312,8 +286,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that adding nothing to the cart triggers an appropriate message.
-     *
-     * @return void
      */
     public function testAddingNothing(): void
     {
@@ -338,8 +310,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test that adding the same records to the cart multiple times triggers an
      * appropriate message.
-     *
-     * @return void
      */
     public function testAddingDuplicates(): void
     {
@@ -366,8 +336,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the cart limit is enforced from search results.
-     *
-     * @return void
      */
     public function testOverfillingCart(): void
     {
@@ -393,8 +361,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the cart limit is enforced from record pages.
-     *
-     * @return void
      */
     public function testOverfillingCartFromRecordPage(): void
     {
@@ -427,8 +393,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the record "add to cart" button functions.
-     *
-     * @return void
      */
     public function testAddingMultipleRecordsFromRecordPage(): void
     {
@@ -450,12 +414,11 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider to return in lightbox / not in lightbox states.
-     *
-     * @return array[]
      */
-    public static function inLightboxProvider(): array
+    public static function inLightboxProvider(): \Iterator
     {
-        return ['in lightbox' => [true], 'not in lightbox' => [false]];
+        yield 'in lightbox' => [true];
+        yield 'not in lightbox' => [false];
     }
 
     /**
@@ -463,8 +426,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
      * delete control.
      *
      * @param bool $inLightbox Should we test in the lightbox or on a stand-alone cart page?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('inLightboxProvider')]
     public function testFillAndDeleteFromCart(bool $inLightbox): void
@@ -496,8 +457,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test that we can put items in the cart and then remove them with the
      * empty button.
-     *
-     * @return void
      */
     public function testFillAndEmptyCart(): void
     {
@@ -519,8 +478,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that we can put items in the cart using the bottom checkbox/button.
-     *
-     * @return void
      */
     public function testFillCartUsingBottomControls(): void
     {
@@ -541,7 +498,7 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
             '#bottom_updateCart',
             '#bottom_addFormCheckboxSelectAll'
         );
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             '2',
             function () use ($page) {
                 return $this->findCssAndGetText($page, '#cartItems strong');
@@ -552,8 +509,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test that we can put items in the cart and then remove them outside of
      * the lightbox.
-     *
-     * @return void
      */
     public function testFillAndEmptyCartWithoutLightbox(): void
     {
@@ -578,8 +533,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the email control works.
-     *
-     * @return void
      */
     public function testCartEmail(): void
     {
@@ -612,7 +565,7 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
         );
         $this->clickCss($page, '.modal-body .btn.btn-primary');
         // Check for confirmation message
-        $this->assertEquals(
+        $this->assertSame(
             'Your item(s) were emailed',
             $this->findCssAndGetText($page, '.modal .alert-success')
         );
@@ -620,8 +573,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the save control works.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testCartEmail')]
     public function testCartSave(): void
@@ -645,14 +596,14 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
         // Save the favorites.
         $this->clickCss($page, '.modal-body input[name=submitButton]');
-        $this->assertEquals(
+        $this->assertSame(
             'Your item(s) were saved successfully. Go to List.',
             $this->findCssAndGetText($page, '.modal-body .alert-success')
         );
         // Make sure the link in the success message contains a valid list ID:
         $result = $this->findCss($page, '.modal-body .alert-success a');
         $this->assertMatchesRegularExpression(
-            '|href="[^"]*/MyResearch/MyList/[0-9]+"|',
+            '|href="[^"]*/Lists/List/[0-9]+"|',
             $result->getOuterHtml()
         );
 
@@ -661,9 +612,38 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Test that the cite control works.
+     */
+    public function testCartCite(): void
+    {
+        $page = $this->setUpGenericCartTest(['config' => ['Citation' => ['book_bag' => true]]]);
+        $button = $this->findCss($page, '.cart-controls button[name=cite]');
+
+        // First try clicking without selecting anything:
+        $button->click();
+        $this->checkForNonSelectedMessage($page);
+
+        // Now do it for real -- we should get rendered citations:
+        $this->selectAllItemsInCart($page);
+        $button->click();
+
+        // Check that citations are rendered:
+        $this->waitForPageLoad($page);
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->findCss($page, '#modal #tab-button-' . $format);
+            $this->assertStringContainsString(
+                'Institute for Rational-Emotive Therapy',
+                $this->findCssAndGetText($page, '#modal .tab-pane #citation-' . $format . '-0')
+            );
+            $this->assertStringContainsString(
+                'Institute for Rational-Emotive Therapy',
+                $this->findCssAndGetText($page, '#modal .tab-pane #citation-' . $format . '-1')
+            );
+        }
+    }
+
+    /**
      * Test that the export control works.
-     *
-     * @return void
      */
     public function testCartExport(): void
     {
@@ -691,8 +671,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the export control works when redirecting to a third-party site.
-     *
-     * @return void
      */
     public function testCartExportToThirdParty(): void
     {
@@ -728,11 +706,12 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
         // Do the export:
         $session = $this->getMinkSession();
+        $windowName = $session->getWindowName();
         $windowNames = $session->getWindowNames();
         $windowCount = count($session->getWindowNames());
         $submit = $this->findCss($page, '.modal-body input[name=submitButton]');
         $submit->click();
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             $windowCount + 1,
             function () use ($session) {
                 return count($session->getWindowNames());
@@ -741,21 +720,21 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
         $newWindows = array_diff($session->getWindowNames(), $windowNames);
         $this->assertCount(1, $newWindows);
         $session->switchToWindow(reset($newWindows));
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             $exportUrl,
             [$session, 'getCurrentUrl']
         );
+        // Switch back to main window to ensure correct session reset:
+        $session->switchToWindow($windowName);
     }
 
     /**
      * Get the search history data.
-     *
-     * @return array
      */
     protected function getSearchHistory(): array
     {
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/Search/History');
+        $session->visit($this->getVuFindUrl() . '/SearchHistory/List');
         $page = $session->getPage();
         $this->waitForPageLoad($page);
         $matches = $page->findAll('css', '#recent-searches td:nth-child(2) a');
@@ -767,8 +746,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the print control works.
-     *
-     * @return void
      */
     public function testCartPrint(): void
     {
@@ -781,28 +758,26 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
         // Now do it for real -- we should get redirected.
         $this->selectAllItemsInCart($page);
         $this->clickCss($page, '.cart-controls button[name=print]');
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             'print=true&id[]=Solr|testsample1&id[]=Solr|testsample2',
             [$this, 'getCurrentQueryString']
         );
 
         // Printing should not have added anything to the search history beyond
         // the initial search that set everything up.
-        $this->assertEquals(
+        $this->assertSame(
             ['id:(testsample1 OR testsample2)'],
             $this->getSearchHistory()
         );
     }
 
     /**
-     * Assert visibility
+     * Assert visibility.
      *
      * @param array  $combo    Current Site configuration
      * @param bool[] $elements Array of element visibility states indexed by name
      * @param string $name     Name of element to check
      * @param string $exp      Expected visibility
-     *
-     * @return void
      */
     protected function assertVisible(array $combo, array $elements, string $name, string $exp): void
     {
@@ -813,12 +788,10 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Run tests on a specified configuration
+     * Run tests on a specified configuration.
      *
      * @param Element $page  Page element
      * @param array   $combo Site configuration to test
-     *
-     * @return array
      */
     protected function runConfigCombo(Element $page, array $combo): array
     {
@@ -857,9 +830,7 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test toolbar visibility configuration combinations
-     *
-     * @return void
+     * Test toolbar visibility configuration combinations.
      */
     public function testToolbarVisibilityConfigCombinations(): void
     {
@@ -924,8 +895,6 @@ final class CartTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * RecommendLinks recommendation module Test Class
+ * RecommendLinks recommendation module Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\Recommend;
 use VuFind\Recommend\RecommendLinks;
 
 /**
- * RecommendLinks recommendation module Test Class
+ * RecommendLinks recommendation module Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -46,8 +46,6 @@ class RecommendLinksTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test configuration data.
-     *
-     * @var array
      */
     protected array $sampleLinks = [
         'foo' => 'http://foo',
@@ -55,12 +53,10 @@ class RecommendLinksTest extends \PHPUnit\Framework\TestCase
     ];
 
     /**
-     * Run a test scenario
+     * Run a test scenario.
      *
      * @param \VuFind\Config\ConfigManagerInterface $configManager Configuration manager
      * @param string                                $config        Recommendation config
-     *
-     * @return void
      */
     protected function runTestProcedure(\VuFind\Config\ConfigManagerInterface $configManager, string $config): void
     {
@@ -68,7 +64,7 @@ class RecommendLinksTest extends \PHPUnit\Framework\TestCase
         $rec->setConfig($config);
         $rec->init(
             $this->createMock(\VuFind\Search\Solr\Params::class),
-            new \Laminas\Stdlib\Parameters()
+            []
         );
         $rec->process(
             $this->createMock(\VuFind\Search\Solr\Results::class)
@@ -78,8 +74,6 @@ class RecommendLinksTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test with default configuration.
-     *
-     * @return void
      */
     public function testRecommendLinksWithDefaultConfiguration(): void
     {
@@ -91,8 +85,6 @@ class RecommendLinksTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test with custom configuration.
-     *
-     * @return void
      */
     public function testRecommendLinksWithCustomConfiguration(): void
     {

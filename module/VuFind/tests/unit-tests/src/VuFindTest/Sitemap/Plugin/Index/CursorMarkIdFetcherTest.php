@@ -1,7 +1,7 @@
 <?php
 
 /**
- * CursorMarkIdFetcher Test Class
+ * CursorMarkIdFetcher Test Class.
  *
  * PHP version 8
  *
@@ -38,7 +38,7 @@ use VuFindSearch\Command\SetRecordCollectionFactoryCommand;
 use VuFindSearch\Service;
 
 /**
- * CursorMarkIdFetcher Test Class
+ * CursorMarkIdFetcher Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -51,30 +51,28 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\WithConsecutiveTrait;
 
     /**
-     * Backend ID to use in tests
+     * Backend ID to use in tests.
      *
      * @var string
      */
     protected $backendId = 'foo';
 
     /**
-     * Unique key field to use in tests
+     * Unique key field to use in tests.
      *
      * @var string
      */
     protected $uniqueKey = 'id';
 
     /**
-     * Page size to use in tests
+     * Page size to use in tests.
      *
      * @var int
      */
     protected $countPerPage = 100;
 
     /**
-     * Get a mock search service
-     *
-     * @return MockObject&Service
+     * Get a mock search service.
      */
     protected function getMockService(): MockObject&Service
     {
@@ -111,8 +109,6 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock "GetUniqueKeyCommand" for testing purposes.
-     *
-     * @return MockObject&GetUniqueKeyCommand
      */
     protected function getMockKeyCommand(): MockObject&GetUniqueKeyCommand
     {
@@ -125,8 +121,6 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that calling the setupBackend method runs the
      * SetRecordCollectionFactoryCommand.
-     *
-     * @return void
      */
     public function testSetupBackend(): void
     {
@@ -143,8 +137,6 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
      *
      * @param string   $expectedCursorMark Expected cursor mark
      * @param string[] $expectedFq         Expected filter query
-     *
-     * @return callable
      */
     protected function getIdsExpectation(
         string $expectedCursorMark,
@@ -175,8 +167,6 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the cursor-mark ID retrieval process.
-     *
-     * @return void
      */
     public function testFetching(): void
     {
@@ -190,9 +180,7 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
         $expectedIds2 = $this->addRecordsToCollection($records2, $this->countPerPage);
         $expectedMods2 = array_map($nullify, $expectedIds2);
         $service = $this->getMockService();
-        $commandObj = $this->getMockBuilder(\VuFindSearch\Command\AbstractBase::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $commandObj = $this->createMock(\VuFindSearch\Command\AbstractBase::class);
         $commandObj->expects($this->exactly(2))->method('getResult')
             ->willReturnOnConsecutiveCalls($records1, $records2);
 
@@ -236,7 +224,7 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
             )
         );
         // If we send the same cursor mark a second time, we should get no results...
-        $this->assertEquals(
+        $this->assertSame(
             ['ids' => []],
             $fetcher->getIdsFromBackend(
                 $this->backendId,
@@ -249,8 +237,6 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test passing filters.
-     *
-     * @return void
      */
     public function testWithFilters(): void
     {

@@ -44,9 +44,7 @@ use VuFindHttp\HttpService;
 trait CacheManagementTrait
 {
     /**
-     * Get configuration required for cache clear permission
-     *
-     * @return array
+     * Get configuration required for cache clear permission.
      */
     protected function getCacheClearPermissionConfig(): array
     {
@@ -63,8 +61,6 @@ trait CacheManagementTrait
 
     /**
      * Call the API to clear object cache.
-     *
-     * @return void
      */
     protected function clearObjectCache(): void
     {
@@ -75,8 +71,6 @@ trait CacheManagementTrait
      * Call the API to clear cache.
      *
      * @param string $name Cache name
-     *
-     * @return void
      */
     protected function clearCache(string $name): void
     {

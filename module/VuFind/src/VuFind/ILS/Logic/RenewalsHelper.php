@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VuFind Helper - Renewals Support Methods
+ * VuFind Helper - Renewals Support Methods.
  *
  * PHP version 8
  *
@@ -29,15 +29,14 @@
 
 namespace VuFind\ILS\Logic;
 
-use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
-use Laminas\Stdlib\Parameters;
 use VuFind\ILS\Connection;
 use VuFind\Validator\CsrfInterface;
+use VuFind\View\FlashMessenger\FlashMessengerInterface;
 
 use function is_array;
 
 /**
- * Helper to perform renewal-related actions
+ * Helper to perform renewal-related actions.
  *
  * @category VuFind
  * @package  ILS_Logic
@@ -79,31 +78,31 @@ class RenewalsHelper
     /**
      * Process renewal requests.
      *
-     * @param Parameters     $request        Request object
-     * @param Connection     $catalog        ILS connection object
-     * @param array          $patron         Current logged in patron
-     * @param FlashMessenger $flashMessenger Flash messenger for user messages
-     * @param ?CsrfInterface $csrfValidator  CSRF validator
+     * @param array                   $request        Request object
+     * @param Connection              $catalog        ILS connection object
+     * @param array                   $patron         Current logged in patron
+     * @param FlashMessengerInterface $flashMessenger Flash messenger for user messages
+     * @param ?CsrfInterface          $csrfValidator  CSRF validator
      *
      * @return array The result of the renewal, an associative array keyed by
      * item ID (empty if no renewals performed)
      */
     public function processRenewals(
-        Parameters $request,
+        array $request,
         Connection $catalog,
         array $patron,
-        FlashMessenger $flashMessenger,
+        FlashMessengerInterface $flashMessenger,
         ?CsrfInterface $csrfValidator = null
     ): array {
         // Pick IDs to renew based on which button was pressed:
-        $all = $request->get('renewAll');
-        $selected = $request->get('renewSelected');
+        $all = $request['renewAll'] ?? null;
+        $selected = $request['renewSelected'] ?? null;
         if (!empty($all)) {
-            $ids = $request->get('renewAllIDS');
+            $ids = $request['renewAllIDS'] ?? [];
         } elseif (!empty($selected)) {
-            $ids = $request->get('selectAll')
-                ? $request->get('selectAllIDS')
-                : $request->get('renewSelectedIDS');
+            $ids = !empty($request['selectAll'])
+                ? ($request['selectAllIDS'] ?? null)
+                : ($request['renewSelectedIDS'] ?? null);
         } else {
             $ids = [];
         }
@@ -111,7 +110,7 @@ class RenewalsHelper
         // If there is actually something to renew, attempt the renewal action:
         if (is_array($ids) && !empty($ids)) {
             if (null !== $csrfValidator) {
-                if (!$csrfValidator->isValid($request->get('csrf'))) {
+                if (!$csrfValidator->isValid($request['csrf'] ?? '')) {
                     $flashMessenger->addErrorMessage('csrf_validation_failed');
                     return [];
                 }
@@ -127,7 +126,7 @@ class RenewalsHelper
                 // Assign Blocks to the Template
                 if (is_array($renewResult['blocks'] ?? null)) {
                     foreach ($renewResult['blocks'] as $block) {
-                        $flashMessenger->addMessage($block, 'info');
+                        $flashMessenger->addInfoMessage($block);
                     }
                 } elseif (is_array($renewResult['details'] ?? null)) {
                     $bad = $good = 0;
@@ -139,15 +138,25 @@ class RenewalsHelper
                         }
                     }
                     if ($good > 0) {
-                        $flashMessenger->addMessage(
-                            ['msg' => 'renew_success_summary', 'tokens' => ['count' => $good], 'icu' => true],
-                            'success'
+                        $flashMessenger->addSuccessMessage(
+                            [
+                                'msg' => 'renew_success_summary',
+                                'tokens' => [
+                                    'count' => $good,
+                                ],
+                                'icu' => true,
+                            ]
                         );
                     }
                     if ($bad > 0) {
-                        $flashMessenger->addMessage(
-                            ['msg' => 'renew_error_summary', 'tokens' => ['count' => $bad], 'icu' => true],
-                            'error'
+                        $flashMessenger->addErrorMessage(
+                            [
+                                'msg' => 'renew_error_summary',
+                                'tokens' => [
+                                    'count' => $bad,
+                                ],
+                                'icu' => true,
+                            ]
                         );
                     }
                 }
@@ -156,11 +165,11 @@ class RenewalsHelper
                 return $renewResult['details'];
             } else {
                 // System failure:
-                $flashMessenger->addMessage('renew_error', 'error');
+                $flashMessenger->addErrorMessage('renew_error');
             }
         } elseif (!empty($all) || !empty($selected)) {
             // Button was clicked but no items were selected:
-            $flashMessenger->addMessage('renew_empty_selection', 'error');
+            $flashMessenger->addErrorMessage('renew_empty_selection');
         }
 
         return [];

@@ -45,8 +45,6 @@ class ApiKeyService extends AbstractDbService implements ApiKeyServiceInterface
 {
     /**
      * Create an api_key entity object.
-     *
-     * @return ApiKeyEntityInterface
      */
     public function createEntity(): ApiKeyEntityInterface
     {
@@ -75,8 +73,6 @@ class ApiKeyService extends AbstractDbService implements ApiKeyServiceInterface
      *
      * @param UserEntityInterface $user User
      * @param int                 $id   API key id
-     *
-     * @return ?ApiKeyEntityInterface
      */
     public function getByUserAndId(
         UserEntityInterface $user,
@@ -94,8 +90,6 @@ class ApiKeyService extends AbstractDbService implements ApiKeyServiceInterface
      * Retrieve an API key from the database based on token.
      *
      * @param string $token API key token.
-     *
-     * @return ?ApiKeyEntityInterface
      */
     public function getByToken(string $token): ?ApiKeyEntityInterface
     {
@@ -104,15 +98,14 @@ class ApiKeyService extends AbstractDbService implements ApiKeyServiceInterface
             . 'WHERE ak.token = :token';
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters(['token' => $token]);
+        $query->setMaxResults(1); // token SHOULD be unique, but just in case....
         return $query->getOneOrNullResult();
     }
 
     /**
-     * Delete API key
+     * Delete API key.
      *
      * @param ApiKeyEntityInterface $apiKey API key entity
-     *
-     * @return void
      */
     public function deleteApiKey(ApiKeyEntityInterface $apiKey): void
     {

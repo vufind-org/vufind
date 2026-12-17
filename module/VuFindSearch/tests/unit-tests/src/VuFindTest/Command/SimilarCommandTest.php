@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use VuFindSearch\Backend\Solr\Backend;
 use VuFindSearch\Command\SimilarCommand;
@@ -46,9 +47,7 @@ use VuFindSearch\ParamBag;
 class SimilarCommandTest extends TestCase
 {
     /**
-     * Test that the command works as expected
-     *
-     * @return void
+     * Test that the command works as expected.
      */
     public function testCommand(): void
     {
@@ -59,8 +58,8 @@ class SimilarCommandTest extends TestCase
             ->willReturn($backendId);
         $backend->expects($this->once())->method('similar')
             ->with(
-                $this->equalTo('id'),
-                $this->equalTo($params)
+                'id',
+                $params
             )->willReturn('result');
         $command = $this->getCommand();
         $this->assertEquals('result', $command->execute($backend)->getResult());
@@ -111,9 +110,7 @@ class SimilarCommandTest extends TestCase
     }
 
     /**
-     * Test that the command throws an exception results are requested before execute
-     *
-     * @return void
+     * Test that the command throws an exception results are requested before execute.
      */
     public function testTooEarlyResults(): void
     {
@@ -123,9 +120,7 @@ class SimilarCommandTest extends TestCase
     }
 
     /**
-     * Test for getArguments method
-     *
-     * @return void
+     * Test for getArguments method.
      */
     public function testgetArguments(): void
     {
@@ -137,7 +132,7 @@ class SimilarCommandTest extends TestCase
     }
 
     /**
-     * Get test SimilarCommand Object
+     * Get test SimilarCommand Object.
      *
      * @return SimilarCommand
      */
@@ -151,14 +146,11 @@ class SimilarCommandTest extends TestCase
     }
 
     /**
-     * Get test backend Object
-     *
-     * @return Backend
+     * Get test backend Object.
      */
-    public function getBackend()
+    public function getBackend(): MockObject&Backend
     {
-        $backend = $this->getMockBuilder(Backend::class)
-            ->disableOriginalConstructor()->getMock();
+        $backend = $this->createMock(Backend::class);
         return $backend;
     }
 }

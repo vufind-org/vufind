@@ -1,7 +1,7 @@
 <?php
 
 /**
- * GoogleAnalytics view helper Test Class
+ * GoogleAnalytics view helper Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\View\Helper\Root;
 use VuFind\View\Helper\Root\GoogleAnalytics;
 
 /**
- * GoogleAnalytics view helper Test Class
+ * GoogleAnalytics view helper Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -45,9 +45,7 @@ class GoogleAnalyticsTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\ViewTrait;
 
     /**
-     * Test the helper (basic setup)
-     *
-     * @return void
+     * Test the helper (basic setup).
      */
     public function testBasicSetup(): void
     {
@@ -59,17 +57,15 @@ class GoogleAnalyticsTest extends \PHPUnit\Framework\TestCase
                 window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'myfakekey', 'auto');
+            gtag('config', 'myfakekey', {});
                 //-->
             </script>
             JS;
-        $this->assertEquals($expected, $this->renderGA('myfakekey'));
+        $this->assertSame($expected, $this->renderGA('myfakekey'));
     }
 
     /**
      * Test custom create options.
-     *
-     * @return void
      */
     public function testCustomCreateOptions(): void
     {
@@ -89,31 +85,26 @@ class GoogleAnalyticsTest extends \PHPUnit\Framework\TestCase
                 //-->
             </script>
             JS;
-        $this->assertEquals($expected, $this->renderGA('myfakekey', $options));
+        $this->assertSame($expected, $this->renderGA('myfakekey', $options));
     }
 
     /**
-     * Test the helper (disabled mode)
-     *
-     * @return void
+     * Test the helper (disabled mode).
      */
     public function testDisabled(): void
     {
-        $this->assertEquals('', $this->renderGA(false));
+        $this->assertSame('', $this->renderGA(null));
     }
 
     /**
-     * Render the GA code
+     * Render the GA code.
      *
-     * @param string $key     GA key (false for disabled)
-     * @param array  $options Options for GA helper
-     *
-     * @return string
+     * @param ?string $key     GA key (null for disabled)
+     * @param array   $options Options for GA helper
      */
-    protected function renderGA(string $key, $options = []): string
+    protected function renderGA(?string $key, array $options = []): string
     {
-        $helper = new GoogleAnalytics($key, $options);
-        $helper->setView($this->getPhpRenderer());
+        $helper = new GoogleAnalytics($key, $this->getAssetManager($this->getHelperPluginManager()), $options);
         return $helper();
     }
 }

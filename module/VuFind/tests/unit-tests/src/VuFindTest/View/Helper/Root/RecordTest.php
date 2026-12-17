@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Record view helper Test Class
+ * Record view helper Test Class.
  *
  * PHP version 8
  *
@@ -31,25 +31,26 @@ namespace VuFindTest\View\Helper\Root;
 
 use Laminas\View\Exception\RuntimeException;
 use Laminas\View\Helper\ServerUrl;
-use Laminas\View\Helper\Url;
 use Laminas\View\Resolver\ResolverInterface;
 use PHPUnit\Framework\MockObject\MockObject;
-use VuFind\Config\Config;
 use VuFind\Cover\Loader;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\PluginManager;
 use VuFind\Db\Service\UserListServiceInterface;
+use VuFind\Http\RouteHelper;
+use VuFind\Http\ServerUrlHelper;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Tags\TagsService;
+use VuFind\View\GlobalsContainer;
 use VuFind\View\Helper\Root\Context;
 use VuFind\View\Helper\Root\Record;
 use VuFind\View\Helper\Root\SearchTabs;
+use VuFind\View\Helper\Root\Url;
+use VuFind\View\Renderer\TemplateRendererInterface;
 use VuFindTheme\ThemeInfo;
 
-use function is_array;
-
 /**
- * Record view helper Test Class
+ * Record view helper Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -71,8 +72,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test attempting to display a template that does not exist.
-     *
-     * @return void
      */
     public function testMissingTemplate(): void
     {
@@ -84,7 +83,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
         $record = $this->getRecord($this->loadRecordFixture('testbug1.json'));
         $this->expectConsecutiveCalls(
-            $record->getView()->resolver(),
+            $record->getViewResolver(),
             'resolve',
             [
                 ['RecordDriver/SolrMarc/core.phtml'],
@@ -94,7 +93,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
             ],
             false
         );
-        $record->getView()->expects($this->any())->method('render')
+        $record->getTemplateRenderer()->method('renderTemplateAsString')
             ->willThrowException(new RuntimeException('boom'));
         $record->getCoreMetadata();
     }
@@ -102,8 +101,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
     /**
      * Test attempting to display a template that does not exist without throwing an
      * exception.
-     *
-     * @return void
      */
     public function testMissingTemplateWithoutException(): void
     {
@@ -116,29 +113,25 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test template inheritance.
-     *
-     * @return void
      */
     public function testTemplateInheritance(): void
     {
         $record = $this->getRecord($this->loadRecordFixture('testbug1.json'));
         $tpl = 'RecordDriver/SolrDefault/collection-record.phtml';
         $this->expectConsecutiveCalls(
-            $record->getView()->resolver(),
+            $record->getViewResolver(),
             'resolve',
             [['RecordDriver/SolrMarc/collection-record.phtml'], [$tpl]],
-            [false, true]
+            [false, 'template']
         );
-        $record->getView()->expects($this->once())->method('render')
-            ->with($this->equalTo($tpl))
+        $record->getTemplateRenderer()->expects($this->once())->method('renderTemplateAsString')
+            ->with(null, $tpl)
             ->willReturn('success');
         $this->assertEquals('success', $record->getCollectionBriefRecord());
     }
 
     /**
      * Test getExport.
-     *
-     * @return void
      */
     public function testGetExport(): void
     {
@@ -149,17 +142,10 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFormatClass.
-     *
-     * @return void
      */
     public function testGetFormatClass(): void
     {
         $context = $this->getMockContext();
-        $context->expects($this->once())->method('apply')
-            ->with($this->equalTo(['format' => 'foo']))
-            ->willReturn(['bar' => 'baz']);
-        $context->expects($this->once())->method('restore')
-            ->with($this->equalTo(['bar' => 'baz']));
         $record = $this->getRecord(
             $this->loadRecordFixture('testbug1.json'),
             [],
@@ -171,8 +157,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFormatList.
-     *
-     * @return void
      */
     public function testGetFormatList(): void
     {
@@ -183,8 +167,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getToolbar.
-     *
-     * @return void
      */
     public function testGetToolbar(): void
     {
@@ -195,8 +177,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getCollectionMetadata.
-     *
-     * @return void
      */
     public function testGetCollectionMetadata(): void
     {
@@ -207,8 +187,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getSearchResult.
-     *
-     * @return void
      */
     public function testGetSearchResult(): void
     {
@@ -219,8 +197,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getListEntry.
-     *
-     * @return void
      */
     public function testGetListEntry(): void
     {
@@ -240,11 +216,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
             'driver' => $driver, 'list' => null, 'user' => $user, 'lists' => [1, 2, 3], 'recordNumber' => $recordNumber,
         ];
         $context = $this->getMockContext();
-        $context->expects($this->once())->method('apply')
-            ->with($this->equalTo($expected))
-            ->willReturn(['bar' => 'baz']);
-        $context->expects($this->once())->method('restore')
-            ->with($this->equalTo(['bar' => 'baz']));
         $record = $this->getRecord($driver, [], $context);
         $record->setDbServiceManager($serviceManager);
         // Because we are using a mock object, the first round of testing will
@@ -252,21 +223,19 @@ class RecordTest extends \PHPUnit\Framework\TestCase
         // that one fail so we can load the parent class' template instead:
         $tpl = 'RecordDriver/AbstractBase/list-entry.phtml';
         $this->expectConsecutiveCalls(
-            $record->getView()->resolver(),
+            $record->getViewResolver(),
             'resolve',
             [[/* anything */], [$tpl]],
-            [false, true]
+            [false, 'template']
         );
-        $record->getView()->expects($this->once())->method('render')
-            ->with($this->equalTo($tpl))
+        $record->getTemplateRenderer()->expects($this->once())->method('renderTemplateAsString')
+            ->with(null, $tpl)
             ->willReturn('success');
         $this->assertEquals('success', $record->getListEntry(null, $user, $recordNumber));
     }
 
     /**
      * Test getPreviewIds.
-     *
-     * @return void
      */
     public function testGetPreviewIds(): void
     {
@@ -287,25 +256,17 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPreviews.
-     *
-     * @return void
      */
     public function testGetPreviews(): void
     {
         $driver = $this->loadRecordFixture('testbug1.json');
-        $config = new \VuFind\Config\Config(['foo' => 'bar']);
+        $config = ['foo' => 'bar'];
         $context = $this->getMockContext();
-        $context->expects($this->exactly(2))->method('apply')
-            ->with($this->equalTo(compact('driver', 'config')))
-            ->willReturn(['bar' => 'baz']);
-        $context->expects($this->exactly(2))->method('restore')
-            ->with($this->equalTo(['bar' => 'baz']));
         $record = $this->getRecord($driver, $config, $context);
-        $record->getView()->resolver()->expects($this->any())->method('resolve')
-            ->willReturn(true);
+        $record->getViewResolver()->method('resolve')->willReturn('template');
         $tpl1 = 'RecordDriver/SolrMarc/previewdata.phtml';
         $tpl2 = 'RecordDriver/SolrMarc/previewlink.phtml';
-        $callback = function ($tpl) use ($tpl1, $tpl2) {
+        $callback = function ($request, $tpl) use ($tpl1, $tpl2) {
             if ($tpl === $tpl1) {
                 return 'success1';
             } elseif ($tpl === $tpl2) {
@@ -314,29 +275,25 @@ class RecordTest extends \PHPUnit\Framework\TestCase
                 return 'fail';
             }
         };
-        $record->getView()->expects($this->any())->method('render')
-            ->with($this->logicalOr($this->equalTo($tpl1), $this->equalTo($tpl2)))
+        $record->getTemplateRenderer()->method('renderTemplateAsString')
+            ->with(null, $this->logicalOr($this->equalTo($tpl1), $this->equalTo($tpl2)))
             ->willReturnCallback($callback);
         $this->assertEquals('success1success2', $record->getPreviews());
     }
 
     /**
-     * Data provider for testGetLink()
-     *
-     * @return array
+     * Data provider for testGetLink().
      */
-    public static function getLinkProvider(): array
+    public static function getLinkProvider(): \Iterator
     {
-        return [
-            'no hidden filters' => ['http://foo', '?', '', 'http://foo'],
-            'URL with parameters' => [
-                'http://foo?bar=baz',
-                '&amp;',
-                '&amp;filter=hidden',
-                'http://foo?bar=baz&amp;filter=hidden',
-            ],
-            'URL without parameters' => ['http://foo', '?', '?filter=hidden', 'http://foo?filter=hidden'],
+        yield 'no hidden filters' => ['http://foo', '?', '', 'http://foo'];
+        yield 'URL with parameters' => [
+            'http://foo?bar=baz',
+            '&amp;',
+            '&amp;filter=hidden',
+            'http://foo?bar=baz&amp;filter=hidden',
         ];
+        yield 'URL without parameters' => ['http://foo', '?', '?filter=hidden', 'http://foo?filter=hidden'];
     }
 
     /**
@@ -346,8 +303,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
      * @param string $expectedSeparator Separator expected by getCurrentHiddenFilterParams
      * @param string $hiddenFilter      Return value from getCurrentHiddenFilterParams
      * @param string $expected          Expected final result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getLinkProvider')]
     public function testGetLink(
@@ -357,35 +312,27 @@ class RecordTest extends \PHPUnit\Framework\TestCase
         string $expected
     ): void {
         $context = $this->getMockContext();
-        $callback = function ($arr) {
-            return $arr['lookfor'] === 'foo';
-        };
-        $context->expects($this->once())->method('apply')
-            ->with($this->callback($callback))
-            ->willReturn(['bar' => 'baz']);
-        $context->expects($this->once())->method('restore')
-            ->with($this->equalTo(['bar' => 'baz']));
+        $searchTabs = $this->getMockSearchTabs(false);
+        $searchTabs->expects($this->once())->method('getCurrentHiddenFilterParams')
+            ->with('Solr', false, $expectedSeparator)
+            ->willReturn($hiddenFilter);
+
         $record = $this->getRecord(
             $this->loadRecordFixture('testbug1.json'),
             [],
             $context,
             false,
             false,
-            false
+            false,
+            $searchTabs
         );
-        $container = $record->getView()->getHelperPluginManager();
-        $container->get('searchTabs')->expects($this->once())
-            ->method('getCurrentHiddenFilterParams')
-            ->with($this->equalTo('Solr'), $this->equalTo(false), $this->equalTo($expectedSeparator))
-            ->willReturn($hiddenFilter);
+
         $this->setSuccessTemplate($record, 'RecordDriver/SolrMarc/link-bar.phtml', $linkUrl);
         $this->assertEquals($expected, $record->getLink('bar', 'foo'));
     }
 
     /**
      * Test getCheckbox.
-     *
-     * @return void
      */
     public function testGetCheckbox(): void
     {
@@ -434,8 +381,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getCheckboxWithoutIdAndWithoutPrefix.
-     *
-     * @return void
      */
     public function testGetCheckboxWithoutIdAndWithEmptyPrefix(): void
     {
@@ -522,30 +467,21 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getTab.
-     *
-     * @return void
      */
     public function testGetTab(): void
     {
         $tab = new \VuFind\RecordTab\Description();
         $driver = $this->loadRecordFixture('testbug1.json');
         $context = $this->getMockContext();
-        $context->expects($this->once())->method('apply')
-            ->with($this->equalTo(compact('driver', 'tab')))
-            ->willReturn(['bar' => 'baz']);
-        $context->expects($this->once())->method('restore')
-            ->with($this->equalTo(['bar' => 'baz']));
         $record = $this->getRecord($driver, [], $context);
-        $record->getView()->expects($this->once())->method('render')
-            ->with($this->equalTo('RecordTab/description.phtml'))
+        $record->getTemplateRenderer()->method('renderTemplateAsString')
+            ->with(null, 'RecordTab/description.phtml')
             ->willReturn('success');
         $this->assertEquals('success', $record->getTab($tab));
     }
 
     /**
      * Test various ways of making getQrCode() fail.
-     *
-     * @return void
      */
     public function testGetQrCodeFailures(): void
     {
@@ -564,18 +500,11 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful getQrCode() call.
-     *
-     * @return void
      */
     public function testGetQrCodeSuccess(): void
     {
         $driver = $this->loadRecordFixture('testbug1.json');
         $context = $this->getMockContext();
-        $context->expects($this->once())->method('apply')
-            ->with($this->equalTo(['driver' => $driver, 'extra' => 'xyzzy']))
-            ->willReturn(['bar' => 'baz']);
-        $context->expects($this->once())->method('restore')
-            ->with($this->equalTo(['bar' => 'baz']));
         $config = ['QRCode' => ['showInCore' => true]];
         $record = $this->getRecord($driver, $config, $context, 'qrcode-show');
         $this->setSuccessTemplate($record, 'RecordDriver/SolrMarc/core-qrcode.phtml', 'success', $this->any());
@@ -586,9 +515,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getThumbnail() - no thumbnail case
-     *
-     * @return void
+     * Test getThumbnail() - no thumbnail case.
      */
     public function testGetThumbnailNone(): void
     {
@@ -600,9 +527,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getThumbnail() - hardcoded thumbnail case
-     *
-     * @return void
+     * Test getThumbnail() - hardcoded thumbnail case.
      */
     public function testGetThumbnailHardCoded(): void
     {
@@ -614,9 +539,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getThumbnail() - dynamic thumbnail case
-     *
-     * @return void
+     * Test getThumbnail() - dynamic thumbnail case.
      */
     public function testGetThumbnailDynamic(): void
     {
@@ -628,9 +551,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getLinkDetails with an empty list
-     *
-     * @return void
+     * Test getLinkDetails with an empty list.
      */
     public function testGetLinkDetailsEmpty(): void
     {
@@ -641,9 +562,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getLinkDetails with valid details
-     *
-     * @return void
+     * Test getLinkDetails with valid details.
      */
     public function testGetLinkDetailsSuccess(): void
     {
@@ -670,9 +589,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getLinkDetails with invalid details
-     *
-     * @return void
+     * Test getLinkDetails with invalid details.
      */
     public function testGetLinkDetailsFailure(): void
     {
@@ -702,9 +619,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getLinkDetails with duplicate URLs
-     *
-     * @return void
+     * Test getLinkDetails with duplicate URLs.
      */
     public function testGetLinkDetailsWithDuplicateURLs(): void
     {
@@ -736,9 +651,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getUrlList
-     *
-     * @return void
+     * Test getUrlList.
      */
     public function testGetUrlList(): void
     {
@@ -761,48 +674,64 @@ class RecordTest extends \PHPUnit\Framework\TestCase
      * Get a Record object ready for testing.
      *
      * @param RecordDriver $driver                   Record driver
-     * @param array|Config $config                   Configuration
+     * @param array        $config                   Configuration
      * @param ?Context     $context                  Context helper
      * @param bool|string  $url                      Should we add a URL helper? False if no, expected route if yes.
      * @param bool         $serverurl                Should we add a ServerURL helper?
      * @param bool         $setSearchTabExpectations Should we set default search tab expectations?
-     *
-     * @return Record
+     * @param ?SearchTabs  $searchTabs               SearchTabs helper
      */
     protected function getRecord(
         RecordDriver $driver,
-        array|Config $config = [],
+        array $config = [],
         ?Context $context = null,
         bool|string $url = false,
         bool $serverurl = false,
-        bool $setSearchTabExpectations = true
+        bool $setSearchTabExpectations = true,
+        ?SearchTabs $searchTabs = null
     ): Record {
         if (null === $context) {
             $context = $this->getMockContext();
         }
-        $container = new \VuFindTest\Container\MockViewHelperContainer($this);
-        $view = $container->get(
-            \Laminas\View\Renderer\PhpRenderer::class,
-            ['render', 'resolver']
+        $resolver = $this->getMockResolver();
+        $templateRenderer = $this->createMock(TemplateRendererInterface::class);
+
+        $serverUrlHelper = $this->getMockServerUrl($serverurl);
+        $urlHelper = $url ? $this->getMockUrl($url) : $this->createMock(Url::class);
+        $searchTabs ??= $this->getMockSearchTabs($setSearchTabExpectations);
+        $auth = new \VuFind\View\Helper\Root\Auth(
+            $this->createMock(\VuFind\Auth\Manager::class),
+            $this->createMock(\VuFind\Auth\ILSAuthenticator::class),
+            $templateRenderer,
+            $resolver,
+            $context
         );
-        $container->set('context', $context);
-        $container->set('serverurl', $serverurl ? $this->getMockServerUrl() : false);
-        $container->set('url', $url ? $this->getMockUrl($url) : $url);
-        $container->set('searchTabs', $this->getMockSearchTabs($setSearchTabExpectations));
-        $view->setHelperPluginManager($container);
-        $view->expects($this->any())->method('resolver')
-            ->willReturn($this->getMockResolver());
-        $config = is_array($config) ? new \VuFind\Config\Config($config) : $config;
-        $record = new Record($this->createMock(TagsService::class), $config);
-        $record->setCoverRouter(new \VuFind\Cover\Router('http://foo/bar', $this->getCoverLoader()));
-        $record->setView($view);
+
+        $record = new Record(
+            $this->createMock(TagsService::class),
+            new \VuFind\Cover\Router('http://foo/bar', $this->getCoverLoader()),
+            $this->createMock(\VuFind\Search\Memory::class),
+            $context,
+            $templateRenderer,
+            $resolver,
+            $searchTabs,
+            $this->createMock(\VuFind\View\Helper\Root\TransEsc::class),
+            $this->createMock(\VuFind\View\Helper\Root\Highlight::class),
+            $this->createMock(\VuFind\View\Helper\Root\AddEllipsis::class),
+            $this->createMock(\VuFind\View\Helper\Root\EscapeOrCleanHtml::class),
+            $this->createMock(\VuFind\View\Helper\Root\Truncate::class),
+            $auth,
+            new RouteHelper(fn () => $urlHelper),
+            $serverUrlHelper,
+            new GlobalsContainer(),
+            $config,
+        );
+
         return $record($driver);
     }
 
     /**
-     * Get a mock resolver object
-     *
-     * @return MockObject&ResolverInterface
+     * Get a mock resolver object.
      */
     protected function getMockResolver(): MockObject&ResolverInterface
     {
@@ -810,58 +739,62 @@ class RecordTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock context object
-     *
-     * @return MockObject&Context
+     * Get a mock context object.
      */
     protected function getMockContext(): MockObject&Context
     {
         $context = $this->createMock(\VuFind\View\Helper\Root\Context::class);
-        $context->expects($this->any())->method('__invoke')->willReturn($context);
+        $context->method('__invoke')->willReturn($context);
         return $context;
     }
 
     /**
-     * Get a mock URL helper
+     * Get a mock URL helper.
      *
      * @param string $expectedRoute Route expected by mock helper
-     *
-     * @return MockObject&Url
      */
     protected function getMockUrl($expectedRoute): MockObject&Url
     {
         $url = $this->createMock(Url::class);
         $url->expects($this->once())->method('__invoke')
-            ->with($this->equalTo($expectedRoute))
-            ->willReturn('http://foo/bar');
+            ->with($expectedRoute)
+            ->willReturnCallback(function ($route, $params, $opts) {
+                $result = 'http://foo/bar';
+                if ($query = $opts['query'] ?? null) {
+                    $result .= '?' . http_build_query($query);
+                }
+                return $result;
+            });
         return $url;
     }
 
     /**
-     * Get a mock server URL helper
+     * Get a mock server URL helper.
      *
-     * @return MockObject&ServerUrl
+     * @param bool $expectCall Whether the helper is expected to be executed.
      */
-    protected function getMockServerUrl(): MockObject&ServerUrl
+    protected function getMockServerUrl(bool $expectCall = false): MockObject&ServerUrlHelper
     {
-        $url = $this->createMock(ServerUrl::class);
-        $url->expects($this->once())->method('__invoke')->willReturn('http://server-foo/baz');
+        $url = $this->createMock(ServerUrlHelper::class);
+        if ($expectCall) {
+            $url->expects($this->once())->method('getUrlForPath')
+                ->willReturn('http://server-foo/baz');
+        } else {
+            $url->expects($this->never())->method('getUrlForPath');
+        }
         return $url;
     }
 
     /**
-     * Get a mock search tabs view helper
+     * Get a mock search tabs view helper.
      *
      * @param bool $setDefaultExpectations Should we set up default expectations?
-     *
-     * @return MockObject&SearchTabs
      */
     protected function getMockSearchTabs(bool $setDefaultExpectations = true): MockObject&SearchTabs
     {
-        $searchTabs = $this->getMockBuilder(SearchTabs::class)
-            ->disableOriginalConstructor()->getMock();
+        $searchTabs = $this->createMock(SearchTabs::class);
         if ($setDefaultExpectations) {
-            $searchTabs->expects($this->any())->method('getCurrentHiddenFilterParams')->willReturn('');
+            $searchTabs->method('getCurrentHiddenFilterParams')->willReturn('');
         }
         return $searchTabs;
     }
@@ -870,8 +803,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
      * Load a fixture file.
      *
      * @param string $file File to load from fixture directory.
-     *
-     * @return object
      */
     protected function loadRecordFixture(string $file): object
     {
@@ -882,7 +813,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Set up expectations for a template
+     * Set up expectations for a template.
      *
      * @param Record  $record   Record helper
      * @param string  $tpl      Template to expect
@@ -897,11 +828,11 @@ class RecordTest extends \PHPUnit\Framework\TestCase
         string $response = 'success',
         ?object $matcher = null
     ) {
-        $record->getView()->resolver()->expects($matcher ?? $this->once())->method('resolve')
-            ->with($this->equalTo($tpl))
-            ->willReturn(true);
-        $record->getView()->expects($matcher ?? $this->once())->method('render')
-            ->with($this->equalTo($tpl))
+        $record->getViewResolver()->expects($matcher ?? $this->once())->method('resolve')
+            ->with($tpl)
+            ->willReturn('template');
+        $record->getTemplateRenderer()->expects($matcher ?? $this->once())->method('renderTemplateAsString')
+            ->with(null, $tpl)
             ->willReturn($response);
     }
 
@@ -913,8 +844,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
      * @param ?ThemeInfo                            $theme       Theme info object (null to create default)
      * @param ?\VuFindHttp\HttpService              $httpService HTTP client factory
      * @param array|bool                            $mock        Array of functions to mock, or false for real object
-     *
-     * @return Loader
      */
     protected function getCoverLoader(
         array $config = [],
@@ -923,7 +852,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
         ?\VuFindHttp\HttpService $httpService = null,
         array|bool $mock = false
     ): Loader {
-        $config = new Config($config);
         if (null === $manager) {
             $manager = $this->createMock(\VuFind\Content\Covers\PluginManager::class);
         }
@@ -931,7 +859,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
             $theme = new ThemeInfo($this->getThemeDir(), $this->testTheme);
         }
         if (null === $httpService) {
-            $httpService = $this->getMockBuilder(\VuFindHttp\HttpService::class)->getMock();
+            $httpService = $this->createMock(\VuFindHttp\HttpService::class);
         }
         if ($mock) {
             return $this->getMockBuilder(__NAMESPACE__ . '\MockLoader')
@@ -944,8 +872,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get the theme directory.
-     *
-     * @return string
      */
     protected function getThemeDir(): string
     {

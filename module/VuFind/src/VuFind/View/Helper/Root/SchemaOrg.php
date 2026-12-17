@@ -1,7 +1,7 @@
 <?php
 
 /**
- * View helper for injecting schema.org metadata
+ * View helper for injecting schema.org metadata.
  *
  * PHP version 8
  *
@@ -31,9 +31,10 @@ namespace VuFind\View\Helper\Root;
 
 use Laminas\View\Helper\HtmlAttributes;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
- * View helper for injecting schema.org metadata
+ * View helper for injecting schema.org metadata.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -41,16 +42,18 @@ use VuFind\RecordDriver\AbstractBase as RecordDriver;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class SchemaOrg extends \Laminas\View\Helper\AbstractHelper
+class SchemaOrg
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param HtmlAttributes $htmlAttributes HtmlAttributes view helper
      * @param bool           $enabled        Is schema.org metadata enabled?
      */
     public function __construct(
+        #[Autowire(container: 'ViewHelperManager')]
         protected HtmlAttributes $htmlAttributes,
+        #[Autowire(config: 'config', configType: 'array', path: 'Record/includeSchemaOrgMetadata', default: false)]
         protected bool $enabled = true
     ) {
     }
@@ -59,8 +62,6 @@ class SchemaOrg extends \Laminas\View\Helper\AbstractHelper
      * Format schema.org attributes (if enabled).
      *
      * @param array $attributes HTML attributes (in key/value format)
-     *
-     * @return string
      */
     public function getAttributes(array $attributes): string
     {
@@ -73,8 +74,6 @@ class SchemaOrg extends \Laminas\View\Helper\AbstractHelper
      *
      * @param string $tag        Tag name
      * @param array  $attributes Tag attributes
-     *
-     * @return string
      */
     public function getTag(string $tag, array $attributes): string
     {
@@ -88,8 +87,6 @@ class SchemaOrg extends \Laminas\View\Helper\AbstractHelper
      * @param string $href       Link target
      * @param string $property   Property attribute
      * @param array  $attributes Additional attributes (optional)
-     *
-     * @return string
      */
     public function getLink(string $href, string $property, array $attributes = []): string
     {
@@ -102,8 +99,6 @@ class SchemaOrg extends \Laminas\View\Helper\AbstractHelper
      * @param string $property   Property name
      * @param string $content    Property value
      * @param array  $attributes Additional attributes (optional)
-     *
-     * @return string
      */
     public function getMeta(string $property, string $content, array $attributes = []): string
     {
@@ -114,8 +109,6 @@ class SchemaOrg extends \Laminas\View\Helper\AbstractHelper
      * Get all record types for the given record.
      *
      * @param RecordDriver $driver Record Driver
-     *
-     * @return array
      */
     public function getRecordTypesArray(RecordDriver $driver): array
     {
@@ -126,11 +119,17 @@ class SchemaOrg extends \Laminas\View\Helper\AbstractHelper
      * Get all record types for the given record.
      *
      * @param RecordDriver $driver Record Driver
-     *
-     * @return string
      */
     public function getRecordTypes(RecordDriver $driver): string
     {
         return implode(' ', $this->getRecordTypesArray($driver));
+    }
+
+    /**
+     * Make helper invokable.
+     */
+    public function __invoke(): static
+    {
+        return $this;
     }
 }

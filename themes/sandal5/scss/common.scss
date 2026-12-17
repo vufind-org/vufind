@@ -42,7 +42,7 @@ mark { background-color: $highlighter-color; }
   border: 0;
   color: $black;
 
-  .btn {
+  .btn:not(:hover, :focus) {
     color: $mid-gray;
     background-color: $white;
     border-color: $gray;
@@ -70,6 +70,10 @@ mark { background-color: $highlighter-color; }
   color: $white;
   background-color: $red;
   a { color: $washed-red; }
+}
+
+.notice {
+  margin: 0 0 .5rem 0;
 }
 
 .label { font-weight: 400; }

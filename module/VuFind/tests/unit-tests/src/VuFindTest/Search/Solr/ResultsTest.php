@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Solr Search Object Results Test
+ * Solr Search Object Results Test.
  *
  * PHP version 8
  *
@@ -45,7 +45,7 @@ use VuFindSearch\Service as SearchService;
 use function get_class;
 
 /**
- * Solr Search Object Results Test
+ * Solr Search Object Results Test.
  *
  * @category VuFind
  * @package  Tests
@@ -60,7 +60,7 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\TranslatorTrait;
 
     /**
-     * Default faceted search configuration
+     * Default faceted search configuration.
      *
      * @var array
      */
@@ -78,7 +78,7 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
     ];
 
     /**
-     * Default faceted search response
+     * Default faceted search response.
      *
      * @var array
      */
@@ -103,20 +103,16 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test CursorMark functionality.
-     *
-     * @return void
      */
     public function testCursorMark(): void
     {
         $results = $this->getResults();
         $results->setCursorMark('foo');
-        $this->assertEquals('foo', $results->getCursorMark());
+        $this->assertSame('foo', $results->getCursorMark());
     }
 
     /**
      * Test facet translation functionality.
-     *
-     * @return void
      */
     public function testFacetTranslations(): void
     {
@@ -171,8 +167,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test spelling processor support.
-     *
-     * @return void
      */
     public function testSpellingProcessor(): void
     {
@@ -191,8 +185,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving a result count.
-     *
-     * @return void
      */
     public function testGetResultTotal(): void
     {
@@ -204,7 +196,7 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
             ]
         );
         $results = $this->getResults(null, $searchService);
-        $this->assertEquals(5, $results->getResultTotal());
+        $this->assertSame(5, $results->getResultTotal());
     }
 
     /**
@@ -212,21 +204,15 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $response       Decoded Solr response for search to return
      * @param array $expectedParams Expected ParamBag parameters
-     *
-     * @return SearchService
      */
     protected function getSearchServiceWithMockSearchMethod(
         array $response,
         array $expectedParams
     ): SearchService {
         $collection = new RecordCollection($response);
-        $searchService = $this->getMockBuilder(\VuFindSearch\Service::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $searchService = $this->createMock(\VuFindSearch\Service::class);
 
-        $commandObj = $this->getMockBuilder(\VuFindSearch\Command\AbstractBase::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $commandObj = $this->createMock(\VuFindSearch\Command\AbstractBase::class);
         $commandObj->expects($this->once())->method('getResult')
             ->willReturn($collection);
 
@@ -246,8 +232,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving facets.
-     *
-     * @return void
      */
     public function testGetFacetList(): void
     {
@@ -428,9 +412,7 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test exception from missing hierarchical facet helper
-     *
-     * @return void
+     * Test exception from missing hierarchical facet helper.
      */
     public function testMissingHierarchicalFacetHelper(): void
     {
@@ -440,9 +422,7 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test exception from missing sorter
-     *
-     * @return void
+     * Test exception from missing sorter.
      */
     public function testMissingSorter(): void
     {
@@ -454,13 +434,11 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get Results object
+     * Get Results object.
      *
      * @param ?Params        $params        Params object
      * @param ?SearchService $searchService Search service
      * @param ?Loader        $loader        Record loader
-     *
-     * @return Results
      */
     protected function getResults(
         ?Params $params = null,
@@ -469,8 +447,8 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
     ): Results {
         return new Results(
             $params ?? $this->getParams(),
-            $searchService ?? $this->createMock(SearchService::class),
-            $loader ?? $this->createMock(Loader::class)
+            $searchService ?? $this->createStub(SearchService::class),
+            $loader ?? $this->createStub(Loader::class)
         );
     }
 
@@ -482,8 +460,6 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
      *
      * @param ?array  $response Solr response array or null for default
      * @param ?Params $params   Params or null for default
-     *
-     * @return Results
      */
     protected function getResultsFromResponse(
         ?array $response = null,
@@ -496,13 +472,9 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
         );
 
         $collection = new RecordCollection($response);
-        $searchService = $this->getMockBuilder(\VuFindSearch\Service::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $searchService = $this->createMock(\VuFindSearch\Service::class);
         // No need to validate the parameters, just return the requested results:
-        $commandObj = $this->getMockBuilder(\VuFindSearch\Command\AbstractBase::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $commandObj = $this->createMock(\VuFindSearch\Command\AbstractBase::class);
         $commandObj->expects($this->once())->method('getResult')
             ->willReturn($collection);
 
@@ -516,12 +488,10 @@ class ResultsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get Params object
+     * Get Params object.
      *
      * @param ?Options                $options    Options object (null to create)
      * @param ?ConfigManagerInterface $mockConfig Mock ConfigManager (null to create)
-     *
-     * @return Params
      */
     protected function getParams(
         ?Options $options = null,

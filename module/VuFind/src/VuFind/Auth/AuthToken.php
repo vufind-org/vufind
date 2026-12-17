@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class AuthToken
+ * Class AuthToken.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ declare(strict_types=1);
 namespace VuFind\Auth;
 
 /**
- * Class AuthToken
+ * Class AuthToken.
  *
  * @category VuFind
  * @package  VuFind\Auth
@@ -43,28 +43,28 @@ namespace VuFind\Auth;
 class AuthToken
 {
     /**
-     * Access token
+     * Access token.
      *
      * @var string
      */
     protected $token;
 
     /**
-     * Token type (usually 'Bearer')
+     * Token type (usually 'Bearer').
      *
      * @var string
      */
     protected $tokenType;
 
     /**
-     * Number of seconds in token expires
+     * Number of seconds in token expires.
      *
      * @var ?int
      */
     protected $expiresIn;
 
     /**
-     * Timestamp of token creation
+     * Timestamp of token creation.
      *
      * @var int
      */
@@ -89,9 +89,7 @@ class AuthToken
     }
 
     /**
-     * String to be used as Authorization header value
-     *
-     * @return string
+     * String to be used as Authorization header value.
      */
     public function getHeaderValue(): string
     {
@@ -99,9 +97,7 @@ class AuthToken
     }
 
     /**
-     * To string casting method
-     *
-     * @return string
+     * To string casting method.
      */
     public function __toString(): string
     {
@@ -110,8 +106,6 @@ class AuthToken
 
     /**
      * Is token expired?
-     *
-     * @return bool
      */
     public function isExpired(): bool
     {
@@ -119,9 +113,7 @@ class AuthToken
     }
 
     /**
-     * Return expires in value in seconds
-     *
-     * @return ?int
+     * Return expires in value in seconds.
      */
     public function getExpiresIn(): ?int
     {

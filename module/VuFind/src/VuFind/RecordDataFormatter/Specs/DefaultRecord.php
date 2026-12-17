@@ -60,7 +60,7 @@ class DefaultRecord extends AbstractBase
     protected array $authorOrder = ['primary' => 1, 'corporate' => 2, 'secondary' => 3];
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param array      $config          Config
      * @param ?SchemaOrg $schemaOrgHelper schema.org helper
@@ -72,8 +72,6 @@ class DefaultRecord extends AbstractBase
 
     /**
      * Initialize specs.
-     *
-     * @return void
      */
     protected function init(): void
     {
@@ -85,8 +83,6 @@ class DefaultRecord extends AbstractBase
 
     /**
      * Get the callback function for processing authors.
-     *
-     * @return callable
      */
     public function getAuthorFunction(): callable
     {
@@ -109,7 +105,7 @@ class DefaultRecord extends AbstractBase
             $final = [];
             foreach ($data as $type => $values) {
                 $final[] = [
-                    'label' => $labels[$type][count($values) == 1 ? 0 : 1],
+                    'label' => $labels[$type][count($values) === 1 ? 0 : 1],
                     'values' => [$type => $values],
                     'options' => [
                         'pos' => $options['pos'] + $this->authorOrder[$type],
@@ -131,8 +127,6 @@ class DefaultRecord extends AbstractBase
 
     /**
      * Get the settings for formatting language lines.
-     *
-     * @return array
      */
     public function getLanguageLineSettings(): array
     {
@@ -153,8 +147,6 @@ class DefaultRecord extends AbstractBase
 
     /**
      * Get default specifications for displaying data in collection-info metadata.
-     *
-     * @return array
      */
     protected function getDefaultCollectionInfoSpecs(): array
     {
@@ -216,8 +208,6 @@ class DefaultRecord extends AbstractBase
 
     /**
      * Get default specifications for displaying data in collection-record metadata.
-     *
-     * @return array
      */
     protected function getDefaultCollectionRecordSpecs(): array
     {
@@ -246,8 +236,6 @@ class DefaultRecord extends AbstractBase
 
     /**
      * Get default specifications for displaying data in core metadata.
-     *
-     * @return array
      */
     protected function getDefaultCoreSpecs(): array
     {
@@ -318,8 +306,6 @@ class DefaultRecord extends AbstractBase
 
     /**
      * Get default specifications for displaying data in the description tab.
-     *
-     * @return array
      */
     protected function getDefaultDescriptionSpecs(): array
     {

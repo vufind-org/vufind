@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Solr record fallback loader
+ * Solr record fallback loader.
  *
  * PHP version 8
  *
@@ -31,11 +31,12 @@ namespace VuFind\Record\FallbackLoader;
 
 use VuFind\Db\Service\ResourceServiceInterface;
 use VuFind\Record\RecordIdUpdater;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\SearchCommand;
 use VuFindSearch\Service;
 
 /**
- * Solr record fallback loader
+ * Solr record fallback loader.
  *
  * @category VuFind
  * @package  Record
@@ -46,14 +47,14 @@ use VuFindSearch\Service;
 class Solr extends AbstractFallbackLoader
 {
     /**
-     * Record source
+     * Record source.
      *
      * @var string
      */
     protected $source = 'Solr';
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param ResourceServiceInterface $resourceService Resource database service
      * @param RecordIdUpdater          $recordIdUpdater Record ID updater service
@@ -62,9 +63,15 @@ class Solr extends AbstractFallbackLoader
      * disable lookups)
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         ResourceServiceInterface $resourceService,
         RecordIdUpdater $recordIdUpdater,
         Service $searchService,
+        #[Autowire(
+            config: 'searches',
+            path: 'General/fallback_id_field',
+            default: null
+        )]
         protected ?string $legacyIdField = 'previous_id_str_mv'
     ) {
         parent::__construct($resourceService, $recordIdUpdater, $searchService);

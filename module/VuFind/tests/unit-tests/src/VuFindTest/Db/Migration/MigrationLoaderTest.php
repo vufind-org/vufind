@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Database Migration Loader Test Class
+ * Database Migration Loader Test Class.
  *
  * PHP version 8
  *
@@ -33,7 +33,7 @@ use VuFind\Db\Migration\MigrationLoader;
 use VuFindTest\Feature\FixtureTrait;
 
 /**
- * Database Migration Loader Test Class
+ * Database Migration Loader Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -47,18 +47,14 @@ class MigrationLoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetMigrationDirForPlatform().
-     *
-     * @return array
      */
-    public static function getMigrationDirForPlatformProvider(): array
+    public static function getMigrationDirForPlatformProvider(): \Iterator
     {
         $basePath = APPLICATION_PATH . '/module/VuFind/sql/migrations';
-        return [
-            ['postgres', "$basePath/pgsql"],
-            ['pgsql', "$basePath/pgsql"],
-            ['mysql', "$basePath/mysql"],
-            ['mariadb', "$basePath/mysql"],
-        ];
+        yield ['postgres', "$basePath/pgsql"];
+        yield ['pgsql', "$basePath/pgsql"];
+        yield ['mysql', "$basePath/mysql"];
+        yield ['mariadb', "$basePath/mysql"];
     }
 
     /**
@@ -66,29 +62,23 @@ class MigrationLoaderTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $platform    Platform to test
      * @param string $expectedDir Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getMigrationDirForPlatformProvider')]
     public function testGetMigrationDirForPlatform(string $platform, string $expectedDir): void
     {
         $loader = new MigrationLoader();
-        $this->assertEquals($expectedDir, $loader->getMigrationDirForPlatform($platform));
+        $this->assertSame($expectedDir, $loader->getMigrationDirForPlatform($platform));
     }
 
     /**
      * Data provider for testGetMigrationSubdirectoriesMatchingVersion().
-     *
-     * @return array[]
      */
-    public static function getMigrationSubdirectoriesMatchingVersionProvider(): array
+    public static function getMigrationSubdirectoriesMatchingVersionProvider(): \Iterator
     {
-        return [
-            ['10.1', ['10.1', '11.0', '11.1']],
-            ['11.0', ['11.0', '11.1']],
-            ['11.1', ['11.1']],
-            ['11.2', []],
-        ];
+        yield ['10.1', ['10.1', '11.0', '11.1']];
+        yield ['11.0', ['11.0', '11.1']];
+        yield ['11.1', ['11.1']];
+        yield ['11.2', []];
     }
 
     /**
@@ -96,8 +86,6 @@ class MigrationLoaderTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $version      Version to test
      * @param array  $expectedDirs Expected matching versions
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getMigrationSubdirectoriesMatchingVersionProvider')]
     public function testGetMigrationSubdirectoriesMatchingVersion(string $version, array $expectedDirs): void
@@ -112,8 +100,6 @@ class MigrationLoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getMigrationSubdirectoriesMatchingVersion().
-     *
-     * @return void
      */
     public function testGetMigrationsFromDir(): void
     {
@@ -128,17 +114,16 @@ class MigrationLoaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test splitSqlIntoStatements().
-     *
-     * @return void
      */
     public function testSplitSqlIntoStatements(): void
     {
         $loader = new MigrationLoader();
         $statement1 = "select * from table where field='has;semicolon';";
         $statement2 = 'drop table foo;';
-        $sql = "$statement1\n$statement2\r$statement1     \n$statement2";
-        $this->assertEquals(
-            [$statement1, $statement2, $statement1, $statement2],
+        $sql = "$statement1\n$statement2\r$statement1     \n$statement2\n"
+            . "$statement1 -- trailing comment\n-- leading comment:\n$statement2";
+        $this->assertSame(
+            [$statement1, $statement2, $statement1, $statement2, $statement1, $statement2],
             array_map(
                 fn ($line) => "$line;", // restore semicolons for easier assertion
                 $loader->splitSqlIntoStatements($sql)

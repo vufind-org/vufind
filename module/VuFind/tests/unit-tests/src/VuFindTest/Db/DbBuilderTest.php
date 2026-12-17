@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Database Builder Test Class
+ * Database Builder Test Class.
  *
  * PHP version 8
  *
@@ -39,7 +39,7 @@ use VuFind\Db\Migration\MigrationLoader;
 use function count;
 
 /**
- * Database Builder Test Class
+ * Database Builder Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -51,27 +51,22 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Get a mock database connection with a working quote method.
-     *
-     * @return MockObject&Connection
      */
     protected function getMockConnectionWithQuote(): MockObject&Connection
     {
         $mockConnection = $this->createMock(Connection::class);
-        $mockConnection->expects($this->once())->method('quote')->willReturnCallback(fn ($str) => "'$str'");
+        $mockConnection->expects($this->once())->method('quote')
+            ->willReturnCallback(fn (string $str): string => "'$str'");
         return $mockConnection;
     }
 
     /**
      * Data provider for testPortHandling().
-     *
-     * @return array[]
      */
-    public static function portHandlingProvider(): array
+    public static function portHandlingProvider(): \Iterator
     {
-        return [
-            'port' => ['localhost:1234', 'localhost', '1234'],
-            'no port' => ['localhost', 'localhost', null],
-        ];
+        yield 'port' => ['localhost:1234', 'localhost', '1234'];
+        yield 'no port' => ['localhost', 'localhost', null];
     }
 
     /**
@@ -80,8 +75,6 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
      * @param string  $host         Host string
      * @param string  $expectedHost Expected hostname parsed from string
      * @param ?string $expectedPort Expected port number (or null) parsed from string
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('portHandlingProvider')]
     public function testPortHandling(string $host, string $expectedHost, ?string $expectedPort): void
@@ -99,10 +92,8 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testPreCommands().
-     *
-     * @return array
      */
-    public static function preCommandsProvider(): array
+    public static function preCommandsProvider(): \Iterator
     {
         $expectedMySql = [
             'CREATE DATABASE name;',
@@ -117,14 +108,12 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
             "CREATE USER user WITH PASSWORD 'pass';",
             'GRANT ALL PRIVILEGES ON DATABASE name TO user;',
         ];
-        return [
-            'mariadb, sql-only' => ['mariadb', $expectedMySql, true],
-            'mariadb, not sql-only' => ['mariadb', $expectedMySql, false],
-            'mysql, sql-only' => ['mysql', $expectedMySql, true],
-            'mysql, not sql-only' => ['mysql', $expectedMySql, false],
-            'pgsql, sql-only' => ['pgsql', $expectedPgSql, true],
-            'pgsql, not sql-only' => ['pgsql', $expectedPgSql, false],
-        ];
+        yield 'mariadb, sql-only' => ['mariadb', $expectedMySql, true];
+        yield 'mariadb, not sql-only' => ['mariadb', $expectedMySql, false];
+        yield 'mysql, sql-only' => ['mysql', $expectedMySql, true];
+        yield 'mysql, not sql-only' => ['mysql', $expectedMySql, false];
+        yield 'pgsql, sql-only' => ['pgsql', $expectedPgSql, true];
+        yield 'pgsql, not sql-only' => ['pgsql', $expectedPgSql, false];
     }
 
     /**
@@ -133,8 +122,6 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
      * @param string   $driver           Database driver to use
      * @param string[] $expectedCommands Expected pre-commands
      * @param bool     $sqlOnly          Test in SQL-only mode?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('preCommandsProvider')]
     public function testPreCommands(string $driver, array $expectedCommands, bool $sqlOnly): void
@@ -149,19 +136,19 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
         }
         $builder = new DbBuilder($factory, $this->createMock(MigrationLoader::class));
         $result = $builder->build('name', 'user', 'pass', $driver, returnSqlOnly: $sqlOnly, steps: ['pre']);
-        $this->assertEquals(implode("\n", $expectedCommands), trim($result));
+        $this->assertSame(implode("\n", $expectedCommands), trim($result));
     }
 
     /**
      * Data provider for testMainCommands().
-     *
-     * @return array
      */
-    public static function mainCommandsProvider(): array
+    public static function mainCommandsProvider(): \Iterator
     {
         $mysql = APPLICATION_PATH . '/module/VuFind/sql/mysql.sql';
         $pgsql = APPLICATION_PATH . '/module/VuFind/sql/pgsql.sql';
-        return ['mysql' => ['mysql', $mysql], 'mariadb' => ['mysql', $mysql], 'pgsql' => ['pgsql', $pgsql]];
+        yield 'mysql' => ['mysql', $mysql];
+        yield 'mariadb' => ['mysql', $mysql];
+        yield 'pgsql' => ['pgsql', $pgsql];
     }
 
     /**
@@ -169,8 +156,6 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $driver       Database driver to use
      * @param string $expectedFile File containing expected commands
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('mainCommandsProvider')]
     public function testMainCommands(string $driver, string $expectedFile): void
@@ -179,15 +164,13 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
         $factory->expects($this->never())->method('getConnectionFromOptions');
         $builder = new DbBuilder($factory, $this->createMock(MigrationLoader::class));
         $result = $builder->build('name', 'user', 'pass', $driver, returnSqlOnly: true, steps: ['main']);
-        $this->assertEquals(trim(file_get_contents($expectedFile)), trim($result));
+        $this->assertSame(trim(file_get_contents($expectedFile)), trim($result));
     }
 
     /**
      * Data provider for testPostCommands().
-     *
-     * @return array
      */
-    public static function postCommandsProvider(): array
+    public static function postCommandsProvider(): \Iterator
     {
         $version = Version::getBuildVersion();
         $expectedMySql = [
@@ -202,14 +185,12 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
             "INSERT INTO migrations(name, status, target_version) VALUES ('11.0/001-fake.sql', 'success', '$version');",
             "INSERT INTO migrations(name, status, target_version) VALUES ('11.0/002-fake.sql', 'success', '$version');",
         ];
-        return [
-            'mariadb, sql-only' => ['mariadb', $expectedMySql, true],
-            'mariadb, not sql-only' => ['mariadb', $expectedMySql, false],
-            'mysql, sql-only' => ['mysql', $expectedMySql, true],
-            'mysql, not sql-only' => ['mysql', $expectedMySql, false],
-            'pgsql, sql-only' => ['pgsql', $expectedPgSql, true],
-            'pgsql, not sql-only' => ['pgsql', $expectedPgSql, false],
-        ];
+        yield 'mariadb, sql-only' => ['mariadb', $expectedMySql, true];
+        yield 'mariadb, not sql-only' => ['mariadb', $expectedMySql, false];
+        yield 'mysql, sql-only' => ['mysql', $expectedMySql, true];
+        yield 'mysql, not sql-only' => ['mysql', $expectedMySql, false];
+        yield 'pgsql, sql-only' => ['pgsql', $expectedPgSql, true];
+        yield 'pgsql, not sql-only' => ['pgsql', $expectedPgSql, false];
     }
 
     /**
@@ -218,8 +199,6 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
      * @param string   $driver           Database driver to use
      * @param string[] $expectedCommands Expected post-commands
      * @param bool     $sqlOnly          Test in SQL-only mode?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('postCommandsProvider')]
     public function testPostCommands(string $driver, array $expectedCommands, bool $sqlOnly): void
@@ -244,6 +223,6 @@ class DbBuilderTest extends \PHPUnit\Framework\TestCase
             ->willReturn(["$migrationSubdir/001-fake.sql", "$migrationSubdir/002-fake.sql"]);
         $builder = new DbBuilder($factory, $loader);
         $result = $builder->build('name', 'user', 'pass', $driver, returnSqlOnly: $sqlOnly, steps: ['post']);
-        $this->assertEquals(implode("\n", $expectedCommands), trim($result));
+        $this->assertSame(implode("\n", $expectedCommands), trim($result));
     }
 }

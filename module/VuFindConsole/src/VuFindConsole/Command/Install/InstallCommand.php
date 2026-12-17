@@ -123,7 +123,7 @@ class InstallCommand extends Command
     protected $showApacheHelp = false;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param string|null $name The name of the command; passing null means it must
      * be set in configure()
@@ -270,7 +270,7 @@ class InstallCommand extends Command
         // Suggest a symlink name based on the local directory, so if running in
         // multisite mode, we don't use the same symlink for multiple instances:
         $symlink = basename($this->overrideDir);
-        $symlink = ($symlink == 'local') ? 'vufind' : ('vufind-' . $symlink);
+        $symlink = ($symlink === 'local') ? 'vufind' : ('vufind-' . $symlink);
         $symlink .= '.conf';
 
         return "You can do it in either of two ways:\n\n"
@@ -696,8 +696,6 @@ class InstallCommand extends Command
 
     /**
      * Get an array of environment variables.
-     *
-     * @return array
      */
     protected function getEnvironmentVariables(): array
     {
@@ -836,8 +834,6 @@ class InstallCommand extends Command
      *
      * @param string          $module The name of the new module (assumed valid!)
      * @param OutputInterface $output Output object
-     *
-     * @return bool|string
      */
     protected function buildModule(string $module, OutputInterface $output): bool|string
     {
@@ -913,8 +909,6 @@ class InstallCommand extends Command
      * @param OutputInterface $output Output object
      * @param string          $msg    Error message
      * @param int             $status Error status
-     *
-     * @return int
      */
     protected function failWithError(
         OutputInterface $output,

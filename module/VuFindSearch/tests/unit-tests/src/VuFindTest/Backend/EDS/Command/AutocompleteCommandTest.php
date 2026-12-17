@@ -44,22 +44,18 @@ use VuFindSearch\Backend\EDS\Command\AutocompleteCommand;
 class AutocompleteCommandTest extends TestCase
 {
     /**
-     * Test that the command works as expected
-     *
-     * @return void
+     * Test that the command works as expected.
      */
     public function testCommand(): void
     {
         $backendId = 'bar';
-        $backend = $this
-            ->getMockBuilder(\VuFindSearch\Backend\EDS\Backend::class)
-            ->disableOriginalConstructor()->getMock();
+        $backend = $this->createMock(\VuFindSearch\Backend\EDS\Backend::class);
         $backend->expects($this->once())->method('getIdentifier')
             ->willReturn($backendId);
         $backend->expects($this->once())->method('autocomplete')
             ->with(
-                $this->equalTo('foo'),
-                $this->equalTo('bar')
+                'foo',
+                'bar'
             )->willReturn('result');  // not a realistic value!
         $command = new AutocompleteCommand($backendId, 'foo', 'bar');
         $this->assertEquals('result', $command->execute($backend)->getResult());

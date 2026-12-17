@@ -60,8 +60,6 @@ class ContainerLinksTest extends \VuFindTest\Integration\MinkTestCase
      *
      * Test handling of container fields when simpleContainerLinks is false
      * (default behavior).
-     *
-     * @return void
      */
     public function testDefaultContainerLinks(): void
     {
@@ -72,14 +70,12 @@ class ContainerLinksTest extends \VuFindTest\Integration\MinkTestCase
             parse_url($url, PHP_URL_PATH)
         );
         parse_str(parse_url($url, PHP_URL_QUERY), $query);
-        $this->assertEquals('JournalTitle', $query['type']);
-        $this->assertEquals('"Arithmetic Facts"', $query['lookfor']);
+        $this->assertSame('JournalTitle', $query['type']);
+        $this->assertSame('"Arithmetic Facts"', $query['lookfor']);
     }
 
     /**
      * Test simple container linking with ID.
-     *
-     * @return void
      */
     public function testSimpleContainerLinksWithID(): void
     {

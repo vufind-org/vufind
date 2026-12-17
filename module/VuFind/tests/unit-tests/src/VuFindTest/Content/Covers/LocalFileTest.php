@@ -54,8 +54,6 @@ class LocalFileTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -64,26 +62,26 @@ class LocalFileTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testValidCoverLoading().
-     *
-     * @return array
      */
-    public static function validCoverProvider(): array
+    public static function validCoverProvider(): \Iterator
     {
-        return [
-            'source gif in size folder' => ['small/x.gif', '%size%/%source%.gif', ['source' => 'x']],
-            'hard-coded path in vufind-home' => [
-                'invalidsize/x.gif',
-                '%vufind-home%/module/VuFind/tests/fixtures/content/covers/localfile/invalidsize/x.gif',
-                [],
-                'small',
-                false,
-            ],
-            'isbn10 gif via anyimage' => ['0739313126.gif', '%isbn10%.%anyimage%', ['isbn' => new ISBN('0739313126')]],
-            'isbn13 jpg via anyimage' => [
-                '9780739313121.jpg',
-                '%isbn13%.%anyimage%',
-                ['isbn' => new ISBN('0739313126')],
-            ],
+        yield 'source gif in size folder' => ['small/x.gif', '%size%/%source%.gif', ['source' => 'x']];
+        yield 'hard-coded path in vufind-home' => [
+            'invalidsize/x.gif',
+            '%vufind-home%/module/VuFind/tests/fixtures/content/covers/localfile/invalidsize/x.gif',
+            [],
+            'small',
+            false,
+        ];
+        yield 'isbn10 gif via anyimage' => [
+            '0739313126.gif',
+            '%isbn10%.%anyimage%',
+            ['isbn' => new ISBN('0739313126')],
+        ];
+        yield 'isbn13 jpg via anyimage' => [
+            '9780739313121.jpg',
+            '%isbn13%.%anyimage%',
+            ['isbn' => new ISBN('0739313126')],
         ];
     }
 
@@ -112,15 +110,13 @@ class LocalFileTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test cover loading
+     * Test cover loading.
      *
      * @param string $expectedFilename   Fixture file matching key
      * @param string $keyPattern         Match pattern to use in key
      * @param array  $imageParams        Image parameters
      * @param string $size               Size value to use
      * @param bool   $includeFixturePath Include fixture path in key pattern?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('validCoverProvider')]
     public function testValidCoverLoading(
@@ -137,17 +133,13 @@ class LocalFileTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Data provider for testInvalidCover()
-     *
-     * @return array
+     * Data provider for testInvalidCover().
      */
-    public static function invalidCoverProvider(): array
+    public static function invalidCoverProvider(): \Iterator
     {
-        return [
-            'missing ISBN' => ['%isbn10%.%anyimage%'],
-            'invalid size' => ['%size%/%source%.gif', ['source' => 'x'], 'invalidsize'],
-            'non-image file' => ['%vufind-home%/README.md'],
-        ];
+        yield 'missing ISBN' => ['%isbn10%.%anyimage%'];
+        yield 'invalid size' => ['%size%/%source%.gif', ['source' => 'x'], 'invalidsize'];
+        yield 'non-image file' => ['%vufind-home%/README.md'];
     }
 
     /**
@@ -157,8 +149,6 @@ class LocalFileTest extends \PHPUnit\Framework\TestCase
      * @param array  $imageParams        Image parameters
      * @param string $size               Size value to use
      * @param bool   $includeFixturePath Include fixture path in key pattern?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('invalidCoverProvider')]
     public function testInvalidCover(

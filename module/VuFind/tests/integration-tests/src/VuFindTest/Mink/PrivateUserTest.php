@@ -51,8 +51,6 @@ final class PrivateUserTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -63,10 +61,8 @@ final class PrivateUserTest extends \VuFindTest\Integration\MinkTestCase
      * Move the current page to a record by performing a search.
      *
      * @param string $query Search query to perform.
-     *
-     * @return Element
      */
-    protected function gotoRecord(string $query = 'Dewey'): Element
+    protected function goToRecord(string $query = 'Dewey'): Element
     {
         $page = $this->performSearch($query);
         $this->clickCss($page, '.result a.title');
@@ -75,8 +71,6 @@ final class PrivateUserTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Set up private user configuration.
-     *
-     * @return void
      */
     protected function setUpPrivateUser(): void
     {
@@ -93,38 +87,32 @@ final class PrivateUserTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that comments are disabled in private user mode.
-     *
-     * @return void
      */
     public function testCommentsDisabled(): void
     {
         // Set up configs:
         $this->setUpPrivateUser();
         // Go to a record view
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         // Comment control should not be present
-        $this->unfindCss($page, '.record-tabs .usercomments a');
+        $this->unFindCss($page, '.record-tabs .usercomments');
     }
 
     /**
      * Test that tags are disabled in private user mode.
-     *
-     * @return void
      */
     public function testTagsDisabled(): void
     {
         // Set up configs:
         $this->setUpPrivateUser();
         // Go to a record view
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         // Click to add tag
-        $this->unfindCss($page, '.tag-record');
+        $this->unFindCss($page, '.tag-record');
     }
 
     /**
      * Test that login does not create database data.
-     *
-     * @return void
      */
     public function testLoginDoesNotAddUserToDatabase(): void
     {
@@ -145,12 +133,12 @@ final class PrivateUserTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         // Login
-        $page = $this->gotoRecord();
+        $page = $this->goToRecord();
         $this->clickCss($page, '#loginOptions a');
         // Log out
         $this->clickCss($page, '.logoutOptions a.logout');
         // Check that login link is back
-        $this->assertNotEmpty($this->findCss($page, '#loginOptions a'));
+        $this->findCss($page, '#loginOptions a');
         // Assert that nothing was added to the user database:
         static::failIfDataExists('User data should not have been created in private user mode.');
     }

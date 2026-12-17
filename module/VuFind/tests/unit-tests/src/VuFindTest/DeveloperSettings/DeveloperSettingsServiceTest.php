@@ -1,7 +1,7 @@
 <?php
 
 /**
- * DeveloperSettingsService Test Class
+ * DeveloperSettingsService Test Class.
  *
  * PHP version 8
  *
@@ -42,7 +42,7 @@ use VuFind\DeveloperSettings\DeveloperSettingsStatus;
 use function is_bool;
 
 /**
- * DeveloperSettingsService Test Class
+ * DeveloperSettingsService Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -57,15 +57,13 @@ class DeveloperSettingsServiceTest extends \PHPUnit\Framework\TestCase
      *
      * @param array                   $config        Configuration file presenting the API_Keys section
      * @param ?ApiKeyServiceInterface $apiKeyService ApiKeyService mocked with methods
-     *
-     * @return DeveloperSettingsService
      */
     protected function getService(
         array $config,
         ?ApiKeyServiceInterface $apiKeyService = null
     ): DeveloperSettingsService {
         return new DeveloperSettingsService(
-            $apiKeyService ?? $this->createMock(ApiKeyServiceInterface::class),
+            $apiKeyService ?? $this->createStub(ApiKeyServiceInterface::class),
             $config
         );
     }
@@ -96,15 +94,13 @@ class DeveloperSettingsServiceTest extends \PHPUnit\Framework\TestCase
     {
         $mockObject = $this->createMock($name);
         foreach ($methodsAndReturns as $method => $return) {
-            $mockObject->expects($this->any())->method($method)->willReturn($return);
+            $mockObject->method($method)->willReturn($return);
         }
         return $mockObject;
     }
 
     /**
-     * Get test generate new key data
-     *
-     * @return Generator
+     * Get test generate new key data.
      */
     public static function getTestGenerateApiKeyForUserData(): Generator
     {
@@ -200,14 +196,12 @@ class DeveloperSettingsServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test generating new apiKey for user
+     * Test generating new apiKey for user.
      *
      * @param array $config   Config
      * @param array $tokens   Token methods and returns
      * @param array $user     User data
      * @param array $expected Expected value in result key, omit when error expected.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestGenerateApiKeyForUserData')]
     public function testGenerateApiKeyForUser(
@@ -243,14 +237,12 @@ class DeveloperSettingsServiceTest extends \PHPUnit\Framework\TestCase
         if (is_bool($result)) {
             $this->assertEquals($expected['result'], $result);
         } else {
-            $this->assertEquals('test', $result->getTitle());
+            $this->assertSame('test', $result->getTitle());
         }
     }
 
     /**
-     * Get testIsApiKeyAllowed data
-     *
-     * @return Generator
+     * Get testIsApiKeyAllowed data.
      */
     public static function getTestIsApiKeyAllowedData(): Generator
     {
@@ -345,14 +337,12 @@ class DeveloperSettingsServiceTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test token is valid method
+     * Test token is valid method.
      *
      * @param ?string $token    Token provided in request or null
      * @param array   $config   Config
      * @param ?array  $apiKey   Methods and returns for API key entity
      * @param bool    $expected Expected value
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestIsApiKeyAllowedData')]
     public function testIsApiKeyAllowed(?string $token, array $config, ?array $apiKey, bool $expected): void
@@ -360,13 +350,11 @@ class DeveloperSettingsServiceTest extends \PHPUnit\Framework\TestCase
         $apiKey = $apiKey ? $this->createMockWithMethods(ApiKeyEntityInterface::class, $apiKey) : null;
         $apiKeyService = $this->createMockWithMethods(ApiKeyServiceInterface::class, ['getByToken' => $apiKey]);
         $result = $this->getService($config, $apiKeyService)->isApiKeyAllowed($token);
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**
      * Test update last used.
-     *
-     * @return void
      */
     public function testUpdateLastUsed(): void
     {

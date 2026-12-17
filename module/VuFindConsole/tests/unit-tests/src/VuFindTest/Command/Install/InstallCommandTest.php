@@ -50,23 +50,17 @@ class InstallCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testing with or without the skip-backups flag.
-     *
-     * @return array[]
      */
-    public static function skipBackupsProvider(): array
+    public static function skipBackupsProvider(): \Iterator
     {
-        return [
-            'skip backups' => [true],
-            'with backups' => [false],
-        ];
+        yield 'skip backups' => [true];
+        yield 'with backups' => [false];
     }
 
     /**
      * Test the interactive installation process.
      *
      * @param bool $skipBackups Should we test with backups disabled?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('skipBackupsProvider')]
     public function testInteractiveInstallation(bool $skipBackups): void
@@ -122,7 +116,7 @@ class InstallCommandTest extends \PHPUnit\Framework\TestCase
             $localFixtures . '/import',
         ];
         $command->expects($this->exactly(2))->method('buildDirs')
-            ->with($this->equalTo($expectedDirs))
+            ->with($expectedDirs)
             ->willReturn(true);
         $expectedEnvBat = "@set VUFIND_HOME=$expectedBaseDir\n"
             . "@set VUFIND_LOCAL_DIR=$localFixtures\n"
@@ -162,17 +156,15 @@ class InstallCommandTest extends \PHPUnit\Framework\TestCase
             VUFIND_HOME and VUFIND_LOCAL_DIR environment variables are set to
             $expectedBaseDir and $localFixtures respectively.
             TEXT;
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             trim($commandTester->getDisplay())
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
      * Test the non-interactive installation process.
-     *
-     * @return void
      */
     public function testNonInteractiveInstallation(): void
     {
@@ -190,7 +182,7 @@ class InstallCommandTest extends \PHPUnit\Framework\TestCase
         ];
         $command->expects($this->exactly(5))->method('backUpFile')->willReturn(true);
         $command->expects($this->once())->method('buildDirs')
-            ->with($this->equalTo($expectedDirs))
+            ->with($expectedDirs)
             ->willReturn(true);
         $expectedEnvBat = "@set VUFIND_HOME=$expectedBaseDir\n"
             . "@set VUFIND_LOCAL_DIR=$localFixtures\n"
@@ -227,17 +219,15 @@ class InstallCommandTest extends \PHPUnit\Framework\TestCase
             VUFIND_HOME and VUFIND_LOCAL_DIR environment variables are set to
             $expectedBaseDir and $localFixtures respectively.
             EXPECTED;
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             trim($commandTester->getDisplay())
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
      * Test that providing an invalid Solr port number causes an error.
-     *
-     * @return void
      */
     public function testInvalidSolrPort(): void
     {
@@ -253,19 +243,17 @@ class InstallCommandTest extends \PHPUnit\Framework\TestCase
             VuFind® has been found in $expectedBaseDir.
             Solr port must be a number.
             EXPECTED;
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             trim($commandTester->getDisplay())
         );
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame(1, $commandTester->getStatusCode());
     }
 
     /**
-     * Get a mock command object
+     * Get a mock command object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return InstallCommand&MockObject
      */
     protected function getMockCommand(
         array $methods = ['buildDirs', 'getInput', 'writeFileToDisk']

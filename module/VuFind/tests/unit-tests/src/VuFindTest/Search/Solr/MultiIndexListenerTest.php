@@ -121,8 +121,6 @@ class MultiIndexListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Setup.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -162,7 +160,7 @@ class MultiIndexListenerTest extends \PHPUnit\Framework\TestCase
 
         $facets   = $params->get('facet.field');
         sort($facets);
-        $this->assertEquals(['field_1', 'field_2'], $facets);
+        $this->assertSame(['field_1', 'field_2'], $facets);
     }
 
     /**
@@ -201,9 +199,9 @@ class MultiIndexListenerTest extends \PHPUnit\Framework\TestCase
     {
         $mock = $this->createMock(\Laminas\EventManager\SharedEventManagerInterface::class);
         $mock->expects($this->once())->method('attach')->with(
-            $this->equalTo(\VuFindSearch\Service::class),
-            $this->equalTo('pre'),
-            $this->equalTo([$this->listener, 'onSearchPre'])
+            \VuFindSearch\Service::class,
+            'pre',
+            [$this->listener, 'onSearchPre']
         );
         $this->listener->attach($mock);
     }

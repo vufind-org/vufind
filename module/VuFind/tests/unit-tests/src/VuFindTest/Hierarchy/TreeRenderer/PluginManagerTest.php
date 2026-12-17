@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Hierarchy Tree Renderer Plugin Manager Test Class
+ * Hierarchy Tree Renderer Plugin Manager Test Class.
  *
  * PHP version 8
  *
@@ -32,7 +32,7 @@ namespace VuFindTest\Hierarchy\TreeRenderer;
 use VuFind\Hierarchy\TreeRenderer\PluginManager;
 
 /**
- * Hierarchy Tree Renderer Plugin Manager Test Class
+ * Hierarchy Tree Renderer Plugin Manager Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -43,15 +43,14 @@ use VuFind\Hierarchy\TreeRenderer\PluginManager;
 class PluginManagerTest extends \PHPUnit\Framework\TestCase
 {
     use \VuFindTest\Feature\ReflectionTrait;
+    use \VuFindTest\Feature\ServiceManagerTrait;
 
     /**
-     * Test results.
-     *
-     * @return void
+     * Test that the "shared by default" setting is correctly configured.
      */
-    public function testShareByDefault()
+    public function testSharedByDefault(): void
     {
-        $pm = new PluginManager(new \VuFindTest\Container\MockContainer($this));
+        $pm = $this->getServiceManager()->get(PluginManager::class);
         $this->assertTrue($this->getProperty($pm, 'sharedByDefault'));
     }
 

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Database Session Handler Test Class
+ * Database Session Handler Test Class.
  *
  * PHP version 8
  *
@@ -30,12 +30,11 @@
 namespace VuFindTest\Session;
 
 use PHPUnit\Framework\MockObject\MockObject;
-use VuFind\Config\Config;
 use VuFind\Db\Service\SessionServiceInterface;
 use VuFind\Session\Database;
 
 /**
- * Database Session Handler Test Class
+ * Database Session Handler Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -47,68 +46,58 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 {
     /**
      * Test reading a session from the database.
-     *
-     * @return void
      */
     public function testRead(): void
     {
         $handler = $this->getHandler();
         $session = $this->getMockSessionService();
         $session->expects($this->once())->method('readSession')
-            ->with($this->equalTo('foo'), $this->equalTo(3600))
+            ->with('foo', 3600)
             ->willReturn('bar');
-        $this->assertEquals('bar', $handler->read('foo'));
+        $this->assertSame('bar', $handler->read('foo'));
     }
 
     /**
      * Test reading a session from the database with a non-default lifetime config.
-     *
-     * @return void
      */
     public function testReadWithNonDefaultLifetime(): void
     {
-        $handler = $this->getHandler(new Config(['lifetime' => 1000]));
+        $handler = $this->getHandler(['lifetime' => 1000]);
         $session = $this->getMockSessionService();
         $session->expects($this->once())->method('readSession')
-            ->with($this->equalTo('foo'), $this->equalTo(1000))
+            ->with('foo', 1000)
             ->willReturn('bar');
-        $this->assertEquals('bar', $handler->read('foo'));
+        $this->assertSame('bar', $handler->read('foo'));
     }
 
     /**
      * Test garbage collection.
-     *
-     * @return void
      */
     public function testGc(): void
     {
         $handler = $this->getHandler();
         $session = $this->getMockSessionService();
         $session->expects($this->once())->method('garbageCollect')
-            ->with($this->equalTo(3600))
+            ->with(3600)
             ->willReturn(150);
-        $this->assertEquals(150, $handler->gc(3600));
+        $this->assertSame(150, $handler->gc(3600));
     }
 
     /**
      * Test writing a session.
-     *
-     * @return void
      */
     public function testWrite(): void
     {
         $handler = $this->getHandler();
         $session = $this->getMockSessionService();
         $session->expects($this->once())->method('writeSession')
-            ->with($this->equalTo('foo'), $this->equalTo('stuff'))
+            ->with('foo', 'stuff')
             ->willReturn(true);
         $this->assertTrue($handler->write('foo', 'stuff'));
     }
 
     /**
      * Test destroying a session.
-     *
-     * @return void
      */
     public function testDestroy(): void
     {
@@ -116,18 +105,16 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
         $this->setUpDestroyExpectations('foo');
         $session = $this->getMockSessionService();
         $session->expects($this->once())->method('destroySession')
-            ->with($this->equalTo('foo'));
+            ->with('foo');
         $this->assertTrue($handler->destroy('foo'));
     }
 
     /**
      * Get the session handler to test.
      *
-     * @param ?Config $config Optional configuration
-     *
-     * @return Database
+     * @param ?array $config Optional configuration
      */
-    protected function getHandler(?Config $config = null): Database
+    protected function getHandler(?array $config = null): Database
     {
         $handler = new Database($config);
         $this->injectMockDatabaseDependencies($handler);
@@ -136,8 +123,6 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Get a mock session service.
-     *
-     * @return MockObject&SessionServiceInterface
      */
     protected function getMockSessionService(): MockObject&SessionServiceInterface
     {

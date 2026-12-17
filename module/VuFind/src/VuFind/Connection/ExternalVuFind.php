@@ -31,6 +31,7 @@ namespace VuFind\Connection;
 
 use Exception;
 use Psr\Log\LoggerAwareInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * External VuFind API connection class.
@@ -48,17 +49,18 @@ class ExternalVuFind implements
     use \VuFind\Log\LoggerAwareTrait;
 
     /**
-     * Base URL of the LibGuides API
+     * Base URL of the LibGuides API.
      *
      * @var string
      */
     protected $baseUrl = null;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \VuFind\Http\CachingDownloader $cachingDownloader The caching downloader
      */
+    #[Autowire]
     public function __construct(\VuFind\Http\CachingDownloader $cachingDownloader)
     {
         $this->cacheOptionsSection = 'ExternalVuFind_Defaults';
@@ -70,8 +72,6 @@ class ExternalVuFind implements
      * Set the API base URL.
      *
      * @param string $baseUrl The base url
-     *
-     * @return void
      */
     public function setBaseUrl(string $baseUrl): void
     {
@@ -108,7 +108,11 @@ class ExternalVuFind implements
         }
 
         try {
-            $arr = $this->cachingDownloader->downloadJson($this->baseUrl . '/search', $params, true);
+            $arr = $this->cachingDownloader->downloadJson(
+                url: $this->baseUrl . '/search',
+                params: $params,
+                associative: true
+            );
         } catch (Exception $ex) {
             $this->logError(
                 'Exception during request: ' .
