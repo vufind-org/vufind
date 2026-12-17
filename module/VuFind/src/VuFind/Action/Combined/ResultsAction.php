@@ -106,7 +106,7 @@ class ResultsAction extends AbstractCombinedSearchAndResultsAction implements Lo
                 && !$this->getHelper(PermissionHelper::class)->isAuthorized($currentSearch['permission']);
             $isAjax = $currentSearch['ajax'] ?? false;
             if (($permissionDenied || $isAjax)) {
-                $combinedResults[$current]['templateParams'] = compact('results');
+                $combinedResults[$current]['templateParams'] = ['results' => $results];
             } else {
                 // Perform search and get template params:
                 $combinedResults[$current]['templateParams']

@@ -69,6 +69,6 @@ class GetACSuggestions extends AbstractBase
         $this->disableSessionWrites();  // avoid session write timing bug
         $query = $request->getQueryParams();
         $suggestions = $this->suggester->getSuggestions($query);
-        return $this->formatResponse(compact('suggestions'));
+        return $this->formatResponse(['suggestions' => $suggestions]);
     }
 }

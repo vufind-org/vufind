@@ -72,6 +72,6 @@ class FixDependenciesAction extends AbstractInstallAction
             ++$problems;
         }
 
-        return $this->renderTemplate($request, $response, compact('problems', 'missingExtensions'));
+        return $this->renderTemplate($request, $response, ['problems' => $problems, 'missingExtensions' => $missingExtensions]);
     }
 }

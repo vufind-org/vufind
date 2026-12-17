@@ -209,7 +209,7 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
             . 'JOIN ' . ResourceTagsEntityInterface::class . ' rt WITH t.id = rt.tag '
             . 'JOIN ' . ResourceEntityInterface::class . ' r WITH r.id = rt.resource '
             . 'WHERE rt.resource IS NOT NULL ';
-        $parameters = compact('q');
+        $parameters = ['q' => $q];
         if ($fuzzy) {
             $dql .= 'AND LOWER(t.tag) LIKE LOWER(:q) ';
         } elseif (!$caseSensitive) {
@@ -263,7 +263,7 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
         array $extraParameters = [],
         bool $caseSensitive = false
     ): array {
-        $parameters = compact('id', 'source') + $extraParameters;
+        $parameters = ['id' => $id, 'source' => $source] + $extraParameters;
         $tag = $caseSensitive ? 't.tag' : 'lower(t.tag)';
         $fieldList = 't.id AS id, COUNT(DISTINCT(rt.user)) AS cnt, ' . $tag . ' AS tag';
         // If we're looking for ownership, adjust query to include an "is_me" flag value indicating
@@ -523,7 +523,7 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
             . 'JOIN ' . UserResourceEntityInterface::class . ' ur '
             . 'WITH r.id = ur.resource '
             . 'WHERE ur.user = :userId AND rt.user = :userId AND ur.list = rt.list ';
-        $parameters = compact('userId');
+        $parameters = ['userId' => $userId];
         if (null !== $source) {
             $dql .= 'AND r.source = :source ';
             $parameters['source'] = $source;
@@ -565,7 +565,7 @@ class TagService extends AbstractDbService implements TagServiceInterface, DbSer
             . 'FROM ' . ResourceTagsEntityInterface::class . ' rt '
             . 'JOIN rt.tag t '
             . 'WHERE rt.list = :listId AND rt.resource IS NULL ';
-        $parameters  = compact('listId');
+        $parameters  = ['listId' => $listId];
         if ($user) {
             $dql .= 'AND rt.user = :userId ';
             $parameters['userId'] = $user;

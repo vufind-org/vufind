@@ -158,6 +158,6 @@ class RatingAction extends AbstractRecordAction
             ? $this->ratingsService->getRatingData($driver, $this->currentUser->getId())
             : null;
 
-        return $this->renderTemplate($request, $response, $this->getTemplateParams(compact('currentRating')));
+        return $this->renderTemplate($request, $response, $this->getTemplateParams(['currentRating' => $currentRating]));
     }
 }

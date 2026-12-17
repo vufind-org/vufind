@@ -147,7 +147,7 @@ class HoldingsILS extends AbstractBase
                 $prefix = $item['callnumber_prefix'] ?? '';
                 $callnumber = $item['callnumber'];
                 $display = $prefix ? $prefix . ' ' . $callnumber : $callnumber;
-                $callNos[] = compact('callnumber', 'display', 'prefix');
+                $callNos[] = ['callnumber' => $callnumber, 'display' => $display, 'prefix' => $prefix];
             }
         }
 

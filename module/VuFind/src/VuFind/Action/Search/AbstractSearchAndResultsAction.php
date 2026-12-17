@@ -266,7 +266,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         return $this->renderTemplate(
             $this->request,
             $this->response,
-            $this->createTemplateParams(compact('blocks'))
+            $this->createTemplateParams(['blocks' => $blocks])
         );
     }
 
@@ -298,7 +298,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
             $saved->getParams()->initFromRequest([]);
         }
 
-        $templateParams = $this->createTemplateParams(compact('options', 'saved'));
+        $templateParams = $this->createTemplateParams(['options' => $options, 'saved' => $saved]);
         if ($setupCallback) {
             $templateParams = $setupCallback($templateParams);
         }
@@ -1053,7 +1053,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         // Reformat for convenience:
         $formatted = [];
         foreach ($checkboxFacets as $filter => $desc) {
-            $current = compact('desc', 'filter');
+            $current = ['desc' => $desc, 'filter' => $filter];
             $current['selected'] = $savedSearch && $savedSearch->getParams()->hasFilter($filter);
             // We don't want to double-display checkboxes on advanced search, so if they are checked, we should remove
             // them from the object to prevent display in the "other filters" area.

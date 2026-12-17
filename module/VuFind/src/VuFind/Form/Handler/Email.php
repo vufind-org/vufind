@@ -86,7 +86,7 @@ class Email implements HandlerInterface, LoggerAwareInterface
         $fields = $form->mapRequestParamsToFieldValues($postParams);
         $emailMessage = $this->templateRenderer->renderTemplateAsString(
             template: 'Email/form.phtml',
-            params: compact('fields')
+            params: ['fields' => $fields]
         );
 
         [$senderName, $senderEmail] = $this->getSender($form);

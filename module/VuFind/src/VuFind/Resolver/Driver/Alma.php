@@ -157,14 +157,7 @@ class Alma extends AbstractBase
                 $authentication = $this->cleanupText($authentication);
             }
 
-            $record = compact(
-                'title',
-                'coverage',
-                'access',
-                'href',
-                'notes',
-                'authentication'
-            );
+            $record = ['title' => $title, 'coverage' => $coverage, 'access' => $access, 'href' => $href, 'notes' => $notes, 'authentication' => $authentication];
             $record['service_type'] = $serviceType;
             $records[] = $record;
         }

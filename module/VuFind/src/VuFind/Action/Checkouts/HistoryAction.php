@@ -130,16 +130,7 @@ class HistoryAction extends AbstractCheckoutsAction
         return $this->renderTemplate(
             $request,
             $response,
-            compact(
-                'transactions',
-                'paginator',
-                'params',
-                'hiddenTransactions',
-                'sortList',
-                'functionConfig',
-                'purgeAllAllowed',
-                'purgeSelectedAllowed'
-            )
+            ['transactions' => $transactions, 'paginator' => $paginator, 'params' => $params, 'hiddenTransactions' => $hiddenTransactions, 'sortList' => $sortList, 'functionConfig' => $functionConfig, 'purgeAllAllowed' => $purgeAllAllowed, 'purgeSelectedAllowed' => $purgeSelectedAllowed]
         );
     }
 }

@@ -84,7 +84,7 @@ class PurgeCachedRecordCommandTest extends \PHPUnit\Framework\TestCase
             $resourceService->expects($this->once())->method('deleteResourceByRecordId')->with('123', 'Solr')
                 ->willReturn($resourceRetVal);
         }
-        $params = compact('source', 'id');
+        $params = ['source' => $source, 'id' => $id];
         if ($purgeResource) {
             $params['--purge-resource'] = true;
         }

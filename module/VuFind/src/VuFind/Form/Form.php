@@ -396,7 +396,7 @@ class Form implements \VuFind\I18n\Translator\TranslatorAwareInterface
                 $date = strtotime($requestValue);
                 $value = date($format, $date);
             }
-            $params[] = $el + compact('value', 'valueLabel');
+            $params[] = $el + ['value' => $value, 'valueLabel' => $valueLabel];
         }
 
         return $params;

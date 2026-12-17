@@ -51,7 +51,7 @@ class ObalkyKnihTest extends \PHPUnit\Framework\TestCase
         $isbn = new \VuFindCode\ISBN('0123456789');
         $service = $this->createMock(\VuFind\Content\ObalkyKnihService::class);
         $data = (object)['toc_thumbnail_url' => 'http://foo/thumb', 'toc_pdf_url' => 'http://foo/pdf'];
-        $service->expects($this->once())->method('getData')->with(compact('isbn'))->willReturn($data);
+        $service->expects($this->once())->method('getData')->with(['isbn' => $isbn])->willReturn($data);
         $toc = new ObalkyKnih($service);
         $this->assertEquals(
             '<p><a href="http://foo/pdf" target="_blank" ><img src="http://foo/thumb"></a></p>',

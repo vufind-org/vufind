@@ -153,7 +153,7 @@ class BulkActionHelperTest extends TestCase
         $flashMessenger = $this->createMock(FlashMessengerInterface::class);
         $flashMessenger->expects($this->once())->method($expectedMethod)->with('a message');
 
-        $helper = $this->getHelper(compact('flashMessenger'));
+        $helper = $this->getHelper(['flashMessenger' => $flashMessenger]);
         $helper->redirectToSource(
             new ServerRequest('POST', 'http://localhost/'),
             new Response(),
@@ -187,7 +187,7 @@ class BulkActionHelperTest extends TestCase
         $redirectHelper = $this->createMock(RedirectHelper::class);
         $redirectHelper->expects($this->never())->method('redirectToUrl');
 
-        $helper = $this->getHelper(compact('contextHelper', 'redirectHelper'));
+        $helper = $this->getHelper(['contextHelper' => $contextHelper, 'redirectHelper' => $redirectHelper]);
         $result = $helper->redirectToSource(
             new ServerRequest('POST', 'http://localhost/'),
             new Response()
@@ -229,7 +229,7 @@ class BulkActionHelperTest extends TestCase
         $routeHelper = $this->createMock(RouteHelper::class);
         $routeHelper->expects($this->never())->method('getUrlFromRoute');
 
-        $helper = $this->getHelper(compact('sessionManager', 'contextHelper', 'redirectHelper', 'routeHelper'));
+        $helper = $this->getHelper(['sessionManager' => $sessionManager, 'contextHelper' => $contextHelper, 'redirectHelper' => $redirectHelper, 'routeHelper' => $routeHelper]);
         $result = $helper->redirectToSource(
             new ServerRequest('POST', 'http://localhost/'),
             new Response(),
@@ -260,7 +260,7 @@ class BulkActionHelperTest extends TestCase
             ->with($this->isInstanceOf(ResponseInterface::class), 'http://localhost/account')
             ->willReturn($expectedResponse);
 
-        $helper = $this->getHelper(compact('contextHelper', 'routeHelper', 'redirectHelper'));
+        $helper = $this->getHelper(['contextHelper' => $contextHelper, 'routeHelper' => $routeHelper, 'redirectHelper' => $redirectHelper]);
         $result = $helper->redirectToSource(new ServerRequest('POST', 'http://localhost/'), new Response());
         $this->assertSame($expectedResponse, $result);
     }

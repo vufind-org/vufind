@@ -293,7 +293,7 @@ class ThemeInfo
                         // Depending on return type, send back the requested data:
                         if (self::RETURN_ALL_DETAILS === $returnType) {
                             $relativePath = $currentPath;
-                            return compact('path', 'theme', 'relativePath');
+                            return ['path' => $path, 'theme' => $theme, 'relativePath' => $relativePath];
                         }
                         return $returnType ? $path : $theme;
                     }

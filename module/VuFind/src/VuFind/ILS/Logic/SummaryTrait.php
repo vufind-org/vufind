@@ -64,7 +64,7 @@ trait SummaryTrait
             $total += $fine['balance'];
         }
         $display = $formatter->convertToDisplayFormat($total / 100);
-        return compact('total', 'display');
+        return ['total' => $total, 'display' => $display];
     }
 
     /**
@@ -88,7 +88,7 @@ trait SummaryTrait
                 ++$other;
             }
         }
-        return compact('available', 'in_transit', 'other');
+        return ['available' => $available, 'in_transit' => $in_transit, 'other' => $other];
     }
 
     /**
@@ -116,6 +116,6 @@ trait SummaryTrait
                     break;
             }
         }
-        return compact('ok', 'overdue', 'warn');
+        return ['ok' => $ok, 'overdue' => $overdue, 'warn' => $warn];
     }
 }

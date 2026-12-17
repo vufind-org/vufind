@@ -118,7 +118,7 @@ class ListAction extends AbstractCheckoutsAction
         $this->getHelper(FlashMessagesHelper::class)->addAccountBlocks($this->ilsConnection, $patron);
 
         // Get the current renewal status and process renewal form, if necessary:
-        $renewStatus = $this->ilsConnection->checkFunction('Renewals', compact('patron'));
+        $renewStatus = $this->ilsConnection->checkFunction('Renewals', ['patron' => $patron]);
         $renewResult = $renewStatus
             ? $this->ilsRenewalsHelper->processRenewals(
                 $request->getParsedBody(),
@@ -205,18 +205,7 @@ class ListAction extends AbstractCheckoutsAction
         return $this->renderTemplate(
             $request,
             $response,
-            compact(
-                'transactions',
-                'renewForm',
-                'renewResult',
-                'paginator',
-                'ilsPaging',
-                'hiddenTransactions',
-                'displayItemBarcode',
-                'sortList',
-                'params',
-                'accountStatus'
-            )
+            ['transactions' => $transactions, 'renewForm' => $renewForm, 'renewResult' => $renewResult, 'paginator' => $paginator, 'ilsPaging' => $ilsPaging, 'hiddenTransactions' => $hiddenTransactions, 'displayItemBarcode' => $displayItemBarcode, 'sortList' => $sortList, 'params' => $params, 'accountStatus' => $accountStatus]
         );
     }
 }

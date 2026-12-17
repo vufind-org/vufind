@@ -71,7 +71,7 @@ class HomeAction extends AbstractRecordAction
                     $params = $request->getQueryParams() + $routeMatch->getParams();
                     $queryParams = [];
                     if ($sid = $this->searchMemory->getCurrentSearchId()) {
-                        $queryParams = compact('sid');
+                        $queryParams = ['sid' => $sid];
                     }
                     return $this->getHelper(RedirectHelper::class)->redirectToRoute(
                         $response,

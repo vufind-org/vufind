@@ -130,7 +130,7 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
             'urlResourceOwnerDetails' => '',
         ];
         $optionProvider = new HttpBasicAuthOptionProvider();
-        $provider = new GenericProvider($authOptions, compact('optionProvider'));
+        $provider = new GenericProvider($authOptions, ['optionProvider' => $optionProvider]);
         $provider->setHttpClient(
             $this->getService(GuzzleService::class)->createClient()
         );

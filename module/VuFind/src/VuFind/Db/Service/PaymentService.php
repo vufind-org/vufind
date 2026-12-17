@@ -94,7 +94,7 @@ class PaymentService extends AbstractDbService implements PaymentServiceInterfac
         $dql = 'SELECT p '
                 . 'FROM ' . PaymentEntityInterface::class . ' p '
                 . 'WHERE p.localIdentifier = :localIdentifier';
-        $parameters = compact('localIdentifier');
+        $parameters = ['localIdentifier' => $localIdentifier];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         $query->setMaxResults(1); // SHOULD be unique, but just in case...
@@ -120,7 +120,7 @@ class PaymentService extends AbstractDbService implements PaymentServiceInterfac
         $dql = 'SELECT p FROM ' . PaymentEntityInterface::class . ' p'
             . ' WHERE p.catUsername = :catUsername AND p.status IN (:statuses)'
             . ' ORDER BY p.paid DESC';
-        $parameters = compact('catUsername', 'statuses');
+        $parameters = ['catUsername' => $catUsername, 'statuses' => $statuses];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         $query->setMaxResults(1);
@@ -144,7 +144,7 @@ class PaymentService extends AbstractDbService implements PaymentServiceInterfac
         $dql = 'SELECT p FROM ' . PaymentEntityInterface::class . ' p'
             . ' WHERE p.catUsername = :catUsername AND p.status IN (:statuses)'
             . ' ORDER BY p.created DESC';
-        $parameters = compact('catUsername', 'statuses');
+        $parameters = ['catUsername' => $catUsername, 'statuses' => $statuses];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         $query->setMaxResults(1);

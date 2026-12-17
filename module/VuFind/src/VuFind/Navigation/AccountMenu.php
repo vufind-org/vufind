@@ -417,7 +417,7 @@ class AccountMenu extends AbstractMenu
         } catch (ILSException) {
             $patron = false;
         }
-        return $patron ? compact('patron') : [];
+        return $patron ? ['patron' => $patron] : [];
     }
 
     /**

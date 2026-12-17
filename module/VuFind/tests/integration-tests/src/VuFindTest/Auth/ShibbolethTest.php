@@ -178,7 +178,10 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
             'userattribute_1' => 'eduPersonScopedAffiliation',
             'userattribute_value_1' => 'member@example.org',
         ];
-        return compact('example1', 'example2');
+        return [
+            'example1' => $example1,
+            'example2' => $example2,
+        ];
     }
 
     /**

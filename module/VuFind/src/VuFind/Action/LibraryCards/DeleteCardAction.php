@@ -133,7 +133,7 @@ class DeleteCardAction extends AbstractTemplateRenderingAction
             $this->routeHelper->getUrlFromRoute('librarycards-deletecard'),
             $this->routeHelper->getUrlFromRoute('librarycards-home'),
             'confirm_delete_library_card_text',
-            compact('cardID')
+            ['cardID' => $cardID]
         );
     }
 }

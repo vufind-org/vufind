@@ -69,6 +69,6 @@ class HomeAction extends AbstractTemplateRenderingAction
             $topic = $this->getQueryParam('topic');
         }
 
-        return $this->renderTemplate($request, $response, compact('topic'));
+        return $this->renderTemplate($request, $response, ['topic' => $topic]);
     }
 }

@@ -177,7 +177,7 @@ class ResourceTagsService extends AbstractDbService implements
         $tag = $this->getDoctrineReference(TagsEntityInterface::class, $tagOrId);
         $dql = ' SELECT rt FROM ' . ResourceTagsEntityInterface::class . ' rt ';
         $dqlWhere = ['rt.tag = :tag '];
-        $parameters = compact('tag');
+        $parameters = ['tag' => $tag];
 
         if (null !== $resourceOrId) {
             $resource = $this->getDoctrineReference(ResourceEntityInterface::class, $resourceOrId);
@@ -240,7 +240,7 @@ class ResourceTagsService extends AbstractDbService implements
         $dql = 'DELETE FROM ' . ResourceTagsEntityInterface::class . ' rt '
             . 'WHERE rt.id IN (:ids)';
         $query = $this->entityManager->createQuery($dql);
-        $query->setParameters(compact('ids'));
+        $query->setParameters(['ids' => $ids]);
         $query->execute();
         return count($ids);
     }
@@ -360,7 +360,7 @@ class ResourceTagsService extends AbstractDbService implements
         $user = $this->getDoctrineReference(UserEntityInterface::class, $userOrId);
         $dql = 'DELETE FROM ' . ResourceTagsEntityInterface::class . ' rt '
             . 'WHERE rt.user = :user AND rt.resource IS NULL AND rt.list = :list';
-        $parameters = compact('user', 'list');
+        $parameters = ['user' => $user, 'list' => $list];
         if (null !== $tagId) {
             $dql .= ' AND rt.tag IN (:tag) ';
             $parameters['tag'] = (array)$tagId;
@@ -558,7 +558,7 @@ class ResourceTagsService extends AbstractDbService implements
         $id = $userOrId instanceof UserEntityInterface ? $userOrId->getId() : $userOrId;
         $dql = 'UPDATE ' . ResourceTagsEntityInterface::class . ' rt '
             . 'SET rt.user = :id WHERE rt.user is NULL';
-        $parameters = compact('id');
+        $parameters = ['id' => $id];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         $query->execute();
@@ -574,7 +574,7 @@ class ResourceTagsService extends AbstractDbService implements
     {
         $dql = 'UPDATE ' . ResourceTagsEntityInterface::class . ' e '
             . 'SET e.resource = :new WHERE e.resource = :old';
-        $parameters = compact('new', 'old');
+        $parameters = ['new' => $new, 'old' => $old];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         $query->execute();

@@ -255,7 +255,7 @@ class Feed extends ParentFeed
                 . 'feed the link points to, i.e. RSS, RDF or Atom'
             );
         }
-        $link = compact('url', 'role', 'type');
+        $link = ['url' => $url, 'role' => $role, 'type' => $type];
         if ($title) {
             $link['title'] = $title;
         }

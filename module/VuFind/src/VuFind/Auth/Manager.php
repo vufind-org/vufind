@@ -724,7 +724,7 @@ class Manager implements LoggerAwareInterface
         $this->auditEventService->addEvent(
             AuditEventType::User,
             AuditEventSubType::PasswordReset,
-            data: compact('recoveryData', 'params')
+            data: ['recoveryData' => $recoveryData, 'params' => $params]
         );
     }
 

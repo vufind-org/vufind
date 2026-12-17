@@ -150,7 +150,7 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
      */
     protected function buildBrowseOption(string $action, string $description): array
     {
-        return compact('action', 'description');
+        return ['action' => $action, 'description' => $description];
     }
 
     /**
@@ -240,7 +240,7 @@ abstract class AbstractBrowseAction extends AbstractTemplateRenderingAction impl
      */
     protected function performBrowse(string $currentAction, array $categoryList, string $facetPrefix): ResponseInterface
     {
-        $templateParams = $this->createTemplateParams($currentAction, compact('categoryList'));
+        $templateParams = $this->createTemplateParams($currentAction, ['categoryList' => $categoryList]);
 
         if ($findby = $this->getQueryParam('findby')) {
             $templateParams['secondaryParams'] = [

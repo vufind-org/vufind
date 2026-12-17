@@ -128,7 +128,7 @@ class DeleteLoginTokenAction extends AbstractAccountAction
             AuditEventType::User,
             AuditEventSubtype::DeleteLoginToken,
             $user,
-            data: compact('series')
+            data: ['series' => $series]
         );
 
         return $this->getHelper(RedirectHelper::class)->redirectToRoute($response, 'account-profile');

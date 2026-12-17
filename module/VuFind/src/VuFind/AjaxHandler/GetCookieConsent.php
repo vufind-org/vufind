@@ -67,6 +67,6 @@ class GetCookieConsent extends AbstractBase
     public function handleRequest(ServerRequestInterface $request): array
     {
         $html = $this->renderer->renderTemplateAsString($request, 'CookieConsent/cookie-consent-overlay.phtml');
-        return $this->formatResponse(compact('html'));
+        return $this->formatResponse(['html' => $html]);
     }
 }

@@ -246,7 +246,7 @@ class SimilarItemsTest extends \PHPUnit\Framework\TestCase
         $similar = new SimilarItems($search, $routeHelper, $options);
         $similar->setRecordRouter($router);
 
-        return compact('search', 'routeHelper', 'router', 'similar');
+        return ['search' => $search, 'routeHelper' => $routeHelper, 'router' => $router, 'similar' => $similar];
     }
 
     /**

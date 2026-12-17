@@ -97,6 +97,6 @@ class ScheduleSearchAction extends AbstractSearchHistoryAction
         }
 
         // Render the form:
-        return $this->renderTemplate($request, $response, compact('scheduleOptions', 'search', 'results'));
+        return $this->renderTemplate($request, $response, ['scheduleOptions' => $scheduleOptions, 'search' => $search, 'results' => $results]);
     }
 }

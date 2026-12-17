@@ -99,7 +99,7 @@ class ContentAction extends AbstractOverdriveAction implements TranslatorAwareIn
                 $checkoutsUnavailable = true;
             } else {
                 foreach ($checkoutResults->data as $checkout) {
-                    $mycheckout = compact('checkout');
+                    $mycheckout = ['checkout' => $checkout];
 
                     if (($checkout->metadata->mediaType ?? '') == 'Magazine') {
                         $mycheckout['checkout']->isMagazine = true;
@@ -157,7 +157,7 @@ class ContentAction extends AbstractOverdriveAction implements TranslatorAwareIn
             }
         }
 
-        $templateParams = compact('checkoutsUnavailable', 'holdsUnavailable', 'checkouts', 'holds');
+        $templateParams = ['checkoutsUnavailable' => $checkoutsUnavailable, 'holdsUnavailable' => $holdsUnavailable, 'checkouts' => $checkouts, 'holds' => $holds];
 
         return $this->renderTemplate($request, $response, $templateParams);
     }

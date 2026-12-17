@@ -67,7 +67,7 @@ class OnCampusListenerTest extends \PHPUnit\Framework\TestCase
         return new Event(
             Service::EVENT_PRE,
             $this->backend,
-            compact('params', 'command')
+            ['params' => $params, 'command' => $command]
         );
     }
 

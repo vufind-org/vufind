@@ -114,7 +114,7 @@ class FlashMessagesHelper implements HelperInterface
     public function addAccountBlocks(Connection $ilsConnection, array $patron): void
     {
         if (
-            $ilsConnection->checkCapability('getAccountBlocks', compact('patron'))
+            $ilsConnection->checkCapability('getAccountBlocks', ['patron' => $patron])
             && $blocks = $ilsConnection->getAccountBlocks($patron)
         ) {
             foreach ($blocks as $block) {

@@ -146,6 +146,6 @@ class GetSaveStatuses extends AbstractBase implements TranslatorAwareInterface
             );
         }
         $statuses = $this->getDataFromUser($ids, $sources);
-        return $this->formatResponse(compact('statuses'));
+        return $this->formatResponse(['statuses' => $statuses]);
     }
 }

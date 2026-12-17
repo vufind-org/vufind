@@ -64,7 +64,7 @@ class HomeAction extends AbstractSearchAndResultsAction
             if ($id === 'Record') {
                 $id = $this->getQueryParam('id', $id);
             }
-            return $this->getHelper(RedirectHelper::class)->redirectToRoute($response, 'solrauthrecord', compact('id'));
+            return $this->getHelper(RedirectHelper::class)->redirectToRoute($response, 'solrauthrecord', ['id' => $id]);
         }
 
         // Default behavior:

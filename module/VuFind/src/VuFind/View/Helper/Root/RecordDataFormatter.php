@@ -189,7 +189,7 @@ class RecordDataFormatter
             : $field;
         $context = $options['context'] ?? [];
         $pos = $options['pos'] ?? 0;
-        return [compact('label', 'value', 'context', 'pos')];
+        return [['label' => $label, 'value' => $value, 'context' => $context, 'pos' => $pos]];
     }
 
     /**

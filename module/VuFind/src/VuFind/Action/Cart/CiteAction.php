@@ -121,6 +121,6 @@ class CiteAction extends AbstractCartAction
                 ->addErrorMessage('No citations are available for these records');
         }
 
-        return $this->renderTemplate($request, $response, compact('citations'));
+        return $this->renderTemplate($request, $response, ['citations' => $citations]);
     }
 }

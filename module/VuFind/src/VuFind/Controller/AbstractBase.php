@@ -409,7 +409,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
                     ];
                     // Since we're using the email login method, no password is required here.
                     if ($patron = $this->getILS()->patronLogin($username, '')) {
-                        $data = compact('username', 'patron');
+                        $data = ['username' => $username, 'patron' => $patron];
                         $emailAuthenticator = $this->getService(\VuFind\Auth\EmailAuthenticator::class);
                         $authData['authId'] = $emailAuthenticator->sendAuthenticationCode($patron['email'], $data);
                         $this->getAuditEventService()->addEvent(
@@ -921,7 +921,7 @@ class AbstractBase extends AbstractActionController implements AccessPermissionI
         } else {
             $loginMethod = $this->getILSLoginMethod();
         }
-        return compact('targets', 'defaultTarget', 'loginMethod', 'loginMethods');
+        return ['targets' => $targets, 'defaultTarget' => $defaultTarget, 'loginMethod' => $loginMethod, 'loginMethods' => $loginMethods];
     }
 
     /**

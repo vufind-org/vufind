@@ -72,6 +72,6 @@ class RelaisOrder extends AbstractRelaisAction
         if (str_contains($result, 'error')) {
             return $this->formatResponse($result, HttpStatus::ERROR);
         }
-        return $this->formatResponse(compact('result'));
+        return $this->formatResponse(['result' => $result]);
     }
 }

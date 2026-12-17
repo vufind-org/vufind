@@ -329,7 +329,7 @@ class ILS extends AbstractBase
         if ($patron = $this->getCatalog()->patronLogin($username, null)) {
             $preAuthData['authId'] = $this->emailAuthenticator->sendAuthenticationCode(
                 $preAuthData['email'],
-                compact('patron')
+                ['patron' => $patron]
             );
         }
         return $preAuthData;

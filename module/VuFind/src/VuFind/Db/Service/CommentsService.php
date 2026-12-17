@@ -114,7 +114,7 @@ class CommentsService extends AbstractDbService implements
             . 'WHERE c.resource = :resource '
             . 'ORDER BY c.created ASC';
 
-        $parameters = compact('resource');
+        $parameters = ['resource' => $resource];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         $result = $query->getResult();
@@ -194,7 +194,7 @@ class CommentsService extends AbstractDbService implements
     {
         $dql = 'UPDATE ' . CommentsEntityInterface::class . ' e '
             . 'SET e.resource = :new WHERE e.resource = :old';
-        $parameters = compact('new', 'old');
+        $parameters = ['new' => $new, 'old' => $old];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         $query->execute();

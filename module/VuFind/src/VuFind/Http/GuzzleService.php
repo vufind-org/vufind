@@ -125,7 +125,7 @@ class GuzzleService implements HttpServiceInterface
             $url .= (str_contains($url, '?') ? '&' : '?') . $query;
         }
         $client = $this->createGuzzleClient($url, $timeout);
-        $options = $headers ? compact('headers') : [];
+        $options = $headers ? ['headers' => $headers] : [];
         return $client->request('GET', $url, $options);
     }
 

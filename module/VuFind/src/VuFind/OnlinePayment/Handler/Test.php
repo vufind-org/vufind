@@ -87,7 +87,7 @@ class Test extends AbstractBase
             [$paymentParam => $localIdentifier]
         );
 
-        $paymentRequest = compact('returnUrl', 'notifyUrl');
+        $paymentRequest = ['returnUrl' => $returnUrl, 'notifyUrl' => $notifyUrl];
         $paymentRequest['signature'] = $this->calculateSignature($paymentRequest);
 
         // Note: The test payment service does not use any actual payment-related params, so they're omitted here.
@@ -98,7 +98,7 @@ class Test extends AbstractBase
             $request = json_encode($paymentRequest, JSON_PRETTY_PRINT);
             $this->logPaymentError(
                 'Exception sending payment: ' . $e->getMessage(),
-                compact('user', 'patron', 'fines', 'request')
+                ['user' => $user, 'patron' => $patron, 'fines' => $fines, 'request' => $request]
             );
             throw new PaymentException('Payment::error_payment_request_failed');
         }
@@ -170,7 +170,7 @@ class Test extends AbstractBase
             if (empty($params[$name])) {
                 $this->logPaymentError(
                     "Missing or empty parameter $name in payment response",
-                    compact('params')
+                    ['params' => $params]
                 );
                 return false;
             }
@@ -187,7 +187,7 @@ class Test extends AbstractBase
         } catch (\Exception $e) {
             $this->logPaymentError(
                 'Parameter signature validation failed: ' . $e->getMessage(),
-                compact('params')
+                ['params' => $params]
             );
             return false;
         }

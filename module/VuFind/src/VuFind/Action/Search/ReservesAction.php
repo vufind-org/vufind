@@ -107,6 +107,6 @@ class ReservesAction extends AbstractTemplateRenderingAction
         } catch (\VuFind\Exception\ILS $e) {
             $courseList = [];
         }
-        return $this->renderTemplate($request, $response, compact('deptList', 'instList', 'courseList'));
+        return $this->renderTemplate($request, $response, ['deptList' => $deptList, 'instList' => $instList, 'courseList' => $courseList]);
     }
 }

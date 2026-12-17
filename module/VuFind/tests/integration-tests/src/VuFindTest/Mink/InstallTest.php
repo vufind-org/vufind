@@ -62,7 +62,7 @@ class InstallTest extends \VuFindTest\Integration\MinkTestCase
     #[DataProvider('autoconfigureProvider')]
     public function testAutoConfigureSetting(bool $autoConfigure): void
     {
-        $this->changeConfigs(['config' => ['System' => compact('autoConfigure')]]);
+        $this->changeConfigs(['config' => ['System' => ['autoConfigure' => $autoConfigure]]]);
         $session = $this->getMinkSession();
         $session->visit($this->getVuFindUrl() . '/Install');
         $page = $session->getPage();

@@ -66,7 +66,7 @@ class Breadcrumbs
      */
     protected function formatBreadcrumb(string $text, ?string $href = null, bool $active = false): string
     {
-        return $this->view->render('Helpers/breadcrumbs/single', compact('text', 'href', 'active'));
+        return $this->view->render('Helpers/breadcrumbs/single', ['text' => $text, 'href' => $href, 'active' => $active]);
     }
 
     /**
@@ -121,7 +121,7 @@ class Breadcrumbs
         $container = $this->getContainer();
         $active = ($container['showBreadcrumbs'] ?? true) && $container['breadcrumbs'] !== false;
         $breadcrumbs = $active ? $container['breadcrumbs'] : '';
-        return $this->view->render('Helpers/breadcrumbs/all', compact('active', 'breadcrumbs'));
+        return $this->view->render('Helpers/breadcrumbs/all', ['active' => $active, 'breadcrumbs' => $breadcrumbs]);
     }
 
     /**

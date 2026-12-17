@@ -72,7 +72,7 @@ class CopyToClipboardButton
         $buttonNumber++;
         return $this->view->render(
             'Helpers/copy-to-clipboard-button.phtml',
-            compact('elementSelector', 'buttonNumber', 'hideButtonText', 'buttonText')
+            ['elementSelector' => $elementSelector, 'buttonNumber' => $buttonNumber, 'hideButtonText' => $hideButtonText, 'buttonText' => $buttonText]
         );
     }
 }

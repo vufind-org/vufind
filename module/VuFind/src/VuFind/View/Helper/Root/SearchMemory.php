@@ -179,7 +179,7 @@ class SearchMemory
      */
     public function getEditLink($searchClassId, $action, $value)
     {
-        $query = compact('searchClassId') + [$action => $value];
+        $query = ['searchClassId' => $searchClassId] + [$action => $value];
         return $this->routeHelper->getUrlFromRoute('search-editmemory', queryParams: $query);
     }
 

@@ -162,6 +162,6 @@ class CommentRecord extends AbstractBase implements TranslatorAwareInterface
             );
         }
 
-        return $this->formatResponse(compact('commentId'));
+        return $this->formatResponse(['commentId' => $commentId]);
     }
 }

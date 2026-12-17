@@ -877,7 +877,7 @@ class Folio extends AbstractAPI implements
                 $code = $location->code;
                 $isActive = $location->isActive ?? true;
                 $servicePointIds = $location->servicePointIds;
-                $locationMap[$location->id] = compact('name', 'code', 'isActive', 'servicePointIds');
+                $locationMap[$location->id] = ['name' => $name, 'code' => $code, 'isActive' => $isActive, 'servicePointIds' => $servicePointIds];
             }
             $this->putCachedData($cacheKey, $locationMap);
         }
@@ -916,7 +916,7 @@ class Folio extends AbstractAPI implements
             }
         }
 
-        return compact('name', 'code', 'isActive', 'servicePointIds');
+        return ['name' => $name, 'code' => $code, 'isActive' => $isActive, 'servicePointIds' => $servicePointIds];
     }
 
     /**
@@ -940,7 +940,7 @@ class Folio extends AbstractAPI implements
             ) {
                 if (isset($loanType->name)) {
                     $name = $loanType->name;
-                    $loanTypeMap[$loanType->id] = compact('name');
+                    $loanTypeMap[$loanType->id] = ['name' => $name];
                 }
             }
         }
@@ -1014,16 +1014,7 @@ class Folio extends AbstractAPI implements
         )));
         $holdingCallNumber = $holding->callNumber ?? '';
         $holdingCallNumberPrefix = $holding->callNumberPrefix ?? '';
-        return compact(
-            'id',
-            'holdingNotes',
-            'hasHoldingNotes',
-            'holdingsStatements',
-            'holdingsSupplements',
-            'holdingsIndexes',
-            'holdingCallNumber',
-            'holdingCallNumberPrefix'
-        );
+        return ['id' => $id, 'holdingNotes' => $holdingNotes, 'hasHoldingNotes' => $hasHoldingNotes, 'holdingsStatements' => $holdingsStatements, 'holdingsSupplements' => $holdingsSupplements, 'holdingsIndexes' => $holdingsIndexes, 'holdingCallNumber' => $holdingCallNumber, 'holdingCallNumberPrefix' => $holdingCallNumberPrefix];
     }
 
     /**
@@ -1424,7 +1415,7 @@ class Folio extends AbstractAPI implements
             $this->getPagedResults(
                 'loans',
                 '/circulation/loans',
-                compact('query')
+                ['query' => $query]
             ) as $loan
         ) {
             // many loans are returned for an item, the one we want
@@ -1453,7 +1444,7 @@ class Folio extends AbstractAPI implements
     protected function performOkapiUsernamePasswordAuthentication(string $username, string $password): Response
     {
         $tenant = $this->config['API']['tenant'];
-        $credentials = compact('tenant', 'username', 'password');
+        $credentials = ['tenant' => $tenant, 'username' => $username, 'password' => $password];
         // Get token
         return $this->makeRequest(
             method: 'POST',
@@ -1583,7 +1574,7 @@ class Folio extends AbstractAPI implements
      */
     protected function fetchUserWithCql($query)
     {
-        $response = $this->makeRequest('GET', '/users', compact('query'));
+        $response = $this->makeRequest('GET', '/users', ['query' => $query]);
         $json = json_decode($response->getBody());
         return count($json->users ?? []) === 1 ? $json->users[0] : null;
     }
@@ -1619,7 +1610,7 @@ class Folio extends AbstractAPI implements
      */
     protected function getResultPage($interface, $query = [], $offset = 0, $limit = 1000)
     {
-        $combinedQuery = array_merge($query, compact('offset', 'limit'));
+        $combinedQuery = array_merge($query, ['offset' => $offset, 'limit' => $limit]);
         $response = $this->makeRequest(
             'GET',
             $interface,
@@ -1862,12 +1853,12 @@ class Folio extends AbstractAPI implements
 
         // Fetch data from FOLIO, only pass sort to API if it is NOT handled locally by VuFind
         if ($localSortField) {
-            $rawItems = $this->getPagedResults('loans', '/circulation/loans', compact('query'));
+            $rawItems = $this->getPagedResults('loans', '/circulation/loans', ['query' => $query]);
         } else {
             if (!empty($requestedSort)) {
                 $query .= ' sortby ' . $this->escapeCql($requestedSort);
             }
-            $result = $this->getResultPage('/circulation/loans', compact('query'), $offset, $limit);
+            $result = $this->getResultPage('/circulation/loans', ['query' => $query], $offset, $limit);
             $rawItems = $result->loans ?? [];
         }
 
@@ -1882,7 +1873,7 @@ class Folio extends AbstractAPI implements
         if (!$localSortField && ($offset > 0 || $count >= $limit)) {
             // We could use the count in the result page, but that may be an estimate;
             // safer to do a separate lookup to be sure we have the right number!
-            $count = $this->getResultCount('/circulation/loans', compact('query'));
+            $count = $this->getResultCount('/circulation/loans', ['query' => $query]);
         }
 
         // Apply local sorting if requested

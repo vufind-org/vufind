@@ -98,7 +98,7 @@ class CustomFilterListenerTest extends \PHPUnit\Framework\TestCase
         $listener = $this->getListener($normal);
         $params = new ParamBag(['fq' => ['foo:"bar"', 'vufind:"normal"']]);
         $command = $this->getMockSearchCommand($params, 'search', 'Solr');
-        $event = new Event(null, null, compact('command'));
+        $event = new Event(null, null, ['command' => $command]);
         $listener->onSearchPre($event);
         $this->assertEquals(
             ['foo:"bar"', 'field1:normal OR field2:alsoNormal'],
@@ -117,7 +117,7 @@ class CustomFilterListenerTest extends \PHPUnit\Framework\TestCase
         $listener = $this->getListener($normal);
         $params = new ParamBag(['fq' => ['foo:"bar"', 'vufind:"normal"']]);
         $command = $this->getMockSearchCommand($params, 'search', 'Search2');
-        $event = new Event(null, null, compact('command'));
+        $event = new Event(null, null, ['command' => $command]);
         $listener->onSearchPre($event);
         $this->assertEquals(
             ['foo:"bar"', 'vufind:"normal"'],
@@ -136,7 +136,7 @@ class CustomFilterListenerTest extends \PHPUnit\Framework\TestCase
         $listener = $this->getListener($normal);
         $params = new ParamBag(['fq' => ['foo:"bar"', 'vufind:"normal"']]);
         $command = $this->getMockSearchCommand($params, 'weird', 'Solr');
-        $event = new Event(null, null, compact('command'));
+        $event = new Event(null, null, ['command' => $command]);
         $listener->onSearchPre($event);
         $this->assertEquals(
             ['foo:"bar"', 'vufind:"normal"'],
@@ -156,7 +156,7 @@ class CustomFilterListenerTest extends \PHPUnit\Framework\TestCase
         $listener = $this->getListener([], $inverted);
         $params = new ParamBag(['fq' => ['foo:"bar"']]);
         $command = $this->getMockSearchCommand($params, 'search', 'Solr');
-        $event = new Event(null, null, compact('command'));
+        $event = new Event(null, null, ['command' => $command]);
         $listener->onSearchPre($event);
         $this->assertEquals(
             ['foo:"bar"', 'field3:invertedFilter'],
@@ -176,7 +176,7 @@ class CustomFilterListenerTest extends \PHPUnit\Framework\TestCase
         $listener = $this->getListener([], $inverted);
         $params = new ParamBag(['fq' => ['foo:"bar"', 'vufind:"inverted"']]);
         $command = $this->getMockSearchCommand($params, 'search', 'Solr');
-        $event = new Event(null, null, compact('command'));
+        $event = new Event(null, null, ['command' => $command]);
         $listener->onSearchPre($event);
         $this->assertEquals(['foo:"bar"'], $params->get('fq'));
     }

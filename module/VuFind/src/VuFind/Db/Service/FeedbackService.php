@@ -146,7 +146,7 @@ class FeedbackService extends AbstractDbService implements FeedbackServiceInterf
         $dql = 'DELETE FROM ' . FeedbackEntityInterface::class . ' fb '
             . 'WHERE fb.id IN (:ids)';
         $query = $this->entityManager->createQuery($dql);
-        $query->setParameters(compact('ids'));
+        $query->setParameters(['ids' => $ids]);
         $query->execute();
         return count($ids);
     }

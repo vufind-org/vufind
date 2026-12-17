@@ -179,6 +179,6 @@ class DynamicRoleProvider implements RoleProviderInterface
                 $roles = array_intersect($roles, $currentRoles);
             }
         }
-        return compact('permissions', 'roles');
+        return ['permissions' => $permissions, 'roles' => $roles];
     }
 }

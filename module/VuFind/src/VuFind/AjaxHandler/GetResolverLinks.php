@@ -146,6 +146,6 @@ class GetResolverLinks extends AbstractBase implements TranslatorAwareInterface
         $html = $this->renderer->renderTemplateAsString($request, 'ajax/resolverLinks.phtml', $view);
 
         // output HTML encoded in JSON object
-        return $this->formatResponse(compact('html'));
+        return $this->formatResponse(['html' => $html]);
     }
 }

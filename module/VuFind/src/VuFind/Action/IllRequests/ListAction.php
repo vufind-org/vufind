@@ -99,7 +99,7 @@ class ListAction extends AbstractTemplateRenderingAction
 
         // Process cancel requests if necessary:
         $illRequestsHelper = $this->getHelper(IllRequestsHelper::class);
-        $cancelStatus = $this->ilsConnection->checkFunction('cancelILLRequests', compact('patron'));
+        $cancelStatus = $this->ilsConnection->checkFunction('cancelILLRequests', ['patron' => $patron]);
         $cancelResults = $cancelStatus
             ? $illRequestsHelper->cancelIllRequests($request, $response, $this->ilsConnection, $patron)
             : [];

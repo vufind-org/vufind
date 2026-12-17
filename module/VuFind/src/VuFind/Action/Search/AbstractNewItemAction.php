@@ -158,7 +158,7 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
         // If so, load them now; we may add more values. These will be applied later after the whole list is collected.
         $hiddenFilters = $this->newItemsHelper->getHiddenFilters();
 
-        return compact('range', 'hiddenFilters');
+        return ['range' => $range, 'hiddenFilters' => $hiddenFilters];
     }
 
     /**

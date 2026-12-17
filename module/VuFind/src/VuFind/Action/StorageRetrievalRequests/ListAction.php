@@ -99,7 +99,7 @@ class ListAction extends AbstractTemplateRenderingAction
 
         // Process cancel requests if necessary:
         $storageRetrievalRequestsHelper = $this->getHelper(StorageRetrievalRequestsHelper::class);
-        $cancelStatus = $this->ilsConnection->checkFunction('cancelStorageRetrievalRequests', compact('patron'));
+        $cancelStatus = $this->ilsConnection->checkFunction('cancelStorageRetrievalRequests', ['patron' => $patron]);
         $cancelResults = $cancelStatus
             ? $storageRetrievalRequestsHelper->cancelStorageRetrievalRequests(
                 $request,

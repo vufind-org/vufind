@@ -132,7 +132,7 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
         // Set up configuration:
         $this->container->set(
             \VuFind\Config\ConfigManagerInterface::class,
-            $this->getMockConfigManager(compact('config'))
+            $this->getMockConfigManager(['config' => $config])
         );
 
         // Set up other dependencies:

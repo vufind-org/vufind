@@ -120,7 +120,7 @@ class ProfileAction extends AbstractAccountAction
         }
 
         // Begin building template params:
-        $templateParams = compact('user');
+        $templateParams = ['user' => $user];
 
         $patron = $this->getHelper(LoginHelper::class)->catalogLogin($request, $response, false);
         if (is_array($patron)) {

@@ -71,7 +71,7 @@ class LintMarcCommandTest extends \PHPUnit\Framework\TestCase
         $command = new LintMarcCommand();
         $commandTester = new CommandTester($command);
         $filename = __DIR__ . '/../../../../../../../../tests/data/heb.mrc';
-        $commandTester->execute(compact('filename'));
+        $commandTester->execute(['filename' => $filename]);
         $expected = <<<EXPECTED
             Checking record 1 (001 = testbug1)...
             Warnings: 245: Must end with . (period).

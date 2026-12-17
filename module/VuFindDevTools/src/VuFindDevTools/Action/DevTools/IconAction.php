@@ -72,6 +72,6 @@ class IconAction extends AbstractTemplateRenderingAction
         $config = $this->themeInfo->getMergedConfig('icons');
         $aliases = array_keys($config['aliases'] ?? []);
         sort($aliases);
-        return $this->renderTemplate($request, $response, compact('aliases'));
+        return $this->renderTemplate($request, $response, ['aliases' => $aliases]);
     }
 }

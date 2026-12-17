@@ -258,16 +258,7 @@ class StorageRetrievalRequestAction extends AbstractRecordAction implements Tran
         $helpText = $helpTextHtml = $checkRequests['helpText'];
 
         $templateParams = $this->getTemplateParams(
-            compact(
-                'gatheredDetails',
-                'pickup',
-                'defaultPickup',
-                'homeLibrary',
-                'extraFields',
-                'defaultRequiredDate',
-                'helpText',
-                'helpTextHtml'
-            )
+            ['gatheredDetails' => $gatheredDetails, 'pickup' => $pickup, 'defaultPickup' => $defaultPickup, 'homeLibrary' => $homeLibrary, 'extraFields' => $extraFields, 'defaultRequiredDate' => $defaultRequiredDate, 'helpText' => $helpText, 'helpTextHtml' => $helpTextHtml]
         );
 
         return $this->renderTemplate($request, $response, $templateParams, 'record/storageretrievalrequest');

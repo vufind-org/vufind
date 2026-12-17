@@ -69,7 +69,7 @@ class DisplaySettingsAction extends AbstractDeveloperSettingsAction
         return $this->renderTemplate(
             $request,
             $response,
-            compact('apiKeys', 'createAllowed')
+            ['apiKeys' => $apiKeys, 'createAllowed' => $createAllowed]
         );
     }
 }

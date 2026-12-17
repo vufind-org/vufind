@@ -631,7 +631,7 @@ class Backend extends AbstractBackend
                 $custid = $autoresult['CustId'];
                 $url = $autoresult['Url'];
 
-                $autocompleteData = compact('token', 'expiration', 'url', 'custid');
+                $autocompleteData = ['token' => $token, 'expiration' => $expiration, 'url' => $url, 'custid' => $custid];
                 // store token, expiration, url and custid in cache.
                 $this->cache->setItem('edsAutocomplete', $autocompleteData);
             }

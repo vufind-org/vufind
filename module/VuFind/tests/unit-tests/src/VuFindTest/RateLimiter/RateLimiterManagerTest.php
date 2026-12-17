@@ -126,7 +126,7 @@ class RateLimiterManagerTest extends \PHPUnit\Framework\TestCase
                 'general' => [],
             ]
         );
-        $event = $this->getEvent(compact('controller', 'action'), $query);
+        $event = $this->getEvent(['controller' => $controller, 'action' => $action], $query);
         $this->assertSame($expected, $manager->getPolicyIdForEvent($event));
     }
 

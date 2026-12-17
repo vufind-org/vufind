@@ -121,7 +121,7 @@ class ListAction extends AbstractHoldAction
 
         // Process cancel requests if necessary:
         $holdsHelper = $this->getHelper(HoldsHelper::class);
-        $cancelStatus = $this->ilsConnection->checkFunction('cancelHolds', compact('patron'));
+        $cancelStatus = $this->ilsConnection->checkFunction('cancelHolds', ['patron' => $patron]);
         $cancelResults = $cancelStatus
             ? $holdsHelper->cancelHolds($request, $response, $this->ilsConnection, $patron)
             : [];
@@ -200,7 +200,7 @@ class ListAction extends AbstractHoldAction
 
         $driversNeeded = $hiddenHolds = [];
         $holdsHelper->resetValidation();
-        $holdConfig = $this->ilsConnection->checkFunction('Holds', compact('patron'));
+        $holdConfig = $this->ilsConnection->checkFunction('Holds', ['patron' => $patron]);
         foreach ($result['records'] as $i => $current) {
             // Add cancel details if appropriate:
             $current = $holdsHelper->addCancelDetails(

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
-use Rector\CodeQuality\Rector\Equal\UseIdenticalOverEqualWithSameTypeRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
 use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
@@ -45,8 +44,7 @@ return RectorConfig::configure()
     ->withRules([
         RemoveUselessReturnTagRector::class,
         RemoveUselessVarTagRector::class,
-        UseIdenticalOverEqualWithSameTypeRector::class,
     ])
     ->withTypeCoverageLevel(1)
     ->withDeadCodeLevel(6)
-    ->withCodeQualityLevel(23);
+    ->withCodeQualityLevel(28);

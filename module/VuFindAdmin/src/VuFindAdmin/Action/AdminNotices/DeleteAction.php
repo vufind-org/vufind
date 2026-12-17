@@ -66,7 +66,7 @@ class DeleteAction extends AbstractNoticeAction
             return $this->renderTemplate(
                 $request,
                 $response,
-                compact('notice'),
+                ['notice' => $notice],
                 'admin/notices/delete'
             );
         }

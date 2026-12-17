@@ -140,7 +140,7 @@ class HTMLTree extends AbstractBase implements \VuFind\I18n\Translator\Translato
             $this->augmentNodeData($nodes, $context, $selectedID);
             return $this->viewRenderer->render(
                 'hierarchy/tree.phtml',
-                compact('nodes', 'context', 'hierarchyID', 'driver', 'selectedID', 'options')
+                ['nodes' => $nodes, 'context' => $context, 'hierarchyID' => $hierarchyID, 'driver' => $driver, 'selectedID' => $selectedID, 'options' => $options]
             );
         }
         return false;

@@ -144,6 +144,6 @@ class VerifyRecoveryOtpAction extends AbstractAccountAction
             $this->getHelper(FlashMessagesHelper::class)->addErrorMessage('authentication_error_invalid');
         }
 
-        return $this->renderTemplate($request, $response, compact('authData'));
+        return $this->renderTemplate($request, $response, ['authData' => $authData]);
     }
 }

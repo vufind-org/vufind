@@ -90,7 +90,7 @@ class SchemaOrg
      */
     public function getLink(string $href, string $property, array $attributes = []): string
     {
-        return $this->getTag('link', compact('href', 'property') + $attributes);
+        return $this->getTag('link', ['href' => $href, 'property' => $property] + $attributes);
     }
 
     /**
@@ -102,7 +102,7 @@ class SchemaOrg
      */
     public function getMeta(string $property, string $content, array $attributes = []): string
     {
-        return $this->getTag('meta', compact('property', 'content') + $attributes);
+        return $this->getTag('meta', ['property' => $property, 'content' => $content] + $attributes);
     }
 
     /**

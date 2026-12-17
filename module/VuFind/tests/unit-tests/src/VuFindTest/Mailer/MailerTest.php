@@ -76,7 +76,7 @@ class MailerTest extends \PHPUnit\Framework\TestCase
                 'dsn' => 'esmtp://foo@bar/',
             ],
         ];
-        $cm = $this->getMockConfigManager(compact('config'));
+        $cm = $this->getMockConfigManager(['config' => $config]);
         $sm = new MockContainer($this);
         $sm->set(\VuFind\Config\ConfigManagerInterface::class, $cm);
         $factory = new MailerFactory();

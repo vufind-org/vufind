@@ -139,7 +139,7 @@ class DefaultRecord extends AbstractBase
         } else {
             $itemPrefix = $itemSuffix = '';
         }
-        return compact('itemPrefix', 'itemSuffix') + [
+        return ['itemPrefix' => $itemPrefix, 'itemSuffix' => $itemSuffix] + [
             'translate' => true,
             'translationTextDomain' => 'ISO639-3::',
         ];

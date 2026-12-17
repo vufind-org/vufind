@@ -141,7 +141,7 @@ class HoldAction extends AbstractRecordAction implements TranslatorAwareInterfac
         }
 
         // If we're not supposed to be here, give up now!
-        $checkHolds = $this->ilsConnection->checkFunction('Holds', compact('id', 'patron'));
+        $checkHolds = $this->ilsConnection->checkFunction('Holds', ['id' => $id, 'patron' => $patron]);
         if (!$checkHolds) {
             return $this->redirectToRecord();
         }
@@ -366,21 +366,7 @@ class HoldAction extends AbstractRecordAction implements TranslatorAwareInterfac
         $helpText = $helpTextHtml = $checkHolds['helpText'];
 
         $templateParams = $this->getTemplateParams(
-            compact(
-                'gatheredDetails',
-                'pickup',
-                'defaultPickup',
-                'homeLibrary',
-                'extraHoldFields',
-                'defaultStartDate',
-                'defaultRequiredDate',
-                'requestGroups',
-                'defaultRequestGroup',
-                'requestGroupNeeded',
-                'proxiedUsers',
-                'helpText',
-                'helpTextHtml'
-            )
+            ['gatheredDetails' => $gatheredDetails, 'pickup' => $pickup, 'defaultPickup' => $defaultPickup, 'homeLibrary' => $homeLibrary, 'extraHoldFields' => $extraHoldFields, 'defaultStartDate' => $defaultStartDate, 'defaultRequiredDate' => $defaultRequiredDate, 'requestGroups' => $requestGroups, 'defaultRequestGroup' => $defaultRequestGroup, 'requestGroupNeeded' => $requestGroupNeeded, 'proxiedUsers' => $proxiedUsers, 'helpText' => $helpText, 'helpTextHtml' => $helpTextHtml]
         );
         return $this->renderTemplate($request, $response, $templateParams, 'record/hold');
     }

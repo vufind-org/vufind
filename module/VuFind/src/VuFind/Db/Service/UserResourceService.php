@@ -94,7 +94,7 @@ class UserResourceService extends AbstractDbService implements
             . 'JOIN ' . ResourceEntityInterface::class . ' r WITH r.id = ur.resource '
             . 'WHERE r.source = :source AND r.recordId = :recordId ';
 
-        $parameters = compact('source', 'recordId');
+        $parameters = ['source' => $source, 'recordId' => $recordId];
         if (null !== $userOrId) {
             $dql .= 'AND ur.user = :user ';
             $parameters['user'] = $this->getDoctrineReference(UserEntityInterface::class, $userOrId);
@@ -140,7 +140,7 @@ class UserResourceService extends AbstractDbService implements
         $resource = $this->getDoctrineReference(ResourceEntityInterface::class, $resourceOrId);
         $user = $this->getDoctrineReference(UserEntityInterface::class, $userOrId);
         $list = $this->getDoctrineReference(UserListEntityInterface::class, $listOrId);
-        $params = compact('resource', 'list', 'user');
+        $params = ['resource' => $resource, 'list' => $list, 'user' => $user];
         $result = $this->entityManager->getRepository(UserResourceEntityInterface::class)
             ->findOneBy($params);
 
@@ -173,7 +173,7 @@ class UserResourceService extends AbstractDbService implements
         $user = $this->getDoctrineReference(UserEntityInterface::class, $userOrId);
         $dql = 'DELETE FROM ' . UserResourceEntityInterface::class . ' ur ';
         $dqlWhere = ['ur.user = :user '];
-        $parameters = compact('user');
+        $parameters = ['user' => $user];
         if (null !== $resourceId) {
             $dqlWhere[] = ' ur.resource IN (:resource_id) ';
             $parameters['resource_id'] = (array)$resourceId;
@@ -206,7 +206,7 @@ class UserResourceService extends AbstractDbService implements
     {
         $dql = 'UPDATE ' . UserResourceEntityInterface::class . ' e '
             . 'SET e.resource = :new WHERE e.resource = :old';
-        $parameters = compact('new', 'old');
+        $parameters = ['new' => $new, 'old' => $old];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         $query->execute();

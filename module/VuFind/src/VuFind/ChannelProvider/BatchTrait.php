@@ -93,7 +93,7 @@ trait BatchTrait
             self::calcBatchSize($itemsPerRow, $rowsPerPage),
             $maxBatchSize,
         );
-        return compact('itemsPerRow', 'rowsPerPage', 'maxBatchSize', 'batchSize');
+        return ['itemsPerRow' => $itemsPerRow, 'rowsPerPage' => $rowsPerPage, 'maxBatchSize' => $maxBatchSize, 'batchSize' => $batchSize];
     }
 
     /**

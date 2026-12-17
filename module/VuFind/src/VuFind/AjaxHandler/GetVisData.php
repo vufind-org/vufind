@@ -130,6 +130,6 @@ class GetVisData extends AbstractBase
         $dateFacets = empty($rawDateFacets) ? [] : explode(':', $rawDateFacets);
         $fields = $this->processDateFacets($this->results, $filters, $dateFacets);
         $facets = $this->processFacetValues($filters, $fields);
-        return $this->formatResponse(compact('facets'));
+        return $this->formatResponse(['facets' => $facets]);
     }
 }

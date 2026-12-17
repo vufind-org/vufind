@@ -64,7 +64,7 @@ class PaymentFeeService extends AbstractDbService implements PaymentFeeServiceIn
     {
         $dql = 'SELECT pf FROM ' . PaymentFeeEntityInterface::class
             . ' pf WHERE pf.payment = :payment';
-        $parameters = compact('payment');
+        $parameters = ['payment' => $payment];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         return $query->getResult();
@@ -81,7 +81,7 @@ class PaymentFeeService extends AbstractDbService implements PaymentFeeServiceIn
     {
         $dql = 'SELECT pf.fineId FROM ' . PaymentFeeEntityInterface::class
             . " pf WHERE pf.payment = :payment AND pf.fineId != ''";
-        $parameters = compact('payment');
+        $parameters = ['payment' => $payment];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         return $query->getSingleColumnResult();

@@ -283,7 +283,7 @@ class Record implements DbServiceAwareInterface
         }
         return $this->renderTemplate(
             'list-entry.phtml',
-            compact('list', 'user', 'lists', 'recordNumber') + [
+            ['list' => $list, 'user' => $user, 'lists' => $lists, 'recordNumber' => $recordNumber] + [
                 'driver' => $this->driver,
             ]
         );
@@ -561,7 +561,7 @@ class Record implements DbServiceAwareInterface
      */
     public function getCheckbox($idPrefix = '', $formAttr = false, $number = null)
     {
-        $context = compact('number') + [
+        $context = ['number' => $number] + [
             'id' => $this->getUniqueIdWithSourcePrefix(),
             'checkboxElementId' => $this->getUniqueHtmlElementId($idPrefix),
             'prefix' => $idPrefix,
@@ -628,7 +628,7 @@ class Record implements DbServiceAwareInterface
         $linkAttributes = is_string($link)
             ? ['href' => $link]
             : (is_array($link) ? $link : []);
-        $details = compact('linkAttributes', 'context') + [
+        $details = ['linkAttributes' => $linkAttributes, 'context' => $context] + [
             'driver' => $this->driver, 'cover' => false, 'size' => false,
             'linkPreview' => $this->getPreviewCoverLinkSetting($context),
         ];

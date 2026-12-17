@@ -123,7 +123,7 @@ class EditItemAction extends AbstractListsAction
             }
         }
 
-        return $this->renderTemplate($request, $response, compact('driver', 'lists', 'savedData', 'listID'));
+        return $this->renderTemplate($request, $response, ['driver' => $driver, 'lists' => $lists, 'savedData' => $savedData, 'listID' => $listID]);
     }
 
     /**

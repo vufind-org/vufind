@@ -280,7 +280,7 @@ class ChannelLoader
         }
 
         // Return context array:
-        return $this->addConfigToContext(compact('token', 'channels'));
+        return $this->addConfigToContext(['token' => $token, 'channels' => $channels]);
     }
 
     /**
@@ -326,7 +326,7 @@ class ChannelLoader
         }
 
         // Return context array:
-        return $this->addConfigToContext(compact('driver', 'channels', 'token', 'configSections'));
+        return $this->addConfigToContext(['driver' => $driver, 'channels' => $channels, 'token' => $token, 'configSections' => $configSections]);
     }
 
     /**
@@ -356,6 +356,6 @@ class ChannelLoader
         $channels = $this->getChannelsFromResults($providers, $results, $token);
 
         // Return context array:
-        return $this->addConfigToContext(compact('results', 'lookfor', 'channels', 'token'));
+        return $this->addConfigToContext(['results' => $results, 'lookfor' => $lookfor, 'channels' => $channels, 'token' => $token]);
     }
 }

@@ -3276,7 +3276,7 @@ class SierraRest extends AbstractBase implements
      */
     protected function putCachedRecordData(string $cacheId, array $fields, array $data, int $ttl): void
     {
-        $this->putCachedData($cacheId, compact('data', 'fields'), $ttl);
+        $this->putCachedData($cacheId, ['data' => $data, 'fields' => $fields], $ttl);
     }
 
     /**

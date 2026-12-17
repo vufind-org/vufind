@@ -62,7 +62,7 @@ class HomeAction extends AbstractCombinedSearchAndResultsAction
         return $this->renderTemplate(
             $this->request,
             $this->response,
-            $this->createTemplateParams(compact('blocks'))
+            $this->createTemplateParams(['blocks' => $blocks])
         );
     }
 }

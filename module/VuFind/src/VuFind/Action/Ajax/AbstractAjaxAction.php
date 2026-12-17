@@ -88,7 +88,7 @@ abstract class AbstractAjaxAction extends AbstractAction implements TranslatorAw
                 return $responseHelper->getAjaxResponse(
                     $response,
                     $type,
-                    'application/json' === $type ? compact('data') : $data,
+                    'application/json' === $type ? ['data' => $data] : $data,
                     $httpStatus,
                 );
             } catch (\Exception $e) {
@@ -101,7 +101,7 @@ abstract class AbstractAjaxAction extends AbstractAction implements TranslatorAw
         return $responseHelper->getAjaxResponse(
             $response,
             $type,
-            'application/json' === $type ? compact('data') : $data,
+            'application/json' === $type ? ['data' => $data] : $data,
             HttpStatus::BAD_REQUEST
         );
     }

@@ -1935,7 +1935,7 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
                 ? $opacUrl . urlencode($id)
                 : str_replace('%%id%%', urlencode($id), $opacUrl);
             $desc = $this->translate('view_in_opac');
-            $links[] = compact('url', 'desc');
+            $links[] = ['url' => $url, 'desc' => $desc];
         }
         return $links;
     }

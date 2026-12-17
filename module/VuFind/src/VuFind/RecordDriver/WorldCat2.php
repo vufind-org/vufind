@@ -564,7 +564,7 @@ class WorldCat2 extends DefaultRecord
         return array_map(
             function ($series) use ($separator) {
                 [$name, $number] = explode($separator, $series);
-                return compact('name', 'number');
+                return ['name' => $name, 'number' => $number];
             },
             array_unique($raw)
         );
@@ -612,7 +612,7 @@ class WorldCat2 extends DefaultRecord
             $retVal = array_merge($retVal, $matches[0] ?? []);
         }
         return array_map(
-            fn ($url) => compact('url'),
+            fn ($url) => ['url' => $url],
             $retVal
         );
     }

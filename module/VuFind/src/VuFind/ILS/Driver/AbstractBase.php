@@ -101,14 +101,7 @@ abstract class AbstractBase implements DriverInterface
         Stringable|string|null $college = null,
         array $nonDefaultFields = []
     ): array {
-        $patron = compact(
-            'id',
-            'email',
-            'firstname',
-            'lastname',
-            'major',
-            'college'
-        );
+        $patron = ['id' => $id, 'email' => $email, 'firstname' => $firstname, 'lastname' => $lastname, 'major' => $major, 'college' => $college];
         $this->debugDriverResult(__FUNCTION__, $patron, $nonDefaultFields);
         // Merge non default fields into the resulting patron array
         if ($nonDefaultFields) {
@@ -160,21 +153,7 @@ abstract class AbstractBase implements DriverInterface
         Stringable|string|null $home_library = null,
         array $nonDefaultFields = []
     ): array {
-        $profile = compact(
-            'firstname',
-            'lastname',
-            'birthdate',
-            'address1',
-            'address2',
-            'city',
-            'country',
-            'zip',
-            'phone',
-            'mobile_phone',
-            'expiration_date',
-            'group',
-            'home_library'
-        );
+        $profile = ['firstname' => $firstname, 'lastname' => $lastname, 'birthdate' => $birthdate, 'address1' => $address1, 'address2' => $address2, 'city' => $city, 'country' => $country, 'zip' => $zip, 'phone' => $phone, 'mobile_phone' => $mobile_phone, 'expiration_date' => $expiration_date, 'group' => $group, 'home_library' => $home_library];
         $this->debugDriverResult(__FUNCTION__, $profile, $nonDefaultFields);
 
         if ($nonDefaultFields) {

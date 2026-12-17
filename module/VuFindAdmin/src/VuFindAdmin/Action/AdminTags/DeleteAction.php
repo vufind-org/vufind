@@ -76,7 +76,7 @@ class DeleteAction extends AbstractTagsAction implements TranslatorAwareInterfac
                 'tag_id' => $this->getPostOrQueryParam('tag_id'),
             ] : [];
 
-        $originUrl = $this->routeHelper->getUrlFromRoute('admin/tags', compact('action'), $queryParams);
+        $originUrl = $this->routeHelper->getUrlFromRoute('admin/tags', ['action' => $action], $queryParams);
         $newUrl = $this->routeHelper->getUrlFromRoute('admin/tags', ['action' => 'Delete']);
         $confirm = (bool)$this->getPostParam('confirm', '0');
 

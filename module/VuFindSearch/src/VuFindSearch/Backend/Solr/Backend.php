@@ -442,7 +442,7 @@ class Backend extends AbstractBackend implements
 
         // Write!
         $connector->callWithHttpOptions(
-            is_int($timeout ?? null) ? compact('timeout') : [],
+            is_int($timeout ?? null) ? ['timeout' => $timeout] : [],
             'write',
             $doc,
             $handler,

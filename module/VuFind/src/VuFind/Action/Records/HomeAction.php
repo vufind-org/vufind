@@ -63,7 +63,7 @@ class HomeAction extends AbstractSearchAndResultsAction
         if (count($ids) == 1) {
             $details = $this->recordRouter->getTabRouteDetails($ids[0]);
             // forward print param, if necessary:
-            $queryParams = $print ? compact('print') : [];
+            $queryParams = $print ? ['print' => $print] : [];
             $target = $this->routeHelper->getUrlFromRoute($details['route'], $details['params'], $queryParams);
             return $this->getHelper(RedirectHelper::class)->redirectToUrl($response, $target);
         }

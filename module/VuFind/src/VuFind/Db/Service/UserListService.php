@@ -270,7 +270,7 @@ class UserListService extends AbstractDbService implements
     ): array {
         $dql = 'SELECT ul FROM ' . UserListEntityInterface::class . ' ul '
             . 'WHERE ul.id IN (:ids)';
-        $parameters = compact('ids');
+        $parameters = ['ids' => $ids];
         $this->addTypesCheck($dql, $parameters, $types);
 
         $query = $this->entityManager->createQuery(trim($dql));
@@ -301,7 +301,7 @@ class UserListService extends AbstractDbService implements
             . 'JOIN ' . ResourceEntityInterface::class . ' r WITH r.id = ur.resource '
             . 'WHERE r.recordId = :recordId AND r.source = :source ';
 
-        $parameters = compact('recordId', 'source');
+        $parameters = ['recordId' => $recordId, 'source' => $source];
         $this->addTypesCheck($dql, $parameters, $types);
 
         if (null !== $userOrId) {

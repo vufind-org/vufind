@@ -66,7 +66,7 @@ class ImageFactoryTest extends \PHPUnit\Framework\TestCase
         $config = [
             'Captcha' => $captchaConfig,
         ];
-        $container->set(ConfigManagerInterface::class, $this->getMockConfigManager(compact('config')));
+        $container->set(ConfigManagerInterface::class, $this->getMockConfigManager(['config' => $config]));
         $mockRegistry = $this->createMock(SessionContainerRegistry::class);
         $mockRegistry->method('get')->willReturn(new Container('test'));
         $container->set(SessionContainerRegistry::class, $mockRegistry);

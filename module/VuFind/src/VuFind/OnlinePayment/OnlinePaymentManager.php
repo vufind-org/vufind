@@ -264,7 +264,7 @@ class OnlinePaymentManager implements LoggerAwareInterface
             }
         }
 
-        return compact('resultCode', 'markedAsPaid');
+        return ['resultCode' => $resultCode, 'markedAsPaid' => $markedAsPaid];
     }
 
     /**
@@ -548,7 +548,7 @@ class OnlinePaymentManager implements LoggerAwareInterface
         }
 
         // Check if online payment is enabled for the ILS driver
-        if (!$this->ils->checkFunction('registerPayment', compact('patron'))) {
+        if (!$this->ils->checkFunction('registerPayment', ['patron' => $patron])) {
             $this->debug("registerPayment not available for $sourceIls");
             return [];
         }

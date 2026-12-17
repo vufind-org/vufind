@@ -72,7 +72,7 @@ class CleanHtml
         }
         $key = ($targetBlank ? 'blank' : 'noblank') . "_$context";
         if (!isset($this->purifiers[$key])) {
-            $this->purifiers[$key] = ($this->purifierFactory)(compact('targetBlank', 'context'));
+            $this->purifiers[$key] = ($this->purifierFactory)(['targetBlank' => $targetBlank, 'context' => $context]);
         }
         return $this->purifiers[$key]->purify($html);
     }

@@ -124,18 +124,7 @@ class HoldAction extends AbstractOverdriveAction implements LoggerAwareInterface
             $this->logWarning("Overdrive action not defined: $action");
         }
 
-        $templateParams = compact(
-            'od_id',
-            'rec_id',
-            'action',
-            'result',
-            'formats',
-            'cover',
-            'title',
-            'actionTitleCode',
-            'listAuthors',
-            'edition'
-        );
+        $templateParams = ['od_id' => $od_id, 'rec_id' => $rec_id, 'action' => $action, 'result' => $result, 'formats' => $formats, 'cover' => $cover, 'title' => $title, 'actionTitleCode' => $actionTitleCode, 'listAuthors' => $listAuthors, 'edition' => $edition];
 
         return $this->renderTemplate($request, $response, $templateParams, 'RecordDriver/SolrOverdrive/hold');
     }

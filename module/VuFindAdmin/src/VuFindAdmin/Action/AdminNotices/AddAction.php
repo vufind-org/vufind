@@ -65,7 +65,7 @@ class AddAction extends AbstractNoticeAction
             return $this->renderTemplate(
                 $request,
                 $response,
-                compact('formData'),
+                ['formData' => $formData],
                 'admin/notices/add'
             );
         }

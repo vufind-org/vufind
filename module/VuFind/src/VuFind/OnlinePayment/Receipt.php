@@ -153,18 +153,7 @@ class Receipt implements TranslatorAwareInterface
 
         $pdfHtml = $this->templateRenderer->renderTemplateAsString(
             template: 'OnlinePayment/receipt.phtml',
-            params: compact(
-                'payment',
-                'paidDate',
-                'sourceIls',
-                'businessId',
-                'contactInfo',
-                'creator',
-                'fees',
-                'paymentConfig',
-                'feeSpecificOrganizations',
-                'organizationBusinessIdMappings'
-            )
+            params: ['payment' => $payment, 'paidDate' => $paidDate, 'sourceIls' => $sourceIls, 'businessId' => $businessId, 'contactInfo' => $contactInfo, 'creator' => $creator, 'fees' => $fees, 'paymentConfig' => $paymentConfig, 'feeSpecificOrganizations' => $feeSpecificOrganizations, 'organizationBusinessIdMappings' => $organizationBusinessIdMappings]
         );
 
         $mpdf = new Mpdf([
@@ -240,7 +229,7 @@ class Receipt implements TranslatorAwareInterface
         $contactInfo = $this->getContactInfo($sourceIls);
         $messageContent = $this->templateRenderer->renderTemplateAsString(
             template: 'Email/receipt.phtml',
-            params: compact('user', 'patronProfile', 'payment', 'sourceIls', 'sourceName', 'contactInfo')
+            params: ['user' => $user, 'patronProfile' => $patronProfile, 'payment' => $payment, 'sourceIls' => $sourceIls, 'sourceName' => $sourceName, 'contactInfo' => $contactInfo]
         );
         $pdf = (new DataPart($data['pdf'], $data['filename'], 'application/pdf'))->asInline();
 

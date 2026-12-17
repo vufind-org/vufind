@@ -79,6 +79,6 @@ class DetailsAction extends AbstractAdminAction
         ResponseInterface $response,
     ): ResponseInterface {
         $feedbackEntity = $this->feedbackService->getFeedbackById((int)$this->getRouteParam('id'));
-        return $this->renderTemplate($request, $response, compact('feedbackEntity'), 'admin/feedback/details');
+        return $this->renderTemplate($request, $response, ['feedbackEntity' => $feedbackEntity], 'admin/feedback/details');
     }
 }

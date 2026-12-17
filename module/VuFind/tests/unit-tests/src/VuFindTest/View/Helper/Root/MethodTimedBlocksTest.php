@@ -139,6 +139,6 @@ class MethodTimedBlocksTest extends \PHPUnit\Framework\TestCase
 
         $dateTime = new DateTime(new Converter(), $translate);
 
-        return compact('transEsc', 'connection', 'dateTime');
+        return ['transEsc' => $transEsc, 'connection' => $connection, 'dateTime' => $dateTime];
     }
 }

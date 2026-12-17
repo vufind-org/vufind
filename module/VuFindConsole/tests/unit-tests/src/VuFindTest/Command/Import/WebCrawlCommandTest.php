@@ -117,7 +117,7 @@ class WebCrawlCommandTest extends \PHPUnit\Framework\TestCase
             ->with('SolrWeb');
         $config = [
             'Cache' => ['transform_cache_dir' => $cache ? $cacheDir : null],
-            'General' => compact('verbose'),
+            'General' => ['verbose' => $verbose],
             'Sitemaps' => ['url' => ['http://foo']],
         ];
         $command = $this->getMockCommand($importer, $solr, $config);

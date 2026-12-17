@@ -389,7 +389,7 @@ final class OnlinePaymentTest extends \VuFindTest\Integration\MinkTestCase
         $this->changeConfigs(
             [
                 'config' => $this->getConfigIniOverrides(false),
-                'Demo' => $this->getDemoIniOverrides() + $this->getDemoIniOverridesForPayment(compact('vatBreakdown')),
+                'Demo' => $this->getDemoIniOverrides() + $this->getDemoIniOverridesForPayment(['vatBreakdown' => $vatBreakdown]),
             ]
         );
 

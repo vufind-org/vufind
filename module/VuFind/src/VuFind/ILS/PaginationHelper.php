@@ -134,7 +134,7 @@ class PaginationHelper
             $ilsParams['limit'] = $limit;
         }
         $sortList = $this->getSortList($functionConfig, $sort);
-        return compact('page', 'limit', 'ilsPaging', 'ilsParams', 'sortList');
+        return ['page' => $page, 'limit' => $limit, 'ilsPaging' => $ilsPaging, 'ilsParams' => $ilsParams, 'sortList' => $sortList];
     }
 
     /**

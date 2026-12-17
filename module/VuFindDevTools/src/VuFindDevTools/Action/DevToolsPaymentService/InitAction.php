@@ -86,7 +86,7 @@ class InitAction extends AbstractPaymentServiceAction
         return $responseHelper->getAjaxResponse(
             $response,
             'application/json',
-            ['data' => compact('requestId', 'paymentUrl')]
+            ['data' => ['requestId' => $requestId, 'paymentUrl' => $paymentUrl]]
         );
     }
 }

@@ -110,7 +110,7 @@ class InjectHighlightingListenerTest extends \PHPUnit\Framework\TestCase
         $event = new Event(
             Service::EVENT_PRE,
             $this->backend,
-            compact('params', 'command')
+            ['params' => $params, 'command' => $command]
         );
         $this->listener->onSearchPre($event);
         $this->assertEquals(

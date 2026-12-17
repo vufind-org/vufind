@@ -168,7 +168,7 @@ class GetSearchResults extends \VuFind\AjaxHandler\AbstractBase implements
             return $this->formatResponse(['error' => 'Invalid request'], 400);
         }
         $elements = $this->getElements($request, $results);
-        return $this->formatResponse(compact('elements'));
+        return $this->formatResponse(['elements' => $elements]);
     }
 
     /**
@@ -374,7 +374,7 @@ class GetSearchResults extends \VuFind\AjaxHandler\AbstractBase implements
             childTemplates: [
                 [
                     'template' => 'layout/bare.phtml',
-                    'params' => compact('results'),
+                    'params' => ['results' => $results],
                 ],
             ]
         );

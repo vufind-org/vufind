@@ -99,6 +99,6 @@ class GetRecordTags extends AbstractBase
 
         $viewParams = ['tagList' => $tagList, 'loggedin' => (bool)$this->user, 'driver' => "$source|$id"];
         $html = $this->renderer->renderTemplateAsString($request, 'record/taglist', $viewParams);
-        return $this->formatResponse(compact('html'));
+        return $this->formatResponse(['html' => $html]);
     }
 }

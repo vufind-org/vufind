@@ -307,7 +307,7 @@ class Initializer
                 $selected = $selectedUI === $name;
                 $foundSelected = $foundSelected || $selected;
                 if (!empty($name)) {
-                    $options[] = compact('name', 'desc', 'selected');
+                    $options[] = ['name' => $name, 'desc' => $desc, 'selected' => $selected];
                 }
             }
             // If we have some options, but none are selected, we need to figure

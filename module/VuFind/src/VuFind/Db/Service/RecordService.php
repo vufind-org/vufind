@@ -60,7 +60,7 @@ class RecordService extends AbstractDbService implements RecordServiceInterface
         $dql = 'SELECT r '
             . 'FROM ' . RecordEntityInterface::class . ' r '
             . 'WHERE r.recordId = :id AND r.source = :source';
-        $parameters = compact('id', 'source');
+        $parameters = ['id' => $id, 'source' => $source];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         return $query->getOneOrNullResult();
@@ -83,7 +83,7 @@ class RecordService extends AbstractDbService implements RecordServiceInterface
         $dql = 'SELECT r '
             . 'FROM ' . RecordEntityInterface::class . ' r '
             . 'WHERE r.recordId IN (:ids) AND r.source = :source';
-        $parameters = compact('ids', 'source');
+        $parameters = ['ids' => $ids, 'source' => $source];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         $records = $query->getResult();
@@ -131,7 +131,7 @@ class RecordService extends AbstractDbService implements RecordServiceInterface
         $dql = 'DELETE FROM ' . RecordEntityInterface::class . ' r '
             . 'WHERE r.id IN (:ids)';
         $query = $this->entityManager->createQuery($dql);
-        $query->setParameters(compact('ids'));
+        $query->setParameters(['ids' => $ids]);
         $query->execute();
         return count($ids);
     }
@@ -148,7 +148,7 @@ class RecordService extends AbstractDbService implements RecordServiceInterface
     {
         $dql = 'DELETE FROM ' . RecordEntityInterface::class . ' r '
             . 'WHERE r.recordId = :id AND r.source = :source';
-        $parameters = compact('id', 'source');
+        $parameters = ['id' => $id, 'source' => $source];
         $query = $this->entityManager->createQuery($dql);
         $query->setParameters($parameters);
         $result = $query->execute();

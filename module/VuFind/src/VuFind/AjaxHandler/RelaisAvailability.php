@@ -75,6 +75,6 @@ class RelaisAvailability extends AbstractRelaisAction
         } else {
             $result = 'ok';
         }
-        return $this->formatResponse(compact('result'));
+        return $this->formatResponse(['result' => $result]);
     }
 }
