@@ -548,6 +548,11 @@ class GetItemStatuses extends AbstractBase implements
                 if (isset($a[$field], $b[$field])) {
                     $result = $a[$field] <=> $b[$field];
                 } elseif (method_exists($this, $field)) {
+                    if (!str_ends_with('SortCallback', $field)) {
+                        $message = 'Sorting method used for sorting statuses has to have a name ' .
+                            'ending with SortCallback "' . htmlentities($field) . '" does not.';
+                        $this->logError($message);
+                    }
                     try {
                         $result = call_user_func([$this, $field], $a, $b, $extras);
                     } catch (Throwable $e) {
@@ -576,7 +581,7 @@ class GetItemStatuses extends AbstractBase implements
      * @param array  $ids               Request ids
      * @param array  $record            Record to parse
      * @param string $callnumberSetting Setting for callnumber
-     * @param mixed  $locationSetting   Setting for location
+     * @param string $locationSetting   Setting for location
      * @param bool   $attachRecord      Whether to attach the record in the array
      */
     protected function parseRecordStatusFromIlsData(
@@ -586,13 +591,8 @@ class GetItemStatuses extends AbstractBase implements
         string $locationSetting,
         bool $attachRecord = false
     ): array {
-        if (
-            ($this->config['Record']['getStatusesSorting'] ?? 'false') !== 'false'
-        ) {
-            $this->sortStatuses(
-                $record,
-                $this->config['Record']['getStatusesSorting']
-            );
+        if (is_array($sortConfig = $this->config['Record']['getStatusesSorting'] ?? null)) {
+            $this->sortStatuses($record, $sortConfig);
         }
 
         // Check for errors
