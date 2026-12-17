@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for oai_resumption table
+ * Entity model interface for oai_resumption table.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Database
@@ -32,7 +32,7 @@ namespace VuFind\Db\Entity;
 use DateTime;
 
 /**
- * Entity model interface for oai_resumption table
+ * Entity model interface for oai_resumption table.
  *
  * @category VuFind
  * @package  Database
@@ -43,41 +43,43 @@ use DateTime;
 interface OaiResumptionEntityInterface extends EntityInterface
 {
     /**
-     * Id getter
-     *
-     * @return int
+     * Get identifier (returns null for an uninitialized or non-persisted object).
      */
-    public function getId(): int;
+    public function getId(): ?int;
 
     /**
-     * Resumption parameters setter
+     * Resumption parameters setter.
      *
      * @param ?string $params Resumption parameters.
-     *
-     * @return OaiResumptionEntityInterface
      */
-    public function setResumptionParameters(?string $params): OaiResumptionEntityInterface;
+    public function setResumptionParameters(?string $params): static;
 
     /**
      * Get resumption parameters.
-     *
-     * @return ?string
      */
     public function getResumptionParameters(): ?string;
 
     /**
+     * Set token used for identifying.
+     *
+     * @param string $token Generated token.
+     */
+    public function setToken(string $token): static;
+
+    /**
+     * Get token used for identifying.
+     */
+    public function getToken(): ?string;
+
+    /**
      * Expiry date setter.
      *
-     * @param Datetime $dateTime Expiration date
-     *
-     * @return OaiResumptionEntityInterface
+     * @param DateTime $dateTime Expiration date
      */
-    public function setExpiry(DateTime $dateTime): OaiResumptionEntityInterface;
+    public function setExpiry(DateTime $dateTime): static;
 
     /**
      * Get expiry date.
-     *
-     * @return DateTime
      */
     public function getExpiry(): DateTime;
 }

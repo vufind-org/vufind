@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Mobile Device Detection Wrapper
+ * Mobile Device Detection Wrapper.
  *
  * PHP version 8
  *
@@ -23,8 +23,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Theme
@@ -35,10 +35,11 @@
 
 namespace VuFindTheme;
 
-use uagent_info;
+use Detection\MobileDetect;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
- * Mobile Device Detection Wrapper
+ * Mobile Device Detection Wrapper.
  *
  * @category VuFind
  * @package  Theme
@@ -49,61 +50,26 @@ use uagent_info;
 class Mobile
 {
     /**
-     * Mobile detection object
-     *
-     * @var uagent_info
+     * Mobile detection object.
      */
-    protected $detector;
+    protected MobileDetect $detector;
 
     /**
-     * Are mobile themes enabled?
+     * Constructor.
      *
-     * @var bool
+     * @param ?MobileDetect $detector Detector object to wrap (null to create one)
      */
-    protected $enabled = false;
-
-    /**
-     * Constructor
-     *
-     * @param uagent_info $detector Detector object to wrap (null to create one)
-     */
-    public function __construct(uagent_info $detector = null)
+    #[Autowire]
+    public function __construct(?MobileDetect $detector = null)
     {
-        $this->detector = $detector ?? new uagent_info();
+        $this->detector = $detector ?? new MobileDetect();
     }
 
     /**
      * Function to detect if a mobile device is being used.
-     *
-     * @return bool
      */
-    public function detect()
+    public function detect(): bool
     {
-        // Do the most exhaustive device detection possible; other method calls
-        // may be used instead of DetectMobileLong if you want to target a narrower
-        // class of devices.
-        return $this->detector->DetectMobileLong();
-    }
-
-    /**
-     * Function to set enabled status of mobile themes.
-     *
-     * @param bool $enabled Are mobile themes enabled?
-     *
-     * @return void
-     */
-    public function enable($enabled = true)
-    {
-        $this->enabled = $enabled;
-    }
-
-    /**
-     * Function to check whether mobile theme is configured.
-     *
-     * @return bool
-     */
-    public function enabled()
-    {
-        return $this->enabled;
+        return $this->detector->isMobile();
     }
 }

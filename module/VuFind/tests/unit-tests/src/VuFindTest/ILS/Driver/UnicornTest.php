@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -32,7 +32,7 @@ namespace VuFindTest\ILS\Driver;
 use VuFind\ILS\Driver\Unicorn;
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * @category VuFind
  * @package  Tests
@@ -47,8 +47,6 @@ class UnicornTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -57,8 +55,6 @@ class UnicornTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test date formatting.
-     *
-     * @return void
      */
     public function testDateFormatting(): void
     {
@@ -71,8 +67,6 @@ class UnicornTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test MARC holdings parsing.
-     *
-     * @return void
      */
     public function testMarcParsing(): void
     {
@@ -90,7 +84,7 @@ class UnicornTest extends \VuFindTest\Unit\ILSDriverTestCase
             $this->callMethod($this->driver, 'getMarcHoldings', [$marc])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 [
                     'library_code' => 'library',

@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -41,13 +41,12 @@ namespace VuFind\Search\Factory;
 class SolrWebBackendFactory extends AbstractSolrBackendFactory
 {
     /**
-     * Constructor
+     * Constructor.
      */
     public function __construct()
     {
-        parent::__construct();
         $this->searchConfig = 'website';
-        $this->searchYaml = 'websearchspecs.yaml';
+        $this->searchSpecsConfig = 'websearchspecs';
         $this->facetConfig = 'website';
         $this->defaultIndexName = 'website';
     }
@@ -56,16 +55,19 @@ class SolrWebBackendFactory extends AbstractSolrBackendFactory
      * Get the callback for creating a record.
      *
      * Returns a callable or null to use RecordCollectionFactory's default method.
-     *
-     * @return callable|null
      */
     protected function getCreateRecordCallback(): ?callable
     {
-        $manager = $this->serviceLocator
-            ->get(\VuFind\RecordDriver\PluginManager::class);
+        $manager = $this->getService(\VuFind\RecordDriver\PluginManager::class);
         return function ($data) use ($manager) {
+            // Extract highlighting details injected earlier by
+            // \VuFindSearch\Backend\Solr\Response\Json\RecordCollectionFactory
+            $hl = $data['__highlight_details'] ?? [];
+            unset($data['__highlight_details']);
+
             $driver = $manager->get('SolrWeb');
             $driver->setRawData($data);
+            $driver->setHighlightDetails($hl);
             return $driver;
         };
     }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * List view helper
+ * List view helper.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -29,11 +29,13 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\Session\Container;
-use Laminas\View\Helper\AbstractHelper;
+use VuFind\Db\Entity\UserEntityInterface;
+use VuFind\Db\Entity\UserListEntityInterface;
+use VuFind\Db\Service\UserListServiceInterface;
+use VuFind\Favorites\FavoritesService;
 
 /**
- * List view helper
+ * List view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -41,37 +43,34 @@ use Laminas\View\Helper\AbstractHelper;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class UserList extends AbstractHelper
+class UserList
 {
     /**
-     * List mode (enabled or disabled)
+     * Constructor.
      *
-     * @var string
+     * @param FavoritesService         $favoritesService Favorites service
+     * @param UserListServiceInterface $userListService  List database service
+     * @param string                   $mode             List mode (enabled or disabled)
      */
-    protected $mode;
-
-    /**
-     * Session container for last list information.
-     *
-     * @var Container
-     */
-    protected $session;
-
-    /**
-     * Constructor
-     *
-     * @param Container $session Session container (must use same namespace as
-     * container provided to \VuFind\Db\Table\UserList)
-     * @param string    $mode    List mode (enabled or disabled)
-     */
-    public function __construct(Container $session, $mode = 'enabled')
-    {
-        $this->mode = $mode;
-        $this->session = $session;
+    public function __construct(
+        protected FavoritesService $favoritesService,
+        protected UserListServiceInterface $userListService,
+        protected string $mode = 'enabled'
+    ) {
     }
 
     /**
-     * Get mode
+     * Get lists with counts for the provided user.
+     *
+     * @param UserEntityInterface $user User owning lists
+     */
+    public function getUserListsAndCountsByUser(UserEntityInterface $user): array
+    {
+        return $this->userListService->getUserListsAndCountsByUser($user);
+    }
+
+    /**
+     * Get mode.
      *
      * @return string
      */
@@ -87,6 +86,25 @@ class UserList extends AbstractHelper
      */
     public function lastUsed()
     {
-        return $this->session->lastUsed ?? null;
+        return $this->favoritesService->getLastUsedList();
+    }
+
+    /**
+     * Is the provided user allowed to edit the provided list?
+     *
+     * @param ?UserEntityInterface    $user Logged-in user (null if none)
+     * @param UserListEntityInterface $list List to check
+     */
+    public function userCanEditList(?UserEntityInterface $user, UserListEntityInterface $list): bool
+    {
+        return $this->favoritesService->userCanEditList($user, $list);
+    }
+
+    /**
+     * Make helper invokable.
+     */
+    public function __invoke(): static
+    {
+        return $this;
     }
 }

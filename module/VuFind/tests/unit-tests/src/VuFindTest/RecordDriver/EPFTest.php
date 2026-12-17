@@ -1,7 +1,7 @@
 <?php
 
 /**
- * EDS Record Driver Test Class
+ * EDS Record Driver Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -35,7 +35,7 @@ namespace VuFindTest\RecordDriver;
 use VuFind\RecordDriver\EPF;
 
 /**
- * EPF Record Driver Test Class
+ * EPF Record Driver Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -50,8 +50,6 @@ class EPFTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getThumbnail for a record.
-     *
-     * @return void
      */
     public function testGetThumbnail(): void
     {
@@ -61,8 +59,6 @@ class EPFTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFullTextHoldings for a record.
-     *
-     * @return void
      */
     public function testGetFullTextHoldings(): void
     {
@@ -74,9 +70,19 @@ class EPFTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
+     * Test getIssns for a record.
+     */
+    public function testGetIssns(): void
+    {
+        $issns = $this->getDriverWithIdentifierData()->getISSNs();
+        $this->assertEquals(
+            ['19494998', '19495005'],
+            $issns
+        );
+    }
+
+    /**
      * Get a record driver with fake identifier data.
-     *
-     * @return EPF
      */
     protected function getDriverWithIdentifierData(): EPF
     {
@@ -84,6 +90,26 @@ class EPFTest extends \PHPUnit\Framework\TestCase
             [
                 'Header' => [
                     'PublicationId' => '1234-5678',
+                ],
+                'RecordInfo' => [
+                    'BibRecord' => [
+                        'BibEntity' => [
+                            'Identifiers' => [
+                                [
+                                    'Type' => 'issn-print',
+                                    'Value' => '19494998',
+                                ],
+                                [
+                                    'Type' => 'issn-online',
+                                    'Value' => '19495005',
+                                ],
+                                [
+                                    'Type' => 'ejsid',
+                                    'Value' => '723124',
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
                 'FullTextHoldings' => [
                     [
@@ -100,8 +126,6 @@ class EPFTest extends \PHPUnit\Framework\TestCase
      * Get a record driver with fake data.
      *
      * @param array $overrides Raw data for testing
-     *
-     * @return EPF
      */
     protected function getDriver($overrides = []): EPF
     {

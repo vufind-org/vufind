@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category Search
  * @package  Service
@@ -45,14 +45,13 @@ class ServerTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test an empty input.
-     *
-     * @return void
      */
     public function testEmptyInput(): void
     {
         $server = $this->getServer();
-        $this->assertTrue(
-            str_contains($server->getResponse(), '<error code="badVerb">Missing Verb Argument</error>')
+        $this->assertStringContainsString(
+            '<error code="badVerb">Missing Verb Argument</error>',
+            $server->getResponse()
         );
     }
 
@@ -60,8 +59,6 @@ class ServerTest extends \PHPUnit\Framework\TestCase
      * Get a server object.
      *
      * @param array $config Server configuration
-     *
-     * @return Server
      */
     protected function getServer($config = []): Server
     {
@@ -74,7 +71,7 @@ class ServerTest extends \PHPUnit\Framework\TestCase
         $server = new Server(
             $this->getMockResultsManager(),
             $this->getMockRecordLoader(),
-            $this->getMockTableManager(),
+            $this->getMockChangeTracker(),
             $this->getMockResumptionService()
         );
         $server->setRecordFormatter($this->getMockRecordFormatter());
@@ -82,9 +79,7 @@ class ServerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock results manager
-     *
-     * @return \VuFind\Search\Results\PluginManager
+     * Get a mock results manager.
      */
     protected function getMockResultsManager(): MockObject&\VuFind\Search\Results\PluginManager
     {
@@ -92,9 +87,7 @@ class ServerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock record loader
-     *
-     * @return \VuFind\Record\Loader
+     * Get a mock record loader.
      */
     protected function getMockRecordLoader(): MockObject&\VuFind\Record\Loader
     {
@@ -102,19 +95,15 @@ class ServerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock table manager
-     *
-     * @return MockObject&\VuFind\Db\Table\PluginManager
+     * Get a mock change tracker service.
      */
-    protected function getMockTableManager(): MockObject&\VuFind\Db\Table\PluginManager
+    protected function getMockChangeTracker(): MockObject&\VuFind\Db\Service\ChangeTrackerServiceInterface
     {
-        return $this->createMock(\VuFind\Db\Table\PluginManager::class);
+        return $this->createMock(\VuFind\Db\Service\ChangeTrackerServiceInterface::class);
     }
 
     /**
-     * Get a mock record formatter
-     *
-     * @return MockObject&\VuFindApi\Formatter\RecordFormatter
+     * Get a mock record formatter.
      */
     protected function getMockRecordFormatter(): MockObject&\VuFindApi\Formatter\RecordFormatter
     {
@@ -122,9 +111,7 @@ class ServerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock resumption Service
-     *
-     * @return MockObject&\VuFind\Db\Service\OaiResumptionService
+     * Get a mock resumption Service.
      */
     protected function getMockResumptionService(): MockObject&\VuFind\Db\Service\OaiResumptionService
     {

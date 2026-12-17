@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -31,6 +31,7 @@
 namespace VuFindTest\Mink;
 
 use Behat\Mink\Element\Element;
+use VuFindTest\Feature\SearchLimitTrait;
 
 use function intval;
 
@@ -46,25 +47,25 @@ use function intval;
  */
 class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
 {
+    use SearchLimitTrait;
+
     /**
-     * Selector for limit control
+     * Selector for limit control.
      *
      * @var string
      */
     protected $limitControlSelector = '#limit';
 
     /**
-     * Set up a search page with limits configured
+     * Set up a search page with limits configured.
      *
-     * @param string $limitParam Value of limit GET parameter
-     * @param string $options    limit_options setting for searches.ini
-     * @param string $default    default_limit setting for searches.ini
-     *
-     * @return Element
+     * @param string  $limitParam Value of limit GET parameter
+     * @param ?string $options    limit_options setting for searches.ini
+     * @param string  $default    default_limit setting for searches.ini
      */
     protected function setUpLimitedSearch(
         string $limitParam,
-        string $options = null,
+        ?string $options = null,
         string $default = '20'
     ): Element {
         $config = ['default_limit' => $default, 'limit_options' => $options];
@@ -86,52 +87,16 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
     {
         $text = $this->findCssAndGetText($page, '.search-stats strong');
         [, $actualSize] = explode(' - ', $text);
-        $this->assertEquals($size, intval($actualSize));
+        $this->assertSame($size, intval($actualSize));
     }
 
     /**
-     * Assert the contents and selected element of the limit control.
-     *
-     * @param Element $page    Current page
-     * @param int[]   $options Expected options
-     * @param int     $active  Expected active option
-     *
-     * @return void
-     */
-    protected function assertLimitControl(Element $page, array $options, int $active)
-    {
-        $limit = $this->findCss($page, $this->limitControlSelector);
-        $this->assertEquals((string)$active, $limit->getValue());
-        $optionElements
-            = $page->findAll('css', $this->limitControlSelector . ' option');
-        $callback = function (Element $element): string {
-            return intval($element->getText());
-        };
-        $actualOptions = array_map($callback, $optionElements);
-        $this->assertEquals($options, $actualOptions);
-    }
-
-    /**
-     * Assert that no limit control is present on the page.
-     *
-     * @param Element $page Current page
-     *
-     * @return void
-     */
-    protected function assertNoLimitControl(Element $page)
-    {
-        $this->assertNull($page->find('css', $this->limitControlSelector));
-    }
-
-    /**
-     * Check that first and last record of the results are correct
+     * Check that first and last record of the results are correct.
      *
      * @param Element $page  Current page
      * @param string  $first Expected first title
      * @param string  $last  Expected last title
      * @param int     $count Expected result count
-     *
-     * @return void
      */
     protected function assertResultTitles($page, string $first, string $last, int $count): void
     {
@@ -143,8 +108,6 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that default page size is 20, with no limit controls displayed.
-     *
-     * @return void
      */
     public function testDefaults(): void
     {
@@ -157,8 +120,6 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that a custom limit behaves as expected.
-     *
-     * @return void
      */
     public function testCustomLimits(): void
     {
@@ -175,8 +136,6 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that an invalid limit option sends us to the default value.
-     *
-     * @return void
      */
     public function testInvalidLimits(): void
     {
@@ -197,8 +156,6 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that non-numeric limit values in GET parameter are handled correctly.
-     *
-     * @return void
      */
     public function testNonNumericLimitValues(): void
     {
@@ -214,9 +171,7 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test the limit control
-     *
-     * @return void
+     * Test the limit control.
      */
     public function testLimitChange(): void
     {
@@ -231,7 +186,7 @@ class SearchLimitTest extends \VuFindTest\Integration\MinkTestCase
         $this->assertResultTitles($page, 'Test Publication 20021', 'Test Publication 20040', 20);
 
         // Change limit and verify:
-        $this->clickCss($page, $this->limitControlSelector . ' option', null, 1);
+        $this->setResultLimit($page, 40);
         $this->waitForPageLoad($page);
         // Check expected first and last record (page should be reset):
         $this->assertResultTitles($page, 'Test Publication 20001', 'Test Publication 20040', 40);

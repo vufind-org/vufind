@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -72,8 +72,6 @@ class Terms implements IteratorAggregate
 
     /**
      * Return aggregated iterator.
-     *
-     * @return Traversable
      */
     public function getIterator(): Traversable
     {
@@ -81,7 +79,7 @@ class Terms implements IteratorAggregate
     }
 
     /**
-     * Get terms for the specified field
+     * Get terms for the specified field.
      *
      * @param string $field Field name
      *

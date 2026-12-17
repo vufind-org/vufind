@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Language;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFind\I18n\ExtendedIniNormalizer;
 use VuFind\I18n\Translator\Loader\ExtendedIniReader;
@@ -48,7 +49,7 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\FixtureTrait;
 
     /**
-     * Language fixture directory
+     * Language fixture directory.
      *
      * @var string
      */
@@ -56,8 +57,6 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -66,10 +65,8 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that missing parameters yield an error message.
-     *
-     * @return void
      */
-    public function testWithoutParameters()
+    public function testWithoutParameters(): void
     {
         $this->expectException(
             \Symfony\Component\Console\Exception\RuntimeException::class
@@ -86,61 +83,67 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
+     * Data provider for testSuccessWithMinimalParameters().
+     */
+    public static function successWithMinimalParametersProvider(): \Iterator
+    {
+        yield 'double-quoted string' => ['foo'];
+        yield 'single-quoted string' => ['foo-quoted'];
+    }
+
+    /**
      * Test the simplest possible success case.
      *
-     * @return void
+     * @param string $domain Text domain to test with.
      */
-    public function testSuccessWithMinimalParameters()
+    #[\PHPUnit\Framework\Attributes\DataProvider('successWithMinimalParametersProvider')]
+    public function testSuccessWithMinimalParameters(string $domain): void
     {
-        $expectedPath = realpath($this->languageFixtureDir) . '/foo/en.ini';
+        $expectedPath = realpath($this->languageFixtureDir) . '/' . $domain . '/en.ini';
         $normalizer = $this->getMockNormalizer();
         $normalizer->expects($this->once())->method('normalizeFile')
-            ->with($this->equalTo($expectedPath));
+            ->with($expectedPath);
         $command = $this->getMockCommand($normalizer);
         $command->expects($this->once())->method('writeFileToDisk')
             ->with(
-                $this->equalTo($expectedPath),
-                $this->equalTo('')
+                $expectedPath,
+                ''
             );
         $commandTester = new CommandTester($command);
-        $commandTester->execute(['target' => 'foo::bar']);
-        $this->assertEquals("Processing en.ini...\n", $commandTester->getDisplay());
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $commandTester->execute(['target' => $domain . '::bar']);
+        $this->assertSame("Processing en.ini...\n", $commandTester->getDisplay());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
      * Test an attempt to delete a string that does not exist.
-     *
-     * @return void
      */
-    public function testDeletingNonExistentString()
+    public function testDeletingNonExistentString(): void
     {
         $command = $this->getMockCommand();
         $commandTester = new CommandTester($command);
         $commandTester->execute(['target' => 'foo::barzap']);
-        $this->assertEquals(
+        $this->assertSame(
             "Processing en.ini...\nSource key not found.\n",
             $commandTester->getDisplay()
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
-     * Get a mock command object
+     * Get a mock command object.
      *
-     * @param ExtendedIniNormalizer $normalizer  Normalizer for .ini files
-     * @param ExtendedIniReader     $reader      Reader for .ini files
-     * @param string                $languageDir Base language file directory
-     * @param array                 $methods     Methods to mock
-     *
-     * @return AddUsingTemplateCommand
+     * @param ?ExtendedIniNormalizer $normalizer  Normalizer for .ini files
+     * @param ?ExtendedIniReader     $reader      Reader for .ini files
+     * @param ?string                $languageDir Base language file directory
+     * @param array                  $methods     Methods to mock
      */
     protected function getMockCommand(
-        ExtendedIniNormalizer $normalizer = null,
-        ExtendedIniReader $reader = null,
-        $languageDir = null,
+        ?ExtendedIniNormalizer $normalizer = null,
+        ?ExtendedIniReader $reader = null,
+        ?string $languageDir = null,
         array $methods = ['writeFileToDisk']
-    ) {
+    ): DeleteCommand&MockObject {
         return $this->getMockBuilder(DeleteCommand::class)
             ->setConstructorArgs(
                 [
@@ -153,13 +156,11 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock normalizer object
+     * Get a mock normalizer object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ExtendedIniNormalizer
      */
-    protected function getMockNormalizer($methods = [])
+    protected function getMockNormalizer(array $methods = []): ExtendedIniNormalizer&MockObject
     {
         $builder = $this->getMockBuilder(ExtendedIniNormalizer::class)
             ->disableOriginalConstructor();
@@ -170,13 +171,11 @@ class DeleteCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock reader object
+     * Get a mock reader object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ExtendedIniReader
      */
-    protected function getMockReader($methods = [])
+    protected function getMockReader(array $methods = []): ExtendedIniReader&MockObject
     {
         return $this->getMockBuilder(ExtendedIniReader::class)
             ->disableOriginalConstructor()

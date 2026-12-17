@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ParentTemplate view helper Test Class
+ * ParentTemplate view helper Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -32,7 +32,7 @@ namespace VuFindTest\View\Helper;
 use VuFindTheme\View\Helper\ParentTemplate;
 
 /**
- * ParentTemplate view helper Test Class
+ * ParentTemplate view helper Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -45,35 +45,27 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\FixtureTrait;
 
     /**
-     * Path to theme fixtures
-     *
-     * @var string
+     * Path to theme fixtures.
      */
-    protected $fixturePath;
+    protected string $fixturePath;
 
     /**
-     * Constructor
-     *
-     * @return void
+     * Constructor.
      */
     public function setUp(): void
     {
-        $this->fixturePath
-            = realpath($this->getFixtureDir('VuFindTheme') . 'themes');
+        $this->fixturePath = realpath($this->getFixtureDir('VuFindTheme') . 'themes');
     }
 
     /**
      * Get a populated resource container for testing.
      *
      * @param array $stack Path stack
-     *
-     * @return ParentTemplate
      */
-    protected function getHelper($stack)
+    protected function getHelper(array $stack): ParentTemplate
     {
         // Get mock TemplateStack
-        $stackMock = $this->getMockBuilder(\Laminas\View\Resolver\TemplatePathStack::class)
-            ->disableOriginalConstructor()->getMock();
+        $stackMock = $this->createMock(\Laminas\View\Resolver\TemplatePathStack::class);
 
         $return = new \SplStack();
         foreach ($stack as $layer) {
@@ -81,9 +73,7 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
         }
         $return->rewind();
 
-        $stackMock->expects($this->any())
-            ->method('getPaths')
-            ->will($this->returnValue($return));
+        $stackMock->method('getPaths')->willReturn($return);
 
         // Make helper
         return new ParentTemplate($stackMock);
@@ -91,29 +81,25 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the basic parent function.
-     *
-     * @return void
      */
-    public function testParent()
+    public function testParent(): void
     {
         $helper = $this->getHelper(['parent', 'child']);
-        $this->assertEquals(
+        $this->assertSame(
             "{$this->fixturePath}/parent/templates/everything.phtml",
             $helper('everything.phtml')
         );
     }
 
     /**
-     * Test stack rewinding bug (VUFIND-1604)
-     *
-     * @return void
+     * Test stack rewinding bug (VUFIND-1604).
      */
-    public function testRepeatCalls()
+    public function testRepeatCalls(): void
     {
         $helper = $this->getHelper(['parent', 'child']);
 
         for ($i = 0; $i < 5; $i++) {
-            $this->assertEquals(
+            $this->assertSame(
                 "{$this->fixturePath}/parent/templates/foo/bar/child.phtml",
                 $helper('foo/bar/child.phtml')
             );
@@ -121,25 +107,21 @@ class ParentTemplateTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test deeper parent return
-     *
-     * @return void
+     * Test deeper parent return.
      */
-    public function testSkip()
+    public function testSkip(): void
     {
         $helper = $this->getHelper(['parent', 'noop', 'skip', 'child']);
-        $this->assertEquals(
+        $this->assertSame(
             "{$this->fixturePath}/parent/templates/everything.phtml",
             $helper('everything.phtml')
         );
     }
 
     /**
-     * Test thrown error
-     *
-     * @return void
+     * Test thrown error.
      */
-    public function testException()
+    public function testException(): void
     {
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('not found in parent themes: missing.phtml');

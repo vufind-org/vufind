@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  OAuth2
@@ -35,6 +35,7 @@ use VuFind\Db\Service\AccessTokenServiceInterface;
 use VuFind\Db\Service\UserServiceInterface;
 use VuFind\ILS\Connection;
 use VuFind\OAuth2\Entity\UserEntity;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * OpenID Connect repository implementation.
@@ -48,7 +49,7 @@ use VuFind\OAuth2\Entity\UserEntity;
 class IdentityRepository implements IdentityProviderInterface
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param UserServiceInterface        $userService        User service
      * @param AccessTokenServiceInterface $accessTokenService Access token service
@@ -57,9 +58,12 @@ class IdentityRepository implements IdentityProviderInterface
      * @param ILSAuthenticator            $ilsAuthenticator   ILS authenticator
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected UserServiceInterface $userService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected AccessTokenServiceInterface $accessTokenService,
         protected ?Connection $ils,
+        #[Autowire(config: 'OAuth2Server')]
         protected array $oauth2Config,
         protected ILSAuthenticator $ilsAuthenticator
     ) {

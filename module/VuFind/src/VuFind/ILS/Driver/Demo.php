@@ -10,7 +10,7 @@
  * PHP version 8
  *
  * Copyright (C) Villanova University 2007, 2022.
- * Copyright (C) The National Library of Finland 2014.
+ * Copyright (C) The National Library of Finland 2014-2025.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -22,8 +22,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  ILS_Drivers
@@ -35,12 +35,13 @@
 
 namespace VuFind\ILS\Driver;
 
-use ArrayObject;
 use Laminas\Http\Request as HttpRequest;
 use Laminas\Session\Container as SessionContainer;
 use VuFind\Date\DateException;
 use VuFind\Exception\ILS as ILSException;
-use VuFind\ILS\Logic\ItemStatus;
+use VuFind\ILS\Logic\AvailabilityStatus;
+use VuFind\ILS\Logic\AvailabilityStatusInterface;
+use VuFind\ILS\Logic\OnlinePaymentTrait;
 use VuFindSearch\Command\RandomCommand;
 use VuFindSearch\Query\Query;
 use VuFindSearch\Service as SearchService;
@@ -50,6 +51,7 @@ use function array_slice;
 use function count;
 use function in_array;
 use function is_callable;
+use function sprintf;
 use function strlen;
 
 /**
@@ -65,24 +67,25 @@ use function strlen;
 class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
 {
     use \VuFind\I18n\HasSorterTrait;
+    use OnlinePaymentTrait;
 
     /**
-     * Catalog ID used to distinquish between multiple Demo driver instances with the
-     * MultiBackend driver
+     * Catalog ID used to distinguish between multiple Demo driver instances with the
+     * MultiBackend driver.
      *
      * @var string
      */
     protected $catalogId = 'demo';
 
     /**
-     * Connection used when getting random bib ids from Solr
+     * Connection used when getting random bib ids from Solr.
      *
      * @var SearchService
      */
     protected $searchService;
 
     /**
-     * Total count of records in the Solr index (used for random bib lookup)
+     * Total count of records in the Solr index (used for random bib lookup).
      *
      * @var int
      */
@@ -110,11 +113,11 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     protected $request;
 
     /**
-     * Should we return bib IDs in MyResearch responses?
+     * Should we return bib IDs in responses?
      *
      * @var bool
      */
-    protected $idsInMyResearch = true;
+    protected $useRecordIds = true;
 
     /**
      * Should we support Storage Retrieval Requests?
@@ -131,14 +134,14 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     protected $ILLRequests = true;
 
     /**
-     * Date converter object
+     * Date converter object.
      *
      * @var \VuFind\Date\Converter
      */
     protected $dateConverter;
 
     /**
-     * Failure probability settings
+     * Failure probability settings.
      *
      * @var array
      */
@@ -166,7 +169,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     protected $instructors = ['Instructor A', 'Instructor B', 'Instructor C'];
 
     /**
-     * Item and pick up locations
+     * Item and pick up locations.
      *
      * @var array
      */
@@ -186,27 +189,27 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     ];
 
     /**
-     * Default pickup location
+     * Default pickup location.
      *
      * @var string
      */
     protected $defaultPickUpLocation;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \VuFind\Date\Converter $dateConverter  Date converter object
      * @param SearchService          $ss             Search service
      * @param callable               $sessionFactory Factory function returning
      * SessionContainer object for fake data to simulate consistency and reduce Solr
      * hits
-     * @param HttpRequest            $request        HTTP request object (optional)
+     * @param ?HttpRequest           $request        HTTP request object (optional)
      */
     public function __construct(
         \VuFind\Date\Converter $dateConverter,
         SearchService $ss,
         $sessionFactory,
-        HttpRequest $request = null
+        ?HttpRequest $request = null
     ) {
         $this->dateConverter = $dateConverter;
         $this->searchService = $ss;
@@ -231,8 +234,8 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
         if (isset($this->config['Catalog']['id'])) {
             $this->catalogId = $this->config['Catalog']['id'];
         }
-        if (isset($this->config['Catalog']['idsInMyResearch'])) {
-            $this->idsInMyResearch = $this->config['Catalog']['idsInMyResearch'];
+        if (isset($this->config['Catalog']['useRecordIds'])) {
+            $this->useRecordIds = $this->config['Catalog']['useRecordIds'];
         }
         if (isset($this->config['Catalog']['storageRetrievalRequests'])) {
             $this->storageRetrievalRequests
@@ -250,6 +253,22 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
             $this->defaultPickUpLocation = false;
         }
         $this->checkIntermittentFailure();
+    }
+
+    /**
+     * Helper method to determine whether or not a certain method can be
+     * called on this driver. Required method for any smart drivers.
+     *
+     * @param string $method The name of the called method.
+     * @param array  $params Array of passed parameters
+     *
+     * @return bool True if the method can be called with the given parameters,
+     * false otherwise.
+     */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    public function supportsMethod($method, $params)
+    {
+        return is_callable([$this, $method]);
     }
 
     /**
@@ -302,7 +321,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
         }
 
         // Make it more likely we have a single service than many:
-        $count = rand(1, 5) == 1 ? rand(1, count($services)) : 1;
+        $count = rand(1, 5) === 1 ? rand(1, count($services)) : 1;
         $keys = (array)array_rand($services, $count);
         $fakeServices = [];
 
@@ -392,7 +411,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
             throw new \Exception("Problem retrieving random record from $source.");
         }
         $record = current($result->getRecords());
-        return [$record->getUniqueId(), $record->getTitle()];
+        return [$record->getUniqueID(), $record->getTitle()];
     }
 
     /**
@@ -435,9 +454,8 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed A boolean false if no blocks are in place and an array
      * of block reasons if blocks are in place
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getRequestBlocks($patron)
     {
         return $this->isFailing(__METHOD__, 10)
@@ -451,9 +469,8 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed A boolean false if no blocks are in place and an array
      * of block reasons if blocks are in place
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getAccountBlocks($patron)
     {
         return $this->isFailing(__METHOD__, 10)
@@ -461,29 +478,29 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Generates a random, fake holding array
+     * Generates a random, fake holding array.
      *
      * @param string $id     set id
      * @param string $number set number for multiple items
-     * @param array  $patron Patron data
+     * @param ?array $patron Patron data
      *
      * @return array
      */
-    protected function getRandomHolding($id, $number, array $patron = null)
+    protected function getRandomHolding($id, $number, ?array $patron = null)
     {
         $status = $this->getFakeStatus();
         $location = $this->getFakeLoc();
         $locationhref = ($location === 'Campus A') ? 'http://campus-a' : false;
         switch ($status) {
             case 'Uncertain':
-                $availability = ItemStatus::STATUS_UNCERTAIN;
+                $availability = AvailabilityStatusInterface::STATUS_UNCERTAIN;
                 break;
             case 'Available':
                 if (rand(1, 2) === 1) {
                     // Legacy boolean value
                     $availability = true;
                 } else {
-                    $availability = ItemStatus::STATUS_AVAILABLE;
+                    $availability = AvailabilityStatusInterface::STATUS_AVAILABLE;
                     $status = 'Item in Library';
                 }
                 break;
@@ -492,7 +509,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                     // Legacy boolean value
                     $availability = false;
                 } else {
-                    $availability = ItemStatus::STATUS_UNAVAILABLE;
+                    $availability = AvailabilityStatusInterface::STATUS_UNAVAILABLE;
                 }
                 break;
         }
@@ -511,7 +528,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
             'callnumber_prefix' => $this->getFakeCallNumPrefix(),
             'duedate'      => '',
             'is_holdable'  => true,
-            'addLink'      => $patron ? true : false,
+            'addLink'      => (bool)$patron,
             'level'        => 'copy',
             'storageRetrievalRequest' => 'auto',
             'addStorageRetrievalRequestLink' => $patron ? 'check' : false,
@@ -564,17 +581,22 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * @param string $requestType Request type (Holds, StorageRetrievalRequests or
      * ILLRequests)
      *
-     * @return ArrayObject List of requests
+     * @return array List of requests
      */
     protected function createRequestList($requestType)
     {
+        $key = strtolower($requestType);
+        if ($records = $this->config['Records'][$key] ?? null) {
+            return json_decode($records, true);
+        }
+
         // How many items are there?  %10 - 1 = 10% chance of none,
         // 90% of 1-9 (give or take some odd maths)
         $items = rand() % 10 - 1;
 
         $requestGroups = $this->getRequestGroups(null, null);
 
-        $list = new ArrayObject();
+        $list = [];
         for ($i = 0; $i < $items; $i++) {
             $location = $this->getFakeLoc(false);
             $randDays = rand() % 10;
@@ -593,7 +615,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
             ];
             // Inject a random identifier of some sort:
             $currentItem += $this->getRandomItemIdentifier();
-            if ($i == 2 || rand() % 5 == 1) {
+            if ($i === 2 || rand() % 5 === 1) {
                 // Mimic an ILL request
                 $currentItem['id'] = "ill_request_$i";
                 $currentItem['title'] = "ILL Hold Title $i";
@@ -601,9 +623,9 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                 $currentItem['institution_name'] = 'ILL Library';
                 $currentItem['institution_dbkey'] = 'ill_institution';
             } else {
-                if ($this->idsInMyResearch) {
+                if ($this->useRecordIds) {
                     [$currentItem['id'], $currentItem['title']]
-                        = $this->getRandomBibIdAndtitle();
+                        = $this->getRandomBibIdAndTitle();
                     $currentItem['source'] = $this->getRecordSource();
                 } else {
                     $currentItem['title'] = 'Demo Title ' . $i;
@@ -619,7 +641,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                 } else {
                     $currentItem['available'] = true;
                     $currentItem['in_transit'] = false;
-                    if (rand() % 3 != 1) {
+                    if (rand() % 3 !== 1) {
                         $lastDate = strtotime('now + 3 days');
                         $currentItem['last_pickup_date'] = $this->dateConverter
                             ->convertToDisplayDate('U', $lastDate);
@@ -635,9 +657,9 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                 }
             } else {
                 $status = rand() % 5;
-                $currentItem['available'] = $status == 1;
-                $currentItem['canceled'] = $status == 2;
-                $currentItem['processed'] = ($status == 1 || rand(1, 3) == 3)
+                $currentItem['available'] = $status === 1;
+                $currentItem['canceled'] = $status === 2;
+                $currentItem['processed'] = ($status === 1 || rand(1, 3) === 3)
                     ? $this->dateConverter->convertToDisplayDate('U', time())
                     : '';
                 if ($requestType == 'ILLRequests') {
@@ -645,7 +667,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                     if (
                         !$currentItem['available']
                         && !$currentItem['canceled']
-                        && $transit == 1
+                        && $transit === 1
                     ) {
                         $currentItem['in_transit'] = $location;
                     } else {
@@ -654,13 +676,13 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                 }
             }
 
-            $list->append($currentItem);
+            $list[] = $currentItem;
         }
         return $list;
     }
 
     /**
-     * Get Status
+     * Get Status.
      *
      * This is responsible for retrieving the status information of a certain
      * record.
@@ -672,7 +694,12 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      */
     public function getStatus($id)
     {
-        return $this->getSimulatedStatus($id);
+        $status = $this->getSimulatedStatus($id);
+        foreach (array_keys($status) as $i) {
+            $itemNum = $i + 1;
+            $status[$i] += $this->getNotesAndSummary($itemNum);
+        }
+        return $status;
     }
 
     /**
@@ -686,7 +713,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get the session container (constructing it on demand if not already present)
+     * Get the session container (constructing it on demand if not already present).
      *
      * @param string $patron ID of current patron
      *
@@ -710,25 +737,36 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Simulated Status (support method for getStatus/getHolding)
+     * Get Simulated Status (support method for getStatus/getHolding).
      *
      * This is responsible for retrieving the status information of a certain
      * record.
      *
      * @param string $id     The record id to retrieve the holdings for
-     * @param array  $patron Patron data
+     * @param ?array $patron Patron data
      *
      * @return mixed     On success, an associative array with the following keys:
      * id, availability (boolean), status, location, reserve, callnumber.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    protected function getSimulatedStatus($id, array $patron = null)
+    protected function getSimulatedStatus($id, ?array $patron = null)
     {
         $id = (string)$id;
 
         if ($json = $this->config['StaticHoldings'][$id] ?? null) {
             foreach (json_decode($json, true) as $i => $status) {
+                if ($status['use_status_class'] ?? false) {
+                    $availability = $status['availability'] ?? false;
+                    if ($status['use_unknown_message'] ?? false) {
+                        $availability = AvailabilityStatusInterface::STATUS_UNKNOWN;
+                    }
+                    $status['availability'] = new AvailabilityStatus(
+                        $availability,
+                        $status['status'] ?? '',
+                        $status['extraStatusInformation'] ?? []
+                    );
+                    unset($status['status']);
+                    unset($status['use_unknown_message']);
+                }
                 $this->setStatus($id, $status, $i > 0, $patron);
             }
         }
@@ -749,7 +787,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Set Status
+     * Set Status.
      *
      * @param string $id      id for record
      * @param array  $holding associative array with options to specify
@@ -763,9 +801,12 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     protected function setStatus(string $id, $holding = [], $append = true, $patron = null)
     {
         $session = $this->getSession($patron['id'] ?? null);
-        $i = isset($session->statuses[$id])
-            ? count($session->statuses[$id]) + 1 : 1;
-        $holding = array_merge($this->getRandomHolding($id, $i, $patron), $holding);
+
+        if ($this->config['Holdings']['generateRandomHoldings'] ?? true) {
+            $i = isset($session->statuses[$id])
+                ? count($session->statuses[$id]) + 1 : 1;
+            $holding = array_merge($this->getRandomHolding($id, $i, $patron), $holding);
+        }
 
         // if statuses is already stored
         if ($session->statuses) {
@@ -785,7 +826,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Statuses
+     * Get Statuses.
      *
      * This is responsible for retrieving the status information for a
      * collection of records.
@@ -816,7 +857,40 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Holding
+     * Generate random notes and summary for inclusion in a status/holding array.
+     *
+     * @param int $itemNum Number of item having notes generated
+     */
+    protected function getNotesAndSummary(int $itemNum): array
+    {
+        $noteCount = rand(1, 3);
+        $fields = ['holdings_notes' => [], 'item_notes' => [], 'summary' => []];
+        for ($j = 1; $j <= $noteCount; $j++) {
+            $fields['holdings_notes'][] = "Item $itemNum holdings note $j"
+                . ($j === 1 ? ' https://vufind.org/?f=1&b=2#sample_link' : '');
+            $fields['item_notes'][] = "Item $itemNum note $j";
+        }
+        $summCount = rand(1, 3);
+        for ($j = 1; $j <= $summCount; $j++) {
+            $fields['summary'][] = "Item $itemNum summary $j";
+        }
+        return $fields;
+    }
+
+    /**
+     * Get loan type data for inclusion in a holding entry.
+     */
+    protected function getLoanTypeForHolding(): array
+    {
+        $id = rand(1, 5);
+        return [
+            'loan_type_id' => $id,
+            'loan_type_name' => "Loan Type $id",
+        ];
+    }
+
+    /**
+     * Get Holding.
      *
      * This is responsible for retrieving the holding information of a certain
      * record.
@@ -829,7 +903,8 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
-    public function getHolding($id, array $patron = null, array $options = [])
+    #[\Override]
+    public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $this->checkIntermittentFailure();
 
@@ -844,25 +919,14 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
         $status = $this->getSimulatedStatus($id, $patron);
 
         $issue = 1;
-        // Add notes and summary:
+        // Add notes, summary and other details:
         foreach (array_keys($status) as $i) {
             $itemNum = $i + 1;
-            $noteCount = rand(1, 3);
-            $status[$i]['holdings_notes'] = [];
-            $status[$i]['item_notes'] = [];
-            for ($j = 1; $j <= $noteCount; $j++) {
-                $status[$i]['holdings_notes'][] = "Item $itemNum holdings note $j"
-                    . ($j === 1 ? ' https://vufind.org/?f=1&b=2#sample_link' : '');
-                $status[$i]['item_notes'][] = "Item $itemNum note $j";
-            }
-            $summCount = rand(1, 3);
-            $status[$i]['summary'] = [];
-            for ($j = 1; $j <= $summCount; $j++) {
-                $status[$i]['summary'][] = "Item $itemNum summary $j";
-            }
+            $status[$i] += $this->getNotesAndSummary($itemNum);
+            $status[$i] += $this->getLoanTypeForHolding();
             $volume = intdiv($issue, 4) + 1;
             $seriesIssue = $issue % 4;
-            $issue = $issue + 1;
+            $issue += 1;
             $status[$i]['enumchron'] = "volume $volume, issue $seriesIssue";
             if (rand(1, 100) <= ($this->config['Holdings']['boundWithProbability'] ?? 25)) {
                 $status[$i]['bound_with_records'] = [];
@@ -924,7 +988,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Purchase History
+     * Get Purchase History.
      *
      * This is responsible for retrieving the acquisitions history data for the
      * specific record (usually recently received issues of a serial).
@@ -933,6 +997,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return array     An array with the acquisitions data on success.
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         $this->checkIntermittentFailure();
@@ -945,7 +1010,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Patron Login
+     * Patron Login.
      *
      * This is responsible for authenticating a patron against the catalog.
      *
@@ -953,28 +1018,25 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * @param string $password The patron password
      *
      * @throws ILSException
-     * @return mixed           Associative array of patron info on successful login,
+     * @return ?array          Associative array of patron info on successful login,
      * null on unsuccessful login.
      */
     public function patronLogin($username, $password)
     {
         $this->checkIntermittentFailure();
 
-        $user = [
-            'id'           => trim($username),
-            'firstname'    => 'Lib',
-            'lastname'     => 'Rarian',
-            'cat_username' => trim($username),
-            'cat_password' => trim($password),
-            'email'        => 'Lib.Rarian@library.not',
-            'major'        => null,
-            'college'      => null,
-        ];
-
         $loginMethod = $this->config['Catalog']['loginMethod'] ?? 'password';
-        if ('email' === $loginMethod) {
-            $user['email'] = $username;
-            $user['cat_password'] = '';
+        $isEmailLogin = $loginMethod === 'email';
+
+        $user = $this->createPatronArray(
+            id: $username,
+            firstname: 'Lib',
+            lastname: 'Rarian',
+            cat_username: $username,
+            cat_password: $isEmailLogin ? '' : $password,
+            email: $isEmailLogin ? $username : 'Lib.Rarian@library.not'
+        );
+        if ($isEmailLogin) {
             return $user;
         }
 
@@ -991,7 +1053,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Patron Profile
+     * Get Patron Profile.
      *
      * This is responsible for retrieving the profile for a specific patron.
      *
@@ -1005,123 +1067,202 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
         $age = rand(13, 113);
         $birthDate = new \DateTime();
         $birthDate->sub(new \DateInterval("P{$age}Y"));
-        $patron = [
-            'firstname'       => 'Lib-' . $patron['cat_username'],
-            'lastname'        => 'Rarian',
-            'address1'        => 'Somewhere...',
-            'address2'        => 'Over the Rainbow',
-            'zip'             => '12345',
-            'city'            => 'City',
-            'country'         => 'Country',
-            'phone'           => '1900 CALL ME',
-            'mobile_phone'    => '1234567890',
-            'group'           => 'Library Staff',
-            'expiration_date' => 'Someday',
-            'birthdate'       => $birthDate->format('Y-m-d'),
-        ];
-        return $patron;
+        return $this->createProfileArray(
+            firstname: 'Lib-' . $patron['cat_username'],
+            lastname: 'Rarian',
+            address1: 'Somewhere...',
+            address2: 'Over the Rainbow',
+            zip: '12345',
+            city: 'City',
+            country: 'Country',
+            phone: '1900 CALL ME',
+            mobile_phone: '1234567890',
+            group: 'Library Staff',
+            expiration_date: 'Someday',
+            birthdate: $birthDate->format('Y-m-d')
+        );
     }
 
     /**
-     * Get Patron Fines
+     * Generate random fines.
+     */
+    protected function getRandomFines(): array
+    {
+        // How many items are there? %20 - 2 = 10% chance of none,
+        // 90% of 1-18 (give or take some odd maths)
+        $fines = rand() % 20 - 2;
+
+        $fineList = [];
+        $firstId = rand(1, 1000);
+        for ($i = 0; $i < $fines; $i++) {
+            // How many days overdue is the item?
+            $day_overdue = rand() % 30 + 5;
+            // Calculate checkout date:
+            $checkout = strtotime('now - ' . ($day_overdue + 14) . ' days');
+            // 1 in 10 chance of this being a "Manual Fee":
+            if (rand(1, 10) === 1) {
+                $amount = 2.50;
+                $type = 'Manual Fee';
+            } else {
+                // 50c a day fine
+                $amount = $day_overdue * 0.50;
+                // After 20 days it becomes 'Long Overdue'
+                $type = $day_overdue > 20 ? 'Long Overdue' : 'Overdue';
+            }
+            // 50% chance they've paid half of it:
+            $balance = (rand() % 100 > 49 ? $amount / 2 : $amount);
+
+            $fine = [
+                'fineId'  => (string)($firstId + $i),
+                'amount'   => (int)round($amount * 100),
+                'checkout' => $this->dateConverter->convertToDisplayDate('U', $checkout),
+                'createdate' => $this->dateConverter->convertToDisplayDate('U', time()),
+                'fine'     => $type,
+                // Additional description:
+                'description' => 'Manual Fee' === $type ? 'Interlibrary loan request fee' : '',
+                'balance'  => (int)round($balance * 100),
+                'duedate'  => $this->dateConverter->convertToDisplayDate(
+                    'U',
+                    strtotime("now - $day_overdue days")
+                ),
+                'organization' => $this->getFakeLoc(),
+            ];
+
+            $fine['payableOnline'] = $this->fineIsPayable($fine);
+
+            // Some fines will have no id or title:
+            if (rand() % 3 !== 1) {
+                if ($this->useRecordIds) {
+                    [$fine['id'], $fine['title']]
+                        = $this->getRandomBibIdAndTitle();
+                    $fine['source'] = $this->getRecordSource();
+                } else {
+                    $fine['title'] = 'Demo Title ' . $i;
+                }
+            }
+
+            $fineList[] = $fine;
+        }
+        return $fineList;
+    }
+
+    /**
+     * Get Patron Fines.
      *
      * This is responsible for retrieving all fines by a specific patron.
      *
      * @param array $patron The patron array from patronLogin
      *
      * @return mixed        Array of the patron's fines on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getMyFines($patron)
     {
         $this->checkIntermittentFailure();
         $session = $this->getSession($patron['id'] ?? null);
         if (!isset($session->fines)) {
-            // How many items are there? %20 - 2 = 10% chance of none,
-            // 90% of 1-18 (give or take some odd maths)
-            $fines = rand() % 20 - 2;
-
-            $fineList = [];
-            for ($i = 0; $i < $fines; $i++) {
-                // How many days overdue is the item?
-                $day_overdue = rand() % 30 + 5;
-                // Calculate checkout date:
-                $checkout = strtotime('now - ' . ($day_overdue + 14) . ' days');
-                // 1 in 10 chance of this being a "Manual Fee":
-                if (rand(1, 10) === 1) {
-                    $fine = 2.50;
-                    $type = 'Manual Fee';
-                } else {
-                    // 50c a day fine
-                    $fine = $day_overdue * 0.50;
-                    // After 20 days it becomes 'Long Overdue'
-                    $type = $day_overdue > 20 ? 'Long Overdue' : 'Overdue';
-                }
-
-                $fineList[] = [
-                    'amount'   => $fine * 100,
-                    'checkout' => $this->dateConverter
-                        ->convertToDisplayDate('U', $checkout),
-                    'createdate' => $this->dateConverter
-                        ->convertToDisplayDate('U', time()),
-                    'fine'     => $type,
-                    // Additional description for long overdue fines:
-                    'description' => 'Manual Fee' === $type ? 'Interlibrary loan request fee' : '',
-                    // 50% chance they've paid half of it
-                    'balance'  => (rand() % 100 > 49 ? $fine / 2 : $fine) * 100,
-                    'duedate'  => $this->dateConverter->convertToDisplayDate(
-                        'U',
-                        strtotime("now - $day_overdue days")
-                    ),
-                ];
-                // Some fines will have no id or title:
-                if (rand() % 3 != 1) {
-                    if ($this->idsInMyResearch) {
-                        [$fineList[$i]['id'], $fineList[$i]['title']]
-                            = $this->getRandomBibIdAndTitle();
-                        $fineList[$i]['source'] = $this->getRecordSource();
-                    } else {
-                        $fineList[$i]['title'] = 'Demo Title ' . $i;
-                    }
-                }
-            }
-            $session->fines = $fineList;
+            $session->fines = ($records = $this->config['Records']['fines'] ?? null)
+                ? json_decode($records, true)
+                : $this->getRandomFines();
         }
         return $session->fines;
     }
 
     /**
-     * Get Patron Holds
+     * Register a payment.
+     *
+     * This is called after a successful online payment.
+     *
+     * @param array   $patron                  Patron
+     * @param int     $amount                  Amount to be registered as paid
+     * @param string  $localPaymentIdentifier  Local payment identifier
+     * @param ?string $remotePaymentIdentifier Remote payment identifier
+     * @param int     $paymentId               Internal payment id
+     * @param ?array  $fineIds                 Fine IDs to mark paid or null for bulk payment
+     *
+     * @throws ILSException
+     * @return array Associative array with keys success (bool, always) and reason (string, on error)
+     */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    public function registerPayment(
+        array $patron,
+        int $amount,
+        string $localPaymentIdentifier,
+        ?string $remotePaymentIdentifier,
+        int $paymentId,
+        ?array $fineIds = null
+    ): array {
+        if ($this->isFailing(__METHOD__, 10)) {
+            throw new ILSException('Payment::registration_failed');
+        }
+
+        $session = $this->getSession($patron['id'] ?? null);
+        $paid = 0;
+        foreach ($session->fines ?? [] as $key => $fine) {
+            if (
+                ($fine['payableOnline'] ?? false)
+                && (!$fineIds || in_array($fine['fineId'] ?? '', $fineIds))
+            ) {
+                unset($session->fines[$key]);
+                $paid += $fine['balance'];
+            }
+        }
+        if ($paid < $amount) {
+            $session->fines[] = [
+                'amount'   => $paid - $amount,
+                'createdate' => $this->dateConverter->convertToDisplayDate('U', time()),
+                'fine'     => 'Balance',
+                'balance'  => $paid - $amount,
+            ];
+        }
+
+        // Delay for a bit to avoid a race condition with session updates during CI. When this method is called via the
+        // OnlinePaymentRegister AJAX handler, the "main" request that initiated the AJAX request may be slower to shut
+        // down and write the session data due to code coverage analysis. Since we also update the session with the new
+        // fines, we need to ensure it happens later.
+        sleep(2);
+        return [
+            'success' => true,
+        ];
+    }
+
+    /**
+     * Get Patron Holds.
      *
      * This is responsible for retrieving all holds by a specific patron.
      *
      * @param array $patron The patron array from patronLogin
+     * @param array $params Parameters
      *
      * @return mixed        Array of the patron's holds on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getMyHolds($patron)
+    public function getMyHolds($patron, $params = [])
     {
         $this->checkIntermittentFailure();
         $session = $this->getSession($patron['id'] ?? null);
         if (!isset($session->holds)) {
             $session->holds = $this->createRequestList('Holds');
         }
-        return $session->holds;
+        $holds = $session->holds;
+
+        if ($limit = $params['limit'] ?? null) {
+            $offset = isset($params['page']) ? ($params['page'] - 1) * $limit : 0;
+            $holds = array_slice($holds, $offset, $limit);
+        }
+
+        return [
+            'count' => count($session->holds),
+            'records' => $holds,
+        ];
     }
 
     /**
-     * Get Patron Storage Retrieval Requests
+     * Get Patron Storage Retrieval Requests.
      *
      * This is responsible for retrieving all call slips by a specific patron.
      *
      * @param array $patron The patron array from patronLogin
      *
      * @return mixed        Array of the patron's holds
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getMyStorageRetrievalRequests($patron)
     {
@@ -1135,15 +1276,13 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Patron ILL Requests
+     * Get Patron ILL Requests.
      *
      * This is responsible for retrieving all ILL requests by a specific patron.
      *
      * @param array $patron The patron array from patronLogin
      *
      * @return mixed        Array of the patron's ILL requests
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getMyILLRequests($patron)
     {
@@ -1242,7 +1381,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                 'item_id' => $i,
                 'renewable' => $renew < $renewLimit,
             ];
-            if ($i == 2 || rand() % 5 == 1) {
+            if ($i === 2 || rand() % 5 === 1) {
                 // Mimic an ILL loan
                 $transList[$i] += [
                     'id'      => "ill_institution_$i",
@@ -1254,7 +1393,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                 ];
             } else {
                 $transList[$i]['borrowingLocation'] = $this->getFakeLoc();
-                if ($this->idsInMyResearch) {
+                if ($this->useRecordIds) {
                     [$transList[$i]['id'], $transList[$i]['title']]
                         = $this->getRandomBibIdAndTitle();
                     $transList[$i]['source'] = $this->getRecordSource();
@@ -1267,7 +1406,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Patron Transactions
+     * Get Patron Transactions.
      *
      * This is responsible for retrieving all transactions (i.e. checked out items)
      * by a specific patron.
@@ -1276,8 +1415,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * @param array $params Parameters
      *
      * @return mixed        Array of the patron's transactions on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getMyTransactions($patron, $params = [])
     {
@@ -1289,11 +1426,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
         // Order
         $transactions = $session->transactions;
         if (!empty($params['sort'])) {
-            $sort = explode(
-                ' ',
-                !empty($params['sort']) ? $params['sort'] : 'date_due desc',
-                2
-            );
+            $sort = explode(' ', $params['sort'], 2);
 
             $descending = isset($sort[1]) && 'desc' === $sort[1];
 
@@ -1313,8 +1446,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
             );
         }
 
-        if (isset($params['limit'])) {
-            $limit = $params['limit'] ?? 50;
+        if ($limit = $params['limit'] ?? null) {
             $offset = isset($params['page']) ? ($params['page'] - 1) * $limit : 0;
             $transactions = array_slice($transactions, $offset, $limit);
         }
@@ -1385,7 +1517,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                 'barcode' => sprintf('%08d', rand() % 50000),
                 'row_id' => $i,
             ];
-            if ($this->idsInMyResearch) {
+            if ($this->useRecordIds) {
                 [$transList[$i]['id'], $transList[$i]['title']]
                     = $this->getRandomBibIdAndTitle();
                 $transList[$i]['source'] = $this->getRecordSource();
@@ -1397,7 +1529,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Patron Loan History
+     * Get Patron Loan History.
      *
      * This is responsible for retrieving all historic transactions for a specific
      * patron.
@@ -1406,8 +1538,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * @param array $params Parameters
      *
      * @return mixed        Array of the patron's historic transactions on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getMyTransactionHistory($patron, $params)
     {
@@ -1469,7 +1599,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Purge Patron Transaction History
+     * Purge Patron Transaction History.
      *
      * @param array  $patron The patron array from patronLogin
      * @param ?array $ids    IDs to purge, or null for all
@@ -1501,7 +1631,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Pick Up Locations
+     * Get Pick Up Locations.
      *
      * This is responsible get a list of valid library locations for holds / recall
      * retrieval
@@ -1518,9 +1648,8 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return array        An array of associative arrays with locationID and
      * locationDisplay keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getPickUpLocations($patron = false, $holdDetails = null)
     {
         $this->checkIntermittentFailure();
@@ -1547,16 +1676,15 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Default "Hold Required By" Date (as Unix timestamp) or null if unsupported
+     * Get Default "Hold Required By" Date (as Unix timestamp) or null if unsupported.
      *
      * @param array $patron   Patron information returned by the patronLogin method.
      * @param array $holdInfo Contains most of the same values passed to
      * placeHold, minus the patron data.
      *
      * @return int|null
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getHoldDefaultRequiredDate($patron, $holdInfo)
     {
         $this->checkIntermittentFailure();
@@ -1566,7 +1694,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Default Pick Up Location
+     * Get Default Pick Up Location.
      *
      * Returns the default pick up location set in HorizonXMLAPI.ini
      *
@@ -1579,9 +1707,8 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return false|string      The default pickup location for the patron or false
      * if the user has to choose.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getDefaultPickUpLocation($patron = false, $holdDetails = null)
     {
         $this->checkIntermittentFailure();
@@ -1589,22 +1716,20 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Default Request Group
+     * Get Default Request Group.
      *
      * Returns the default request group
      *
-     * @param array $patron      Patron information returned by the patronLogin
-     * method.
-     * @param array $holdDetails Optional array, only passed in when getting a list
+     * @param array  $patron      Patron information returned by the patronLogin method.
+     * @param ?array $holdDetails Optional array, only passed in when getting a list
      * in the context of placing a hold; contains most of the same values passed to
      * placeHold, minus the patron data. May be used to limit the request group
      * options or may be ignored.
      *
      * @return false|string      The default request group for the patron.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getDefaultRequestGroup($patron = false, $holdDetails = null)
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    public function getDefaultRequestGroup($patron, $holdDetails = null)
     {
         $this->checkIntermittentFailure();
         if ($this->isFailing(__METHOD__, 50)) {
@@ -1615,7 +1740,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get request groups
+     * Get request groups.
      *
      * @param int   $bibId       BIB ID
      * @param array $patron      Patron information returned by the patronLogin
@@ -1627,9 +1752,8 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return array  False if request groups not in use or an array of
      * associative arrays with id and name keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getRequestGroups(
         $bibId = null,
         $patron = null,
@@ -1649,20 +1773,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Funds
-     *
-     * Return a list of funds which may be used to limit the getNewItems list.
-     *
-     * @return array An associative array with key = fund ID, value = fund name.
-     */
-    public function getFunds()
-    {
-        $this->checkIntermittentFailure();
-        return ['Fund A', 'Fund B', 'Fund C'];
-    }
-
-    /**
-     * Get Departments
+     * Get Departments.
      *
      * Obtain a list of departments for use in limiting the reserves list.
      *
@@ -1675,7 +1786,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Instructors
+     * Get Instructors.
      *
      * Obtain a list of instructors for use in limiting the reserves list.
      *
@@ -1688,7 +1799,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Courses
+     * Get Courses.
      *
      * Obtain a list of courses for use in limiting the reserves list.
      *
@@ -1701,7 +1812,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get a set of random bib IDs
+     * Get a set of random bib IDs.
      *
      * @param int $limit Maximum number of IDs to return (max 30)
      *
@@ -1723,44 +1834,9 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get New Items
-     *
-     * Retrieve the IDs of items recently added to the catalog.
-     *
-     * @param int $page    Page number of results to retrieve (counting starts at 1)
-     * @param int $limit   The size of each page of results to retrieve
-     * @param int $daysOld The maximum age of records to retrieve in days (max. 30)
-     * @param int $fundId  optional fund ID to use for limiting results (use a value
-     * returned by getFunds, or exclude for no limit); note that "fund" may be a
-     * misnomer - if funds are not an appropriate way to limit your new item
-     * results, you can return a different set of values from getFunds. The
-     * important thing is that this parameter supports an ID returned by getFunds,
-     * whatever that may mean.
-     *
-     * @return array       Associative array with 'count' and 'results' keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
-     */
-    public function getNewItems($page, $limit, $daysOld, $fundId = null)
-    {
-        $this->checkIntermittentFailure();
-        // Pick a random number of results to return -- don't exceed limit or 30,
-        // whichever is smaller (this can be pretty slow due to the random ID code).
-        $results = $this->config['Records']['new_items']
-            ?? $this->getRandomBibIds(30);
-        $retVal = ['count' => count($results), 'results' => []];
-        foreach ($results as $result) {
-            $retVal['results'][] = ['id' => $result];
-        }
-        return $retVal;
-    }
-
-    /**
      * Determine a course ID for findReserves.
      *
      * @param string $course Course ID (or empty for a random choice)
-     *
-     * @return string
      */
     protected function getCourseId(string $course = ''): string
     {
@@ -1771,8 +1847,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Determine a department ID for findReserves.
      *
      * @param string $dept Department ID (or empty for a random choice)
-     *
-     * @return string
      */
     protected function getDepartmentId(string $dept = ''): string
     {
@@ -1783,8 +1857,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Determine an instructor ID for findReserves.
      *
      * @param string $inst Instructor ID (or empty for a random choice)
-     *
-     * @return string
      */
     protected function getInstructorId(string $inst = ''): string
     {
@@ -1792,7 +1864,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Find Reserves
+     * Find Reserves.
      *
      * Obtain information on course reserves.
      *
@@ -1801,8 +1873,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * @param string $dept   ID from getDepartments (empty string to match all)
      *
      * @return mixed An array of associative arrays representing reserve items.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function findReserves($course, $inst, $dept)
     {
@@ -1832,7 +1902,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Cancel Holds
+     * Cancel Holds.
      *
      * Attempts to Cancel a hold or recall on a particular item.
      *
@@ -1846,12 +1916,12 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
         $this->checkIntermittentFailure();
         // Rewrite the holds in the session, removing those the user wants to
         // cancel.
-        $newHolds = new ArrayObject();
+        $newHolds = [];
         $retVal = ['count' => 0, 'items' => []];
         $session = $this->getSession($cancelDetails['patron']['id'] ?? null);
         foreach ($session->holds as $current) {
             if (!in_array($current['reqnum'], $cancelDetails['details'])) {
-                $newHolds->append($current);
+                $newHolds[] = $current;
             } else {
                 if (!$this->isFailing(__METHOD__, 50)) {
                     $retVal['count']++;
@@ -1860,7 +1930,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                         'status' => 'hold_cancel_success',
                     ];
                 } else {
-                    $newHolds->append($current);
+                    $newHolds[] = $current;
                     $retVal['items'][$current['item_id']] = [
                         'success' => false,
                         'status' => 'hold_cancel_fail',
@@ -1877,7 +1947,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Update holds
+     * Update holds.
      *
      * This is responsible for changing the status of hold requests
      *
@@ -1931,7 +2001,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Cancel Storage Retrieval Request
+     * Cancel Storage Retrieval Request.
      *
      * Attempts to Cancel a Storage Retrieval Request on a particular item. The
      * data in $cancelDetails['details'] is determined by
@@ -1947,12 +2017,12 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
         $this->checkIntermittentFailure();
         // Rewrite the items in the session, removing those the user wants to
         // cancel.
-        $newRequests = new ArrayObject();
+        $newRequests = [];
         $retVal = ['count' => 0, 'items' => []];
         $session = $this->getSession($cancelDetails['patron']['id'] ?? null);
         foreach ($session->storageRetrievalRequests as $current) {
             if (!in_array($current['reqnum'], $cancelDetails['details'])) {
-                $newRequests->append($current);
+                $newRequests[] = $current;
             } else {
                 if (!$this->isFailing(__METHOD__, 50)) {
                     $retVal['count']++;
@@ -1961,7 +2031,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                         'status' => 'storage_retrieval_request_cancel_success',
                     ];
                 } else {
-                    $newRequests->append($current);
+                    $newRequests[] = $current;
                     $retVal['items'][$current['item_id']] = [
                         'success' => false,
                         'status' => 'storage_retrieval_request_cancel_fail',
@@ -1978,7 +2048,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Cancel Storage Retrieval Request Details
+     * Get Cancel Storage Retrieval Request Details.
      *
      * In order to cancel a hold, Voyager requires the patron details an item ID
      * and a recall ID. This function returns the item id and recall id as a string
@@ -1989,16 +2059,15 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * @param array $patron  Patron information from patronLogin
      *
      * @return string Data for use in a form field
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getCancelStorageRetrievalRequestDetails($request, $patron)
     {
         return $request['reqnum'];
     }
 
     /**
-     * Renew My Items
+     * Renew My Items.
      *
      * Function for attempting to renew a patron's items. The data in
      * $renewDetails['details'] is determined by getRenewDetails().
@@ -2039,7 +2108,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                             'U',
                             $transactions[$i]['rawduedate']
                         );
-                    $transactions[$i]['renew'] = $transactions[$i]['renew'] + 1;
+                    $transactions[$i]['renew'] += 1;
                     $transactions[$i]['renewable']
                         = $transactions[$i]['renew']
                         < $transactions[$i]['renewLimit'];
@@ -2063,20 +2132,16 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
             }
         }
 
-        // Write modified transactions back to session; in-place changes do not
-        // work due to ArrayObject eccentricities:
+        // Write modified transactions back to session
         $session->transactions = $transactions;
 
         return $finalResult;
     }
 
     /**
-     * Get Renew Details
+     * Get Renew Details.
      *
-     * In order to renew an item, Voyager requires the patron details and an item
-     * id. This function returns the item id as a string which is then used
-     * as submitted form data in checkedOut.php. This value is then extracted by
-     * the RenewMyItems function.
+     * This function returns the details required to renew items.
      *
      * @param array $checkOutDetails An array of item data
      *
@@ -2088,7 +2153,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Check if hold or recall available
+     * Check if hold or recall available.
      *
      * This is responsible for determining if an item is requestable
      *
@@ -2099,27 +2164,30 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * @return mixed An array of data on the request including
      * whether or not it is valid and a status message. Alternatively a boolean
      * true if request is valid, false if not.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function checkRequestIsValid($id, $data, $patron)
     {
         $this->checkIntermittentFailure();
         if ($this->isFailing(__METHOD__, 10)) {
             return [
                 'valid' => false,
-                'status' => rand() % 3 != 0
+                'status' => rand() % 3 !== 0
                     ? 'hold_error_blocked' : 'Demonstrating a custom failure',
             ];
         }
-        return [
+        // Validate that we received data in the appropriate format (see PR #4985):
+        return isset($data['id']) ? [
             'valid' => true,
             'status' => 'request_place_text',
+        ] : [
+            'valid' => false,
+            'status' => 'invalid data provided',
         ];
     }
 
     /**
-     * Place Hold
+     * Place Hold.
      *
      * Attempts to place a hold or recall on a particular item and returns
      * an array with result details.
@@ -2144,7 +2212,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
 
         $session = $this->getSession($holdDetails['patron']['id'] ?? null);
         if (!isset($session->holds)) {
-            $session->holds = new ArrayObject();
+            $session->holds = [];
         }
         $lastHold = count($session->holds) - 1;
         $nextId = $lastHold >= 0
@@ -2187,32 +2255,29 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
             $proxies = $this->getProxiedUsers($holdDetails['patron']);
             $proxiedFor = $proxies[$holdDetails['proxiedUser']];
         }
-        $session->holds->append(
-            [
-                'id'       => $holdDetails['id'],
-                'source'   => $this->getRecordSource(),
-                'location' => $holdDetails['pickUpLocation'],
-                'expire'   => $expire,
-                'create'   =>
-                    $this->dateConverter->convertToDisplayDate('U', time()),
-                'reqnum'   => $reqNum,
-                'item_id'  => $nextId,
-                'volume'   => '',
-                'processed' => '',
-                'requestGroup' => $requestGroup,
-                'frozen'   => $frozen,
-                'frozenThrough' => $frozenThrough,
-                'updateDetails' => $reqNum,
-                'cancel_details' => $reqNum,
-                'proxiedFor' => $proxiedFor,
-            ]
-        );
+        $session->holds[] = [
+            'id'       => $holdDetails['id'],
+            'source'   => $this->getRecordSource(),
+            'location' => $holdDetails['pickUpLocation'],
+            'expire'   => $expire,
+            'create'   => $this->dateConverter->convertToDisplayDate('U', time()),
+            'reqnum'   => $reqNum,
+            'item_id'  => $nextId,
+            'volume'   => '',
+            'processed' => '',
+            'requestGroup' => $requestGroup,
+            'frozen'   => $frozen,
+            'frozenThrough' => $frozenThrough,
+            'updateDetails' => $reqNum,
+            'cancel_details' => $reqNum,
+            'proxiedFor' => $proxiedFor,
+        ];
 
         return ['success' => true];
     }
 
     /**
-     * Check if storage retrieval request available
+     * Check if storage retrieval request available.
      *
      * This is responsible for determining if an item is requestable
      *
@@ -2223,28 +2288,31 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * @return mixed An array of data on the request including
      * whether or not it is valid and a status message. Alternatively a boolean
      * true if request is valid, false if not.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function checkStorageRetrievalRequestIsValid($id, $data, $patron)
     {
         $this->checkIntermittentFailure();
         if (!$this->storageRetrievalRequests || $this->isFailing(__METHOD__, 10)) {
             return [
                 'valid' => false,
-                'status' => rand() % 3 != 0
+                'status' => rand() % 3 !== 0
                     ? 'storage_retrieval_request_error_blocked'
                     : 'Demonstrating a custom failure',
             ];
         }
-        return [
+        // Validate that we received data in the appropriate format (see PR #4985):
+        return isset($data['id']) ? [
             'valid' => true,
             'status' => 'storage_retrieval_request_place_text',
+        ] : [
+            'valid' => false,
+            'status' => 'invalid data provided',
         ];
     }
 
     /**
-     * Place a Storage Retrieval Request
+     * Place a Storage Retrieval Request.
      *
      * Attempts to place a request on a particular item and returns
      * an array with result details.
@@ -2289,7 +2357,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
 
         $session = $this->getSession($details['patron']['id'] ?? null);
         if (!isset($session->storageRetrievalRequests)) {
-            $session->storageRetrievalRequests = new ArrayObject();
+            $session->storageRetrievalRequests = [];
         }
         $lastRequest = count($session->storageRetrievalRequests) - 1;
         $nextId = $lastRequest >= 0
@@ -2323,27 +2391,22 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
             ];
         }
 
-        $session->storageRetrievalRequests->append(
-            [
-                'id'       => $details['id'],
-                'source'   => $this->getRecordSource(),
-                'location' => $details['pickUpLocation'],
-                'expire'   =>
-                    $this->dateConverter->convertToDisplayDate('U', $expire),
-                'create'   =>
-                    $this->dateConverter->convertToDisplayDate('U', time()),
-                'processed' => rand() % 3 == 0
-                    ? $this->dateConverter->convertToDisplayDate('U', $expire) : '',
-                'reqnum'   => sprintf('%06d', $nextId),
-                'item_id'  => $nextId,
-            ]
-        );
+        $session->storageRetrievalRequests[] = [
+            'id'       => $details['id'],
+            'source'   => $this->getRecordSource(),
+            'location' => $details['pickUpLocation'],
+            'expire'   => $this->dateConverter->convertToDisplayDate('U', $expire),
+            'create'   => $this->dateConverter->convertToDisplayDate('U', time()),
+            'processed' => rand() % 3 === 0 ? $this->dateConverter->convertToDisplayDate('U', $expire) : '',
+            'reqnum'   => sprintf('%06d', $nextId),
+            'item_id'  => $nextId,
+        ];
 
         return ['success' => true];
     }
 
     /**
-     * Check if ILL request available
+     * Check if ILL request available.
      *
      * This is responsible for determining if an item is requestable
      *
@@ -2354,27 +2417,30 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * @return mixed An array of data on the request including
      * whether or not it is valid and a status message. Alternatively a boolean
      * true if request is valid, false if not.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function checkILLRequestIsValid($id, $data, $patron)
     {
         $this->checkIntermittentFailure();
         if (!$this->ILLRequests || $this->isFailing(__METHOD__, 10)) {
             return [
                 'valid' => false,
-                'status' => rand() % 3 != 0
+                'status' => rand() % 3 !== 0
                     ? 'ill_request_error_blocked' : 'Demonstrating a custom failure',
             ];
         }
-        return [
+        // Validate that we received data in the appropriate format (see PR #4985):
+        return isset($data['id']) ? [
             'valid' => true,
             'status' => 'ill_request_place_text',
+        ] : [
+            'valid' => false,
+            'status' => 'invalid data provided',
         ];
     }
 
     /**
-     * Place ILL Request
+     * Place ILL Request.
      *
      * Attempts to place an ILL request on a particular item and returns
      * an array with result details
@@ -2405,7 +2471,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
 
         $session = $this->getSession($details['patron']['id'] ?? null);
         if (!isset($session->ILLRequests)) {
-            $session->ILLRequests = new ArrayObject();
+            $session->ILLRequests = [];
         }
         $lastRequest = count($session->ILLRequests) - 1;
         $nextId = $lastRequest >= 0
@@ -2459,27 +2525,22 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
             ];
         }
 
-        $session->ILLRequests->append(
-            [
-                'id'       => $details['id'],
-                'source'   => $this->getRecordSource(),
-                'location' => $pickupLocation,
-                'expire'   =>
-                    $this->dateConverter->convertToDisplayDate('U', $expire),
-                'create'   =>
-                    $this->dateConverter->convertToDisplayDate('U', time()),
-                'processed' => rand() % 3 == 0
-                    ? $this->dateConverter->convertToDisplayDate('U', $expire) : '',
-                'reqnum'   => sprintf('%06d', $nextId),
-                'item_id'  => $nextId,
-            ]
-        );
+        $session->ILLRequests[] = [
+            'id'       => $details['id'],
+            'source'   => $this->getRecordSource(),
+            'location' => $pickupLocation,
+            'expire'   => $this->dateConverter->convertToDisplayDate('U', $expire),
+            'create'   => $this->dateConverter->convertToDisplayDate('U', time()),
+            'processed' => rand() % 3 === 0 ? $this->dateConverter->convertToDisplayDate('U', $expire) : '',
+            'reqnum'   => sprintf('%06d', $nextId),
+            'item_id'  => $nextId,
+        ];
 
         return ['success' => true];
     }
 
     /**
-     * Get ILL Pickup Libraries
+     * Get ILL Pickup Libraries.
      *
      * This is responsible for getting information on the possible pickup libraries
      *
@@ -2488,9 +2549,8 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return bool|array False if request not allowed, or an array of associative
      * arrays with libraries.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getILLPickupLibraries($id, $patron)
     {
         $this->checkIntermittentFailure();
@@ -2515,7 +2575,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get ILL Pickup Locations
+     * Get ILL Pickup Locations.
      *
      * This is responsible for getting a list of possible pickup locations for a
      * library
@@ -2525,9 +2585,8 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * @param array  $patron    Patron
      *
      * @return bool|array False if request not allowed, or an array of locations.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getILLPickupLocations($id, $pickupLib, $patron)
     {
         $this->checkIntermittentFailure();
@@ -2563,7 +2622,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Cancel ILL Request
+     * Cancel ILL Request.
      *
      * Attempts to Cancel an ILL request on a particular item. The
      * data in $cancelDetails['details'] is determined by
@@ -2579,12 +2638,12 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
         $this->checkIntermittentFailure();
         // Rewrite the items in the session, removing those the user wants to
         // cancel.
-        $newRequests = new ArrayObject();
+        $newRequests = [];
         $retVal = ['count' => 0, 'items' => []];
         $session = $this->getSession($cancelDetails['patron']['id'] ?? null);
         foreach ($session->ILLRequests as $current) {
             if (!in_array($current['reqnum'], $cancelDetails['details'])) {
-                $newRequests->append($current);
+                $newRequests[] = $current;
             } else {
                 if (!$this->isFailing(__METHOD__, 50)) {
                     $retVal['count']++;
@@ -2593,7 +2652,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                         'status' => 'ill_request_cancel_success',
                     ];
                 } else {
-                    $newRequests->append($current);
+                    $newRequests[] = $current;
                     $retVal['items'][$current['item_id']] = [
                         'success' => false,
                         'status' => 'ill_request_cancel_fail',
@@ -2610,22 +2669,21 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
-     * Get Cancel ILL Request Details
+     * Get Cancel ILL Request Details.
      *
      * @param array $request An array of request data
      * @param array $patron  Patron information from patronLogin
      *
      * @return string Data for use in a form field
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getCancelILLRequestDetails($request, $patron)
     {
         return $request['reqnum'];
     }
 
     /**
-     * Change Password
+     * Change Password.
      *
      * Attempts to change patron password (PIN code)
      *
@@ -2637,9 +2695,8 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return array An array of data on the request including
      * whether or not it was successful and a system message (if available)
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function changePassword($details)
     {
         $this->checkIntermittentFailure();
@@ -2655,19 +2712,96 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
     }
 
     /**
+     * Get password recovery data for a user.
+     *
+     * @param array $params Required params such as cat_username and email
+     *
+     * @return array Associative array of the results
+     */
+    public function getPasswordRecoveryData($params)
+    {
+        // We need a username and an email address to find the account:
+        if (empty($params['cat_username'])) {
+            return [
+                'success' => false,
+                'error' => 'Username cannot be blank',
+            ];
+        }
+        if (empty($params['email'])) {
+            return [
+                'success' => false,
+                'error' => 'no_email_address',
+            ];
+        }
+
+        $this->checkIntermittentFailure();
+        if ($this->isFailing(__METHOD__, 33)) {
+            return ['success' => false, 'error' => 'Demonstrating failure; keep trying and it will work eventually.'];
+        }
+
+        if (isset($this->config['Users']) && !isset($this->config['Users'][$params['cat_username']])) {
+            return [
+                'success' => false,
+                'error' => 'recovery_user_not_found',
+            ];
+        }
+
+        return [
+            'success' => true,
+            'data' => [
+                'username' => $params['cat_username'],
+                'email' => $params['email'],
+                'details' => [
+                    'cat_username' => 'demo',
+                    'email' => $params['email'],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * Reset a user's password using password recovery data.
+     *
+     * @param array $details Driver-specific account recovery details.
+     * @param array $params  User-entered form parameters.
+     *
+     * @throws ILSException
+     * @return array Status
+     */
+    public function resetPassword(array $details, array $params)
+    {
+        if (!($this->config['PasswordRecovery']['enabled'] ?? false)) {
+            throw new ILSException('Recovery disabled');
+        }
+        if (empty($details['cat_username']) || empty($details['email']) || empty($params['password'])) {
+            return [
+                'success' => false,
+                'error' => 'error_inconsistent_parameters',
+            ];
+        }
+        $this->checkIntermittentFailure();
+        if (!$this->isFailing(__METHOD__, 33)) {
+            return ['success' => true];
+        }
+        return [
+            'success' => false,
+            'error' => 'Demonstrating failure; keep trying and it will work eventually.',
+        ];
+    }
+
+    /**
      * Public Function which specifies renew, hold and cancel settings.
      *
      * @param string $function The name of the feature to be checked
      * @param array  $params   Optional feature-specific parameters (array)
      *
      * @return array An array with key-value pairs.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getConfig($function, $params = [])
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    public function getConfig(string $function, array $params = []): array
     {
         $this->checkIntermittentFailure();
-        if ($function == 'Holds') {
+        if ($function === 'Holds') {
             return $this->config['Holds']
                 ?? [
                     'HMACKeys' => 'id:item_id:level',
@@ -2676,13 +2810,13 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                     'defaultRequiredDate' => 'driver:0:2:0',
                 ];
         }
-        if ($function == 'Holdings') {
+        if ($function === 'Holdings') {
             return [
                 'itemLimit' => $this->config['Holdings']['itemLimit'] ?? null,
             ];
         }
         if (
-            $function == 'StorageRetrievalRequests'
+            $function === 'StorageRetrievalRequests'
             && $this->storageRetrievalRequests
         ) {
             return [
@@ -2692,7 +2826,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                     . ' with some <span style="color: red">styling</span>.',
             ];
         }
-        if ($function == 'ILLRequests' && $this->ILLRequests) {
+        if ($function === 'ILLRequests' && $this->ILLRequests) {
             return [
                 'enabled' => true,
                 'HMACKeys' => 'number',
@@ -2703,13 +2837,13 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                     . ' with some <span style="color: red">styling</span>.',
             ];
         }
-        if ($function == 'changePassword') {
+        if ($function === 'changePassword') {
             return $this->config['changePassword']
                 ?? ['minLength' => 4, 'maxLength' => 20];
         }
-        if ($function == 'getMyTransactionHistory') {
+        if ($function === 'getMyTransactionHistory') {
             if (empty($this->config['TransactionHistory']['enabled'])) {
-                return false;
+                return [];
             }
             $config = [
                 'sort' => [
@@ -2744,11 +2878,30 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
                 'default_sort' => 'due asc',
             ];
         }
-        if ($function == 'patronLogin') {
+        if ('getMyHolds' === $function) {
+            if (empty($this->config['Holds']['paging'])) {
+                return [];
+            }
+            return [
+                'max_results' => $this->config['Holds']['max_page_size'] ?? 100,
+            ];
+        }
+        if ($function === 'patronLogin') {
             return [
                 'loginMethod'
                     => $this->config['Catalog']['loginMethod'] ?? 'password',
             ];
+        }
+        if ('getPasswordRecoveryData' === $function || 'resetPassword' === $function) {
+            $config = $this->config['PasswordRecovery'] ?? [];
+            return ($config['enabled'] ?? false) ? $config : [];
+        }
+        if ($function === 'OnlinePayment') {
+            return $this->config['OnlinePayment'] ?? [];
+        }
+
+        if ('TimedBlocks' === $function) {
+            return $this->config['TimedBlocks'] ?? [];
         }
 
         return [];
@@ -2763,9 +2916,8 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * @param array $patron Patron Data
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getRecentlyReturnedBibs(
         $limit = 30,
         $maxage = 30,
@@ -2800,11 +2952,8 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Get list of users for whom the provided patron is a proxy.
      *
      * @param array $patron The patron array with username and password
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getProxiedUsers(array $patron): array
     {
         return $this->config['ProxiedUsers'] ?? [];
@@ -2814,11 +2963,8 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Get list of users who act as proxies for the provided patron.
      *
      * @param array $patron The patron array with username and password
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getProxyingUsers(array $patron): array
     {
         return $this->config['ProxyingUsers'] ?? [];
@@ -2829,8 +2975,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * driver's getURLs method) for the specified bibliographic record.
      *
      * @param string $id Bibliographic record ID
-     *
-     * @return array
      */
     public function getUrlsForRecord(string $id): array
     {

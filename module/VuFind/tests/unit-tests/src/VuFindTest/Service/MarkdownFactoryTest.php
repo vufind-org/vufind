@@ -1,7 +1,7 @@
 <?php
 
 /**
- * MarkdownFactory Test Class
+ * MarkdownFactory Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -34,7 +34,7 @@ use League\CommonMark\ConverterInterface;
 use VuFind\Service\MarkdownFactory;
 
 /**
- * MarkdownFactory Test Class
+ * MarkdownFactory Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -44,13 +44,11 @@ use VuFind\Service\MarkdownFactory;
  */
 class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
 {
-    use \VuFindTest\Feature\ConfigPluginManagerTrait;
+    use \VuFindTest\Feature\ConfigRelatedServicesTrait;
 
     /**
      * Test to ensure the markdown factory is using right config for markdown
-     * service
-     *
-     * @return void
+     * service.
      */
     public function testConfig(): void
     {
@@ -191,6 +189,7 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
                         'class' => 'right',
                     ],
                 ],
+                'max_autocompleted_cells' => 10000,
             ],
             'example' => [
                 'example' => 'example',
@@ -208,6 +207,7 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
                 'normalize' => 'relative',
                 'html_class' => 'table-of-contents',
                 'placeholder' => null,
+                'max_placeholder_entries' => null,
             ],
             'heading_permalink' => [
                 'min_heading_level' => 3,
@@ -241,9 +241,7 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test that extensions are added based on configuration
-     *
-     * @return void
+     * Test that extensions are added based on configuration.
      */
     public function testExtensions(): void
     {
@@ -318,11 +316,9 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Return config of created markdown service environment
+     * Return config of created markdown service environment.
      *
      * @param array $config Configuration settings
-     *
-     * @return \League\Config\ReadOnlyConfiguration
      */
     protected function getMarkdownEnvironmentConfig(array $config): \League\Config\ReadOnlyConfiguration
     {
@@ -331,11 +327,9 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Return config of created markdown service environment
+     * Return config of created markdown service environment.
      *
      * @param array $config Configuration settings
-     *
-     * @return array
      */
     protected function getMarkdownEnvironmentExtensions(array $config): array
     {
@@ -344,11 +338,10 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Create markdown converter
+     * Create markdown converter.
      *
      * @param array $config Configuration
      *
-     * @return ConverterInterface
      * @throws \Psr\Container\ContainerExceptionInterface
      * @throws \Throwable
      */
@@ -374,13 +367,13 @@ class MarkdownFactoryTest extends \PHPUnit\Framework\TestCase
             new \VuFindTest\Markdown\ExampleExtension()
         );
         $container->set(
-            \VuFind\Config\PluginManager::class,
-            $this->getMockConfigPluginManager(['markdown' => $config])
+            \VuFind\Config\ConfigManagerInterface::class,
+            $this->getMockConfigManager(['markdown' => $config])
         );
         $markdownFactory = new MarkdownFactory();
         return $markdownFactory(
             $container,
-            \League\CommonMark\ConverterInterface::class
+            \League\CommonMark\MarkdownConverter::class
         );
     }
 }

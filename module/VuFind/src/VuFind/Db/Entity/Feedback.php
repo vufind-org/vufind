@@ -1,0 +1,310 @@
+<?php
+
+/**
+ * Entity model for feedback table.
+ *
+ * PHP version 8
+ *
+ * Copyright (C) Villanova University 2023.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2,
+ * as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
+ *
+ * @category VuFind
+ * @package  Database
+ * @author   Demian Katz <demian.katz@villanova.edu>
+ * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
+ * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
+ */
+
+namespace VuFind\Db\Entity;
+
+use DateTime;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
+use Doctrine\ORM\Mapping as ORM;
+use VuFind\Db\Feature\DateTimeTrait;
+
+/**
+ * Entity model for feedback table.
+ *
+ * @category VuFind
+ * @package  Database
+ * @author   Demian Katz <demian.katz@villanova.edu>
+ * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
+ * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
+ */
+#[ORM\Table(name: 'feedback')]
+#[ORM\Index(name: 'feedback_user_id_idx', columns: ['user_id'])]
+#[ORM\Index(name: 'feedback_created_idx', columns: ['created'])]
+#[ORM\Index(name: 'feedback_status_idx', columns: ['status'], options: ['lengths' => [191]])]
+#[ORM\Index(name: 'feedback_form_name_idx', columns: ['form_name'], options: ['lengths' => [191]])]
+#[ORM\Index(name: 'feedback_updated_by_idx', columns: ['updated_by'])]
+#[ORM\Entity]
+class Feedback implements FeedbackEntityInterface
+{
+    use DateTimeTrait;
+
+    /**
+     * Unique ID.
+     */
+    #[ORM\Column(name: 'id', type: 'integer', nullable: false, options: ['unsigned' => true])]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'IDENTITY')]
+    protected int $id;
+
+    /**
+     * Message.
+     */
+    #[ORM\Column(name: 'message', type: 'text', nullable: true)]
+    protected string $message;
+
+    /**
+     * Form data.
+     */
+    #[ORM\Column(name: 'form_data', type: 'json', nullable: true)]
+    protected ?array $formData = null;
+
+    /**
+     * Form name.
+     */
+    #[ORM\Column(name: 'form_name', type: 'string', length: 255, nullable: false)]
+    protected string $formName;
+
+    /**
+     * Creation date.
+     */
+    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
+    protected DateTime $created;
+
+    /**
+     * Last update date.
+     */
+    #[ORM\Column(name: 'updated', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
+    protected DateTime $updated;
+
+    /**
+     * Status.
+     */
+    #[ORM\Column(name: 'status', type: 'string', length: 255, nullable: false, options: ['default' => 'open'])]
+    protected string $status = 'open';
+
+    /**
+     * Site URL.
+     */
+    #[ORM\Column(name: 'site_url', type: 'string', length: 255, nullable: false)]
+    protected string $siteUrl;
+
+    /**
+     * User that created request.
+     */
+    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
+    #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
+    protected ?UserEntityInterface $user = null;
+
+    /**
+     * User that updated request.
+     */
+    #[ORM\JoinColumn(name: 'updated_by', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
+    #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
+    protected ?UserEntityInterface $updatedBy = null;
+
+    /**
+     * Constructor.
+     */
+    public function __construct()
+    {
+        // Set the default value as a DateTime object
+        $this->created = new DateTime();
+        $this->updated = new DateTime();
+    }
+
+    /**
+     * Get identifier (returns null for an uninitialized or non-persisted object).
+     */
+    public function getId(): ?int
+    {
+        return $this->id ?? null;
+    }
+
+    /**
+     * Message setter.
+     *
+     * @param string $message Message
+     */
+    public function setMessage(string $message): static
+    {
+        $this->message = $message;
+        return $this;
+    }
+
+    /**
+     * Message getter.
+     */
+    public function getMessage(): string
+    {
+        return $this->message;
+    }
+
+    /**
+     * Form data setter.
+     *
+     * @param ?array $data Form data
+     */
+    public function setFormData(?array $data): static
+    {
+        $this->formData = $data;
+        return $this;
+    }
+
+    /**
+     * Form data getter.
+     */
+    public function getFormData(): ?array
+    {
+        return $this->formData;
+    }
+
+    /**
+     * Form name setter.
+     *
+     * @param string $name Form name
+     */
+    public function setFormName(string $name): static
+    {
+        $this->formName = $name;
+        return $this;
+    }
+
+    /**
+     * Form name getter.
+     */
+    public function getFormName(): string
+    {
+        return $this->formName;
+    }
+
+    /**
+     * Created setter.
+     *
+     * @param DateTime $dateTime Created date
+     */
+    public function setCreated(DateTime $dateTime): static
+    {
+        $this->created = $dateTime;
+        return $this;
+    }
+
+    /**
+     * Created getter.
+     */
+    public function getCreated(): DateTime
+    {
+        // Return a clone to avoid indirect modification of the entity:
+        return $this->getDateTimeClone($this->created);
+    }
+
+    /**
+     * Updated setter.
+     *
+     * @param DateTime $dateTime Last update date
+     */
+    public function setUpdated(DateTime $dateTime): static
+    {
+        $this->updated = $dateTime;
+        return $this;
+    }
+
+    /**
+     * Updated getter.
+     */
+    public function getUpdated(): DateTime
+    {
+        return $this->updated;
+    }
+
+    /**
+     * Status setter.
+     *
+     * @param string $status Status
+     */
+    public function setStatus(string $status): static
+    {
+        $this->status = $status;
+        return $this;
+    }
+
+    /**
+     * Status getter.
+     */
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
+    /**
+     * Site URL setter.
+     *
+     * @param string $url Site URL
+     */
+    public function setSiteUrl(string $url): static
+    {
+        $this->siteUrl = $url;
+        return $this;
+    }
+
+    /**
+     * Site URL getter.
+     */
+    public function getSiteUrl(): string
+    {
+        return $this->siteUrl;
+    }
+
+    /**
+     * User setter.
+     *
+     * @param ?UserEntityInterface $user User that created request
+     */
+    public function setUser(?UserEntityInterface $user): static
+    {
+        $this->user = $user;
+        return $this;
+    }
+
+    /**
+     * User getter.
+     */
+    public function getUser(): ?UserEntityInterface
+    {
+        return $this->user;
+    }
+
+    /**
+     * Updatedby setter.
+     *
+     * @param ?UserEntityInterface $user User that updated request
+     */
+    public function setUpdatedBy(?UserEntityInterface $user): static
+    {
+        $this->updatedBy = $user;
+        return $this;
+    }
+
+    /**
+     * Updatedby getter.
+     */
+    public function getUpdatedBy(): ?UserEntityInterface
+    {
+        return $this->updatedBy;
+    }
+}

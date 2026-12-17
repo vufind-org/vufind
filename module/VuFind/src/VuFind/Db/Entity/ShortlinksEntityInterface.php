@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for shortlinks table
+ * Entity model interface for shortlinks table.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Database
@@ -29,8 +29,10 @@
 
 namespace VuFind\Db\Entity;
 
+use DateTime;
+
 /**
- * Entity model interface for shortlinks table
+ * Entity model interface for shortlinks table.
  *
  * @category VuFind
  * @package  Database
@@ -40,4 +42,45 @@ namespace VuFind\Db\Entity;
  */
 interface ShortlinksEntityInterface extends EntityInterface
 {
+    /**
+     * Get identifier (returns null for an uninitialized or non-persisted object).
+     */
+    public function getId(): ?int;
+
+    /**
+     * Get the path of the URL.
+     */
+    public function getPath(): string;
+
+    /**
+     * Set the path (e.g. /Search/Results?lookfor=foo) of the URL being shortened;
+     * shortened URLs are always assumed to be within the hostname where VuFind is running.
+     *
+     * @param string $path Path
+     */
+    public function setPath(string $path): static;
+
+    /**
+     * Get shortlinks hash.
+     */
+    public function getHash(): ?string;
+
+    /**
+     * Set shortlinks hash.
+     *
+     * @param ?string $hash Shortlinks hash
+     */
+    public function setHash(?string $hash): static;
+
+    /**
+     * Get creation timestamp.
+     */
+    public function getCreated(): DateTime;
+
+    /**
+     * Set creation timestamp.
+     *
+     * @param DateTime $dateTime Creation timestamp
+     */
+    public function setCreated(DateTime $dateTime): static;
 }

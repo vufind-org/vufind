@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Authentication
@@ -30,7 +30,9 @@
 
 namespace VuFind\Auth;
 
+use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Exception\Auth as AuthException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * SIP2 authentication module.
@@ -45,28 +47,38 @@ use VuFind\Exception\Auth as AuthException;
 class SIP2 extends AbstractBase
 {
     /**
+     * Constructor.
+     *
+     * @param ILSAuthenticator $ilsAuthenticator ILS authenticator
+     */
+    #[Autowire]
+    public function __construct(protected ILSAuthenticator $ilsAuthenticator)
+    {
+    }
+
+    /**
      * Attempt to authenticate the current user. Throws exception if login fails.
      *
      * @param \Laminas\Http\PhpEnvironment\Request $request Request object containing
      * account credentials.
      *
      * @throws AuthException
-     * @return \VuFind\Db\Row\User Object representing logged-in user.
+     * @return UserEntityInterface Object representing logged-in user.
      */
     public function authenticate($request)
     {
         $username = trim($request->getPost()->get('username', ''));
         $password = trim($request->getPost()->get('password', ''));
-        if ($username == '' || $password == '') {
+        if ($username === '' || $password === '') {
             throw new AuthException('authentication_error_blank');
         }
 
         // Attempt SIP2 Authentication
         $mysip = new \sip2();
         $config = $this->getConfig();
-        if (isset($config->SIP2)) {
-            $mysip->hostname = $config->SIP2->host;
-            $mysip->port = $config->SIP2->port;
+        if (isset($config['SIP2'])) {
+            $mysip->hostname = $config['SIP2']['host'];
+            $mysip->port = $config['SIP2']['port'];
         }
 
         if (!$mysip->connect()) {
@@ -108,9 +120,6 @@ class SIP2 extends AbstractBase
         ) {
             // Success!!!
             $user = $this->processSIP2User($result, $username, $password);
-
-            // Set login cookie for 1 hour
-            $user->password = $password; // Need this for Metalib
         } else {
             throw new AuthException('authentication_error_invalid');
         }
@@ -119,7 +128,7 @@ class SIP2 extends AbstractBase
     }
 
     /**
-     * Process SIP2 User Account
+     * Process SIP2 User Account.
      *
      * Based on code by Bob Wicksall <bwicksall@pls-net.org>.
      *
@@ -128,20 +137,20 @@ class SIP2 extends AbstractBase
      * @param string $password The user's ILS password
      *
      * @throws AuthException
-     * @return \VuFind\Db\Row\User Processed User object.
+     * @return UserEntityInterface Processed User object.
      */
     protected function processSIP2User($info, $username, $password)
     {
-        $user = $this->getUserTable()->getByUsername($info['variable']['AA'][0]);
+        $user = $this->getOrCreateUserByUsername($info['variable']['AA'][0]);
 
         // This could potentially be different depending on the ILS. Name could be
         // Bob Wicksall or Wicksall, Bob. This is currently assuming Wicksall, Bob
         $ae = $info['variable']['AE'][0];
-        $user->firstname = trim(substr($ae, 1 + strripos($ae, ',')));
-        $user->lastname = trim(substr($ae, 0, strripos($ae, ',')));
+        $user->setFirstname(trim(substr($ae, 1 + strripos($ae, ','))));
+        $user->setLastname(trim(substr($ae, 0, strripos($ae, ','))));
         // I'm inserting the sip username and password since the ILS is the source.
         // Should revisit this.
-        $user->saveCredentials($username, $password);
+        $this->ilsAuthenticator->saveUserCatalogCredentials($user, $username, $password);
         return $user;
     }
 }

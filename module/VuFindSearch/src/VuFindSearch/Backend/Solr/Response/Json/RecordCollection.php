@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -152,6 +152,14 @@ class RecordCollection extends AbstractRecordCollection
                 }
                 $this->facetFields[$field] = $values;
             }
+            $facetRangeData = $this->response['facet_counts']['facet_ranges'] ?? [];
+            foreach ($facetRangeData as $field => $facetData) {
+                $values = [];
+                foreach ($facetData['counts'] as $value) {
+                    $values[$value[0]] = $value[1];
+                }
+                $this->facetFields[$field] = $values;
+            }
         }
         return $this->facetFields;
     }
@@ -160,8 +168,6 @@ class RecordCollection extends AbstractRecordCollection
      * Set filtered facet data.
      *
      * @param array $counts Counts of filtered facet values, indexed by field name.
-     *
-     * @return void
      */
     public function setFilteredFacetCounts(array $counts): void
     {
@@ -170,8 +176,6 @@ class RecordCollection extends AbstractRecordCollection
 
     /**
      * Get filtered facet data.
-     *
-     * @return array
      */
     public function getFilteredFacetCounts(): array
     {
@@ -182,8 +186,6 @@ class RecordCollection extends AbstractRecordCollection
      * Set facets.
      *
      * @param array $facets Facet fields
-     *
-     * @return void
      */
     public function setFacets(array $facets): void
     {
@@ -224,6 +226,29 @@ class RecordCollection extends AbstractRecordCollection
             }
         }
         return $result;
+    }
+
+    /**
+     * Get field stats.
+     *
+     * Returns an associative array with the field name as key. The value is an associative
+     * array of the minimal and maximal value of the field.
+     */
+    public function getFieldStats(): array
+    {
+        $fieldStats = [];
+        foreach (
+            $this->response['stats']['stats_fields'] ?? [] as $field => $stats
+        ) {
+            $fieldStats[$field] = [];
+            if ($min = $stats['min'] ?? null) {
+                $fieldStats[$field]['min'] = $min;
+            }
+            if ($max = $stats['max'] ?? null) {
+                $fieldStats[$field]['max'] = $max;
+            }
+        }
+        return $fieldStats;
     }
 
     /**

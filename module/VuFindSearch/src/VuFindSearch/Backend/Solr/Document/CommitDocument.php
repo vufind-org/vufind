@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -45,7 +45,7 @@ use XMLWriter;
 class CommitDocument implements DocumentInterface
 {
     /**
-     * Value for commitWithin attribute
+     * Value for commitWithin attribute.
      *
      * @var int
      */
@@ -63,8 +63,6 @@ class CommitDocument implements DocumentInterface
 
     /**
      * Return content MIME type.
-     *
-     * @return string
      */
     public function getContentType(): string
     {
@@ -73,8 +71,6 @@ class CommitDocument implements DocumentInterface
 
     /**
      * Return serialized representation.
-     *
-     * @return string
      */
     public function getContent(): string
     {

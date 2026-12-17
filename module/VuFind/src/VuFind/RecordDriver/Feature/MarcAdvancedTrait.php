@@ -19,8 +19,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  RecordDrivers
@@ -53,7 +53,7 @@ use function is_array;
 trait MarcAdvancedTrait
 {
     /**
-     * Fields that may contain subject headings, and their descriptions
+     * Fields that may contain subject headings, and their descriptions.
      *
      * @var array
      */
@@ -120,54 +120,123 @@ trait MarcAdvancedTrait
      */
     public function getAllSubjectHeadings($extended = false)
     {
-        // This is all the collected data:
-        $retval = [];
-
-        // Try each MARC field one at a time:
-        foreach ($this->subjectFields as $field => $fieldType) {
-            // Do we have any results for the current field?  If not, try the next.
-            $results = $this->getMarcReader()->getFields($field);
-            if (!$results) {
-                continue;
-            }
-
-            // If we got here, we found results -- let's loop through them.
-            foreach ($results as $result) {
-                // Start an array for holding the chunks of the current heading:
-                $current = [];
-
-                // Get all the chunks and collect them together:
-                foreach ($result['subfields'] as $subfield) {
-                    // Numeric subfields are for control purposes and should not
-                    // be displayed:
-                    if (!is_numeric($subfield['code'])) {
-                        $current[] = $subfield['data'];
-                    }
-                }
-                // If we found at least one chunk, add a heading to our result:
-                if (!empty($current)) {
-                    if ($extended) {
-                        $sourceIndicator = $result['i2'];
-                        $source = $this->subjectSources[$sourceIndicator]
-                            ?? $this->getSubfield($result, '2');
-                        $retval[] = [
-                            'heading' => $current,
-                            'type' => $fieldType,
-                            'source' => $source,
-                            'id' => $this->getSubfield($result, '0'),
-                        ];
-                    } else {
-                        $retval[] = $current;
-                    }
-                }
-            }
+        if (($this->mainConfig['Record']['marcSubjectHeadingsSort'] ?? '') === 'numerical') {
+            $returnValues = $this->getAllSubjectHeadingsNumericalOrder($extended);
+        } else {
+            // Default | value === 'record'
+            $returnValues = $this->getAllSubjectHeadingsRecordOrder($extended);
         }
 
         // Remove duplicates and then send back everything we collected:
         return array_map(
             'unserialize',
-            array_unique(array_map('serialize', $retval))
+            array_unique(array_map('serialize', $returnValues))
         );
+    }
+
+    /**
+     * Get all subject headings associated with this record. Each heading is
+     * returned as an array of chunks, increasing from least specific to most
+     * specific. Sorted in the same way it is saved for the record.
+     *
+     * @param bool $extended Whether to return a keyed array with the following
+     *  keys:
+     *  - heading: the actual subject heading chunks
+     *  - type: heading type
+     *  - source: source vocabulary
+     */
+    protected function getAllSubjectHeadingsRecordOrder(bool $extended = false): array
+    {
+        $returnValues = [];
+        $allFields = $this->getMarcReader()->getAllFields();
+        $subjectFieldsKeys = array_keys($this->subjectFields);
+        // Go through all the fields and handle them if they are part of what we want
+        foreach ($allFields as $field) {
+            if (isset($field['tag']) && in_array($field['tag'], $subjectFieldsKeys)) {
+                $fieldType = $this->subjectFields[$field['tag']];
+                if ($nextLine = $this->processSubjectHeadings($field, $extended, $fieldType)) {
+                    $returnValues[] = $nextLine;
+                }
+            }
+        }
+        return $returnValues;
+    }
+
+    /**
+     * Get all subject headings associated with this record. Each heading is
+     * returned as an array of chunks, increasing from least specific to most
+     * specific. Sorted numerically on marc fields.
+     *
+     * @param bool $extended Whether to return a keyed array with the following
+     *  keys:
+     *  - heading: the actual subject heading chunks
+     *  - type: heading type
+     *  - source: source vocabulary
+     */
+    protected function getAllSubjectHeadingsNumericalOrder(bool $extended = false): array
+    {
+        $returnValues = [];
+        // Try each MARC field one at a time:
+        foreach ($this->subjectFields as $field => $fieldType) {
+            // Do we have any results for the current field?  If not, try the next.
+            $fields = $this->getMarcReader()->getFields($field);
+            if (!$fields) {
+                continue;
+            }
+
+            // If we got here, we found results -- let's loop through them.
+            foreach ($fields as $f) {
+                if ($nextLine = $this->processSubjectHeadings($f, $extended, $fieldType)) {
+                    $returnValues[] = $nextLine;
+                }
+            }
+        }
+        return $returnValues;
+    }
+
+    /**
+     * Get subject headings of a given record field.
+     * The heading is returned as a chunk, increasing from least specific to most specific.
+     *
+     * @param array  $field     field to handle
+     * @param bool   $extended  Whether to return a keyed array with the following keys:
+     *                          - heading: the actual subject heading chunks - type:
+     *                          heading type - source: source vocabulary
+     * @param string $fieldType Type of the field
+     */
+    protected function processSubjectHeadings(
+        array $field,
+        bool $extended,
+        string $fieldType
+    ): ?array {
+        // Start an array for holding the chunks of the current heading:
+        $current = [];
+
+        // Get all the chunks and collect them together:
+        foreach ($field['subfields'] as $subfield) {
+            // Numeric subfields are for control purposes and should not
+            // be displayed:
+            if (!is_numeric($subfield['code'])) {
+                $current[] = $subfield['data'];
+            }
+        }
+        // If we found at least one chunk, add a heading to our result:
+        if (!empty($current)) {
+            if ($extended) {
+                $sourceIndicator = $field['i2'];
+                $source = $this->subjectSources[$sourceIndicator]
+                    ?? $this->getSubfield($field, '2');
+                return [
+                    'heading' => $current,
+                    'type' => $fieldType,
+                    'source' => $source,
+                    'id' => $this->getSubfield($field, '0'),
+                ];
+            } else {
+                return $current;
+            }
+        }
+        return null;
     }
 
     /**
@@ -332,8 +401,8 @@ trait MarcAdvancedTrait
     public function getNewerTitles()
     {
         // If the MARC links are being used, return blank array
-        $fieldsNames = isset($this->mainConfig->Record->marc_links)
-            ? array_map('trim', explode(',', $this->mainConfig->Record->marc_links))
+        $fieldsNames = isset($this->mainConfig['Record']['marc_links'])
+            ? array_map('trim', explode(',', $this->mainConfig['Record']['marc_links']))
             : [];
         return in_array('785', $fieldsNames) ? [] : parent::getNewerTitles();
     }
@@ -376,8 +445,8 @@ trait MarcAdvancedTrait
     public function getPreviousTitles()
     {
         // If the MARC links are being used, return blank array
-        $fieldsNames = isset($this->mainConfig->Record->marc_links)
-            ? array_map('trim', explode(',', $this->mainConfig->Record->marc_links))
+        $fieldsNames = isset($this->mainConfig['Record']['marc_links'])
+            ? array_map('trim', explode(',', $this->mainConfig['Record']['marc_links']))
             : [];
         return in_array('780', $fieldsNames) ? [] : parent::getPreviousTitles();
     }
@@ -484,16 +553,6 @@ trait MarcAdvancedTrait
     }
 
     /**
-     * Get an array of summary strings for the record.
-     *
-     * @return array
-     */
-    public function getSummary()
-    {
-        return $this->getFieldArray('520');
-    }
-
-    /**
      * Get an array of technical details on the item represented by the record.
      *
      * @return array
@@ -567,7 +626,7 @@ trait MarcAdvancedTrait
     }
 
     /**
-     * Get hierarchical place names (MARC field 752)
+     * Get hierarchical place names (MARC field 752).
      *
      * Returns an array of formatted hierarchical place names, consisting of all
      * alpha-subfields, concatenated for display
@@ -648,17 +707,17 @@ trait MarcAdvancedTrait
      *               'link'  => link_URI
      *        ),
      *        ...
-     * )
+     * ).
      *
      * @return null|array
      */
     public function getAllRecordLinks()
     {
         // Load configurations:
-        $fieldsNames = isset($this->mainConfig->Record->marc_links)
-            ? explode(',', $this->mainConfig->Record->marc_links) : [];
+        $fieldsNames = isset($this->mainConfig['Record']['marc_links'])
+            ? explode(',', $this->mainConfig['Record']['marc_links']) : [];
         $useVisibilityIndicator
-            = $this->mainConfig->Record->marc_links_use_visibility_indicator ?? true;
+            = $this->mainConfig['Record']['marc_links_use_visibility_indicator'] ?? true;
 
         $retVal = [];
         foreach ($fieldsNames as $value) {
@@ -728,7 +787,7 @@ trait MarcAdvancedTrait
     }
 
     /**
-     * Returns the array element for the 'getAllRecordLinks' method
+     * Returns the array element for the 'getAllRecordLinks' method.
      *
      * @param array $field Field to examine
      *
@@ -742,7 +801,7 @@ trait MarcAdvancedTrait
             return false;
         }
 
-        $linkTypeSetting = $this->mainConfig->Record->marc_links_link_types
+        $linkTypeSetting = $this->mainConfig['Record']['marc_links_link_types']
             ?? 'id,oclc,dlc,isbn,issn,title';
         $linkTypes = explode(',', $linkTypeSetting);
         $linkFields = $this->getSubfields($field, 'w');
@@ -780,7 +839,7 @@ trait MarcAdvancedTrait
                     if ($isbn = $this->getSubfield($field, 'z')) {
                         $link = [
                             'type' => 'isn', 'value' => $isbn,
-                            'exclude' => $this->getUniqueId(),
+                            'exclude' => $this->getUniqueID(),
                         ];
                     }
                     break;
@@ -788,7 +847,7 @@ trait MarcAdvancedTrait
                     if ($issn = $this->getSubfield($field, 'x')) {
                         $link = [
                             'type' => 'isn', 'value' => $issn,
-                            'exclude' => $this->getUniqueId(),
+                            'exclude' => $this->getUniqueID(),
                         ];
                     }
                     break;
@@ -810,7 +869,7 @@ trait MarcAdvancedTrait
     }
 
     /**
-     * Returns an id extracted from the identifier subfield passed in
+     * Returns an id extracted from the identifier subfield passed in.
      *
      * @param string $idField MARC subfield containing id information
      * @param string $prefix  Prefix to search for in id field
@@ -836,7 +895,7 @@ trait MarcAdvancedTrait
     }
 
     /**
-     * Support method for getFormattedMarcDetails() -- extract a single result
+     * Support method for getFormattedMarcDetails() -- extract a single result.
      *
      * @param array $currentField Result from MarcReader::getFields
      * @param array $details      Parsed instructions from getFormattedMarcDetails()
@@ -849,7 +908,7 @@ trait MarcAdvancedTrait
         if ($details['mode'] === 'msg') {
             // Map 'true' and 'false' to boolean equivalents:
             $msgMap = ['true' => true, 'false' => false];
-            return $msgMap[$details['params']] ?? $details['params'];
+            return $msgMap[$details['params'] ?? ''] ?? $details['params'];
         }
 
         // Standard case -- "marc" mode (extract subfield data):
@@ -907,7 +966,7 @@ trait MarcAdvancedTrait
         foreach ($instructions as $key => $details) {
             foreach ($fields[$details['field']] as $i => $currentField) {
                 if (!isset($matches[$i])) {
-                    $matches[$i] = ['id' => $this->getUniqueId()];
+                    $matches[$i] = ['id' => $this->getUniqueID()];
                 }
                 $matches[$i][$key] = $this->extractSingleMarcDetail(
                     $currentField,
@@ -996,7 +1055,7 @@ trait MarcAdvancedTrait
     }
 
     /**
-     * Return first ISMN found for this record, or false if no one found
+     * Return first ISMN found for this record, or false if no one found.
      *
      * @return mixed
      */
@@ -1015,7 +1074,7 @@ trait MarcAdvancedTrait
     }
 
     /**
-     * Return first national bibliography number found, or false if not found
+     * Return first national bibliography number found, or false if not found.
      *
      * @return mixed
      */
@@ -1034,8 +1093,6 @@ trait MarcAdvancedTrait
 
     /**
      * Get the full titles of the record in alternative scripts.
-     *
-     * @return array
      */
     public function getTitlesAltScript(): array
     {
@@ -1046,8 +1103,6 @@ trait MarcAdvancedTrait
     /**
      * Get the full titles of the record including section and part information in
      * alternative scripts.
-     *
-     * @return array
      */
     public function getFullTitlesAltScript(): array
     {
@@ -1057,8 +1112,6 @@ trait MarcAdvancedTrait
 
     /**
      * Get the short (pre-subtitle) title of the record in alternative scripts.
-     *
-     * @return array
      */
     public function getShortTitlesAltScript(): array
     {
@@ -1067,8 +1120,6 @@ trait MarcAdvancedTrait
 
     /**
      * Get the subtitle of the record in alternative script.
-     *
-     * @return array
      */
     public function getSubtitlesAltScript(): array
     {
@@ -1077,12 +1128,162 @@ trait MarcAdvancedTrait
 
     /**
      * Get the text of the part/section portion of the title in alternative scripts.
-     *
-     * @return array
      */
     public function getTitleSectionsAltScript(): array
     {
         return $this->getMarcReader()
             ->getLinkedFieldsSubfields('880', '245', ['n', 'p']);
+    }
+
+    /**
+     * Get an array of textual holdings for the holdings on a record.
+     *
+     * @return array
+     */
+    public function getTextualHoldings()
+    {
+        return $this->getFieldArray('866');
+    }
+
+    /**
+     * Check if an array of indicator filters match the provided marc data.
+     *
+     * @param array $marc_data MARC data for a specific field
+     * @param array $indFilter Array with up to 2 keys ('1', and '2') with an array as their value
+     * containing what to match on in the marc indicator.
+     * ex: ['1' => ['0','1']] would filter ind1 with 0 or 1
+     */
+    protected function checkIndicatorFilter($marc_data, $indFilter): bool
+    {
+        foreach (range(1, 2) as $indNum) {
+            if (isset($indFilter[$indNum])) {
+                if (!in_array(trim(($marc_data['i' . $indNum] ?? '')), (array)$indFilter[$indNum])) {
+                    return false;
+                }
+            }
+        }
+        // If we got this far, no non-matching filters were encountered.
+        return true;
+    }
+
+    /**
+     * Check if the indicator filters match the provided marc data.
+     *
+     * @param array $marc_data MARC data for a specific field
+     * @param array $indData   Indicator filters as described in getMarcFieldWithInd()
+     */
+    protected function checkIndicatorFilters($marc_data, $indData): bool
+    {
+        foreach ($indData as $indFilter) {
+            if ($this->checkIndicatorFilter($marc_data, $indFilter)) {
+                return true;
+            }
+        }
+        // If we got this far, either $indData is empty (no filters defined -- return true)
+        // or it is non-empty (no filters matched -- return false)
+        return empty($indData);
+    }
+
+    /**
+     * Takes a Marc field that notes are stored in (ex: 950) and a list of
+     * sub fields (ex: ['a','b']) optionally as well as what indicator
+     * numbers and values to filter for and concatenates the subfields
+     * together and returns the fields back as an array
+     * (ex: ['subA subB subC', 'field2SubA field2SubB']).
+     *
+     * @param string $field    Marc field to search within
+     * @param ?array $subfield Sub-fields to return or empty for all
+     * @param array  $indData  Array of filter arrays, each in the format indicator number =>
+     * array of allowed indicator values. If any one of the filter arrays fully matches the indicator
+     * values in the field, data will be returned. If no filter arrays are defined, data will always
+     * be returned regardless of indicators.
+     * ex: [['1' => ['1', '2']], ['2' => ['']]] would filter fields ind1 = 1 or 2 or ind2 = blank
+     * ex: [['1' => ['1'], '2' => ['7']]] would filter fields with ind1 = 1 and ind2 = 7
+     * ex: [] would apply no filtering based on indicators
+     *
+     * @return array The values within the subfields under the field
+     */
+    public function getMarcFieldWithInd(
+        string $field,
+        ?array $subfield = null,
+        array $indData = []
+    ) {
+        $vals = [];
+        $marc = $this->getMarcReader();
+        $marc_fields = $marc->getFields($field, $subfield);
+        foreach ($marc_fields as $marc_data) {
+            $field_vals = [];
+            if ($this->checkIndicatorFilters($marc_data, $indData)) {
+                $subfields = $marc_data['subfields'];
+                foreach ($subfields as $subfield) {
+                    $field_vals[] = $subfield['data'];
+                }
+            }
+            $newVal = implode(' ', $field_vals);
+            if (!empty($field_vals) && !in_array($newVal, $vals)) {
+                $vals[] = $newVal;
+            }
+        }
+        return $vals;
+    }
+
+    /**
+     * Get the location of other archival materials notes.
+     *
+     * @return array Note fields from the MARC record
+     */
+    public function getLocationOfArchivalMaterialsNotes()
+    {
+        return $this->getMarcFieldWithInd('544', range('a', 'z'), [[1 => ['', '0']]]);
+    }
+
+    /**
+     * Get an array of summary strings for the record with only the 'a' subfield.
+     *
+     * @return array
+     */
+    public function getSummary()
+    {
+        return $this->getMarcFieldWithInd('520', ['a'], [[1 => ['', '0', '2', '8']]]);
+    }
+
+    /**
+     * Get the summary note.
+     *
+     * @return array Note fields from the MARC record
+     */
+    public function getSummaryNotes()
+    {
+        return $this->getMarcFieldWithInd('520', range('a', 'z'), [[1 => ['', '0', '2', '8']]]);
+    }
+
+    /**
+     * Get the abstract notes.
+     *
+     * @return array Note fields from the MARC record
+     */
+    public function getAbstractNotes()
+    {
+        return $this->getMarcFieldWithInd('520', range('a', 'z'), [[1 => ['3']]]);
+    }
+
+    /**
+     * Get the review notes.
+     *
+     * @return array Note fields from the MARC record
+     */
+    public function getReviewNotes()
+    {
+        return $this->getMarcFieldWithInd('520', range('a', 'z'), [[1 => ['1']]]);
+    }
+
+    /**
+     * Get the content advice notes.
+     *
+     * @return array Note fields from the MARC record
+     */
+    public function getContentAdviceNotes()
+    {
+        return $this->getMarcFieldWithInd('520', range('a', 'z'), [[1 => ['4']]]);
     }
 }

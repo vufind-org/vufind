@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ContentPages Plugin Test Class
+ * ContentPages Plugin Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -31,14 +31,13 @@ namespace VuFindTest\Sitemap\Plugin;
 
 use Laminas\Router\RouteStackInterface;
 use VuFind\Sitemap\Plugin\ContentPages;
-use VuFind\Sitemap\Plugin\ContentPagesFactory;
 use VuFindTest\Container\MockContainer;
 use VuFindTheme\ThemeInfo;
 
 use function func_get_args;
 
 /**
- * ContentPages Plugin Test Class
+ * ContentPages Plugin Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,61 +47,62 @@ use function func_get_args;
  */
 class ContentPagesTest extends \PHPUnit\Framework\TestCase
 {
-    use \VuFindTest\Feature\ConfigPluginManagerTrait;
+    use \VuFindTest\Feature\AutowireTrait;
+    use \VuFindTest\Feature\ConfigRelatedServicesTrait;
 
     /**
-     * Mock container
+     * Mock container.
      *
      * @var MockContainer
      */
     protected $container = null;
 
     /**
-     * Theme data for testing
+     * Theme data for testing.
      *
      * @var array
      */
     protected $themeInfoData = [
         'templates/content/**/*.phtml' => [
             [
-                'theme' => 'bootstrap3',
+                'theme' => 'bootstrap5',
                 'file' => '/themepath/templates/content/asklibrary_en.phtml',
                 'relativeFile' => 'templates/content/asklibrary_en.phtml',
             ],
             [
-                'theme' => 'bootstrap3',
+                'theme' => 'bootstrap5',
                 'file' => '/themepath/templates/content/asklibrary.phtml',
                 'relativeFile' => 'templates/content/asklibrary.phtml',
             ],
             [
-                'theme' => 'bootstrap3',
+                'theme' => 'bootstrap5',
                 'file' => '/themepath/templates/content/content.phtml',
                 'relativeFile' => 'templates/content/content.phtml',
             ],
             [
-                'theme' => 'bootstrap3',
+                'theme' => 'bootstrap5',
                 'file' => '/themepath/templates/content/faq.phtml',
                 'relativeFile' => 'templates/content/faq.phtml',
             ],
             [
-                'theme' => 'bootstrap3',
+                'theme' => 'bootstrap5',
                 'file' => '/themepath/templates/content/help/search.phtml',
                 'relativeFile' => 'templates/content/help/search.phtml',
             ],
             [
-                'theme' => 'bootstrap3',
+                'theme' => 'bootstrap5',
                 'file' => '/themepath/templates/content/help/search_en.phtml',
                 'relativeFile' => 'templates/content/help/search_en.phtml',
             ],
             [
-                'theme' => 'bootstrap3',
+                'theme' => 'bootstrap5',
                 'file' => '/themepath/templates/content/markdown.phtml',
                 'relativeFile' => 'templates/content/markdown.phtml',
             ],
         ],
         'templates/content/**/*.md' => [
             [
-                'theme' => 'bootstrap3',
+                'theme' => 'bootstrap5',
                 'file' => '/themepath/templates/content/example.md',
                 'relativeFile' => 'templates/content/example.md',
             ],
@@ -111,8 +111,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -120,13 +118,11 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a ContentPages object from its factory
+     * Get a ContentPages object from its factory.
      *
      * @param array                $config    Configuration
      * @param ?RouteStackInterface $router    Router object
      * @param ?ThemeInfo           $themeInfo ThemeInfo object
-     *
-     * @return ContentPages
      */
     protected function getContentPages(
         array $config = [],
@@ -135,8 +131,8 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
     ): ContentPages {
         // Set up configuration:
         $this->container->set(
-            \VuFind\Config\PluginManager::class,
-            $this->getMockConfigPluginManager(compact('config'))
+            \VuFind\Config\ConfigManagerInterface::class,
+            $this->getMockConfigManager(compact('config'))
         );
 
         // Set up other dependencies:
@@ -144,14 +140,11 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
         $this->container
             ->set(ThemeInfo::class, $themeInfo ?? $this->getMockThemeInfo());
         // Build the object:
-        $factory = new ContentPagesFactory();
-        return $factory($this->container, ContentPages::class);
+        return $this->getAutowiredObject(ContentPages::class, $this->container);
     }
 
     /**
-     * Get mock router object
-     *
-     * @return RouteStackInterface
+     * Get mock router object.
      */
     protected function getMockRouter(): RouteStackInterface
     {
@@ -160,19 +153,16 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
         // parameters, and to convert them into a format we can test:
         $callback = function () {
             [$params, $options] = func_get_args();
-            $this->assertEquals(['page'], array_keys($params));
-            $this->assertEquals(['name'], array_keys($options));
+            $this->assertSame(['page'], array_keys($params));
+            $this->assertSame(['name'], array_keys($options));
             return $options['name'] . '/' . $params['page'];
         };
-        $router->expects($this->any())->method('assemble')
-            ->willReturnCallback($callback);
+        $router->method('assemble')->willReturnCallback($callback);
         return $router;
     }
 
     /**
-     * Get mock ThemeInfo object
-     *
-     * @return ThemeInfo
+     * Get mock ThemeInfo object.
      */
     protected function getMockThemeInfo(): ThemeInfo
     {
@@ -188,15 +178,13 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test URL generation without languages.
-     *
-     * @return void
      */
     public function testWithoutLanguages(): void
     {
         $plugin = $this->getContentPages([]);
         // Without language settings, asklibrary_en and asklibrary are
         // treated as separate pages:
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'content-page/asklibrary_en',
                 'content-page/asklibrary',
@@ -211,15 +199,13 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test URL generation with languages.
-     *
-     * @return void
      */
     public function testWithLanguages(): void
     {
         $plugin = $this->getContentPages(['Languages' => ['en' => 'English']]);
         // With language settings, asklibrary_en and asklibrary are
         // treated as the same page:
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'content-page/asklibrary',
                 'content-page/faq',

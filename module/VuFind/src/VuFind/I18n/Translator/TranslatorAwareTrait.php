@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Translator
@@ -29,7 +29,7 @@
 
 namespace VuFind\I18n\Translator;
 
-use Laminas\I18n\Translator\TranslatorInterface;
+use Laminas\Translator\TranslatorInterface;
 
 use function count;
 use function is_array;
@@ -48,14 +48,14 @@ use function is_string;
 trait TranslatorAwareTrait
 {
     /**
-     * Translator
+     * Translator.
      *
-     * @var \Laminas\I18n\Translator\TranslatorInterface
+     * @var TranslatorInterface
      */
     protected $translator = null;
 
     /**
-     * Set a translator
+     * Set a translator.
      *
      * @param TranslatorInterface $translator Translator
      *
@@ -70,7 +70,7 @@ trait TranslatorAwareTrait
     /**
      * Get translator object.
      *
-     * @return \Laminas\I18n\Translator\TranslatorInterface
+     * @return TranslatorInterface
      */
     public function getTranslator()
     {
@@ -93,13 +93,11 @@ trait TranslatorAwareTrait
     }
 
     /**
-     * Build a debug-mode translation
+     * Build a debug-mode translation.
      *
      * @param string $domain Text domain
      * @param string $str    String to translate
      * @param array  $tokens Tokens to inject into the translated string
-     *
-     * @return string
      */
     protected function getDebugTranslation(string $domain, string $str, array $tokens): string
     {
@@ -116,7 +114,7 @@ trait TranslatorAwareTrait
     }
 
     /**
-     * Translate a string (or string-castable object)
+     * Translate a string (or string-castable object).
      *
      * @param string|object|array $target          String to translate or an array of text
      *                                             domain and string to translate
@@ -221,7 +219,7 @@ trait TranslatorAwareTrait
     }
 
     /**
-     * Get translation for a string
+     * Get translation for a string.
      *
      * @param string $rawStr          String to translate
      * @param array  $tokens          Tokens to inject into the translated string
@@ -285,7 +283,7 @@ trait TranslatorAwareTrait
         if (count($parts) < 1 || count($parts) > 2) {
             throw new \Exception('Unexpected value sent to translator!');
         }
-        if (count($parts) == 2) {
+        if (count($parts) === 2) {
             if (empty($parts[0])) {
                 $parts[0] = 'default';
             }
@@ -312,14 +310,14 @@ trait TranslatorAwareTrait
      */
     protected function sanitizeTranslationKey(string $key): string
     {
-        // The characters ()!? are not allowed in keys in the Lokalise translation
+        // The characters ()!?| are not allowed in keys in the Lokalise translation
         // platform, so they should not be allowed in our code. We'll replace them
         // with underscore-prefixed, urlencode-inspired codes so that translations
         // can still be provided if the input cannot be changed (e.g. if it comes
         // from a third-party system).
         return str_replace(
-            ['(', ')', '!', '?'],
-            ['_28', '_29', '_21', '_3F'],
+            ['&', '(', ')', '!', ';', '?', '|'],
+            ['_26', '_28', '_29', '_21', '_3B', '_3F', '_7C'],
             $key
         );
     }

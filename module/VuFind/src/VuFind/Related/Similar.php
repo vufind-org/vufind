@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Related Records: Solr-based similarity
+ * Related Records: Solr-based similarity.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Related_Records
@@ -29,10 +29,11 @@
 
 namespace VuFind\Related;
 
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\SimilarCommand;
 
 /**
- * Related Records: Solr-based similarity
+ * Related Records: Solr-based similarity.
  *
  * @category VuFind
  * @package  Related_Records
@@ -43,27 +44,20 @@ use VuFindSearch\Command\SimilarCommand;
 class Similar implements RelatedInterface
 {
     /**
-     * Similar records
+     * Similar records.
      *
      * @var array
      */
     protected $results;
 
     /**
-     * Search service
+     * Constructor.
      *
-     * @var \VuFindSearch\Service
+     * @param \VuFindSearch\Service $searchService Search service
      */
-    protected $searchService;
-
-    /**
-     * Constructor
-     *
-     * @param \VuFindSearch\Service $search Search service
-     */
-    public function __construct(\VuFindSearch\Service $search)
+    #[Autowire]
+    public function __construct(protected \VuFindSearch\Service $searchService)
     {
-        $this->searchService = $search;
     }
 
     /**
@@ -78,7 +72,7 @@ class Similar implements RelatedInterface
     {
         $command = new SimilarCommand(
             $driver->getSourceIdentifier(),
-            $driver->getUniqueId()
+            $driver->getUniqueID()
         );
         $this->results = $this->searchService->invoke($command)->getResult();
     }

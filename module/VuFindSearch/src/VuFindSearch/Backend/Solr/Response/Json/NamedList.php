@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -59,7 +59,7 @@ class NamedList implements Countable, Iterator
     protected $list;
 
     /**
-     * The current position
+     * The current position.
      *
      * @var array
      */
@@ -95,8 +95,6 @@ class NamedList implements Countable, Iterator
 
     /**
      * Return count of elements.
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -107,11 +105,8 @@ class NamedList implements Countable, Iterator
 
     /**
      * Return current element value.
-     *
-     * @return mixed
      */
-    #[\ReturnTypeWillChange]
-    public function current()
+    public function current(): mixed
     {
         return $this->valid() ? $this->current[1] : null;
     }
@@ -121,16 +116,13 @@ class NamedList implements Countable, Iterator
      *
      * @return string
      */
-    #[\ReturnTypeWillChange]
-    public function key()
+    public function key(): mixed
     {
         return $this->valid() ? $this->current[0] : null;
     }
 
     /**
      * Move to next element.
-     *
-     * @return void
      */
     public function next(): void
     {
@@ -139,8 +131,6 @@ class NamedList implements Countable, Iterator
 
     /**
      * Return true if the iterator is at a valid position.
-     *
-     * @return bool
      */
     public function valid(): bool
     {
@@ -149,8 +139,6 @@ class NamedList implements Countable, Iterator
 
     /**
      * Rewind iterator.
-     *
-     * @return void
      */
     public function rewind(): void
     {

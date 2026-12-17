@@ -1,7 +1,7 @@
 <?php
 
 /**
- * JsTranslations helper for passing translation text to Javascript
+ * JsTranslations helper for passing translation text to Javascript.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -29,8 +29,10 @@
 
 namespace VuFind\View\Helper\Root;
 
+use VuFind\ServiceManager\Factory\Autowire;
+
 /**
- * JsTranslations helper for passing translation text to Javascript
+ * JsTranslations helper for passing translation text to Javascript.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -41,43 +43,27 @@ namespace VuFind\View\Helper\Root;
 class JsTranslations extends AbstractJsStrings
 {
     /**
-     * Translate helper
-     *
-     * @var Translate
-     */
-    protected $translate;
-
-    /**
-     * Translate + escape helper
-     *
-     * @var TransEsc
-     */
-    protected $transEsc;
-
-    /**
-     * Constructor
+     * Constructor.
      *
      * @param Translate $translate Translate helper
      * @param TransEsc  $transEsc  Translate + escape helper
      * @param string    $varName   Variable name to store translations
      */
     public function __construct(
-        Translate $translate,
-        TransEsc $transEsc,
-        $varName = 'vufindString'
+        #[Autowire(container: 'ViewHelperManager')]
+        protected Translate $translate,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected TransEsc $transEsc,
+        string $varName = 'vufindString'
     ) {
         parent::__construct($varName);
-        $this->translate = $translate;
-        $this->transEsc = $transEsc;
     }
 
     /**
-     * Translate string
+     * Translate string.
      *
      * @param string|array $translation String to translate
      * @param string       $key         JSON object key
-     *
-     * @return string
      */
     protected function mapValue($translation, string $key): string
     {

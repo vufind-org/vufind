@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Database
@@ -30,6 +30,7 @@
 
 namespace VuFind\Db\Service;
 
+use DateTime;
 use VuFind\Db\Entity\OaiResumptionEntityInterface;
 
 /**
@@ -42,12 +43,10 @@ use VuFind\Db\Entity\OaiResumptionEntityInterface;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
  */
-interface OaiResumptionServiceInterface
+interface OaiResumptionServiceInterface extends DbServiceInterface
 {
     /**
      * Remove all expired tokens from the database.
-     *
-     * @return void
      */
     public function removeExpired(): void;
 
@@ -55,26 +54,39 @@ interface OaiResumptionServiceInterface
      * Retrieve a row from the database based on primary key; return null if it
      * is not found.
      *
-     * @param string $token The resumption token to retrieve.
-     *
-     * @return ?OaiResumptionEntityInterface
+     * @param string $id Id to use for the search.
      */
-    public function findToken(string $token): ?OaiResumptionEntityInterface;
+    public function findWithId(string $id): ?OaiResumptionEntityInterface;
 
     /**
-     * Create a new resumption token
+     * Retrieve a row from the database based on token; return null if it
+     * is not found.
      *
-     * @param array $params Parameters associated with the token.
-     * @param int   $expire Expiration time for token (Unix timestamp).
-     *
-     * @return int          ID of new token
+     * @param string $token Token used for the search.
      */
-    public function saveToken(array $params, int $expire): int;
+    public function findWithToken(string $token): ?OaiResumptionEntityInterface;
+
+    /**
+     * Try to find with token first, if not found then try to find with id where the token is null.
+     *
+     * @param string $tokenOrId Token or id
+     *
+     * @todo In future, we should migrate data to prevent null token fields, which will make this method obsolete.
+     */
+    public function findWithTokenOrLegacyIdToken(string $tokenOrId): ?OaiResumptionEntityInterface;
+
+    /**
+     * Create and persist a new resumption token.
+     *
+     * @param array    $params Parameters associated with the token.
+     * @param DateTime $expiry Expiration time for the token.
+     *
+     * @throws \Exception
+     */
+    public function createAndPersistToken(array $params, DateTime $expiry): OaiResumptionEntityInterface;
 
     /**
      * Create a OaiResumption entity object.
-     *
-     * @return OaiResumptionEntityInterface
      */
     public function createEntity(): OaiResumptionEntityInterface;
 }

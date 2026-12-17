@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Database
@@ -43,14 +43,17 @@ use VuFind\Db\Entity\AccessTokenEntityInterface;
 interface AccessTokenServiceInterface extends DbServiceInterface
 {
     /**
+     * Create an access_token entity object.
+     */
+    public function createEntity(): AccessTokenEntityInterface;
+
+    /**
      * Retrieve an object from the database based on id and type; create a new
      * row if no existing match is found.
      *
      * @param string $id     Token ID
      * @param string $type   Token type
      * @param bool   $create Should we create rows that don't already exist?
-     *
-     * @return ?AccessTokenEntityInterface
      */
     public function getByIdAndType(
         string $id,
@@ -59,21 +62,24 @@ interface AccessTokenServiceInterface extends DbServiceInterface
     ): ?AccessTokenEntityInterface;
 
     /**
-     * Add or replace an OpenID nonce for a user
+     * Add or replace an OpenID nonce for a user.
      *
      * @param int     $userId User ID
      * @param ?string $nonce  Nonce
-     *
-     * @return void
      */
     public function storeNonce(int $userId, ?string $nonce): void;
 
     /**
-     * Retrieve an OpenID nonce for a user
+     * Retrieve an OpenID nonce for a user.
      *
      * @param int $userId User ID
-     *
-     * @return ?string
      */
     public function getNonce(int $userId): ?string;
+
+    /**
+     * Delete an access_token entity object.
+     *
+     * @param AccessTokenEntityInterface $accessToken AccessToken object to delete
+     */
+    public function deleteAccessToken(AccessTokenEntityInterface $accessToken): void;
 }

@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,8 +29,9 @@
 
 namespace VuFindTest\Auth;
 
-use Laminas\Config\Config;
+use Closure;
 use Laminas\Http\PhpEnvironment\Request;
+use Laminas\Session\ManagerInterface;
 use Laminas\Session\SessionManager;
 use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Auth\Manager;
@@ -56,124 +57,117 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that database is the default method.
-     *
-     * @return void
      */
     public function testDefaultConfig(): void
     {
-        $this->assertEquals('Database', $this->getManager()->getAuthMethod());
+        $this->assertSame('Database', $this->getManager()->getAuthMethod());
     }
 
     /**
-     * Test getSessionInitiator
-     *
-     * @return void
+     * Test getSessionInitiator.
      */
     public function testGetSessionInitiator(): void
     {
         $pm = $this->getMockPluginManager();
         $db = $pm->get('Database');
         $db->expects($this->once())->method('getSessionInitiator')
-            ->with($this->equalTo('foo'))->will($this->returnValue('bar'));
+            ->with('foo')->willReturn('bar');
         $manager = $this->getManager([], null, null, $pm);
-        $this->assertEquals('bar', $manager->getSessionInitiator('foo'));
+        $this->assertSame('bar', $manager->getSessionInitiator('foo'));
     }
 
     /**
-     * Test getSelectableAuthOptions
-     *
-     * @return void
+     * Test getSelectableAuthOptions.
      */
     public function testGetSelectableAuthOptions(): void
     {
         // Simple case -- default Database helper.
-        $this->assertEquals(['Database'], $this->getManager()->getSelectableAuthOptions());
+        $this->assertSame(['Database'], $this->getManager()->getSelectableAuthOptions());
 
         // Advanced case -- ChoiceAuth.
         $config = ['Authentication' => ['method' => 'ChoiceAuth']];
         $manager = $this->getManager($config);
-        $this->assertEquals(['Database', 'Shibboleth'], $manager->getSelectableAuthOptions());
+        $this->assertSame(['Database', 'Shibboleth'], $manager->getSelectableAuthOptions());
 
         // Advanced case -- ChoiceAuth's getSelectableAuthOptions returns false.
         $pm = $this->getMockPluginManager();
-        $mockChoice = $this->getMockBuilder(\VuFind\Auth\ChoiceAuth::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $mockChoice->expects($this->any())->method('getSelectableAuthOptions')->will($this->returnValue(false));
+        $mockChoice = $this->createMock(\VuFind\Auth\ChoiceAuth::class);
+        $mockChoice->method('getSelectableAuthOptions')->willReturn(false);
         $pm->setService('ChoiceAuth2', $mockChoice);
         $config = ['Authentication' => ['method' => 'ChoiceAuth2']];
         $manager = $this->getManager($config, null, null, $pm);
-        $this->assertEquals(['ChoiceAuth2'], $manager->getSelectableAuthOptions());
+        $this->assertSame(['ChoiceAuth2'], $manager->getSelectableAuthOptions());
     }
 
     /**
-     * Test getLoginTargets
-     *
-     * @return void
+     * Test getLoginTargets.
      */
     public function testGetLoginTargets(): void
     {
         $pm = $this->getMockPluginManager();
         $targets = ['a', 'b', 'c'];
         $multi = $pm->get('MultiILS');
-        $multi->expects($this->once())->method('getLoginTargets')->will($this->returnValue($targets));
+        $multi->expects($this->once())->method('getLoginTargets')->willReturn($targets);
         $config = ['Authentication' => ['method' => 'MultiILS']];
-        $this->assertEquals($targets, $this->getManager($config, null, null, $pm)->getLoginTargets());
+        $this->assertSame($targets, $this->getManager($config, null, null, $pm)->getLoginTargets());
     }
 
     /**
-     * Test getDefaultLoginTarget
-     *
-     * @return void
+     * Test getDefaultLoginTarget.
      */
     public function testGetDefaultLoginTarget(): void
     {
         $pm = $this->getMockPluginManager();
         $target = 'foo';
         $multi = $pm->get('MultiILS');
-        $multi->expects($this->once())->method('getDefaultLoginTarget')->will($this->returnValue($target));
+        $multi->expects($this->once())->method('getDefaultLoginTarget')->willReturn($target);
         $config = ['Authentication' => ['method' => 'MultiILS']];
-        $this->assertEquals($target, $this->getManager($config, null, null, $pm)->getDefaultLoginTarget());
+        $this->assertSame($target, $this->getManager($config, null, null, $pm)->getDefaultLoginTarget());
     }
 
     /**
-     * Test logout (with destruction)
-     *
-     * @return void
+     * Test getLogoutRedirectUrl.
      */
-    public function testLogoutWithDestruction(): void
+    public function testGetLogoutRedirectUrl(): void
     {
         $pm = $this->getMockPluginManager();
         $db = $pm->get('Database');
-        $db->expects($this->once())->method('logout')
-            ->with($this->equalTo('http://foo/bar'))->will($this->returnValue('http://baz'));
+        $db->expects($this->once())->method('getLogoutRedirectUrl')
+            ->with('http://foo/bar')->willReturn('http://baz');
+        $manager = $this->getManager([], null, null, $pm);
+        $this->assertSame('http://baz', $manager->getLogoutRedirectUrl('http://foo/bar'));
+    }
+
+    /**
+     * Test clearLoginState (with destruction).
+     */
+    public function testClearLoginStateWithDestruction(): void
+    {
+        $pm = $this->getMockPluginManager();
+        $db = $pm->get('Database');
+        $db->expects($this->once())->method('clearLoginState');
         $sm = $this->getMockSessionManager();
         $sm->expects($this->once())->method('destroy');
         $manager = $this->getManager([], null, $sm, $pm);
-        $this->assertEquals('http://baz', $manager->logout('http://foo/bar'));
+        $manager->clearLoginState();
     }
 
     /**
-     * Test logout (without destruction)
-     *
-     * @return void
+     * Test clearLoginState (without destruction).
      */
-    public function testLogoutWithoutDestruction(): void
+    public function testClearLoginStateWithoutDestruction(): void
     {
         $pm = $this->getMockPluginManager();
         $db = $pm->get('Database');
-        $db->expects($this->once())->method('logout')
-            ->with($this->equalTo('http://foo/bar'))->will($this->returnValue('http://baz'));
+        $db->expects($this->once())->method('clearLoginState');
         $sm = $this->getMockSessionManager();
         $sm->expects($this->exactly(0))->method('destroy');
         $manager = $this->getManager([], null, $sm, $pm);
-        $this->assertEquals('http://baz', $manager->logout('http://foo/bar', false));
+        $manager->clearLoginState(false);
     }
 
     /**
      * Test that login is enabled by default.
-     *
-     * @return void
      */
     public function testLoginEnabled(): void
     {
@@ -182,8 +176,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that login can be disabled by configuration.
-     *
-     * @return void
      */
     public function testLoginDisabled(): void
     {
@@ -193,24 +185,20 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test security features of switching between auth options (part 1).
-     *
-     * @return void
      */
     public function testSwitchingSuccess(): void
     {
         $config = ['Authentication' => ['method' => 'ChoiceAuth']];
         $manager = $this->getManager($config);
-        $this->assertEquals('ChoiceAuth', $manager->getAuthMethod());
+        $this->assertSame('ChoiceAuth', $manager->getAuthMethod());
         // The default mock object in this test is configured to allow a
         // switch from ChoiceAuth --> Database
         $manager->setAuthMethod('Database');
-        $this->assertEquals('Database', $manager->getAuthMethod());
+        $this->assertSame('Database', $manager->getAuthMethod());
     }
 
     /**
      * Test security features of switching between auth options (part 2).
-     *
-     * @return void
      */
     public function testSwitchingFailure(): void
     {
@@ -219,34 +207,30 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
         $config = ['Authentication' => ['method' => 'ChoiceAuth']];
         $manager = $this->getManager($config);
-        $this->assertEquals('ChoiceAuth', $manager->getAuthMethod());
+        $this->assertSame('ChoiceAuth', $manager->getAuthMethod());
         // The default mock object in this test is NOT configured to allow a
         // switch from ChoiceAuth --> MultiILS
         $manager->setAuthMethod('MultiILS');
     }
 
     /**
-     * Test supportsCreation
-     *
-     * @return void
+     * Test supportsCreation.
      */
     public function testSupportsCreation(): void
     {
         $config = ['Authentication' => ['method' => 'ChoiceAuth']];
         $pm = $this->getMockPluginManager();
         $db = $pm->get('Database');
-        $db->expects($this->once())->method('supportsCreation')->will($this->returnValue(true));
+        $db->expects($this->once())->method('supportsCreation')->willReturn(true);
         $shib = $pm->get('Shibboleth');
-        $shib->expects($this->once())->method('supportsCreation')->will($this->returnValue(false));
+        $shib->expects($this->once())->method('supportsCreation')->willReturn(false);
         $manager = $this->getManager($config, null, null, $pm);
         $this->assertTrue($manager->supportsCreation('Database'));
         $this->assertFalse($manager->supportsCreation('Shibboleth'));
     }
 
     /**
-     * Test supportsRecovery
-     *
-     * @return void
+     * Test supportsRecovery.
      */
     public function testSupportsRecovery(): void
     {
@@ -256,15 +240,13 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         // Less common case -- yes:
         $pm = $this->getMockPluginManager();
         $db = $pm->get('Database');
-        $db->expects($this->once())->method('supportsPasswordRecovery')->will($this->returnValue(true));
+        $db->expects($this->once())->method('supportsPasswordRecovery')->willReturn(true);
         $config = ['Authentication' => ['recover_password' => true]];
         $this->assertTrue($this->getManager($config, null, null, $pm)->supportsRecovery());
     }
 
     /**
-     * Test supportsEmailChange
-     *
-     * @return void
+     * Test supportsEmailChange.
      */
     public function testSupportsEmailChange(): void
     {
@@ -280,9 +262,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test supportsPasswordChange
-     *
-     * @return void
+     * Test supportsPasswordChange.
      */
     public function testSupportsPasswordChange(): void
     {
@@ -292,7 +272,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         // Less common case -- yes:
         $pm = $this->getMockPluginManager();
         $db = $pm->get('Database');
-        $db->expects($this->any())->method('supportsPasswordChange')->will($this->returnValue(true));
+        $db->method('supportsPasswordChange')->willReturn(true);
         $config = ['Authentication' => ['change_password' => true]];
         $this->assertTrue($this->getManager($config, null, null, $pm)->supportsPasswordChange());
         $config = ['Authentication' => ['change_password' => false]];
@@ -300,9 +280,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test getAuthClassForTemplateRendering
-     *
-     * @return void
+     * Test getAuthClassForTemplateRendering.
      */
     public function testGetAuthClassForTemplateRendering(): void
     {
@@ -313,15 +291,13 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         // Complex case involving proxied authenticator in ChoiceAuth:
         $config = ['Authentication' => ['method' => 'ChoiceAuth']];
         $choice = $pm->get('ChoiceAuth');
-        $choice->expects($this->once())->method('getSelectedAuthOption')->will($this->returnValue('Shibboleth'));
+        $choice->expects($this->once())->method('getSelectedAuthOption')->willReturn('Shibboleth');
         $manager = $this->getManager($config, null, null, $pm);
         $this->assertEquals(get_class($pm->get('Shibboleth')), $manager->getAuthClassForTemplateRendering());
     }
 
     /**
-     * Test userHasLoggedOut
-     *
-     * @return void
+     * Test userHasLoggedOut.
      */
     public function testUserHasLoggedOut(): void
     {
@@ -330,9 +306,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test create
-     *
-     * @return void
+     * Test create.
      */
     public function testCreate(): void
     {
@@ -342,15 +316,13 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         $db = $pm->get('Database');
         $db->expects($this->once())->method('create')->with($request)->willReturn($user);
         $manager = $this->getManager([], null, null, $pm);
-        $this->assertNull($manager->getUserObject());
+        $this->assertNotInstanceOf(\VuFind\Db\Entity\UserEntityInterface::class, $manager->getUserObject());
         $this->assertEquals($user, $manager->create($request));
         $this->assertEquals($user, $manager->getUserObject());
     }
 
     /**
-     * Test successful login
-     *
-     * @return void
+     * Test successful login.
      */
     public function testSuccessfulLogin(): void
     {
@@ -358,18 +330,16 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         $request = $this->getMockRequest();
         $pm = $this->getMockPluginManager();
         $db = $pm->get('Database');
-        $db->expects($this->once())->method('authenticate')->with($request)->will($this->returnValue($user));
+        $db->expects($this->once())->method('authenticate')->with($request)->willReturn($user);
         $manager = $this->getManager([], null, null, $pm);
         $request->getPost()->set('csrf', $manager->getCsrfHash());
-        $this->assertNull($manager->getUserObject());
+        $this->assertNotInstanceOf(\VuFind\Db\Entity\UserEntityInterface::class, $manager->getUserObject());
         $this->assertEquals($user, $manager->login($request));
         $this->assertEquals($user, $manager->getUserObject());
     }
 
     /**
-     * Test CSRF failure (same setup as successful login, but minus token)
-     *
-     * @return void
+     * Test CSRF failure (same setup as successful login, but minus token).
      */
     public function testMissingCsrf(): void
     {
@@ -383,9 +353,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test CSRF failure (same setup as successful login, but with bad token)
-     *
-     * @return void
+     * Test CSRF failure (same setup as successful login, but with bad token).
      */
     public function testIncorrectCsrf(): void
     {
@@ -400,9 +368,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test unsuccessful login (\VuFind\Exception\PasswordSecurity)
-     *
-     * @return void
+     * Test unsuccessful login (\VuFind\Exception\PasswordSecurity).
      */
     public function testPasswordSecurityException(): void
     {
@@ -413,16 +379,14 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         $request = $this->getMockRequest();
         $pm = $this->getMockPluginManager();
         $db = $pm->get('Database');
-        $db->expects($this->once())->method('authenticate')->with($request)->will($this->throwException($e));
+        $db->expects($this->once())->method('authenticate')->with($request)->willThrowException($e);
         $manager = $this->getManager([], null, null, $pm);
         $request->getPost()->set('csrf', $manager->getCsrfHash());
         $manager->login($request);
     }
 
     /**
-     * Test unsuccessful login (\VuFind\Exception\Auth)
-     *
-     * @return void
+     * Test unsuccessful login (\VuFind\Exception\Auth).
      */
     public function testAuthException(): void
     {
@@ -433,7 +397,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         $request = $this->getMockRequest();
         $pm = $this->getMockPluginManager();
         $db = $pm->get('Database');
-        $db->expects($this->once())->method('authenticate')->with($request)->will($this->throwException($e));
+        $db->expects($this->once())->method('authenticate')->with($request)->willThrowException($e);
         $manager = $this->getManager([], null, null, $pm);
         $request->getPost()->set('csrf', $manager->getCsrfHash());
         $manager->login($request);
@@ -441,8 +405,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that unexpected exceptions get mapped to technical errors.
-     *
-     * @return void
      */
     public function testUnanticipatedException(): void
     {
@@ -453,16 +415,14 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         $request = $this->getMockRequest();
         $pm = $this->getMockPluginManager();
         $db = $pm->get('Database');
-        $db->expects($this->once())->method('authenticate')->with($request)->will($this->throwException($e));
+        $db->expects($this->once())->method('authenticate')->with($request)->willThrowException($e);
         $manager = $this->getManager([], null, null, $pm);
         $request->getPost()->set('csrf', $manager->getCsrfHash());
         $manager->login($request);
     }
 
     /**
-     * Test update password
-     *
-     * @return void
+     * Test update password.
      */
     public function testUpdatePassword(): void
     {
@@ -470,16 +430,14 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         $request = $this->getMockRequest();
         $pm = $this->getMockPluginManager();
         $db = $pm->get('Database');
-        $db->expects($this->once())->method('updatePassword')->with($request)->will($this->returnValue($user));
+        $db->expects($this->once())->method('updatePassword')->with($request)->willReturn($user);
         $manager = $this->getManager([], null, null, $pm);
         $this->assertEquals($user, $manager->updatePassword($request));
         $this->assertEquals($user, $manager->getUserObject());
     }
 
     /**
-     * Test checkForExpiredCredentials
-     *
-     * @return void
+     * Test checkForExpiredCredentials.
      */
     public function testCheckForExpiredCredentials(): void
     {
@@ -491,8 +449,8 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         $request = $this->getMockRequest();
         $pm = $this->getMockPluginManager();
         $db = $pm->get('Database');
-        $db->expects($this->once())->method('create')->with($request)->will($this->returnValue($user));
-        $db->expects($this->once())->method('isExpired')->will($this->returnValue(true));
+        $db->expects($this->once())->method('create')->with($request)->willReturn($user);
+        $db->expects($this->once())->method('isExpired')->willReturn(true);
         $manager = $this->getManager([], null, null, $pm);
         $manager->create($request);
         $this->assertTrue($manager->checkForExpiredCredentials());
@@ -500,8 +458,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the persistence of a user account in the session.
-     *
-     * @return void
      */
     public function testUserLoginFromSession(): void
     {
@@ -515,8 +471,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Confirm default setting of allowsUserIlsLogin().
-     *
-     * @return void
      */
     public function testAllowsUserIlsLoginDefault(): void
     {
@@ -525,8 +479,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Confirm configurability of allowsUserIlsLogin().
-     *
-     * @return void
      */
     public function testAllowsUserIlsLoginConfiguration(): void
     {
@@ -539,18 +491,15 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @param array                            $config         Configuration
      * @param ?UserSessionPersistenceInterface $userSession    User session persistence service
-     * @param ?SessionManager                  $sessionManager Session manager
+     * @param ?ManagerInterface                $sessionManager Session manager
      * @param ?PluginManager                   $pm             Authentication plugin manager
-     *
-     * @return Manager
      */
     protected function getManager(
         array $config = [],
         ?UserSessionPersistenceInterface $userSession = null,
-        ?SessionManager $sessionManager = null,
+        ?ManagerInterface $sessionManager = null,
         ?PluginManager $pm = null
     ): Manager {
-        $config = new Config($config);
         $cookies = new \VuFind\Cookie\CookieManager([]);
         $csrf = new \VuFind\Validator\SessionCsrf(
             [
@@ -560,45 +509,57 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
         );
         $loginTokenManager = $this->createMock(\VuFind\Auth\LoginTokenManager::class);
         $ils = $this->createMock(\VuFind\ILS\Connection::class);
-        $ils->expects($this->any())
-            ->method('loginIsHidden')
-            ->willReturn(false);
+        $ils->method('loginIsHidden')->willReturn(false);
         return new Manager(
             $config,
             $this->createMock(UserServiceInterface::class),
-            $userSession ?? $this->createMock(UserSessionPersistenceInterface::class),
+            $userSession ?? $this->createStub(UserSessionPersistenceInterface::class),
             $sessionManager ?? new SessionManager(),
             $pm ?? $this->getMockPluginManager(),
             $cookies,
             $csrf,
             $loginTokenManager,
-            $ils
+            $ils,
+            Closure::fromCallable(fn () => 'http://localhost/'),
+            $this->createMock(\VuFind\Db\Service\AuditEventServiceInterface::class)
         );
     }
 
     /**
      * Get a mock session manager.
-     *
-     * @return MockObject&SessionManager
      */
-    protected function getMockSessionManager(): MockObject&SessionManager
+    protected function getMockSessionManager(): MockObject&ManagerInterface
     {
-        return $this->createMock(\Laminas\Session\SessionManager::class);
+        return $this->createMock(\Laminas\Session\ManagerInterface::class);
     }
 
     /**
      * Get a mock plugin manager.
-     *
-     * @return PluginManager
      */
     protected function getMockPluginManager(): PluginManager
     {
-        $pm = new PluginManager(new \VuFindTest\Container\MockContainer($this));
+        $pm = new PluginManager(
+            new \VuFindTest\Container\MockContainer($this),
+            [
+                'abstract_factories' => [
+                    \VuFind\Auth\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+                'aliases' => [
+                    'ChoiceAuth' => \VuFind\Auth\ChoiceAuth::class,
+                    'Database' => \VuFind\Auth\Database::class,
+                    'MultiILS' => \VuFind\Auth\MultiILS::class,
+                    'Shibboleth' => \VuFind\Auth\Shibboleth::class,
+                ],
+            ]
+        );
         $mockChoice = $this->createMock(\VuFind\Auth\ChoiceAuth::class);
-        $mockChoice->expects($this->any())
+        $mockChoice
             ->method('getSelectableAuthOptions')->willReturn(['Database', 'Shibboleth']);
         $mockDb = $this->createMock(\VuFind\Auth\Database::class);
-        $mockDb->expects($this->any())->method('needsCsrfCheck')
+        $mockDb->method('needsCsrfCheck')
             ->willReturn(true);
         $mockMulti = $this->createMock(\VuFind\Auth\MultiILS::class);
         $mockShib = $this->createMock(\VuFind\Auth\Shibboleth::class);
@@ -610,9 +571,7 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock user object
-     *
-     * @return MockObject&UserEntityInterface
+     * Get a mock user object.
      */
     protected function getMockUser(): MockObject&UserEntityInterface
     {
@@ -622,17 +581,15 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock request object
-     *
-     * @return MockObject&Request
+     * Get a mock request object.
      */
     protected function getMockRequest(): MockObject&Request
     {
         $mock = $this->createMock(Request::class);
         $post = new \Laminas\Stdlib\Parameters();
-        $mock->expects($this->any())->method('getPost')->willReturn($post);
+        $mock->method('getPost')->willReturn($post);
         $get = new \Laminas\Stdlib\Parameters();
-        $mock->expects($this->any())->method('getQuery')->willReturn($get);
+        $mock->method('getQuery')->willReturn($get);
         return $mock;
     }
 }

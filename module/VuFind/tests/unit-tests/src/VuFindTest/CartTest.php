@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Cart Test Class
+ * Cart Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -33,7 +33,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Cookie\CookieManager;
 
 /**
- * Cart Test Class
+ * Cart Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -46,16 +46,12 @@ class CartTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\WithConsecutiveTrait;
 
     /**
-     * Mock record loader
-     *
-     * @var MockObject&\VuFind\Record\Loader
+     * Mock record loader.
      */
-    protected $loader;
+    protected MockObject&\VuFind\Record\Loader $loader;
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -77,8 +73,6 @@ class CartTest extends \PHPUnit\Framework\TestCase
      * @param string $domain   Cookie domain
      * @param bool   $secure   Are cookies secure only? (default = false)
      * @param bool   $httpOnly Are cookies HTTP only? (default = false)
-     *
-     * @return CookieManager
      */
     protected function getMockCookieManager(
         $cookies = [],
@@ -86,8 +80,8 @@ class CartTest extends \PHPUnit\Framework\TestCase
         $domain = null,
         $secure = false,
         $httpOnly = false
-    ) {
-        return $this->getMockBuilder(\VuFind\Cookie\CookieManager::class)
+    ): CookieManager&MockObject {
+        return $this->getMockBuilder(CookieManager::class)
             ->onlyMethods(['set'])
             ->setConstructorArgs([$cookies, $path, $domain, $secure, $httpOnly])
             ->getMock();
@@ -109,18 +103,6 @@ class CartTest extends \PHPUnit\Framework\TestCase
             $cookies = $this->getMockCookieManager($cookies);
         }
         return new \VuFind\Cart($this->loader, $cookies, $maxSize, $active);
-    }
-
-    /**
-     * Test cookie domain setting.
-     *
-     * @return void
-     */
-    public function testCookieDomain()
-    {
-        $manager = $this->getMockCookieManager([], '/', '.example.com');
-        $cart = $this->getCart(100, true, $manager);
-        $this->assertEquals('.example.com', $cart->getCookieDomain());
     }
 
     /**
@@ -251,8 +233,8 @@ class CartTest extends \PHPUnit\Framework\TestCase
     {
         $this->loader->expects($this->once())
             ->method('loadBatch')
-            ->with($this->equalTo(['Solr|a']))
-            ->will($this->returnValue('success'));
+            ->with(['Solr|a'])
+            ->willReturn('success');
         $cart = $this->getCart();
         $cart->addItem('Solr|a');
         $this->assertEquals('success', $cart->getRecordDetails());

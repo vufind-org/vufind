@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -46,14 +46,14 @@ use VuFindSearch\Query\Query;
 class CursorMarkIdFetcher extends AbstractIdFetcher
 {
     /**
-     * Previous cursor mark
+     * Previous cursor mark.
      *
      * @var string
      */
     protected $prevCursorMark = '';
 
     /**
-     * Default parameters to send to Solr with each request
+     * Default parameters to send to Solr with each request.
      *
      * @var array
      */
@@ -67,9 +67,7 @@ class CursorMarkIdFetcher extends AbstractIdFetcher
     ];
 
     /**
-     * Get the initial offset to seed the search process
-     *
-     * @return string
+     * Get the initial offset to seed the search process.
      */
     public function getInitialOffset(): string
     {
@@ -80,8 +78,6 @@ class CursorMarkIdFetcher extends AbstractIdFetcher
      * Set up the backend.
      *
      * @param string $backend Search backend ID
-     *
-     * @return void
      */
     public function setupBackend(string $backend): void
     {
@@ -113,8 +109,6 @@ class CursorMarkIdFetcher extends AbstractIdFetcher
      * @param string $cursorMark   String representing progress through set
      * @param int    $countPerPage Page size
      * @param array  $filters      Filters to apply to the search
-     *
-     * @return array
      */
     public function getIdsFromBackend(
         string $backend,
@@ -135,6 +129,7 @@ class CursorMarkIdFetcher extends AbstractIdFetcher
                 'rows' => $countPerPage,
                 'sort' => $key . ' asc',
                 'cursorMark' => $cursorMark,
+                'fl' => 'last_indexed',
             ]
         );
         // Apply filters:
@@ -151,10 +146,12 @@ class CursorMarkIdFetcher extends AbstractIdFetcher
 
         $results = $this->searchService->invoke($command)->getResult();
         $ids = [];
+        $lastmods = [];
         foreach ($results->getRecords() as $doc) {
             $ids[] = $doc->get($key);
+            $lastmods[] = $doc->get('last_indexed');
         }
         $nextOffset = $results->getCursorMark();
-        return compact('ids', 'nextOffset');
+        return compact('ids', 'nextOffset', 'lastmods');
     }
 }

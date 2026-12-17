@@ -1,0 +1,282 @@
+<?php
+
+/**
+ * Entity model for user_card table.
+ *
+ * PHP version 8
+ *
+ * Copyright (C) Villanova University 2023.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2,
+ * as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
+ *
+ * @category VuFind
+ * @package  Database
+ * @author   Demian Katz <demian.katz@villanova.edu>
+ * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
+ * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
+ */
+
+namespace VuFind\Db\Entity;
+
+use DateTime;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
+use Doctrine\ORM\Mapping as ORM;
+use VuFind\Db\Feature\DateTimeTrait;
+
+/**
+ * Entity model for user_card table.
+ *
+ * @category VuFind
+ * @package  Database
+ * @author   Demian Katz <demian.katz@villanova.edu>
+ * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
+ * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
+ */
+#[ORM\Table(name: 'user_card')]
+#[ORM\Index(name: 'user_card_cat_username_idx', columns: ['cat_username'])]
+#[ORM\Index(name: 'user_card_user_id_idx', columns: ['user_id'])]
+#[ORM\Entity]
+class UserCard implements UserCardEntityInterface
+{
+    use DateTimeTrait;
+
+    /**
+     * Unique ID.
+     */
+    #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'IDENTITY')]
+    protected int $id;
+
+    /**
+     * Card name.
+     */
+    #[ORM\Column(name: 'card_name', type: 'string', length: 255, nullable: false, options: ['default' => ''])]
+    protected string $cardName = '';
+
+    /**
+     * Cat username.
+     */
+    #[ORM\Column(name: 'cat_username', type: 'string', length: 50, nullable: false, options: ['default' => ''])]
+    protected string $catUsername = '';
+
+    /**
+     * Cat password.
+     */
+    #[ORM\Column(name: 'cat_password', type: 'string', length: 70, nullable: true)]
+    protected ?string $catPassword = null;
+
+    /**
+     * Cat password (encrypted).
+     */
+    #[ORM\Column(name: 'cat_pass_enc', type: 'string', length: 255, nullable: true)]
+    protected ?string $catPassEnc = null;
+
+    /**
+     * Home library.
+     */
+    #[ORM\Column(name: 'home_library', type: 'string', length: 100, nullable: true, options: ['default' => ''])]
+    protected ?string $homeLibrary = '';
+
+    /**
+     * Creation date.
+     */
+    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
+    protected DateTime $created;
+
+    /**
+     * Saved timestamp.
+     */
+    #[ORM\Column(name: 'saved', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
+    protected DateTime $saved;
+
+    /**
+     * User.
+     */
+    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
+    #[ORM\ManyToOne(targetEntity: UserEntityInterface::class)]
+    protected UserEntityInterface $user;
+
+    /**
+     * Constructor.
+     */
+    public function __construct()
+    {
+        // Set the default value as a \DateTime object
+        $this->created = $this->getUnassignedDefaultDateTime();
+        $this->saved = new DateTime();
+    }
+
+    /**
+     * ID getter (returns null if the entity has not been saved/populated yet).
+     */
+    public function getId(): ?int
+    {
+        return $this->id ?? null;
+    }
+
+    /**
+     * Card name setter.
+     *
+     * @param string $cardName User card name.
+     */
+    public function setCardName(string $cardName): static
+    {
+        $this->cardName = $cardName;
+        return $this;
+    }
+
+    /**
+     * Get user card name.
+     */
+    public function getCardName(): string
+    {
+        return $this->cardName;
+    }
+
+    /**
+     * Catalog username setter.
+     *
+     * @param string $catUsername Catalog username
+     */
+    public function setCatUsername(string $catUsername): static
+    {
+        $this->catUsername = $catUsername;
+        return $this;
+    }
+
+    /**
+     * Get catalog username.
+     */
+    public function getCatUsername(): string
+    {
+        return $this->catUsername;
+    }
+
+    /**
+     * Raw catalog password setter.
+     *
+     * @param ?string $catPassword Cat password
+     */
+    public function setRawCatPassword(?string $catPassword): static
+    {
+        $this->catPassword = $catPassword;
+        return $this;
+    }
+
+    /**
+     * Get raw catalog password.
+     */
+    public function getRawCatPassword(): ?string
+    {
+        return $this->catPassword;
+    }
+
+    /**
+     * Encrypted catalog password setter.
+     *
+     * @param ?string $passEnc Encrypted password
+     */
+    public function setCatPassEnc(?string $passEnc): static
+    {
+        $this->catPassEnc = $passEnc;
+        return $this;
+    }
+
+    /**
+     * Get encrypted catalog password.
+     */
+    public function getCatPassEnc(): ?string
+    {
+        return $this->catPassEnc;
+    }
+
+    /**
+     * Home library setter.
+     *
+     * @param ?string $homeLibrary Home library
+     */
+    public function setHomeLibrary(?string $homeLibrary): static
+    {
+        $this->homeLibrary = $homeLibrary;
+        return $this;
+    }
+
+    /**
+     * Get home library.
+     */
+    public function getHomeLibrary(): ?string
+    {
+        return $this->homeLibrary;
+    }
+
+    /**
+     * Created date setter.
+     *
+     * @param DateTime $dateTime Created date
+     */
+    public function setCreated(DateTime $dateTime): static
+    {
+        $this->created = $dateTime;
+        return $this;
+    }
+
+    /**
+     * Get created date.
+     */
+    public function getCreated(): DateTime
+    {
+        // Return a clone to avoid indirect modification of the entity:
+        return $this->getDateTimeClone($this->created);
+    }
+
+    /**
+     * Set time the card is saved.
+     *
+     * @param DateTime $dateTime Saved date and time
+     */
+    public function setSaved(DateTime $dateTime): static
+    {
+        $this->saved = $dateTime;
+        return $this;
+    }
+
+    /**
+     * Get saved time.
+     */
+    public function getSaved(): DateTime
+    {
+        // Return a clone to avoid indirect modification of the entity:
+        return $this->getDateTimeClone($this->saved);
+    }
+
+    /**
+     * User setter.
+     *
+     * @param UserEntityInterface $user User that owns card
+     */
+    public function setUser(UserEntityInterface $user): static
+    {
+        $this->user = $user;
+        return $this;
+    }
+
+    /**
+     * User getter.
+     */
+    public function getUser(): UserEntityInterface
+    {
+        return $this->user;
+    }
+}

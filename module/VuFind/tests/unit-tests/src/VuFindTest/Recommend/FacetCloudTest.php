@@ -1,7 +1,7 @@
 <?php
 
 /**
- * FacetCloud recommendation module Test Class
+ * FacetCloud recommendation module Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,10 +29,11 @@
 
 namespace VuFindTest\Recommend;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Recommend\FacetCloud;
 
 /**
- * FacetCloud recommendation module Test Class
+ * FacetCloud recommendation module Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -42,10 +43,10 @@ use VuFind\Recommend\FacetCloud;
  */
 class FacetCloudTest extends \PHPUnit\Framework\TestCase
 {
-    use \VuFindTest\Feature\ConfigPluginManagerTrait;
+    use \VuFindTest\Feature\ConfigRelatedServicesTrait;
 
     /**
-     * Test getEmptyResults()
+     * Test getEmptyResults().
      *
      * @return void
      */
@@ -53,40 +54,29 @@ class FacetCloudTest extends \PHPUnit\Framework\TestCase
     {
         $results = $this->getMockResults();
         $results->getParams()->expects($this->once())->method('getFacetSettings')
-            ->will($this->returnValue(['limit' => 50]));
-        $fc = $this->getFacetCloud(null, $results);
+            ->willReturn(['limit' => 50]);
+        $fc = $this->getFacetCloud($results);
         $this->assertEquals(49, $fc->getFacetLimit());
     }
 
     /**
-     * Get a fully configured module
+     * Get a fully configured module.
      *
-     * @param \VuFind\Config\PluginManager $configLoader config loader
-     * @param \VuFind\Search\Solr\Results  $results      populated results object
-     * @param \VuFind\Search\Solr\Results  $emptyResults empty results object
-     * @param string                       $settings     settings
-     * @param \Laminas\Stdlib\Parameters   $request      request
-     *
-     * @return FacetCloud
+     * @param ?\VuFind\Search\Solr\Results $results populated results object
      */
-    protected function getFacetCloud(
-        $configLoader = null,
-        $results = null,
-        $emptyResults = null,
-        $settings = '',
-        $request = null
-    ) {
+    protected function getFacetCloud(?\VuFind\Search\Solr\Results $results = null): FacetCloud
+    {
         if (null === $results) {
             $results = $this->getMockResults();
         }
         $fc = new FacetCloud(
-            $configLoader ?? $this->getMockConfigPluginManager([]),
-            $emptyResults ?? $this->getMockResults()
+            $this->getMockConfigManager(),
+            $this->getMockResults()
         );
-        $fc->setConfig($settings);
+        $fc->setConfig('');
         $fc->init(
             $results->getParams(),
-            $request ?? new \Laminas\Stdlib\Parameters([])
+            []
         );
         $fc->process($results);
         return $fc;
@@ -96,18 +86,14 @@ class FacetCloudTest extends \PHPUnit\Framework\TestCase
      * Get a mock results object.
      *
      * @param \VuFind\Search\Solr\Params $params Params to include in container.
-     *
-     * @return \VuFind\Search\Solr\Results
      */
-    protected function getMockResults($params = null)
+    protected function getMockResults($params = null): MockObject&\VuFind\Search\Solr\Results
     {
         if (null === $params) {
             $params = $this->getMockParams();
         }
-        $results = $this->getMockBuilder(\VuFind\Search\Solr\Results::class)
-            ->disableOriginalConstructor()->getMock();
-        $results->expects($this->any())->method('getParams')
-            ->will($this->returnValue($params));
+        $results = $this->createMock(\VuFind\Search\Solr\Results::class);
+        $results->method('getParams')->willReturn($params);
         return $results;
     }
 
@@ -115,18 +101,14 @@ class FacetCloudTest extends \PHPUnit\Framework\TestCase
      * Get a mock params object.
      *
      * @param \VuFindSearch\Query\Query $query Query to include in container.
-     *
-     * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($query = null)
+    protected function getMockParams($query = null): MockObject&\VuFind\Search\Solr\Params
     {
         if (null === $query) {
             $query = new \VuFindSearch\Query\Query('foo', 'bar');
         }
-        $params = $this->getMockBuilder(\VuFind\Search\Solr\Params::class)
-            ->disableOriginalConstructor()->getMock();
-        $params->expects($this->any())->method('getQuery')
-            ->will($this->returnValue($query));
+        $params = $this->createMock(\VuFind\Search\Solr\Params::class);
+        $params->method('getQuery')->willReturn($query);
         return $params;
     }
 }

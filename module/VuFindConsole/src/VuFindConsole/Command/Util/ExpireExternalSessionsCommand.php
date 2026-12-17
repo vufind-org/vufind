@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: expire sessions.
+ * Console command: expire external sessions.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Console
@@ -30,9 +30,12 @@
 namespace VuFindConsole\Command\Util;
 
 use Symfony\Component\Console\Attribute\AsCommand;
+use VuFind\Db\Service\ExternalSessionServiceInterface;
+use VuFind\Db\Service\Feature\DeleteExpiredInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
- * Console command: expire sessions.
+ * Console command: expire external sessions.
  *
  * @category VuFind
  * @package  Console
@@ -45,6 +48,22 @@ use Symfony\Component\Console\Attribute\AsCommand;
 )]
 class ExpireExternalSessionsCommand extends AbstractExpireCommand
 {
+    /**
+     * Constructor.
+     *
+     * @param ExternalSessionServiceInterface&DeleteExpiredInterface $service Service on which to expire rows
+     * @param ?string                                                $name    The name of the command
+     */
+    public function __construct(
+        #[Autowire(
+            container: \VuFind\Db\Service\PluginManager::class,
+        )]
+        ExternalSessionServiceInterface $service,
+        ?string $name = null
+    ) {
+        parent::__construct($service, $name);
+    }
+
     /**
      * Help description for the command.
      *

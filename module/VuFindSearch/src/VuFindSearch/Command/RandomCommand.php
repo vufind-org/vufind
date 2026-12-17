@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -90,8 +90,6 @@ class RandomCommand extends CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {
@@ -163,8 +161,6 @@ class RandomCommand extends CallMethodCommand
 
     /**
      * Return search query.
-     *
-     * @return QueryInterface
      */
     public function getQuery(): QueryInterface
     {
@@ -173,8 +169,6 @@ class RandomCommand extends CallMethodCommand
 
     /**
      * Return search limit.
-     *
-     * @return int
      */
     public function getLimit(): int
     {

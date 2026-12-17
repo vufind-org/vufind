@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Database session handler
+ * Database session handler.
  *
  * PHP version 8
  *
- * Copyright (C) Villanova University 2010.
+ * Copyright (C) Villanova University 2010-2024.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Session_Handlers
@@ -29,10 +29,11 @@
 
 namespace VuFind\Session;
 
+use VuFind\Db\Service\SessionServiceInterface;
 use VuFind\Exception\SessionExpired as SessionExpiredException;
 
 /**
- * Database session handler
+ * Database session handler.
  *
  * @category VuFind
  * @package  Session_Handlers
@@ -47,15 +48,12 @@ class Database extends AbstractBase
      * expected. Return empty string if there is no data to read.
      *
      * @param string $sessId The session ID to read
-     *
-     * @return string
      */
     public function read($sessId): string
     {
         // Try to read the session, but destroy it if it has expired:
         try {
-            return $this->getTable('Session')
-                ->readSession($sessId, $this->lifetime);
+            return $this->getSessionService()->readSession($sessId, $this->lifetime);
         } catch (SessionExpiredException $e) {
             $this->destroy($sessId);
             return '';
@@ -67,8 +65,6 @@ class Database extends AbstractBase
      * session_destroy() and takes the session id as its only parameter.
      *
      * @param string $sessId The session ID to destroy
-     *
-     * @return bool
      */
     public function destroy($sessId): bool
     {
@@ -76,7 +72,7 @@ class Database extends AbstractBase
         parent::destroy($sessId);
 
         // Now do database-specific destruction:
-        $this->getTable('Session')->destroySession($sessId);
+        $this->getSessionService()->destroySession($sessId);
 
         return true;
     }
@@ -86,14 +82,10 @@ class Database extends AbstractBase
      * is executed and takes the max session lifetime as its only parameter.
      *
      * @param int $sessMaxLifetime Maximum session lifetime.
-     *
-     * @return bool
      */
-    #[\ReturnTypeWillChange]
-    public function gc($sessMaxLifetime)
+    public function gc($sessMaxLifetime): int|false
     {
-        $this->getTable('Session')->garbageCollect($sessMaxLifetime);
-        return true;
+        return $this->getSessionService()->garbageCollect($sessMaxLifetime);
     }
 
     /**
@@ -101,12 +93,17 @@ class Database extends AbstractBase
      *
      * @param string $sessId The current session ID
      * @param string $data   The session data to write
-     *
-     * @return bool
      */
     protected function saveSession($sessId, $data): bool
     {
-        $this->getTable('Session')->writeSession($sessId, $data);
-        return true;
+        return $this->getSessionService()->writeSession($sessId, $data);
+    }
+
+    /**
+     * Get a session service object.
+     */
+    protected function getSessionService(): SessionServiceInterface
+    {
+        return $this->getDbService(SessionServiceInterface::class);
     }
 }

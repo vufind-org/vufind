@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for user_card table
+ * Entity model interface for user_card table.
  *
  * PHP version 8
  *
@@ -17,11 +17,11 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
- * @package  Db_Interface
+ * @package  Database
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
@@ -32,10 +32,10 @@ namespace VuFind\Db\Entity;
 use DateTime;
 
 /**
- * Entity model interface for user_card table
+ * Entity model interface for user_card table.
  *
  * @category VuFind
- * @package  Db_Interface
+ * @package  Database
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
@@ -43,89 +43,67 @@ use DateTime;
 interface UserCardEntityInterface extends EntityInterface
 {
     /**
-     * ID getter (returns null if the entity has not been saved/populated yet)
-     *
-     * @return ?int
+     * ID getter (returns null if the entity has not been saved/populated yet).
      */
     public function getId(): ?int;
 
     /**
-     * Card name setter
+     * Card name setter.
      *
      * @param string $cardName User card name.
-     *
-     * @return UserCardEntityInterface
      */
-    public function setCardName(string $cardName): UserCardEntityInterface;
+    public function setCardName(string $cardName): static;
 
     /**
      * Get user card name.
-     *
-     * @return string
      */
     public function getCardName(): string;
 
     /**
-     * Catalog username setter
+     * Catalog username setter.
      *
      * @param string $catUsername Catalog username
-     *
-     * @return UserCardEntityInterface
      */
-    public function setCatUsername(string $catUsername): UserCardEntityInterface;
+    public function setCatUsername(string $catUsername): static;
 
     /**
      * Get catalog username.
-     *
-     * @return string
      */
     public function getCatUsername(): string;
 
     /**
-     * Raw catalog password setter
+     * Raw catalog password setter.
      *
      * @param ?string $catPassword Cat password
-     *
-     * @return UserCardEntityInterface
      */
-    public function setRawCatPassword(?string $catPassword): UserCardEntityInterface;
+    public function setRawCatPassword(?string $catPassword): static;
 
     /**
      * Get raw catalog password.
-     *
-     * @return ?string
      */
     public function getRawCatPassword(): ?string;
 
     /**
-     * Encrypted catalog password setter
+     * Encrypted catalog password setter.
      *
      * @param ?string $passEnc Encrypted password
-     *
-     * @return UserCardEntityInterface
      */
-    public function setCatPassEnc(?string $passEnc): UserCardEntityInterface;
+    public function setCatPassEnc(?string $passEnc): static;
 
     /**
      * Get encrypted catalog password.
-     *
-     * @return ?string
      */
     public function getCatPassEnc(): ?string;
 
     /**
-     * Home library setter
+     * Home library setter.
      *
      * @param ?string $homeLibrary Home library
-     *
-     * @return UserCardEntityInterface
      */
-    public function setHomeLibrary(?string $homeLibrary): UserCardEntityInterface;
+    public function setHomeLibrary(?string $homeLibrary): static;
 
     /**
      * Get home library.
-     *
-     * @return ?string
      */
     public function getHomeLibrary(): ?string;
 
@@ -133,15 +111,11 @@ interface UserCardEntityInterface extends EntityInterface
      * Created date setter.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return UserCardEntityInterface
      */
-    public function setCreated(DateTime $dateTime): UserCardEntityInterface;
+    public function setCreated(DateTime $dateTime): static;
 
     /**
      * Get created date.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime;
 
@@ -149,15 +123,11 @@ interface UserCardEntityInterface extends EntityInterface
      * Set time the card is saved.
      *
      * @param DateTime $dateTime Saved date and time
-     *
-     * @return UserCardEntityInterface
      */
-    public function setSaved(DateTime $dateTime): UserCardEntityInterface;
+    public function setSaved(DateTime $dateTime): static;
 
     /**
      * Get saved time.
-     *
-     * @return DateTime
      */
     public function getSaved(): DateTime;
 
@@ -165,15 +135,11 @@ interface UserCardEntityInterface extends EntityInterface
      * User setter.
      *
      * @param UserEntityInterface $user User that owns card
-     *
-     * @return UserCardEntityInterface
      */
-    public function setUser(UserEntityInterface $user): UserCardEntityInterface;
+    public function setUser(UserEntityInterface $user): static;
 
     /**
-     * User getter
-     *
-     * @return UserEntityInterface
+     * User getter.
      */
     public function getUser(): UserEntityInterface;
 }

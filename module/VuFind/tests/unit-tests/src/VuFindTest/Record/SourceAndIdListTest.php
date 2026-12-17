@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -46,8 +46,6 @@ class SourceAndIdListTest extends \PHPUnit\Framework\TestCase
     /**
      * Test normalization -- regardless of how the data is sent in, the result should
      * be the same.
-     *
-     * @return void
      */
     public function testListNormalization(): void
     {
@@ -84,8 +82,6 @@ class SourceAndIdListTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving the position of a regular record from the list.
-     *
-     * @return void
      */
     public function testRegularRetrieve(): void
     {
@@ -106,8 +102,6 @@ class SourceAndIdListTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving the position of a record with a changed ID from the list.
-     *
-     * @return void
      */
     public function testChangedRecordId(): void
     {
@@ -128,8 +122,6 @@ class SourceAndIdListTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving the positions of a record that appears in the list repeatedly.
-     *
-     * @return void
      */
     public function testRepeatingRecord(): void
     {
@@ -144,8 +136,6 @@ class SourceAndIdListTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that source has to be matched to retrieve a record.
-     *
-     * @return void
      */
     public function testSourceRequired(): void
     {

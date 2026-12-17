@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,10 +29,13 @@
 
 namespace VuFindTest\ILS\Driver;
 
+use PDOStatement;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\ILS\Driver\Voyager;
+use VuFind\Validator\EmailAddressValidator;
 
 /**
- * ILS driver test
+ * ILS driver test.
  *
  * @category VuFind
  * @package  Tests
@@ -47,18 +50,14 @@ class VoyagerTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
-        $this->driver = new Voyager(new \VuFind\Date\Converter());
+        $this->driver = new Voyager(new \VuFind\Date\Converter(), new EmailAddressValidator());
     }
 
     /**
      * Test MARC holdings parsing.
-     *
-     * @return void
      */
     public function testMarcParsing(): void
     {
@@ -109,5 +108,72 @@ class VoyagerTest extends \VuFindTest\Unit\ILSDriverTestCase
             ],
             $results
         );
+    }
+
+    /**
+     * Test that patron usernames are correctly encoded during login.
+     */
+    public function testUsernameEncodingDuringLogin(): void
+    {
+        // Create a mock SQL response
+        $mockResult = $this->createMock(PDOStatement::class);
+        $mockResult->method('fetch')->willReturn(null);
+
+        $driver = $this->getDriverWithMockSqlResponse($mockResult);
+        $this->assertNull($driver->patronLogin('Tést', 'foo'));
+        $this->assertEquals([':username' => mb_convert_encoding('tést', 'ISO-8859-1', 'UTF-8')], $driver->lastBind);
+        $this->assertEquals(
+            'SELECT PATRON.PATRON_ID, PATRON.FIRST_NAME, PATRON.LAST_NAME, PATRON.LAST_NAME as LOGIN '
+            . 'FROM .PATRON, .PATRON_BARCODE '
+            . 'WHERE PATRON.PATRON_ID = PATRON_BARCODE.PATRON_ID AND '
+            . 'lower(PATRON_BARCODE.PATRON_BARCODE) = :username AND PATRON_BARCODE.BARCODE_STATUS IN (1,4)',
+            $driver->lastSql
+        );
+    }
+
+    /**
+     * Get a Voyager driver customized to return a mock SQL response.
+     *
+     * @param MockObject&PDOStatement $mockResult Mock result to return from executeSQL
+     */
+    protected function getDriverWithMockSqlResponse(MockObject&PDOStatement $mockResult): Voyager
+    {
+        return new class ($mockResult) extends Voyager {
+            /**
+             * Last SQL statement passed to executeSQL.
+             */
+            public string $lastSql = '';
+
+            /**
+             * Last bind array passed to executeSQL.
+             */
+            public array $lastBind = [];
+
+            /**
+             * Constructor.
+             *
+             * @param MockObject&PDOStatement $mockResult Mock result to return from executeSQL
+             */
+            public function __construct(protected MockObject&PDOStatement $mockResult)
+            {
+                parent::__construct(new \VuFind\Date\Converter(), new EmailAddressValidator());
+            }
+
+            /**
+             * Execute an SQL query.
+             *
+             * @param string|array $sql  SQL statement (string or array that includes
+             * bind params)
+             * @param array        $bind Bind parameters (if $sql is string)
+             *
+             * @return PDOStatement
+             */
+            protected function executeSQL($sql, $bind = [])
+            {
+                $this->lastSql = $sql;
+                $this->lastBind = $bind;
+                return $this->mockResult;
+            }
+        };
     }
 }

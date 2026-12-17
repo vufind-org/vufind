@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VuFind Minified Search Object
+ * VuFind Minified Search Object.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -59,84 +59,84 @@ use VuFind\Search\Base\Results;
 class Minified
 {
     /**
-     * Search terms
+     * Search terms.
      *
      * @var array
      */
     public $t = [];
 
     /**
-     * Filters
+     * Filters.
      *
      * @var array
      */
     public $f = [];
 
     /**
-     * Hidden Filters
+     * Hidden Filters.
      *
      * @var array
      */
     public $hf = [];
 
     /**
-     * Search ID
+     * Search ID.
      *
      * @var int
      */
     public $id;
 
     /**
-     * Search start time
+     * Search start time.
      *
      * @var float
      */
     public $i;
 
     /**
-     * Search duration
+     * Search duration.
      *
      * @var float
      */
     public $s;
 
     /**
-     * Total result count
+     * Total result count.
      *
      * @var int
      */
     public $r;
 
     /**
-     * Search type
+     * Search type.
      *
      * @var string
      */
     public $ty;
 
     /**
-     * Search class
+     * Search class.
      *
      * @var string
      */
     public $cl;
 
     /**
-     * Extra data (not used by default)
+     * Extra data (not used by default).
      *
      * @var array
      */
     public $ex = [];
 
     /**
-     * Extra params data (not used by default)
+     * Extra params data (not used by default).
      *
      * @var array
      */
     public $exp = [];
 
     /**
-     * Search context parameters
+     * Search context parameters.
      *
      * @var array
      */
@@ -158,8 +158,6 @@ class Minified
      * Turn the current object into search results.
      *
      * @param \VuFind\Search\Results\PluginManager $manager Search manager
-     *
-     * @return Results
      */
     public function deminify(\VuFind\Search\Results\PluginManager $manager): Results
     {
@@ -176,8 +174,6 @@ class Minified
     /**
      * Support method for deminify -- populate parameter class and results class
      * if missing (for legacy compatibility).
-     *
-     * @return void
      */
     protected function populateClassNames(): void
     {

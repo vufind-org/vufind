@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,7 +29,7 @@
 
 namespace VuFindTest\Command\Generate;
 
-use Psr\Container\ContainerInterface;
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFind\Route\RouteGenerator;
 use VuFindConsole\Command\Generate\DynamicRouteCommand;
@@ -83,22 +83,22 @@ class DynamicRouteCommandTest extends \PHPUnit\Framework\TestCase
             ['getModuleConfigPath', 'backUpFile', 'writeModuleConfig']
         );
         $tools->expects($this->once())->method('getModuleConfigPath')
-            ->with($this->equalTo('xyzzy'))
-            ->will($this->returnValue($configFixturePath));
+            ->with('xyzzy')
+            ->willReturn($configFixturePath);
         $tools->expects($this->once())->method('backUpFile')
-            ->with($this->equalTo($configFixturePath));
+            ->with($configFixturePath);
         $tools->expects($this->once())->method('writeModuleConfig')
             ->with(
-                $this->equalTo($configFixturePath),
-                $this->equalTo($expectedConfig)
+                $configFixturePath,
+                $expectedConfig
             );
         $generator = $this->getMockRouteGenerator(['addDynamicRoute']);
         $generator->expects($this->once())->method('addDynamicRoute')
             ->with(
-                $this->equalTo($expectedConfig),
-                $this->equalTo('foo'),
-                $this->equalTo('bar'),
-                $this->equalTo('baz')
+                $expectedConfig,
+                'foo',
+                'bar',
+                'baz'
             );
         $command = new DynamicRouteCommand($tools, $generator);
         $commandTester = new CommandTester($command);
@@ -110,17 +110,15 @@ class DynamicRouteCommandTest extends \PHPUnit\Framework\TestCase
                 'target_module' => 'xyzzy',
             ]
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
-     * Get a mock generator tools object
+     * Get a mock generator tools object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return GeneratorTools
      */
-    protected function getMockGeneratorTools($methods = [])
+    protected function getMockGeneratorTools($methods = []): MockObject&GeneratorTools
     {
         return $this->getMockBuilder(GeneratorTools::class)
             ->disableOriginalConstructor()
@@ -129,13 +127,11 @@ class DynamicRouteCommandTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock container object
+     * Get a mock container object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ContainerInterface
      */
-    protected function getMockRouteGenerator($methods = [])
+    protected function getMockRouteGenerator($methods = []): MockObject&RouteGenerator
     {
         return $this->getMockBuilder(RouteGenerator::class)
             ->disableOriginalConstructor()

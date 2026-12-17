@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class Sorter
+ * Class Sorter.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  VuFind\View\Helper\Root
@@ -31,8 +31,11 @@ declare(strict_types=1);
 
 namespace VuFind\View\Helper\Root;
 
+use VuFind\I18n\Sorter as I18nSorter;
+use VuFind\ServiceManager\Factory\Autowire;
+
 /**
- * Class Sorter
+ * Class Sorter.
  *
  * @category VuFind
  * @package  VuFind\View\Helper\Root
@@ -45,9 +48,20 @@ class Sorter implements \VuFind\I18n\HasSorterInterface
     use \VuFind\I18n\HasSorterTrait;
 
     /**
-     * Get sorter
+     * Constructor.
      *
-     * @return \VuFind\I18n\SorterInterface
+     * @param ?I18nSorter $sorter Optional sorter
+     */
+    #[Autowire]
+    public function __construct(?I18nSorter $sorter = null)
+    {
+        if ($sorter) {
+            $this->setSorter($sorter);
+        }
+    }
+
+    /**
+     * Get sorter.
      */
     public function __invoke(): \VuFind\I18n\SorterInterface
     {

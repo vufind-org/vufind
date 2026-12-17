@@ -1,11 +1,12 @@
 <?php
 
 /**
- * Class Database
+ * Class Database.
  *
  * PHP version 8
  *
  * Copyright (C) Moravian Library 2022.
+ * Copyright (C) Villanova University 2023.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -17,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Form
@@ -31,12 +32,18 @@ declare(strict_types=1);
 
 namespace VuFind\Form\Handler;
 
-use Laminas\Log\LoggerAwareInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Log\LoggerAwareInterface;
+use VuFind\Application\CurrentContext;
 use VuFind\Db\Entity\UserEntityInterface;
+use VuFind\Db\Service\FeedbackServiceInterface;
+use VuFind\Db\Service\PluginManager as DbServicePluginManager;
+use VuFind\Db\Service\UserService;
 use VuFind\Log\LoggerAwareTrait;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
- * Class Database
+ * Class Database.
  *
  * @category VuFind
  * @package  Form
@@ -49,67 +56,55 @@ class Database implements HandlerInterface, LoggerAwareInterface
     use LoggerAwareTrait;
 
     /**
-     * Feedback table
+     * Constructor.
      *
-     * @var \VuFind\Db\Table\Feedback
-     */
-    protected $table;
-
-    /**
-     * Site base url
-     *
-     * @var string
-     */
-    protected $baseUrl;
-
-    /**
-     * Constructor
-     *
-     * @param \VuFind\Db\Table\Feedback $feedbackTable Feedback db table
-     * @param string                    $baseUrl       Site base url
+     * @param FeedbackServiceInterface $feedbackService Feedback database service
+     * @param UserService              $userService     User database service
+     * @param string                   $baseUrl         Site base url
      */
     public function __construct(
-        \VuFind\Db\Table\Feedback $feedbackTable,
-        string $baseUrl
+        #[Autowire(container: DbServicePluginManager::class)]
+        protected FeedbackServiceInterface $feedbackService,
+        protected UserService $userService,
+        #[Autowire(container: CurrentContext::class, service: 'AbsoluteBaseUrl')]
+        protected string $baseUrl,
     ) {
-        $this->table = $feedbackTable;
-        $this->baseUrl = $baseUrl;
     }
 
     /**
      * Get data from submitted form and process them.
      *
-     * @param \VuFind\Form\Form                     $form   Submitted form
-     * @param \Laminas\Mvc\Controller\Plugin\Params $params Request params
-     * @param ?UserEntityInterface                  $user   Authenticated user
-     *
-     * @return bool
+     * @param \VuFind\Form\Form      $form    Submitted form
+     * @param ServerRequestInterface $request Request
+     * @param ?UserEntityInterface   $user    Authenticated user
      */
     public function handle(
         \VuFind\Form\Form $form,
-        \Laminas\Mvc\Controller\Plugin\Params $params,
+        ServerRequestInterface $request,
         ?UserEntityInterface $user = null
     ): bool {
-        $fields = $form->mapRequestParamsToFieldValues($params->fromPost());
+        $postParams = $request->getParsedBody();
+        $fields = $form->mapRequestParamsToFieldValues($postParams);
         $fields = array_column($fields, 'value', 'name');
-
         $formData = $fields;
         unset($formData['message']);
-        $data = [
-            'user_id' => $user?->getId(),
-            'message' => $fields['message'] ?? '',
-            'form_data' => json_encode($formData),
-            'form_name' => $form->getFormId(),
-            'site_url' => $this->baseUrl,
-            'created' => date('Y-m-d H:i:s'),
-            'updated' => date('Y-m-d H:i:s'),
-        ];
+        $now = new \DateTime();
+        $data = $this->feedbackService->createEntity()
+            ->setUser($user)
+            ->setMessage($fields['message'] ?? '')
+            ->setFormData($formData)
+            ->setFormName($form->getFormId())
+            ->setSiteUrl($this->baseUrl)
+            ->setCreated($now)
+            ->setUpdated($now);
         try {
-            $success = (bool)$this->table->insert($data);
+            $this->feedbackService->persistEntity($data);
         } catch (\Exception $e) {
             $this->logError('Could not save feedback data: ' . $e->getMessage());
             return false;
         }
-        return $success;
+        // If we got this far, we succeeded; otherwise, persistEntity would have
+        // thrown an exception above.
+        return true;
     }
 }

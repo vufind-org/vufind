@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Abstract Driver for API-based ILS drivers
+ * Abstract Driver for API-based ILS drivers.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  ILS_Drivers
@@ -29,7 +29,8 @@
 
 namespace VuFind\ILS\Driver;
 
-use Laminas\Log\LoggerAwareInterface;
+use Laminas\Http\Response;
+use Psr\Log\LoggerAwareInterface;
 use VuFind\Exception\BadConfig;
 use VuFind\Exception\ILS as ILSException;
 use VuFindHttp\HttpServiceAwareInterface;
@@ -38,7 +39,7 @@ use function in_array;
 use function is_string;
 
 /**
- * Abstract Driver for API-based ILS drivers
+ * Abstract Driver for API-based ILS drivers.
  *
  * @category VuFind
  * @package  ILS_Drivers
@@ -56,7 +57,7 @@ abstract class AbstractAPI extends AbstractBase implements
     use \VuFindHttp\HttpServiceAwareTrait;
 
     /**
-     * Allow default corrections to all requests
+     * Allow default corrections to all requests.
      *
      * @param \Laminas\Http\Headers $headers the request headers
      * @param array                 $params  the parameters object
@@ -69,7 +70,7 @@ abstract class AbstractAPI extends AbstractBase implements
     }
 
     /**
-     * Function that obscures and logs debug data
+     * Function that obscures and logs debug data.
      *
      * @param string                $method      Request method
      * (GET/POST/PUT/DELETE/etc.)
@@ -102,8 +103,6 @@ abstract class AbstractAPI extends AbstractBase implements
      * @param true|int[]|string $allowedFailureCodes HTTP failure codes that should
      * NOT cause an ILSException to be thrown. May be an array of integers, a regular
      * expression, or boolean true to allow all codes.
-     *
-     * @return bool
      */
     protected function failureCodeIsAllowed(int $code, $allowedFailureCodes): bool
     {
@@ -116,7 +115,21 @@ abstract class AbstractAPI extends AbstractBase implements
     }
 
     /**
-     * Make requests
+     * Support method for makeRequest to process an unexpected status code. Can return true to trigger
+     * a retry of the API call or false to throw an exception.
+     *
+     * @param Response $response      HTTP response
+     * @param int      $attemptNumber Counter to keep track of attempts (starts at 1 for the first attempt)
+     */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    protected function shouldRetryAfterUnexpectedStatusCode(Response $response, int $attemptNumber): bool
+    {
+        // No retries by default.
+        return false;
+    }
+
+    /**
+     * Make requests.
      *
      * @param string            $method              GET/POST/PUT/DELETE/etc
      * @param string            $path                API path (with a leading /)
@@ -127,6 +140,8 @@ abstract class AbstractAPI extends AbstractBase implements
      * expression, or boolean true to allow all codes.
      * @param string|array      $debugParams         Value to use in place of $params
      * in debug messages (useful for concealing sensitive data, etc.)
+     * @param int               $attemptNumber       Counter to keep track of attempts
+     * (starts at 1 for the first attempt)
      *
      * @return \Laminas\Http\Response
      * @throws ILSException
@@ -137,7 +152,8 @@ abstract class AbstractAPI extends AbstractBase implements
         $params = [],
         $headers = [],
         $allowedFailureCodes = [],
-        $debugParams = null
+        $debugParams = null,
+        $attemptNumber = 1
     ) {
         $client = $this->httpService->createClient(
             $this->config['API']['base_url'] . $path,
@@ -155,7 +171,7 @@ abstract class AbstractAPI extends AbstractBase implements
         }
 
         // Add params
-        if ($method == 'GET') {
+        if (in_array($method, ['GET', 'DELETE'])) {
             $client->setParameterGet($params);
         } else {
             if (is_string($params)) {
@@ -164,22 +180,38 @@ abstract class AbstractAPI extends AbstractBase implements
                 $client->setParameterPost($params);
             }
         }
+        $startTime = microtime(true);
         try {
             $response = $client->send();
         } catch (\Exception $e) {
             $this->logError('Unexpected ' . $e::class . ': ' . (string)$e);
             throw new ILSException('Error during send operation.');
         }
+        $endTime = microtime(true);
+        $responseTime = $endTime - $startTime;
+        $this->debug('Request Response Time --- ' . $responseTime . ' seconds. ' . $path);
         $code = $response->getStatusCode();
         if (
             !$response->isSuccess()
             && !$this->failureCodeIsAllowed($code, $allowedFailureCodes)
         ) {
             $this->logError(
-                "Unexpected error response; code: $code, body: "
-                . $response->getBody()
+                "Unexpected error response (attempt #$attemptNumber"
+                . "); code: {$response->getStatusCode()}, body: {$response->getBody()}"
             );
-            throw new ILSException('Unexpected error code.');
+            if ($this->shouldRetryAfterUnexpectedStatusCode($response, $attemptNumber)) {
+                return $this->makeRequest(
+                    $method,
+                    $path,
+                    $params,
+                    $headers,
+                    $allowedFailureCodes,
+                    $debugParams,
+                    $attemptNumber + 1
+                );
+            } else {
+                throw new ILSException("Unexpected error code '$code' returned from $path.");
+            }
         }
         if ($jsonLog = ($this->config['API']['json_log_file'] ?? false)) {
             if (APPLICATION_ENV !== 'development') {

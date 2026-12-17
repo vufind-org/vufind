@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SolrMarcRemote Record Driver Test Class
+ * SolrMarcRemote Record Driver Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,13 +30,12 @@
 namespace VuFindTest\RecordDriver;
 
 use Exception;
-use Laminas\Config\Config;
 use Laminas\Http\Response;
 use VuFind\RecordDriver\SolrMarcRemote;
 use VuFindHttp\HttpServiceInterface;
 
 /**
- * SolrMarcRemote Record Driver Test Class
+ * SolrMarcRemote Record Driver Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -50,8 +49,6 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test config validation.
-     *
-     * @return void
      */
     public function testRequiredConfigException(): void
     {
@@ -62,8 +59,6 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test record ID validation (a record with no ID cannot be resolved).
-     *
-     * @return void
      */
     public function testMissingRecordId(): void
     {
@@ -74,8 +69,6 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test actually retrieving a record.
-     *
-     * @return void
      */
     public function testRecordRetrieval(): void
     {
@@ -87,21 +80,17 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a SolrMarcRemote driver preconfigured to load a record.
-     *
-     * @return SolrMarcRemote
      */
     protected function getDriver(): SolrMarcRemote
     {
         $url = 'http://foo/%s';
-        $config = new Config(['Record' => ['remote_marc_url' => $url]]);
+        $config = ['Record' => ['remote_marc_url' => $url]];
         $driver = new SolrMarcRemote($config);
         return $driver;
     }
 
     /**
-     * Get a mock HttpService for testing
-     *
-     * @return HttpServiceInterface
+     * Get a mock HttpService for testing.
      */
     protected function getMockHttpService(): HttpServiceInterface
     {
@@ -110,10 +99,10 @@ class SolrMarcRemoteTest extends \PHPUnit\Framework\TestCase
             "HTTP/1.1 200 OK\n\n"
             . $marc
         );
-        $service = $this->getMockBuilder(HttpServiceInterface::class)->getMock();
+        $service = $this->createMock(HttpServiceInterface::class);
         $service->expects($this->once())->method('get')
-            ->with($this->equalTo('http://foo/1'))
-            ->will($this->returnValue($response));
+            ->with('http://foo/1')
+            ->willReturn($response);
         return $service;
     }
 }

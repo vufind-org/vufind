@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Search\Primo;
 
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\Search\Primo\Options;
 use VuFind\Search\Primo\Params;
 
@@ -44,34 +45,34 @@ use VuFind\Search\Primo\Params;
 class ParamsTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Test facet value normalization
+     * Test facet value normalization.
      *
      * @return void
      */
     public function testFixPrimoFacetValue()
     {
         $params = $this->getParams();
-        $this->assertEquals(
+        $this->assertSame(
             'Foo Bar',
             $params->fixPrimoFacetValue('foo bar')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Foo Bar',
             $params->fixPrimoFacetValue('foo_bar')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Reference Entries',
             $params->fixPrimoFacetValue('reference_entrys')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Newsletter Articles',
             $params->fixPrimoFacetValue('newsletterarticle')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Archival Materials / Manuscripts',
             $params->fixPrimoFacetValue('archival_material_manuscripts')
         );
-        $this->assertEquals(
+        $this->assertSame(
             '维普资讯 (Chongqing)',
             $params->fixPrimoFacetValue('维普资讯 (Chongqing)')
         );
@@ -79,8 +80,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that filters work as expected.
-     *
-     * @return void
      */
     public function testFilters(): void
     {
@@ -191,25 +190,21 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we get a mock search class ID while testing.
-     *
-     * @return void
      */
     public function testGetSearchClassId(): void
     {
-        $this->assertEquals('Primo', $this->getParams()->getSearchClassId());
+        $this->assertSame('Primo', $this->getParams()->getSearchClassId());
     }
 
     /**
-     * Get Params object
-     *
-     * @return Params
+     * Get Params object.
      */
     protected function getParams(): Params
     {
-        $configMock = $this->createMock(\VuFind\Config\PluginManager::class);
+        $mockConfigManager = $this->createMock(ConfigManagerInterface::class);
         return new Params(
-            new Options($configMock),
-            $configMock
+            new Options($mockConfigManager),
+            $mockConfigManager
         );
     }
 }

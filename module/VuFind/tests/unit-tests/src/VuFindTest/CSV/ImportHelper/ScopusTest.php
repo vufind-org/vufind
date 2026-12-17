@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -44,13 +44,11 @@ class ScopusTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test name splitting (default behavior).
-     *
-     * @return void
      */
     public function testNameSplittingDefaultBehavior(): void
     {
         $input = 'Rai, P., Bajgai, Y., Rabgyal, J., Katwal, T.B., Delmond, A.R.';
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Rai, P.',
                 'Bajgai, Y.',
@@ -64,13 +62,11 @@ class ScopusTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test name splitting with hyphenated initials in the list.
-     *
-     * @return void
      */
     public function testNameSplittingWithHyphenatedInitials(): void
     {
         $input = 'Bellone, R., Failloux, A.-B.';
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Bellone, R.',
                 'Failloux, A.-B.',
@@ -81,13 +77,11 @@ class ScopusTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test name splitting with a one-part name in the list.
-     *
-     * @return void
      */
     public function testNameSplittingWithMissingInitials(): void
     {
         $input = 'Khan, M.Q., Yaseen, Zahid, H., Numan, M., da Silva Vaz, I.';
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Khan, M.Q.',
                 'Yaseen',
@@ -101,13 +95,11 @@ class ScopusTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test name splitting (with "first only" flag).
-     *
-     * @return void
      */
     public function testNameSplittingWithFirstOnlyFlag(): void
     {
         $input = 'Rai, P., Bajgai, Y., Rabgyal, J., Katwal, T.B., Delmond, A.R.';
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Rai, P.',
             ],

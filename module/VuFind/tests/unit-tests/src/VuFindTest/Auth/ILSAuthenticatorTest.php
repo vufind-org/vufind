@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ILS Authenticator Test Class
+ * ILS Authenticator Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,15 +29,22 @@
 
 namespace VuFindTest\Auth;
 
+use Closure;
 use PHPUnit\Framework\MockObject\MockObject;
+use Throwable;
 use VuFind\Auth\EmailAuthenticator;
 use VuFind\Auth\ILSAuthenticator;
 use VuFind\Auth\Manager;
-use VuFind\Db\Row\User;
+use VuFind\Crypt\BlockCipher;
+use VuFind\Db\Entity\UserEntityInterface;
+use VuFind\Db\Service\UserCardService;
+use VuFind\Db\Service\UserCardServiceInterface;
+use VuFind\Db\Service\UserServiceInterface;
 use VuFind\ILS\Connection as ILSConnection;
+use VuFindTest\Container\MockDbServicePluginManager;
 
 /**
- * ILS Authenticator Manager Test Class
+ * ILS Authenticator Manager Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -49,46 +56,44 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test new catalog login success.
-     *
-     * @return void
      */
     public function testNewCatalogLoginSuccess(): void
     {
-        $user = $this->getMockUser(['saveCredentials']);
-        $user->expects($this->once())->method('saveCredentials')
-            ->with($this->equalTo('user'), $this->equalTo('pass'));
+        $user = $this->getMockUser();
         $manager = $this->getMockManager(['getUserObject', 'updateSession']);
-        $manager->expects($this->any())->method('getUserObject')->willReturn($user);
-        $manager->expects($this->once())->method('updateSession')->with($this->equalTo($user));
+        $manager->method('getUserObject')->willReturn($user);
+        $manager->expects($this->once())->method('updateSession')->with($user);
         $details = ['foo' => 'bar'];
-        $connection = $this->getMockConnection(['patronLogin']);
-        $connection->expects($this->once())->method('patronLogin')
-            ->with($this->equalTo('user'), $this->equalTo('pass'))->will($this->returnValue($details));
+        $connection = $this->getMockConnection();
+        $this->addPatronLoginToMock($connection, $details);
         $auth = $this->getAuthenticator($manager, $connection);
+        $mockServices = new MockDbServicePluginManager($this);
+        $userService = $this->createMock(UserServiceInterface::class);
+        $userService->expects($this->once())->method('persistEntity')->with($user);
+        $mockServices->set(UserServiceInterface::class, $userService);
+        $userCardService = $this->createMock(UserCardService::class);
+        $userCardService->expects($this->once())->method('synchronizeUserLibraryCardData')->with($user);
+        $mockServices->set(UserCardServiceInterface::class, $userCardService);
+        $auth->setDbServiceManager($mockServices);
         $this->assertEquals($details, $auth->newCatalogLogin('user', 'pass'));
     }
 
     /**
      * Test new catalog login failure.
-     *
-     * @return void
      */
     public function testNewCatalogFailure(): void
     {
         $manager = $this->getMockManager(['getUserObject']);
-        $manager->expects($this->any())->method('getUserObject')->willReturn(null);
+        $manager->method('getUserObject')->willReturn(null);
         $details = false;
-        $connection = $this->getMockConnection(['patronLogin']);
-        $connection->expects($this->once())->method('patronLogin')
-            ->with($this->equalTo('user'), $this->equalTo('pass'))->will($this->returnValue($details));
+        $connection = $this->getMockConnection();
+        $this->addPatronLoginToMock($connection, $details);
         $auth = $this->getAuthenticator($manager, $connection);
         $this->assertEquals($details, $auth->newCatalogLogin('user', 'pass'));
     }
 
     /**
      * Test new catalog login failure (caused by exception).
-     *
-     * @return void
      */
     public function testNewCatalogFailureByException(): void
     {
@@ -96,43 +101,36 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
         $this->expectExceptionMessage('kaboom');
 
         $manager = $this->getMockManager();
-        $connection = $this->getMockConnection(['patronLogin']);
-        $connection->expects($this->once())->method('patronLogin')
-            ->with($this->equalTo('user'), $this->equalTo('pass'))
-            ->will($this->throwException(new \VuFind\Exception\ILS('kaboom')));
+        $connection = $this->getMockConnection();
+        $this->addPatronLoginToMock($connection, new \VuFind\Exception\ILS('kaboom'));
         $auth = $this->getAuthenticator($manager, $connection);
         $auth->newCatalogLogin('user', 'pass');
     }
 
     /**
      * Test stored catalog login attempt with logged out user.
-     *
-     * @return void
      */
     public function testLoggedOutStoredLoginAttempt(): void
     {
         $manager = $this->getMockManager(['getUserObject']);
-        $manager->expects($this->any())->method('getUserObject')->willReturn(null);
+        $manager->method('getUserObject')->willReturn(null);
         $auth = $this->getAuthenticator($manager);
         $this->assertEquals(false, $auth->storedCatalogLogin());
     }
 
     /**
      * Test a successful stored login attempt.
-     *
-     * @return void
      */
     public function testSuccessfulStoredLoginAttempt(): void
     {
-        $user = $this->getMockUser(['getCatUsername', 'getRawCatPassword']);
-        $user->expects($this->any())->method('getCatUsername')->willReturn('user');
-        $user->expects($this->any())->method('getRawCatPassword')->willReturn('pass');
+        $user = $this->getMockUser();
+        $user->method('getCatUsername')->willReturn('user');
+        $user->method('getRawCatPassword')->willReturn('pass');
         $manager = $this->getMockManager(['getUserObject']);
-        $manager->expects($this->any())->method('getUserObject')->willReturn($user);
+        $manager->method('getUserObject')->willReturn($user);
         $details = ['foo' => 'bar'];
-        $connection = $this->getMockConnection(['patronLogin']);
-        $connection->expects($this->once())->method('patronLogin')
-            ->with($this->equalTo('user'), $this->equalTo('pass'))->willReturn($details);
+        $connection = $this->getMockConnection();
+        $this->addPatronLoginToMock($connection, $details);
         $auth = $this->getAuthenticator($manager, $connection);
         $this->assertEquals($details, $auth->storedCatalogLogin());
 
@@ -143,52 +141,44 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an unsuccessful stored login attempt.
-     *
-     * @return void
      */
     public function testUnsuccessfulStoredLoginAttempt(): void
     {
-        $user = $this->getMockUser(['clearCredentials', 'getCatUsername', 'getRawCatPassword']);
-        $user->expects($this->any())->method('getCatUsername')->willReturn('user');
-        $user->expects($this->any())->method('getRawCatPassword')->willReturn('pass');
-        $user->expects($this->once())->method('clearCredentials');
+        $user = $this->getMockUser();
+        $user->method('getCatUsername')->willReturn('user');
+        $user->method('getRawCatPassword')->willReturn('pass');
+        $user->expects($this->once())->method('setCatUsername')->with(null)->willReturn($user);
+        $user->expects($this->once())->method('setRawCatPassword')->with(null)->willReturn($user);
+        $user->expects($this->once())->method('setCatPassEnc')->with(null)->willReturn($user);
         $manager = $this->getMockManager(['getUserObject']);
-        $manager->expects($this->any())->method('getUserObject')->willReturn($user);
-        $connection = $this->getMockConnection(['patronLogin']);
-        $connection->expects($this->once())->method('patronLogin')
-            ->with($this->equalTo('user'), $this->equalTo('pass'))->will($this->returnValue(false));
+        $manager->method('getUserObject')->willReturn($user);
+        $connection = $this->getMockConnection();
+        $this->addPatronLoginToMock($connection, false);
         $auth = $this->getAuthenticator($manager, $connection);
         $this->assertEquals(false, $auth->storedCatalogLogin());
     }
 
     /**
      * Test an exception during stored login attempt.
-     *
-     * @return void
      */
     public function testExceptionDuringStoredLoginAttempt(): void
     {
         $this->expectException(\VuFind\Exception\ILS::class);
         $this->expectExceptionMessage('kaboom');
 
-        $user = $this->getMockUser(['clearCredentials', 'getCatUsername', 'getRawCatPassword']);
-        $user->expects($this->any())->method('getCatUsername')->willReturn('user');
-        $user->expects($this->any())->method('getRawCatPassword')->willReturn('pass');
+        $user = $this->getMockUser();
+        $user->method('getCatUsername')->willReturn('user');
+        $user->method('getRawCatPassword')->willReturn('pass');
         $manager = $this->getMockManager(['getUserObject']);
-        $manager->expects($this->any())->method('getUserObject')->willReturn($user);
-        $connection = $this->getMockConnection(['patronLogin']);
-        $connection->expects($this->once())
-            ->method('patronLogin')
-            ->with($this->equalTo('user'), $this->equalTo('pass'))
-            ->will($this->throwException(new \VuFind\Exception\ILS('kaboom')));
+        $manager->method('getUserObject')->willReturn($user);
+        $connection = $this->getMockConnection();
+        $this->addPatronLoginToMock($connection, new \VuFind\Exception\ILS('kaboom'));
         $auth = $this->getAuthenticator($manager, $connection);
         $auth->storedCatalogLogin();
     }
 
     /**
      * Test encryption and decryption of a string.
-     *
-     * @return void
      */
     public function testStringEncryptionAndDecryption(): void
     {
@@ -201,8 +191,6 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test encryption and decryption of null.
-     *
-     * @return void
      */
     public function testNullEncryptionAndDecryption(): void
     {
@@ -213,8 +201,6 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get authentication-specific configuration.
-     *
-     * @return array
      */
     protected function getAuthConfig(): array
     {
@@ -227,19 +213,17 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get an authenticator
+     * Get an authenticator.
      *
-     * @param Manager            $manager    Auth manager (null for default mock)
-     * @param ILSConnection      $connection ILS connection (null for default mock)
-     * @param EmailAuthenticator $emailAuth  Email authenticator (null for default mock)
-     * @param array              $config     Configuration (null for empty)
-     *
-     * @return ILSAuthenticator
+     * @param ?Manager            $manager    Auth manager (null for default mock)
+     * @param ?ILSConnection      $connection ILS connection (null for default mock)
+     * @param ?EmailAuthenticator $emailAuth  Email authenticator (null for default mock)
+     * @param array               $config     Configuration (null for empty)
      */
     protected function getAuthenticator(
-        Manager $manager = null,
-        ILSConnection $connection = null,
-        EmailAuthenticator $emailAuth = null,
+        ?Manager $manager = null,
+        ?ILSConnection $connection = null,
+        ?EmailAuthenticator $emailAuth = null,
         array $config = []
     ): ILSAuthenticator {
         if (null === $manager) {
@@ -249,36 +233,34 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
             $connection = $this->getMockConnection();
         }
         return new ILSAuthenticator(
-            function () use ($manager) {
-                return $manager;
-            },
+            Closure::fromCallable(
+                function () use ($manager) {
+                    return $manager;
+                }
+            ),
+            Closure::fromCallable(
+                function (string $algo) {
+                    return (new BlockCipher())->setAlgorithm($algo);
+                }
+            ),
             $connection,
-            $emailAuth ?? $this->createMock(EmailAuthenticator::class),
-            new \Laminas\Config\Config($config)
+            $emailAuth ?? $this->createStub(EmailAuthenticator::class),
+            $config
         );
     }
 
     /**
-     * Get a mock user object
-     *
-     * @param array $methods Methods to mock
-     *
-     * @return MockObject&User
+     * Get a mock user object.
      */
-    protected function getMockUser(array $methods = []): MockObject&User
+    protected function getMockUser(): MockObject&UserEntityInterface
     {
-        return $this->getMockBuilder(\VuFind\Db\Row\User::class)
-            ->disableOriginalConstructor()
-            ->onlyMethods($methods)
-            ->getMock();
+        return $this->createMock(UserEntityInterface::class);
     }
 
     /**
-     * Get a mock auth manager
+     * Get a mock auth manager.
      *
      * @param array $methods Methods to mock
-     *
-     * @return MockObject&Manager
      */
     protected function getMockManager(array $methods = []): MockObject&Manager
     {
@@ -289,20 +271,39 @@ class ILSAuthenticatorTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock ILS connection
-     *
-     * @param array $methods Methods to mock
-     *
-     * @return MockObject&ILSConnection
+     * Get a mock ILS connection.
      */
-    protected function getMockConnection(array $methods = []): MockObject&ILSConnection
+    protected function getMockConnection(): MockObject&ILSConnection
     {
-        // We need to use addMethods here instead of onlyMethods, because
-        // we're generally mocking behavior that gets handled by __call
-        // instead of by real methods on the Connection class.
-        return $this->getMockBuilder(\VuFind\ILS\Connection::class)
-            ->disableOriginalConstructor()
-            ->addMethods($methods)
-            ->getMock();
+        return $this->createMock(\VuFind\ILS\Connection::class);
+    }
+
+    /**
+     * Add patronLogin functionality to a mock ILS connection.
+     *
+     * @param MockObject&ILSConnection $connection Mock object to update
+     * @param mixed                    $return     Value to return or Exception to throw
+     * @param string                   $user       Expected username
+     * @param string                   $pass       Expected password
+     */
+    protected function addPatronLoginToMock(
+        MockObject&ILSConnection $connection,
+        mixed $return,
+        string $user = 'user',
+        string $pass = 'pass'
+    ): void {
+        $connection->expects($this->once())->method('__call')->willReturnCallback(
+            function ($method, $args) use ($user, $pass, $return) {
+                if ($method !== 'patronLogin') {
+                    return null;
+                }
+                $this->assertEquals($user, $args[0]);
+                $this->assertEquals($pass, $args[1]);
+                if ($return instanceof Throwable) {
+                    throw $return;
+                }
+                return $return;
+            }
+        );
     }
 }

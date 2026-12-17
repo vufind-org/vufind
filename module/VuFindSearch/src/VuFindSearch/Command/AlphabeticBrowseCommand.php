@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Fetch alphabrowse data from the backend (currently only supported by Solr)
+ * Fetch alphabrowse data from the backend (currently only supported by Solr).
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -33,7 +33,7 @@ use VuFindSearch\Backend\Solr\Backend;
 use VuFindSearch\ParamBag;
 
 /**
- * Fetch alphabrowse data from the backend (currently only supported by Solr)
+ * Fetch alphabrowse data from the backend (currently only supported by Solr).
  *
  * @category VuFind
  * @package  Search
@@ -96,7 +96,7 @@ class AlphabeticBrowseCommand extends CallMethodCommand
         string $from,
         int $page,
         int $limit = 20,
-        ParamBag $params = null,
+        ?ParamBag $params = null,
         int $offsetDelta = 0
     ) {
         $this->source = $source;
@@ -114,8 +114,6 @@ class AlphabeticBrowseCommand extends CallMethodCommand
 
     /**
      * Return search backend interface method arguments.
-     *
-     * @return array
      */
     public function getArguments(): array
     {
@@ -131,8 +129,6 @@ class AlphabeticBrowseCommand extends CallMethodCommand
 
     /**
      * Return name of index to search.
-     *
-     * @return string
      */
     public function getSource(): string
     {
@@ -141,8 +137,6 @@ class AlphabeticBrowseCommand extends CallMethodCommand
 
     /**
      * Return starting point for browse results.
-     *
-     * @return string
      */
     public function getFrom(): string
     {
@@ -151,8 +145,6 @@ class AlphabeticBrowseCommand extends CallMethodCommand
 
     /**
      * Return result page to return.
-     *
-     * @return int
      */
     public function getPage(): int
     {
@@ -160,9 +152,18 @@ class AlphabeticBrowseCommand extends CallMethodCommand
     }
 
     /**
-     * Return number of results to return on each page.
+     * Set result page to return.
      *
-     * @return int
+     * @param int $page New result page
+     */
+    public function setPage(int $page): static
+    {
+        $this->page = $page;
+        return $this;
+    }
+
+    /**
+     * Return number of results to return on each page.
      */
     public function getLimit(): int
     {
@@ -171,11 +172,20 @@ class AlphabeticBrowseCommand extends CallMethodCommand
 
     /**
      * Return delta to use when calculating page offset.
-     *
-     * @return int
      */
     public function getOffsetDelta(): int
     {
         return $this->offsetDelta;
+    }
+
+    /**
+     * Set delta to use when calculating page offset.
+     *
+     * @param int $delta New offset delta
+     */
+    public function setOffsetDelta(int $delta): static
+    {
+        $this->offsetDelta = $delta;
+        return $this;
     }
 }

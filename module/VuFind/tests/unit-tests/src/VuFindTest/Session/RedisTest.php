@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Redis Session Handler Test Class
+ * Redis Session Handler Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -32,7 +32,7 @@ namespace VuFindTest\Session;
 use VuFind\Session\Redis;
 
 /**
- * Redis Session Handler Test Class
+ * Redis Session Handler Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -44,55 +44,62 @@ class RedisTest extends \VuFindTest\Unit\SessionHandlerTestCase
 {
     /**
      * Test reading a session from the database.
-     *
-     * @return void
      */
-    public function testRead()
+    public function testRead(): void
     {
-        $client = $this->getMockBuilder(\Credis_Client::class)
-            ->addMethods(['get'])   // mocking __call
-            ->getMock();
-        $client->expects($this->once())->method('get')
-            ->with($this->equalTo('vufind_sessions/foo'))
-            ->will($this->returnValue('bar'));
+        $client = $this->createMock(\Credis_Client::class);
+        $client->expects($this->once())->method('__call')
+            ->willReturnCallback(
+                function ($method, $args) {
+                    if ($method === 'get') {
+                        $this->assertEquals('vufind_sessions/foo', $args[0]);
+                        return 'bar';
+                    }
+                    return null;
+                }
+            );
         $handler = $this->getHandler($client);
-        $this->assertEquals('bar', $handler->read('foo'));
+        $this->assertSame('bar', $handler->read('foo'));
     }
 
     /**
      * Test writing a session with default configs.
-     *
-     * @return void
      */
-    public function testWrite()
+    public function testWrite(): void
     {
-        $client = $this->getMockBuilder(\Credis_Client::class)
-            ->addMethods(['setex']) // mocking __call
-            ->getMock();
-        $client->expects($this->once())->method('setex')
-            ->with(
-                $this->equalTo('vufind_sessions/foo'),
-                $this->equalTo(3600),
-                $this->equalTo('stuff')
-            )
-            ->will($this->returnValue(true));
+        $client = $this->createMock(\Credis_Client::class);
+        $client->expects($this->once())->method('__call')
+            ->willReturnCallback(
+                function ($method, $args) {
+                    if ($method === 'setex') {
+                        $this->assertEquals('vufind_sessions/foo', $args[0]);
+                        $this->assertEquals(3600, $args[1]);
+                        $this->assertEquals('stuff', $args[2]);
+                        return true;
+                    }
+                    return null;
+                }
+            );
         $handler = $this->getHandler($client);
         $this->assertTrue($handler->write('foo', 'stuff'));
     }
 
     /**
      * Test destroying a session with default (Redis version 3) support.
-     *
-     * @return void
      */
-    public function testDestroyDefault()
+    public function testDestroyDefault(): void
     {
-        $client = $this->getMockBuilder(\Credis_Client::class)
-            ->addMethods(['del'])   // mocking __call
-            ->getMock();
-        $client->expects($this->once())->method('del')
-            ->with($this->equalTo('vufind_sessions/foo'))
-            ->will($this->returnValue(1));
+        $client = $this->createMock(\Credis_Client::class);
+        $client->expects($this->once())->method('__call')
+            ->willReturnCallback(
+                function ($method, $args) {
+                    if ($method === 'del') {
+                        $this->assertEquals('vufind_sessions/foo', $args[0]);
+                        return 1;
+                    }
+                    return null;
+                }
+            );
         $handler = $this->getHandler($client);
         $this->setUpDestroyExpectations('foo');
 
@@ -101,20 +108,21 @@ class RedisTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test destroying a session with newer (Redis version 4+) support.
-     *
-     * @return void
      */
-    public function testDestroyNewRedis()
+    public function testDestroyNewRedis(): void
     {
-        $client = $this->getMockBuilder(\Credis_Client::class)
-            ->addMethods(['unlink']) // mocking __call
-            ->getMock();
-        $client->expects($this->once())->method('unlink')
-            ->with($this->equalTo('vufind_sessions/foo'))
-            ->will($this->returnValue(1));
-        $config = new \Laminas\Config\Config(
-            ['redis_version' => 4]
-        );
+        $client = $this->createMock(\Credis_Client::class);
+        $client->expects($this->once())->method('__call')
+            ->willReturnCallback(
+                function ($method, $args) {
+                    if ($method === 'unlink') {
+                        $this->assertEquals('vufind_sessions/foo', $args[0]);
+                        return 1;
+                    }
+                    return null;
+                }
+            );
+        $config = ['redis_version' => 4];
         $handler = $this->getHandler($client, $config);
         $this->setUpDestroyExpectations('foo');
 
@@ -124,15 +132,13 @@ class RedisTest extends \VuFindTest\Unit\SessionHandlerTestCase
     /**
      * Get the session handler to test.
      *
-     * @param \Credis_Client         $client Client object
-     * @param \Laminas\Config\Config $config Optional configuration
-     *
-     * @return Database
+     * @param \Credis_Client $client Client object
+     * @param ?array         $config Optional configuration
      */
-    protected function getHandler($client, $config = null)
+    protected function getHandler(\Credis_Client $client, ?array $config = null): Redis
     {
         $handler = new Redis($client, $config);
-        $this->injectMockDatabaseTables($handler);
+        $this->injectMockDatabaseDependencies($handler);
         return $handler;
     }
 }

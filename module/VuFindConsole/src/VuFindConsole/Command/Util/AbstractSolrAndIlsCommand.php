@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Console
@@ -30,6 +30,7 @@
 namespace VuFindConsole\Command\Util;
 
 use VuFind\ILS\Connection;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Solr\Writer;
 
 /**
@@ -44,23 +45,16 @@ use VuFind\Solr\Writer;
 abstract class AbstractSolrAndIlsCommand extends AbstractSolrCommand
 {
     /**
-     * ILS connection
+     * Constructor.
      *
-     * @var Connection
-     */
-    protected $catalog;
-
-    /**
-     * Constructor
-     *
-     * @param Writer      $solr Solr writer
-     * @param Connection  $ils  ILS connection object
-     * @param string|null $name The name of the command; passing null means it
+     * @param Writer     $solr    Solr writer
+     * @param Connection $catalog ILS connection object
+     * @param ?string    $name    The name of the command; passing null means it
      * must be set in configure()
      */
-    public function __construct(Writer $solr, Connection $ils, $name = null)
+    #[Autowire]
+    public function __construct(Writer $solr, protected Connection $catalog, ?string $name = null)
     {
-        $this->catalog = $ils;
         parent::__construct($solr, $name);
     }
 }

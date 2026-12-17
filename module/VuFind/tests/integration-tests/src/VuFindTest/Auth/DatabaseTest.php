@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,6 +30,7 @@
 namespace VuFindTest\Auth;
 
 use VuFind\Auth\Database;
+use VuFind\Validator\EmailAddressValidator;
 
 /**
  * Database authentication test class.
@@ -48,7 +49,7 @@ final class DatabaseTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\LiveDetectionTrait;
 
     /**
-     * Object to test
+     * Object to test.
      *
      * @var Database
      */
@@ -56,8 +57,6 @@ final class DatabaseTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -66,18 +65,23 @@ final class DatabaseTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
         // Give up if we're not running in CI:
         if (!$this->continuousIntegrationRunning()) {
             $this->markTestSkipped('Continuous integration not running.');
-            return;
         }
-        $this->auth = new Database();
-        $this->auth->setDbTableManager($this->getLiveTableManager());
+        $this->auth = new Database(new EmailAddressValidator());
+        $this->auth->setDbServiceManager($this->getLiveDbServiceManager());
+    }
+
+    /**
+     * Standard teardown method.
+     */
+    public function tearDown(): void
+    {
+        $this->tearDownLiveDatabaseContainer();
     }
 
     /**
@@ -294,14 +298,12 @@ final class DatabaseTest extends \PHPUnit\Framework\TestCase
     public function testLogin()
     {
         $user = $this->auth->authenticate($this->getLoginRequest());
-        $this->assertEquals('testuser', $user->username);
-        $this->assertEquals('user@test.com', $user->email);
+        $this->assertEquals('testuser', $user->getUsername());
+        $this->assertEquals('user@test.com', $user->getEmail());
     }
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

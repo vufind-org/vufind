@@ -1,7 +1,7 @@
 <?php
 
 /**
- * HierarchyTree tab
+ * HierarchyTree tab.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  RecordTabs
@@ -29,8 +29,10 @@
 
 namespace VuFind\RecordTab;
 
+use VuFind\ServiceManager\Factory\Autowire;
+
 /**
- * HierarchyTree tab
+ * HierarchyTree tab.
  *
  * @category VuFind
  * @package  RecordTabs
@@ -41,36 +43,29 @@ namespace VuFind\RecordTab;
 class CollectionHierarchyTree extends HierarchyTree
 {
     /**
-     * Record loader
+     * Constructor.
      *
-     * @var \VuFind\Record\Loader
-     */
-    protected $loader;
-
-    /**
-     * Constructor
-     *
-     * @param \Laminas\Config\Config $config Configuration
-     * @param \VuFind\Record\Loader  $loader Record loader
+     * @param array                 $config Configuration
+     * @param \VuFind\Record\Loader $loader Record loader
      */
     public function __construct(
-        \Laminas\Config\Config $config,
-        \VuFind\Record\Loader $loader
+        #[Autowire(config: 'config')]
+        array $config,
+        protected \VuFind\Record\Loader $loader
     ) {
         parent::__construct($config);
-        $this->loader = $loader;
     }
 
     /**
-     * Render a hierarchy tree
+     * Render a hierarchy tree.
      *
-     * @param string  $id      Hierarchy ID (omit to use active tree)
+     * @param ?string $id      Hierarchy ID (omit to use active tree)
      * @param ?string $context Context for use by renderer or null for default
      * @param array   $options Additional options (like previewElement)
      *
      * @return string
      */
-    public function renderTree(string $id = null, ?string $context = null, array $options = [])
+    public function renderTree(?string $id = null, ?string $context = null, array $options = [])
     {
         // Same as parent -- we just have a different default context:
         return parent::renderTree($id, $context ?? 'Collection', $options);
@@ -79,8 +74,6 @@ class CollectionHierarchyTree extends HierarchyTree
     /**
      * Get the current active record. Returns record driver if there is an active
      * record or null otherwise.
-     *
-     * @return ?\VuFind\RecordDriver\AbstractBase
      */
     public function getActiveRecord(): ?\VuFind\RecordDriver\AbstractBase
     {

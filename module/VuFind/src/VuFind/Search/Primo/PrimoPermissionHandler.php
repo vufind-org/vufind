@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -29,7 +29,7 @@
 
 namespace VuFind\Search\Primo;
 
-use LmcRbacMvc\Service\AuthorizationServiceAwareTrait;
+use VuFind\Service\AuthorizationServiceAwareTrait;
 
 use function in_array;
 use function is_array;
@@ -49,44 +49,36 @@ class PrimoPermissionHandler
 
     /**
      * Primo-Config for Institutions.
-     *
-     * @var array
      */
-    protected $primoConfig;
+    protected array $primoConfig;
 
     /**
-     * Institution code applicable for the user
-     *
-     * @var string
+     * Institution code applicable for the user (null = not set yet -- attempt autodetection;
+     * false = invalid value provided, or autodetection failed).
      */
-    protected $instCode = null;
+    protected string|bool|null $instCode = null;
 
     /**
      * Constructor.
      *
-     * @param Laminas\Config\Config|array $primoPermConfig Primo-Config for
+     * @param array $primoPermConfig Primo-Config for
      * Institutions
      *
      * @return void
      */
-    public function __construct($primoPermConfig)
+    public function __construct(array $primoPermConfig)
     {
-        if ($primoPermConfig instanceof \Laminas\Config\Config) {
-            $primoPermConfig = $primoPermConfig->toArray();
-        }
         $this->primoConfig = is_array($primoPermConfig) ? $primoPermConfig : [];
         $this->checkLegacySettings();
         $this->checkConfig();
     }
 
     /**
-     * Set the institution code (no autodetection)
+     * Set the institution code (no autodetection).
      *
      * @param string $code Institutioncode
-     *
-     * @return void
      */
-    public function setInstCode($code)
+    public function setInstCode(string $code): void
     {
         // If the code is valid, we'll set it; otherwise, we'll use "false" to
         // clear instCode's null status and indicate that the setter has been used.
@@ -94,24 +86,20 @@ class PrimoPermissionHandler
     }
 
     /**
-     * Determine if a institution code is set in config file
+     * Determine if a institution code is set in config file.
      *
      * @param string $code Code to approve against config file
-     *
-     * @return bool
      */
-    public function instCodeExists($code)
+    public function instCodeExists(string $code): bool
     {
         return in_array($code, $this->getInstCodes()) === true;
     }
 
     /**
      * Determine the institution code
-     * Returns false, if no institution can get set
-     *
-     * @return string|boolean
+     * Returns false, if no institution can get set.
      */
-    public function getInstCode()
+    public function getInstCode(): string|bool
     {
         if ($this->instCode === null) {
             $this->autodetectCode();
@@ -120,22 +108,18 @@ class PrimoPermissionHandler
     }
 
     /**
-     * Check if the user has permission
-     *
-     * @return bool
+     * Check if the user has permission.
      */
-    public function hasPermission()
+    public function hasPermission(): bool
     {
         $code = $this->getInstCode();
         return false !== $code && $this->checkPermission($code) === true;
     }
 
     /**
-     * Checks the config file section for validity
-     *
-     * @return void
+     * Checks the config file section for validity.
      */
-    protected function checkConfig()
+    protected function checkConfig(): void
     {
         if (
             isset($this->primoConfig['institutionCode'])
@@ -155,11 +139,9 @@ class PrimoPermissionHandler
     }
 
     /**
-     * Legacy settings support
-     *
-     * @return void
+     * Legacy settings support.
      */
-    protected function checkLegacySettings()
+    protected function checkLegacySettings(): void
     {
         // if we already have settings, ignore the legacy ones
         if (
@@ -182,11 +164,11 @@ class PrimoPermissionHandler
     }
 
     /**
-     * Gets all possible institution codes from config file
+     * Gets all possible institution codes from config file.
      *
      * @return array Array with valid Primo institution codes
      */
-    protected function getInstCodes()
+    protected function getInstCodes(): array
     {
         // Start with default code (if any):
         $defaultCode = $this->getDefaultCode();
@@ -209,11 +191,9 @@ class PrimoPermissionHandler
     }
 
     /**
-     * Autodetects the permissions by configuration file
-     *
-     * @return void
+     * Autodetects the permissions by configuration file.
      */
-    protected function autodetectCode()
+    protected function autodetectCode(): void
     {
         $authService = $this->getAuthorizationService();
 
@@ -253,21 +233,17 @@ class PrimoPermissionHandler
 
     /**
      * Determine the default institution code
-     * Returns false, if no default code has been set
-     *
-     * @return string|boolean
+     * Returns false, if no default code has been set.
      */
-    protected function getDefaultCode()
+    protected function getDefaultCode(): string|bool
     {
         return $this->primoConfig['defaultCode'] ?? false;
     }
 
     /**
-     * Determine the default onCampus Rule
-     *
-     * @return string
+     * Determine the default onCampus Rule.
      */
-    protected function getDefaultOnCampusRule()
+    protected function getDefaultOnCampusRule(): ?string
     {
         $defaultCode = $this->getDefaultCode();
         return ($defaultCode !== false)
@@ -275,13 +251,11 @@ class PrimoPermissionHandler
     }
 
     /**
-     * Determine a onCampus Rule for a certain code
+     * Determine a onCampus Rule for a certain code.
      *
-     * @param string $code Code to determine the rule name for
-     *
-     * @return string
+     * @param ?string $code Code to determine the rule name for
      */
-    protected function getOnCampusRule($code)
+    protected function getOnCampusRule(?string $code): ?string
     {
         if ($code === null) {
             return null;
@@ -294,25 +268,23 @@ class PrimoPermissionHandler
             return $onCampusRule;
         }
 
-        // If primoConfig->onCampusRule[] is not set
+        // If primoConfig['onCampusRule'][] is not set
         // no rule can get applied.
         // So return null to indicate that nothing can get matched.
         return null;
     }
 
     /**
-     * Checks, if a rule is granted
+     * Checks, if a rule is granted.
      *
      * @param string $code Code to check the rule name for
-     *
-     * @return bool
      */
-    protected function checkPermission($code)
+    protected function checkPermission(string $code): bool
     {
         $onCampusRule = $this->getOnCampusRule($code);
         $authService = $this->getAuthorizationService();
 
-        // if no authorization service is available, the user can't get permission
-        return $authService && $authService->isGranted($onCampusRule);
+        // if no authorization service is available, or if no rule is defined, the user can't get permission
+        return $authService && $onCampusRule && $authService->isGranted($onCampusRule);
     }
 }

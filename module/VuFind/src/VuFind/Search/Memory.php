@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VuFind Search Memory
+ * VuFind Search Memory.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -31,7 +31,8 @@ namespace VuFind\Search;
 
 use Laminas\Http\Request;
 use Laminas\Session\Container;
-use VuFind\Db\Table\Search;
+use VuFind\Db\Entity\UserEntityInterface;
+use VuFind\Db\Service\SearchServiceInterface;
 use VuFind\Search\Results\PluginManager as ResultsManager;
 
 use function array_key_exists;
@@ -39,7 +40,7 @@ use function intval;
 use function strlen;
 
 /**
- * Wrapper class to handle search memory
+ * Wrapper class to handle search memory.
  *
  * @category VuFind
  * @package  Search
@@ -50,75 +51,35 @@ use function strlen;
 class Memory
 {
     /**
-     * Is memory currently active? (i.e. will we save new URLs?)
+     * Is memory currently active? (i.e. will we save new URLs?).
      *
      * @var bool
      */
     protected $active = true;
 
     /**
-     * Session container
-     *
-     * @var Container
-     */
-    protected $session;
-
-    /**
-     * Session ID
-     *
-     * @var string
-     */
-    protected $sessionId;
-
-    /**
-     * Current request
-     *
-     * @var Request
-     */
-    protected $request;
-
-    /**
-     * Search table
-     *
-     * @var Search
-     */
-    protected $searchTable;
-
-    /**
-     * Results plugin manager
-     *
-     * @var ResultsManager $resultsManager
-     */
-    protected $resultsManager;
-
-    /**
-     * Cached searches
+     * Cached searches.
      *
      * @var array
      */
     protected $searchCache = [];
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param Container      $session        Session container for storing URLs
-     * @param string         $sessionId      Current session ID
-     * @param Request        $request        Request
-     * @param Search         $searchTable    Search table
-     * @param ResultsManager $resultsManager Results plugin manager
+     * @param Container              $session        Session container for storing URLs
+     * @param string                 $sessionId      Current session ID
+     * @param Request                $request        Request
+     * @param SearchServiceInterface $searchService  Search service
+     * @param ResultsManager         $resultsManager Results plugin manager
      */
     public function __construct(
-        Container $session,
-        string $sessionId,
-        Request $request,
-        Search $searchTable,
-        ResultsManager $resultsManager
+        protected Container $session,
+        protected string $sessionId,
+        protected Request $request,
+        protected SearchServiceInterface $searchService,
+        protected ResultsManager $resultsManager
     ) {
-        $this->session = $session;
-        $this->sessionId = $sessionId;
-        $this->request = $request;
-        $this->searchTable = $searchTable;
-        $this->resultsManager = $resultsManager;
     }
 
     /**
@@ -184,7 +145,7 @@ class Memory
             'view' => $params->getView(),
         ];
         // Special case: RSS view should not be persisted:
-        if (strtolower($settings['view']) == 'rss') {
+        if (strtolower($settings['view']) === 'rss') {
             unset($settings['view']);
         }
         $this->rememberLastSettings($params->getSearchClassId(), $settings);
@@ -243,9 +204,7 @@ class Memory
     }
 
     /**
-     * Get current search id
-     *
-     * @return ?int
+     * Get current search id.
      */
     public function getCurrentSearchId(): ?int
     {
@@ -255,9 +214,7 @@ class Memory
     }
 
     /**
-     * Get current search
-     *
-     * @return ?\VuFind\Search\Base\Results
+     * Get current search.
      */
     public function getCurrentSearch(): ?\VuFind\Search\Base\Results
     {
@@ -268,9 +225,7 @@ class Memory
     }
 
     /**
-     * Get latest search id from current request or session
-     *
-     * @return ?int
+     * Get latest search id from current request or session.
      */
     public function getLastSearchId(): ?int
     {
@@ -279,9 +234,7 @@ class Memory
     }
 
     /**
-     * Get latest search from current request or session
-     *
-     * @return ?\VuFind\Search\Base\Results
+     * Get latest search from current request or session.
      */
     public function getLastSearch(): ?\VuFind\Search\Base\Results
     {
@@ -292,24 +245,19 @@ class Memory
     }
 
     /**
-     * Get a search by id
+     * Get a search by id.
      *
-     * @param int $id Search ID
-     *
-     * @return ?\VuFind\Search\Base\Results
+     * @param int                  $id   Search ID
+     * @param ?UserEntityInterface $user Currently logged-in user to also check saved searches
      */
-    protected function getSearchById(int $id): ?\VuFind\Search\Base\Results
+    public function getSearchById(int $id, ?UserEntityInterface $user = null): ?\VuFind\Search\Base\Results
     {
-        if (!array_key_exists($id, $this->searchCache)) {
-            $search
-                = $this->searchTable->getOwnedRowById($id, $this->sessionId, null);
-            if ($search) {
-                $minSO = $search->getSearchObject();
-                $this->searchCache[$id] = $minSO->deminify($this->resultsManager);
-            } else {
-                $this->searchCache[$id] = null;
-            }
+        $userId = $user?->getId();
+        $cacheKey = $userId ? "{$id}_$userId" : $id;
+        if (!array_key_exists($cacheKey, $this->searchCache)) {
+            $search = $this->searchService->getSearchByIdAndOwner($id, $this->sessionId, $user);
+            $this->searchCache[$cacheKey] = $search?->getSearchObject()?->deminify($this->resultsManager);
         }
-        return $this->searchCache[$id];
+        return $this->searchCache[$cacheKey];
     }
 }

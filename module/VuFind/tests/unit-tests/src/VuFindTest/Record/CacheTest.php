@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -31,6 +31,9 @@
 
 namespace VuFindTest\Record;
 
+use PHPUnit\Framework\MockObject\MockObject;
+use VuFind\Db\Entity\RecordEntityInterface;
+use VuFind\Db\Service\RecordServiceInterface;
 use VuFind\Record\Cache;
 
 use function in_array;
@@ -47,50 +50,58 @@ use function in_array;
  */
 class CacheTest extends \PHPUnit\Framework\TestCase
 {
-    protected $recordTable = [];
+    /**
+     * Set of test records.
+     *
+     * @var RecordEntityInterface[]
+     */
+    protected $recordData = [];
 
     /**
-     * Set up everything for testing
+     * Create a mock record that will return the provided values.
      *
-     * @return void
+     * @param string $id      Record ID
+     * @param string $source  Record source
+     * @param string $data    Data
+     * @param string $version Version
+     */
+    protected function getMockRecord(
+        string $id,
+        string $source,
+        string $data,
+        string $version = '2.5'
+    ): MockObject&RecordEntityInterface {
+        $mock = $this->createMock(RecordEntityInterface::class);
+        $mock->method('getRecordId')->willReturn($id);
+        $mock->method('getSource')->willReturn($source);
+        $mock->method('getData')->willReturn($data);
+        $mock->method('getVersion')->willReturn($version);
+        return $mock;
+    }
+
+    /**
+     * Set up everything for testing.
      */
     protected function setUp(): void
     {
-        $this->recordTable = [
-            [
-                'record_id' => '020645147',
-                'source' => 'Solr',
-                'version' => '2.5',
-                'data' => 's:17:"dummy_solr_record";',
-            ],
-            [
-                'record_id' => '70764764',
-                'source' => 'WorldCat',
-                'version' => '2.5',
-                'data' => 's:21:"dummy_worldcat_record";',
-            ],
-            [
-                'record_id' => '00033321',
-                'source' => 'Solr',
-                'version' => '2.5',
-                'data' => 's:19:"dummy_solr_record_2";',
-            ],
+        $this->recordData = [
+            $this->getMockRecord('020645147', 'Solr', 's:17:"dummy_solr_record";'),
+            $this->getMockRecord('70764764', 'WorldCat2', 's:22:"dummy_worldcat2_record";'),
+            $this->getMockRecord('00033321', 'Solr', 's:19:"dummy_solr_record_2";'),
         ];
     }
 
     /**
-     * Test lookup
-     *
-     * @return void
+     * Test lookup.
      */
-    public function testLookup()
+    public function testLookup(): void
     {
         $recordCache = $this->getRecordCache();
 
         $record = $recordCache->lookup('020645147', 'Solr');
         $this->assertNotEmpty($record);
 
-        $record = $recordCache->lookup('70764764', 'WorldCat');
+        $record = $recordCache->lookup('70764764', 'WorldCat2');
         $this->assertNotEmpty($record);
 
         $record = $recordCache->lookup('1234', 'Solr');
@@ -101,11 +112,9 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test lookupBatch
-     *
-     * @return void
+     * Test lookupBatch.
      */
-    public function testLookupBatch()
+    public function testLookupBatch(): void
     {
         $recordCache = $this->getRecordCache();
 
@@ -115,7 +124,7 @@ class CacheTest extends \PHPUnit\Framework\TestCase
         $records = $recordCache->lookupBatch(['020645147', '1234'], 'Solr');
         $this->assertCount(1, $records);
 
-        $records = $recordCache->lookupBatch(['020645147', '00033321'], 'WorldCat');
+        $records = $recordCache->lookupBatch(['020645147', '00033321'], 'WorldCat2');
         $this->assertEmpty($records);
 
         $records = $recordCache->lookupBatch(['0206451', '1234'], 'Solr');
@@ -123,55 +132,47 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test isFallback
-     *
-     * @return void
+     * Test isFallback.
      */
-    public function testIsFallback()
+    public function testIsFallback(): void
     {
         $recordCache = $this->getRecordCache();
 
         $this->assertFalse($recordCache->isFallback('Solr'));
-        $this->assertTrue($recordCache->isFallback('WorldCat'));
+        $this->assertTrue($recordCache->isFallback('WorldCat2'));
 
         $this->assertFalse($recordCache->isFallback('Summon'));
     }
 
     /**
-     * Test isPrimary
-     *
-     * @return void
+     * Test isPrimary.
      */
-    public function testIsPrimary()
+    public function testIsPrimary(): void
     {
         $recordCache = $this->getRecordCache();
 
         $this->assertTrue($recordCache->isPrimary('Solr'));
-        $this->assertFalse($recordCache->isPrimary('WorldCat'));
+        $this->assertFalse($recordCache->isPrimary('WorldCat2'));
 
         $this->assertFalse($recordCache->isPrimary('Summon'));
     }
 
     /**
-     * Test IsCachable
-     *
-     * @return void
+     * Test IsCachable.
      */
-    public function testIsCachable()
+    public function testIsCachable(): void
     {
         $recordCache = $this->getRecordCache();
 
         $this->assertTrue($recordCache->isCachable('Solr'));
-        $this->assertTrue($recordCache->isCachable('WorldCat'));
+        $this->assertTrue($recordCache->isCachable('WorldCat2'));
         $this->assertFalse($recordCache->isCachable('Summon'));
     }
 
     /**
-     * Test setContext
-     *
-     * @return void
+     * Test setContext.
      */
-    public function testSetContext()
+    public function testSetContext(): void
     {
         $recordCache = $this->getRecordCache();
 
@@ -189,31 +190,26 @@ class CacheTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test createOrUpdate
-     *
-     * @return void
+     * Test createOrUpdate.
      */
-    public function testCreateOrUpdate()
+    public function testCreateOrUpdate(): void
     {
         $recordCache = $this->getRecordCache();
 
         $recordCache->createOrUpdate('112233', 'Solr', serialize('dummy_data'));
-
         $record = $recordCache->lookup('112233', 'Solr');
         $this->assertNotEmpty($record);
     }
 
     /**
-     * Create configuration
-     *
-     * @return \Laminas\Config\Config
+     * Create configuration.
      */
-    protected function getConfig()
+    protected function getConfig(): array
     {
         $configArr = [
             'Default' => [
                 'Solr' => ['operatingMode' => 'primary'],
-                'WorldCat' => ['operatingMode' => 'fallback'],
+                'WorldCat2' => ['operatingMode' => 'fallback'],
             ],
             'Disabled' => [
                 'Solr' => [],
@@ -223,120 +219,85 @@ class CacheTest extends \PHPUnit\Framework\TestCase
             ],
         ];
 
-        $config = new \Laminas\Config\Config($configArr);
-
-        return $config;
+        return $configArr;
     }
 
     /**
-     * Create Record Table
-     *
-     * @return \VuFind\Db\Table\Record
+     * Create Record Table.
      */
-    protected function getRecordTable(): \VuFind\Db\Table\Record
+    protected function getRecordService(): MockObject&RecordServiceInterface
     {
         $findRecordsCallback = function (array $ids, string $source): array {
             $results = [];
-            foreach ($this->recordTable as $row) {
-                if (
-                    in_array($row['record_id'], $ids)
-                    && $row['source'] == $source
-                ) {
+            foreach ($this->recordData as $row) {
+                if (in_array($row->getRecordId(), $ids) && $row->getSource() == $source) {
                     $results[] = $row;
                 }
             }
             return $results;
         };
 
-        $findRecordCallback = function ($id, $source) {
-            foreach ($this->recordTable as $row) {
-                if (
-                    $row['record_id'] == $id
-                    && $row['source'] == $source
-                ) {
+        $findRecordCallback = function ($id, $source): ?RecordEntityInterface {
+            foreach ($this->recordData as $row) {
+                if ($row->getRecordId() == $id && $row->getSource() == $source) {
                     return $row;
                 }
             }
-            return false;
+            return null;
         };
 
-        $recordTable = $this->getMockBuilder(\VuFind\Db\Table\Record::class)
-            ->disableOriginalConstructor()->getMock();
-        $recordTable->method('findRecords')
-            ->will($this->returnCallback($findRecordsCallback));
-        $recordTable->method('findRecord')
-            ->will($this->returnCallback($findRecordCallback));
-
-        $updateRecordCallback = function ($recordId, $source, $rawData): void {
-            $this->recordTable[] = [
-                'record_id' => $recordId,
-                'source' => $source,
-                'version' => '2.5',
-                'data' => serialize($rawData),
-            ];
+        $updateRecordCallback = function ($recordId, $source, $rawData): RecordEntityInterface {
+            $record = $this->getMockRecord($recordId, $source, $rawData);
+            $this->recordData[] = $record;
+            return $record;
         };
-        $recordTable->method('updateRecord')
-            ->will($this->returnCallback($updateRecordCallback));
 
-        return $recordTable;
+        $recordService = $this->createMock(RecordServiceInterface::class);
+        $recordService->method('getRecords')->willReturnCallback($findRecordsCallback);
+        $recordService->method('getRecord')->willReturnCallback($findRecordCallback);
+        $recordService->method('updateRecord')->willReturnCallback($updateRecordCallback);
+
+        return $recordService;
     }
 
     /**
-     * Create a Record Factory Manager
-     *
-     * @return \PHPUnit\Framework\MockObject\MockObject
+     * Create a Record Factory Manager.
      */
-    protected function getRecordFactoryManager(): \PHPUnit\Framework\MockObject\MockObject
+    protected function getRecordFactoryManager(): MockObject&\VuFind\RecordDriver\PluginManager
     {
-        $recordFactoryManager = $this->createMock(
-            \VuFind\RecordDriver\PluginManager::class
-        );
-        $recordFactoryManager->method('getSolrRecord')->will(
-            $this->returnValue($this->getDriver('test', 'Solr'))
-        );
-
-        $recordFactoryManager->method('get')->will(
-            $this->returnValue($this->getDriver('test', 'WorldCat'))
-        );
-
+        $recordFactoryManager = $this->createMock(\VuFind\RecordDriver\PluginManager::class);
+        $recordFactoryManager->method('getSolrRecord')->willReturn($this->getDriver('test', 'Solr'));
+        $recordFactoryManager->method('get')->willReturn($this->getDriver('test', 'WorldCat2'));
         return $recordFactoryManager;
     }
 
     /**
-     * Create a Cache object
-     *
-     * @return \VuFind\Record\Cache
+     * Create a Cache object.
      */
-    protected function getRecordCache()
+    protected function getRecordCache(): Cache
     {
         $recordCache = new Cache(
             $this->getRecordFactoryManager(),
             $this->getConfig(),
-            $this->getRecordTable()
+            $this->getRecordService()
         );
 
         return $recordCache;
     }
 
     /**
-     * Create a record driver
+     * Create a record driver.
      *
      * @param string $id     id
      * @param string $source source
-     *
-     * @return \VuFind\RecordDriver\AbstractBase
      */
     protected function getDriver(
         $id = 'test',
         $source = 'Solr'
-    ): \VuFind\RecordDriver\AbstractBase {
+    ): MockObject&\VuFind\RecordDriver\AbstractBase {
         $driver = $this->createMock(\VuFind\RecordDriver\AbstractBase::class);
-        $driver->expects($this->any())
-            ->method('getUniqueId')
-            ->will($this->returnValue($id));
-        $driver->expects($this->any())
-            ->method('getSourceIdentifier')
-            ->will($this->returnValue($source));
+        $driver->method('getUniqueId')->willReturn($id);
+        $driver->method('getSourceIdentifier')->willReturn($source);
         return $driver;
     }
 }

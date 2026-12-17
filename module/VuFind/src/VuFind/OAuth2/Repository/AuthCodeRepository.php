@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  OAuth2
@@ -35,6 +35,7 @@ use VuFind\Auth\InvalidArgumentException;
 use VuFind\Db\Service\AccessTokenServiceInterface;
 use VuFind\Db\Service\UserServiceInterface;
 use VuFind\OAuth2\Entity\AuthCodeEntity;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * OAuth2 authorization code repository implementation.
@@ -48,15 +49,18 @@ use VuFind\OAuth2\Entity\AuthCodeEntity;
 class AuthCodeRepository extends AbstractTokenRepository implements AuthCodeRepositoryInterface
 {
     /**
-     * Constructor
+     * Constructor.
      *
      * @param array                       $oauth2Config       OAuth2 configuration
      * @param AccessTokenServiceInterface $accessTokenService Access token service
      * @param UserServiceInterface        $userService        User service
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Config\YamlReader::class, service: 'OAuth2Server.yaml')]
         array $oauth2Config,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         AccessTokenServiceInterface $accessTokenService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         UserServiceInterface $userService
     ) {
         parent::__construct(
@@ -69,11 +73,9 @@ class AuthCodeRepository extends AbstractTokenRepository implements AuthCodeRepo
     }
 
     /**
-     * Create a new authentication code
-     *
-     * @return AuthCodeEntityInterface
+     * Create a new authentication code.
      */
-    public function getNewAuthCode()
+    public function getNewAuthCode(): AuthCodeEntityInterface
     {
         return $this->getNew();
     }
@@ -83,11 +85,9 @@ class AuthCodeRepository extends AbstractTokenRepository implements AuthCodeRepo
      *
      * @param AuthCodeEntityInterface $entity Authentication code entity
      *
-     * @return void
-     *
      * @throws InvalidArgumentException
      */
-    public function persistNewAuthCode(AuthCodeEntityInterface $entity)
+    public function persistNewAuthCode(AuthCodeEntityInterface $entity): void
     {
         $this->persistNew($entity);
     }
@@ -96,10 +96,8 @@ class AuthCodeRepository extends AbstractTokenRepository implements AuthCodeRepo
      * Revoke an authentication code.
      *
      * @param string $tokenId Token ID
-     *
-     * @return void
      */
-    public function revokeAuthCode($tokenId)
+    public function revokeAuthCode($tokenId): void
     {
         $this->revoke($tokenId);
     }
@@ -111,7 +109,7 @@ class AuthCodeRepository extends AbstractTokenRepository implements AuthCodeRepo
      *
      * @return bool Return true if this code has been revoked
      */
-    public function isAuthCodeRevoked($tokenId)
+    public function isAuthCodeRevoked($tokenId): bool
     {
         return $this->isRevoked($tokenId);
     }

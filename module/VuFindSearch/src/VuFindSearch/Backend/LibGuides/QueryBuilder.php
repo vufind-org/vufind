@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -48,7 +48,7 @@ use VuFindSearch\Query\QueryGroup;
 class QueryBuilder
 {
     /**
-     * LibGuides widget type
+     * LibGuides widget type.
      *
      * 1 = Research Guides
      * 2 = Database A-Z List
@@ -66,9 +66,8 @@ class QueryBuilder
      * @param ?ParamBag     $params Search backend parameters
      *
      * @return ParamBag
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function build(AbstractQuery $query, ?ParamBag $params = null)
     {
         // Send back results
@@ -122,9 +121,8 @@ class QueryBuilder
      * @param QueryGroup $query QueryGroup to convert
      *
      * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function queryGroupToArray(QueryGroup $query)
     {
         throw new \Exception('Advanced search not supported.');

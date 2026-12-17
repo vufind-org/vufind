@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -34,6 +34,8 @@
 namespace VuFindSearch\Backend\Solr;
 
 use VuFindSearch\ParamBag;
+
+use function sprintf;
 
 /**
  * SOLR SimilarBuilder.
@@ -50,7 +52,7 @@ use VuFindSearch\ParamBag;
 class SimilarBuilder implements SimilarBuilderInterface
 {
     /**
-     * Solr field used to store unique identifier
+     * Solr field used to store unique identifier.
      *
      * @var string
      */
@@ -65,14 +67,22 @@ class SimilarBuilder implements SimilarBuilderInterface
     protected $useHandler = false;
 
     /**
-     * MoreLikeThis Handler parameters
+     * Whether to use qt=morelikethis instead of direct handler path (for
+     * legacy Solr instances that don't support /morelikethis directly).
+     *
+     * @var bool
+     */
+    protected $useQtParam = false;
+
+    /**
+     * MoreLikeThis Handler parameters.
      *
      * @var string
      */
     protected $handlerParams = '';
 
     /**
-     * Number of similar records to retrieve
+     * Number of similar records to retrieve.
      *
      * @var int
      */
@@ -81,28 +91,29 @@ class SimilarBuilder implements SimilarBuilderInterface
     /**
      * Constructor.
      *
-     * @param \Laminas\Config\Config $searchConfig Search config
-     * @param string                 $uniqueKey    Solr field used to store unique
-     * identifier
+     * @param ?array $searchConfig Search config
+     * @param string $uniqueKey    Solr field used to store unique identifier
      *
      * @return void
      */
     public function __construct(
-        \Laminas\Config\Config $searchConfig = null,
+        ?array $searchConfig = null,
         $uniqueKey = 'id'
     ) {
         $this->uniqueKey = $uniqueKey;
-        if (isset($searchConfig->MoreLikeThis)) {
-            $mlt = $searchConfig->MoreLikeThis;
+        if (isset($searchConfig['MoreLikeThis'])) {
+            $mlt = $searchConfig['MoreLikeThis'];
             if (
-                isset($mlt->useMoreLikeThisHandler)
-                && $mlt->useMoreLikeThisHandler
+                $mlt['useMoreLikeThisHandler'] ?? false
             ) {
                 $this->useHandler = true;
-                $this->handlerParams = $mlt->params ?? '';
+                $this->handlerParams = $mlt['params'] ?? '';
             }
-            if (isset($mlt->count)) {
-                $this->count = $mlt->count;
+            if ($mlt['useQtParam'] ?? false) {
+                $this->useQtParam = true;
+            }
+            if (isset($mlt['count'])) {
+                $this->count = $mlt['count'];
             }
         }
     }
@@ -110,15 +121,22 @@ class SimilarBuilder implements SimilarBuilderInterface
     /// Public API
 
     /**
+     * Whether to use qt=morelikethis instead of direct handler path.
+     */
+    public function usesQtParam(): bool
+    {
+        return $this->useQtParam;
+    }
+
+    /**
      * Return SOLR search parameters based on a record Id and params.
      *
-     * @param string $id Record Id
-     *
-     * @return ParamBag
+     * @param string    $id     Record Id
+     * @param ?ParamBag $params Existing params
      */
-    public function build($id)
+    public function build(string $id, ?ParamBag $params = null): ParamBag
     {
-        $params = new ParamBag();
+        $params = $params ?: new ParamBag();
         if ($this->useHandler) {
             $mltParams = $this->handlerParams
                 ? $this->handlerParams
@@ -130,7 +148,9 @@ class SimilarBuilder implements SimilarBuilderInterface
                 'q',
                 sprintf('%s:"%s"', $this->uniqueKey, addcslashes($id, '"'))
             );
-            $params->set('qt', 'morelikethis');
+            if ($this->useQtParam) {
+                $params->set('qt', 'morelikethis');
+            }
         }
         if (null === $params->get('rows')) {
             $params->set('rows', $this->count);

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Solr Writer Test Class
+ * Solr Writer Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,15 +29,17 @@
 
 namespace VuFindTest\Solr;
 
-use VuFind\Db\Table\ChangeTracker;
+use PHPUnit\Framework\MockObject\MockObject;
+use VuFind\Db\Service\ChangeTrackerServiceInterface;
 use VuFind\Solr\Writer;
 use VuFindSearch\Backend\Solr\Command\WriteDocumentCommand;
 use VuFindSearch\Backend\Solr\Document\CommitDocument;
 use VuFindSearch\Backend\Solr\Document\DeleteDocument;
 use VuFindSearch\Backend\Solr\Document\OptimizeDocument;
+use VuFindSearch\Service as SearchService;
 
 /**
- * Solr Utils Test Class
+ * Solr Utils Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,23 +50,18 @@ use VuFindSearch\Backend\Solr\Document\OptimizeDocument;
 class WriterTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Test commit
-     *
-     * @return void
+     * Test commit.
      */
-    public function testCommit()
+    public function testCommit(): void
     {
-        $expectedCommand
-            = new WriteDocumentCommand('Solr', new CommitDocument(), 60 * 60);
+        $expectedCommand = new WriteDocumentCommand('Solr', new CommitDocument(), 60 * 60);
         $this->getWriter($expectedCommand)->commit('Solr');
     }
 
     /**
-     * Test save
-     *
-     * @return void
+     * Test save.
      */
-    public function testSave()
+    public function testSave(): void
     {
         $commit = new CommitDocument();
         $expectedCommand = new WriteDocumentCommand('Solr', $commit);
@@ -72,11 +69,9 @@ class WriterTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test save with non-default parameters
-     *
-     * @return void
+     * Test save with non-default parameters.
      */
-    public function testSaveWithNonDefaults()
+    public function testSaveWithNonDefaults(): void
     {
         $csv = new \VuFindSearch\Backend\Solr\Document\RawCSVDocument('a,b,c');
         $params = new \VuFindSearch\ParamBag(['foo' => 'bar']);
@@ -87,28 +82,22 @@ class WriterTest extends \PHPUnit\Framework\TestCase
             'customUpdateHandler',
             $params
         );
-        $this->getWriter($expectedCommand)
-            ->save('Solr', $csv, 'customUpdateHandler', $params);
+        $this->getWriter($expectedCommand)->save('Solr', $csv, 'customUpdateHandler', $params);
     }
 
     /**
-     * Test optimize
-     *
-     * @return void
+     * Test optimize.
      */
-    public function testOptimize()
+    public function testOptimize(): void
     {
-        $expectedCommand
-            = new WriteDocumentCommand('Solr', new OptimizeDocument(), 60 * 60 * 24);
+        $expectedCommand = new WriteDocumentCommand('Solr', new OptimizeDocument(), 60 * 60 * 24);
         $this->getWriter($expectedCommand)->optimize('Solr');
     }
 
     /**
-     * Test delete all
-     *
-     * @return void
+     * Test delete all.
      */
-    public function testDeleteAll()
+    public function testDeleteAll(): void
     {
         $deleteDoc = new DeleteDocument();
         $deleteDoc->addQuery('*:*');
@@ -117,65 +106,50 @@ class WriterTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test delete records
-     *
-     * @return void
+     * Test delete records.
      */
-    public function testDeleteRecords()
+    public function testDeleteRecords(): void
     {
         $deleteDoc = new DeleteDocument();
         $deleteDoc->addKeys(['foo', 'bar']);
         $expectedCommand = new WriteDocumentCommand('Solr', $deleteDoc);
-        $this->getWriter($expectedCommand, ['core' => 'biblio'])
-            ->deleteRecords('Solr', ['foo', 'bar']);
+        $this->getWriter($expectedCommand, ['core' => 'biblio'])->deleteRecords('Solr', ['foo', 'bar']);
     }
 
     /**
-     * Get mock change tracker
-     *
-     * @return ChangeTracker
+     * Get mock change tracker service.
      */
-    protected function getMockChangeTracker()
+    protected function getMockChangeTracker(): MockObject&ChangeTrackerServiceInterface
     {
-        return $this->getMockBuilder(\VuFind\Db\Table\ChangeTracker::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        return $this->createMock(ChangeTrackerServiceInterface::class);
     }
 
     /**
-     * Create a mock search service for a single command and its result
+     * Create a mock search service for a single command and its result.
      *
      * @param object $expectedCommand Expected command class
      * @param mixed  $result          Result to return for the invoked command
-     *
-     * @return MockObject&SearchService
      */
-    protected function getMockSearchService($expectedCommand, $result)
+    protected function getMockSearchService($expectedCommand, $result): MockObject&SearchService
     {
-        $resultCommand = $this->getMockBuilder($expectedCommand::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $resultCommand->expects($this->once())->method('getResult')
-            ->willReturn($result);
+        $resultCommand = $this->createMock($expectedCommand::class);
+        $resultCommand->expects($this->once())->method('getResult')->willReturn($result);
 
-        $searchService = $this->getMockBuilder(\VuFindSearch\Service::class)
-            ->getMock();
+        $searchService = $this->createMock(\VuFindSearch\Service::class);
         $searchService->expects($this->once())
             ->method('invoke')
             ->with($expectedCommand)
-            ->will($this->returnValue($resultCommand));
+            ->willReturn($resultCommand);
         return $searchService;
     }
 
     /**
-     * Create a Writer for a single command and its result
+     * Create a Writer for a single command and its result.
      *
      * @param object $expectedCommand Expected command class
      * @param mixed  $result          Result to return for the invoked command
-     *
-     * @return Writer
      */
-    protected function getWriter($expectedCommand, $result = 'TEST')
+    protected function getWriter($expectedCommand, $result = 'TEST'): Writer
     {
         return new Writer(
             $this->getMockSearchService($expectedCommand, $result),

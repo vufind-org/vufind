@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SwitchQuery recommendation module Test Class
+ * SwitchQuery recommendation module Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,11 +29,15 @@
 
 namespace VuFindTest\Recommend;
 
+use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\Recommend\SwitchQuery;
 use VuFind\Search\BackendManager;
+use VuFind\Search\Solr\Params;
+use VuFind\Search\Solr\Results;
 
 /**
- * SwitchQuery recommendation module Test Class
+ * SwitchQuery recommendation module Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -46,11 +50,9 @@ class SwitchQueryTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\SearchServiceTrait;
 
     /**
-     * Test "getResults"
-     *
-     * @return void
+     * Test "getResults".
      */
-    public function testGetResults()
+    public function testGetResults(): void
     {
         $results = $this->getMockResults();
         $sq = $this->getSwitchQuery($results);
@@ -58,147 +60,111 @@ class SwitchQueryTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test lowercase booleans
-     *
-     * @return void
+     * Data provider for testQuerySwitching().
      */
-    public function testLowercaseBooleans()
+    public static function queryProvider(): Generator
     {
-        $results = $this->getMockResults('a or b');
-        $sq = $this->getSwitchQuery($results);
-        $this->assertEquals(
-            [
+        yield 'lowercase Booleans' => [
+            'query' => 'a or b',
+            'expected' => [
                 'switchquery_lowercasebools' => 'a OR b',
                 'switchquery_wildcard' => 'a or b*',
             ],
-            $sq->getSuggestions()
-        );
-    }
-
-    /**
-     * Test lowercase booleans with case insensitive setting (should be skipped)
-     *
-     * @return void
-     */
-    public function testLowercaseBooleansAndCaseInsensitivity()
-    {
-        $results = $this->getMockResults('a or b');
-        $bm = $this->getMockBackendManager(false);
-        $sq = $this->getSwitchQuery($results, ':unwantedbools,wildcard', $bm);
-        $this->assertEquals([], $sq->getSuggestions());
-    }
-
-    /**
-     * Test id query
-     *
-     * @return void
-     */
-    public function testIdQuery()
-    {
-        $results = $this->getMockResults('id:foo');
-        $sq = $this->getSwitchQuery($results);
-        $this->assertEquals(
-            [],
-            $sq->getSuggestions()
-        );
-    }
-
-    /**
-     * Test advanced query
-     *
-     * @return void
-     */
-    public function testAdvancedQuery()
-    {
-        $results = $this->getMockResults('', 'advanced');
-        $sq = $this->getSwitchQuery($results);
-        $this->assertEquals(
-            [],
-            $sq->getSuggestions()
-        );
-    }
-
-    /**
-     * Test unwanted booleans
-     *
-     * @return void
-     */
-    public function testUnwantedBools()
-    {
-        $results = $this->getMockResults('AND NOT OR');
-        $sq = $this->getSwitchQuery($results);
-        $this->assertEquals(
-            [
+        ];
+        yield 'lowercase Booleans with case insensitivity (should be skipped)' => [
+            'query' => 'a or b',
+            'expected' => [],
+            'queryType' => 'basic',
+            'settings' => ':unwantedbools,wildcard',
+            'csBools' => false,
+        ];
+        yield 'id query' => [
+            'query' => 'id:foo',
+            'expected' => [],
+        ];
+        yield 'advanced query' => [
+            'query' => '',
+            'expected' => [],
+            'queryType' => 'advanced',
+        ];
+        yield 'unwanted Booleans' => [
+            'query' => 'AND NOT OR',
+            'expected' => [
                 'switchquery_unwantedbools' => '"AND NOT OR"',
                 'switchquery_wildcard' => 'AND NOT OR*',
             ],
-            $sq->getSuggestions()
-        );
-    }
-
-    /**
-     * Test unwanted quotes
-     *
-     * @return void
-     */
-    public function testUnwantedQuotes()
-    {
-        $results = $this->getMockResults('"my phrase"');
-        $sq = $this->getSwitchQuery($results);
-        $this->assertEquals(
-            [
+        ];
+        yield 'unwanted quotes' => [
+            'query' => '"my phrase"',
+            'expected' => [
                 'switchquery_unwantedquotes' => 'my phrase',
             ],
-            $sq->getSuggestions()
-        );
-    }
-
-    /**
-     * Test transform unwanted character
-     *
-     * @return void
-     */
-    public function testTransformUnwantedCharacter()
-    {
-        $results = $this->getMockResults('abcd');
-        $sq = $this->getSwitchQuery($results, ':wildcard:truncatechar');
-        $this->assertEquals(
-            [
+        ];
+        yield 'transform unwanted character' => [
+            'query' => 'abcd',
+            'expected' => [
                 'switchquery_truncatechar' => 'abc',
             ],
-            $sq->getSuggestions()
-        );
+            'queryType' => 'basic',
+            'settings' => ':wildcard:truncatechar',
+        ];
+        yield 'transform unwanted character on phrase (should omit suggestions)' => [
+            'query' => '"my phrase"',
+            'expected' => [],
+            'queryType' => 'basic',
+            'settings' => ':unwantedquotes:truncatechar',
+        ];
+        yield 'query with trailing space' => [
+            'query' => 'foo ',
+            'expected' => [
+                'switchquery_wildcard' => 'foo*',
+            ],
+        ];
     }
 
     /**
-     * Test transform unwanted character on phrase (should omit suggestion)
+     * Test query switching.
      *
-     * @return void
+     * @param string      $query     Query to evaluate
+     * @param array       $expected  Expected result
+     * @param string      $queryType Query type ('basic' or 'advanced')
+     * @param string      $settings  SwitchQuery module configuration settings
+     * @param bool|string $csBools   Case sensitive Booleans setting
+     * @param bool        $csRanges  Case sensitive ranges setting
      */
-    public function testTransformUnwantedCharacterOnPhrase()
-    {
-        $results = $this->getMockResults('"my phrase"');
-        $sq = $this->getSwitchQuery($results, ':unwantedquotes:truncatechar');
-        $this->assertEquals([], $sq->getSuggestions());
+    #[DataProvider('queryProvider')]
+    public function testQuerySwitching(
+        string $query,
+        array $expected,
+        string $queryType = 'basic',
+        string $settings = '',
+        bool|string $csBools = true,
+        bool $csRanges = true
+    ): void {
+        $results = $this->getMockResults($query, $queryType);
+        $bm = $this->getMockBackendManager($csBools, $csRanges);
+        $sq = $this->getSwitchQuery($results, $settings, $bm);
+        $this->assertEquals($expected, $sq->getSuggestions());
     }
 
     /**
-     * Get a fully configured module
+     * Get a fully configured module.
      *
-     * @param \VuFind\Search\Solr\Results $results  results object
-     * @param string                      $settings settings
-     * @param BackendManager              $bm       backend manager
-     *
-     * @return SwitchQuery
+     * @param ?Results        $results  results object
+     * @param string          $settings settings
+     * @param ?BackendManager $bm       backend manager
      */
-    protected function getSwitchQuery($results = null, $settings = '', $bm = null)
-    {
+    protected function getSwitchQuery(
+        ?Results $results = null,
+        string $settings = '',
+        ?BackendManager $bm = null
+    ): SwitchQuery {
         $results ??= $this->getMockResults();
         $sq = new SwitchQuery(
             $this->getSearchService($bm ?? $this->getMockBackendManager())
         );
         $sq->setConfig($settings);
-        $sq->init($results->getParams(), new \Laminas\Stdlib\Parameters([]));
+        $sq->init($results->getParams(), []);
         $sq->process($results);
         return $sq;
     }
@@ -208,22 +174,15 @@ class SwitchQueryTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool|string $csBools  Case sensitive Booleans setting
      * @param bool        $csRanges Case sensitive ranges setting
-     *
-     * @return BackendManager
      */
-    protected function getMockBackendManager($csBools = true, $csRanges = true)
+    protected function getMockBackendManager(bool|string $csBools = true, bool $csRanges = true): BackendManager
     {
         $helper = new \VuFindSearch\Backend\Solr\LuceneSyntaxHelper($csBools, $csRanges);
-        $queryBuilder = $this->getMockBuilder(\VuFindSearch\Backend\Solr\QueryBuilder::class)
-            ->disableOriginalConstructor()->getMock();
-        $queryBuilder->expects($this->any())->method('getLuceneHelper')
-            ->will($this->returnValue($helper));
-        $backend = $this->getMockBuilder(\VuFindSearch\Backend\Solr\Backend::class)
-            ->disableOriginalConstructor()->getMock();
-        $backend->expects($this->any())->method('getIdentifier')
-            ->will($this->returnValue('Solr'));
-        $backend->expects($this->any())->method('getQueryBuilder')
-            ->will($this->returnValue($queryBuilder));
+        $queryBuilder = $this->createMock(\VuFindSearch\Backend\Solr\QueryBuilder::class);
+        $queryBuilder->method('getLuceneHelper')->willReturn($helper);
+        $backend = $this->createMock(\VuFindSearch\Backend\Solr\Backend::class);
+        $backend->method('getIdentifier')->willReturn('Solr');
+        $backend->method('getQueryBuilder')->willReturn($queryBuilder);
         $container = new \VuFindTest\Container\MockContainer($this);
         $container->set('Solr', $backend);
         return new BackendManager($container);
@@ -234,16 +193,12 @@ class SwitchQueryTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $query Query to include
      * @param string $type  Query type ('basic' or 'advanced')
-     *
-     * @return \VuFind\Search\Solr\Results
      */
-    protected function getMockResults($query = '', $type = 'basic')
+    protected function getMockResults(string $query = '', string $type = 'basic'): Results
     {
         $params = $this->getMockParams($query, $type);
-        $results = $this->getMockBuilder(\VuFind\Search\Solr\Results::class)
-            ->disableOriginalConstructor()->getMock();
-        $results->expects($this->any())->method('getParams')
-            ->will($this->returnValue($params));
+        $results = $this->createMock(Results::class);
+        $results->method('getParams')->willReturn($params);
         return $results;
     }
 
@@ -252,17 +207,12 @@ class SwitchQueryTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $query Query to include
      * @param string $type  Query type ('basic' or 'advanced')
-     *
-     * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($query = '', $type = 'basic')
+    protected function getMockParams($query = '', $type = 'basic'): Params
     {
-        $params = $this->getMockBuilder(\VuFind\Search\Solr\Params::class)
-            ->disableOriginalConstructor()->getMock();
-        $params->expects($this->any())->method('getDisplayQuery')
-            ->will($this->returnValue($query));
-        $params->expects($this->any())->method('getSearchType')
-            ->will($this->returnValue($type));
+        $params = $this->createMock(Params::class);
+        $params->method('getDisplayQuery')->willReturn($query);
+        $params->method('getSearchType')->willReturn($type);
         return $params;
     }
 }

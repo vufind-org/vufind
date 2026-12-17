@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for comments table
+ * Entity model interface for comments table.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Database
@@ -32,7 +32,7 @@ namespace VuFind\Db\Entity;
 use DateTime;
 
 /**
- * Entity model interface for comments table
+ * Entity model interface for comments table.
  *
  * @category VuFind
  * @package  Database
@@ -43,66 +43,55 @@ use DateTime;
 interface CommentsEntityInterface extends EntityInterface
 {
     /**
-     * Id getter
-     *
-     * @return int
+     * Get identifier (returns null for an uninitialized or non-persisted object).
      */
-    public function getId(): int;
+    public function getId(): ?int;
 
     /**
-     * Comment setter
-     *
-     * @param string $comment Comment
-     *
-     * @return Comments
-     */
-    public function setComment(string $comment): CommentsEntityInterface;
-
-    /**
-     * Comment getter
-     *
-     * @return string
+     * Get comment.
      */
     public function getComment(): string;
 
     /**
-     * Created setter.
+     * Set comment.
      *
-     * @param Datetime $dateTime Created date
-     *
-     * @return Comments
+     * @param string $comment Comment
      */
-    public function setCreated(DateTime $dateTime): CommentsEntityInterface;
+    public function setComment(string $comment): static;
 
     /**
-     * Created getter
-     *
-     * @return Datetime
+     * Get created date.
      */
-    public function getCreated(): Datetime;
+    public function getCreated(): DateTime;
 
     /**
-     * User setter.
+     * Set created date.
      *
-     * @param ?UserEntityInterface $user User that created comment
-     *
-     * @return Comments
+     * @param DateTime $dateTime Created date
      */
-    public function setUser(?UserEntityInterface $user): CommentsEntityInterface;
+    public function setCreated(DateTime $dateTime): static;
 
     /**
-     * User getter
-     *
-     * @return ?UserEntityInterface
+     * Get user.
      */
     public function getUser(): ?UserEntityInterface;
 
     /**
-     * Resource setter.
+     * Set user.
      *
-     * @param ResourceEntityInterface $resource Resource id.
-     *
-     * @return Comments
+     * @param ?UserEntityInterface $user User that created comment
      */
-    public function setResource(ResourceEntityInterface $resource): CommentsEntityInterface;
+    public function setUser(?UserEntityInterface $user): static;
+
+    /**
+     * Get resource.
+     */
+    public function getResource(): ResourceEntityInterface;
+
+    /**
+     * Set resource.
+     *
+     * @param ResourceEntityInterface $resource Resource
+     */
+    public function setResource(ResourceEntityInterface $resource): static;
 }

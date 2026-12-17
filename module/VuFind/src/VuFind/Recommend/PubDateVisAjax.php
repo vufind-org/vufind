@@ -1,7 +1,7 @@
 <?php
 
 /**
- * PubDateVisAjax Recommendations Module
+ * PubDateVisAjax Recommendations Module.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Recommendations
@@ -32,7 +32,7 @@ namespace VuFind\Recommend;
 use function array_slice;
 
 /**
- * PubDateVisAjax Recommendations Module
+ * PubDateVisAjax Recommendations Module.
  *
  * This class displays a visualisation of facet values in a recommendation module
  *
@@ -44,33 +44,32 @@ use function array_slice;
  */
 class PubDateVisAjax implements RecommendInterface
 {
-    /**
-     * Raw settings string
-     *
-     * @var string
-     */
-    protected $settings;
+    use DateFacetTrait;
 
     /**
-     * Search results object
-     *
-     * @var \VuFind\Search\Base\Results
+     * Raw settings string.
      */
-    protected $searchObject;
+    protected string $settings;
 
     /**
-     * Should we allow zooming? (String of "true" or "false")
-     *
-     * @var string
+     * Search results object.
      */
-    protected $zooming;
+    protected \VuFind\Search\Base\Results $searchObject;
 
     /**
-     * Facet fields to use
-     *
-     * @var array
+     * Should we allow zooming?
      */
-    protected $dateFacets = [];
+    protected bool $zooming = false;
+
+    /**
+     * Should we initially hide controls?
+     */
+    protected bool $initiallyHideControls = false;
+
+    /**
+     * Facet fields to use.
+     */
+    protected array $dateFacets = [];
 
     /**
      * Store the configuration of the recommendation module.
@@ -87,12 +86,14 @@ class PubDateVisAjax implements RecommendInterface
         // Parse the additional settings:
         $params = explode(':', $settings);
         if ($params[0] == 'true' || $params[0] == 'false') {
-            $this->zooming = $params[0];
-            $this->dateFacets = array_slice($params, 1);
-        } else {
-            $this->zooming = 'false';
-            $this->dateFacets = $params;
+            $this->zooming = $params[0] === 'true';
+            $params = array_slice($params, 1);
         }
+        if ($params[0] == 'true' || $params[0] == 'false') {
+            $this->initiallyHideControls = $params[0] === 'true';
+            $params = array_slice($params, 1);
+        }
+        $this->dateFacets = $params;
     }
 
     /**
@@ -103,12 +104,10 @@ class PubDateVisAjax implements RecommendInterface
      * be needed.
      *
      * @param \VuFind\Search\Base\Params $params  Search parameter object
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
-    public function init($params, $request)
+    public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         // No action needed.
     }
@@ -129,80 +128,64 @@ class PubDateVisAjax implements RecommendInterface
 
     /**
      * Get visual facet details.
-     *
-     * @return array
      */
-    public function getVisFacets()
+    public function getVisFacets(): array
     {
+        $results = $this->getSearchResults();
         // Don't bother processing if the result set is empty:
-        if ($this->searchObject->getResultTotal() <= 0) {
+        if ($results->getResultTotal() <= 0) {
             return [];
         }
         return $this->processDateFacets(
-            $this->searchObject->getParams()->getRawFilters()
+            $results,
+            $results->getParams()->getRawFilters(),
+            $this->dateFacets
         );
     }
 
     /**
-     * Get zoom setting
-     *
-     * @return array
+     * Get zoom setting.
      */
-    public function getZooming()
+    public function getZooming(): bool
     {
-        if (isset($this->zooming)) {
-            return $this->zooming;
-        }
-        return 'false';
+        return $this->zooming;
     }
 
     /**
-     * Get facet fields
-     *
-     * @return array
+     * Get zoom setting.
      */
-    public function getFacetFields()
+    public function getInitiallyHideControlsSetting(): bool
+    {
+        return $this->initiallyHideControls;
+    }
+
+    /**
+     * Get facet fields.
+     */
+    public function getFacetFields(): string
     {
         return implode(':', $this->dateFacets);
     }
 
     /**
-     * Get search parameters
+     * Get search parameters.
      *
      * @return string of params
      */
-    public function getSearchParams()
+    public function getSearchParams(): string
     {
         // Get search parameters and return them minus the leading ?:
-        return substr($this->searchObject->getUrlQuery()->getParams(false), 1);
+        return substr($this->getSearchResults()->getUrlQuery()->getParams(false), 1);
     }
 
     /**
-     * Support method for getVisData() -- extract details from applied filters.
-     *
-     * @param array $filters Current filter list
-     *
-     * @return array
+     * Get search results object.
      */
-    protected function processDateFacets($filters)
+    public function getSearchResults(): \VuFind\Search\Base\Results
     {
-        $result = [];
-        foreach ($this->dateFacets as $current) {
-            $from = $to = '';
-            if (isset($filters[$current])) {
-                foreach ($filters[$current] as $filter) {
-                    if (preg_match('/\[\d+ TO \d+\]/', $filter)) {
-                        $range = explode(' TO ', trim($filter, '[]'));
-                        $from = $range[0] == '*' ? '' : $range[0];
-                        $to = $range[1] == '*' ? '' : $range[1];
-                        break;
-                    }
-                }
-            }
-            $result[$current] = [$from, $to];
-            $result[$current]['label']
-                = $this->searchObject->getParams()->getFacetLabel($current);
+        if (!$this->searchObject) {
+            throw new \Exception('getSearchResults called before initialization.');
         }
-        return $result;
+        return $this->searchObject;
     }
 }

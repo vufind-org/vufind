@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -65,8 +65,6 @@ class UpdateDocument implements DocumentInterface
 
     /**
      * Return content MIME type.
-     *
-     * @return string
      */
     public function getContentType(): string
     {
@@ -75,8 +73,6 @@ class UpdateDocument implements DocumentInterface
 
     /**
      * Return serialized representation.
-     *
-     * @return string
      */
     public function getContent(): string
     {
@@ -111,13 +107,11 @@ class UpdateDocument implements DocumentInterface
      *
      * @param SerializableRecordInterface $record    Record
      * @param array                       $indexAttr Index attributes
-     *
-     * @return void
      */
     public function addRecord(
         SerializableRecordInterface $record,
         array $indexAttr = []
     ): void {
-        $this->records->attach($record, $indexAttr);
+        $this->records->offsetSet($record, $indexAttr);
     }
 }

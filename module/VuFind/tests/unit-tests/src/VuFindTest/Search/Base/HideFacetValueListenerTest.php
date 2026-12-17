@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -48,26 +48,19 @@ class HideFacetValueListenerTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\MockSearchCommandTrait;
 
     /**
-     * Get a mock backend
+     * Get a mock backend.
      *
      * @param string $id ID of fake backend.
-     *
-     * @return Backend
      */
     protected function getMockBackend(string $id = 'Solr'): Backend
     {
-        $backend = $this->getMockBuilder(Backend::class)
-            ->disableOriginalConstructor()->getMock();
-        $backend->expects($this->any())->method('getIdentifier')->will(
-            $this->returnValue($id)
-        );
+        $backend = $this->createMock(Backend::class);
+        $backend->method('getIdentifier')->willReturn($id);
         return $backend;
     }
 
     /**
      * Get a facet array for testing.
-     *
-     * @return array
      */
     protected function getFacets(): array
     {
@@ -82,34 +75,25 @@ class HideFacetValueListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Construct a mock Solr result object.
-     *
-     * @return RecordCollection
      */
     protected function getMockResult(): RecordCollection
     {
         $facets = $this->getFacets();
-        $result = $this->getMockBuilder(RecordCollection::class)
-            ->disableOriginalConstructor()->getMock();
-        $result->expects($this->any())->method('getFacets')
-            ->will(
-                $this->returnCallback(
-                    function () use (&$facets) {
-                        return $facets;
-                    }
-                )
+        $result = $this->createMock(RecordCollection::class);
+        $result->method('getFacets')
+            ->willReturnCallback(
+                function () use (&$facets) {
+                    return $facets;
+                }
             );
-        $result->expects($this->any())->method('setFacets')
-            ->will(
-                $this->returnCallback(
-                    function ($new) use (&$facets) {
-                        $facets = $new;
-                    }
-                )
+        $result->method('setFacets')
+            ->willReturnCallback(
+                function (array $new) use (&$facets): void {
+                    $facets = $new;
+                }
             );
-        $result->expects($this->any())->method('getQueryFacets')
-            ->will($this->returnValue([]));
-        $result->expects($this->any())->method('getPivotFacets')
-            ->will($this->returnValue([]));
+        $result->method('getQueryFacets')->willReturn([]);
+        $result->method('getPivotFacets')->willReturn([]);
         return $result;
     }
 
@@ -120,8 +104,6 @@ class HideFacetValueListenerTest extends \PHPUnit\Framework\TestCase
      * to exclude from display (see also next param).
      * @param array $showFacetValues Assoc. array of field name => values
      * to exclusively show in display (see also previous param).
-     *
-     * @return HideFacetValueListener
      */
     protected function getListener(
         array $hideFacetValues = [],
@@ -136,25 +118,21 @@ class HideFacetValueListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test attaching listener.
-     *
-     * @return void
      */
     public function testAttach(): void
     {
         $listener = $this->getListener();
         $mock = $this->createMock(\Laminas\EventManager\SharedEventManagerInterface::class);
         $mock->expects($this->once())->method('attach')->with(
-            $this->equalTo(\VuFindSearch\Service::class),
-            $this->equalTo('post'),
-            $this->equalTo([$listener, 'onSearchPost'])
+            \VuFindSearch\Service::class,
+            'post',
+            [$listener, 'onSearchPost']
         );
         $listener->attach($mock);
     }
 
     /**
      * Test actual functionality of listener, with "hide facet" setting.
-     *
-     * @return void
      */
     public function testHideFacet(): void
     {
@@ -178,8 +156,6 @@ class HideFacetValueListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test actual functionality of listener, with "show facets" setting.
-     *
-     * @return void
      */
     public function testShowFacets(): void
     {
@@ -205,8 +181,6 @@ class HideFacetValueListenerTest extends \PHPUnit\Framework\TestCase
      * Test actual functionality of listener, with "hide facets" and "show facets"
      * settings, demonstrating that both can be applied together (though doing so in
      * a real-world scenario would not really make sense).
-     *
-     * @return void
      */
     public function testHideFacetsAndShowFacets(): void
     {

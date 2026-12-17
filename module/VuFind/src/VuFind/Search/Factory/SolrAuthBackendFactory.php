@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -41,13 +41,12 @@ namespace VuFind\Search\Factory;
 class SolrAuthBackendFactory extends AbstractSolrBackendFactory
 {
     /**
-     * Constructor
+     * Constructor.
      */
     public function __construct()
     {
-        parent::__construct();
         $this->searchConfig = 'authority';
-        $this->searchYaml = 'authsearchspecs.yaml';
+        $this->searchSpecsConfig = 'authsearchspecs';
         $this->facetConfig = 'authority';
         $this->indexNameSetting = 'default_authority_core';
         $this->defaultIndexName = 'authority';
@@ -58,13 +57,10 @@ class SolrAuthBackendFactory extends AbstractSolrBackendFactory
      * Get the callback for creating a record.
      *
      * Returns a callable or null to use RecordCollectionFactory's default method.
-     *
-     * @return callable|null
      */
     protected function getCreateRecordCallback(): ?callable
     {
-        $manager = $this->serviceLocator
-            ->get(\VuFind\RecordDriver\PluginManager::class);
+        $manager = $this->getService(\VuFind\RecordDriver\PluginManager::class);
         return [$manager, 'getSolrAuthRecord'];
     }
 }

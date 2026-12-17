@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Abstract class for representing XML sitemaps
+ * Abstract class for representing XML sitemaps.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Sitemap
@@ -33,7 +33,7 @@ use function count;
 use function dirname;
 
 /**
- * Abstract class for representing XML sitemaps
+ * Abstract class for representing XML sitemaps.
  *
  * @category VuFind
  * @package  Sitemap
@@ -128,9 +128,7 @@ abstract class AbstractFile
     }
 
     /**
-     * Check if the sitemap is empty
-     *
-     * @return bool
+     * Check if the sitemap is empty.
      */
     public function isEmpty(): bool
     {
@@ -138,9 +136,7 @@ abstract class AbstractFile
     }
 
     /**
-     * Get the count of items
-     *
-     * @return int
+     * Get the count of items.
      */
     public function getCount(): int
     {
@@ -148,9 +144,7 @@ abstract class AbstractFile
     }
 
     /**
-     * Remove all entries
-     *
-     * @return void
+     * Remove all entries.
      */
     public function clear(): void
     {
@@ -158,7 +152,7 @@ abstract class AbstractFile
     }
 
     /**
-     * Get any extra namespace declarations needed for the sitemap
+     * Get any extra namespace declarations needed for the sitemap.
      *
      * @return array
      */

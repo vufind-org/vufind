@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Cover Loader Test Class
+ * Cover Loader Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,14 +29,15 @@
 
 namespace VuFindTest\Cover;
 
-use Laminas\Config\Config;
+use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\Cover\Loader;
+use VuFindHttp\HttpService;
 use VuFindTheme\ThemeInfo;
 
 use function strlen;
 
 /**
- * Cover Loader Test Class
+ * Cover Loader Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -51,7 +52,7 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
      *
      * @var string
      */
-    protected $testTheme = 'bootstrap3';
+    protected $testTheme = 'bootstrap5';
 
     /**
      * Test that failure to load even the baseline image causes an exception.
@@ -67,8 +68,8 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
             ->setConstructorArgs(['foo', 'bar'])->getMock();
         $theme->expects($this->once())
             ->method('findContainingTheme')
-            ->with($this->equalTo(['images/noCover2.gif']))
-            ->will($this->returnValue(false));
+            ->with(['images/hidden-image.gif'])
+            ->willReturn(false);
         $loader = $this->getLoader([], null, $theme);
         $loader->getImage();
     }
@@ -82,7 +83,7 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
     {
         $loader = $this->getLoader();
         $this->assertEquals('image/gif', $loader->getContentType());
-        $this->assertEquals('368', strlen($loader->getImage()));
+        $this->assertSame(64, strlen($loader->getImage()));
     }
 
     /**
@@ -95,12 +96,40 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
     public function testDefaultLoadingForImage()
     {
         $loader = $this->getLoader();
-        $this->assertEquals('368', strlen($loader->getImage()));
+        $this->assertSame(64, strlen($loader->getImage()));
         $this->assertEquals('image/gif', $loader->getContentType());
     }
 
     /**
-     * Test missing user-specified fail image
+     * Test that requesting a content type causes configured default data to load.
+     *
+     * @return void
+     */
+    public function testConfiguredDefaultLoadingForContentType()
+    {
+        $cfg = ['Content' => ['noCoverAvailableImage' => 'images/noCover2.gif']];
+        $loader = $this->getLoader($cfg);
+        $this->assertEquals('image/gif', $loader->getContentType());
+        $this->assertSame(368, strlen($loader->getImage()));
+    }
+
+    /**
+     * Test that requesting an image causes configured default data to load.
+     * (same as above test, but with assertions in different order to
+     * force appropriate loading).
+     *
+     * @return void
+     */
+    public function testConfiguredDefaultLoadingForImage()
+    {
+        $cfg = ['Content' => ['noCoverAvailableImage' => 'images/noCover2.gif']];
+        $loader = $this->getLoader($cfg);
+        $this->assertSame(368, strlen($loader->getImage()));
+        $this->assertEquals('image/gif', $loader->getContentType());
+    }
+
+    /**
+     * Test missing user-specified fail image.
      *
      * @return void
      */
@@ -111,13 +140,13 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
         $loader = $this->getLoader($cfg, null, null, null, ['debug']);
 
         // We expect the loader to complain about the bad filename and load the default image:
-        $loader->expects($this->once())->method('debug')->with($this->equalTo("Cannot access '$badfile'"));
+        $loader->expects($this->once())->method('debug')->with("Cannot access '$badfile'");
         $loader->loadUnavailable();
-        $this->assertEquals('368', strlen($loader->getImage()));
+        $this->assertSame(64, strlen($loader->getImage()));
     }
 
     /**
-     * Test illegal file extension
+     * Test illegal file extension.
      *
      * @return void
      */
@@ -130,34 +159,59 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
         // We expect the loader to complain about the bad filename and load the default image:
         $expected = "Illegal file-extension 'phtml' for image '" . $this->getThemeDir() . '/'
             . $this->testTheme . '/' . $badfile . "'";
-        $loader->expects($this->once())->method('debug')->with($this->equalTo($expected));
+        $loader->expects($this->once())->method('debug')->with($expected);
         $loader->loadUnavailable();
-        $this->assertEquals('368', strlen($loader->getImage()));
+        $this->assertSame(64, strlen($loader->getImage()));
     }
 
     /**
-     * Get a loader object to test.
+     * Data provider for testPartialRecordIdentifiers().
      *
-     * @param array                                $config      Configuration
-     * @param \VuFind\Content\Covers\PluginManager $manager     Plugin manager (null to create mock)
-     * @param ThemeInfo                            $theme       Theme info object (null to create default)
-     * @param \VuFindHttp\HttpService              $httpService HTTP client factory
-     * @param array|bool                           $mock        Array of functions to mock, or false for real object
-     *
-     * @return Loader|\PHPUnit\Framework\MockObject\MockObject
+     * @return \Iterator<(int | string), mixed>
      */
-    protected function getLoader($config = [], $manager = null, $theme = null, $httpService = null, $mock = false)
+    public static function partialRecordIdentifiersProvider(): \Iterator
     {
-        $config = new Config($config);
-        if (null === $manager) {
-            $manager = $this->createMock(\VuFind\Content\Covers\PluginManager::class);
-        }
-        if (null === $theme) {
-            $theme = new ThemeInfo($this->getThemeDir(), $this->testTheme);
-        }
-        if (null === $httpService) {
-            $httpService = $this->getMockBuilder(\VuFindHttp\HttpService::class)->getMock();
-        }
+        yield 'recordid without source' => [['recordid' => 'foo']];
+        yield 'source without recordid' => [['source' => 'Solr']];
+    }
+
+    /**
+     * Test that having only one of recordid and source does not cause
+     * fetchFromAPI to throw an exception, and falls back to the fail image.
+     *
+     * @param array $settings Settings to pass to loadImage()
+     */
+    #[DataProvider('partialRecordIdentifiersProvider')]
+    public function testPartialRecordIdentifiers(array $settings): void
+    {
+        $manager = $this->createMock(\VuFind\Content\Covers\PluginManager::class);
+        // No identifiers should be usable, so no cover API lookups should occur.
+        $manager->expects($this->never())->method('get');
+        $loader = $this->getLoader([], $manager);
+        $loader->loadImage($settings);
+        $this->assertTrue($loader->hasLoadedUnavailable());
+        $this->assertSame(64, strlen($loader->getImage()));
+    }
+
+    /**
+     * Get a loader object to test (may be a mock).
+     *
+     * @param array                                 $config      Configuration
+     * @param ?\VuFind\Content\Covers\PluginManager $manager     Plugin manager (null to create mock)
+     * @param ?ThemeInfo                            $theme       Theme info object (null to create default)
+     * @param ?HttpService                          $httpService HTTP client factory
+     * @param array|false                           $mock        Array of functions to mock, or false for real object
+     */
+    protected function getLoader(
+        array $config = [],
+        ?\VuFind\Content\Covers\PluginManager $manager = null,
+        ?ThemeInfo $theme = null,
+        ?HttpService $httpService = null,
+        array|false $mock = false
+    ): Loader {
+        $manager ??= $this->createMock(\VuFind\Content\Covers\PluginManager::class);
+        $theme ??= new ThemeInfo($this->getThemeDir(), $this->testTheme);
+        $httpService ??= $this->createMock(\VuFindHttp\HttpService::class);
         if ($mock) {
             $mock = array_unique(array_merge($mock, ['debug']));
             $mockLoader = $this->getMockBuilder(Loader::class)

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * ComponentParts Test Class
+ * ComponentParts Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,10 +29,12 @@
 
 namespace VuFindTest\RecordTab;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\RecordTab\ComponentParts;
+use VuFindSearch\Service;
 
 /**
- * ComponentParts Test Class
+ * ComponentParts Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -44,8 +46,6 @@ class ComponentPartsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
@@ -57,8 +57,6 @@ class ComponentPartsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test Maxresults.
-     *
-     * @return void
      */
     public function testGetMaxResults(): void
     {
@@ -69,12 +67,11 @@ class ComponentPartsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsActive.
-     *
-     * @return array
      */
-    public static function isActiveProvider(): array
+    public static function isActiveProvider(): \Iterator
     {
-        return ['no children' => [0, false], 'children' => [10, true]];
+        yield 'no children' => [0, false];
+        yield 'children' => [10, true];
     }
 
     /**
@@ -82,50 +79,33 @@ class ComponentPartsTest extends \PHPUnit\Framework\TestCase
      *
      * @param int  $childCount     Child count for record driver to report
      * @param bool $expectedResult Expected return value from isActive
-     *
-     * @return void
-     *
-     * @dataProvider isActiveProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('isActiveProvider')]
     public function testIsActive(int $childCount, bool $expectedResult): void
     {
         $searchObj = $this->getService();
         $obj = new ComponentParts($searchObj);
-        $recordDriver = $this->getMockBuilder(\VuFind\RecordDriver\DefaultRecord::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $recordDriver->expects($this->any())->method('tryMethod')
-            ->with($this->equalTo('getChildRecordCount'))
-            ->will($this->returnValue($childCount));
+        $recordDriver = $this->createMock(\VuFind\RecordDriver\DefaultRecord::class);
+        $recordDriver->method('tryMethod')
+            ->with('getChildRecordCount')
+            ->willReturn($childCount);
         $obj->setRecordDriver($recordDriver);
         $this->assertSame($expectedResult, $obj->isActive());
     }
 
     /**
      * Test getting contents for display.
-     *
-     * @return void
      */
     public function testGetResults(): void
     {
-        $service = $this->getMockBuilder(\VuFindSearch\Service::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $rci = $this->getMockBuilder(
-            \VuFindSearch\Response\RecordCollectionInterface::class
-        )->disableOriginalConstructor()->getMock();
-        $recordDriver = $this->getMockBuilder(\VuFind\RecordDriver\DefaultRecord::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $recordDriver->expects($this->any())->method('getUniqueID')
-            ->will($this->returnValue('foo'));
-        $recordDriver->expects($this->any())->method('getSourceIdentifier')
-            ->will($this->returnValue('bar'));
-        $commandObj = $this->getMockBuilder(\VuFindSearch\Command\AbstractBase::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $service = $this->createMock(\VuFindSearch\Service::class);
+        $rci = $this->createMock(\VuFindSearch\Response\RecordCollectionInterface::class);
+        $recordDriver = $this->createMock(\VuFind\RecordDriver\DefaultRecord::class);
+        $recordDriver->method('getUniqueID')->willReturn('foo');
+        $recordDriver->method('getSourceIdentifier')->willReturn('bar');
+        $commandObj = $this->createMock(\VuFindSearch\Command\AbstractBase::class);
         $commandObj->expects($this->once())->method('getResult')
-            ->will($this->returnValue($rci));
+            ->willReturn($rci);
         $checkCommand = function ($command) {
             return $command::class === \VuFindSearch\Command\SearchCommand::class
                 && $command->getTargetIdentifier() === 'bar'
@@ -139,22 +119,17 @@ class ComponentPartsTest extends \PHPUnit\Framework\TestCase
         };
         $service->expects($this->once())->method('invoke')
             ->with($this->callback($checkCommand))
-            ->will($this->returnValue($commandObj));
+            ->willReturn($commandObj);
         $obj = new ComponentParts($service);
         $obj->setRecordDriver($recordDriver);
         $this->assertEquals($rci, $obj->getResults());
     }
 
     /**
-     * Get a Service object
-     *
-     * @return Service
+     * Get a Service object.
      */
-    public function getService()
+    public function getService(): MockObject&Service
     {
-        $searchObj = $this->getMockBuilder(\VuFindSearch\Service::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        return $searchObj;
+        return $this->createMock(Service::class);
     }
 }

@@ -1,6 +1,6 @@
 {
   "name": "vufind",
-  "version": "9.1.1",
+  "version": "11.1.2",
   "description": "Dev tools to handle css preprocessing, js magic, and compression",
   "repository": {
     "type": "git",
@@ -10,41 +10,42 @@
     "url": "https://vufind.org/jira"
   },
   "scripts": {
+    "postinstall": "npm run installBuildDeps",
+    "installBuildDeps": "npm run installBuildDeps --workspaces --if-present --ignore-scripts",
+    "copyUpdatedDeps": "npm run copyUpdatedDeps --workspaces --if-present --ignore-scripts",
+    "updateDeps": "npm run updateDeps --workspaces --if-present --ignore-scripts",
+
     "build": "npm run build:css",
     "watch": "npm run watch:css",
-    "build-dev": "npm run build-dev:css",
-    "watch-dev": "npm run watch-dev:css",
 
-    "build:css": "npm run build:less",
-    "watch:css": "npm run watch:less",
-    "build-dev:css": "npm run build-dev:less",
-    "watch-dev:css": "npm run watch-dev:less",
+    "build:css": "npm run build:scss",
+    "watch:css": "npm run watch:scss",
 
-    "build:less": "grunt less && npm run lessToSass",
-    "watch:less": "grunt watch:less",
-    "build-dev:less": "grunt lessdev && npm run lessToSass",
-    "watch-dev:less": "grunt watch:lessdev",
+    "build:scss": "npm run installBuildDeps && node util/build-css.js",
+    "check:scss": "npm run installBuildDeps && node util/build-css.js --check-only",
+    "watch:scss": "npm run installBuildDeps && nodemon --watch util/ --watch themes/ --ext scss,js --exec \"node util/build-css.js\"",
 
-    "build:scss": "grunt scss",
-    "check:scss": "grunt check:scss",
-    "watch:scss": "grunt watch:scss",
-
-    "lessToSass": "grunt lessToSass",
-    "watch:lessToSass": "grunt watch:lessToSass"
+    "check:dependencySync": "npm run check:dependencySync --workspaces --if-present --ignore-scripts",
+    "check:jsTranslations": "npm run check:jsTranslations --workspaces --if-present --ignore-scripts"
+  },
+  "workspaces": [
+    "themes/bootstrap5"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
   },
   "dependencies": {
-    "grunt": "^1.0.4",
-    "grunt-contrib-less": "^2.0.0",
-    "grunt-less-to-sass": "duvillierA/grunt-less-to-sass#0.0.11",
-    "grunt-dart-sass": "^2.0.1",
-    "jit-grunt": "^0.10.0",
-    "sass": "^1.69.5"
+    "clean-css": "^5.3.3",
+    "commander": "^15.1.0",
+    "nodemon": "^3.1.10",
+    "sass-embedded": "^1.108.2"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.0",
     "all-iso-language-codes": "^1.0.13",
-    "eslint": "^8.15.0",
-    "eslint-plugin-no-jquery": "^2.7.0",
-    "grunt-contrib-watch": "^1.1.0",
-    "jshint": "^2.13.4"
+    "eslint": "^10.15.0",
+    "eslint-plugin-jsdoc": "^65.7.5",
+    "eslint-plugin-no-jquery": "^6.0.2",
+    "globals": "^17.15.0"
   }
 }

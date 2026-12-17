@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -43,9 +43,7 @@ use VuFind\OAuth2\Entity\ScopeEntity;
 class AccessTokenRepositoryTest extends AbstractTokenRepositoryTestCase
 {
     /**
-     * Test access token repository
-     *
-     * @return void
+     * Test access token repository.
      */
     public function testAccessTokenRepository(): void
     {
@@ -59,7 +57,6 @@ class AccessTokenRepositoryTest extends AbstractTokenRepositoryTestCase
         $tokenId = $this->createTokenId();
         $token->setIdentifier($tokenId);
         $token->setExpiryDateTime($this->createExpiryDateTime());
-
         $repo->persistNewAccessToken($token);
         $this->assertEquals(
             [
@@ -68,7 +65,7 @@ class AccessTokenRepositoryTest extends AbstractTokenRepositoryTestCase
                     'type' => 'oauth2_access_token',
                     'revoked' => false,
                     'data' => json_encode($token),
-                    'user_id' => '1',
+                    'user_id' => 1,
                 ],
             ],
             $this->accessTokenTable
@@ -91,9 +88,7 @@ class AccessTokenRepositoryTest extends AbstractTokenRepositoryTestCase
     }
 
     /**
-     * Test persisting wrong type of token
-     *
-     * @return void
+     * Test persisting wrong type of token.
      */
     public function testPersistInvalidTokenClass(): void
     {

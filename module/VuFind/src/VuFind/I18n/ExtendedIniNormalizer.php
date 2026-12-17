@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Translator
@@ -30,6 +30,8 @@
 namespace VuFind\I18n;
 
 use Laminas\I18n\Translator\TextDomain;
+
+use function in_array;
 
 /**
  * Class to consistently format ExtendedIni language files.
@@ -45,6 +47,13 @@ class ExtendedIniNormalizer
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
 
     /**
+     * Reserved words that need to be quoted when used as keys.
+     *
+     * @var string[]
+     */
+    protected $reservedWords = ['yes'];
+
+    /**
      * Normalize a directory on disk.
      *
      * @param string $dir    Directory to normalize.
@@ -58,7 +67,7 @@ class ExtendedIniNormalizer
         $handle = opendir($dir);
         while ($file = readdir($handle)) {
             $full = $dir . '/' . $file;
-            if ($file != '.' && $file != '..' && is_dir($full)) {
+            if ($file !== '.' && $file !== '..' && is_dir($full)) {
                 $this->normalizeDirectory($full, $filter);
             } elseif ($this->filenameMatchesFilter($file, $filter)) {
                 $this->normalizeFile($full);
@@ -98,8 +107,6 @@ class ExtendedIniNormalizer
      * Load a language file into an array of lines, stripping UTF-8 BOM if necessary.
      *
      * @param string $filename File to load
-     *
-     * @return array
      */
     public function loadFileIntoArray(string $filename): array
     {
@@ -118,8 +125,6 @@ class ExtendedIniNormalizer
      * Normalize an array of lines from a file and return the result as a string.
      *
      * @param string[] $fileArray Array of lines to normalize
-     *
-     * @return string
      */
     public function normalizeArray(array $fileArray): string
     {
@@ -166,7 +171,8 @@ class ExtendedIniNormalizer
         $output = '';
         foreach ($input as $key => $value) {
             // Put purely numeric keys in single quotes for Lokalise compatibility:
-            $normalizedKey = is_numeric($key) ? "'$key'" : $key;
+            $normalizedKey = is_numeric($key) || in_array($key, $this->reservedWords)
+                ? "'$key'" : $key;
             // Choose most appropriate type of outer quotes to reduce need for escaping:
             $quote = str_contains($value, '"') ? "'" : '"';
             // Apply minimal escaping (to existing slashes and quotes matching the outer ones):
@@ -196,12 +202,10 @@ class ExtendedIniNormalizer
     }
 
     /**
-     * Check if the given filename matches the filter pattern
+     * Check if the given filename matches the filter pattern.
      *
      * @param string $filename Filename
      * @param string $filter   Filter
-     *
-     * @return bool
      */
     protected function filenameMatchesFilter(string $filename, string $filter): bool
     {
@@ -221,7 +225,6 @@ class ExtendedIniNormalizer
      * @param array  $lines    File contents
      * @param string $filename Filename
      *
-     * @return void
      * @throws \Exception
      */
     protected function checkFileFormat(array $lines, string $filename): void

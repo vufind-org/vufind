@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for feedback table
+ * Entity model interface for feedback table.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Database
@@ -29,8 +29,10 @@
 
 namespace VuFind\Db\Entity;
 
+use DateTime;
+
 /**
- * Entity model interface for feedback table
+ * Entity model interface for feedback table.
  *
  * @category VuFind
  * @package  Database
@@ -40,4 +42,116 @@ namespace VuFind\Db\Entity;
  */
 interface FeedbackEntityInterface extends EntityInterface
 {
+    /**
+     * Get identifier (returns null for an uninitialized or non-persisted object).
+     */
+    public function getId(): ?int;
+
+    /**
+     * Message setter.
+     *
+     * @param string $message Message
+     */
+    public function setMessage(string $message): static;
+
+    /**
+     * Message getter.
+     */
+    public function getMessage(): string;
+
+    /**
+     * Form data setter.
+     *
+     * @param ?array $data Form data
+     */
+    public function setFormData(?array $data): static;
+
+    /**
+     * Form data getter.
+     */
+    public function getFormData(): ?array;
+
+    /**
+     * Form name setter.
+     *
+     * @param string $name Form name
+     */
+    public function setFormName(string $name): static;
+
+    /**
+     * Form name getter.
+     */
+    public function getFormName(): string;
+
+    /**
+     * Created setter.
+     *
+     * @param DateTime $dateTime Created date
+     */
+    public function setCreated(DateTime $dateTime): static;
+
+    /**
+     * Created getter.
+     */
+    public function getCreated(): DateTime;
+
+    /**
+     * Updated setter.
+     *
+     * @param DateTime $dateTime Last update date
+     */
+    public function setUpdated(DateTime $dateTime): static;
+
+    /**
+     * Updated getter.
+     */
+    public function getUpdated(): DateTime;
+
+    /**
+     * Status setter.
+     *
+     * @param string $status Status
+     */
+    public function setStatus(string $status): static;
+
+    /**
+     * Status getter.
+     */
+    public function getStatus(): string;
+
+    /**
+     * Site URL setter.
+     *
+     * @param string $url Site URL
+     */
+    public function setSiteUrl(string $url): static;
+
+    /**
+     * Site URL getter.
+     */
+    public function getSiteUrl(): string;
+
+    /**
+     * User setter.
+     *
+     * @param ?UserEntityInterface $user User that created request
+     */
+    public function setUser(?UserEntityInterface $user): static;
+
+    /**
+     * User getter.
+     */
+    public function getUser(): ?UserEntityInterface;
+
+    /**
+     * Updatedby setter.
+     *
+     * @param ?UserEntityInterface $user User that updated request
+     */
+    public function setUpdatedBy(?UserEntityInterface $user): static;
+
+    /**
+     * Updatedby getter.
+     */
+    public function getUpdatedBy(): ?UserEntityInterface;
 }

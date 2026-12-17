@@ -1,7 +1,7 @@
 <?php
 
 /**
- * EDS API Options
+ * EDS API Options.
  *
  * PHP version 8
  *
@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  EBSCO
@@ -31,12 +31,14 @@
 
 namespace VuFind\Search\EDS;
 
-use function count;
+use Closure;
+use VuFind\Config\ConfigManagerInterface;
+
 use function in_array;
 use function is_callable;
 
 /**
- * EDS API Options
+ * EDS API Options.
  *
  * @category VuFind
  * @package  EBSCO
@@ -45,185 +47,125 @@ use function is_callable;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
  */
-class Options extends \VuFind\Search\Base\Options
+class Options extends AbstractEDSOptions
 {
     use \VuFind\Config\Feature\ExplodeSettingTrait;
 
     /**
-     * Default limit option
-     *
-     * @var ?int
+     * Default limit option.
      */
-    protected $defaultLimit = null;
+    protected ?int $defaultLimit = null;
 
     /**
-     * Default view option
-     *
-     * @var ?string
+     * Available search mode options.
      */
-    protected $defaultView = null;
+    protected array $modeOptions = [];
 
     /**
-     * Available search mode options
-     *
-     * @var array
+     * Default search mode options.
      */
-    protected $modeOptions = [];
+    protected string $defaultMode = 'all';
 
     /**
-     * Default search mode options
-     *
-     * @var string
+     * The search mode (null to use default mode).
      */
-    protected $defaultMode = 'all';
+    protected ?string $searchMode = null;
 
     /**
-     * The set search mode
-     *
-     * @var string
+     * Default expanders to apply.
      */
-    protected $searchMode;
+    protected array $defaultExpanders = [];
 
     /**
-     * Default expanders to apply
-     *
-     * @var array
+     * Available expander options.
      */
-    protected $defaultExpanders = [];
+    protected array $expanderOptions = [];
 
     /**
-     * Available expander options
-     *
-     * @var array
+     * Available limiter options.
      */
-    protected $expanderOptions = [];
+    protected array $limiterOptions = [];
 
     /**
-     * Available limiter options
-     *
-     * @var array
-     */
-    protected $limiterOptions = [];
-
-    /**
-     * Limiters enabled on advanced search screen (empty for all available)
+     * Limiters enabled on advanced search screen (empty for all available).
      *
      * @var string[]
      */
-    protected $advancedLimiters = [];
+    protected array $advancedLimiters = [];
 
     /**
-     * Available Search Options from the API or null if not yet initialized
-     *
-     * @var ?array
+     * Available Search Options from the API or null if not yet initialized.
      */
-    protected $apiInfo;
+    protected ?array $apiInfo;
 
     /**
-     * Callback to get available Search Options from the API
-     *
-     * @var ?callable
+     * Callback to get available Search Options from the API.
      */
-    protected $apiInfoCallback = null;
+    protected ?Closure $apiInfoCallback = null;
 
     /**
-     * Whether settings based on API info have been initialized
-     *
-     * @var bool
+     * Whether settings based on API info have been initialized.
      */
-    protected $apiOptionsInitialized = false;
+    protected bool $apiOptionsInitialized = false;
 
     /**
-     * Limiters to display on the basic search screen
-     *
-     * @var array
+     * Limiters to display on the basic search screen.
      */
-    protected $commonLimiters = [];
+    protected array $commonLimiters = [];
 
     /**
-     * Expanders to display on the basic search screen
-     *
-     * @var array
+     * Expanders to display on the basic search screen.
      */
-    protected $commonExpanders = [];
+    protected array $commonExpanders = [];
 
     /**
-     * Search configuration
+     * Constructor.
      *
-     * @var \Laminas\Config\Config
-     */
-    protected $searchSettings;
-
-    /**
-     * Constructor
-     *
-     * @param \VuFind\Config\PluginManager $configLoader Configuration loader
-     * @param array|callable               $apiInfo      API information or callback
-     * to retrieve it
+     * @param ConfigManagerInterface $configManager Config manager
+     * @param array|callable|null    $apiInfo       API information or callback to retrieve it
      */
     public function __construct(
-        \VuFind\Config\PluginManager $configLoader,
-        $apiInfo = null
+        ConfigManagerInterface $configManager,
+        array|callable|null $apiInfo = null
     ) {
         $this->searchIni = $this->facetsIni = 'EDS';
-        $this->searchSettings = $configLoader->get($this->searchIni);
-        parent::__construct($configLoader);
-        // 2015-06-30 RF - Changed to unlimited
-        //$this->resultLimit = 100;
-        $this->viewOptions = [
-            'list|title' => 'Title View',
-            'list|brief' => 'Brief View',
-            'list|detailed' => 'Detailed View',
-        ];
+        $this->advancedFacetSettingsSection = 'Advanced_Facet_Settings';
+        parent::__construct($configManager);
+
         // If we get the API info as a callback, defer until it's actually needed to
         // avoid calling the API:
         if (is_callable($apiInfo)) {
             $this->apiInfo = null;
-            $this->apiInfoCallback = $apiInfo;
+            $this->apiInfoCallback = $apiInfo(...);
         } else {
             $this->apiInfo = $apiInfo ?? [];
             $this->setOptionsFromApi();
         }
         $this->setOptionsFromConfig();
-        $facetConf = $configLoader->get($this->facetsIni);
-        if (
-            isset($facetConf->Advanced_Facet_Settings->translated_facets)
-            && count($facetConf->Advanced_Facet_Settings->translated_facets) > 0
-        ) {
-            $this->setTranslatedFacets(
-                $facetConf->Advanced_Facet_Settings->translated_facets->toArray()
-            );
-        }
-        // Make sure first-last navigation is never enabled since we cannot support:
+        // Make sure first-last navigation is never enabled since we cannot support it:
         $this->firstLastNavigationSupported = false;
     }
 
     /**
      * Basic 'getter' for advanced search handlers.
-     *
-     * @return array
      */
-    public function getAdvancedHandlers()
+    public function getAdvancedHandlers(): array
     {
         return $this->getApiProperty('advancedHandlers');
     }
 
     /**
      * Basic 'getter' for basic search handlers.
-     *
-     * @return array
      */
-    public function getBasicHandlers()
+    public function getBasicHandlers(): array
     {
         return $this->getApiProperty('basicHandlers');
     }
 
     /**
      * Get default search handler.
-     *
-     * @return string
      */
-    public function getDefaultHandler()
+    public function getDefaultHandler(): string
     {
         $this->setOptionsFromApi();
         return parent::getDefaultHandler();
@@ -231,124 +173,85 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Get an array of sort options.
-     *
-     * @return array
      */
-    public function getSortOptions()
+    public function getSortOptions(): array
     {
         return $this->getApiProperty('sortOptions');
     }
 
     /**
      * Get default limit setting.
-     *
-     * @return int
      */
-    public function getDefaultLimit()
+    public function getDefaultLimit(): int
     {
         return $this->getApiProperty('defaultLimit');
     }
 
     /**
-     * Obtain the set searchmode
+     * Obtain the set searchmode.
      *
      * @return string the search mode
      */
-    public function getSearchMode()
+    public function getSearchMode(): string
     {
-        return $this->searchMode;
+        return $this->searchMode ?? $this->getDefaultMode();
     }
 
     /**
-     * Set the search mode
+     * Set the search mode.
      *
      * @param string $mode Mode
-     *
-     * @return void
      */
-    public function setSearchMode($mode)
+    public function setSearchMode(string $mode): void
     {
         $this->searchMode = $mode;
     }
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
-    public function getSearchAction()
+    public function getSearchAction(): string
     {
         return 'eds-search';
     }
 
     /**
-     * Return the view associated with this configuration
-     *
-     * @return string
+     * Get an array of search mode options.
      */
-    public function getView()
-    {
-        return $this->getApiProperty('defaultView');
-    }
-
-    /**
-     * Get an array of search mode options
-     *
-     * @return array
-     */
-    public function getModeOptions()
+    public function getModeOptions(): array
     {
         return $this->getApiProperty('modeOptions');
     }
 
     /**
-     * Get the default search mode
-     *
-     * @return string
+     * Get the default search mode.
      */
-    public function getDefaultMode()
+    public function getDefaultMode(): string
     {
         return $this->getApiProperty('defaultMode');
     }
 
     /**
-     * Return the view associated with this configuration
-     *
-     * @return string
+     * Return the expander ids that have the default on flag set in admin.
      */
-    public function getEdsView()
-    {
-        $viewArr = explode('|', $this->getApiProperty('defaultView'));
-        return (1 < count($viewArr)) ? $viewArr[1] : $this->defaultView;
-    }
-
-    /**
-     * Return the expander ids that have the default on flag set in admin
-     *
-     * @return array
-     */
-    public function getDefaultExpanders()
+    public function getDefaultExpanders(): array
     {
         return $this->getApiProperty('defaultExpanders');
     }
 
     /**
      * Return the route name of the action used for performing advanced searches.
-     * Returns false if the feature is not supported.
-     *
-     * @return string|bool
+     * Returns null if the feature is not supported.
      */
-    public function getAdvancedSearchAction()
+    public function getAdvancedSearchAction(): ?string
     {
         return 'eds-advanced';
     }
 
     /**
-     * Set the search options from the Eds API Info methods results
-     *
-     * @return void
+     * Set the search options from the Eds API Info methods results.
      */
-    public function setOptionsFromApi()
+    public function setOptionsFromApi(): void
     {
         if ($this->apiOptionsInitialized) {
             return;
@@ -379,12 +282,12 @@ class Options extends \VuFind\Search\Base\Options
         $this->filterAndReorderProperty('Sorting', 'sortOptions');
 
         // Apply overrides from configuration:
-        $defaultMode = $this->searchSettings->General->default_mode ?? null;
+        $defaultMode = $this->searchSettings['General']['default_mode'] ?? null;
         if (null !== $defaultMode && isset($this->modeOptions[$defaultMode])) {
             $this->defaultMode = $defaultMode;
         }
 
-        $defaultSort = $this->searchSettings->General->default_sort ?? null;
+        $defaultSort = $this->searchSettings['General']['default_sort'] ?? null;
         if (null !== $defaultSort && isset($this->sortOptions[$defaultSort])) {
             $this->defaultSort = $defaultSort;
         }
@@ -410,14 +313,12 @@ class Options extends \VuFind\Search\Base\Options
      *
      * @param string $section  Configuration section to read
      * @param string $property Property of this object to read and/or modify.
-     *
-     * @return void
      */
     protected function filterAndReorderProperty(
         string $section,
         string $property
     ): void {
-        if (!isset($this->searchSettings->$section)) {
+        if (!isset($this->searchSettings[$section])) {
             return;
         }
 
@@ -426,7 +327,7 @@ class Options extends \VuFind\Search\Base\Options
         $propertyRef = & $this->$property;
 
         $newPropertyValues = [];
-        foreach ($this->searchSettings->$section as $key => $value) {
+        foreach ($this->searchSettings[$section] as $key => $value) {
             if (isset($propertyRef[$key])) {
                 $newPropertyValues[$key] = $value;
             }
@@ -442,16 +343,14 @@ class Options extends \VuFind\Search\Base\Options
      * @param string $setting Name of common setting
      * @param string $list    Name of property containing valid values
      * @param string $target  Name of property to populate
-     *
-     * @return void
      */
     protected function setCommonSettings(
         string $setting,
         string $list,
         string $target
     ): void {
-        if (!empty($this->searchSettings->General->$setting)) {
-            $userValues = explode(',', $this->searchSettings->General->$setting);
+        if (!empty($this->searchSettings['General'][$setting])) {
+            $userValues = explode(',', $this->searchSettings['General'][$setting]);
 
             if (!empty($this->$list)) {
                 // Reference to property containing API-provided list of legal values
@@ -470,76 +369,53 @@ class Options extends \VuFind\Search\Base\Options
 
     /**
      * Load options from the configuration file.
-     *
-     * @return void
      */
-    protected function setOptionsFromConfig()
+    protected function setOptionsFromConfig(): void
     {
-        if (isset($this->searchSettings->General->default_limit)) {
-            $this->defaultLimit = $this->searchSettings->General->default_limit;
+        if (null !== ($limit = $this->searchSettings['General']['default_limit'] ?? null)) {
+            $this->defaultLimit = $limit;
         }
-        if (isset($this->searchSettings->General->limit_options)) {
-            $this->limitOptions = $this->explodeListSetting($this->searchSettings->General->limit_options);
+        if (null !== ($limitOptions = $this->searchSettings['General']['limit_options'] ?? null)) {
+            $this->limitOptions = $this->explodeListSetting($limitOptions, 'intval');
         }
 
         // Set up highlighting preference
-        if (isset($this->searchSettings->General->highlighting)) {
+        if (null !== ($highlighting = $this->searchSettings['General']['highlighting'] ?? null)) {
             // For legacy config compatibility, support the "n" value to disable highlighting:
             $falsyStrings = ['n', 'false'];
-            $this->highlight = in_array(strtolower($this->searchSettings->General->highlighting), $falsyStrings)
+            $this->highlight = in_array(strtolower($highlighting), $falsyStrings)
                 ? false
-                : (bool)$this->searchSettings->General->highlighting;
-        }
-
-        // View preferences
-        if (isset($this->searchSettings->General->default_view)) {
-            $this->defaultView
-                = 'list|' . $this->searchSettings->General->default_view;
-        }
-
-        // Load list view for result (controls AJAX embedding vs. linking)
-        if (isset($this->searchSettings->List->view)) {
-            $this->listviewOption = $this->searchSettings->List->view;
-        }
-
-        if (isset($this->searchSettings->Advanced_Facet_Settings->special_facets)) {
-            $this->specialAdvancedFacets
-                = $this->searchSettings->Advanced_Facet_Settings->special_facets;
+                : (bool)$highlighting;
         }
 
         // Load autocomplete preferences:
         $this->configureAutocomplete($this->searchSettings);
 
-        if (isset($this->searchSettings->General->advanced_limiters)) {
-            $this->advancedLimiters = $this->explodeListSetting($this->searchSettings->General->advanced_limiters);
-        }
+        $this->advancedLimiters
+            = $this->explodeListSetting($this->searchSettings['General']['advanced_limiters'] ?? '');
     }
 
     /**
      * Map EBSCO sort labels to standard VuFind text.
      *
      * @param string $label Label to transform
-     *
-     * @return string
      */
-    protected function mapSortLabel($label)
+    protected function mapSortLabel(string $label): string
     {
         switch ($label) {
             case 'Date Newest':
                 return 'sort_year';
             case 'Date Oldest':
-                return 'sort_year asc';
+                return 'sort_year_asc';
             default:
                 return 'sort_' . strtolower($label);
         }
     }
 
     /**
-     * Populate available search criteria from the EDS API Info method
-     *
-     * @return void
+     * Populate available search criteria from the EDS API Info method.
      */
-    protected function populateSearchCriteria()
+    protected function populateSearchCriteria(): void
     {
         if (isset($this->apiInfo['AvailableSearchCriteria'])) {
             // Reference for readability:
@@ -623,13 +499,11 @@ class Options extends \VuFind\Search\Base\Options
     }
 
     /**
-     * Populate limiter values from the EDS API INFO method data
+     * Populate limiter values from the EDS API INFO method data.
      *
      * @param array $limiterValues Limiter values from the API
-     *
-     * @return array
      */
-    protected function populateLimiterValues(array $limiterValues)
+    protected function populateLimiterValues(array $limiterValues): ?array
     {
         $availableLimiterValues = [];
         foreach ($limiterValues as $limiterValue) {
@@ -649,31 +523,25 @@ class Options extends \VuFind\Search\Base\Options
      * in a member property.
      *
      * @param string $propertyName Name of the member property
-     *
-     * @return mixed
      */
-    protected function getApiProperty(string $propertyName)
+    protected function getApiProperty(string $propertyName): mixed
     {
         $this->setOptionsFromApi();
         return $this->$propertyName;
     }
 
     /**
-     * Returns the available limiters
-     *
-     * @return array
+     * Returns the available limiters.
      */
-    public function getAvailableLimiters()
+    public function getAvailableLimiters(): array
     {
         return $this->getApiProperty('limiterOptions');
     }
 
     /**
-     * Returns the enabled limiters for the advanced search
-     *
-     * @return array
+     * Returns the enabled limiters for the advanced search.
      */
-    public function getAdvancedLimiters()
+    public function getAdvancedLimiters(): array
     {
         // Make sure that everything is labeled with an appropriate translation
         // string:
@@ -703,39 +571,39 @@ class Options extends \VuFind\Search\Base\Options
     }
 
     /**
-     * Returns the available expanders
-     *
-     * @return array
+     * Returns the available expanders.
      */
-    public function getAvailableExpanders()
+    public function getAvailableExpanders(): array
     {
         return $this->getApiProperty('expanderOptions');
     }
 
     /**
-     * Sets the view settings from EDS API info method call data
-     *
-     * @return void
+     * Sets the view settings from EDS API info method call data.
      */
-    protected function populateViewSettings()
+    protected function populateViewSettings(): void
     {
         $settings = $this->apiInfo['ViewResultSettings'] ?? [];
         // default result Limit
         $this->defaultLimit ??= $settings['ResultsPerPage'] ?? 20;
 
+        $searchSettings = $this->searchSettings ?? [];
+
         // default view
-        $this->defaultView ??= 'list|' . ($settings['ResultListView'] ?? 'brief');
+        if (!isset($searchSettings['General']['default_view']) && $defaultView = $settings['ResultListView'] ?? null) {
+            $searchSettings['General']['default_view'] = 'list_' . $defaultView;
+        }
+
+        $this->initViewOptions($searchSettings);
     }
 
     /**
-     * Get a translation string (if available) or else use a default
+     * Get a translation string (if available) or else use a default.
      *
      * @param string $label   Translation string to look up
      * @param string $default Default to use if no translation found
-     *
-     * @return string
      */
-    protected function getLabelForCheckboxFilter($label, $default)
+    protected function getLabelForCheckboxFilter(string $label, string $default): string
     {
         // If translation doesn't change the label, we don't want to
         // display the non-human-readable version so we should instead
@@ -745,11 +613,9 @@ class Options extends \VuFind\Search\Base\Options
     }
 
     /**
-     * Obtain limiters to display on the basic search screen
-     *
-     * @return array
+     * Obtain limiters to display on the basic search screen.
      */
-    public function getSearchScreenLimiters()
+    public function getSearchScreenLimiters(): array
     {
         $ssLimiterOptions = [];
         $limiterOptions = $this->getApiProperty('limiterOptions');
@@ -761,18 +627,16 @@ class Options extends \VuFind\Search\Base\Options
                     'eds_limiter_' . $key,
                     $limiter['Label']
                 ),
-                'selected' => ('y' == $limiter['DefaultOn']) ? true : false,
+                'selected' => 'y' == $limiter['DefaultOn'],
             ];
         }
         return $ssLimiterOptions;
     }
 
     /**
-     * Obtain expanders to display on the basic search screen
-     *
-     * @return array
+     * Obtain expanders to display on the basic search screen.
      */
-    public function getSearchScreenExpanders()
+    public function getSearchScreenExpanders(): array
     {
         $ssExpanderOptions = [];
         $expanderOptions = $this->getApiProperty('expanderOptions');
@@ -790,22 +654,9 @@ class Options extends \VuFind\Search\Base\Options
     }
 
     /**
-     * Get default view setting.
-     *
-     * @return int
-     */
-    public function getDefaultView()
-    {
-        $viewArr = explode('|', $this->getApiProperty('defaultView'));
-        return $viewArr[0];
-    }
-
-    /**
      * Get default filters to apply to an empty search.
-     *
-     * @return array
      */
-    public function getDefaultFilters()
+    public function getDefaultFilters(): array
     {
         // Populate defaults if not already set:
         if (!$this->defaultFilters) {
@@ -827,5 +678,22 @@ class Options extends \VuFind\Search\Base\Options
             }
         }
         return $this->defaultFilters;
+    }
+
+    /**
+     * Get default view setting.
+     */
+    protected function getConfiguredDefaultView(): string
+    {
+        // Note that getApiProperty() will retrieve any defaultView value set by setConfiguredDefaultView().
+        return $this->getApiProperty('defaultView');
+    }
+
+    /**
+     * Get an array of view options.
+     */
+    public function getViewOptions(): array
+    {
+        return $this->getApiProperty('viewOptions');
     }
 }

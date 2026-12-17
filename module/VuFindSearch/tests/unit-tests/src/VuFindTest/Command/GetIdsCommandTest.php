@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -46,59 +46,51 @@ use VuFindSearch\Query\Query;
 class GetIdsCommandTest extends TestCase
 {
     /**
-     * Test GetIds with GetIdsInterface
-     *
-     * @return void
+     * Test GetIds with GetIdsInterface.
      */
     public function testGetIdsInterface(): void
     {
         $query = new Query('foo');
         $params = new ParamBag(['foo' => 'bar']);
         $backendId = 'bar';
-        $backend = $this->getMockBuilder(\VuFindSearch\Backend\Solr\Backend::class)
-            ->disableOriginalConstructor()->getMock();
+        $backend = $this->createMock(\VuFindSearch\Backend\Solr\Backend::class);
         $command = new GetIdsCommand($backendId, $query, 0, 1, $params);
         $backend->expects($this->once())->method('getIdentifier')
-            ->will($this->returnValue($backendId));
+            ->willReturn($backendId);
         $backend->expects($this->once())->method('getIds')
             ->with(
-                $this->equalTo($query),
-                $this->equalTo(0),
-                $this->equalTo(1),
-                $this->equalTo($params)
-            )->will($this->returnValue('result'));
+                $query,
+                0,
+                1,
+                $params
+            )->willReturn('result');
         $this->assertEquals('result', $command->execute($backend)->getResult());
     }
 
     /**
-     * Test GetIds without GetIdsInterface
-     *
-     * @return void
+     * Test GetIds without GetIdsInterface.
      */
     public function testGetIdsNoInterface(): void
     {
         $query = new Query('foo');
         $params = new ParamBag(['foo' => 'bar']);
         $backendId = 'bar';
-        $backend = $this->getMockBuilder(\VuFindSearch\Backend\BackendInterface::class)
-            ->disableOriginalConstructor()->getMock();
+        $backend = $this->createMock(\VuFindSearch\Backend\BackendInterface::class);
         $command = new GetIdsCommand($backendId, $query, 0, 1, $params);
         $backend->expects($this->once())->method('getIdentifier')
-            ->will($this->returnValue($backendId));
+            ->willReturn($backendId);
         $backend->expects($this->once())->method('search')
             ->with(
-                $this->equalTo($query),
-                $this->equalTo(0),
-                $this->equalTo(1),
-                $this->equalTo($params)
-            )->will($this->returnValue('result'));
+                $query,
+                0,
+                1,
+                $params
+            )->willReturn('result');
         $this->assertEquals('result', $command->execute($backend)->getResult());
     }
 
     /**
-     * Test getArguments method
-     *
-     * @return void
+     * Test getArguments method.
      */
     public function testgetArguments(): void
     {

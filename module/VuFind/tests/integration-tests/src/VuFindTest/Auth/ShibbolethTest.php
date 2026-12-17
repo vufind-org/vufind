@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,8 +29,8 @@
 
 namespace VuFindTest\Auth;
 
-use Laminas\Config\Config;
 use Laminas\Http\Headers;
+use Laminas\Http\Request;
 use VuFind\Auth\Shibboleth;
 use VuFind\Auth\Shibboleth\MultiIdPConfigurationLoader;
 use VuFind\Auth\Shibboleth\SingleIdPConfigurationLoader;
@@ -82,8 +82,6 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -92,56 +90,59 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
         // Give up if we're not running in CI:
         if (!$this->continuousIntegrationRunning()) {
             $this->markTestSkipped('Continuous integration not running.');
-            return;
         }
+    }
+
+    /**
+     * Standard teardown method.
+     */
+    public function tearDown(): void
+    {
+        $this->tearDownLiveDatabaseContainer();
     }
 
     /**
      * Get an authentication object.
      *
-     * @param Config  $config             Configuration to use (null for default)
-     * @param Config  $shibConfig         Configuration with IdP
-     * @param boolean $useHeaders         use HTTP headers instead of environment variables
-     * @param boolean $requiredAttributes required attributes
-     *
-     * @return Shibboleth
+     * @param ?array $config             Configuration to use (null for default)
+     * @param ?array $shibConfig         Configuration with IdP
+     * @param bool   $useHeaders         use HTTP headers instead of environment variables
+     * @param bool   $requiredAttributes required attributes
      */
-    public function getAuthObject($config = null, $shibConfig = null, $useHeaders = false, $requiredAttributes = true)
-    {
-        if (null === $config) {
-            $config = $this->getAuthConfig($useHeaders, $requiredAttributes);
-        }
-        $loader = ($shibConfig == null)
+    public function getAuthObject(
+        ?array $config = null,
+        ?array $shibConfig = null,
+        bool $useHeaders = false,
+        bool $requiredAttributes = true
+    ): Shibboleth {
+        $config ??= $this->getAuthConfig($useHeaders, $requiredAttributes);
+        $loader = ($shibConfig === null)
             ? new SingleIdPConfigurationLoader($config)
             : new MultiIdPConfigurationLoader($config, $shibConfig);
         $obj = new Shibboleth(
-            $this->createMock(\Laminas\Session\ManagerInterface::class),
+            '<session id>',
             $loader,
             $this->createMock(\Laminas\Http\PhpEnvironment\Request::class),
             $this->createMock(\VuFind\Auth\ILSAuthenticator::class)
         );
-        $obj->setDbTableManager($this->getLiveTableManager());
+        $obj->setDbServiceManager($this->getLiveDbServiceManager());
         $obj->setConfig($config);
         return $obj;
     }
 
     /**
-     * Get a working configuration for the Shibboleth object
+     * Get a working configuration for the Shibboleth object.
      *
      * @param bool $useHeaders         Value for use_headers config setting
      * @param bool $requiredAttributes Should we include a required attribute in config?
-     *
-     * @return Config
      */
-    public function getAuthConfig($useHeaders = false, $requiredAttributes = true)
+    public function getAuthConfig(bool $useHeaders = false, bool $requiredAttributes = true): array
     {
         $config = [
             'login' => 'http://myserver',
@@ -155,50 +156,35 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
                 'userattribute_value_1' => 'testpass',
             ];
         }
-        $shibConfig = new Config($config, true);
-        return new Config(['Shibboleth' => $shibConfig], true);
+        return ['Shibboleth' => $config];
     }
 
     /**
-     * Get a working configuration for the Shibboleth object
-     *
-     * @return Config
+     * Get a working configuration for the Shibboleth object.
      */
-    public function getShibbolethConfig()
+    public function getShibbolethConfig(): array
     {
-        $example1 = new Config(
-            [
-                'entityId' => 'https://idp1.example.org/',
-                'username' => 'username',
-                'email' => 'email',
-                'cat_username' => 'userLibraryId',
-            ],
-            true
-        );
-        $example2 = new Config(
-            [
-                'entityId' => 'https://idp2.example.org/',
-                'username' => 'eppn',
-                'email' => 'email',
-                'cat_username' => 'alephId',
-                'userattribute_1' => 'eduPersonScopedAffiliation',
-                'userattribute_value_1' => 'member@example.org',
-            ],
-            true
-        );
-        $config = [
-            'example1' => $example1,
-            'example2' => $example2,
+        $example1 = [
+            'entityId' => 'https://idp1.example.org/',
+            'username' => 'username',
+            'email' => 'email',
+            'cat_username' => 'userLibraryId',
         ];
-        return new Config($config, true);
+        $example2 = [
+            'entityId' => 'https://idp2.example.org/',
+            'username' => 'eppn',
+            'email' => 'email',
+            'cat_username' => 'alephId',
+            'userattribute_1' => 'eduPersonScopedAffiliation',
+            'userattribute_value_1' => 'member@example.org',
+        ];
+        return compact('example1', 'example2');
     }
 
     /**
      * Test account creation is disallowed.
-     *
-     * @return void
      */
-    public function testCreateIsDisallowed()
+    public function testCreateIsDisallowed(): void
     {
         $this->assertFalse($this->getAuthObject()->supportsCreation());
     }
@@ -207,12 +193,10 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
      * Support method -- get parameters to log into an account (but allow override of
      * individual parameters so we can test different scenarios).
      *
-     * @param array   $overrides  Associative array of parameters to override.
-     * @param boolean $useHeaders Use headers instead of environment variables
-     *
-     * @return \Laminas\Http\Request
+     * @param array $overrides  Associative array of parameters to override.
+     * @param bool  $useHeaders Use headers instead of environment variables
      */
-    protected function getLoginRequest($overrides = [], $useHeaders = false)
+    protected function getLoginRequest(array $overrides = [], bool $useHeaders = false): Request
     {
         $server = $overrides + [
             'username' => 'testuser', 'email' => 'user@test.com',
@@ -231,10 +215,8 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank username.
-     *
-     * @return void
      */
-    public function testLoginWithBlankUsername()
+    public function testLoginWithBlankUsername(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
 
@@ -244,10 +226,8 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank username.
-     *
-     * @return void
      */
-    public function testLoginWithBlankPassword()
+    public function testLoginWithBlankPassword(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
 
@@ -257,54 +237,46 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a configuration with a missing attribute value.
-     *
-     * @return void
      */
-    public function testWithMissingAttributeValue()
+    public function testWithMissingAttributeValue(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
 
         $config = $this->getAuthConfig();
-        unset($config->Shibboleth->userattribute_value_1);
+        unset($config['Shibboleth']['userattribute_value_1']);
         $this->getAuthObject($config)->authenticate($this->getLoginRequest());
     }
 
     /**
      * Test a configuration with missing username.
-     *
-     * @return void
      */
-    public function testWithoutUsername()
+    public function testWithoutUsername(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
 
         $config = $this->getAuthConfig();
-        unset($config->Shibboleth->username);
+        unset($config['Shibboleth']['username']);
         $this->getAuthObject($config)->authenticate($this->getLoginRequest());
     }
 
     /**
      * Test a configuration with missing login setting.
-     *
-     * @return void
      */
-    public function testWithoutLoginSetting()
+    public function testWithoutLoginSetting(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
 
         $config = $this->getAuthConfig();
-        unset($config->Shibboleth->login);
+        unset($config['Shibboleth']['login']);
         $this->getAuthObject($config)->getSessionInitiator('http://target');
     }
 
     /**
-     * Test session initiator
-     *
-     * @return void
+     * Test session initiator.
      */
-    public function testSessionInitiator()
+    public function testSessionInitiator(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'http://myserver?target=http%3A%2F%2Ftarget%3Fauth_method%3DShibboleth',
             $this->getAuthObject()->getSessionInitiator('http://target')
         );
@@ -312,48 +284,40 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful login.
-     *
-     * @return void
      */
-    public function testLogin()
+    public function testLogin(): void
     {
         $user = $this->getAuthObject()->authenticate($this->getLoginRequest());
-        $this->assertEquals('testuser', $user->username);
-        $this->assertEquals('user@test.com', $user->email);
+        $this->assertEquals('testuser', $user->getUsername());
+        $this->assertEquals('user@test.com', $user->getEmail());
     }
 
     /**
      * Test successful login.
-     *
-     * @return void
      */
-    public function testLogin1()
+    public function testLogin1(): void
     {
         $user = $this->getAuthObject(null, $this->getShibbolethConfig())
             ->authenticate($this->getLoginRequest($this->user1, false));
-        $this->assertEquals($user->cat_username, 'example1.testuser1');
-        $this->assertEquals($user->username, 'testuser1');
+        $this->assertEquals('example1.testuser1', $user->getCatUsername());
+        $this->assertEquals('testuser1', $user->getUsername());
     }
 
     /**
      * Test successful login.
-     *
-     * @return void
      */
-    public function testLogin2()
+    public function testLogin2(): void
     {
         $user = $this->getAuthObject(null, $this->getShibbolethConfig())
             ->authenticate($this->getLoginRequest($this->user2, false));
-        $this->assertEquals($user->cat_username, 'example2.12345');
-        $this->assertEquals($user->username, 'testuser2');
+        $this->assertEquals('example2.12345', $user->getCatUsername());
+        $this->assertEquals('testuser2', $user->getUsername());
     }
 
     /**
      * Test failed login.
-     *
-     * @return void
      */
-    public function testFailedLogin()
+    public function testFailedLogin(): void
     {
         $this->expectException(\VuFind\Exception\Auth::class);
         $this->getAuthObject(null, $this->getShibbolethConfig())
@@ -362,21 +326,17 @@ final class ShibbolethTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login using attributes passed in headers.
-     *
-     * @return void
      */
-    public function testProxyLogin()
+    public function testProxyLogin(): void
     {
         $user = $this->getAuthObject(null, $this->getShibbolethConfig(), true, false)
             ->authenticate($this->getLoginRequest($this->proxyUser, true));
-        $this->assertEquals($user->cat_username, 'example1.testuser3');
-        $this->assertEquals($user->username, 'testuser3');
+        $this->assertEquals('example1.testuser3', $user->getCatUsername());
+        $this->assertEquals('testuser3', $user->getUsername());
     }
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

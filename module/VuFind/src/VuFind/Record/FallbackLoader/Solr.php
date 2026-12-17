@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Solr record fallback loader
+ * Solr record fallback loader.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Record
@@ -29,12 +29,14 @@
 
 namespace VuFind\Record\FallbackLoader;
 
-use VuFind\Db\Table\Resource;
+use VuFind\Db\Service\ResourceServiceInterface;
+use VuFind\Record\RecordIdUpdater;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\SearchCommand;
 use VuFindSearch\Service;
 
 /**
- * Solr record fallback loader
+ * Solr record fallback loader.
  *
  * @category VuFind
  * @package  Record
@@ -45,34 +47,34 @@ use VuFindSearch\Service;
 class Solr extends AbstractFallbackLoader
 {
     /**
-     * Record source
+     * Record source.
      *
      * @var string
      */
     protected $source = 'Solr';
 
     /**
-     * Solr field containing legacy IDs.
+     * Constructor.
      *
-     * @var string
-     */
-    protected $legacyIdField;
-
-    /**
-     * Constructor
-     *
-     * @param Resource $table         Resource database table object
-     * @param Service  $searchService Search service
-     * @param ?string  $legacyIdField Solr field containing legacy IDs (null to
+     * @param ResourceServiceInterface $resourceService Resource database service
+     * @param RecordIdUpdater          $recordIdUpdater Record ID updater service
+     * @param Service                  $searchService   Search service
+     * @param ?string                  $legacyIdField   Solr field containing legacy IDs (null to
      * disable lookups)
      */
     public function __construct(
-        Resource $table,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
+        ResourceServiceInterface $resourceService,
+        RecordIdUpdater $recordIdUpdater,
         Service $searchService,
-        ?string $legacyIdField = 'previous_id_str_mv'
+        #[Autowire(
+            config: 'searches',
+            path: 'General/fallback_id_field',
+            default: null
+        )]
+        protected ?string $legacyIdField = 'previous_id_str_mv'
     ) {
-        parent::__construct($table, $searchService);
-        $this->legacyIdField = $legacyIdField;
+        parent::__construct($resourceService, $recordIdUpdater, $searchService);
     }
 
     /**

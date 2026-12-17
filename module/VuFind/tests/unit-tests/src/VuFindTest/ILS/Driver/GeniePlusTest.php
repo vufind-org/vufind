@@ -1,7 +1,7 @@
 <?php
 
 /**
- * GeniePlus ILS driver test
+ * GeniePlus ILS driver test.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -34,7 +34,7 @@ use Laminas\Session\Container;
 use VuFind\ILS\Driver\GeniePlus;
 
 /**
- * GeniePlus ILS driver test
+ * GeniePlus ILS driver test.
  *
  * @category VuFind
  * @package  Tests
@@ -48,14 +48,14 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
     use \VuFindTest\Feature\WithConsecutiveTrait;
 
     /**
-     * Default driver configuration
+     * Default driver configuration.
      *
      * @var array
      */
     protected $config;
 
     /**
-     * Default expected patron login response
+     * Default expected patron login response.
      *
      * @var array
      */
@@ -71,7 +71,7 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Expected parameters to patron login request
+     * Expected parameters to patron login request.
      *
      * @var array
      */
@@ -91,7 +91,7 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
     ];
 
     /**
-     * Expected parameters to token generation request
+     * Expected parameters to token generation request.
      *
      * @var array
      */
@@ -113,27 +113,17 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
      *
      * @param string $body   Body
      * @param int    $status HTTP status code
-     *
-     * @return Response
      */
     protected function getMockResponse($body, $status = 200): Response
     {
-        $response = $this->getMockBuilder(Response::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $response->expects($this->any())
-            ->method('getBody')
-            ->will($this->returnValue($body));
-        $response->expects($this->any())
-            ->method('getStatusCode')
-            ->will($this->returnValue($status));
+        $response = $this->createMock(Response::class);
+        $response->method('getBody')->willReturn($body);
+        $response->method('getStatusCode')->willReturn($status);
         return $response;
     }
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -141,11 +131,7 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
             APPLICATION_PATH . '/config/vufind/GeniePlus.ini',
             true
         );
-        $sessionFactory = function ($i) {
-            return $this->getMockBuilder(Container::class)
-                ->disableOriginalConstructor()
-                ->getMock();
-        };
+        $sessionFactory = fn () => $this->createMock(Container::class);
         $this->driver = $this->getMockBuilder(GeniePlus::class)
             ->setConstructorArgs([$sessionFactory])
             ->onlyMethods(['makeRequest'])
@@ -153,9 +139,7 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test API failure
-     *
-     * @return void
+     * Test API failure.
      */
     public function testAPIFailure(): void
     {
@@ -175,9 +159,7 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test token auto-renewal
-     *
-     * @return void
+     * Test token auto-renewal.
      */
     public function testTokenAutoRenewal(): void
     {
@@ -224,9 +206,7 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test patron login
-     *
-     * @return void
+     * Test patron login.
      */
     public function testPatronLogin(): void
     {
@@ -258,8 +238,6 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Configure the driver to respond to a getHolding() call.
-     *
-     * @return void
      */
     protected function setUpHoldingTest(): void
     {
@@ -298,9 +276,7 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test holdings lookup with default sort
-     *
-     * @return void
+     * Test holdings lookup with default sort.
      */
     public function testGetHoldingWithDefaultSort(): void
     {
@@ -348,9 +324,7 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test holdings lookup with custom ascending sort
-     *
-     * @return void
+     * Test holdings lookup with custom ascending sort.
      */
     public function testGetHoldingWithNonDefaultAscendingSort(): void
     {
@@ -399,9 +373,7 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test holdings lookup with custom descending sort
-     *
-     * @return void
+     * Test holdings lookup with custom descending sort.
      */
     public function testGetHoldingWithNonDefaultDescendingSort(): void
     {
@@ -450,9 +422,7 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
     }
 
     /**
-     * Test profile retrieval
-     *
-     * @return void
+     * Test profile retrieval.
      */
     public function testGetMyProfile(): void
     {
@@ -494,22 +464,24 @@ class GeniePlusTest extends \VuFindTest\Unit\ILSDriverTestCase
             [
                 'firstname' => 'Fake',
                 'lastname' => 'User',
+                'birthdate' => null,
                 'address1' => 'Address 1',
                 'address2' => 'Address 2',
                 'zip' => '12345',
                 'city' => 'FakeCity, FakeState',
                 'country' => 'USA',
                 'phone' => '1234567890',
+                'mobile_phone' => null,
                 'expiration_date' => '12/31/2022 3:55:00 PM',
+                'group' => null,
+                'home_library' => null,
             ],
             $this->driver->getMyProfile($this->defaultPatron)
         );
     }
 
     /**
-     * Test transaction retrieval
-     *
-     * @return void
+     * Test transaction retrieval.
      */
     public function testGetMyTransactions(): void
     {

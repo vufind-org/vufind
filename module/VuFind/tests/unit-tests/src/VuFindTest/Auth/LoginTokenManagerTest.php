@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class AuthTokenTest
+ * Class AuthTokenTest.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  VuFindTest\Auth
@@ -31,16 +31,19 @@ declare(strict_types=1);
 
 namespace VuFindTest\Auth;
 
-use Laminas\Config\Config;
+use Laminas\Session\ManagerInterface;
 use Laminas\Session\SaveHandler\SaveHandlerInterface;
-use Laminas\Session\SessionManager;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Auth\LoginTokenManager;
 use VuFind\Cookie\CookieManager;
+use VuFind\Db\Entity\LoginTokenEntityInterface;
+use VuFind\Db\Entity\UserEntityInterface;
+use VuFind\Db\Service\LoginTokenServiceInterface;
 use VuFind\Db\Service\UserServiceInterface;
 use VuFind\Exception\LoginToken as LoginTokenException;
 
 /**
- * Class LoginTokenManagerTest
+ * Class LoginTokenManagerTest.
  *
  * @category VuFind
  * @package  VuFindTest\Auth
@@ -51,7 +54,7 @@ use VuFind\Exception\LoginToken as LoginTokenException;
 class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Test login exception
+     * Test login exception.
      *
      * @return void
      */
@@ -64,10 +67,7 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
         );
         $mockToken = $this->getMockLoginToken();
         $userService = $this->createMock(UserServiceInterface::class);
-        $userService->expects($this->once())->method('getUserById')
-            ->with($this->equalTo(0))
-            ->willReturn($this->getMockUser());
-        $tokenTable = $this->getMockLoginTokenTable();
+        $tokenTable = $this->getMockLoginTokenService();
         $tokenTable->expects($this->once())->method('matchToken')
             ->willReturn($mockToken);
         $loginToken = $this->getLoginToken($cookieManager, $tokenTable, $userService, false);
@@ -79,7 +79,7 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test logging in with invalid token
+     * Test logging in with invalid token.
      *
      * @return void
      */
@@ -93,19 +93,19 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
         $mockToken = $this->getMockLoginToken();
         $userService = $this->createMock(UserServiceInterface::class);
         $userService->expects($this->once())->method('getUserById')
-            ->with($this->equalTo(0))
+            ->with(0)
             ->willReturn($this->getMockUser());
-        $tokenTable = $this->getMockLoginTokenTable();
+        $tokenTable = $this->getMockLoginTokenService();
         $tokenTable->expects($this->once())->method('matchToken')
-            ->will($this->throwException(new LoginTokenException('Token does not match', 0)));
-        $tokenTable->expects($this->once())->method('getByUserId')
+            ->willThrowException(new LoginTokenException('Token does not match', 0));
+        $tokenTable->expects($this->once())->method('getByUser')
             ->willReturn([$mockToken]);
         $loginToken = $this->getLoginToken($cookieManager, $tokenTable, $userService, true);
-        $this->assertNull($loginToken->tokenLogin('123'));
+        $this->assertNotInstanceOf(\VuFind\Db\Entity\UserEntityInterface::class, $loginToken->tokenLogin('123'));
     }
 
     /**
-     * Test failed login
+     * Test failed login.
      *
      * @return void
      */
@@ -117,68 +117,49 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
               'loginToken' => '222;0;111',
             ]
         );
-        $tokenTable = $this->getMockLoginTokenTable();
+        $tokenTable = $this->getMockLoginTokenService();
         $tokenTable->expects($this->once())->method('matchToken')
             ->willReturn(null);
         $loginToken = $this->getLoginToken($cookieManager, $tokenTable, $userService, true);
-        $this->assertNull($loginToken->tokenLogin('123'));
+        $this->assertNotInstanceOf(\VuFind\Db\Entity\UserEntityInterface::class, $loginToken->tokenLogin('123'));
     }
 
     /**
      * Get a mock user.
-     *
-     * @return User
      */
-    protected function getMockUser()
+    protected function getMockUser(): MockObject&UserEntityInterface
     {
-        $user = $this->createMock(\VuFind\Db\Entity\UserEntityInterface::class);
+        $user = $this->createMock(UserEntityInterface::class);
         $user->method('getId')->willReturn(0);
         return $user;
     }
 
     /**
      * Get a mock Login Token.
-     *
-     * @return User
      */
-    protected function getMockLoginToken()
+    protected function getMockLoginToken(): MockObject&LoginTokenEntityInterface
     {
-        $tokenData = [
-            ['token', '111'],
-            ['user_id', 0],
-            ['series', '222'],
-            ['expires', 2],
-            ['last_session_id', '333'],
-        ];
-        $token = $this->getMockBuilder(\VuFind\Db\Row\LoginToken::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $token->method('__get')
-            ->willReturnMap($tokenData);
-        $token->method('offsetGet')
-            ->willReturnMap($tokenData);
+        $token = $this->createMock(LoginTokenEntityInterface::class);
+        $token->method('getToken')->willReturn('111');
+        $token->method('getUser')->willReturn($this->getMockUser());
+        $token->method('getSeries')->willReturn('222');
+        $token->method('getExpires')->willReturn(2);
+        $token->method('getLastSessionId')->willReturn('333');
         return $token;
     }
 
     /**
      * Get a mock user table.
-     *
-     * @return LoginTokenTable
      */
-    protected function getMockLoginTokenTable()
+    protected function getMockLoginTokenService(): MockObject&LoginTokenServiceInterface
     {
-        $table = $this->getMockBuilder(\VuFind\Db\Table\LoginToken::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        return $table;
+        return $this->createMock(LoginTokenServiceInterface::class);
     }
 
     /**
-     * Get cookie manager
+     * Get cookie manager.
      *
      * @param array $cookies Cookies
-     *
-     * @return CookieManager
      */
     protected function getCookieManager(array $cookies): CookieManager
     {
@@ -192,40 +173,31 @@ class LoginTokenManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get login token
+     * Get login token.
      *
-     * @param CookieManager $cookieManager cookie manager
-     * @param LoginToken    $tokenTable    Login token table
-     * @param User          $userTable     User table
-     * @param bool          $browscapOk    Whether to emulate working browscap
+     * @param CookieManager              $cookieManager cookie manager
+     * @param LoginTokenServiceInterface $tokenTable    Login token table
+     * @param UserServiceInterface       $userTable     User table
+     * @param bool                       $browscapOk    Whether to emulate working browscap
      *
      * @return LoginTokenManager
      */
     protected function getLoginToken($cookieManager, $tokenTable, $userTable, $browscapOk)
     {
-        $config = new Config([]);
+        $config = [];
         $saveHandler = $this->createMock(SaveHandlerInterface::class);
-        $sessionManager = $this->getMockBuilder(SessionManager::class)->getMock();
-        $sessionManager->expects($this->any())
-            ->method('getSaveHandler')
-            ->willReturn($saveHandler);
-        $mailer = $this->getMockBuilder(\VuFind\Mailer\Mailer::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $viewRenderer = $this->getMockBuilder(\Laminas\View\Renderer\RendererInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $browscap = $this->getMockBuilder(\BrowscapPHP\BrowscapInterface::class)->getMock();
+        $sessionManager = $this->createMock(ManagerInterface::class);
+        $sessionManager->method('getSaveHandler')->willReturn($saveHandler);
+        $mailer = $this->createMock(\VuFind\Mailer\Mailer::class);
+        $viewRenderer = $this->createMock(\Laminas\View\Renderer\RendererInterface::class);
+        $browscap = $this->createMock(\BrowscapPHP\BrowscapInterface::class);
         if ($browscapOk) {
             $browser = new \stdClass();
             $browser->browser = 'Test Browser';
             $browser->platform = 'PHPUnit';
-            $browscap->expects($this->any())
-                ->method('getBrowser')
-                ->willReturn($browser);
+            $browscap->method('getBrowser')->willReturn($browser);
         } else {
-            $browscap->expects($this->any())
-                ->method('getBrowser')
+            $browscap->method('getBrowser')
                 ->willThrowException(new \BrowscapPHP\Exception('Simulated exception'));
         }
 

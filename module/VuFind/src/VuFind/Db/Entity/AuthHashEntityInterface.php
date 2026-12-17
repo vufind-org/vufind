@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for auth_hash table
+ * Entity model interface for auth_hash table.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Database
@@ -29,8 +29,10 @@
 
 namespace VuFind\Db\Entity;
 
+use DateTime;
+
 /**
- * Entity model interface for auth_hash table
+ * Entity model interface for auth_hash table.
  *
  * @category VuFind
  * @package  Database
@@ -40,4 +42,68 @@ namespace VuFind\Db\Entity;
  */
 interface AuthHashEntityInterface extends EntityInterface
 {
+    /**
+     * Get identifier (returns null for an uninitialized or non-persisted object).
+     */
+    public function getId(): ?int;
+
+    /**
+     * Get PHP session id string.
+     */
+    public function getSessionId(): ?string;
+
+    /**
+     * Set PHP session id string.
+     *
+     * @param ?string $sessionId PHP Session id string
+     */
+    public function setSessionId(?string $sessionId): static;
+
+    /**
+     * Get hash value.
+     */
+    public function getHash(): string;
+
+    /**
+     * Set hash value.
+     *
+     * @param string $hash Hash Value
+     */
+    public function setHash(string $hash): static;
+
+    /**
+     * Get type of hash.
+     */
+    public function getHashType(): ?string;
+
+    /**
+     * Set type of hash.
+     *
+     * @param ?string $type Hash Type
+     */
+    public function setHashType(?string $type): static;
+
+    /**
+     * Get data.
+     */
+    public function getData(): ?string;
+
+    /**
+     * Set data.
+     *
+     * @param ?string $data Data
+     */
+    public function setData(?string $data): static;
+
+    /**
+     * Get created date.
+     */
+    public function getCreated(): DateTime;
+
+    /**
+     * Set created date.
+     *
+     * @param DateTime $dateTime Created date
+     */
+    public function setCreated(DateTime $dateTime): static;
 }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * MakeLink view helper Test Class
+ * MakeLink view helper Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -33,7 +33,7 @@ namespace VuFindTest\View\Helper\Root;
 use VuFind\View\Helper\Root\MakeLink;
 
 /**
- * MakeLink view helper Test Class
+ * MakeLink view helper Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -45,19 +45,17 @@ use VuFind\View\Helper\Root\MakeLink;
 class MakeLinkTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
 {
     /**
-     * Get MakeLink helper with mock view
+     * Get MakeLink helper with mock view.
      *
-     * @return \Laminas\View\Helper\EscapeHtml
+     * @return MakeLink
      */
     protected function getHelper()
     {
-        $helper = new MakeLink();
-        $helper->setView($this->getViewWithHelpers());
-        return $helper;
+        return new MakeLink($this->getMakeTagHelper());
     }
 
     /**
-     * Test that responds to common inputs
+     * Test that responds to common inputs.
      *
      * @return void
      */
@@ -82,7 +80,7 @@ class MakeLinkTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
     }
 
     /**
-     * Test that helper returns unescaped text when href is falsey
+     * Test that helper returns unescaped text when href is falsey.
      *
      * @return void
      */
@@ -96,7 +94,7 @@ class MakeLinkTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
     }
 
     /**
-     * Test that responds to common inputs
+     * Test that responds to common inputs.
      *
      * @return void
      */
@@ -145,7 +143,7 @@ class MakeLinkTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
     }
 
     /**
-     * Test escaping with other plugins
+     * Test escaping with other plugins.
      *
      * @return void
      */
@@ -184,7 +182,7 @@ class MakeLinkTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
     }
 
     /**
-     * Test that helper obeys options
+     * Test that helper obeys options.
      *
      * @return void
      */

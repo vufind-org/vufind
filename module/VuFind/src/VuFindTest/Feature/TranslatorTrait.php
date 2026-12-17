@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -28,6 +28,9 @@
  */
 
 namespace VuFindTest\Feature;
+
+use Laminas\I18n\Translator\Translator;
+use PHPUnit\Framework\MockObject\MockObject;
 
 /**
  * Trait for tests involving Laminas Translator.
@@ -45,22 +48,14 @@ trait TranslatorTrait
      *
      * @param array  $translations Key => value translation map.
      * @param string $locale       Locale, default to 'en'
-     *
-     * @return \Laminas\I18n\Translator\TranslatorInterface
      */
-    protected function getMockTranslator(array $translations, string $locale = 'en')
+    protected function getMockTranslator(array $translations, string $locale = 'en'): MockObject&Translator
     {
-        $callback = function ($str, $domain) use ($translations) {
-            return $translations[$domain][$str] ?? $str;
-        };
-        $translator
-            = $this->getMockBuilder(\Laminas\I18n\Translator\TranslatorInterface::class)
-                ->addMethods(['getLocale'])
-                ->getMockForAbstractClass();
-        $translator->expects($this->any())->method('translate')
-            ->will($this->returnCallback($callback));
-        $translator->expects($this->any())->method('getLocale')
-            ->will($this->returnValue($locale));
+        $translator = $this->createMock(Translator::class);
+        $translator->expects($this->any())->method('translate')->willReturnCallback(
+            fn ($str, $domain) => $translations[$domain][$str] ?? $str
+        );
+        $translator->expects($this->any())->method('getLocale')->willReturn($locale);
         return $translator;
     }
 }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * OAI Server class
+ * OAI Server class.
  *
  * PHP version 8
  *
@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  OAI_Server
@@ -32,18 +32,21 @@
 namespace VuFind\OAI;
 
 use SimpleXMLElement;
+use VuFind\Db\Entity\ChangeTrackerEntityInterface;
+use VuFind\Db\Service\ChangeTrackerServiceInterface;
 use VuFind\Db\Service\OaiResumptionServiceInterface;
 use VuFind\Exception\RecordMissing as RecordMissingException;
+use VuFind\RecordDriver\AbstractBase as AbstractRecordDriver;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\SimpleXML;
 use VuFindApi\Formatter\RecordFormatter;
 
 use function count;
 use function in_array;
-use function intval;
 use function strlen;
 
 /**
- * OAI Server class
+ * OAI Server class.
  *
  * This class provides OAI server functionality.
  *
@@ -56,8 +59,10 @@ use function strlen;
  */
 class Server
 {
+    use \VuFind\ResumptionToken\ResumptionTokenTrait;
+
     /**
-     * Repository base URL
+     * Repository base URL.
      *
      * @var string
      */
@@ -71,14 +76,14 @@ class Server
     protected $baseHostURL;
 
     /**
-     * Incoming request parameters
+     * Incoming request parameters.
      *
      * @var array
      */
     protected $params;
 
     /**
-     * Search object class to use
+     * Search object class to use.
      *
      * @var string
      */
@@ -92,70 +97,70 @@ class Server
     protected $core = 'biblio';
 
     /**
-     * ISO-8601 date format
+     * ISO-8601 date format.
      *
      * @var string
      */
     protected $iso8601 = 'Y-m-d\TH:i:s\Z';
 
     /**
-     * Records per page in lists
+     * Records per page in lists.
      *
      * @var int
      */
     protected $pageSize = 100;
 
     /**
-     * Solr field for set membership
+     * Solr field for set membership.
      *
      * @var string
      */
     protected $setField = null;
 
     /**
-     * Supported metadata formats
+     * Supported metadata formats.
      *
      * @var array
      */
     protected $metadataFormats = [];
 
     /**
-     * Namespace used for ID prefixing (if any)
+     * Namespace used for ID prefixing (if any).
      *
      * @var string
      */
     protected $idNamespace = null;
 
     /**
-     * Repository name used in "Identify" response
+     * Repository name used in "Identify" response.
      *
      * @var string
      */
     protected $repositoryName = 'VuFind';
 
     /**
-     * Earliest datestamp used in "Identify" response
+     * Earliest datestamp used in "Identify" response.
      *
      * @var string
      */
     protected $earliestDatestamp = '2000-01-01T00:00:00Z';
 
     /**
-     * Admin email used in "Identify" response
+     * Admin email used in "Identify" response.
      *
      * @var string
      */
     protected $adminEmail;
 
     /**
-     * Record link helper (optional)
+     * Record link helper (optional).
      *
      * @var \VuFind\View\Helper\Root\RecordLinker
      */
     protected $recordLinkerHelper = null;
 
     /**
-     * Set queries
+     * Set queries.
      *
      * @var array
      */
@@ -184,7 +189,7 @@ class Server
     protected $vufindApiFields = [];
 
     /**
-     * Filter queries specific to the requested record format
+     * Filter queries specific to the requested record format.
      *
      * @var array
      */
@@ -209,32 +214,50 @@ class Server
     protected $useCursorMark = true;
 
     /**
-     * Constructor
+     * List of possible valid OAI-PMH error codes.
+     *
+     * @var string[]
+     */
+    protected $legalErrorCodes = [
+        'cannotDisseminateFormat',
+        'idDoesNotExist',
+        'badArgument',
+        'badVerb',
+        'noMetadataFormats',
+        'noRecordsMatch',
+        'badResumptionToken',
+        'noSetHierarchy',
+    ];
+
+    /**
+     * Constructor.
      *
      * @param \VuFind\Search\Results\PluginManager $resultsManager    Search manager for retrieving records
      * @param \VuFind\Record\Loader                $recordLoader      Record loader
-     * @param \VuFind\Db\Table\PluginManager       $tableManager      Table manager
+     * @param ChangeTrackerServiceInterface        $trackerService    ChangeTracker Service
      * @param OaiResumptionServiceInterface        $resumptionService Database service for resumption tokens
      */
     public function __construct(
         protected \VuFind\Search\Results\PluginManager $resultsManager,
         protected \VuFind\Record\Loader $recordLoader,
-        protected \VuFind\Db\Table\PluginManager $tableManager,
-        protected OaiResumptionServiceInterface $resumptionService
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
+        protected ChangeTrackerServiceInterface $trackerService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
+        OaiResumptionServiceInterface $resumptionService
     ) {
+        $this->setResumptionService($resumptionService);
     }
 
     /**
-     * Initialize settings
+     * Initialize settings.
      *
-     * @param \Laminas\Config\Config $config  VuFind configuration
-     * @param string                 $baseURL The base URL for the OAI server
-     * @param array                  $params  The incoming OAI-PMH parameters (i.e.
-     * $_GET)
+     * @param array  $config  VuFind configuration
+     * @param string $baseURL The base URL for the OAI server
+     * @param array  $params  The incoming OAI-PMH parameters (i.e. $_GET)
      *
      * @return void
      */
-    public function init(\Laminas\Config\Config $config, $baseURL, array $params)
+    public function init(array $config, $baseURL, array $params)
     {
         $this->baseURL = $baseURL;
         $parts = parse_url($baseURL);
@@ -321,13 +344,13 @@ class Server
     /**
      * Assign necessary interface variables to display a deleted record.
      *
-     * @param SimpleXMLElement $xml        XML to update
-     * @param array            $tracker    Array representing a change_tracker row
-     * @param bool             $headerOnly Only attach the header?
+     * @param SimpleXMLElement             $xml           XML to update
+     * @param ChangeTrackerEntityInterface $trackerEntity ChangeTracker entity
+     * @param bool                         $headerOnly    Only attach the header?
      *
      * @return void
      */
-    protected function attachDeleted($xml, $tracker, $headerOnly = false)
+    protected function attachDeleted($xml, $trackerEntity, $headerOnly = false)
     {
         // Deleted records only have a header, no metadata. However, depending
         // on the context we are attaching them, they may or may not need a
@@ -335,8 +358,8 @@ class Server
         $record = $headerOnly ? $xml : $xml->addChild('record');
         $this->attachRecordHeader(
             $record,
-            $this->prefixID($tracker['id']),
-            date($this->iso8601, $this->normalizeDate($tracker['deleted'])),
+            $this->prefixID($trackerEntity->getId()),
+            date($this->iso8601, $trackerEntity->getDeleted()->getTimestamp()),
             [],
             'deleted'
         );
@@ -377,7 +400,7 @@ class Server
      *
      * @param object $record A record driver object
      *
-     * @return string
+     * @return string|false String on success and false if an error occurred
      */
     protected function getVuFindMetadata($record)
     {
@@ -443,33 +466,27 @@ class Server
         $headerOnly = false,
         $set = ''
     ) {
-        // Get the XML (and display an error if it is unsupported):
         if ($format === false) {
-            $xml = '';      // no metadata if in header-only mode!
-        } elseif ('oai_vufind_json' === $format && $this->supportsVuFindMetadata()) {
-            $xml = $this->getVuFindMetadata($record);   // special case
-        } else {
-            $xml = $record
-                ->getXML($format, $this->baseHostURL, $this->recordLinkerHelper);
-            if ($xml === false) {
-                return false;
-            }
+            // If no format was requested, report success without doing anything:
+            return true;
         }
+
+        $xml = $this->getRecordAsXML($record, $format);
 
         // Headers should be returned only if the metadata format matching
         // the supplied metadataPrefix is available.
-        // If RecordDriver returns nothing, skip this record.
-        if (empty($xml)) {
-            return true;
+        // If returned XML is empty, return true to simply skip this record.
+        // If returned XML is false, an error was encountered during the process
+        // of generating the XML file.
+        if (!$xml) {
+            return $xml !== false;
         }
 
         // Check for sets:
         $fields = $record->getRawData();
-        if (null !== $this->setField && !empty($fields[$this->setField])) {
-            $sets = (array)$fields[$this->setField];
-        } else {
-            $sets = [];
-        }
+        $sets = null !== $this->setField && !empty($fields[$this->setField])
+            ? (array)$fields[$this->setField]
+            : [];
         if (!empty($set)) {
             $sets = array_unique(array_merge($sets, [$set]));
         }
@@ -491,12 +508,28 @@ class Server
         );
 
         // Inject metadata if necessary:
-        if (!$headerOnly && !empty($xml)) {
+        if (!$headerOnly) {
             $metadata = $recXml->addChild('metadata');
             SimpleXML::appendElement($metadata, $xml);
         }
 
         return true;
+    }
+
+    /**
+     * Get record as a metadata presentation.
+     *
+     * @param AbstractRecordDriver $record A record driver object
+     * @param string               $format Metadata format to obtain
+     *
+     * @return string|false String or false if an error occurred
+     */
+    protected function getRecordAsXML(AbstractRecordDriver $record, string $format): string|false
+    {
+        if ('oai_vufind_json' === $format && $this->supportsVuFindMetadata()) {
+            return $this->getVuFindMetadata($record);
+        }
+        return $record->getXML($format, $this->baseHostURL, $this->recordLinkerHelper);
     }
 
     /**
@@ -530,13 +563,13 @@ class Server
             }
         } else {
             // No record in index -- is this deleted?
-            $tracker = $this->tableManager->get('ChangeTracker');
-            $row = $tracker->retrieve(
+
+            $row = $this->trackerService->getChangeTrackerEntity(
                 $this->core,
                 $this->stripID($this->params['identifier'])
             );
-            if (!empty($row) && !empty($row->deleted)) {
-                $this->attachDeleted($xml, $row->toArray());
+            if (!empty($row) && !empty($row->getDeleted())) {
+                $this->attachDeleted($xml, $row);
             } else {
                 // Not deleted and not found in index -- error!
                 return $this->showError('idDoesNotExist', 'Unknown Record');
@@ -650,66 +683,66 @@ class Server
      * constructor and is only a separate method to allow easy override by child
      * classes).
      *
-     * @param \Laminas\Config\Config $config VuFind configuration
+     * @param array $config VuFind configuration
      *
      * @return void
      */
-    protected function initializeSettings(\Laminas\Config\Config $config)
+    protected function initializeSettings(array $config)
     {
         // Override default repository name if configured:
-        if (isset($config->OAI->repository_name)) {
-            $this->repositoryName = $config->OAI->repository_name;
+        if (isset($config['OAI']['repository_name'])) {
+            $this->repositoryName = $config['OAI']['repository_name'];
         }
 
         // Override default ID namespace if configured:
-        if (isset($config->OAI->identifier)) {
-            $this->idNamespace = $config->OAI->identifier;
+        if (isset($config['OAI']['identifier'])) {
+            $this->idNamespace = $config['OAI']['identifier'];
         }
 
         // Override page size if configured:
-        if (isset($config->OAI->page_size)) {
-            $this->pageSize = $config->OAI->page_size;
+        if (isset($config['OAI']['page_size'])) {
+            $this->pageSize = $config['OAI']['page_size'];
         }
 
         // Use either OAI-specific or general email address; we must have SOMETHING.
-        $this->adminEmail = $config->OAI->admin_email ?? $config->Site->email;
+        $this->adminEmail = $config['OAI']['admin_email'] ?? $config['Site']['email'];
 
         // Use a Solr field to determine sets, if configured:
-        if (isset($config->OAI->set_field)) {
-            $this->setField = $config->OAI->set_field;
+        if (isset($config['OAI']['set_field'])) {
+            $this->setField = $config['OAI']['set_field'];
         }
 
         // Initialize custom sets queries:
-        if (isset($config->OAI->set_query)) {
-            $this->setQueries = $config->OAI->set_query->toArray();
+        if (isset($config['OAI']['set_query'])) {
+            $this->setQueries = (array)$config['OAI']['set_query'];
         }
 
         // Use a default query, if configured:
-        if (isset($config->OAI->default_query)) {
-            $this->defaultQuery = $config->OAI->default_query;
+        if (isset($config['OAI']['default_query'])) {
+            $this->defaultQuery = $config['OAI']['default_query'];
         }
 
         // Initialize VuFind API format fields:
         $this->vufindApiFields = array_filter(
             explode(
                 ',',
-                $config->OAI->vufind_api_format_fields ?? ''
+                $config['OAI']['vufind_api_format_fields'] ?? ''
             )
         );
 
         // Initialize filters specific to requested metadataPrefix:
-        if (isset($config->OAI->record_format_filters)) {
+        if (isset($config['OAI']['record_format_filters'])) {
             $this->recordFormatFilters
-                = $config->OAI->record_format_filters->toArray();
+                = (array)$config['OAI']['record_format_filters'];
         }
 
         // Initialize delete lifetime, if set:
-        if (isset($config->OAI->delete_lifetime)) {
-            $this->deleteLifetime = intval($config->OAI->delete_lifetime);
+        if (isset($config['OAI']['delete_lifetime'])) {
+            $this->deleteLifetime = (int)$config['OAI']['delete_lifetime'];
         }
 
         // Change cursormark behavior if necessary:
-        $cursor = $config->OAI->use_cursor ?? true;
+        $cursor = $config['OAI']['use_cursor'] ?? true;
         if (!$cursor || strtolower($cursor) === 'false') {
             $this->useCursorMark = false;
         }
@@ -775,7 +808,7 @@ class Server
             $params = $this->listRecordsGetParams();
         } catch (\Exception $e) {
             $parts = explode(':', $e->getMessage(), 2);
-            if (count($parts) != 2) {
+            if (count($parts) !== 2 || !in_array($parts[0], $this->legalErrorCodes)) {
                 throw $e;
             }
             return $this->showError($parts[0], $parts[1]);
@@ -862,7 +895,7 @@ class Server
                 $params,
                 $currentCursor,
                 $listSize,
-                $nextCursorMark
+                $nextCursorMark ?? ''
             );
         } elseif ($params['cursor'] > 0) {
             // If we reached the end of the list but there is more than one page, we
@@ -924,12 +957,10 @@ class Server
         }
 
         // Iterate over custom sets:
-        if (!empty($this->setQueries)) {
-            foreach ($this->setQueries as $setName => $solrQuery) {
-                $set = $xml->addChild('set');
-                $set->setName = $set->setSpec = $setName;
-                $set->setDescription = $solrQuery;
-            }
+        foreach ($this->setQueries as $setName => $solrQuery) {
+            $set = $xml->addChild('set');
+            $set->setName = $set->setSpec = $setName;
+            $set->setDescription = $solrQuery;
         }
 
         // Display the list:
@@ -944,15 +975,14 @@ class Server
      * @param int $until         End date.
      * @param int $currentCursor Offset into result set
      *
-     * @return \Laminas\Db\ResultSet\AbstractResultSet
+     * @return ChangeTrackerEntityInterface[]
      */
     protected function listRecordsGetDeleted($from, $until, $currentCursor)
     {
-        $tracker = $this->tableManager->get('ChangeTracker');
-        return $tracker->retrieveDeleted(
+        return $this->trackerService->getDeletedEntities(
             $this->core,
-            date('Y-m-d H:i:s', $from),
-            date('Y-m-d H:i:s', $until),
+            \DateTime::createFromFormat('U', $from),
+            \DateTime::createFromFormat('U', $until),
             $currentCursor,
             $this->pageSize
         );
@@ -968,11 +998,10 @@ class Server
      */
     protected function listRecordsGetDeletedCount($from, $until)
     {
-        $tracker = $this->tableManager->get('ChangeTracker');
-        return $tracker->retrieveDeletedCount(
+        return $this->trackerService->getDeletedCount(
             $this->core,
-            date('Y-m-d H:i:s', $from),
-            date('Y-m-d H:i:s', $until)
+            \DateTime::createFromFormat('U', $from),
+            \DateTime::createFromFormat('U', $until)
         );
     }
 
@@ -1056,7 +1085,7 @@ class Server
         // parameters or fail if it is invalid.
         if (!empty($this->params['resumptionToken'])) {
             $params = $this->loadResumptionToken($this->params['resumptionToken']);
-            if ($params === false) {
+            if (null === $params) {
                 throw new \Exception(
                     'badResumptionToken:Invalid or expired resumption token'
                 );
@@ -1157,18 +1186,13 @@ class Server
         if ($from_time > $until_time) {
             throw new \Exception('noRecordsMatch:from vs. until');
         }
-        if ($from_time < $this->normalizeDate($this->earliestDatestamp)) {
-            return true;
-        }
-        return false;
+        return $from_time < $this->normalizeDate($this->earliestDatestamp);
     }
 
     /**
-     * Check if a DateTime was successfully created without errors or warnings
+     * Check if a DateTime was successfully created without errors or warnings.
      *
      * @param \DateTime|false $dt DateTime or false (return value of createFromFormat)
-     *
-     * @return bool
      */
     protected function dateTimeCreationSuccessful(\DateTime|false $dt): bool
     {
@@ -1238,28 +1262,6 @@ class Server
     }
 
     /**
-     * Load parameters associated with a resumption token.
-     *
-     * @param string $token The resumption token to look up
-     *
-     * @return array        Parameters associated with token
-     */
-    protected function loadResumptionToken($token)
-    {
-        // Clean up expired records before doing our search:
-        $this->resumptionService->removeExpired();
-
-        // Load the requested token if it still exists:
-        if ($row = $this->resumptionService->findToken($token)) {
-            parse_str($row->getResumptionParameters(), $params);
-            return $params;
-        }
-
-        // If we got this far, the token is invalid or expired:
-        return false;
-    }
-
-    /**
      * Normalize a date to a Unix timestamp.
      *
      * @param string $date Date (ISO-8601 or YYYY-MM-DD HH:MM:SS)
@@ -1271,7 +1273,7 @@ class Server
     {
         // Remove timezone markers -- we don't want PHP to outsmart us by adjusting
         // the time zone!
-        if (strlen($date) == 10) {
+        if (strlen($date) === 10) {
             $date .= ' ' . $time;
         } else {
             $date = str_replace(['T', 'Z'], [' ', ''], $date);
@@ -1318,17 +1320,11 @@ class Server
         // Save the old cursor position before overwriting it for storage in the
         // database!
         $oldCursor = $params['cursor'];
-        $params['cursor'] = $currentCursor;
-        $params['cursorMark'] = $cursorMark;
-
-        // Save everything to the database:
-        $expire = time() + 24 * 60 * 60;
-        $token = $this->resumptionService->saveToken($params, $expire);
-
+        $resumptionToken = $this->createResumptionToken($params, $currentCursor, $cursorMark);
         // Add details to the xml:
-        $token = $xml->addChild('resumptionToken', $token);
+        $token = $xml->addChild('resumptionToken', $resumptionToken->getToken());
         $token->addAttribute('cursor', $oldCursor);
-        $token->addAttribute('expirationDate', date($this->iso8601, $expire));
+        $token->addAttribute('expirationDate', date($this->iso8601, $resumptionToken->getExpiry()->getTimestamp()));
         $token->addAttribute('completeListSize', $listSize);
     }
 
@@ -1343,7 +1339,7 @@ class Server
     protected function showError($code, $message)
     {
         // Certain errors should not echo parameters:
-        $echoParams = !($code == 'badVerb' || $code == 'badArgument');
+        $echoParams = $code != 'badVerb' && $code != 'badArgument';
         $response = $this->createResponse($echoParams);
 
         $xml = $response->addChild('error', htmlspecialchars($message));

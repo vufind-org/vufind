@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -29,10 +29,16 @@
 
 namespace VuFind\Search\Factory;
 
+use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
+use Laminas\ServiceManager\Exception\ServiceNotFoundException;
+use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
-use SerialsSolutions\Summon\Laminas as Connector;
+use Psr\Log\LoggerInterface;
+use VuFind\Http\GuzzleService;
+use VuFind\Service\AuthorizationServiceInterface;
 use VuFindSearch\Backend\Solr\LuceneSyntaxHelper;
 use VuFindSearch\Backend\Summon\Backend;
+use VuFindSearch\Backend\Summon\GuzzleConnector as Connector;
 use VuFindSearch\Backend\Summon\QueryBuilder;
 use VuFindSearch\Backend\Summon\Response\RecordCollectionFactory;
 
@@ -49,45 +55,45 @@ class SummonBackendFactory extends AbstractBackendFactory
 {
     /**
      * Logger.
-     *
-     * @var \Laminas\Log\LoggerInterface
      */
-    protected $logger;
+    protected LoggerInterface $logger;
 
     /**
-     * VuFind configuration
-     *
-     * @var \Laminas\Config\Config
+     * VuFind configuration.
      */
-    protected $config;
+    protected array $config;
 
     /**
-     * Summon configuration
-     *
-     * @var \Laminas\Config\Config
+     * Summon configuration.
      */
-    protected $summonConfig;
+    protected array $summonConfig;
 
     /**
-     * Create service
+     * Create an object.
      *
-     * @param ContainerInterface $sm      Service manager
-     * @param string             $name    Requested service name (unused)
-     * @param array              $options Extra options (unused)
+     * @param ContainerInterface $container     Service manager
+     * @param string             $requestedName Service being created
+     * @param null|array         $options       Extra options (optional)
      *
-     * @return Backend
+     * @return object
      *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     * @throws ServiceNotFoundException if unable to resolve the service.
+     * @throws ServiceNotCreatedException if an exception is raised when
+     * creating a service.
+     * @throws ContainerException&\Throwable if any other error occurs
      */
-    public function __invoke(ContainerInterface $sm, $name, array $options = null)
-    {
-        $this->setup($sm);
-        $configReader = $this->serviceLocator
-            ->get(\VuFind\Config\PluginManager::class);
-        $this->config = $configReader->get('config');
-        $this->summonConfig = $configReader->get('Summon');
+    #[\Override]
+    public function __invoke(
+        ContainerInterface $container,
+        $requestedName,
+        ?array $options = null
+    ) {
+        $this->setup($container);
+        $configManager = $this->getService(\VuFind\Config\ConfigManagerInterface::class);
+        $this->config = $configManager->getConfigArray('config');
+        $this->summonConfig = $configManager->getConfigArray('Summon');
         if ($this->serviceLocator->has(\VuFind\Log\Logger::class)) {
-            $this->logger = $this->serviceLocator->get(\VuFind\Log\Logger::class);
+            $this->logger = $this->getService(\VuFind\Log\Logger::class);
         }
         $connector = $this->createConnector();
         $backend   = $this->createBackend($connector);
@@ -98,10 +104,8 @@ class SummonBackendFactory extends AbstractBackendFactory
      * Create the Summon backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
-    protected function createBackend(Connector $connector)
+    protected function createBackend(Connector $connector): Backend
     {
         $backend = new Backend($connector, $this->createRecordCollectionFactory());
         $backend->setLogger($this->logger);
@@ -111,14 +115,15 @@ class SummonBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Summon connector.
-     *
-     * @return Connector
      */
-    protected function createConnector()
+    protected function createConnector(): Connector
     {
         // Load credentials:
-        $id = $this->config->Summon->apiId ?? null;
-        $key = $this->config->Summon->apiKey ?? null;
+        $id = $this->config['Summon']['apiId'] ?? null;
+        $key = $this->config['Summon']['apiKey'] ?? null;
+        if (null === $id || null === $key) {
+            throw new \Exception('Credentials missing from [Summon] section of config.ini.');
+        }
 
         // Create connector:
         $options = ['authedUser' => $this->isAuthed()];
@@ -126,7 +131,7 @@ class SummonBackendFactory extends AbstractBackendFactory
             $id,
             $key,
             $options,
-            $this->createHttpClient($this->summonConfig->General->timeout ?? 30)
+            $this->getService(GuzzleService::class)->createClient(null, $this->summonConfig['General']['timeout'] ?? 30)
         );
         $connector->setLogger($this->logger);
         return $connector;
@@ -134,41 +139,33 @@ class SummonBackendFactory extends AbstractBackendFactory
 
     /**
      * Is the current user of the Summon connector authenticated?
-     *
-     * @return bool
      */
-    protected function isAuthed()
+    protected function isAuthed(): bool
     {
-        return $this->serviceLocator
-            ->get(\LmcRbacMvc\Service\AuthorizationService::class)
+        return $this->getService(AuthorizationServiceInterface::class)
             ->isGranted('access.SummonExtendedResults');
     }
 
     /**
      * Create the Summon query builder.
-     *
-     * @return QueryBuilder
      */
-    protected function createQueryBuilder()
+    protected function createQueryBuilder(): QueryBuilder
     {
         $builder = new QueryBuilder();
         $caseSensitiveBooleans
-            = $this->summonConfig->General->case_sensitive_bools ?? true;
+            = $this->summonConfig['General']['case_sensitive_bools'] ?? true;
         $helper = new LuceneSyntaxHelper($caseSensitiveBooleans);
         $builder->setLuceneHelper($helper);
         return $builder;
     }
 
     /**
-     * Create the record collection factory
-     *
-     * @return RecordCollectionFactory
+     * Create the record collection factory.
      */
-    protected function createRecordCollectionFactory()
+    protected function createRecordCollectionFactory(): RecordCollectionFactory
     {
-        $manager = $this->serviceLocator
-            ->get(\VuFind\RecordDriver\PluginManager::class);
-        $stripSnippets = !($this->summonConfig->General->snippets ?? false);
+        $manager = $this->getService(\VuFind\RecordDriver\PluginManager::class);
+        $stripSnippets = !($this->summonConfig['General']['snippets'] ?? false);
         $callback = function ($data) use ($manager, $stripSnippets) {
             $driver = $manager->get('Summon');
             if ($stripSnippets) {

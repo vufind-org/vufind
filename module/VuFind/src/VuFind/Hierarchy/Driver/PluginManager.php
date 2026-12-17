@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Hierarchy driver plugin manager
+ * Hierarchy driver plugin manager.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Hierarchy_Drivers
@@ -30,7 +30,7 @@
 namespace VuFind\Hierarchy\Driver;
 
 /**
- * Hierarchy driver plugin manager
+ * Hierarchy driver plugin manager.
  *
  * @category VuFind
  * @package  Hierarchy_Drivers
@@ -40,28 +40,6 @@ namespace VuFind\Hierarchy\Driver;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'default' => HierarchyDefault::class,
-        'flat' => HierarchyFlat::class,
-        'search2' => HierarchySearch2::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        HierarchyDefault::class => ConfigurationBasedFactory::class,
-        HierarchyFlat::class => ConfigurationBasedFactory::class,
-        HierarchySearch2::class => ConfigurationBasedFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

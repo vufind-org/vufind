@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -41,26 +41,36 @@ namespace VuFindTest\Integration;
 class Session extends \Behat\Mink\Session
 {
     /**
-     * Test name
+     * Test name.
      *
      * @var string
      */
     protected $testName = '';
 
     /**
-     * Coverage data directory
+     * Coverage data directory.
      *
      * @var string
      */
     protected $coverageDir = '';
 
     /**
-     * Set remote code coverate configuration
+     * Whether Whoops error handler needs to be disabled.
+     *
+     * @var bool
+     */
+    protected $disableWhoops = false;
+
+    /**
+     * API key token to request header.
+     */
+    protected ?string $apiKeyToken = null;
+
+    /**
+     * Set remote code coverage configuration.
      *
      * @param string $testName    Test name
      * @param string $coverageDir Coverage data directory
-     *
-     * @return void
      */
     public function setRemoteCoverageConfig(
         string $testName,
@@ -68,6 +78,50 @@ class Session extends \Behat\Mink\Session
     ): void {
         $this->testName = $testName;
         $this->coverageDir = $coverageDir;
+    }
+
+    /**
+     * Reset session driver state.
+     *
+     * Calling any action before visiting a page is an undefined behavior.
+     * The only supported method calls on a fresh driver are
+     * - visit()
+     * - setRequestHeader()
+     * - setBasicAuth()
+     * - reset()
+     * - stop()
+     *
+     * @return void
+     */
+    public function reset()
+    {
+        parent::reset();
+
+        $this->testName = '';
+        $this->coverageDir = '';
+        $this->disableWhoops = false;
+        $this->apiKeyToken = null;
+    }
+
+    /**
+     * Toggle HTTP header that disables Whoops.
+     *
+     * @param bool $disable Whether to disable Whoops
+     */
+    public function setWhoopsDisabled(bool $disable): void
+    {
+        $this->disableWhoops = $disable;
+    }
+
+    /**
+     * Set API key token to request header.
+     *
+     * @param string $token API key token
+     */
+    public function setApiKeyToken(string $token): static
+    {
+        $this->apiKeyToken = $token;
+        return $this;
     }
 
     /**
@@ -91,6 +145,12 @@ class Session extends \Behat\Mink\Session
                     ]
                 )
             );
+        }
+        if ($this->disableWhoops) {
+            $this->setRequestHeader('X-VuFind-Disable-Whoops', '1');
+        }
+        if ($this->apiKeyToken) {
+            $this->setRequestHeader(VUFIND_API_KEY_DEFAULT_HEADER_FIELD, $this->apiKeyToken);
         }
 
         parent::visit($url);

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Record driver view helper
+ * Record driver view helper.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -29,14 +29,33 @@
 
 namespace VuFind\View\Helper\Root;
 
+use Laminas\View\Resolver\ResolverInterface;
 use VuFind\Cover\Router as CoverRouter;
+use VuFind\Db\Entity\CommentsEntityInterface;
+use VuFind\Db\Entity\UserEntityInterface;
+use VuFind\Db\Entity\UserListEntityInterface;
+use VuFind\Db\Service\CommentsServiceInterface;
+use VuFind\Db\Service\DbServiceAwareInterface;
+use VuFind\Db\Service\DbServiceAwareTrait;
+use VuFind\Db\Service\UserListServiceInterface;
+use VuFind\Db\Service\UserResourceServiceInterface;
+use VuFind\Http\RouteHelper;
+use VuFind\Http\ServerUrlHelper;
+use VuFind\Search\Memory;
+use VuFind\Search\UrlQueryHelper;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Tags\TagsService;
+use VuFind\View\GlobalsContainer;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function get_class;
 use function in_array;
+use function is_array;
 use function is_callable;
+use function is_string;
 
 /**
- * Record driver view helper
+ * Record driver view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -44,58 +63,82 @@ use function is_callable;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class Record extends \Laminas\View\Helper\AbstractHelper
+class Record implements DbServiceAwareInterface
 {
     use ClassBasedTemplateRendererTrait;
+    use DbServiceAwareTrait;
 
     /**
-     * Context view helper
-     *
-     * @var \VuFind\View\Helper\Root\Context
-     */
-    protected $contextHelper;
-
-    /**
-     * Cover router
-     *
-     * @var CoverRouter
-     */
-    protected $coverRouter = null;
-
-    /**
-     * Record driver
+     * Record driver.
      *
      * @var \VuFind\RecordDriver\AbstractBase
      */
     protected $driver;
 
     /**
-     * VuFind configuration
+     * Constructor.
      *
-     * @var \Laminas\Config\Config
+     * @param TagsService               $tagsService       Tags service
+     * @param CoverRouter               $coverRouter       Cover router
+     * @param Memory                    $searchMemory      Search memory
+     * @param Context                   $contextHelper     Context helper
+     * @param TemplateRendererInterface $templateRenderer  Template renderer
+     * @param ResolverInterface         $viewResolver      View resolver
+     * @param SearchTabs                $searchTabs        SearchTabs helper
+     * @param TransEsc                  $transEsc          TransEsc helper
+     * @param Highlight                 $highlight         Highlight helper
+     * @param AddEllipsis               $addEllipsis       AddEllipsis helper
+     * @param EscapeOrCleanHtml         $escapeOrCleanHtml EscapeOrCleanHtml helper
+     * @param Truncate                  $truncate          Truncate helper
+     * @param Auth                      $auth              Auth helper
+     * @param RouteHelper               $routeHelper       RouteHelper
+     * @param ServerUrlHelper           $serverUrlHelper   Server URL helper
+     * @param GlobalsContainer          $globalsContainer  Global data container
+     * @param ?array                    $config            Configuration from config.ini
      */
-    protected $config;
-
-    /**
-     * Constructor
-     *
-     * @param \Laminas\Config\Config $config VuFind configuration
-     */
-    public function __construct($config = null)
-    {
-        $this->config = $config;
+    public function __construct(
+        protected TagsService $tagsService,
+        protected CoverRouter $coverRouter,
+        protected Memory $searchMemory,
+        #[Autowire(container: 'ViewHelperManager')]
+        Context $contextHelper,
+        TemplateRendererInterface $templateRenderer,
+        ResolverInterface $viewResolver,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected SearchTabs $searchTabs,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected TransEsc $transEsc,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected Highlight $highlight,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected AddEllipsis $addEllipsis,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected EscapeOrCleanHtml $escapeOrCleanHtml,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected Truncate $truncate,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected Auth $auth,
+        protected RouteHelper $routeHelper,
+        protected ServerUrlHelper $serverUrlHelper,
+        protected GlobalsContainer $globalsContainer,
+        #[Autowire(config: 'config', configType: 'array')]
+        protected ?array $config = null
+    ) {
+        $this->setClassBasedTemplateRendererDependencies($templateRenderer, $viewResolver, $contextHelper);
     }
 
     /**
-     * Inject the cover router
+     * Store a record driver object and return this object so that the appropriate
+     * template can be rendered.
      *
-     * @param CoverRouter $router Cover router
+     * @param \VuFind\RecordDriver\AbstractBase $driver Record driver object.
      *
-     * @return void
+     * @return Record
      */
-    public function setCoverRouter($router)
+    public function __invoke($driver)
     {
-        $this->coverRouter = $router;
+        $this->driver = $driver;
+        return $this;
     }
 
     /**
@@ -114,31 +157,14 @@ class Record extends \Laminas\View\Helper\AbstractHelper
     {
         $template = 'RecordDriver/%s/' . $name;
         $className = get_class($this->driver);
+        $context ??= [];
+        $context['driver'] ??= $this->driver;
         return $this->renderClassTemplate(
             $template,
             $className,
-            $context ?? ['driver' => $this->driver],
+            $context,
             $throw
         );
-    }
-
-    /**
-     * Store a record driver object and return this object so that the appropriate
-     * template can be rendered.
-     *
-     * @param \VuFind\RecordDriver\AbstractBase $driver Record driver object.
-     *
-     * @return Record
-     */
-    public function __invoke($driver)
-    {
-        // Set up context helper:
-        $contextHelper = $this->getView()->plugin('context');
-        $this->contextHelper = $contextHelper($this->getView());
-
-        // Set up driver context:
-        $this->driver = $driver;
-        return $this;
     }
 
     /**
@@ -152,7 +178,7 @@ class Record extends \Laminas\View\Helper\AbstractHelper
     }
 
     /**
-     * Render the a brief record for use in collection mode.
+     * Render a brief record for use in collection mode.
      *
      * @return string
      */
@@ -169,6 +195,19 @@ class Record extends \Laminas\View\Helper\AbstractHelper
     public function getCollectionMetadata()
     {
         return $this->renderTemplate('collection-info.phtml');
+    }
+
+    /**
+     * Get comments associated with the current record.
+     *
+     * @return CommentsEntityInterface[]
+     */
+    public function getComments(): array
+    {
+        return $this->getDbService(CommentsServiceInterface::class)->getRecordComments(
+            $this->driver->getUniqueID(),
+            $this->driver->getSourceIdentifier()
+        );
     }
 
     /**
@@ -224,28 +263,55 @@ class Record extends \Laminas\View\Helper\AbstractHelper
     /**
      * Render an entry in a favorite list.
      *
-     * @param ?\VuFind\Db\Row\UserList $list Currently selected list (null for
+     * @param ?UserListEntityInterface $list         Currently selected list (null for
      * combined favorites)
-     * @param ?\VuFind\Db\Row\User     $user Current logged in user (null if none)
+     * @param ?UserEntityInterface     $user         Current logged in user (null if none)
+     * @param ?int                     $recordNumber Record number (null to omit/hide)
      *
      * @return string
      */
-    public function getListEntry($list = null, $user = null)
+    public function getListEntry($list = null, $user = null, $recordNumber = null)
     {
         // Get list of lists containing this entry
         $lists = null;
         if ($user) {
-            $lists = $this->driver->getContainingLists($user->id);
+            $lists = $this->getDbService(UserListServiceInterface::class)->getListsContainingRecord(
+                $this->driver->getUniqueID(),
+                $this->driver->getSourceIdentifier(),
+                $user
+            );
         }
         return $this->renderTemplate(
             'list-entry.phtml',
-            [
+            compact('list', 'user', 'lists', 'recordNumber') + [
                 'driver' => $this->driver,
-                'list' => $list,
-                'user' => $user,
-                'lists' => $lists,
             ]
         );
+    }
+
+    /**
+     * Get notes associated with this record in user lists.
+     *
+     * @param int $list_id ID of list to load tags from (null for all lists)
+     * @param int $user_id ID of user to load tags from (null for all users)
+     *
+     * @return string[]
+     */
+    public function getListNotes($list_id = null, $user_id = null)
+    {
+        $data = $this->getDbService(UserResourceServiceInterface::class)->getFavoritesForRecord(
+            $this->driver->getUniqueID(),
+            $this->driver->getSourceIdentifier(),
+            $list_id,
+            $user_id
+        );
+        $notes = [];
+        foreach ($data as $current) {
+            if (!empty($note = $current->getNotes())) {
+                $notes[] = $note;
+            }
+        }
+        return $notes;
     }
 
     /**
@@ -285,7 +351,7 @@ class Record extends \Laminas\View\Helper\AbstractHelper
     }
 
     /**
-     * Collects ISBN, LCCN, and OCLC numbers to use in calling preview APIs
+     * Collects ISBN, LCCN, and OCLC numbers to use in calling preview APIs.
      *
      * @return array
      */
@@ -318,6 +384,57 @@ class Record extends \Laminas\View\Helper\AbstractHelper
     }
 
     /**
+     * Get tags associated with the currently-loaded record.
+     *
+     * @param UserListEntityInterface|int|null $listOrId  ID of list to load tags from (null for no restriction)
+     * @param UserEntityInterface|int|null     $userOrId  ID of user to load tags from (null for all users)
+     * @param string                           $sort      Sort type ('count' or 'tag')
+     * @param UserEntityInterface|int|null     $ownerOrId ID of user to check for ownership
+     */
+    public function getTags(
+        UserListEntityInterface|int|null $listOrId = null,
+        UserEntityInterface|int|null $userOrId = null,
+        string $sort = 'count',
+        UserEntityInterface|int|null $ownerOrId = null
+    ): array {
+        return $this->tagsService->getRecordTags(
+            $this->driver->getUniqueID(),
+            $this->driver->getSourceIdentifier(),
+            0,
+            $listOrId,
+            $userOrId,
+            $sort,
+            $ownerOrId
+        );
+    }
+
+    /**
+     * Get tags associated with the currently-loaded record AND with a favorites list.
+     *
+     * @param UserListEntityInterface|int|null $listOrId  ID of list to load tags from (null for tags that
+     * are associated with ANY list, but excluding non-list tags)
+     * @param UserEntityInterface|int|null     $userOrId  ID of user to load tags from (null for all users)
+     * @param string                           $sort      Sort type ('count' or 'tag')
+     * @param UserEntityInterface|int|null     $ownerOrId ID of user to check for ownership
+     */
+    public function getTagsFromFavorites(
+        UserListEntityInterface|int|null $listOrId = null,
+        UserEntityInterface|int|null $userOrId = null,
+        string $sort = 'count',
+        UserEntityInterface|int|null $ownerOrId = null
+    ): array {
+        return $this->tagsService->getRecordTagsFromFavorites(
+            $this->driver->getUniqueID(),
+            $this->driver->getSourceIdentifier(),
+            0,
+            $listOrId,
+            $userOrId,
+            $sort,
+            $ownerOrId
+        );
+    }
+
+    /**
      * Get HTML to render a title.
      *
      * @param int $maxLength Maximum length of non-highlighted title.
@@ -327,19 +444,20 @@ class Record extends \Laminas\View\Helper\AbstractHelper
     public function getTitleHtml($maxLength = 180)
     {
         $highlightedTitle = $this->driver->tryMethod('getHighlightedTitle');
-        $title = trim($this->driver->tryMethod('getTitle'));
-        if (!empty($highlightedTitle)) {
-            $highlight = $this->getView()->plugin('highlight');
-            $addEllipsis = $this->getView()->plugin('addEllipsis');
+        $title = $this->driver->tryMethod('getTitle');
+        if ('' !== $highlightedTitle) {
+            $highlight = $this->highlight;
+            $addEllipsis = $this->addEllipsis;
             return $highlight($addEllipsis($highlightedTitle, $title));
         }
-        if (!empty($title)) {
-            $escapeHtml = $this->getView()->plugin('escapeHtml');
-            $truncate = $this->getView()->plugin('truncate');
-            return $escapeHtml($truncate($title, $maxLength));
+        if ('' !== trim($title)) {
+            return ($this->escapeOrCleanHtml)(
+                ($this->truncate)($title, $maxLength),
+                dataContext: 'title',
+                renderingContext: 'link'
+            );
         }
-        $transEsc = $this->getView()->plugin('transEsc');
-        return $transEsc('Title not available');
+        return ($this->transEsc)('Title not available');
     }
 
     /**
@@ -359,13 +477,38 @@ class Record extends \Laminas\View\Helper\AbstractHelper
 
         $prepend = (!str_contains($link, '?')) ? '?' : '&amp;';
 
-        $link .= $this->getView()->plugin('searchTabs')
-            ->getCurrentHiddenFilterParams(
-                $this->driver->getSearchBackendIdentifier(),
-                false,
-                $prepend
-            );
-        return $link;
+        $hiddenFilters = null;
+        // Try to get hidden filters for the current search:
+        if ($this->searchMemory) {
+            $searchId = $this->driver->getExtraDetail('searchId')
+                ?? $this->searchMemory->getLastSearchId();
+            if (
+                $searchId
+                && (
+                    $search = $this->searchMemory->getSearchById(
+                        $searchId,
+                        $this->auth->getUserObject()
+                    )
+                )
+            ) {
+                $filters = UrlQueryHelper::buildQueryString(
+                    [
+                        'hiddenFilters' => $search->getParams()->getHiddenFiltersAsQueryParams(),
+                    ]
+                );
+                $hiddenFilters = $filters ? $prepend . $filters : '';
+            }
+        }
+        // If we couldn't get hidden filters for the current search, use last filters:
+        if (null === $hiddenFilters) {
+            $hiddenFilters = $this->searchTabs
+                ->getCurrentHiddenFilterParams(
+                    $this->driver->getSearchBackendIdentifier(),
+                    false,
+                    $prepend
+                );
+        }
+        return $link . $hiddenFilters;
     }
 
     /**
@@ -380,10 +523,8 @@ class Record extends \Laminas\View\Helper\AbstractHelper
         $context = ['driver' => $this->driver, 'tab' => $tab];
         $classParts = explode('\\', $tab::class);
         $template = 'RecordTab/' . strtolower(array_pop($classParts)) . '.phtml';
-        $oldContext = $this->contextHelper->apply($context);
-        $html = $this->view->render($template);
-        $this->contextHelper->restore($oldContext);
-        return $html;
+
+        return $this->getTemplateRenderer()->renderTemplateAsString(null, $template, $context);
     }
 
     /**
@@ -399,13 +540,14 @@ class Record extends \Laminas\View\Helper\AbstractHelper
     /**
      * Render a search result for the specified view mode.
      *
-     * @param string $view View mode to use.
+     * @param string $view    View mode to use
+     * @param array  $context Rendering context
      *
      * @return string
      */
-    public function getSearchResult($view)
+    public function getSearchResult($view, array $context = [])
     {
-        return $this->renderTemplate('result-' . $view . '.phtml');
+        return $this->renderTemplate('result-' . $view . '.phtml', $context);
     }
 
     /**
@@ -419,10 +561,11 @@ class Record extends \Laminas\View\Helper\AbstractHelper
      */
     public function getCheckbox($idPrefix = '', $formAttr = false, $number = null)
     {
-        $id = $this->driver->getSourceIdentifier() . '|'
-            . $this->driver->getUniqueId();
-        $context
-            = ['id' => $id, 'number' => $number, 'prefix' => $idPrefix];
+        $context = compact('number') + [
+            'id' => $this->getUniqueIdWithSourcePrefix(),
+            'checkboxElementId' => $this->getUniqueHtmlElementId($idPrefix),
+            'prefix' => $idPrefix,
+        ];
         if ($formAttr) {
             $context['formAttr'] = $formAttr;
         }
@@ -459,10 +602,10 @@ class Record extends \Laminas\View\Helper\AbstractHelper
     {
         static $previewContexts = false;
         if (false === $previewContexts) {
-            $previewContexts = isset($this->config->Content->linkPreviewsToCovers)
+            $previewContexts = isset($this->config['Content']['linkPreviewsToCovers'])
                 ? array_map(
                     'trim',
-                    explode(',', $this->config->Content->linkPreviewsToCovers)
+                    explode(',', $this->config['Content']['linkPreviewsToCovers'])
                 ) : ['*'];
         }
         return in_array('*', $previewContexts)
@@ -472,15 +615,20 @@ class Record extends \Laminas\View\Helper\AbstractHelper
     /**
      * Get the rendered cover plus some useful parameters.
      *
-     * @param string $context Context of code being generated
-     * @param string $default The default size of the cover
-     * @param string $link    The link for the anchor
+     * @param string             $context Context of code being generated
+     * @param string             $default The default size of the cover
+     * @param string|array|false $link    The href link for the anchor (false
+     * for no link, or a string to use as an href, or an array of attributes
+     * to include in the anchor tag)
      *
      * @return array
      */
     public function getCoverDetails($context, $default, $link = false)
     {
-        $details = compact('link', 'context') + [
+        $linkAttributes = is_string($link)
+            ? ['href' => $link]
+            : (is_array($link) ? $link : []);
+        $details = compact('linkAttributes', 'context') + [
             'driver' => $this->driver, 'cover' => false, 'size' => false,
             'linkPreview' => $this->getPreviewCoverLinkSetting($context),
         ];
@@ -504,7 +652,7 @@ class Record extends \Laminas\View\Helper\AbstractHelper
     }
 
     /**
-     * Get the configured thumbnail size for record lists
+     * Get the configured thumbnail size for record lists.
      *
      * @param string $context Context of code being generated
      * @param string $default The default size of the cover
@@ -513,19 +661,16 @@ class Record extends \Laminas\View\Helper\AbstractHelper
      */
     protected function getCoverSize($context, $default = 'medium')
     {
-        if (
-            isset($this->config->Content->coversize)
-            && !$this->config->Content->coversize
-        ) {
+        if (!($this->config['Content']['coversize'] ?? true)) {
             // covers disabled entirely
             return false;
         }
         // check for context-specific overrides
-        return $this->config->Content->coversize[$context] ?? $default;
+        return $this->config['Content']['coversize'][$context] ?? $default;
     }
 
     /**
-     * Get the configured thumbnail alignment
+     * Get the configured thumbnail alignment.
      *
      * @param string $context telling the context asking, prepends the config key
      *
@@ -533,13 +678,10 @@ class Record extends \Laminas\View\Helper\AbstractHelper
      */
     public function getThumbnailAlignment($context = 'result')
     {
-        $view = $this->getView();
         $configField = $context . 'ThumbnailsOnLeft';
-        $left = !isset($this->config->Site->$configField)
-            ? true : $this->config->Site->$configField;
-        $mirror = !isset($this->config->Site->mirrorThumbnailsRTL)
-            ? true : $this->config->Site->mirrorThumbnailsRTL;
-        if ($view->layout()->rtl && !$mirror) {
+        $left = $this->config['Site'][$configField] ?? true;
+        $mirror = $this->config['Site']['mirrorThumbnailsRTL'] ?? true;
+        if ($this->globalsContainer['rtl'] && !$mirror) {
             $left = !$left;
         }
         return $left ? 'left' : 'right';
@@ -563,7 +705,7 @@ class Record extends \Laminas\View\Helper\AbstractHelper
         $size = 3,
         $margin = 4
     ) {
-        if (!isset($this->config->QRCode)) {
+        if (!isset($this->config['QRCode'])) {
             return false;
         }
 
@@ -576,10 +718,7 @@ class Record extends \Laminas\View\Helper\AbstractHelper
                 return false;
         }
 
-        if (
-            !isset($this->config->QRCode->$key)
-            || !$this->config->QRCode->$key
-        ) {
+        if (!($this->config['QRCode'][$key] ?? false)) {
             return false;
         }
 
@@ -594,8 +733,7 @@ class Record extends \Laminas\View\Helper\AbstractHelper
             'text' => $text, 'level' => $level, 'size' => $size, 'margin' => $margin,
         ];
 
-        $urlHelper = $this->getView()->plugin('url');
-        return $urlHelper('qrcode-show') . '?' . http_build_query($qrcode);
+        return $this->routeHelper->getUrlFromRoute('qrcode-show', queryParams: $qrcode);
     }
 
     /**
@@ -611,7 +749,7 @@ class Record extends \Laminas\View\Helper\AbstractHelper
         // Find out whether or not AJAX covers are enabled; this will control
         // whether dynamic URLs are resolved immediately or deferred until later
         // (see third parameter of getUrl() below).
-        $ajaxcovers = $this->config->Content->ajaxcovers ?? false;
+        $ajaxcovers = $this->config['Content']['ajaxcovers'] ?? false;
         return $this->coverRouter
             ? $this->coverRouter->getUrl($this->driver, $size, !$ajaxcovers)
             : false;
@@ -649,9 +787,7 @@ class Record extends \Laminas\View\Helper\AbstractHelper
 
         // If we found links, we may need to convert from the "route" format
         // to the "full URL" format.
-        $urlHelper = $this->getView()->plugin('url');
-        $serverUrlHelper = $this->getView()->plugin('serverurl');
-        $formatLink = function ($link) use ($urlHelper, $serverUrlHelper) {
+        $formatLink = function ($link) {
             // Error if route AND URL are missing at this point!
             if (!isset($link['route']) && !isset($link['url'])) {
                 throw new \Exception('Invalid URL array.');
@@ -661,8 +797,8 @@ class Record extends \Laminas\View\Helper\AbstractHelper
             if (!isset($link['url'])) {
                 $routeParams = $link['routeParams'] ?? [];
 
-                $link['url'] = $serverUrlHelper(
-                    $urlHelper($link['route'], $routeParams)
+                $link['url'] = $this->serverUrlHelper->getUrlForPath(
+                    $this->routeHelper->getUrlFromRoute($link['route'], $routeParams)
                 );
                 if (isset($link['queryString'])) {
                     $link['url'] .= $link['queryString'];
@@ -685,16 +821,13 @@ class Record extends \Laminas\View\Helper\AbstractHelper
     }
 
     /**
-     * Get all the links associated with this record depending on the OpenURL setting
-     * replace_other_urls. Returns an array of associative arrays each containing
-     * 'desc' and 'url' keys.
+     * Return the OpenURL setting replace_other_urls, defaulting to false.
      *
      * @return bool
      */
     protected function hasOpenUrlReplaceSetting()
     {
-        return isset($this->config->OpenURL->replace_other_urls)
-            && $this->config->OpenURL->replace_other_urls;
+        return $this->config['OpenURL']['replace_other_urls'] ?? false;
     }
 
     /**
@@ -710,5 +843,39 @@ class Record extends \Laminas\View\Helper\AbstractHelper
     protected function deduplicateLinks($links)
     {
         return array_values(array_unique($links, SORT_REGULAR));
+    }
+
+    /**
+     * Get the source identifier + unique id of the record without spaces.
+     *
+     * @param string $idPrefix Prefix for HTML ids
+     *
+     * @return string
+     */
+    public function getUniqueHtmlElementId($idPrefix = '')
+    {
+        $resultSetId = $this->driver->getResultSetIdentifier() ?? '';
+
+        return preg_replace(
+            "/\s+/",
+            '_',
+            ($idPrefix ? $idPrefix . '-' : '')
+            . ($resultSetId ? $resultSetId . '-' : '')
+            . $this->driver->getUniqueID()
+        );
+    }
+
+    /**
+     * Get the source identifier + unique id of the record.
+     *
+     * @return string
+     */
+    public function getUniqueIdWithSourcePrefix()
+    {
+        if ($this->driver) {
+            return "{$this->driver->getSourceIdentifier()}"
+                . "|{$this->driver->getUniqueID()}";
+        }
+        throw new \Exception('No record driver found.');
     }
 }

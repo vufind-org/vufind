@@ -1,7 +1,7 @@
 <?php
 
 /**
- * "Get Save Statuses" AJAX handler
+ * "Get Save Statuses" AJAX handler.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  AJAX
@@ -29,17 +29,22 @@
 
 namespace VuFind\AjaxHandler;
 
-use Laminas\Mvc\Controller\Plugin\Params;
-use Laminas\Mvc\Controller\Plugin\Url;
-use VuFind\Db\Row\User;
+use Psr\Http\Message\ServerRequestInterface;
+use VuFind\Application\CurrentContext;
+use VuFind\Db\Entity\UserEntityInterface;
+use VuFind\Db\Entity\UserResourceEntityInterface;
+use VuFind\Db\Service\PluginManager as DbServiceManager;
+use VuFind\Db\Service\UserResourceServiceInterface;
+use VuFind\Http\HttpStatus;
+use VuFind\Http\RouteHelper;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Session\Settings as SessionSettings;
 
-use function count;
 use function is_array;
 
 /**
- * "Get Save Statuses" AJAX handler
+ * "Get Save Statuses" AJAX handler.
  *
  * Check one or more records to see if they are saved in one of the user's list.
  *
@@ -54,30 +59,35 @@ class GetSaveStatuses extends AbstractBase implements TranslatorAwareInterface
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param SessionSettings $ss        Session settings
-     * @param ?User           $user      Logged in user (or null)
-     * @param Url             $urlHelper URL helper
+     * @param SessionSettings              $ss                  Session settings
+     * @param ?UserEntityInterface         $user                Logged in user (or null)
+     * @param RouteHelper                  $routeHelper         Route helper
+     * @param UserResourceServiceInterface $userResourceService User resource database service
      */
-    public function __construct(SessionSettings $ss, protected ?User $user, protected Url $urlHelper)
-    {
-        $this->sessionSettings = $ss;
+    public function __construct(
+        SessionSettings $ss,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        protected ?UserEntityInterface $user,
+        protected RouteHelper $routeHelper,
+        #[Autowire(container: DbServiceManager::class)]
+        protected UserResourceServiceInterface $userResourceService
+    ) {
+        parent::__construct($ss);
     }
 
     /**
-     * Format list object into array.
+     * Format UserResourceEntityInterface object into array.
      *
-     * @param array $list List data
-     *
-     * @return array
+     * @param UserResourceEntityInterface $data UserResourceEntityInterface object
      */
-    protected function formatListData($list)
+    protected function formatListData(UserResourceEntityInterface $data): array
     {
-        return [
-            'list_url' =>
-                $this->urlHelper->fromRoute('userList', ['id' => $list['list_id']]),
-            'list_title' => $list['list_title'],
+        $list = $data->getUserList();
+        return !$list ? [] : [
+            'list_url' => $this->routeHelper->getUrlFromRoute('userList', ['id' => $list->getId()]),
+            'list_title' => $list->getTitle(),
         ];
     }
 
@@ -101,9 +111,8 @@ class GetSaveStatuses extends AbstractBase implements TranslatorAwareInterface
             if (!isset($checked[$selector])) {
                 $checked[$selector] = true;
 
-                $data = $this->user->getSavedData($id, null, $source);
-                $result[$selector] = ($data && count($data) > 0)
-                    ? array_map([$this, 'formatListData'], $data->toArray()) : [];
+                $data = $this->userResourceService->getFavoritesForRecord($id, $source, null, $this->user);
+                $result[$selector] = array_filter(array_map([$this, 'formatListData'], $data));
             }
         }
         return $result;
@@ -112,28 +121,28 @@ class GetSaveStatuses extends AbstractBase implements TranslatorAwareInterface
     /**
      * Handle a request.
      *
-     * @param Params $params Parameter helper from controller
+     * @param ServerRequestInterface $request Request
      *
      * @return array [response data, HTTP status code]
      */
-    public function handleRequest(Params $params)
+    public function handleRequest(ServerRequestInterface $request): array
     {
         $this->disableSessionWrites();  // avoid session write timing bug
         // check if user is logged in
         if (!$this->user) {
             return $this->formatResponse(
                 $this->translate('You must be logged in first'),
-                self::STATUS_HTTP_NEED_AUTH
+                HttpStatus::NEED_AUTH
             );
         }
 
         // loop through each ID check if it is saved to any of the user's lists
-        $ids = $params->fromPost('id', $params->fromQuery('id', []));
-        $sources = $params->fromPost('source', $params->fromQuery('source', []));
+        $ids = $this->getPostOrQueryParam($request, 'id', []);
+        $sources = $this->getPostOrQueryParam($request, 'source', []);
         if (!is_array($ids) || !is_array($sources)) {
             return $this->formatResponse(
                 $this->translate('Argument must be array.'),
-                self::STATUS_HTTP_BAD_REQUEST
+                HttpStatus::BAD_REQUEST
             );
         }
         $statuses = $this->getDataFromUser($ids, $sources);

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Record driver data formatting view helper
+ * Record driver data formatting view helper.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -31,8 +31,12 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Helper\AbstractHelper;
+use Laminas\View\Helper\EscapeHtml;
+use VuFind\RecordDataFormatter\Specs\PluginManager as SpecsManager;
+use VuFind\RecordDataFormatter\Specs\SpecInterface;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\String\PropertyStringInterface;
 
 use function call_user_func;
 use function count;
@@ -40,7 +44,7 @@ use function is_array;
 use function is_callable;
 
 /**
- * Record driver data formatting view helper
+ * Record driver data formatting view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -50,48 +54,39 @@ use function is_callable;
  * @link     https://vufind.org/wiki/development:architecture:record_data_formatter
  * Wiki
  */
-class RecordDataFormatter extends AbstractHelper
+class RecordDataFormatter
 {
     /**
-     * Default settings.
-     *
-     * @var array
-     */
-    protected $defaults = [];
-
-    /**
      * Record driver object.
-     *
-     * @var RecordDriver
      */
-    protected $driver = null;
+    protected ?RecordDriver $driver = null;
 
     /**
-     * Config.
+     * Constructor.
      *
-     * @var \Laminas\Config\Config
+     * @param SpecsManager $specsManager Specs plugin manager
+     * @param Record       $recordHelper Record view helper
+     * @param TransEsc     $transEsc     TransEsc view helper
+     * @param EscapeHtml   $escapeHtml   EscapeHtml view helper
      */
-    protected $config;
-
-    /**
-     * Constructor
-     *
-     * @param ?\Laminas\Config\Config $config Config
-     */
-    public function __construct($config = null)
-    {
-        $this->config = $config;
+    public function __construct(
+        protected SpecsManager $specsManager,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected Record $recordHelper,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected TransEsc $transEsc,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected EscapeHtml $escapeHtml,
+    ) {
     }
 
     /**
      * Store a record driver object and return this object so that the appropriate
      * data can be rendered.
      *
-     * @param RecordDriver $driver Record driver object.
-     *
-     * @return RecordDataFormatter
+     * @param ?RecordDriver $driver Record driver object.
      */
-    public function __invoke(RecordDriver $driver = null): RecordDataFormatter
+    public function __invoke(?RecordDriver $driver = null): RecordDataFormatter
     {
         $this->driver = $driver;
         return $this;
@@ -102,15 +97,16 @@ class RecordDataFormatter extends AbstractHelper
      *
      * @param array $a First value to compare
      * @param array $b Second value to compare
-     *
-     * @return int
      */
-    protected function sortCallback($a, $b)
+    protected function sortCallback(array $a, array $b): int
     {
-        // Sort on 'pos' with 'label' as tie-breaker.
-        return ($a['pos'] == $b['pos'])
-            ? $a['label'] <=> $b['label']
-            : $a['pos'] <=> $b['pos'];
+        // Sort on 'pos' and 'multiPos' with 'label' as tie-breaker.
+        foreach (['pos', 'multiPos', 'label'] as $sortKey) {
+            if (isset($a[$sortKey]) && isset($b[$sortKey]) && $a[$sortKey] !== $b[$sortKey]) {
+                return $a[$sortKey] <=> $b[$sortKey];
+            }
+        }
+        return 0;
     }
 
     /**
@@ -119,12 +115,13 @@ class RecordDataFormatter extends AbstractHelper
      *
      * @param mixed $value            Data to check for zero value.
      * @param array $options          Rendering options.
-     * @param array $ignoreCombineAlt If value should always be allowed when renderType is CombineAlt
-     *
-     * @return bool
+     * @param bool  $ignoreCombineAlt If value should always be allowed when renderType is CombineAlt
      */
-    protected function allowValue($value, $options, $ignoreCombineAlt = false)
+    protected function allowValue(mixed $value, array $options, bool $ignoreCombineAlt = false): bool
     {
+        if ($value instanceof PropertyStringInterface) {
+            $value = (string)$value;
+        }
         if (!empty($value) || ($ignoreCombineAlt && ($options['renderType'] ?? 'Simple') == 'CombineAlt')) {
             return true;
         }
@@ -138,10 +135,8 @@ class RecordDataFormatter extends AbstractHelper
      * @param string $field   Field being rendered (i.e. default label)
      * @param mixed  $data    Data to render
      * @param array  $options Rendering options
-     *
-     * @return ?array
      */
-    protected function render($field, $data, $options)
+    protected function render(string $field, mixed $data, array $options): ?array
     {
         if (!($options['enabled'] ?? true)) {
             return null;
@@ -171,6 +166,23 @@ class RecordDataFormatter extends AbstractHelper
             return $value;
         }
 
+        if ($rows = $options['truncateRows'] ?? false) {
+            $truncateSettings = ['rows' => $rows];
+            if ($topToggle = $options['truncateTopToggle'] ?? null) {
+                $truncateSettings['top-toggle'] = $topToggle;
+            }
+            if ($truncateElement = $options['truncateElement'] ?? null) {
+                $truncateSettings['element'] = $truncateElement;
+            }
+            $value = ($this->recordHelper)($this->driver)->renderTemplate(
+                'truncated-field.phtml',
+                [
+                    'truncateSettings' => $truncateSettings,
+                    'content' => $value,
+                ]
+            );
+        }
+
         // Allow dynamic label override:
         $label = is_callable($options['labelFunction'] ?? null)
             ? call_user_func($options['labelFunction'], $data, $this->driver)
@@ -187,10 +199,8 @@ class RecordDataFormatter extends AbstractHelper
      * The second or first argument is an array containing formatting specifications.
      *
      * @param array ...$args Record driver object and/or formatting specifications.
-     *
-     * @return array
      */
-    public function getData(...$args)
+    public function getData(...$args): array
     {
         if ($args[0] instanceof RecordDriver) {
             $this->driver = $args[0];
@@ -224,98 +234,37 @@ class RecordDataFormatter extends AbstractHelper
      * Get default configuration.
      *
      * @param string $key Key for configuration to look up.
-     *
-     * @return array
      */
-    public function getDefaults($key)
+    public function getDefaults(string $key): array
     {
-        // No value stored? Return empty array:
-        if (!isset($this->defaults[$key])) {
-            return [];
+        $specs = $this->getSpecPluginForDriver();
+        if ($specs === null) {
+            throw new \Exception('Using the RecordDataFormatter view helper with a driver that is not supported.');
         }
-        // Callback stored? Resolve to array on demand:
-        if (is_callable($this->defaults[$key])) {
-            $this->defaults[$key] = $this->defaults[$key]();
-            if (!is_array($this->defaults[$key])) {
-                throw new \Exception('Callback for ' . $key . ' must return array');
-            }
-        }
-        // Adding defaults from config
-        foreach ($this->config->Defaults->$key ?? [] as $field) {
-            $this->defaults[$key][$field] = [];
-        }
-        // Adding options from config
-        foreach ($this->defaults[$key] as $field => $options) {
-            $this->defaults[$key][$field] = $this->addOptions($key, $field, $options);
-        }
-        // Send back array:
-        return $this->defaults[$key];
+        return $specs->getDefaults($key);
     }
 
     /**
-     * Set default configuration.
-     *
-     * @param string         $key    Key for configuration to set.
-     * @param array|callable $values Defaults to store (either an array, or a
-     * callable returning an array).
-     *
-     * @return void
+     * Get matching spec plugin for the driver.
      */
-    public function setDefaults($key, $values)
+    protected function getSpecPluginForDriver(): ?SpecInterface
     {
-        if (!is_array($values) && !is_callable($values)) {
-            throw new \Exception('$values must be array or callable');
+        $specClass = \VuFind\RecordDataFormatter\Specs\DefaultRecord::class;
+        if ($this->driver !== null) {
+            $specClass = $this->driver->getRecordDataFormatterSpecClass();
         }
-        $this->defaults[$key] = $values;
-    }
-
-    /**
-     * Add global and configured options to options of a field.
-     *
-     * @param string $context Context of the field.
-     * @param string $field   Field
-     * @param array  $options Options of a field.
-     *
-     * @return ?array
-     */
-    protected function addOptions($context, $field, $options)
-    {
-        if ($globalOptions = ($this->config->Global ?? false)) {
-            $options = array_filter($options, function ($val) {
-                return $val !== null;
-            });
-            $options = array_merge($globalOptions->toArray(), $options);
+        if ($specClass === null) {
+            return null;
         }
-
-        $section = 'Field_' . $field;
-        if ($fieldOptions = ($this->config->$section ?? false)) {
-            $fieldOptions = array_filter($fieldOptions->toArray(), function ($val) {
-                return $val !== null;
-            });
-            $options = array_merge($options, $fieldOptions);
-        }
-
-        $contextSection = $options['overrideContext'][$context] ?? false;
-        if (
-            $contextOptions = $this->config->$contextSection ?? false
-        ) {
-            $contextOptions = array_filter($contextOptions->toArray(), function ($val) {
-                return $val !== null;
-            });
-            $options = array_merge($options, $contextOptions);
-        }
-
-        return $options;
+        return $this->specsManager->get($specClass);
     }
 
     /**
      * Extract data (usually from the record driver).
      *
      * @param array $options Incoming options
-     *
-     * @return mixed
      */
-    protected function extractData(array $options)
+    protected function extractData(array $options): mixed
     {
         // Static cache for persisting data.
         static $cache = [];
@@ -352,13 +301,11 @@ class RecordDataFormatter extends AbstractHelper
      *
      * @param mixed $data    Data to render
      * @param array $options Rendering options.
-     *
-     * @return array
      */
     protected function renderMulti(
-        $data,
+        mixed $data,
         array $options
-    ) {
+    ): array {
         // Make sure we have a callback for sorting the $data into groups...
         $callback = $options['multiFunction'] ?? null;
         if (!is_callable($callback)) {
@@ -367,22 +314,79 @@ class RecordDataFormatter extends AbstractHelper
 
         // Adjust the options array so we can use it to call the standard
         // render function on the grouped data....
-        $defaultOptions = ['renderType' => $options['multiRenderType'] ?? 'Simple']
-            + $options;
+        $defaultOptions = array_merge(
+            $options,
+            [
+                'renderType' => $options['multiRenderType'] ?? 'Simple',
+                'enabled' => $options['multiEnabled'] ?? true,
+            ]
+        );
 
         // Collect the results:
         $results = [];
-        $input = $callback($data, $options, $this->driver);
-        foreach (is_array($input) ? $input : [] as $current) {
+        $input = $callback($data, $options, $this->driver) ?? [];
+        $input = $this->addMissingAltDataLines($input, $options);
+        $multiPositions = array_filter(array_map(function ($line) {
+            return $line['options']['multiPos'] ?? null;
+        }, $input));
+        $multiPositions[] = 0;
+        $multiPos = max($multiPositions) + 10;
+        foreach ($input as $current) {
             $label = $current['label'] ?? '';
             $values = $current['values'] ?? null;
-            $currentOptions = ($current['options'] ?? []) + $defaultOptions;
-            $next = $this->render($label, $values, $currentOptions);
-            if ($next !== null) {
-                $results = array_merge($results, $next);
+            $currentOptions = array_merge($defaultOptions, $current['options'] ?? []);
+            foreach ($current as $key => $value) {
+                $currentOptions = array_merge(
+                    $currentOptions,
+                    $options['lineOptions'][$key][$value] ?? [],
+                );
+            }
+            if (isset($currentOptions['multiEnabled'])) {
+                $currentOptions['enabled'] = $currentOptions['multiEnabled'];
+            }
+            if (!($currentOptions['enabled'] ?? true)) {
+                continue;
+            }
+            if (isset($currentOptions['multiAltDataMethod'])) {
+                $currentOptions['dataMethod'] = $currentOptions['multiAltDataMethod'];
+                $values = $this->extractData($currentOptions);
+            }
+            $currentResult = $this->render($label, $values, $currentOptions);
+            foreach ($currentResult ?? [] as $resultLine) {
+                $resultLine['multiPos'] = $currentOptions['multiPos'] ?? $multiPos++;
+                $results[] = $resultLine;
             }
         }
         return $results;
+    }
+
+    /**
+     * Add a line for any line options that use multiAltDataMethod but do not
+     * match a line returned by the multiFunction callback, so that the alternate
+     * data method can still supply a value.
+     *
+     * @param array $input   Lines returned by the multiFunction callback
+     * @param array $options Rendering options.
+     */
+    protected function addMissingAltDataLines(array $input, array $options): array
+    {
+        foreach ($options['lineOptions'] ?? [] as $key => $valueOptions) {
+            foreach ($valueOptions as $value => $lineOptions) {
+                if (!isset($lineOptions['multiAltDataMethod'])) {
+                    continue;
+                }
+                foreach ($input as $line) {
+                    if (($line[$key] ?? null) == $value) {
+                        continue 2;
+                    }
+                }
+                $input[] = [
+                    $key => $value,
+                    'label' => $lineOptions['multiAltLabel'] ?? $value,
+                ];
+            }
+        }
+        return $input;
     }
 
     /**
@@ -390,19 +394,16 @@ class RecordDataFormatter extends AbstractHelper
      *
      * @param mixed $data    Data to render
      * @param array $options Rendering options.
-     *
-     * @return string
      */
     protected function renderRecordHelper(
-        $data,
+        mixed $data,
         array $options
-    ) {
+    ): string {
         $method = $options['helperMethod'] ?? null;
-        $plugin = $this->getView()->plugin('record');
-        if (empty($method) || !is_callable([$plugin, $method])) {
+        if (empty($method) || !is_callable([$this->recordHelper, $method])) {
             throw new \Exception('Cannot call "' . $method . '" on helper.');
         }
-        return $plugin($this->driver)->$method($data);
+        return ($this->recordHelper)($this->driver)->$method($data);
     }
 
     /**
@@ -410,22 +411,20 @@ class RecordDataFormatter extends AbstractHelper
      *
      * @param mixed $data    Data to render
      * @param array $options Rendering options.
-     *
-     * @return string
      */
     protected function renderRecordDriverTemplate(
-        $data,
+        mixed $data,
         array $options
-    ) {
+    ): string {
         if (!isset($options['template'])) {
             throw new \Exception('Template option missing.');
         }
-        $helper = $this->getView()->plugin('record');
         $context = $options['context'] ?? [];
         $context['driver'] = $this->driver;
         $context['data'] = $data;
+        $context['options'] = $options;
         return trim(
-            $helper($this->driver)->renderTemplate($options['template'], $context)
+            ($this->recordHelper)($this->driver)->renderTemplate($options['template'], $context)
         );
     }
 
@@ -435,14 +434,11 @@ class RecordDataFormatter extends AbstractHelper
      *
      * @param string $value   Value associated with link.
      * @param array  $options Rendering options.
-     *
-     * @return string|bool
      */
-    protected function getLink($value, $options)
+    protected function getLink(string $value, array $options): string|bool
     {
         if ($options['recordLink'] ?? false) {
-            $helper = $this->getView()->plugin('record');
-            return $helper->getLink($options['recordLink'], $value);
+            return $this->recordHelper->getLink($options['recordLink'], $value);
         }
         return false;
     }
@@ -452,13 +448,11 @@ class RecordDataFormatter extends AbstractHelper
      *
      * @param mixed $data    Data to render
      * @param array $options Rendering options.
-     *
-     * @return string
      */
     protected function renderCombineAlt(
-        $data,
+        mixed $data,
         array $options
-    ) {
+    ): ?string {
         // Determine the rendering method to use, and bail out if it's illegal:
         $method = empty($options['combineAltRenderType'])
             ? 'renderSimple' : 'render' . $options['combineAltRenderType'];
@@ -484,7 +478,6 @@ class RecordDataFormatter extends AbstractHelper
         }
 
         // render both values
-        $helper = $this->getView()->plugin('record');
         $template = $options['combineAltTemplate'] ?? 'combine-alt';
         $context = [
             'stdValue' => $stdValue,
@@ -492,7 +485,7 @@ class RecordDataFormatter extends AbstractHelper
             'prioritizeAlt' => $options['prioritizeAlt'] ?? false,
         ];
         return trim(
-            $helper($this->driver)->renderTemplate($template, $context)
+            ($this->recordHelper)($this->driver)->renderTemplate($template, $context)
         );
     }
 
@@ -501,25 +494,22 @@ class RecordDataFormatter extends AbstractHelper
      *
      * @param mixed $data    Data to render
      * @param array $options Rendering options.
-     *
-     * @return string
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    protected function renderSimple($data, array $options)
+    protected function renderSimple(mixed $data, array $options): string
     {
-        $view = $this->getView();
         $escaper = ($options['translate'] ?? false)
-            ? $view->plugin('transEsc') : $view->plugin('escapeHtml');
+            ? $this->transEsc : $this->escapeHtml;
         $transDomain = $options['translationTextDomain'] ?? '';
         $separator = $options['separator'] ?? '<br>';
         $retVal = '';
-        $array = (array)$data;
+        // Avoid casting since the field can be a PropertyString too (and casting would return an array of object
+        // properties):
+        $array = null === $data ? [] : (is_array($data) ? $data : [$data]);
         $remaining = count($array);
         foreach ($array as $line) {
             $remaining--;
             $text = $options['itemPrefix'] ?? '';
-            $text .= $escaper($transDomain . $line);
+            $text .= ($escaper)($transDomain . $line);
             $text .= $options['itemSuffix'] ?? '';
             $retVal .= ($link = $this->getLink($line, $options))
                 ? '<a href="' . $link . '">' . $text . '</a>' : $text;

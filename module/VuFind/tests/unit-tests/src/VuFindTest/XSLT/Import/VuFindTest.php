@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -44,7 +44,7 @@ use function chr;
  */
 class VuFindTest extends \PHPUnit\Framework\TestCase
 {
-    use \VuFindTest\Feature\PathResolverTrait;
+    use \VuFindTest\Feature\ConfigRelatedServicesTrait;
 
     /**
      * Support method -- set up a mock container for testing the class.
@@ -54,12 +54,8 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
     protected function getMockContainer()
     {
         $container = new \VuFindTest\Container\MockContainer($this);
-        $tableManager = new \VuFindTest\Container\MockDbTablePluginManager($this);
-        $tableManager->set(
-            'ChangeTracker',
-            $tableManager->get(\VuFind\Db\Table\ChangeTracker::class)
-        );
-        $container->set(\VuFind\Db\Table\PluginManager::class, $tableManager);
+        $serviceManager = new \VuFindTest\Container\MockDbServicePluginManager($this);
+        $container->set(\VuFind\Db\Service\PluginManager::class, $serviceManager);
         return $container;
     }
 
@@ -71,9 +67,7 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
     public function testGetChangeTracker()
     {
         VuFind::setServiceLocator($this->getMockContainer());
-        $this->assertTrue(
-            VuFind::getChangeTracker() instanceof \VuFind\Db\Table\ChangeTracker
-        );
+        $this->assertInstanceOf(\VuFind\Db\Service\ChangeTrackerServiceInterface::class, VuFind::getChangeTracker());
     }
 
     /**
@@ -84,12 +78,10 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
     public function testGetConfig()
     {
         $container = $this->getMockContainer();
-        $this->addPathResolverToContainer($container);
-        $config = new \Laminas\Config\Config([]);
-        $container->get(\VuFind\Config\PluginManager::class)->expects($this->once())
-            ->method('get')->with('config')->will($this->returnValue($config));
+        $this->addConfigRelatedServicesToContainer($container);
+        $config = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('config');
         VuFind::setServiceLocator($container);
-        $this->assertEquals($config, VuFind::getConfig());
+        $this->assertEquals($config, VuFind::getConfigArray());
     }
 
     /**
@@ -106,13 +98,29 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
+     * Data provider for testStripBadChars.
+     */
+    public static function stripBadCharsProvider(): \Iterator
+    {
+        yield 'control character' => ['f' . chr(8) . 'oo', 'f oo'];
+        yield 'null character' => ['f' . chr(0) . 'oo', 'f oo'];
+        yield 'punctuation' => ['a.b, (c) d-e/f & "g"!', 'a.b, (c) d-e/f & "g"!'];
+        yield 'white space' => ["a\tb\r\nc", "a\tb\r\nc"];
+        yield 'multi-byte characters' => ['Äpfel 漢字 😀', 'Äpfel 漢字 😀'];
+        yield 'illegal multi-byte character' => ["a\u{FFFF}b", 'a b'];
+        yield 'invalid UTF-8' => ["Äpfel\xFF, b", 'Äpfel?, b'];
+    }
+
+    /**
      * Test the stripBadChars helper.
      *
-     * @return void
+     * @param string $input    Input to test
+     * @param string $expected Expected output of test
      */
-    public function testStripBadChars()
+    #[\PHPUnit\Framework\Attributes\DataProvider('stripBadCharsProvider')]
+    public function testStripBadChars(string $input, string $expected): void
     {
-        $this->assertEquals('f oo', VuFind::stripBadChars('f' . chr(8) . 'oo'));
+        $this->assertSame($expected, VuFind::stripBadChars($input));
     }
 
     /**
@@ -253,9 +261,7 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * DataProvider for name-related tests
-     *
-     * @return array
+     * DataProvider for name-related tests.
      */
     public static function nameProvider(): array
     {
@@ -268,17 +274,13 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * DataProvider for testIsInvertedName().
-     *
-     * @return array
      */
-    public static function isInvertedNameProvider(): array
+    public static function isInvertedNameProvider(): \Iterator
     {
-        return [
-            ['foo bar', false],
-            ['foo bar, jr.', false],
-            ['bar, foo', true],
-            ['bar, foo, jr.', true],
-        ];
+        yield ['foo bar', false];
+        yield ['foo bar, jr.', false];
+        yield ['bar, foo', true];
+        yield ['bar, foo, jr.', true];
     }
 
     /**
@@ -286,14 +288,11 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $input  Input to test
      * @param bool   $output Expected output of test
-     *
-     * @return void
-     *
-     * @dataProvider isInvertedNameProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('isInvertedNameProvider')]
     public function testIsInvertedName(string $input, bool $output): void
     {
-        $this->assertEquals($output, VuFind::isInvertedName($input));
+        $this->assertSame($output, VuFind::isInvertedName($input));
     }
 
     /**
@@ -301,20 +300,15 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $input  Input to test
      * @param string $output Expected output of test
-     *
-     * @return void
-     *
-     * @dataProvider nameProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('nameProvider')]
     public function testInvertName(string $input, string $output): void
     {
-        $this->assertEquals($output, VuFind::invertName($input));
+        $this->assertSame($output, VuFind::invertName($input));
     }
 
     /**
      * Test the invertNames helper.
-     *
-     * @return void
      */
     public function testInvertNames(): void
     {
@@ -334,25 +328,21 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testTitleSortLower().
-     *
-     * @return array
      */
-    public static function titleSortLowerProvider(): array
+    public static function titleSortLowerProvider(): \Iterator
     {
-        return [
-            'basic lowercasing' => ['ABCDEF', 'abcdef'],
-            'Latin accent stripping' => ['çèñüĂ', 'cenua'],
-            'Punctuation stripping' => ['this:that:...!>!the other', 'this that the other'],
-            'Japanese text' => ['日本語テキスト', '日本語テキスト'],
-            'Leading bracket' => ['[foo', 'foo'],
-            'Trailing bracket' => ['foo]', 'foo'],
-            'Outer brackets' => ['[foo]', 'foo'],
-            'Stacked outer brackets' => ['[[foo]]', 'foo'],
-            'Tons of brackets' => ['[]foo][[', 'foo'],
-            'Inner brackets' => ['foo[]foo', 'foo foo'],
-            'Trailing whitespace' => ['foo   ', 'foo'],
-            'Trailing punctuation' => ['foo /.', 'foo'],
-        ];
+        yield 'basic lowercasing' => ['ABCDEF', 'abcdef'];
+        yield 'Latin accent stripping' => ['çèñüĂ', 'cenua'];
+        yield 'Punctuation stripping' => ['this:that:...!>!the other', 'this that the other'];
+        yield 'Japanese text' => ['日本語テキスト', '日本語テキスト'];
+        yield 'Leading bracket' => ['[foo', 'foo'];
+        yield 'Trailing bracket' => ['foo]', 'foo'];
+        yield 'Outer brackets' => ['[foo]', 'foo'];
+        yield 'Stacked outer brackets' => ['[[foo]]', 'foo'];
+        yield 'Tons of brackets' => ['[]foo][[', 'foo'];
+        yield 'Inner brackets' => ['foo[]foo', 'foo foo'];
+        yield 'Trailing whitespace' => ['foo   ', 'foo'];
+        yield 'Trailing punctuation' => ['foo /.', 'foo'];
     }
 
     /**
@@ -360,13 +350,59 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $input    Input to test
      * @param string $expected Expected output of test
-     *
-     * @return void
-     *
-     * @dataProvider titleSortLowerProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('titleSortLowerProvider')]
     public function testTitleSortLower($input, $expected): void
     {
         $this->assertEquals($expected, VuFind::titleSortLower($input));
+    }
+
+    /**
+     * Test that the Tika command is built without exposing its input to a shell.
+     */
+    public function testGetTikaCommand(): void
+    {
+        $container = $this->getMockContainer();
+        $configManager = $this->createMock(\VuFind\Config\ConfigManagerInterface::class);
+        $configManager->method('getConfigArray')->with('fulltext')
+            ->willReturn(['Tika' => ['path' => '/opt/my tika/tika.jar']]);
+        $container->set(\VuFind\Config\ConfigManagerInterface::class, $configManager);
+        VuFind::setServiceLocator($container);
+        $url = 'http://localhost/a.pdf?x=1&y=2;echo $(id)';
+        [$command] = VuFind::getTikaCommand($url, '/tmp/out', '--text  --foo');
+        $this->assertSame(
+            ['java', '-jar', '/opt/my tika/tika.jar', '--text', '--foo', '--encoding=UTF8', $url],
+            $command
+        );
+    }
+
+    /**
+     * Data provider for testGetApertureCommand.
+     */
+    public static function getApertureCommandProvider(): \Iterator
+    {
+        yield 'default method' => [[], '/opt/my aperture/webcrawler.sh'];
+        yield 'file crawler' => [['filecrawler'], '/opt/my aperture/filecrawler.sh'];
+    }
+
+    /**
+     * Test that the Aperture command passes on its arguments unchanged.
+     *
+     * @param array  $extraArgs       Extra arguments for getApertureCommand
+     * @param string $expectedProgram Expected program to run
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getApertureCommandProvider')]
+    public function testGetApertureCommand(array $extraArgs, string $expectedProgram): void
+    {
+        $container = $this->getMockContainer();
+        $configManager = $this->createMock(\VuFind\Config\ConfigManagerInterface::class);
+        $config = ['Aperture' => ['webcrawler' => '/opt/my aperture/webcrawler.sh']];
+        $configManager->method('getConfigArray')->with('fulltext')
+            ->willReturn($config);
+        $container->set(\VuFind\Config\ConfigManagerInterface::class, $configManager);
+        VuFind::setServiceLocator($container);
+        $url = 'http://localhost/a file.pdf?x=1&y=2';
+        [$command] = VuFind::getApertureCommand($url, '/tmp/out', ...$extraArgs);
+        $this->assertSame([$expectedProgram, '-o', '/tmp/out', '-x', $url], $command);
     }
 }

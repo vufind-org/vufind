@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -50,7 +50,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     use \VuFindTest\Feature\UserCreationTrait;
 
     /**
-     * Checkbox states
+     * Checkbox states.
      */
     public const NONE = 0;
     public const UNCHECKED = 1;
@@ -58,8 +58,6 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -71,11 +69,10 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @return \Behat\Mink\Element\DocumentElement
      */
-    protected function gotoUserAccount()
+    protected function goToUserAccount()
     {
         $session = $this->getMinkSession();
-        $path = '/Search/Home';
-        $session->visit($this->getVuFindUrl() . $path);
+        $session->visit($this->getVuFindUrl() . '/Search/Home');
         $page = $session->getPage();
         // Login
         $this->clickCss($page, '#loginOptions a');
@@ -83,8 +80,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->submitLoginForm($page);
         $this->waitForPageLoad($page);
         // Go to saved lists
-        $path = '/MyResearch/Home';
-        $session->visit($this->getVuFindUrl() . $path);
+        $session->visit($this->getVuFindUrl() . '/Account/Home');
         $this->waitForPageLoad($page);
         return $page;
     }
@@ -92,14 +88,14 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Adjust configs for testing, then go to user account.
      *
-     * @param $config array Config
+     * @param array $config Config
      *
      * @return \Behat\Mink\Element\DocumentElement
      */
     protected function setupTest($config)
     {
         $this->changeConfigs(['config' => ['Social' => $config]]);
-        return $this->gotoUserAccount();
+        return $this->goToUserAccount();
     }
 
     /**
@@ -244,7 +240,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
      * @param int     $selectAllGlobalCheckbox   Expected state of the select all global checkbox
      * @param int     $numberOfSelectedOnPage    Expected number of selected elements on page
      * @param int     $numberOfSelectedGlobal    Expected number of globally selected elements
-     * @param boolean $multiPageSelectionEnabled If multi page selection is enabled
+     * @param bool    $multiPageSelectionEnabled If multi page selection is enabled
      *
      * @return void
      */
@@ -256,6 +252,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $numberOfSelectedGlobal,
         $multiPageSelectionEnabled = false
     ) {
+        $this->waitForPageLoad($page);
         switch ($selectAllOnPageCheckbox) {
             case self::NONE:
                 $this->checkSelectAllOnPageDoesExists($page, false);
@@ -292,7 +289,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Click select all on page checkbox.
      *
-     * @param $page Element element
+     * @param Element $page element
      *
      * @return void
      */
@@ -304,7 +301,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Click select all global checkbox.
      *
-     * @param $page Element element
+     * @param Element $page element
      *
      * @return void
      */
@@ -316,7 +313,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Click clear selection button.
      *
-     * @param $page Element element
+     * @param Element $page element
      *
      * @return void
      */
@@ -345,9 +342,9 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @return void
      */
-    protected function gotoPrevPage($page)
+    protected function goToPrevPage($page)
     {
-        $this->clickCss($page, '.page-prev');
+        $this->clickCss($page, $this->pagePrevSelector);
     }
 
     /**
@@ -357,9 +354,9 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @return void
      */
-    protected function gotoNextPage(Element $page)
+    protected function goToNextPage(Element $page)
     {
-        $this->clickCss($page, '.page-next');
+        $this->clickCss($page, $this->pageNextSelector);
     }
 
     /**
@@ -403,12 +400,11 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test with disabled multi page selection and no select all checkboxes
-     *
-     * @depends testPrepareFavoriteList
+     * Test with disabled multi page selection and no select all checkboxes.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testPrepareFavoriteList')]
     public function testDisabledMultiPageSelectionCheckboxTypeNone()
     {
 
@@ -428,20 +424,19 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickSelectSingleElement($page, 0);
         $this->checkStatus($page, self::NONE, self::NONE, 2, 2);
 
-        $this->gotoNextPage($page);
+        $this->goToNextPage($page);
         $this->checkStatus($page, self::NONE, self::NONE, 0, 0);
 
-        $this->gotoPrevPage($page);
+        $this->goToPrevPage($page);
         $this->checkStatus($page, self::NONE, self::NONE, 0, 0);
     }
 
     /**
-     * Test with disabled multi page selection and select all on page checkbox
-     *
-     * @depends testPrepareFavoriteList
+     * Test with disabled multi page selection and select all on page checkbox.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testPrepareFavoriteList')]
     public function testDisabledMultiPageSelectionCheckboxTypeOnPage()
     {
 
@@ -470,7 +465,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickSelectSingleElement($page, 0);
         $this->checkStatus($page, self::CHECKED, self::NONE, 20, 20);
 
-        $this->gotoNextPage($page);
+        $this->goToNextPage($page);
         $this->checkStatus($page, self::UNCHECKED, self::NONE, 0, 0);
 
         $this->clickSelectSingleElement($page, 0);
@@ -482,17 +477,16 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickSelectAllOnPage($page);
         $this->checkStatus($page, self::UNCHECKED, self::NONE, 0, 0);
 
-        $this->gotoPrevPage($page);
+        $this->goToPrevPage($page);
         $this->checkStatus($page, self::UNCHECKED, self::NONE, 0, 0);
     }
 
     /**
-     * Test with disabled multi page selection and select all global checkbox
-     *
-     * @depends testPrepareFavoriteList
+     * Test with disabled multi page selection and select all global checkbox.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testPrepareFavoriteList')]
     public function testDisabledMultiPageSelectionCheckboxTypeGlobal()
     {
 
@@ -506,12 +500,11 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test with disabled multi page selection and both select all checkboxes
-     *
-     * @depends testPrepareFavoriteList
+     * Test with disabled multi page selection and both select all checkboxes.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testPrepareFavoriteList')]
     public function testDisabledMultiPageSelectionCheckboxTypeBoth()
     {
 
@@ -525,12 +518,11 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test with multi page selection and no select all checkboxes
-     *
-     * @depends testPrepareFavoriteList
+     * Test with multi page selection and no select all checkboxes.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testPrepareFavoriteList')]
     public function testMultiPageSelectionCheckboxTypeNone()
     {
 
@@ -550,13 +542,13 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickSelectSingleElement($page, 0);
         $this->checkStatus($page, self::NONE, self::NONE, 2, 2, true);
 
-        $this->gotoNextPage($page);
+        $this->goToNextPage($page);
         $this->checkStatus($page, self::NONE, self::NONE, 0, 2, true);
 
         $this->clickSelectSingleElement($page, 0);
         $this->checkStatus($page, self::NONE, self::NONE, 1, 3, true);
 
-        $this->gotoPrevPage($page);
+        $this->goToPrevPage($page);
         $this->checkStatus($page, self::NONE, self::NONE, 2, 3, true);
 
         $this->clickSelectSingleElement($page, 1);
@@ -567,12 +559,11 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test with multi page selection and select all on page checkbox
-     *
-     * @depends testPrepareFavoriteList
+     * Test with multi page selection and select all on page checkbox.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testPrepareFavoriteList')]
     public function testMultiPageSelectionCheckboxTypeOnPage()
     {
 
@@ -595,7 +586,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickSelectAllOnPage($page);
         $this->checkStatus($page, self::CHECKED, self::NONE, 20, 20, true);
 
-        $this->gotoNextPage($page);
+        $this->goToNextPage($page);
         $this->checkStatus($page, self::UNCHECKED, self::NONE, 0, 20, true);
 
         $this->clickSelectSingleElement($page, 0);
@@ -613,7 +604,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickSelectAllOnPage($page);
         $this->checkStatus($page, self::UNCHECKED, self::NONE, 0, 20, true);
 
-        $this->gotoPrevPage($page);
+        $this->goToPrevPage($page);
         $this->checkStatus($page, self::CHECKED, self::NONE, 20, 20, true);
 
         $this->clickClearSelection($page);
@@ -621,12 +612,11 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test with multi page selection and select all global checkbox
-     *
-     * @depends testPrepareFavoriteList
+     * Test with multi page selection and select all global checkbox.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testPrepareFavoriteList')]
     public function testMultiPageSelectionCheckboxTypeGlobal()
     {
 
@@ -652,13 +642,13 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         }
         $this->checkStatus($page, self::NONE, self::UNCHECKED, 20, 20, true);
 
-        $this->gotoNextPage($page);
+        $this->goToNextPage($page);
         $this->checkStatus($page, self::NONE, self::UNCHECKED, 0, 20, true);
 
         $this->clickSelectSingleElement($page, 0);
         $this->checkStatus($page, self::NONE, self::UNCHECKED, 1, 21, true);
 
-        $this->gotoPrevPage($page);
+        $this->goToPrevPage($page);
         $this->checkStatus($page, self::NONE, self::UNCHECKED, 20, 21, true);
 
         $this->clickSelectSingleElement($page, 10);
@@ -668,7 +658,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickSelectAllGlobal($page);
         $this->checkStatus($page, self::NONE, self::CHECKED, 20, 100, true);
 
-        $this->gotoNextPage($page);
+        $this->goToNextPage($page);
         $this->checkStatus($page, self::NONE, self::CHECKED, 20, 100, true);
 
         $this->clickSelectSingleElement($page, 0);
@@ -680,7 +670,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickSelectSingleElement($page, 0);
         $this->checkStatus($page, self::NONE, self::UNCHECKED, 19, 99, true);
 
-        $this->gotoNextPage($page);
+        $this->goToNextPage($page);
         $this->checkStatus($page, self::NONE, self::UNCHECKED, 20, 99, true);
 
         $this->clickSelectAllGlobal($page);
@@ -691,12 +681,11 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test with multi page selection and both select all checkboxes
-     *
-     * @depends testPrepareFavoriteList
+     * Test with multi page selection and both select all checkboxes.
      *
      * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testPrepareFavoriteList')]
     public function testMultiPageSelectionCheckboxTypeBoth()
     {
 
@@ -722,13 +711,13 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         }
         $this->checkStatus($page, self::CHECKED, self::UNCHECKED, 20, 20, true);
 
-        $this->gotoNextPage($page);
+        $this->goToNextPage($page);
         $this->checkStatus($page, self::UNCHECKED, self::UNCHECKED, 0, 20, true);
 
         $this->clickSelectSingleElement($page, 0);
         $this->checkStatus($page, self::UNCHECKED, self::UNCHECKED, 1, 21, true);
 
-        $this->gotoPrevPage($page);
+        $this->goToPrevPage($page);
         $this->checkStatus($page, self::CHECKED, self::UNCHECKED, 20, 21, true);
 
         $this->clickSelectSingleElement($page, 10);
@@ -738,7 +727,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickSelectAllGlobal($page);
         $this->checkStatus($page, self::CHECKED, self::CHECKED, 20, 100, true);
 
-        $this->gotoNextPage($page);
+        $this->goToNextPage($page);
         $this->checkStatus($page, self::CHECKED, self::CHECKED, 20, 100, true);
 
         $this->clickSelectSingleElement($page, 0);
@@ -750,7 +739,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickSelectSingleElement($page, 0);
         $this->checkStatus($page, self::UNCHECKED, self::UNCHECKED, 19, 99, true);
 
-        $this->gotoNextPage($page);
+        $this->goToNextPage($page);
         $this->checkStatus($page, self::CHECKED, self::UNCHECKED, 20, 99, true);
 
         $this->clickSelectAllGlobal($page);
@@ -762,7 +751,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickSelectAllOnPage($page);
         $this->checkStatus($page, self::CHECKED, self::UNCHECKED, 20, 20, true);
 
-        $this->gotoNextPage($page);
+        $this->goToNextPage($page);
         $this->checkStatus($page, self::UNCHECKED, self::UNCHECKED, 0, 20, true);
 
         $this->clickSelectSingleElement($page, 0);
@@ -780,7 +769,7 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickSelectAllOnPage($page);
         $this->checkStatus($page, self::UNCHECKED, self::UNCHECKED, 0, 20, true);
 
-        $this->gotoPrevPage($page);
+        $this->goToPrevPage($page);
         $this->checkStatus($page, self::CHECKED, self::UNCHECKED, 20, 20, true);
 
         $this->clickSelectAllGlobal($page);
@@ -789,10 +778,10 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickSelectAllOnPage($page);
         $this->checkStatus($page, self::UNCHECKED, self::UNCHECKED, 0, 80, true);
 
-        $this->gotoNextPage($page);
+        $this->goToNextPage($page);
         $this->checkStatus($page, self::CHECKED, self::UNCHECKED, 20, 80, true);
 
-        $this->gotoPrevPage($page);
+        $this->goToPrevPage($page);
         $this->checkStatus($page, self::UNCHECKED, self::UNCHECKED, 0, 80, true);
 
         $this->clickSelectAllOnPage($page);
@@ -804,8 +793,6 @@ final class ListItemSelectionTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

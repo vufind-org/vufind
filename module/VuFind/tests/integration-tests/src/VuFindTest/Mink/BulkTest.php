@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -45,12 +45,11 @@ use Behat\Mink\Element\Element;
 final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 {
     use \VuFindTest\Feature\LiveDatabaseTrait;
+    use \VuFindTest\Feature\RetryClickTrait;
     use \VuFindTest\Feature\UserCreationTrait;
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -59,8 +58,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get a reference to a standard search results page.
-     *
-     * @return Element
      */
     protected function getSearchResultsPage(): Element
     {
@@ -79,8 +76,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      * and then running a search.
      *
      * @param array $extraConfig Extra config settings
-     *
-     * @return Element
      */
     protected function setUpGenericBulkTest($extraConfig = []): Element
     {
@@ -93,19 +88,18 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Assert that the "no items were selected" message is visible in the
-     * lightbox.
+     * Open a lightbox and assert that the "no items were selected" message is visible in the lightbox.
      *
-     * @param Element $page Page element
-     *
-     * @return void
+     * @param Element $page           Page element
+     * @param string  $buttonSelector CSS selector for the element to click
      */
-    protected function checkForNonSelectedMessage(Element $page): void
+    protected function openLightboxAndCheckForNonSelectedMessage(Element $page, string $buttonSelector): void
     {
-        $this->assertEquals(
+        $alert = $this->openLightboxAndFindCss($page, $buttonSelector, '.modal-body .alert-danger');
+        $this->assertSame(
             'No items were selected. '
             . 'Please click on a checkbox next to an item and try again.',
-            $this->findCssAndGetText($page, '.modal-body .alert-danger')
+            $alert->getText()
         );
     }
 
@@ -116,12 +110,10 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      * @param Element $page  Page element
      * @param int     $count Number of selected items
      * @param int     $limit Action limit
-     *
-     * @return void
      */
     protected function checkForLimitExceededMessage(Element $page, $count, $limit): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'Selection of ' . $count . ' items exceeds the limit of '
             . $limit . ' for this action. Please select fewer items.',
             $this->findCssAndGetText($page, '.modal-body .alert-danger')
@@ -132,8 +124,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
      * Assert that the "login required" message is visible in the lightbox.
      *
      * @param Element $page Page element
-     *
-     * @return void
      */
     protected function checkForLoginMessage(Element $page): void
     {
@@ -147,16 +137,13 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the email control works.
-     *
-     * @return void
      */
     public function testBulkEmail(): void
     {
         $page = $this->setUpGenericBulkTest();
 
         // First try clicking without selecting anything:
-        $this->clickCss($page, '#ribbon-email');
-        $this->checkForNonSelectedMessage($page);
+        $this->openLightboxAndCheckForNonSelectedMessage($page, '#ribbon-email');
         $this->closeLightbox($page, true);
 
         // Now do it for real -- we should get a login prompt.
@@ -180,7 +167,7 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
         );
         $this->clickCss($page, '.modal-body .btn.btn-primary');
         $this->waitForPageLoad($page);
-        $this->assertEquals(
+        $this->assertSame(
             'Your item(s) were emailed',
             $this->findCssAndGetText($page, '.modal-body .alert-success')
         );
@@ -188,18 +175,14 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the save control works.
-     *
-     * @depends testBulkEmail
-     *
-     * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBulkEmail')]
     public function testBulkSave(): void
     {
         $page = $this->setUpGenericBulkTest();
 
         // First try clicking without selecting anything:
-        $this->clickCss($page, '#ribbon-save');
-        $this->checkForNonSelectedMessage($page);
+        $this->openLightboxAndCheckForNonSelectedMessage($page, '#ribbon-save');
         $this->closeLightbox($page, true);
 
         // Now do it for real -- we should get a login prompt.
@@ -215,14 +198,14 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
         // Save the favorites.
         $this->waitForPageLoad($page);
         $this->clickCss($page, '.modal-body input[name=submitButton]');
-        $this->assertEquals(
+        $this->assertSame(
             'Your item(s) were saved successfully. Go to List.',
             $this->findCssAndGetText($page, '.modal-body .alert-success')
         );
         // Make sure the link in the success message contains a valid list ID:
         $result = $this->findCss($page, '.modal-body .alert-success a');
         $this->assertMatchesRegularExpression(
-            '|href="[^"]*/MyResearch/MyList/[0-9]+"|',
+            '|href="[^"]*/Lists/List/[0-9]+"|',
             $result->getOuterHtml()
         );
 
@@ -232,15 +215,13 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that we can bulk-delete records from a favorites list.
-     *
-     * @return void
-     *
-     * @depends testBulkSave
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBulkSave')]
     public function testBulkDeleteFromList(): void
     {
         // Log in to account that owns the list:
         $session = $this->getMinkSession();
+        // Use old path intentionally:
         $session->visit($this->getVuFindUrl() . '/MyResearch/Favorites');
         $page = $session->getPage();
         $this->fillInLoginForm($page, 'username1', 'test', false);
@@ -252,8 +233,7 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
         $this->waitForPageLoad($page);
 
         // First try clicking without selecting anything:
-        $this->clickCss($page, 'button[name="delete"]');
-        $this->checkForNonSelectedMessage($page);
+        $this->openLightboxAndCheckForNonSelectedMessage($page, 'button[name="delete"]');
         $this->closeLightbox($page, true);
 
         // Now do it for real:
@@ -262,74 +242,164 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
         $this->waitForPageLoad($page);
 
         // Confirm contents of confirmation box:
-        $this->assertEquals(
+        $this->assertSame(
             'Title: Journal of rational emotive therapy : Title: Rational living.',
             $this->findCssAndGetText($page, '#modal ul.record-list')
         );
         $this->clickCss($page, '#modal input[type="submit"]');
         $this->waitForPageLoad($page);
 
-        // If all records were deleted, success message should be visible in
-        // lightbox, and delete button should be gone after lightbox is closed.
-        $this->assertEquals(
+        // If all records were deleted, success message should be visible, and delete button should be gone after
+        // lightbox is closed.
+        $this->waitForLightboxHidden();
+        $this->assertSame(
             'Your saved item(s) were deleted.',
-            $this->findCssAndGetText($page, '.modal .alert-success')
+            $this->findCssAndGetText($page, '.alert-success')
         );
+        $this->unFindCss($page, 'button[name="delete"]');
+    }
+
+    /**
+     * Data provider to allow testing of top or bottom controls.
+     */
+    public static function topOrBottomProvider(): \Iterator
+    {
+        yield 'top button' => [''];
+        yield 'bottom button' => ['bottom_'];
+    }
+
+    /**
+     * Test that the cite control works.
+     *
+     * @param string $idPrefix Prefix for bulk control IDs.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('topOrBottomProvider')]
+    public function testBulkCite(string $idPrefix): void
+    {
+        $page = $this->setUpGenericBulkTest();
+        $buttonSelector = '#' . $idPrefix . 'ribbon-cite';
+
+        // Check that the bulk option does not exist if it is disabled.
+        $this->unFindCss($page, $buttonSelector);
+
+        // Enable bulk citation with one available format
+        $page = $this->setUpGenericBulkTest(
+            ['config' => ['Citation' => ['search_bulk' => true, 'formats' => 'APA']]]
+        );
+
+        // First try clicking without selecting anything:
+        $this->openLightboxAndCheckForNonSelectedMessage($page, $buttonSelector);
         $this->closeLightbox($page, true);
-        $this->unfindCss($page, 'button[name="delete"]');
+
+        // Now do it for real -- we should get a lightbox prompt.
+        $page->find('css', '#' . $idPrefix . 'addFormCheckboxSelectAll')->check();
+        $this->waitStatement('$("input.checkbox-select-item:checked").length === 2');
+        $this->clickCss($page, $buttonSelector);
+
+        // Check that citations are rendered
+        $this->waitForPageLoad($page);
+        $this->assertSame(
+            'APA (7th ed.) Citation:',
+            $this->findCssAndGetText($page, '#modal h3')
+        );
+        $this->assertStringContainsString(
+            'Institute for Rational-Emotive Therapy',
+            $this->findCssAndGetText($page, '#modal #citation-APA-0')
+        );
+        $this->assertStringContainsString(
+            'Institute for Rational-Emotive Therapy',
+            $this->findCssAndGetText($page, '#modal #citation-APA-1')
+        );
+
+        // Enable bulk citation with multiple available formats
+        $page = $this->setUpGenericBulkTest(
+            ['config' => ['Citation' => ['search_bulk' => true, 'formats' => 'APA,Chicago,MLA']]]
+        );
+
+        // Check that citations are rendered in tabs
+        $page->find('css', '#' . $idPrefix . 'addFormCheckboxSelectAll')->check();
+        $this->waitStatement('$("input.checkbox-select-item:checked").length === 2');
+        $this->clickCss($page, $buttonSelector);
+        $this->waitForPageLoad($page);
+        foreach (['APA', 'Chicago', 'MLA'] as $format) {
+            $this->findCss($page, '#modal #tab-button-' . $format);
+            $this->assertStringContainsString(
+                'Institute for Rational-Emotive Therapy',
+                $this->findCssAndGetText($page, '#modal .tab-pane #citation-' . $format . '-0')
+            );
+            $this->assertStringContainsString(
+                'Institute for Rational-Emotive Therapy',
+                $this->findCssAndGetText($page, '#modal .tab-pane #citation-' . $format . '-1')
+            );
+        }
     }
 
     /**
      * Test that the export control works.
      *
-     * @return void
+     * @param string $idPrefix Prefix for bulk control IDs.
      */
-    public function testBulkExport(): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('topOrBottomProvider')]
+    public function testBulkExport(string $idPrefix): void
     {
+        $session = $this->getMinkSession();
         $page = $this->setUpGenericBulkTest();
-        $button = $this->findCss($page, '#ribbon-export');
+        $buttonSelector = '#' . $idPrefix . 'ribbon-export';
 
         // First try clicking without selecting anything:
-        $button->click();
-        $this->checkForNonSelectedMessage($page);
+        $this->openLightboxAndCheckForNonSelectedMessage($page, $buttonSelector);
         $this->closeLightbox($page, true);
 
         // Now do it for real -- we should get a lightbox prompt.
-        $page->find('css', '#addFormCheckboxSelectAll')->check();
-        $button->click();
+        $page->find('css', '#' . $idPrefix . 'addFormCheckboxSelectAll')->check();
+        $this->waitStatement('$("input.checkbox-select-item:checked").length === 2');
+        $this->clickCss($page, $buttonSelector);
 
         // Select EndNote option
-        $select = $this->findCss($page, '#format');
+        try {
+            // We don't want to wait the full default timeout here since that wastes a lot
+            // of time if a click failed to register; however, we shouldn't wait for too
+            // short of a time, or else a slow response can break the test by causing a
+            // double form submission.
+            $select = $this->findCss($page, '#format', 1500);
+        } catch (\Exception $e) {
+            $this->retryClickWithResizedWindow($session, $page, $buttonSelector);
+            $select = $this->findCss($page, '#format');
+        }
         $select->selectOption('EndNote');
 
         // Do the export:
-        $submit = $this->findCss($page, '.modal-body input[name=submitButton]');
-        $submit->click();
-        $result = $this->findCss($page, '.modal-body .alert .text-center .btn');
-        $this->assertEquals('Download File', $result->getText());
+        $this->clickCss($page, '.form-cart-export input[name=submitButton]');
+        $buttonText = $this->findCssAndGetText($page, '.alert .text-center .btn');
+        $this->assertSame('Download File', $buttonText);
     }
 
     /**
      * Test that the print control works.
      *
-     * @return void
+     * @param string $idPrefix Prefix for bulk control IDs.
      */
-    public function testBulkPrint(): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('topOrBottomProvider')]
+    public function testBulkPrint(string $idPrefix): void
     {
         $session = $this->getMinkSession();
         $page = $this->setUpGenericBulkTest();
-        $button = $this->findCss($page, '#ribbon-print');
+        $buttonSelector = '#' . $idPrefix . 'ribbon-print';
 
         // First try clicking without selecting anything:
-        $button->click();
-        $this->checkForNonSelectedMessage($page);
+        $this->openLightboxAndCheckForNonSelectedMessage($page, $buttonSelector);
         $page->find('css', '.modal-body .btn')->click();
 
         // Now do it for real -- we should get redirected.
-        $page->find('css', '#addFormCheckboxSelectAll')->check();
-        $button->click();
+        $page->find('css', '#' . $idPrefix . 'addFormCheckboxSelectAll')->check();
+        $this->waitStatement('$("input.checkbox-select-item:checked").length === 2');
+        $this->clickCss($page, $buttonSelector);
         [, $params] = explode('?', $session->getCurrentUrl());
-        $this->assertEquals(
+        if (str_starts_with($params, 'lookfor')) {
+            $this->retryClickWithResizedWindow($session, $page, $buttonSelector);
+            [, $params] = explode('?', $session->getCurrentUrl());
+        }
+        $this->assertSame(
             'print=true&id[]=Solr|testsample1&id[]=Solr|testsample2',
             str_replace(['%5B', '%5D', '%7C'], ['[', ']', '|'], $params)
         );
@@ -337,9 +407,8 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the print control works.
-     *
-     * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBulkEmail')]
     public function testBulkActionLimits(): void
     {
         $session = $this->getMinkSession();
@@ -348,6 +417,7 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
                 'BulkActions' => [
                     'limits' => [
                         'default' => 1,
+                        'cite' => 1,
                         'email' => 1,
                         'export' => 2,
                         'print' => 1,
@@ -358,6 +428,9 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
                 'Export' => [
                     'EndNote' => 'record,bulk',
                     'MARC' => 'record,bulk',
+                ],
+                'Citation' => [
+                    'search_bulk' => true,
                 ],
             ],
             'export' => [
@@ -375,6 +448,12 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
         // check email limit
         $this->clickCss($page, '#ribbon-email');
+        $this->waitForPageLoad($page);
+        $this->checkForLimitExceededMessage($page, 2, 1);
+        $this->closeLightbox($page, true);
+
+        // check cite limit
+        $this->clickCss($page, '#ribbon-cite');
         $this->waitForPageLoad($page);
         $this->checkForLimitExceededMessage($page, 2, 1);
         $this->closeLightbox($page, true);
@@ -397,7 +476,7 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
         // Save the favorites.
         $this->waitForPageLoad($page);
         $this->clickCss($page, '.modal-body input[name=submitButton]');
-        $this->assertEquals(
+        $this->assertSame(
             'Your item(s) were saved successfully. Go to List.',
             $this->findCssAndGetText($page, '.modal-body .alert-success')
         );
@@ -420,13 +499,13 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
         $select->selectOption('MARC');
         $submit = $this->findCss($page, '.modal-body input[name=submitButton]');
         $submit->click();
-        $this->assertEquals(
+        $this->assertSame(
             'Download File',
             $this->findCssAndGetText($page, '.modal-body .alert .text-center .btn')
         );
 
         // check delete limit exceeded
-        $session->visit($this->getVuFindUrl() . '/MyResearch/Favorites');
+        $session->visit($this->getVuFindUrl() . '/Lists/AllItems');
         $page = $session->getPage();
         $this->waitForPageLoad($page);
 
@@ -443,8 +522,6 @@ final class BulkTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

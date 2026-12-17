@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Factory for Login token authentication
+ * Factory for Login token authentication.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Authentication
@@ -31,15 +31,15 @@ namespace VuFind\Auth;
 
 use BrowscapPHP\Browscap;
 use Laminas\Cache\Psr\SimpleCache\SimpleCacheDecorator;
-use Laminas\Log\PsrLoggerAdapter;
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
+use VuFind\Db\Service\LoginTokenServiceInterface;
 use VuFind\Db\Service\UserServiceInterface;
 
 /**
- * Factory for login token authentication
+ * Factory for login token authentication.
  *
  * @category VuFind
  * @package  Authentication
@@ -50,14 +50,14 @@ use VuFind\Db\Service\UserServiceInterface;
 class LoginTokenManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
 {
     /**
-     * Service manager
+     * Service manager.
      *
      * @var ContainerInterface
      */
     protected $container;
 
     /**
-     * Create an object
+     * Create an object.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -73,22 +73,20 @@ class LoginTokenManagerFactory implements \Laminas\ServiceManager\Factory\Factor
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
-        array $options = null
+        ?array $options = null
     ) {
         if (!empty($options)) {
-            throw new \Exception('Unexpected options sent to factory.');
+            throw new \Exception('Unexpected options passed to factory.');
         }
         $this->container = $container;
 
+        $dbServiceManager = $container->get(\VuFind\Db\Service\PluginManager::class);
         return new $requestedName(
-            $container->get(\VuFind\Config\PluginManager::class)
-                ->get('config'),
-            $container->get(\VuFind\Db\Service\PluginManager::class)
-                ->get(UserServiceInterface::class),
-            $container->get(\VuFind\Db\Table\PluginManager::class)
-                ->get('logintoken'),
+            $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('config'),
+            $dbServiceManager->get(UserServiceInterface::class),
+            $dbServiceManager->get(LoginTokenServiceInterface::class),
             $container->get(\VuFind\Cookie\CookieManager::class),
-            $container->get(\Laminas\Session\SessionManager::class),
+            $container->get(\Laminas\Session\ManagerInterface::class),
             $container->get(\VuFind\Mailer\Mailer::class),
             $container->get('ViewRenderer'),
             [$this, 'getBrowscap']
@@ -96,14 +94,12 @@ class LoginTokenManagerFactory implements \Laminas\ServiceManager\Factory\Factor
     }
 
     /**
-     * Create a Browscap instance
-     *
-     * @return Browscap
+     * Create a Browscap instance.
      */
     public function getBrowscap(): Browscap
     {
         $cache = new SimpleCacheDecorator($this->container->get(\VuFind\Cache\Manager::class)->getCache('browscap'));
-        $logger = new PsrLoggerAdapter($this->container->get(\VuFind\Log\Logger::class));
+        $logger = $this->container->get(\VuFind\Log\Logger::class);
         return new Browscap($cache, $logger);
     }
 }

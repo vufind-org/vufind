@@ -1,7 +1,7 @@
 <?php
 
 /**
- * PermissionManager Test Class
+ * PermissionManager Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -32,7 +32,7 @@ namespace VuFindTest\Role;
 use VuFind\Role\PermissionManager;
 
 /**
- * PermissionManager Test Class
+ * PermissionManager Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -44,10 +44,8 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Sample configuration with various config options.
-     *
-     * @var array
      */
-    protected $permissionConfig = [
+    protected array $permissionConfig = [
         'permission.all' => [
             'permission' => 'everyone',
         ],
@@ -62,11 +60,21 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
     ];
 
     /**
-     * Test a non existent permission section
-     *
-     * @return void
+     * Test getAllConfiguredPermissions().
      */
-    public function testNonExistentPermission()
+    public function testGetAllConfiguredPermissions(): void
+    {
+        $pm = new PermissionManager($this->permissionConfig);
+        $this->assertSame(
+            ['everyone', 'nobody', 'everyoneArray', 'everyoneArray2'],
+            $pm->getAllConfiguredPermissions()
+        );
+    }
+
+    /**
+     * Test a non existent permission section.
+     */
+    public function testNonExistentPermission(): void
     {
         $pm = new PermissionManager($this->permissionConfig);
 
@@ -74,11 +82,9 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test an existing permission section
-     *
-     * @return void
+     * Test an existing permission section.
      */
-    public function testExistentPermission()
+    public function testExistentPermission(): void
     {
         $pm = new PermissionManager($this->permissionConfig);
 
@@ -86,11 +92,9 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test an existing permission section in an array
-     *
-     * @return void
+     * Test an existing permission section in an array.
      */
-    public function testExistentPermissionInArray()
+    public function testExistentPermissionInArray(): void
     {
         $pm = new PermissionManager($this->permissionConfig);
 
@@ -98,36 +102,28 @@ class PermissionManagerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test a granted permission
-     *
-     * @return void
+     * Test a granted permission.
      */
-    public function testGrantedPermission()
+    public function testGrantedPermission(): void
     {
         $pm = new PermissionManager($this->permissionConfig);
-        $mockAuth = $this->getMockBuilder(\LmcRbacMvc\Service\AuthorizationService::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $mockAuth->expects($this->any())->method('isGranted')
-            ->will($this->returnValue(true));
+        $mockAuth = $this->createMock(\VuFind\Service\AuthorizationService::class);
+        $mockAuth->method('isGranted')->willReturn(true);
         $pm->setAuthorizationService($mockAuth);
 
         $this->assertEquals(true, $pm->isAuthorized('permission.everyone'));
     }
 
     /**
-     * Test a denied permission
+     * Test a denied permission.
      *
      * @return void
      */
     public function testDeniedPermission()
     {
         $pm = new PermissionManager($this->permissionConfig);
-        $mockAuth = $this->getMockBuilder(\LmcRbacMvc\Service\AuthorizationService::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $mockAuth->expects($this->any())->method('isGranted')
-            ->will($this->returnValue(false));
+        $mockAuth = $this->createMock(\VuFind\Service\AuthorizationService::class);
+        $mockAuth->method('isGranted')->willReturn(false);
         $pm->setAuthorizationService($mockAuth);
 
         $this->assertEquals(false, $pm->isAuthorized('permission.nobody'));

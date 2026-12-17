@@ -1,7 +1,7 @@
 <?php
 
 /**
- * EDS API Params
+ * EDS API Params.
  *
  * PHP version 8
  *
@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  EBSCO
@@ -31,12 +31,11 @@
 
 namespace VuFind\Search\EDS;
 
+use VuFind\Config\ConfigManagerInterface;
 use VuFindSearch\ParamBag;
 
-use function count;
-
 /**
- * EDS API Params
+ * EDS API Params.
  *
  * @category VuFind
  * @package  EBSCO
@@ -48,99 +47,85 @@ use function count;
 class Params extends AbstractEDSParams
 {
     /**
-     * Settings for the date facet only
-     *
-     * @var array
+     * Fields that the EDS API will always filter multiple values using OR, not AND.
      */
-    protected $dateFacetSettings = [];
+    protected array $forcedOrFields = [
+        'ContentProvider',
+        'SourceType',
+    ];
 
     /**
-     * Additional filters to display as side facets
-     *
-     * @var array
+     * Settings for the date facet only.
      */
-    protected $extraFilterList = [];
+    protected array $dateFacetSettings = [];
+
+    /**
+     * Additional filters to display as side facets.
+     */
+    protected array $extraFilterList = [];
 
     /**
      * Config sections to search for facet labels if no override configuration
      * is set.
-     *
-     * @var array
      */
-    protected $defaultFacetLabelSections
+    protected array $defaultFacetLabelSections
         = ['FacetsTop', 'Facets'];
 
     /**
      * Config sections to search for checkbox facet labels if no override
      * configuration is set.
-     *
-     * @var array
      */
-    protected $defaultFacetLabelCheckboxSections = ['CheckboxFacets'];
+    protected array $defaultFacetLabelCheckboxSections = ['CheckboxFacets'];
 
     /**
-     * Facet settings
-     *
-     * @var array
+     * Facet settings.
      */
-    protected $fullFacetSettings = [];
+    protected array $fullFacetSettings = [];
 
     /**
      * A flag indicating whether limiters and expanders have been added to the
      * checkbox facets. Used to defer adding them (and accessing the API) until
      * necessary.
-     *
-     * @var bool
      */
-    protected $checkboxFacetsAugmented = false;
+    protected bool $checkboxFacetsAugmented = false;
 
     /**
-     * Default query adapter class (override to use EDS version)
-     *
-     * @var string
+     * Default query adapter class (override to use EDS version).
      */
-    protected $queryAdapterClass = QueryAdapter::class;
+    protected string $queryAdapterClass = QueryAdapter::class;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param \VuFind\Search\Base\Options  $options      Options to use
-     * @param \VuFind\Config\PluginManager $configLoader Config loader
+     * @param \VuFind\Search\Base\Options $options       Options to use
+     * @param ConfigManagerInterface      $configManager Config manager
      */
-    public function __construct($options, \VuFind\Config\PluginManager $configLoader)
+    public function __construct(\VuFind\Search\Base\Options $options, ConfigManagerInterface $configManager)
     {
-        parent::__construct($options, $configLoader);
+        parent::__construct($options, $configManager);
     }
 
     /**
-     * Pull the search parameters
+     * Pull the search parameters.
      *
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
-    public function initFromRequest($request)
+    public function initFromRequest(array $request): void
     {
         parent::initFromRequest($request);
 
         //make sure that the searchmode parameter is set
-        $searchmode = $request->get('searchmode');
+        $searchmode = $request['searchmode'] ?? null;
         if (isset($searchmode)) {
             $this->getOptions()->setSearchMode($searchmode);
-        } else {
-            //get default search mode and set as a hidden filter
-            $defaultSearchMode = $this->getOptions()->getDefaultMode();
-            $this->getOptions()->setSearchMode($defaultSearchMode);
         }
     }
 
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
-    public function getBackendParameters()
+    public function getBackendParameters(): ParamBag
     {
         $backendParams = new ParamBag();
 
@@ -156,13 +141,11 @@ class Params extends AbstractEDSParams
             $backendParams->set('highlight', true);
         }
 
-        $view = $this->getEdsView();
+        $view = $this->getEbscoView();
         $backendParams->set('view', $view);
 
         $mode = $options->getSearchMode();
-        if (isset($mode)) {
-            $backendParams->set('searchMode', $mode);
-        }
+        $backendParams->set('searchMode', $mode);
 
         $this->createBackendFilterParameters($backendParams);
 
@@ -170,26 +153,13 @@ class Params extends AbstractEDSParams
     }
 
     /**
-     * Return the value for which search view we use
-     *
-     * @return string
-     */
-    public function getEdsView()
-    {
-        $viewArr = explode('|', $this->view ?? '');
-        return (1 < count($viewArr)) ? $viewArr[1] : $this->options->getEdsView();
-    }
-
-    /**
      * Add a field to facet on.
      *
-     * @param string $newField Field name
-     * @param string $newAlias Optional on-screen display label
-     * @param bool   $ored     Should we treat this as an ORed facet?
-     *
-     * @return void
+     * @param string  $newField Field name
+     * @param ?string $newAlias Optional on-screen display label
+     * @param bool    $ored     Should we treat this as an ORed facet?
      */
-    public function addFacet($newField, $newAlias = null, $ored = false)
+    public function addFacet(string $newField, ?string $newAlias = null, bool $ored = false): void
     {
         // Save the full field name (which may include extra parameters);
         // we'll need these to do the proper search using the EDS class:
@@ -210,10 +180,8 @@ class Params extends AbstractEDSParams
     /**
      * Get the full facet settings stored by addFacet -- these may include extra
      * parameters needed by the search results class.
-     *
-     * @return array
      */
-    public function getFullFacetSettings()
+    public function getFullFacetSettings(): array
     {
         return $this->fullFacetSettings;
     }
@@ -221,14 +189,19 @@ class Params extends AbstractEDSParams
     /**
      * Get a user-friendly string to describe the provided facet field.
      *
-     * @param string $field   Facet field name.
-     * @param string $value   Facet value.
-     * @param string $default Default field name (null for default behavior).
+     * @param string  $field               Facet field name.
+     * @param ?string $value               Facet value.
+     * @param ?string $default             Default field name (null for default behavior).
+     * @param bool    $allowCheckboxFacets Should checkbox facet labels be allowed too?
      *
-     * @return string         Human-readable description of field.
+     * @return string Human-readable description of field.
      */
-    public function getFacetLabel($field, $value = null, $default = null)
-    {
+    public function getFacetLabel(
+        string $field,
+        ?string $value = null,
+        ?string $default = null,
+        bool $allowCheckboxFacets = true
+    ): string {
         // Also store Limiter/Search Mode IDs/Values in the config file
         if (str_starts_with($field, 'LIMIT|')) {
             $facetId = substr($field, 6);
@@ -237,27 +210,23 @@ class Params extends AbstractEDSParams
         } else {
             $facetId = $field;
         }
-        return parent::getFacetLabel($facetId, $value, $default ?: $facetId);
+        return parent::getFacetLabel($facetId, $value, $default ?: $facetId, $allowCheckboxFacets);
     }
 
     /**
      * Get the date facet settings stored by addFacet.
-     *
-     * @return array
      */
-    public function getDateFacetSettings()
+    public function getDateFacetSettings(): array
     {
         return $this->dateFacetSettings;
     }
 
     /**
-     * Populate common limiters as checkbox facets
+     * Populate common limiters as checkbox facets.
      *
      * @param Options $options Options
-     *
-     * @return void
      */
-    public function addLimitersAsCheckboxFacets(Options $options)
+    public function addLimitersAsCheckboxFacets(Options $options): void
     {
         $ssLimiters = $options->getSearchScreenLimiters();
         foreach ($ssLimiters as $ssLimiter) {
@@ -270,13 +239,11 @@ class Params extends AbstractEDSParams
     }
 
     /**
-     * Populate expanders as checkbox facets
+     * Populate expanders as checkbox facets.
      *
      * @param Options $options Options
-     *
-     * @return void
      */
-    public function addExpandersAsCheckboxFacets(Options $options)
+    public function addExpandersAsCheckboxFacets(Options $options): void
     {
         $availableExpanders = $options->getSearchScreenExpanders();
         foreach ($availableExpanders as $expander) {
@@ -289,30 +256,13 @@ class Params extends AbstractEDSParams
     }
 
     /**
-     * Basic 'getter' for list of available view options.
-     *
-     * @return array
-     */
-    public function getViewList()
-    {
-        $list = [];
-        foreach ($this->getOptions()->getViewOptions() as $key => $value) {
-            $list[$key] = [
-                'desc' => $value,
-                'selected' => ($key == $this->getView() . '|' . $this->getEdsView()),
-            ];
-        }
-        return $list;
-    }
-
-    /**
      * Override for build a string for onscreen display showing the
      *   query used in the search. It will include field level operators instead
-     *   of group operators (Since EDS only uses one group.)
+     *   of group operators (Since EDS only uses one group.).
      *
      * @return string user friendly version of 'query'
      */
-    public function getDisplayQuery()
+    public function getDisplayQuery(): string
     {
         // Set up callbacks:
         $translate = [$this, 'translate'];
@@ -323,9 +273,7 @@ class Params extends AbstractEDSParams
     }
 
     /**
-     * Return checkbox facets without any processing
-     *
-     * @return array
+     * Return checkbox facets without any processing.
      */
     protected function getRawCheckboxFacets(): array
     {
@@ -335,9 +283,7 @@ class Params extends AbstractEDSParams
 
     /**
      * Augment checkbox facets with limiters and expanders retrieved from the API
-     * info
-     *
-     * @return void
+     * info.
      */
     protected function augmentCheckboxFacets(): void
     {

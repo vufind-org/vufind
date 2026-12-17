@@ -1,7 +1,7 @@
 <?php
 
 /**
- * CSV Importer Configuration Test Class
+ * CSV Importer Configuration Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -32,7 +32,7 @@ namespace VuFindTest\CSV;
 use VuFind\CSV\ImporterConfig;
 
 /**
- * CSV Importer Configuration Test Class
+ * CSV Importer Configuration Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -44,32 +44,26 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test that options sent to the constructor are respected.
-     *
-     * @return void
      */
     public function testConstructorOptions(): void
     {
         $config = new ImporterConfig(['batchSize' => 7, 'encoding' => 'foo']);
-        $this->assertEquals(7, $config->getBatchSize());
-        $this->assertEquals('foo', $config->getEncoding());
+        $this->assertSame(7, $config->getBatchSize());
+        $this->assertSame('foo', $config->getEncoding());
     }
 
     /**
      * Test that defaults are set if no options are provided to constructor.
-     *
-     * @return void
      */
     public function testConstructorDefaults(): void
     {
         $config = new ImporterConfig();
-        $this->assertEquals(100, $config->getBatchSize());
-        $this->assertEquals('UTF-8', $config->getEncoding());
+        $this->assertSame(100, $config->getBatchSize());
+        $this->assertSame('UTF-8', $config->getEncoding());
     }
 
     /**
      * Test column configuration merging behavior.
-     *
-     * @return void
      */
     public function testColumnConfigurationMerging(): void
     {
@@ -80,7 +74,7 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
         $config->configureColumn(0, ['bar' => 'baz']);
         // Override the first value:
         $config->configureColumn(0, ['foo' => 'bar2']);
-        $this->assertEquals(
+        $this->assertSame(
             ['foo' => 'bar2', 'bar' => 'baz'],
             $config->getColumn(0)
         );
@@ -88,8 +82,6 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test field configuration merging behavior.
-     *
-     * @return void
      */
     public function testFieldConfigurationMerging(): void
     {
@@ -100,7 +92,7 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
         $config->configureField('test', ['bar' => 'baz']);
         // Override the first value:
         $config->configureField('test', ['foo' => 'bar2']);
-        $this->assertEquals(
+        $this->assertSame(
             ['foo' => 'bar2', 'bar' => 'baz'],
             $config->getField('test')
         );
@@ -109,8 +101,6 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
     /**
      * Confirm that adding a column to field mapping adds the field
      * to the field list.
-     *
-     * @return void
      */
     public function testColumnFieldConfiguration(): void
     {
@@ -119,13 +109,11 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
         $config->configureColumn(0, ['field' => 'foo']);
         // Test array of values
         $config->configureColumn(1, ['field' => ['bar', 'baz']]);
-        $this->assertEquals(['foo', 'bar', 'baz'], $config->getAllFields());
+        $this->assertSame(['foo', 'bar', 'baz'], $config->getAllFields());
     }
 
     /**
      * Test retrieval of hard-coded field values.
-     *
-     * @return void
      */
     public function testGetFixedFieldValues(): void
     {
@@ -140,8 +128,6 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getOutstandingCallbacks.
-     *
-     * @return void
      */
     public function testGetOutstandingCallbacks(): void
     {
@@ -151,7 +137,7 @@ class ImporterConfigTest extends \PHPUnit\Framework\TestCase
         $config->configureField('baz', []);
         // If foo has already been called, bar is the only other value with
         // callbacks, so that is the only value returned.
-        $this->assertEquals(
+        $this->assertSame(
             ['bar'],
             array_values($config->getOutstandingCallbacks(['foo']))
         );

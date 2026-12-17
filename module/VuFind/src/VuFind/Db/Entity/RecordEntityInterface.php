@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for record table
+ * Entity model interface for record table.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Database
@@ -29,8 +29,10 @@
 
 namespace VuFind\Db\Entity;
 
+use DateTime;
+
 /**
- * Entity model interface for record table
+ * Entity model interface for record table.
  *
  * @category VuFind
  * @package  Database
@@ -40,4 +42,68 @@ namespace VuFind\Db\Entity;
  */
 interface RecordEntityInterface extends EntityInterface
 {
+    /**
+     * Get identifier (returns null for an uninitialized or non-persisted object).
+     */
+    public function getId(): ?int;
+
+    /**
+     * Get record id.
+     */
+    public function getRecordId(): ?string;
+
+    /**
+     * Set record id.
+     *
+     * @param ?string $recordId Record id
+     */
+    public function setRecordId(?string $recordId): static;
+
+    /**
+     * Get record source.
+     */
+    public function getSource(): ?string;
+
+    /**
+     * Set record source.
+     *
+     * @param ?string $recordSource Record source
+     */
+    public function setSource(?string $recordSource): static;
+
+    /**
+     * Get record version.
+     */
+    public function getVersion(): string;
+
+    /**
+     * Set record version.
+     *
+     * @param string $recordVersion Record version
+     */
+    public function setVersion(string $recordVersion): static;
+
+    /**
+     * Get record data.
+     */
+    public function getData(): ?string;
+
+    /**
+     * Set record data.
+     *
+     * @param ?string $recordData Record data
+     */
+    public function setData(?string $recordData): static;
+
+    /**
+     * Get updated date.
+     */
+    public function getUpdated(): DateTime;
+
+    /**
+     * Set updated date.
+     *
+     * @param DateTime $dateTime Updated date
+     */
+    public function setUpdated(DateTime $dateTime): static;
 }

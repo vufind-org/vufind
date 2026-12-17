@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -57,8 +57,6 @@ class VisualizationTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Run the basic visualization test procedure; this allows us to do the same
      * checks in multiple configuration contexts.
-     *
-     * @return void
      */
     protected function doVisualizationCheck(): void
     {
@@ -77,8 +75,6 @@ class VisualizationTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that visualization results display correctly.
-     *
-     * @return void
      */
     public function testVisualization(): void
     {
@@ -89,8 +85,6 @@ class VisualizationTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test that visualization results display correctly even when no other
      * recommendation modules are active.
-     *
-     * @return void
      */
     public function testVisualizationWithoutSideFacets(): void
     {

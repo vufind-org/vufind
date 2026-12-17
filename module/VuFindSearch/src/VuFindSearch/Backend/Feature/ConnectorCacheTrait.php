@@ -21,8 +21,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -36,7 +36,7 @@ namespace VuFindSearch\Backend\Feature;
 use Laminas\Cache\Storage\Adapter\Memcached;
 use Laminas\Cache\Storage\StorageInterface;
 use Laminas\Http\Client as HttpClient;
-use Laminas\Log\LoggerInterface;
+use Psr\Log\LoggerInterface;
 
 /**
  * Caching support trait for connectors.
@@ -50,14 +50,14 @@ use Laminas\Log\LoggerInterface;
 trait ConnectorCacheTrait
 {
     /**
-     * Request cache
+     * Request cache.
      *
      * @var StorageInterface
      */
     protected $cache = null;
 
     /**
-     * Set the cache storage
+     * Set the cache storage.
      *
      * @param StorageInterface $cache Cache
      *
@@ -69,11 +69,9 @@ trait ConnectorCacheTrait
     }
 
     /**
-     * Create a cache key from client's request state
+     * Create a cache key from client's request state.
      *
      * @param HttpClient $client HTTP Client
-     *
-     * @return string
      */
     public function getCacheKey(HttpClient $client): string
     {
@@ -81,7 +79,7 @@ trait ConnectorCacheTrait
     }
 
     /**
-     * Get a request from cache if available
+     * Get a request from cache if available.
      *
      * @param string $key Cache key
      *
@@ -105,8 +103,6 @@ trait ConnectorCacheTrait
      *
      * @param string $key      Cache entry key
      * @param mixed  $response Response to be cached
-     *
-     * @return void
      */
     protected function putCachedData(string $key, $response): void
     {
@@ -135,27 +131,23 @@ trait ConnectorCacheTrait
     }
 
     /**
-     * Log a warning message
+     * Log a warning message.
      *
      * @param string $msg Message
-     *
-     * @return void
      */
     protected function logCacheWarning(string $msg): void
     {
         if (($this->logger ?? null) instanceof LoggerInterface) {
-            $this->logger->warn("Cache: $msg");
+            $this->logger->warning("Cache: $msg");
         } else {
             error_log("Warning: Cache: $msg");
         }
     }
 
     /**
-     * Log a debug message
+     * Log a debug message.
      *
      * @param string $msg Message
-     *
-     * @return void
      */
     protected function logCacheDebug(string $msg): void
     {

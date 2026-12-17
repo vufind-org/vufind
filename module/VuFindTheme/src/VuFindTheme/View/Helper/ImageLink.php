@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Image link view helper (extended for VuFind's theme system)
+ * Image link view helper (extended for VuFind's theme system).
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -29,8 +29,11 @@
 
 namespace VuFindTheme\View\Helper;
 
+use VuFind\Application\CurrentContext;
+use VuFind\ServiceManager\Factory\Autowire;
+
 /**
- * Image link view helper (extended for VuFind's theme system)
+ * Image link view helper (extended for VuFind's theme system).
  *
  * @category VuFind
  * @package  View_Helpers
@@ -38,27 +41,25 @@ namespace VuFindTheme\View\Helper;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
  */
-class ImageLink extends \Laminas\View\Helper\AbstractHelper
+class ImageLink
 {
-    /**
-     * Theme information service
-     *
-     * @var \VuFindTheme\ThemeInfo
-     */
-    protected $themeInfo;
+    use RelativePathTrait;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param \VuFindTheme\ThemeInfo $themeInfo Theme information service
+     * @param \VuFindTheme\ThemeInfo $themeInfo   Theme information service
+     * @param string                 $baseUrlPath Path part of base URL
      */
-    public function __construct(\VuFindTheme\ThemeInfo $themeInfo)
-    {
-        $this->themeInfo = $themeInfo;
+    public function __construct(
+        protected \VuFindTheme\ThemeInfo $themeInfo,
+        #[Autowire(container: CurrentContext::class, service: 'BaseUrlPath')]
+        protected string $baseUrlPath,
+    ) {
     }
 
     /**
-     * Returns an image path according the configured theme
+     * Returns an image path according the configured theme.
      *
      * @param string $image image name/path
      *
@@ -66,7 +67,11 @@ class ImageLink extends \Laminas\View\Helper\AbstractHelper
      */
     public function __invoke($image)
     {
-        // Normalize href to account for themes:
+        // If this is an absolute path, return it as-is:
+        if (!$this->isRelativePath($image)) {
+            return $image;
+        }
+        // Otherwise, normalize href to account for themes:
         $relPath = 'images/' . $image;
         $details = $this->themeInfo->findContainingTheme(
             $relPath,
@@ -77,10 +82,9 @@ class ImageLink extends \Laminas\View\Helper\AbstractHelper
             return null;
         }
 
-        $urlHelper = $this->getView()->plugin('url');
         $parts = explode('/', $relPath);
         $encodedRelPath = implode('/', array_map('rawurlencode', $parts));
-        $url = $urlHelper('home') . "themes/{$details['theme']}/" . $encodedRelPath;
+        $url = $this->baseUrlPath . "themes/{$details['theme']}/" . $encodedRelPath;
         $url .= strstr($url, '?') ? '&_=' : '?_=';
         $url .= filemtime($details['path']);
 

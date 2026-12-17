@@ -17,11 +17,11 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
- * @package  Db_Interface
+ * @package  Database
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
@@ -35,49 +35,67 @@ use DateTime;
  * Interface for representing a user account record.
  *
  * @category VuFind
- * @package  Db_Interface
+ * @package  Database
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
  */
-interface UserEntityInterface extends EntityInterface
+
+interface UserEntityInterface extends
+    EntityInterface,
+    ExchangeArrayInterface,
+    \Lmc\Rbac\Identity\IdentityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
-     * Username setter
+     * Username setter.
      *
      * @param string $username Username
-     *
-     * @return UserEntityInterface
      */
-    public function setUsername(string $username): UserEntityInterface;
+    public function setUsername(string $username): static;
 
     /**
      * Get username.
-     *
-     * @return string
      */
     public function getUsername(): string;
+
+    /**
+     * Set raw (unhashed) password (if available). This should only be used when hashing is disabled.
+     *
+     * @param string $password Password
+     */
+    public function setRawPassword(string $password): static;
+
+    /**
+     * Get raw (unhashed) password (if available). This should only be used when hashing is disabled.
+     */
+    public function getRawPassword(): string;
+
+    /**
+     * Set hashed password. This should only be used when hashing is enabled.
+     *
+     * @param ?string $hash Password hash
+     */
+    public function setPasswordHash(?string $hash): static;
+
+    /**
+     * Get hashed password. This should only be used when hashing is enabled.
+     */
+    public function getPasswordHash(): ?string;
 
     /**
      * Set firstname.
      *
      * @param string $firstName New first name
-     *
-     * @return UserEntityInterface
      */
-    public function setFirstname(string $firstName): UserEntityInterface;
+    public function setFirstname(string $firstName): static;
 
     /**
      * Get firstname.
-     *
-     * @return string
      */
     public function getFirstname(): string;
 
@@ -85,15 +103,11 @@ interface UserEntityInterface extends EntityInterface
      * Set lastname.
      *
      * @param string $lastName New last name
-     *
-     * @return UserEntityInterface
      */
-    public function setLastname(string $lastName): UserEntityInterface;
+    public function setLastname(string $lastName): static;
 
     /**
      * Get lastname.
-     *
-     * @return string
      */
     public function getLastname(): string;
 
@@ -101,15 +115,11 @@ interface UserEntityInterface extends EntityInterface
      * Set email.
      *
      * @param string $email Email address
-     *
-     * @return UserEntityInterface
      */
-    public function setEmail(string $email): UserEntityInterface;
+    public function setEmail(string $email): static;
 
     /**
      * Get email.
-     *
-     * @return string
      */
     public function getEmail(): string;
 
@@ -117,102 +127,107 @@ interface UserEntityInterface extends EntityInterface
      * Set pending email.
      *
      * @param string $email New pending email
-     *
-     * @return UserEntityInterface
      */
-    public function setPendingEmail(string $email): UserEntityInterface;
+    public function setPendingEmail(string $email): static;
 
     /**
      * Get pending email.
-     *
-     * @return string
      */
     public function getPendingEmail(): string;
 
     /**
-     * Catalog id setter
+     * Catalog id setter.
      *
      * @param ?string $catId Catalog id
-     *
-     * @return UserEntityInterface
      */
-    public function setCatId(?string $catId): UserEntityInterface;
+    public function setCatId(?string $catId): static;
 
     /**
      * Get catalog id.
-     *
-     * @return ?string
      */
     public function getCatId(): ?string;
 
     /**
-     * Catalog username setter
+     * Catalog username setter.
      *
      * @param ?string $catUsername Catalog username
-     *
-     * @return UserEntityInterface
      */
-    public function setCatUsername(?string $catUsername): UserEntityInterface;
+    public function setCatUsername(?string $catUsername): static;
 
     /**
      * Get catalog username.
-     *
-     * @return ?string
      */
     public function getCatUsername(): ?string;
 
     /**
-     * Home library setter
+     * Home library setter.
      *
      * @param ?string $homeLibrary Home library
-     *
-     * @return UserEntityInterface
      */
-    public function setHomeLibrary(?string $homeLibrary): UserEntityInterface;
+    public function setHomeLibrary(?string $homeLibrary): static;
 
     /**
      * Get home library.
-     *
-     * @return ?string
      */
     public function getHomeLibrary(): ?string;
 
     /**
-     * Raw catalog password setter
+     * Raw catalog password setter.
      *
      * @param ?string $catPassword Cat password
-     *
-     * @return UserEntityInterface
      */
-    public function setRawCatPassword(?string $catPassword): UserEntityInterface;
+    public function setRawCatPassword(?string $catPassword): static;
 
     /**
      * Get raw catalog password.
-     *
-     * @return ?string
      */
     public function getRawCatPassword(): ?string;
 
     /**
-     * Encrypted catalog password setter
+     * Encrypted catalog password setter.
      *
      * @param ?string $passEnc Encrypted password
-     *
-     * @return UserEntityInterface
      */
-    public function setCatPassEnc(?string $passEnc): UserEntityInterface;
+    public function setCatPassEnc(?string $passEnc): static;
 
     /**
      * Get encrypted catalog password.
-     *
-     * @return ?string
      */
     public function getCatPassEnc(): ?string;
 
     /**
-     * Get verification hash for recovery.
+     * Set college.
      *
-     * @return string
+     * @param string $college College
+     */
+    public function setCollege(string $college): static;
+
+    /**
+     * Get college.
+     */
+    public function getCollege(): string;
+
+    /**
+     * Set major.
+     *
+     * @param string $major Major
+     */
+    public function setMajor(string $major): static;
+
+    /**
+     * Get major.
+     */
+    public function getMajor(): string;
+
+    /**
+     * Set verification hash for recovery.
+     *
+     * @param string $hash Hash value to save
+     */
+    public function setVerifyHash(string $hash): static;
+
+    /**
+     * Get verification hash for recovery.
      */
     public function getVerifyHash(): string;
 
@@ -220,29 +235,28 @@ interface UserEntityInterface extends EntityInterface
      * Set active authentication method (if any).
      *
      * @param ?string $authMethod New value (null for none)
-     *
-     * @return UserEntityInterface
      */
-    public function setAuthMethod(?string $authMethod): UserEntityInterface;
+    public function setAuthMethod(?string $authMethod): static;
 
     /**
      * Get active authentication method (if any).
-     *
-     * @return ?string
      */
     public function getAuthMethod(): ?string;
 
     /**
-     * Get last language.
+     * Set last language.
      *
-     * @return string
+     * @param string $lang Last language
+     */
+    public function setLastLanguage(string $lang): static;
+
+    /**
+     * Get last language.
      */
     public function getLastLanguage(): string;
 
     /**
      * Does the user have a user-provided (true) vs. automatically looked up (false) email address?
-     *
-     * @return bool
      */
     public function hasUserProvidedEmail(): bool;
 
@@ -250,24 +264,42 @@ interface UserEntityInterface extends EntityInterface
      * Set the flag indicating whether the email address is user-provided.
      *
      * @param bool $userProvided New value
-     *
-     * @return UserEntityInterface
      */
-    public function setHasUserProvidedEmail(bool $userProvided): UserEntityInterface;
+    public function setHasUserProvidedEmail(bool $userProvided): static;
 
     /**
      * Last login setter.
      *
-     * @param Datetime $dateTime Last login date
-     *
-     * @return UserEntityInterface
+     * @param ?DateTime $dateTime Last login date
      */
-    public function setLastLogin(DateTime $dateTime): UserEntityInterface;
+    public function setLastLogin(?DateTime $dateTime): static;
 
     /**
-     * Last login getter
-     *
-     * @return Datetime
+     * Last login getter.
      */
-    public function getLastLogin(): Datetime;
+    public function getLastLogin(): ?DateTime;
+
+    /**
+     * Created setter.
+     *
+     * @param DateTime $dateTime Last login date
+     */
+    public function setCreated(DateTime $dateTime): static;
+
+    /**
+     * Created getter.
+     */
+    public function getCreated(): DateTime;
+
+    /**
+     * Set email verification date (or null for unverified).
+     *
+     * @param ?DateTime $dateTime Verification date (or null)
+     */
+    public function setEmailVerified(?DateTime $dateTime): static;
+
+    /**
+     * Get email verification date (or null for unverified).
+     */
+    public function getEmailVerified(): ?DateTime;
 }

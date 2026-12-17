@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Autocomplete handler plugin manager
+ * Autocomplete handler plugin manager.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Autocomplete
@@ -29,10 +29,8 @@
 
 namespace VuFind\Autocomplete;
 
-use Laminas\ServiceManager\Factory\InvokableFactory;
-
 /**
- * Autocomplete handler plugin manager
+ * Autocomplete handler plugin manager.
  *
  * @category VuFind
  * @package  Autocomplete
@@ -42,68 +40,6 @@ use Laminas\ServiceManager\Factory\InvokableFactory;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'none' => None::class,
-        'eds' => Eds::class,
-        'oclcidentities' => None::class,
-        'search2' => Search2::class,
-        'search2cn' => Search2CN::class,
-        'solr' => Solr::class,
-        'solrauth' => SolrAuth::class,
-        'solrcn' => SolrCN::class,
-        'solrreserves' => SolrReserves::class,
-        'tag' => Tag::class,
-        'solrprefix' => SolrPrefix::class,
-        // for legacy 1.x compatibility
-        'noautocomplete' => 'None',
-        'oclcidentitiesautocomplete' => 'None',
-        'solrautocomplete' => 'Solr',
-        'solrauthautocomplete' => 'SolrAuth',
-        'solrcnautocomplete' => 'SolrCN',
-        'solrreservesautocomplete' => 'SolrReserves',
-        'tagautocomplete' => 'Tag',
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        None::class => InvokableFactory::class,
-        Eds::class => EdsFactory::class,
-        Search2::class => SolrFactory::class,
-        Search2CN::class => SolrFactory::class,
-        Solr::class => SolrFactory::class,
-        SolrAuth::class => SolrFactory::class,
-        SolrCN::class => SolrFactory::class,
-        SolrReserves::class => SolrFactory::class,
-        Tag::class => TagFactory::class,
-        SolrPrefix::class => SolrFactory::class,
-    ];
-
-    /**
-     * Constructor
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param mixed $configOrContainerInstance Configuration or container instance
-     * @param array $v3config                  If $configOrContainerInstance is a
-     * container, this value will be passed to the parent constructor.
-     */
-    public function __construct(
-        $configOrContainerInstance = null,
-        array $v3config = []
-    ) {
-        $this->addAbstractFactory(PluginFactory::class);
-        parent::__construct($configOrContainerInstance, $v3config);
-    }
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

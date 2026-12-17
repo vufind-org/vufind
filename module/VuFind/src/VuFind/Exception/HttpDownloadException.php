@@ -1,7 +1,7 @@
 <?php
 
 /**
- * HTTP download exception
+ * HTTP download exception.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Exceptions
@@ -29,10 +29,8 @@
 
 namespace VuFind\Exception;
 
-use Laminas\Http\Headers;
-
 /**
- * "Format Unavailable" Exception
+ * "Format Unavailable" Exception.
  *
  * @category VuFind
  * @package  Exceptions
@@ -43,62 +41,28 @@ use Laminas\Http\Headers;
 class HttpDownloadException extends \Exception implements HttpStatusInterface
 {
     /**
-     * URL we tried to download.
+     * Constructor.
      *
-     * @var string
-     */
-    protected $url;
-
-    /**
-     * HTTP status associated with this exception.
-     *
-     * @var ?int
-     */
-    protected $statusCode;
-
-    /**
-     * HTTP response headers associated with this exception.
-     *
-     * @var ?Headers
-     */
-    protected $responseHeaders;
-
-    /**
-     * HTTP response body associated with this exception.
-     *
-     * @var ?string
-     */
-    protected $responseBody;
-
-    /**
-     * Constructor
-     *
-     * @param string          $message         Exception message
-     * @param string          $url             URL we tried to download
-     * @param int|null        $statusCode      HTTP status code
-     * @param Headers|null    $responseHeaders HTTP response headers
-     * @param string|null     $responseBody    HTTP response body
-     * @param \Throwable|null $previous        Previous exception
+     * @param string      $message         Exception message
+     * @param string      $url             URL we tried to download
+     * @param ?int        $statusCode      HTTP status code
+     * @param ?array      $responseHeaders HTTP response headers
+     * @param ?string     $responseBody    HTTP response body
+     * @param ?\Throwable $previous        Previous exception
      */
     public function __construct(
         string $message,
-        string $url,
-        ?int $statusCode = null,
-        ?Headers $responseHeaders = null,
-        ?string $responseBody = null,
+        protected string $url,
+        protected ?int $statusCode = null,
+        protected ?array $responseHeaders = null,
+        protected ?string $responseBody = null,
         ?\Throwable $previous = null
     ) {
-        $this->url = $url;
-        $this->statusCode = $statusCode;
-        $this->responseHeaders = $responseHeaders;
-        $this->responseBody = $responseBody;
         parent::__construct($message, 0, $previous);
     }
 
     /**
      * Get HTTP status associated with this exception.
-     *
-     * @return ?int
      */
     public function getHttpStatus(): ?int
     {
@@ -107,8 +71,6 @@ class HttpDownloadException extends \Exception implements HttpStatusInterface
 
     /**
      * Get HTTP response body.
-     *
-     * @return ?string
      */
     public function getResponseBody(): ?string
     {
@@ -117,18 +79,14 @@ class HttpDownloadException extends \Exception implements HttpStatusInterface
 
     /**
      * Get HTTP response headers.
-     *
-     * @return ?Headers
      */
-    public function getResponseHeaders(): ?Headers
+    public function getResponseHeaders(): ?array
     {
         return $this->responseHeaders;
     }
 
     /**
      * Get URL we tried to download.
-     *
-     * @return string
      */
     public function getUrl(): string
     {

@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Generate;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFindConsole\Command\Generate\ThemeMixinCommand;
 use VuFindTheme\MixinGenerator;
@@ -54,18 +55,18 @@ class ThemeMixinCommandTest extends \PHPUnit\Framework\TestCase
         $generator = $this->getMockGenerator();
         $generator->expects($this->once())
             ->method('generate')
-            ->with($this->equalTo('custom'))
-            ->will($this->returnValue(true));
+            ->with('custom')
+            ->willReturn(true);
         $command = new ThemeMixinCommand($generator);
         $commandTester = new CommandTester($command);
         $commandTester->execute([]);
-        $this->assertEquals(
+        $this->assertSame(
             "\tNo theme mixin name provided, using \"custom\"\n"
             . "\tFinished. Add to your theme.config.php 'mixins' setting "
             . "to activate.\n",
             $commandTester->getDisplay()
         );
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     /**
@@ -78,27 +79,23 @@ class ThemeMixinCommandTest extends \PHPUnit\Framework\TestCase
         $generator = $this->getMockGenerator();
         $generator->expects($this->once())
             ->method('generate')
-            ->with($this->equalTo('foo'))
-            ->will($this->returnValue(false));
+            ->with('foo')
+            ->willReturn(false);
         $generator->expects($this->once())
             ->method('getLastError')
-            ->will($this->returnValue('fake error'));
+            ->willReturn('fake error');
         $command = new ThemeMixinCommand($generator);
         $commandTester = new CommandTester($command);
         $commandTester->execute(['name' => 'foo']);
-        $this->assertEquals("fake error\n", $commandTester->getDisplay());
-        $this->assertEquals(1, $commandTester->getStatusCode());
+        $this->assertSame("fake error\n", $commandTester->getDisplay());
+        $this->assertSame(1, $commandTester->getStatusCode());
     }
 
     /**
      * Create a mock generator object.
-     *
-     * @return ThemeGenerator
      */
-    protected function getMockGenerator()
+    protected function getMockGenerator(): MockObject&MixinGenerator
     {
-        return $this->getMockBuilder(MixinGenerator::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        return $this->createMock(MixinGenerator::class);
     }
 }

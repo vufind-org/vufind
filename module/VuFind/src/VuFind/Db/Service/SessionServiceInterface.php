@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Database
@@ -48,8 +48,44 @@ interface SessionServiceInterface extends DbServiceInterface
      *
      * @param string $sid    Session ID to retrieve
      * @param bool   $create Should we create rows that don't already exist?
-     *
-     * @return ?SessionEntityInterface
      */
     public function getSessionById(string $sid, bool $create = true): ?SessionEntityInterface;
+
+    /**
+     * Retrieve data for the given session ID.
+     *
+     * @param string $sid      Session ID to retrieve
+     * @param int    $lifetime Session lifetime (in seconds)
+     *
+     * @throws SessionExpiredException
+     * @return string     Session data
+     */
+    public function readSession(string $sid, int $lifetime): string;
+
+    /**
+     * Store data for the given session ID.
+     *
+     * @param string $sid  Session ID to retrieve
+     * @param string $data Data to store
+     */
+    public function writeSession(string $sid, string $data): bool;
+
+    /**
+     * Destroy data for the given session ID.
+     *
+     * @param string $sid Session ID to erase
+     */
+    public function destroySession(string $sid): void;
+
+    /**
+     * Garbage collect expired sessions. Returns number of deleted rows.
+     *
+     * @param int $maxLifetime Maximum session lifetime.
+     */
+    public function garbageCollect(int $maxLifetime): int;
+
+    /**
+     * Create a session entity object.
+     */
+    public function createEntity(): SessionEntityInterface;
 }

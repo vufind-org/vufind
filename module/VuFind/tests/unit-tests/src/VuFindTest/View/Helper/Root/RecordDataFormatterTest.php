@@ -1,7 +1,7 @@
 <?php
 
 /**
- * RecordDataFormatter Test Class
+ * RecordDataFormatter Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,16 +29,32 @@
 
 namespace VuFindTest\View\Helper\Root;
 
+use Laminas\View\Helper\EscapeHtml;
+use Laminas\View\Helper\EscapeHtmlAttr;
+use Laminas\View\HelperPluginManager;
+use Laminas\View\Renderer\PhpRenderer;
+use Laminas\View\Renderer\RendererInterface;
+use Laminas\View\Resolver\ResolverInterface;
+use Laminas\View\Resolver\TemplatePathStack;
+use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Container\ContainerInterface;
+use VuFind\ActionHelper\LoginHelper;
+use VuFind\Escaper\Escaper;
+use VuFind\Http\RouteHelper;
+use VuFind\Http\ServerUrlHelper;
+use VuFind\RecordDataFormatter\Specs\DefaultRecord as DefaultRecordSpec;
+use VuFind\RecordDriver\AbstractBase;
 use VuFind\RecordDriver\Response\PublicationDetails;
+use VuFind\Tags\TagsService;
+use VuFind\View\GlobalsContainer;
 use VuFind\View\Helper\Root\RecordDataFormatter;
-use VuFind\View\Helper\Root\RecordDataFormatterFactory;
+use VuFind\View\Helper\Root\SchemaOrg;
+use VuFind\View\Helper\Root\Url;
 
 use function count;
-use function func_get_args;
 
 /**
- * RecordDataFormatter Test Class
+ * RecordDataFormatter Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -48,69 +64,163 @@ use function func_get_args;
  */
 class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
 {
-    use \VuFindTest\Feature\ConfigPluginManagerTrait;
     use \VuFindTest\Feature\FixtureTrait;
     use \VuFindTest\Feature\ViewTrait;
-    use \VuFindTest\Feature\PathResolverTrait;
+    use \VuFindTest\Feature\ConfigRelatedServicesTrait;
 
     /**
      * Get a mock record router.
-     *
-     * @return \VuFind\Record\Router
      */
-    protected function getMockRecordRouter()
+    protected function getMockRecordRouter(): MockObject&\VuFind\Record\Router
     {
         $mock = $this->getMockBuilder(\VuFind\Record\Router::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['getActionRouteDetails'])
             ->getMock();
-        $mock->expects($this->any())->method('getActionRouteDetails')
-            ->will($this->returnValue(['route' => 'home', 'params' => []]));
+        $mock->method('getActionRouteDetails')->willReturn(['route' => 'home', 'params' => []]);
         return $mock;
     }
 
     /**
      * Get view helpers needed by test.
      *
-     * @param ContainerInterface $container Mock service container
-     *
-     * @return array
+     * @param ContainerInterface  $container           Mock service container
+     * @param SchemaOrg           $schemaOrgHelper     schema.org helper
+     * @param RendererInterface   $renderer            View renderer
+     * @param HelperPluginManager $helperPluginManager View helper plugin manager
+     * @param ResolverInterface   $resolver            View resolver
+     * @param Url                 $url                 Url view helper
      */
-    protected function getViewHelpers($container)
-    {
-        $context = new \VuFind\View\Helper\Root\Context();
+    protected function getViewHelpers(
+        ContainerInterface $container,
+        SchemaOrg $schemaOrgHelper,
+        RendererInterface $renderer,
+        HelperPluginManager $helperPluginManager,
+        ResolverInterface $resolver,
+        Url $url
+    ): array {
+        $escapeHtml = new EscapeHtml(new Escaper());
+        $serverUrlHelper = new ServerUrlHelper(false);
+
+        $configManager = $container->get(\VuFind\Config\ConfigManagerInterface::class);
+        $configHelper = new \VuFind\View\Helper\Root\Config($configManager, $this->createMock(LoginHelper::class));
+        $configEntity = $configManager->getConfigArray('config');
+
+        $translate = new \VuFind\View\Helper\Root\Translate();
+
+        $transEsc = new \VuFind\View\Helper\Root\TransEsc($translate, $escapeHtml);
+        $truncate = new \VuFind\View\Helper\Root\Truncate();
+
+        $memory = $this->createMock(\VuFind\Search\Memory::class);
+        $memory->method('getLastSearchId')->willReturn(-123);
+
+        $pluginManager = new \VuFind\Search\Options\PluginManager(
+            $container,
+            [
+                'abstract_factories' => [
+                    \VuFind\Search\Options\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+            ]
+        );
+        $searchOptions = new \VuFind\View\Helper\Root\SearchOptions($pluginManager);
+        $recordLinker = new \VuFind\View\Helper\Root\RecordLinker(
+            $this->getMockRecordRouter(),
+            $memory,
+            $this->createMock(RouteHelper::class),
+            $pluginManager,
+            $translate,
+            $truncate,
+            $escapeHtml
+        );
+
+        $templateRenderer = $this->getTemplateRenderer($helperPluginManager, renderer: $renderer);
+
+        $context = new \VuFind\View\Helper\Root\Context($this->getPhpRenderer($helperPluginManager), $templateRenderer);
+
+        $authManager = $this->createMock(\VuFind\Auth\Manager::class);
+        $authManager->method('loginEnabled')->willReturn(true);
+        $authManager->method('inPrivacyMode')->willReturn(false);
+        $auth = new \VuFind\View\Helper\Root\Auth(
+            $authManager,
+            $this->createMock(\VuFind\Auth\ILSAuthenticator::class),
+            $templateRenderer,
+            $resolver,
+            $context
+        );
+
+        $coverRouter = $this->createMock(\VuFind\Cover\Router::class);
+
+        $highlight = new \VuFind\View\Helper\Root\Highlight();
+        $addEllipsis = new \VuFind\View\Helper\Root\AddEllipsis();
+        $escapeOrCleanHtml = $this->createMock(\VuFind\View\Helper\Root\EscapeOrCleanHtml::class);
+        $record = new \VuFind\View\Helper\Root\Record(
+            $this->createMock(TagsService::class),
+            $coverRouter,
+            $memory,
+            $context,
+            $templateRenderer,
+            $resolver,
+            $this->createMock(\VuFind\View\Helper\Root\SearchTabs::class),
+            $transEsc,
+            $highlight,
+            $addEllipsis,
+            $escapeOrCleanHtml,
+            $truncate,
+            $auth,
+            new RouteHelper(fn () => $url),
+            $serverUrlHelper,
+            new GlobalsContainer(),
+            $configEntity
+        );
+
+        $serviceManager = $this->createMock(\VuFind\Db\Service\PluginManager::class);
+        $serviceManager->method('get')
+            ->willReturnCallback(function (string $service) {
+                return $this->createMock($service);
+            });
+        $record->setDbServiceManager($serviceManager);
+
+        $escapeHtmlAttr = new EscapeHtmlAttr(new Escaper());
+
         return [
-            'auth' => new \VuFind\View\Helper\Root\Auth(
-                $this->getMockBuilder(\VuFind\Auth\Manager::class)->disableOriginalConstructor()->getMock(),
-                $this->getMockBuilder(\VuFind\Auth\ILSAuthenticator::class)->disableOriginalConstructor()->getMock()
-            ),
+            'assetManager' => $this->getAssetManager($helperPluginManager),
+            'auth' => $auth,
             'context' => $context,
-            'config' => new \VuFind\View\Helper\Root\Config($container->get(\VuFind\Config\PluginManager::class)),
-            'doi' => new \VuFind\View\Helper\Root\Doi($context),
-            'htmlSafeJsonEncode' => new \VuFind\View\Helper\Root\HtmlSafeJsonEncode(),
+            'config' => $configHelper,
+            'escapeHtmlAttr' => $escapeHtmlAttr,
+            'identifierLinker' => new \VuFind\View\Helper\Root\IdentifierLinker($templateRenderer),
+            'htmlSafeJsonEncode' => new \VuFind\View\Helper\Root\HtmlSafeJsonEncode($helperPluginManager),
             'icon' => new \VuFind\View\Helper\Root\Icon(
                 [],
                 new \Laminas\Cache\Storage\Adapter\BlackHole(),
-                new \Laminas\View\Helper\EscapeHtmlAttr(),
+                $escapeHtmlAttr,
+                $templateRenderer
             ),
             'openUrl' => new \VuFind\View\Helper\Root\OpenUrl(
                 $context,
                 [],
-                $this->getMockBuilder(\VuFind\Resolver\Driver\PluginManager::class)
-                    ->disableOriginalConstructor()->getMock()
+                $this->createMock(\VuFind\Resolver\Driver\PluginManager::class)
             ),
             'proxyUrl' => new \VuFind\View\Helper\Root\ProxyUrl(),
-            'record' => new \VuFind\View\Helper\Root\Record(),
-            'recordLinker' => new \VuFind\View\Helper\Root\RecordLinker($this->getMockRecordRouter()),
-            'searchMemory' => $this->getSearchMemoryViewHelper(),
-            'searchOptions' => new \VuFind\View\Helper\Root\SearchOptions(
-                new \VuFind\Search\Options\PluginManager($container)
+            'record' => $record,
+            'recordLinker' => $recordLinker,
+            'schemaOrg' => $schemaOrgHelper,
+            'searchMemory' => $this->getSearchMemoryViewHelper($memory),
+            'searchOptions' => $searchOptions,
+            'searchTabs' => $this->createMock(\VuFind\View\Helper\Root\SearchTabs::class),
+            'transEsc' => $transEsc,
+            'translate' => $translate,
+            'escapeHtml' => $escapeHtml,
+            'url' => $url,
+            'usertags' => new \VuFind\View\Helper\Root\UserTags(
+                new \VuFind\Config\AccountCapabilities(
+                    [],
+                    fn () => $authManager
+                )
             ),
-            'searchTabs' => $this->getMockBuilder(\VuFind\View\Helper\Root\SearchTabs::class)
-                ->disableOriginalConstructor()->getMock(),
-            'transEsc' => new \VuFind\View\Helper\Root\TransEsc(),
-            'translate' => new \VuFind\View\Helper\Root\Translate(),
-            'usertags' => new \VuFind\View\Helper\Root\UserTags(),
         ];
     }
 
@@ -118,70 +228,96 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
      * Get a record driver with fake data.
      *
      * @param array $overrides Fixture fields to override.
-     *
-     * @return SolrDefault
      */
-    protected function getDriver($overrides = [])
+    protected function getDriver($overrides = []): AbstractBase
     {
-        // "Mock out" tag functionality to avoid database access:
-        $onlyMethods = [
-            'getBuildings', 'getDeduplicatedAuthors', 'getContainerTitle', 'getTags', 'getSummary', 'getNewerTitles',
-        ];
-        $addMethods = [
-            'getFullTitle', 'getFullTitleAltScript', 'getAltFullTitle', 'getBuildingsAltScript',
-            'getNotExistingAltScript', 'getSummaryAltScript', 'getNewerTitlesAltScript',
-            'getPublicationDetailsAltScript', 'getFunctionWithParams',
-        ];
-        $record = $this->getMockBuilder(\VuFind\RecordDriver\SolrDefault::class)
-            ->onlyMethods($onlyMethods)
-            ->addMethods($addMethods)
-            ->getMock();
-        $record->expects($this->any())->method('getTags')
-            ->will($this->returnValue([]));
-        // Force a return value of zero so we can test this edge case value (even
-        // though in the context of "building"/"container title" it makes no sense):
-        $record->expects($this->any())->method('getBuildings')
-            ->will($this->returnValue(['0']));
-        $record->expects($this->any())->method('getContainerTitle')
-            ->will($this->returnValue('0'));
-        // Expect only one call to getDeduplicatedAuthors to confirm that caching
-        // works correctly (we need this data more than once, but should only pull
-        // it from the driver once).
-        $authors = [
-            'primary' => ['Vico, Giambattista, 1668-1744.' => []],
-            'secondary' => ['Pandolfi, Claudia.' => []],
-        ];
-        $record->expects($this->once())->method('getDeduplicatedAuthors')
-            ->will($this->returnValue($authors));
+        $record = new class () extends \VuFind\RecordDriver\SolrDefault {
+            /**
+             * Override getBuildings to force a return value of zero so we can test this edge case value (even
+             * though in the context of "building" it makes no sense).
+             *
+             * @return array
+             */
+            public function getBuildings()
+            {
+                return ['0'];
+            }
 
-        // Functions for testing combine alt
-        $record->expects($this->any())->method('getFullTitle')
-            ->will($this->returnValue(['Standard Title']));
-        $record->expects($this->any())->method('getFullTitleAltScript')
-            ->will($this->returnValue('Alternative Title'));
-        $record->expects($this->any())->method('getAltFullTitle')
-            ->will($this->returnValue('Other Alternative Title'));
-        $record->expects($this->any())->method('getBuildingsAltScript')
-            ->will($this->returnValue(null));
-        $record->expects($this->any())->method('getNotExistingAltScript')
-            ->will($this->returnValue('Alternative Value'));
-        $record->expects($this->any())->method('getSummary')
-        ->will($this->returnValue(null));
-        $record->expects($this->any())->method('getSummaryAltScript')
-            ->will($this->returnValue('Alternative Summary'));
-        $record->expects($this->any())->method('getPublicationDetailsAltScript')
-            ->will($this->returnValue([
-                new PublicationDetails('Alt Place', 'Alt Name', 'Alt Date'),
-            ]));
-        $record->expects($this->any())->method('getNewerTitles')
-            ->will($this->returnValue(['New Title', 'Second New Title']));
-        $record->expects($this->any())->method('getNewerTitlesAltScript')
-            ->will($this->returnValue(['Alt New Title', 'Second Alt New Title']));
-        $record->expects($this->any())->method('getFunctionWithParams')
-            ->will($this->returnCallback(function () {
-                $args = func_get_args();
-                return implode(' ', $args);
-            }));
+            /**
+             * Override getContainerTitle to force a return value of zero so we can test this edge case value (even
+             * though in the context of "container title" it makes no sense).
+             *
+             * @return array
+             */
+            public function getContainerTitle()
+            {
+                return '0';
+            }
+
+            /**
+             * Override getDeduplicatedAuthors to return test data.
+             *
+             * @param array $dataFields An array of extra data fields to retrieve (see
+             * getAuthorDataFields)
+             *
+             * @return array
+             */
+            #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+            public function getDeduplicatedAuthors($dataFields = [])
+            {
+                return [
+                    'primary' => ['Vico, Giambattista, 1668-1744.' => []],
+                    'secondary' => ['Pandolfi, Claudia.' => []],
+                ];
+            }
+
+            /**
+             * Override getNewerTitles to return test data.
+             *
+             * @return array
+             */
+            public function getNewerTitles()
+            {
+                return ['New Title', 'Second New Title'];
+            }
+
+            /**
+             * Magic method for undefined methods; use this to define some test methods that
+             * otherwise would not exist.
+             *
+             * @param mixed $method Method being called
+             * @param mixed $args   Method arguments
+             *
+             * @return mixed
+             */
+            public function __call($method, $args)
+            {
+                switch ($method) {
+                    case 'getFullTitle':
+                        return ['Standard Title'];
+                    case 'getFullTitleAltScript':
+                        return 'Alternative Title';
+                    case 'getAltFullTitle':
+                        return 'Other Alternative Title';
+                    case 'getBuildingsAltScript':
+                        return null;
+                    case 'getNotExistingAltScript':
+                        return 'Alternative Value';
+                    case 'getSummary':
+                        return null;
+                    case 'getSummaryAltScript':
+                        return 'Alternative Summary';
+                    case 'getPublicationDetailsAltScript':
+                        return [
+                            new PublicationDetails('Alt Place', 'Alt Name', 'Alt Date'),
+                        ];
+                    case 'getNewerTitlesAltScript':
+                        return ['Alt New Title', 'Second Alt New Title'];
+                    case 'getFunctionWithParams':
+                        return implode(' ', $args);
+                }
+            }
+        };
 
         // Load record data from fixture file:
         $fixture = $this->getJsonFixture('misc/testbug2.json');
@@ -193,13 +329,10 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
      * Build a formatter, including necessary mock view w/ helpers.
      *
      * @param array $additionalConfig Additional RecordDataFormatter config
-     *
-     * @return RecordDataFormatter
+     * @param array $additionalSpecs  Additional specs
      */
-    protected function getFormatter($additionalConfig = [])
+    protected function getFormatter(array $additionalConfig = [], array $additionalSpecs = []): RecordDataFormatter
     {
-        // Build the formatter:
-        $factory = new RecordDataFormatterFactory();
         $container = new \VuFindTest\Container\MockContainer($this);
         $recordDataFormatterConfig = array_merge($additionalConfig, [
             'Defaults' => [
@@ -226,34 +359,63 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
                 'enabled' => true,
             ],
         ]);
-        $container->set(
-            \VuFind\Config\PluginManager::class,
-            $this->getMockConfigPluginManager([
-                'config' => [
-                    'Record' => [],
-                ],
-                'RecordDataFormatter' => $recordDataFormatterConfig,
-            ])
+        $schemaOrgHelper = new \VuFind\View\Helper\Root\SchemaOrg(
+            new \Laminas\View\Helper\HtmlAttributes(new Escaper())
         );
-        $this->addPathResolverToContainer($container);
-        $formatter = $factory($container, RecordDataFormatter::class);
+        $specManager = $this->createMock(\VuFind\RecordDataFormatter\Specs\PluginManager::class);
+        $specs = new DefaultRecordSpec($recordDataFormatterConfig, $schemaOrgHelper);
+        foreach ($additionalSpecs as $context => $additionalContextSpec) {
+            $contextSpec = $specs->getDefaults($context);
+            $specs->setDefaults($context, array_merge($additionalContextSpec, $contextSpec));
+        }
+        $specManager->method('get')->with($this->isString())->willReturn($specs);
+        $container->set(
+            \VuFind\RecordDataFormatter\Specs\PluginManager::class,
+            $specManager
+        );
+        $this->addConfigRelatedServicesToContainer($container);
 
-        // Create a view object with a set of helpers:
-        $helpers = $this->getViewHelpers($container);
-        $view = $this->getPhpRenderer($helpers);
-
-        // Mock out the router to avoid errors:
         $match = new \Laminas\Router\RouteMatch([]);
         $match->setMatchedRouteName('foo');
-        $view->plugin('url')
-            ->setRouter($this->createMock(\Laminas\Router\RouteStackInterface::class))
-            ->setRouteMatch($match);
 
-        // Inject the view object into all of the helpers:
-        $formatter->setView($view);
+        $url = new Url();
+        $url->setRouter($this->createMock(\Laminas\Router\RouteStackInterface::class));
+        $url->setRouteMatch($match);
+
+        // Create resolver and view
+        $resolver = new TemplatePathStack();
+        $resolver->setPaths([
+            $this->getPathForTheme('root'),
+            $this->getPathForTheme('bootstrap5'),
+        ]);
+
+        $helperPluginManager = $this->getHelperPluginManager(container: $container);
+        $view = new PhpRenderer();
+        $view->setHelperPluginManager($helperPluginManager);
+        $view->setResolver($resolver);
+        $container->set(PhpRenderer::class, $view);
+        $container->set('config', []);
+
+        $helpers = $this->getViewHelpers($container, $schemaOrgHelper, $view, $helperPluginManager, $resolver, $url);
+
         foreach ($helpers as $helper) {
-            $helper->setView($view);
+            if (method_exists($helper, 'setView')) {
+                $helper->setView($view);
+            }
         }
+
+        $pluginManager = $view->getHelperPluginManager();
+        $pluginManager->setAllowOverride(true);
+        foreach ($helpers as $key => $value) {
+            $pluginManager->setService($key, $value);
+        }
+
+        $formatter = new RecordDataFormatter(
+            $specManager,
+            $helpers['record'],
+            $helpers['transEsc'],
+            $helpers['escapeHtml'],
+        );
 
         return $formatter;
     }
@@ -263,10 +425,8 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $needle   Result to look up.
      * @param array  $haystack Result set.
-     *
-     * @return mixed
      */
-    protected function findResult($needle, $haystack)
+    protected function findResult(string $needle, array $haystack): mixed
     {
         foreach ($haystack as $current) {
             if ($current['label'] == $needle) {
@@ -280,10 +440,8 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
      * Extract labels from a results array.
      *
      * @param array $results Results to process.
-     *
-     * @return array
      */
-    protected function getLabels($results)
+    protected function getLabels(array $results): array
     {
         $callback = function ($c) {
             return $c['label'];
@@ -293,8 +451,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data Provider for testFormatting().
-     *
-     * @return array
      */
     public static function getFormattingData(): array
     {
@@ -312,16 +468,11 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
      * Test formatting.
      *
      * @param string $function Function to test the formatting with.
-     *
-     * @return void
-     *
-     * @dataProvider getFormattingData
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getFormattingData')]
     public function testFormatting(string $function): void
     {
-        $driver = $this->getDriver();
-        $formatter = $this->getFormatter();
-        $spec = $formatter->getDefaults('core');
+        $spec = [];
         $spec['Building'] = [
             'dataMethod' => 'getBuildings', 'pos' => 0, 'context' => ['foo' => 1],
             'translationTextDomain' => 'prefix_',
@@ -402,14 +553,29 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
             'multiFunction' => function () {
                 return [
                     [
+                        'label' => 'f',
+                        'values' => 'f',
+                        'options' => ['pos' => 3000],
+                    ],
+                    [
+                        'label' => 'e',
+                        'values' => 'e',
+                        'options' => ['pos' => 3000],
+                    ],
+                    [
+                        'label' => 'd',
+                        'values' => 'd',
+                        'options' => ['pos' => 3000, 'multiPos' => 0],
+                    ],
+                    [
                         'label' => 'b',
                         'values' => 'b',
-                        'options' => ['pos' => 3000],
+                        'options' => ['pos' => 3000, 'multiPos' => 10],
                     ],
                     [
                         'label' => 'a',
                         'values' => 'a',
-                        'options' => ['pos' => 3000],
+                        'options' => ['pos' => 3000, 'multiPos' => 10],
                     ],
                     [
                         'label' => 'c',
@@ -502,6 +668,11 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
             'renderType' => 'Simple',
             'pos' => 7000,
         ];
+
+        $driver = $this->getDriver();
+        $formatter = $this->getFormatter([], ['core' => $spec]);
+        $spec = $formatter->getDefaults('core');
+
         $expected = [
             'Building' => 'prefix_0',
             'Published in' => '0',
@@ -513,16 +684,19 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
             'Published' => 'Centro di Studi Vichiani, 1992',
             'Edition' => 'Fictional edition.',
             'Series' => 'Vico, Giambattista, 1668-1744. Works. 1982 ;',
-            'Multi Count' => 1,
             'Multi Data' => 'Book',
+            'Multi Count' => 1,
             'Subjects' => 'Naples (Kingdom) History Spanish rule, 1442-1707 Sources',
             'Online Access' => 'http://fictional.com/sample/url',
             // Double slash at the end comes from inline javascript
             'Tags' => 'Add Tag No Tags, Be the first to tag this record! //',
             'ZeroAllowed' => 0,
             'c' => 'c',
+            'd' => 'd',
             'a' => 'a',
             'b' => 'b',
+            'f' => 'f',
+            'e' => 'e',
             'CombineAlt' => 'Standard Title Alternative Title',
             'CombineAltPrioritizeAlt' => 'Alternative Title Standard Title',
             'CombineAltDataMethod' => 'Standard Title Other Alternative Title',
@@ -540,9 +714,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
             'ContextSensitive' => '0',
         ];
 
-        // Calling getDefaults again to apply changes from config
-        $formatter->setDefaults('core', $spec);
-        $spec = $formatter->getDefaults('core');
         // Call the method specified by the data provider
         $results = $this->$function($driver, $spec);
         // Check for expected array keys
@@ -577,8 +748,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data Provider for testFormattingWithGlobalOptions().
-     *
-     * @return array
      */
     public static function getFormattingDataWithGlobalOptions(): array
     {
@@ -594,10 +763,8 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get global options for testFormattingWithGlobalOptions.
-     *
-     * @return array
      */
-    public function getGlobalTestConfig()
+    public function getGlobalTestConfig(): array
     {
         return [
             'Global' => [
@@ -621,17 +788,11 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
      * Test formatting with global options.
      *
      * @param string $function Function to test the formatting with.
-     *
-     * @return void
-     *
-     * @dataProvider getFormattingDataWithGlobalOptions
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getFormattingDataWithGlobalOptions')]
     public function testFormattingWithGlobalOptions(string $function): void
     {
-        $driver = $this->getDriver();
-        $formatter = $this->getFormatter($this->getGlobalTestConfig());
-        $spec = $formatter->getDefaults('core');
-
+        $spec = [];
         $spec['NormalField'] = [
             'dataMethod' => 'getContainerTitle',
             'renderType' => 'Simple',
@@ -681,6 +842,10 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
             'pos' => 2002,
         ];
 
+        $driver = $this->getDriver();
+        $formatter = $this->getFormatter($this->getGlobalTestConfig(), ['core' => $spec]);
+        $spec = $formatter->getDefaults('core');
+
         $expected = [
             'EnabledField' => '0',
             'EnabledFieldByConfig' => '0',
@@ -690,9 +855,6 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
             'Extra' => '0',
         ];
 
-        // Calling getDefaults again to apply changes from config
-        $formatter->setDefaults('core', $spec);
-        $spec = $formatter->getDefaults('core');
         // Call the method specified by the data provider
         $results = $this->$function($driver, $spec);
         // Check for expected array keys
@@ -716,13 +878,13 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
     /**
      * Invokes a RecordDataFormatter with a driver and returns getData results.
      *
-     * @param SolrDefault $driver        Driver to invoke with.
-     * @param array       $spec          Specifications to test with.
-     * @param array       $globalOptions Optional global options.
+     * @param AbstractBase $driver        Driver to invoke with.
+     * @param array        $spec          Specifications to test with.
+     * @param array        $globalOptions Optional global options.
      *
      * @return array Results from RecordDataFormatter::getData
      */
-    protected function getInvokedSpecs($driver, array $spec, $globalOptions = []): array
+    protected function getInvokedSpecs(AbstractBase $driver, array $spec, array $globalOptions = []): array
     {
         $formatter = ($this->getFormatter($globalOptions))($driver);
         return $formatter->getData($spec);
@@ -731,13 +893,13 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
     /**
      * Calls RecordDataFormatter::getData with a driver as parameter and returns the results.
      *
-     * @param SolrDefault $driver        Driver to call with.
-     * @param array       $spec          Specifications to test with.
-     * @param array       $globalOptions Optional global options.
+     * @param AbstractBase $driver        Driver to call with.
+     * @param array        $spec          Specifications to test with.
+     * @param array        $globalOptions Optional global options.
      *
      * @return array Results from RecordDataFormatter::getData
      */
-    protected function getOldSpecs($driver, array $spec, $globalOptions = []): array
+    protected function getOldSpecs(AbstractBase $driver, array $spec, array $globalOptions = []): array
     {
         $formatter = $this->getFormatter($globalOptions);
         return $formatter->getData($driver, $spec);
@@ -746,12 +908,12 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
     /**
      * Invokes a RecordDataFormatter with global options and with a driver and returns getData results.
      *
-     * @param SolrDefault $driver Driver to invoke with.
-     * @param array       $spec   Specifications to test with.
+     * @param AbstractBase $driver Driver to invoke with.
+     * @param array        $spec   Specifications to test with.
      *
      * @return array Results from RecordDataFormatter::getData
      */
-    protected function getInvokedSpecsWithGlobalOptions($driver, array $spec): array
+    protected function getInvokedSpecsWithGlobalOptions(AbstractBase $driver, array $spec): array
     {
         return $this->getInvokedSpecs($driver, $spec, $this->getGlobalTestConfig());
     }
@@ -759,12 +921,12 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
     /**
      * Calls RecordDataFormatter::getData with global options with a driver as parameter and returns the results.
      *
-     * @param SolrDefault $driver Driver to call with.
-     * @param array       $spec   Specifications to test with.
+     * @param AbstractBase $driver Driver to call with.
+     * @param array        $spec   Specifications to test with.
      *
      * @return array Results from RecordDataFormatter::getData
      */
-    protected function getOldSpecsWithGlobalOptions($driver, array $spec): array
+    protected function getOldSpecsWithGlobalOptions(AbstractBase $driver, array $spec): array
     {
         return $this->getOldSpecs($driver, $spec, $this->getGlobalTestConfig());
     }

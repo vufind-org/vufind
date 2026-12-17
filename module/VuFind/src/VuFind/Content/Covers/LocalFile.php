@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Content
@@ -114,8 +114,6 @@ class LocalFile extends \VuFind\Content\AbstractCover
      * (keys may include 'isbn' pointing to an ISBN object and
      * 'issn' pointing to a string)
      * @param string $size     size of image (small/medium/large)
-     *
-     * @return string
      */
     protected function replaceEnvironmentSizeAndIdTokens(string $filePath, array $ids, string $size): string
     {
@@ -153,8 +151,6 @@ class LocalFile extends \VuFind\Content\AbstractCover
      * Convert tokens to image type file extension.
      *
      * @param string $fileName file path of image file
-     *
-     * @return string
      */
     protected function replaceImageTypeTokens(string $fileName): string
     {

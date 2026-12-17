@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,7 +29,8 @@
 
 namespace VuFindTest\Feature;
 
-use VuFindHttp\HttpService;
+use Psr\Http\Message\ResponseInterface;
+use VuFind\Http\GuzzleService;
 
 /**
  * HTTP request helper methods for integration tests.
@@ -45,16 +46,14 @@ trait HttpRequestTrait
     use RemoteCoverageTrait;
 
     /**
-     * HTTP service
+     * HTTP service.
      *
-     * @var ?HttpService
+     * @var ?GuzzleService
      */
     protected $httpService = null;
 
     /**
      * Get extra HTTP headers to support testing.
-     *
-     * @return array
      */
     protected function getExtraVuFindHttpRequestHeaders(): array
     {
@@ -72,13 +71,11 @@ trait HttpRequestTrait
 
     /**
      * Get HTTP service.
-     *
-     * @return HttpService
      */
-    protected function getHttpService(): HttpService
+    protected function getHttpService(): GuzzleService
     {
         if (!$this->httpService) {
-            $this->httpService = new HttpService();
+            $this->httpService = new GuzzleService([]);
         }
         return $this->httpService;
     }
@@ -90,15 +87,13 @@ trait HttpRequestTrait
      * @param array  $params  Request parameters
      * @param float  $timeout Request timeout in seconds
      * @param array  $headers Request headers
-     *
-     * @return \Laminas\Http\Response
      */
     protected function httpGet(
         $url,
         array $params = [],
         $timeout = null,
         array $headers = []
-    ): \Laminas\Http\Response {
+    ): ResponseInterface {
         return $this->getHttpService()->get(
             $url,
             $params,
@@ -115,8 +110,6 @@ trait HttpRequestTrait
      * @param string $type    Request body content type
      * @param float  $timeout Request timeout in seconds
      * @param array  $headers Request http-headers
-     *
-     * @return \Laminas\Http\Response
      */
     protected function httpPost(
         $url,
@@ -124,7 +117,7 @@ trait HttpRequestTrait
         $type = 'application/octet-stream',
         $timeout = null,
         array $headers = []
-    ): \Laminas\Http\Response {
+    ): ResponseInterface {
         return $this->getHttpService()->post(
             $url,
             $body,

@@ -5,7 +5,7 @@
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2022-2023.
+ * Copyright (C) The National Library of Finland 2022-2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -64,6 +64,9 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
                 ],
                 'blockSize' => 7,
             ],
+            'Record' => [
+                'next_prev_navigation' => true,
+            ],
             'Basic_Searches' => [
                 'AllFields' => 'adv_search_all',
                 'Title' => 'adv_search_title',
@@ -88,59 +91,74 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test disabled blended search
+     * Test disabled blended search.
      *
      * @return void
      */
     public function testDisabledSearch()
     {
+        // Disable logging of a known exception:
+        $this->changeConfigs(
+            [
+                'config' => [
+                    'Logging' => [
+                        'file' => null,
+                    ],
+                ],
+            ]
+        );
         $session = $this->getMinkSession();
+        // We expect an error, so let's act like production mode for realistic testing:
+        $session->setWhoopsDisabled(true);
         $session->visit($this->getVuFindUrl() . '/Blender/Results');
         $page = $session->getPage();
-        $this->assertEquals(
+        $this->assertSame(
             'An error has occurred',
             $this->findCssAndGetText($page, '.alert-danger p')
         );
     }
 
     /**
-     * Data provider for testSearch
-     *
-     * @return array
+     * Data provider for testSearch.
      */
-    public static function getSearchData(): array
+    public static function getSearchData(): \Iterator
     {
-        return [
-            [
-                ['page' => 1],
-                'Blender/Results',
-            ],
-            [
-                ['page' => 2],
-                'Blender/Results',
-            ],
-            [
-                ['page' => 1],
-                'Search/Blended', // legacy path
-            ],
-            [
-                ['page' => 2],
-                'Search/Blended', // legacy path
-            ],
+        yield [
+            ['page' => 1],
+            'Blender/Results',
+            'Blended',
+        ];
+        yield [
+            ['page' => 2],
+            'Blender/Results',
+            'Blended',
+        ];
+        yield [
+            ['page' => 1],
+            'Search/Blended', // legacy path
+            'Blended',
+        ];
+        yield [
+            ['page' => 2],
+            'Search/Blended', // legacy path
+            'Blended',
+        ];
+        yield [
+            ['page' => 1],
+            'Blender2/Results',
+            'Also Blended',
         ];
     }
 
     /**
-     * Test blended search
+     * Test blended search.
      *
-     * @param array  $queryParams Query parameters
-     * @param string $path        URL path
-     *
-     * @dataProvider getSearchData
-     *
-     * @return void
+     * @param array  $queryParams    Query parameters
+     * @param string $path           URL path
+     * @param string $searchBoxLabel Label of the active search box
      */
-    public function testSearch(array $queryParams, string $path): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('getSearchData')]
+    public function testSearch(array $queryParams, string $path, string $searchBoxLabel): void
     {
         $expectedLabels = $this->getExpectedLabels($queryParams['page']);
         $this->changeConfigs(
@@ -149,9 +167,11 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
                     'SearchTabs' => [
                         'Solr' => 'Catalog',
                         'Blender' => 'Blended',
+                        'Blender2' => 'Also Blended',
                     ],
                 ],
                 'Blender' => $this->getBlenderIniOverrides(),
+                'Blender2' => $this->getBlenderIniOverrides(),
             ],
             ['Blender']
         );
@@ -180,16 +200,43 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
         // Go to record screen and check active tab:
         $this->clickCss($page, '#result0 .title');
         $this->waitForPageLoad($page);
-        $this->assertEquals(
-            'Blended',
-            $this->findCssAndGetText($page, '.searchbox li.active')
+        $this->assertSame(
+            $searchBoxLabel,
+            $this->findCssAndGetText($page, '.searchbox li a.active')
         );
+
+        if (1 === $queryParams['page']) {
+            // Test next/prev navigation:
+            // Next record:
+            $this->clickCss($page, '.pager a', index: 1);
+            $this->assertStringContainsStringWithTimeout(
+                '/Record/0000183626-1',
+                fn () => $session->getCurrentUrl()
+            );
+            // Next record:
+            $this->clickCss($page, '.pager a', index: 1);
+            $this->assertStringContainsStringWithTimeout(
+                'AuthorityRecord/vtls000001429',
+                fn () => $session->getCurrentUrl()
+            );
+            // Back to previous record (using history because author record doesn't show navigation):
+            $session->back();
+            $this->assertStringContainsStringWithTimeout(
+                '/Record/0000183626-1',
+                fn () => $session->getCurrentUrl()
+            );
+            // Then once more back with pager:
+            $this->clickCss($page, '.pager a');
+            $this->waitForPageLoad($page);
+            $this->assertStringContainsStringWithTimeout(
+                '/Record/0000183626-0',
+                fn () => $session->getCurrentUrl()
+            );
+        }
     }
 
     /**
-     * Test checkbox filters
-     *
-     * @return void
+     * Test checkbox filters.
      */
     public function testSearchCheckboxFilter(): void
     {
@@ -223,9 +270,7 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test advanced search (and Blender as default)
-     *
-     * @return void
+     * Test advanced search (and Blender as default).
      */
     public function testAdvancedSearch(): void
     {
@@ -276,7 +321,7 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
         // Go back and add another search term:
         $this->clickCss($page, '.adv_search_links a');
-        $this->clickcss($page, '.add_search_link');
+        $this->clickCss($page, '.add_search_link');
         $this->findCssAndSetValue($page, '#search_lookfor0_1', 'Award');
         $this->findCssAndSetValue($page, '#search_type0_1', 'Subject');
         $this->clickCss($page, '.adv-submit .btn-primary');
@@ -291,16 +336,14 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
         $this->findCssAndSetValue($page, '#search_type0_1', 'Author');
         $this->clickCss($page, '.adv-submit .btn-primary');
 
-        $this->assertEquals(
+        $this->assertSame(
             'Your search - (All Fields:Dublin AND Author:Award) - did not match any resources.',
             $this->findCssAndGetText($page, '.mainbody p')
         );
     }
 
     /**
-     * Test disabled advanced search
-     *
-     * @return void
+     * Test disabled advanced search.
      */
     public function testDisabledAdvancedSearch(): void
     {
@@ -326,11 +369,65 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Get expected labels for the first result pages
+     * Test facet default values.
+     */
+    public function testFacetDefaultValues(): void
+    {
+        $this->changeConfigs(
+            [
+                'config' => [
+                    'SearchTabs' => [
+                        'Solr' => 'Catalog',
+                        'Blender' => 'Blended',
+                    ],
+                ],
+                'Blender' => $this->getBlenderIniOverrides(),
+            ],
+            ['Blender']
+        );
+        $this->changeYamlConfigs(
+            [
+                'BlenderMappings' => [
+                    'Facets' => [
+                        'Fields' => [
+                            'def1' => [
+                                'Mappings' => [
+                                    'Solr' => [
+                                        'Field' => 'format',
+                                        'DefaultValue' => 'Book',
+                                    ],
+                                ],
+                            ],
+                            'def2' => [
+                                'Mappings' => [
+                                    'Solr' => [
+                                        'Field' => 'format',
+                                        'DefaultValue' => 'Manuscript',
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        $session = $this->getMinkSession();
+        $session->visit($this->getVuFindUrl('/Blender/Results?filter%5B%5D=blender_backend%3ASolr'));
+        $page = $session->getPage();
+
+        $text = $this->findCssAndGetText($page, '.search-stats strong');
+        [$start, $limit] = explode(' - ', $text);
+        $this->assertSame(1, intval($start));
+        $this->assertSame(2, intval($limit));
+        $this->assertSame('old1', $this->findCss($page, '#result0 .hiddenId')->getValue());
+        $this->assertSame('old2', $this->findCss($page, '#result1 .hiddenId')->getValue());
+    }
+
+    /**
+     * Get expected labels for the first result pages.
      *
      * @param int $page Page (1 or 2)
-     *
-     * @return array
      */
     protected function getExpectedLabels(int $page): array
     {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * "Get User Transactions" AJAX handler
+ * "Get User Transactions" AJAX handler.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  AJAX
@@ -29,10 +29,12 @@
 
 namespace VuFind\AjaxHandler;
 
-use Laminas\Mvc\Controller\Plugin\Params;
+use Psr\Http\Message\ServerRequestInterface;
+use VuFind\Account\AccountStatusLevelType;
+use VuFind\Http\HttpStatus;
 
 /**
- * "Get User Transactions" AJAX handler
+ * "Get User Transactions" AJAX handler.
  *
  * @category VuFind
  * @package  AJAX
@@ -40,12 +42,12 @@ use Laminas\Mvc\Controller\Plugin\Params;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class GetUserTransactions extends AbstractIlsAndUserAction
+class GetUserTransactions extends AbstractIlsUserAndRendererAction
 {
     use \VuFind\ILS\Logic\SummaryTrait;
 
     /**
-     * Paginator
+     * Paginator.
      *
      * @var \VuFind\ILS\PaginationHelper
      */
@@ -54,46 +56,63 @@ class GetUserTransactions extends AbstractIlsAndUserAction
     /**
      * Handle a request.
      *
-     * @param Params $params Parameter helper from controller
+     * @param ServerRequestInterface $request Request
      *
-     * @return array [response data, internal status code, HTTP status code]
+     * @return array [response data, HTTP status code]
      */
-    public function handleRequest(Params $params)
+    public function handleRequest(ServerRequestInterface $request): array
     {
         $this->disableSessionWrites();  // avoid session write timing bug
         $patron = $this->ilsAuthenticator->storedCatalogLogin();
         if (!$patron) {
-            return $this->formatResponse('', self::STATUS_HTTP_NEED_AUTH);
+            return $this->formatResponse('', HttpStatus::NEED_AUTH);
         }
         if (!$this->ils->checkCapability('getMyTransactions')) {
-            return $this->formatResponse('', self::STATUS_HTTP_ERROR);
+            return $this->formatResponse('', HttpStatus::ERROR);
         }
 
-        $counts = [];
+        $result = [];
         $functionConfig = $this->ils->checkFunction('getMyTransactions', $patron);
         $page = 1;
         do {
             // Try to use large page size, but take ILS limits into account
             $pageOptions = $this->getPaginationHelper()
                 ->getOptions($page, null, 1000, $functionConfig);
-            $result = $this->ils
-                ->getMyTransactions($patron, $pageOptions['ilsParams']);
+            $transactions = $this->ils->getMyTransactions($patron, $pageOptions['ilsParams']);
 
-            $summary = $this->getTransactionSummary($result['records']);
+            $summary = $this->getTransactionSummary($transactions['records']);
             foreach ($summary as $key => $value) {
-                $counts[$key] = ($counts[$key] ?? 0) + $value;
+                $result[$key] = ($result[$key] ?? 0) + $value;
             }
             $pageEnd = $pageOptions['ilsPaging']
-                ? ceil($result['count'] / $pageOptions['limit'])
+                ? ceil($transactions['count'] / $pageOptions['limit'])
                 : 1;
             $page++;
         } while ($page <= $pageEnd);
 
-        return $this->formatResponse($counts);
+        $result['level'] = $this->getAccountStatusLevel($result);
+        $result['html'] = $this->renderer->renderTemplateAsString($request, 'ajax/account/checkouts.phtml', $result);
+        return $this->formatResponse($result);
     }
 
     /**
-     * Set the ILS pagination helper
+     * Get account status level for notification icon.
+     *
+     * @param array $status Status information
+     */
+    protected function getAccountStatusLevel(array $status): AccountStatusLevelType
+    {
+        if ($status['overdue']) {
+            return AccountStatusLevelType::ActionRequired;
+        }
+        if ($status['warn']) {
+            return AccountStatusLevelType::Attention;
+        }
+        return AccountStatusLevelType::Normal;
+    }
+
+    /**
+     * Set the ILS pagination helper.
      *
      * @param \VuFind\ILS\PaginationHelper $helper Pagination helper
      *
@@ -105,7 +124,7 @@ class GetUserTransactions extends AbstractIlsAndUserAction
     }
 
     /**
-     * Get the ILS pagination helper
+     * Get the ILS pagination helper.
      *
      * @return \VuFind\ILS\PaginationHelper
      */

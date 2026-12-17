@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Authorization
@@ -35,6 +35,7 @@ namespace VuFind\Role\PermissionProvider;
 use Laminas\Stdlib\RequestInterface;
 use VuFind\Net\IpAddressUtils;
 use VuFind\Net\UserIpReader;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * IpRange permission provider for VuFind.
@@ -50,41 +51,18 @@ use VuFind\Net\UserIpReader;
 class IpRange implements PermissionProviderInterface
 {
     /**
-     * Request object
+     * Constructor.
      *
-     * @var Request
-     */
-    protected $request;
-
-    /**
-     * IpAddressUtils object
-     *
-     * @var IpAddressUtils
-     */
-    protected $ipAddressUtils;
-
-    /**
-     * User IP address reader
-     *
-     * @var UserIpReader
-     */
-    protected $userIpReader;
-
-    /**
-     * Constructor
-     *
-     * @param RequestInterface $request      Request object
-     * @param IpAddressUtils   $ipUtils      IpAddressUtils object
-     * @param UserIpReader     $userIpReader User IP address reader
+     * @param RequestInterface $request        Request object
+     * @param IpAddressUtils   $ipAddressUtils IpAddressUtils object
+     * @param UserIpReader     $userIpReader   User IP address reader
      */
     public function __construct(
-        RequestInterface $request,
-        IpAddressUtils $ipUtils,
-        UserIpReader $userIpReader
+        #[Autowire(service: 'Request')]
+        protected RequestInterface $request,
+        protected IpAddressUtils $ipAddressUtils,
+        protected UserIpReader $userIpReader
     ) {
-        $this->request = $request;
-        $this->ipAddressUtils = $ipUtils;
-        $this->userIpReader = $userIpReader;
     }
 
     /**

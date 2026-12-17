@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,7 +30,7 @@
 namespace VuFindTest\Mink;
 
 use Behat\Mink\Element\DocumentElement;
-use VuFind\ILS\Logic\ItemStatus;
+use VuFind\ILS\Logic\AvailabilityStatusInterface;
 
 /**
  * Test class for holdings and item statuses.
@@ -46,19 +46,21 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
     use \VuFindTest\Feature\DemoDriverTestTrait;
 
     /**
-     * Data provider for test methods
+     * Data provider for test methods.
      *
-     * @return array
+     * @return array[]
      */
     public static function itemStatusAndHoldingsProvider(): array
     {
         $set = [
-            [true, 'On Shelf', 'Available', 'success'],
+            [true, 'On Shelf', 'On Shelf', 'success'],
             [false, 'Checked Out', 'Checked Out', 'danger'],
-            [ItemStatus::STATUS_AVAILABLE, 'On Shelf', 'On Shelf', 'success'],
-            [ItemStatus::STATUS_UNAVAILABLE, 'Checked Out', 'Checked Out', 'danger'],
-            [ItemStatus::STATUS_UNCERTAIN, 'Check with Staff', 'Check with Staff', 'warning'],
+            [AvailabilityStatusInterface::STATUS_AVAILABLE, 'On Shelf', 'On Shelf', 'success'],
+            [AvailabilityStatusInterface::STATUS_UNAVAILABLE, 'Checked Out', 'Checked Out', 'danger'],
+            [AvailabilityStatusInterface::STATUS_UNCERTAIN, 'Check with Staff', 'Check with Staff', 'warning'],
             [null, 'Live Status Unavailable', 'Live Status Unavailable', 'muted'],
+            [false, 'HoldingStatus::transit_to', 'In transit to pick up location 1', 'danger'],
+            [false, 'HoldingStatus::transit_to_date', 'In transit to pick up location 1, sent on 01.01.2001', 'danger'],
         ];
         $msgSet = array_map(
             function ($a) {
@@ -82,32 +84,52 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
             $set
         );
 
-        return [...$msgSet, ...$groupSet, ...$allSet];
+        $totalSet = [...$msgSet, ...$groupSet, ...$allSet];
+        $totalSet[] = array_merge($set[0], ['msg', false, true]);
+        $totalSet[] = array_merge($set[1], ['group', true, false]);
+        $totalSet[] = array_merge($set[2], ['all', false, false]);
+
+        return $totalSet;
     }
 
     /**
-     * Test basic item status display in search results
-     *
-     * @param mixed  $availability      Item availability status
-     * @param string $status            Status display string
-     * @param string $expected          Expected availability display status
-     * @param string $expectedType      Expected status type (e.g. 'success')
-     * @param string $multipleLocations Configuration setting for multiple locations
-     *
-     * @dataProvider itemStatusAndHoldingsProvider
-     *
-     * @return void
+     * Supplemental data provider for testItemStatusFull().
      */
+    public static function itemStatusAndHoldingsCustomTemplateProvider(): \Iterator
+    {
+        yield 'custom template test' => [true, 'On Shelf', 'On Shelf', 'success', 'msg', true, true, true];
+    }
+
+    /**
+     * Test basic item status display in search results.
+     *
+     * @param mixed  $availability       Item availability status
+     * @param string $status             Status display string
+     * @param string $expected           Expected availability display status
+     * @param string $expectedType       Expected status type (e.g. 'success')
+     * @param string $multipleLocations  Configuration setting for multiple locations
+     * @param bool   $loadBatchWise      If status should be loaded batch wise
+     * @param bool   $loadObservableOnly If status of only observable records should be loaded
+     */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\PHPUnit\Framework\Attributes\DataProvider('itemStatusAndHoldingsProvider')]
     public function testItemStatus(
         $availability,
         string $status,
         string $expected,
         string $expectedType,
-        string $multipleLocations
+        string $multipleLocations,
+        bool $loadBatchWise = true,
+        bool $loadObservableOnly = true,
     ): void {
         $this->changeConfigs(
             [
-                'config' => $this->getConfigIniOverrides(false, $multipleLocations),
+                'config' => $this->getConfigIniOverrides(
+                    false,
+                    $multipleLocations,
+                    $loadBatchWise,
+                    $loadObservableOnly
+                ),
                 'Demo' => $this->getDemoIniOverrides($availability, $status, true),
             ]
         );
@@ -116,8 +138,10 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
 
         // The simple availability display will only show Available/Unavailable/Uncertain:
         $expectedMap = [
-            // 'loan' service is displayed when availability is ItemStatus::STATUS_AVAILABLE for non-grouped items:
-            'success' => ItemStatus::STATUS_AVAILABLE === $availability && 'group' !== $multipleLocations
+            // 'loan' service is displayed when availability is AvailabilityStatusInterface::STATUS_AVAILABLE
+            // for non-grouped items:
+            'success' => AvailabilityStatusInterface::STATUS_AVAILABLE === $availability
+                && 'group' !== $multipleLocations
                 ? 'Available for Loan' : 'Available',
             'danger' => 'Checked Out',
             'warning' => 'Uncertain',
@@ -134,13 +158,13 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
         if ($availability) {
             // Extra items, check for different display styles:
             if ('group' === $multipleLocations) {
-                if (ItemStatus::STATUS_AVAILABLE === $availability) {
+                if (AvailabilityStatusInterface::STATUS_AVAILABLE === $availability) {
                     // For this case we have available items in both locations:
-                    $this->assertEquals(
+                    $this->assertSame(
                         'Test Location',
                         $this->findCssAndGetText($page, '.result-body .callnumAndLocation .groupLocation .text-success')
                     );
-                    $this->assertEquals(
+                    $this->assertSame(
                         'Main Library',
                         $this->findCssAndGetText(
                             $page,
@@ -150,13 +174,16 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
                         )
                     );
                 } else {
-                    $this->assertEquals(
+                    $this->assertSame(
                         'Test Location',
                         $this->findCssAndGetText($page, '.result-body .callnumAndLocation .groupLocation .text-danger')
                     );
-                    $this->assertEquals(
+                    $this->assertSame(
                         'Main Library',
-                        $this->findCssAndGetText($page, '.result-body .callnumAndLocation .groupLocation .text-success')
+                        $this->findCssAndGetText(
+                            $page,
+                            '.result-body .callnumAndLocation .groupLocation .text-' . $expectedType
+                        )
                     );
                 }
             } else {
@@ -168,64 +195,81 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
         } else {
             // No extra items to care for:
             if ('group' === $multipleLocations) {
-                // Unknown status displays as warning:
-                $type = null === $availability ? 'warning' : 'danger';
+                // Unknown status displays as muted:
+                $type = null === $availability ? 'muted' : 'danger';
                 $selector = ".result-body .callnumAndLocation .groupLocation .text-$type";
             } else {
                 $selector = '.result-body .callnumAndLocation .location';
             }
-            $this->assertEquals('Main Library', $this->findCssAndGetText($page, $selector));
+            $this->assertSame('Main Library', $this->findCssAndGetText($page, $selector));
         }
     }
 
     /**
-     * Test full item status display in search results
+     * Test full item status display in search results.
      *
-     * @param mixed  $availability      Item availability status
-     * @param string $status            Status display string
-     * @param string $expected          Expected availability display status
-     * @param string $expectedType      Expected status type (e.g. 'success')
-     * @param string $multipleLocations Configuration setting for multiple locations
-     *
-     * @dataProvider itemStatusAndHoldingsProvider
-     *
-     * @return void
+     * @param mixed  $availability       Item availability status
+     * @param string $status             Status display string
+     * @param string $expected           Expected availability display status
+     * @param string $expectedType       Expected status type (e.g. 'success')
+     * @param string $multipleLocations  Configuration setting for multiple locations
+     * @param bool   $loadBatchWise      If status should be loaded batch wise
+     * @param bool   $loadObservableOnly If status of only observable records should be loaded
+     * @param string $customTemplate     Include extra steps to test custom template?
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('itemStatusAndHoldingsProvider')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('itemStatusAndHoldingsCustomTemplateProvider')]
     public function testItemStatusFull(
         $availability,
         string $status,
         string $expected,
         string $expectedType,
-        string $multipleLocations
+        string $multipleLocations,
+        bool $loadBatchWise = true,
+        bool $loadObservableOnly = true,
+        bool $customTemplate = false
     ): void {
+        $config = $this->getConfigIniOverrides(
+            true,
+            $multipleLocations,
+            $loadBatchWise,
+            $loadObservableOnly
+        );
+        // If testing with the custom template, switch to the minktest theme:
+        if ($customTemplate) {
+            $config['Site']['theme'] = 'minktest';
+        }
         $this->changeConfigs(
             [
-                'config' => $this->getConfigIniOverrides(true, $multipleLocations),
+                'config' => $config,
                 'Demo' => $this->getDemoIniOverrides($availability, $status, true),
             ]
         );
 
         $page = $this->goToSearchResults();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->findCssAndGetText($page, ".result-body .fullAvailability .text-$expectedType")
         );
 
         if ($availability) {
             // Extra items, check both:
-            $this->assertEquals('Test Location', $this->findCssAndGetText($page, '.result-body .fullLocation'));
-            $this->assertEquals('Main Library', $this->findCssAndGetText($page, '.result-body .fullLocation', null, 1));
+            $this->assertSame('Test Location', $this->findCssAndGetText($page, '.result-body .fullLocation'));
+            $this->assertSame('Main Library', $this->findCssAndGetText($page, '.result-body .fullLocation', null, 1));
         } else {
             // No extra items to care for:
-            $this->assertEquals('Main Library', $this->findCssAndGetText($page, '.result-body .fullLocation'));
+            $this->assertSame('Main Library', $this->findCssAndGetText($page, '.result-body .fullLocation'));
+        }
+        // If testing with the custom template, be sure its custom script executed as expected:
+        if ($customTemplate) {
+            $this->findCss($page, '.js-status-test');
+            $this->unFindCss($page, '.js-status-test.hidden');
         }
     }
 
     /**
-     * Test item status failure display in search results
-     *
-     * @return void
+     * Test item status failure display in search results.
      */
     public function testItemStatusFailure(): void
     {
@@ -237,25 +281,22 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         $page = $this->goToSearchResults();
-        $this->assertEquals(
+        $this->assertSame(
             'Simulated failure',
             $this->findCssAndGetText($page, '.result-body .callnumAndLocation.text-danger')
         );
     }
 
     /**
-     * Test holdings tab
+     * Test holdings tab.
      *
      * @param mixed  $availability      Item availability status
      * @param string $status            Status display string
      * @param string $expected          Expected availability display status
      * @param string $expectedType      Expected status type (e.g. 'success')
      * @param string $multipleLocations Configuration setting for multiple locations
-     *
-     * @dataProvider itemStatusAndHoldingsProvider
-     *
-     * @return void
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('itemStatusAndHoldingsProvider')]
     public function testHoldings(
         $availability,
         string $status,
@@ -271,26 +312,79 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         $page = $this->goToRecord();
-        $this->assertEquals($expected, $this->findCssAndGetText($page, ".holdings-tab span.text-$expectedType"));
+        $this->assertSame($expected, $this->findCssAndGetText($page, ".holdings-tab span.text-$expectedType"));
+    }
+
+    /**
+     * Data provider for testCallNoDisplay().
+     */
+    public static function callNoDisplayProvider(): \Iterator
+    {
+        yield 'first' => ['first', 'Test1 A1234'];
+        yield 'all' => ['all', 'Test1 A1234, Test2 B1234'];
+        yield 'msg' => ['msg', 'Multiple Call Numbers'];
+    }
+
+    /**
+     * Test call number display.
+     *
+     * @param string $mode           Call number mode to configure
+     * @param string $expectedCallNo Expected call number output
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('callNoDisplayProvider')]
+    public function testCallNoDisplay(string $mode, string $expectedCallNo): void
+    {
+        $items = [
+            ['callnumber' => 'A1234', 'callnumber_prefix' => 'Test1'],
+            ['callnumber' => 'B1234', 'callnumber_prefix' => 'Test2'],
+        ];
+        $demoSettings = [
+            'Records' => [
+                'services' => [],
+            ],
+            'Failure_Probabilities' => [
+                'getStatuses' => 0,
+            ],
+            'StaticHoldings' => ['testsample1' => json_encode($items)],
+        ];
+
+        $this->changeConfigs(
+            [
+                'config' => $this->getConfigIniOverrides(false, 'msg', multipleCallNos: $mode),
+                'Demo' => $demoSettings,
+            ]
+        );
+
+        $page = $this->goToSearchResults();
+        $this->assertSame($expectedCallNo, $this->findCssAndGetText($page, '.callnumAndLocation .callnumber'));
     }
 
     /**
      * Get config.ini override settings for testing ILS functions.
      *
-     * @param bool   $fullStatus        Whether to show full item status in results
-     * @param string $multipleLocations Setting to use for multiple locations
-     *
-     * @return array
+     * @param bool   $fullStatus         Whether to show full item status in results
+     * @param string $multipleLocations  Setting to use for multiple locations
+     * @param bool   $loadBatchWise      If status should be loaded batch wise
+     * @param bool   $loadObservableOnly If status of only observable records should be loaded
+     * @param string $multipleCallNos    Setting to use for multiple call numbers
      */
-    protected function getConfigIniOverrides(bool $fullStatus, string $multipleLocations): array
-    {
+    protected function getConfigIniOverrides(
+        bool $fullStatus,
+        string $multipleLocations,
+        bool $loadBatchWise = true,
+        bool $loadObservableOnly = true,
+        string $multipleCallNos = 'first'
+    ): array {
         return [
             'Catalog' => [
                 'driver' => 'Demo',
             ],
             'Item_Status' => [
                 'show_full_status' => $fullStatus,
+                'multiple_call_nos' => $multipleCallNos,
                 'multiple_locations' => $multipleLocations,
+                'load_batch_wise' => $loadBatchWise,
+                'load_observable_only' => $loadObservableOnly,
             ],
         ];
     }
@@ -303,8 +397,6 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool   $addExtraItems      Whether to add extra items to ensure the
      * status logic works properly
      * @param int    $failureProbability Failure probability
-     *
-     * @return array
      */
     protected function getDemoIniOverrides(
         $availability,
@@ -318,19 +410,19 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
         if ($addExtraItems && $availability) {
             // Test Location:
             $item = $this->getFakeItem();
-            $item['availability'] = ItemStatus::STATUS_UNAVAILABLE;
+            $item['availability'] = AvailabilityStatusInterface::STATUS_UNAVAILABLE;
             $item['status'] = 'Foo';
             $items[] = $item;
 
             // "main" location:
             $item = $this->getFakeItem();
-            $item['availability'] = ItemStatus::STATUS_UNAVAILABLE;
+            $item['availability'] = AvailabilityStatusInterface::STATUS_UNAVAILABLE;
             $item['status'] = 'Foo';
             $item['location'] = 'main';
             $items[] = $item;
-            if (ItemStatus::STATUS_UNCERTAIN !== $availability) {
+            if (AvailabilityStatusInterface::STATUS_UNCERTAIN !== $availability) {
                 $item = $this->getFakeItem();
-                $item['availability'] = ItemStatus::STATUS_UNCERTAIN;
+                $item['availability'] = AvailabilityStatusInterface::STATUS_UNCERTAIN;
                 $item['status'] = 'Foo';
                 $item['location'] = 'main';
                 $items[] = $item;
@@ -343,19 +435,23 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
         } else {
             $item['availability'] = $availability;
         }
+        if (str_contains($statusMsg, 'transit_to')) {
+            $item['use_status_class'] = true;
+            $item['extraStatusInformation'] = ['location' => 'pick up location 1', 'date' => '01.01.2001'];
+        }
         $item['status'] = $statusMsg;
         $item['location'] = 'main';
-        if (ItemStatus::STATUS_AVAILABLE === $item['availability']) {
+        if (AvailabilityStatusInterface::STATUS_AVAILABLE === $item['availability']) {
             $item['services'] = ['loan', 'presentation'];
         }
         $items[] = $item;
 
         // If the requested item is available or uncertain, add one more item to test
         // handling order:
-        if ($addExtraItems && ItemStatus::STATUS_AVAILABLE === $availability) {
+        if ($addExtraItems && AvailabilityStatusInterface::STATUS_AVAILABLE === $availability) {
             // Test Location:
             $item = $this->getFakeItem();
-            $item['availability'] = ItemStatus::STATUS_AVAILABLE;
+            $item['availability'] = AvailabilityStatusInterface::STATUS_AVAILABLE;
             $item['status'] = 'Foo';
             $items[] = $item;
         }
@@ -374,9 +470,7 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Get search results page
-     *
-     * @return DocumentElement
+     * Get search results page.
      */
     protected function goToSearchResults(): DocumentElement
     {
@@ -393,9 +487,7 @@ class HoldingsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Get record page
-     *
-     * @return DocumentElement
+     * Get record page.
      */
     protected function goToRecord(): DocumentElement
     {

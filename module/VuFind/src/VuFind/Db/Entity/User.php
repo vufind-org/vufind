@@ -1,0 +1,617 @@
+<?php
+
+/**
+ * Entity model for user table.
+ *
+ * PHP version 8
+ *
+ * Copyright (C) Villanova University 2023.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2,
+ * as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
+ *
+ * @category VuFind
+ * @package  Database
+ * @author   Demian Katz <demian.katz@villanova.edu>
+ * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
+ * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
+ */
+
+namespace VuFind\Db\Entity;
+
+use DateTime;
+use Doctrine\ORM\Mapping as ORM;
+use VuFind\Db\Feature\DateTimeTrait;
+
+/**
+ * Entity model for user table.
+ *
+ * @category VuFind
+ * @package  Database
+ * @author   Demian Katz <demian.katz@villanova.edu>
+ * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
+ * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
+ */
+#[ORM\Table(name: '`user`')]
+#[ORM\UniqueConstraint(name: 'user_cat_id_idx', columns: ['cat_id'], options: ['lengths' => [190]])]
+#[ORM\UniqueConstraint(name: 'user_username_idx', columns: ['username'], options: ['lengths' => [190]])]
+#[ORM\Index(name: 'user_email_idx', columns: ['email'], options: ['lengths' => [190]])]
+#[ORM\Index(name: 'user_verify_hash_idx', columns: ['verify_hash'])]
+#[ORM\Entity]
+class User implements UserEntityInterface
+{
+    use DateTimeTrait;
+    use ExchangeArrayTrait;
+
+    /**
+     * Unique ID.
+     */
+    #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'IDENTITY')]
+    protected int $id;
+
+    /**
+     * Username.
+     */
+    #[ORM\Column(name: 'username', type: 'string', length: 255, nullable: false, options: ['default' => ''])]
+    protected string $username = '';
+
+    /**
+     * Password.
+     */
+    #[ORM\Column(name: 'password', type: 'string', length: 32, nullable: false, options: ['default' => ''])]
+    protected string $password = '';
+
+    /**
+     * Hash of the password.
+     */
+    #[ORM\Column(name: 'pass_hash', type: 'string', length: 60, nullable: true)]
+    protected ?string $passHash = null;
+
+    /**
+     * First Name.
+     */
+    #[ORM\Column(name: 'firstname', type: 'string', length: 50, nullable: false, options: ['default' => ''])]
+    protected string $firstname = '';
+
+    /**
+     * Last Name.
+     */
+    #[ORM\Column(name: 'lastname', type: 'string', length: 50, nullable: false, options: ['default' => ''])]
+    protected string $lastname = '';
+
+    /**
+     * Email.
+     */
+    #[ORM\Column(name: 'email', type: 'string', length: 255, nullable: false, options: ['default' => ''])]
+    protected string $email = '';
+
+    /**
+     * Date of email verification.
+     */
+    #[ORM\Column(name: 'email_verified', type: 'datetime', nullable: true)]
+    protected ?DateTime $emailVerified = null;
+
+    /**
+     * Pending email.
+     */
+    #[ORM\Column(name: 'pending_email', type: 'string', length: 255, nullable: false, options: ['default' => ''])]
+    protected string $pendingEmail = '';
+
+    /**
+     * User provided email.
+     */
+    #[ORM\Column(name: 'user_provided_email', type: 'boolean', nullable: false, options: ['default' => false])]
+    protected bool $userProvidedEmail = false;
+
+    /**
+     * Cat ID.
+     */
+    #[ORM\Column(name: 'cat_id', type: 'string', length: 255, nullable: true)]
+    protected ?string $catId = null;
+
+    /**
+     * Cat username.
+     */
+    #[ORM\Column(name: 'cat_username', type: 'string', length: 50, nullable: true)]
+    protected ?string $catUsername = null;
+
+    /**
+     * Cat password.
+     */
+    #[ORM\Column(name: 'cat_password', type: 'string', length: 70, nullable: true)]
+    protected ?string $catPassword = null;
+
+    /**
+     * Cat encrypted password.
+     */
+    #[ORM\Column(name: 'cat_pass_enc', type: 'string', length: 255, nullable: true)]
+    protected ?string $catPassEnc = null;
+
+    /**
+     * College.
+     */
+    #[ORM\Column(name: 'college', type: 'string', length: 100, nullable: false, options: ['default' => ''])]
+    protected string $college = '';
+
+    /**
+     * Major.
+     */
+    #[ORM\Column(name: 'major', type: 'string', length: 100, nullable: false, options: ['default' => ''])]
+    protected string $major = '';
+
+    /**
+     * Home library.
+     */
+    #[ORM\Column(name: 'home_library', type: 'string', length: 100, nullable: true, options: ['default' => ''])]
+    protected ?string $homeLibrary = '';
+
+    /**
+     * Creation date.
+     */
+    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
+    protected DateTime $created;
+
+    /**
+     * Verify hash.
+     */
+    #[ORM\Column(name: 'verify_hash', type: 'string', length: 42, nullable: false, options: ['default' => ''])]
+    protected string $verifyHash = '';
+
+    /**
+     * Time last loggedin.
+     */
+    #[ORM\Column(name: 'last_login', type: 'datetime', nullable: false, options: ['default' => '2000-01-01 00:00:00'])]
+    protected DateTime $lastLogin;
+
+    /**
+     * Method of authentication.
+     */
+    #[ORM\Column(name: 'auth_method', type: 'string', length: 50, nullable: true)]
+    protected ?string $authMethod = null;
+
+    /**
+     * Last known language.
+     */
+    #[ORM\Column(name: 'last_language', type: 'string', length: 30, nullable: false, options: ['default' => ''])]
+    protected string $lastLanguage = '';
+
+    /**
+     * Constructor.
+     */
+    public function __construct()
+    {
+        // Set the default values as DateTime objects
+        $this->created = $this->getUnassignedDefaultDateTime();
+        $this->lastLogin = $this->getUnassignedDefaultDateTime();
+    }
+
+    /**
+     * Get identifier (returns null for an uninitialized or non-persisted object).
+     */
+    public function getId(): ?int
+    {
+        return $this->id ?? null;
+    }
+
+    /**
+     * Username setter.
+     *
+     * @param string $username Username
+     */
+    public function setUsername(string $username): static
+    {
+        $this->username = $username;
+        return $this;
+    }
+
+    /**
+     * Get username.
+     */
+    public function getUsername(): string
+    {
+        return $this->username;
+    }
+
+    /**
+     * Set raw (unhashed) password (if available). This should only be used when hashing is disabled.
+     *
+     * @param string $password Password
+     */
+    public function setRawPassword(string $password): static
+    {
+        $this->password = $password;
+        return $this;
+    }
+
+    /**
+     * Get raw (unhashed) password (if available). This should only be used when hashing is disabled.
+     */
+    public function getRawPassword(): string
+    {
+        return $this->password ?? '';
+    }
+
+    /**
+     * Set hashed password. This should only be used when hashing is enabled.
+     *
+     * @param ?string $hash Password hash
+     */
+    public function setPasswordHash(?string $hash): static
+    {
+        $this->passHash = $hash;
+        return $this;
+    }
+
+    /**
+     * Get hashed password. This should only be used when hashing is enabled.
+     */
+    public function getPasswordHash(): ?string
+    {
+        return $this->passHash;
+    }
+
+    /**
+     * Set firstname.
+     *
+     * @param string $firstName New first name
+     */
+    public function setFirstname(string $firstName): static
+    {
+        $this->firstname = $firstName;
+        return $this;
+    }
+
+    /**
+     * Get firstname.
+     */
+    public function getFirstname(): string
+    {
+        return $this->firstname;
+    }
+
+    /**
+     * Set lastname.
+     *
+     * @param string $lastName New last name
+     */
+    public function setLastname(string $lastName): static
+    {
+        $this->lastname = $lastName;
+        return $this;
+    }
+
+    /**
+     * Get lastname.
+     */
+    public function getLastname(): string
+    {
+        return $this->lastname;
+    }
+
+    /**
+     * Set email.
+     *
+     * @param string $email Email address
+     */
+    public function setEmail(string $email): static
+    {
+        $this->email = $email;
+        return $this;
+    }
+
+    /**
+     * Get email.
+     */
+    public function getEmail(): string
+    {
+        return $this->email;
+    }
+
+    /**
+     * Set pending email.
+     *
+     * @param string $email New pending email
+     */
+    public function setPendingEmail(string $email): static
+    {
+        $this->pendingEmail = $email;
+        return $this;
+    }
+
+    /**
+     * Get pending email.
+     */
+    public function getPendingEmail(): string
+    {
+        return $this->pendingEmail;
+    }
+
+    /**
+     * Catalog id setter.
+     *
+     * @param ?string $catId Catalog id
+     */
+    public function setCatId(?string $catId): static
+    {
+        $this->catId = $catId;
+        return $this;
+    }
+
+    /**
+     * Get catalog id.
+     */
+    public function getCatId(): ?string
+    {
+        return $this->catId;
+    }
+
+    /**
+     * Catalog username setter.
+     *
+     * @param ?string $catUsername Catalog username
+     */
+    public function setCatUsername(?string $catUsername): static
+    {
+        $this->catUsername = $catUsername;
+        return $this;
+    }
+
+    /**
+     * Get catalog username.
+     */
+    public function getCatUsername(): ?string
+    {
+        return $this->catUsername;
+    }
+
+    /**
+     * Home library setter.
+     *
+     * @param ?string $homeLibrary Home library
+     */
+    public function setHomeLibrary(?string $homeLibrary): static
+    {
+        $this->homeLibrary = $homeLibrary;
+        return $this;
+    }
+
+    /**
+     * Get home library.
+     */
+    public function getHomeLibrary(): ?string
+    {
+        return $this->homeLibrary;
+    }
+
+    /**
+     * Raw catalog password setter.
+     *
+     * @param ?string $catPassword Cat password
+     */
+    public function setRawCatPassword(?string $catPassword): static
+    {
+        $this->catPassword = $catPassword;
+        return $this;
+    }
+
+    /**
+     * Get raw catalog password.
+     */
+    public function getRawCatPassword(): ?string
+    {
+        return $this->catPassword;
+    }
+
+    /**
+     * Encrypted catalog password setter.
+     *
+     * @param ?string $passEnc Encrypted password
+     */
+    public function setCatPassEnc(?string $passEnc): static
+    {
+        $this->catPassEnc = $passEnc;
+        return $this;
+    }
+
+    /**
+     * Get encrypted catalog password.
+     */
+    public function getCatPassEnc(): ?string
+    {
+        return $this->catPassEnc;
+    }
+
+    /**
+     * Set college.
+     *
+     * @param string $college College
+     */
+    public function setCollege(string $college): static
+    {
+        $this->college = $college;
+        return $this;
+    }
+
+    /**
+     * Get college.
+     */
+    public function getCollege(): string
+    {
+        return $this->college;
+    }
+
+    /**
+     * Set major.
+     *
+     * @param string $major Major
+     */
+    public function setMajor(string $major): static
+    {
+        $this->major = $major;
+        return $this;
+    }
+
+    /**
+     * Get major.
+     */
+    public function getMajor(): string
+    {
+        return $this->major;
+    }
+
+    /**
+     * Set verification hash for recovery.
+     *
+     * @param string $hash Hash value to save
+     */
+    public function setVerifyHash(string $hash): static
+    {
+        $this->verifyHash = $hash;
+        return $this;
+    }
+
+    /**
+     * Get verification hash for recovery.
+     */
+    public function getVerifyHash(): string
+    {
+        return $this->verifyHash;
+    }
+
+    /**
+     * Set active authentication method (if any).
+     *
+     * @param ?string $authMethod New value (null for none)
+     */
+    public function setAuthMethod(?string $authMethod): static
+    {
+        $this->authMethod = $authMethod;
+        return $this;
+    }
+
+    /**
+     * Get active authentication method (if any).
+     */
+    public function getAuthMethod(): ?string
+    {
+        return $this->authMethod;
+    }
+
+    /**
+     * Set last language.
+     *
+     * @param string $lang Last language
+     */
+    public function setLastLanguage(string $lang): static
+    {
+        $this->lastLanguage = $lang;
+        return $this;
+    }
+
+    /**
+     * Get last language.
+     */
+    public function getLastLanguage(): string
+    {
+        return $this->lastLanguage;
+    }
+
+    /**
+     * Does the user have a user-provided (true) vs. automatically looked up (false) email address?
+     */
+    public function hasUserProvidedEmail(): bool
+    {
+        return $this->userProvidedEmail;
+    }
+
+    /**
+     * Set the flag indicating whether the email address is user-provided.
+     *
+     * @param bool $userProvided New value
+     */
+    public function setHasUserProvidedEmail(bool $userProvided): static
+    {
+        $this->userProvidedEmail = $userProvided;
+        return $this;
+    }
+
+    /**
+     * Last login setter.
+     *
+     * @param ?DateTime $dateTime Last login date
+     */
+    public function setLastLogin(?DateTime $dateTime): static
+    {
+        $this->lastLogin = $this->getNonNullableDateTimeFromNullable($dateTime);
+        return $this;
+    }
+
+    /**
+     * Last login getter.
+     */
+    public function getLastLogin(): ?DateTime
+    {
+        return $this->getNullableDateTimeFromNonNullable($this->lastLogin);
+    }
+
+    /**
+     * Created setter.
+     *
+     * @param DateTime $dateTime Last login date
+     */
+    public function setCreated(DateTime $dateTime): static
+    {
+        $this->created = $dateTime;
+        return $this;
+    }
+
+    /**
+     * Created getter.
+     */
+    public function getCreated(): DateTime
+    {
+        // Return a clone to avoid indirect modification of the entity:
+        return $this->getDateTimeClone($this->created);
+    }
+
+    /**
+     * Set email verification date (or null for unverified).
+     *
+     * @param ?DateTime $dateTime Verification date (or null)
+     */
+    public function setEmailVerified(?DateTime $dateTime): static
+    {
+        $this->emailVerified = $dateTime;
+        return $this;
+    }
+
+    /**
+     * Get email verification date (or null for unverified).
+     */
+    public function getEmailVerified(): ?DateTime
+    {
+        return $this->emailVerified;
+    }
+
+    /**
+     * Get the list of roles of this identity.
+     *
+     * @return string[]|\Laminas\Permissions\Rbac\RoleInterface[]
+     */
+    public function getRoles(): iterable
+    {
+        return ['loggedin'];
+    }
+}

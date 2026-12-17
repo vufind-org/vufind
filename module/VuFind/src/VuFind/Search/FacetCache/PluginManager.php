@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Facet cache plugin manager
+ * Facet cache plugin manager.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -30,7 +30,7 @@
 namespace VuFind\Search\FacetCache;
 
 /**
- * Facet cache plugin manager
+ * Facet cache plugin manager.
  *
  * @category VuFind
  * @package  Search
@@ -40,31 +40,6 @@ namespace VuFind\Search\FacetCache;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'search2' => \VuFind\Search\Search2\FacetCache::class,
-        'solr' => \VuFind\Search\Solr\FacetCache::class,
-        'summon' => \VuFind\Search\Summon\FacetCache::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        \VuFind\Search\Search2\FacetCache::class =>
-            \VuFind\Search\Solr\FacetCacheFactory::class,
-        \VuFind\Search\Solr\FacetCache::class =>
-            \VuFind\Search\Solr\FacetCacheFactory::class,
-        \VuFind\Search\Summon\FacetCache::class =>
-            \VuFind\Search\Base\FacetCacheFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

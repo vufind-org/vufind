@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Blender Params Test
+ * Blender Params Test.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,16 +29,16 @@
 
 namespace VuFindTest\Search\Blender;
 
-use Laminas\Config\Config;
-use Laminas\Stdlib\Parameters;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\Search\Blender\Options;
 use VuFind\Search\Blender\Params;
 use VuFind\Search\Solr\HierarchicalFacetHelper;
 use VuFindSearch\ParamBag;
 use VuFindSearch\Query\Query;
+use VuFindTest\Feature\ConfigRelatedServicesTrait;
 
 /**
- * Blender Params Test
+ * Blender Params Test.
  *
  * @category VuFind
  * @package  Tests
@@ -48,8 +48,10 @@ use VuFindSearch\Query\Query;
  */
 class ParamsTest extends \PHPUnit\Framework\TestCase
 {
+    use ConfigRelatedServicesTrait;
+
     /**
-     * Blender config
+     * Blender config.
      *
      * @var array
      */
@@ -72,7 +74,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
     ];
 
     /**
-     * Mappings
+     * Mappings.
      *
      * @var array
      */
@@ -141,7 +143,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
                             'Field' => 'creationdate',
                         ],
                         'EDS' => [
-                            'Field' => 'PublishDate',
+                            'Field' => 'PublicationDate',
                         ],
                     ],
                 ],
@@ -186,7 +188,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
     ];
 
     /**
-     * EDS API configuration
+     * EDS API configuration.
      *
      * @var array
      */
@@ -202,7 +204,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
     ];
 
     /**
-     * EDS configuration
+     * EDS configuration.
      *
      * @var array
      */
@@ -214,7 +216,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
     ];
 
     /**
-     * Primo configuration
+     * Primo configuration.
      *
      * @var array
      */
@@ -226,7 +228,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
     ];
 
     /**
-     * Blender configuration
+     * Blender configuration.
      *
      * @var array
      */
@@ -239,7 +241,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
     ];
 
     /**
-     * Mock config manager
+     * Mock config manager.
      *
      * @var object
      */
@@ -247,24 +249,20 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we get the correct search class ID.
-     *
-     * @return void
      */
     public function testGetSearchClassId(): void
     {
-        $this->assertEquals('Blender', $this->getParams()->getSearchClassId());
+        $this->assertSame('Blender', $this->getParams()->getSearchClassId());
     }
 
     /**
      * Test that facets and filters work as expected.
-     *
-     * @return void
      */
     public function testFacetsAndFilters(): void
     {
         // None by default:
         $params = $this->getParams();
-        $this->assertEquals([], $params->getCheckboxFacets());
+        $this->assertSame([], $params->getCheckboxFacets());
 
         // Adding one works:
         $params->addCheckboxFacet('format:bar', 'checkbox_label');
@@ -583,15 +581,13 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
             $primoParams->get('filterList')
         );
         $this->assertEquals(
-            ['PublishDate:[2020 TO 2022]'],
+            ['PublicationDate:[2020 TO 2022]'],
             $edsParams->get('filters')
         );
     }
 
     /**
      * Test that hidden filters work as expected.
-     *
-     * @return void
      */
     public function testHiddenFilters(): void
     {
@@ -636,8 +632,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that special blender_backend filters work as expected.
-     *
-     * @return void
      */
     public function testBlenderFilters(): void
     {
@@ -676,8 +670,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that special blender_backend checkbox facets work as expected.
-     *
-     * @return void
      */
     public function testBlenderFacets(): void
     {
@@ -715,8 +707,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that ignoring filters works as expected.
-     *
-     * @return void
      */
     public function testIgnoredFilters(): void
     {
@@ -737,7 +727,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
         $mappings['Facets']['Fields']['format']['Mappings']['EDS'] = [
             'Ignore' => true,
         ];
-        $params = $this->getParams(null, $mappings);
+        $params = $this->getParams($mappings);
         $params->addHiddenFilter('format:bar');
         $backendParams = $params->getBackendParameters();
         // Make sure EDS is NOT disabled:
@@ -758,7 +748,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
                 'bar',
             ],
         ];
-        $params = $this->getParams(null, $mappings);
+        $params = $this->getParams($mappings);
         $params->addHiddenFilter('format:bar');
         $backendParams = $params->getBackendParameters();
         // Make sure EDS is NOT disabled but doesn't have filters either:
@@ -791,35 +781,31 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      *
      * Note: This just makes sure that things look the same as with Base\Params
      * without exercising Blender-specific functionality.
-     *
-     * @return void
      */
     public function testGetFacetLabel(): void
     {
         $params = $this->getParams();
         // If we haven't set up any facets yet, labels will be unrecognized:
-        $this->assertEquals('unrecognized_facet_label', $params->getFacetLabel('foo'));
+        $this->assertSame('unrecognized_facet_label', $params->getFacetLabel('foo'));
 
         // Now if we add a facet, we should get the label back:
         $params->addFacet('foo', 'foo_label');
-        $this->assertEquals('foo_label', $params->getFacetLabel('foo'));
+        $this->assertSame('foo_label', $params->getFacetLabel('foo'));
 
         // Make sure that a checkbox facet with correct value gets the label for the
         // checkbox:
         $params->addCheckboxFacet('foo:bar', 'checkbox_label');
-        $this->assertEquals('checkbox_label', $params->getFacetLabel('foo', 'bar'));
-        $this->assertEquals('foo_label', $params->getFacetLabel('foo', 'baz'));
-        $this->assertEquals('foo_label', $params->getFacetLabel('foo'));
+        $this->assertSame('checkbox_label', $params->getFacetLabel('foo', 'bar'));
+        $this->assertSame('foo_label', $params->getFacetLabel('foo', 'baz'));
+        $this->assertSame('foo_label', $params->getFacetLabel('foo'));
 
         // Check that reset works:
         $params->resetFacetConfig();
-        $this->assertEquals([], $params->getFacetConfig());
+        $this->assertSame([], $params->getFacetConfig());
     }
 
     /**
      * Test that facet mappings work as expected.
-     *
-     * @return void
      */
     public function testFacetMappings(): void
     {
@@ -878,7 +864,10 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
                     'brief',
                 ],
                 'filters' => [
-                    'building:main',
+                    'building:OR:main',
+                ],
+                'searchMode' => [
+                    'all',
                 ],
             ],
             $edsParams->getArrayCopy()
@@ -899,13 +888,11 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
         );
 
         $edsParams = $backendParams->get('params_EDS')[0];
-        $this->assertEquals(['building:sub'], $edsParams->get('filters'));
+        $this->assertEquals(['building:OR:sub'], $edsParams->get('filters'));
     }
 
     /**
      * Test that search type mappings work as expected.
-     *
-     * @return void
      */
     public function testSearchTypeMappings(): void
     {
@@ -944,8 +931,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that sort mappings work as expected.
-     *
-     * @return void
      */
     public function testSortMappings(): void
     {
@@ -967,8 +952,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that initFromRequest works as expected.
-     *
-     * @return void
      */
     public function testInitFromRequest(): void
     {
@@ -980,7 +963,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
             'hiddenFilters' => ['foo:"baz"'],
         ];
         $params = $this->getParams();
-        $params->initFromRequest(new Parameters($query));
+        $params->initFromRequest($query);
         $backendParams = $params->getBackendParameters();
 
         $solrParams = $backendParams->get('params_Solr')[0];
@@ -1007,7 +990,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
         // Test empty request:
         $params = $this->getParams();
-        $params->initFromRequest(new Parameters([]));
+        $params->initFromRequest([]);
         $backendParams = $params->getBackendParameters();
 
         $solrParams = $backendParams->get('params_Solr')[0];
@@ -1027,24 +1010,21 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that an invalid backend in configuration is handled properly.
-     *
-     * @return void
      */
     public function testInvalidBackend(): void
     {
-        $configMgr = $this->createMock(\VuFind\Config\PluginManager::class);
+        $mockConfigManager = $this->createMock(ConfigManagerInterface::class);
         $baseParams = new \VuFind\Search\EmptySet\Params(
-            new \VuFind\Search\EmptySet\Options($configMgr),
-            $configMgr
+            new \VuFind\Search\EmptySet\Options($mockConfigManager),
+            $mockConfigManager
         );
         $params = new Params(
-            new Options($configMgr),
-            $configMgr,
+            new Options($mockConfigManager),
+            $mockConfigManager,
             new HierarchicalFacetHelper(),
             [
                 'Base' => $baseParams,
             ],
-            new Config($this->config),
             $this->mappings
         );
 
@@ -1055,77 +1035,46 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get mock config manager
-     *
-     * @return object
-     */
-    protected function getConfigManager()
-    {
-        $configs = [
-            'EDS' => new Config($this->edsConfig),
-            'Primo' => new Config($this->primoConfig),
-            'Blender' => new Config($this->blenderConfig),
-        ];
-
-        $callback = function (string $configName) use ($configs) {
-            return $configs[$configName] ?? null;
-        };
-
-        $configManager = $this->getMockBuilder(\VuFind\Config\PluginManager::class)
-                ->disableOriginalConstructor()
-                ->getMock();
-        $configManager
-            ->expects($this->any())
-            ->method('get')
-            ->will($this->returnCallback($callback));
-
-        return $configManager;
-    }
-
-    /**
-     * Get params classes for an array of backends
-     *
-     * @return array
+     * Get params classes for an array of backends.
      */
     protected function getParamsClassesArray(): array
     {
-        $solrConfigMgr = $this->createMock(\VuFind\Config\PluginManager::class);
-        $configMgr = $this->getConfigManager();
+        $mockConfigManager = $this->getMockConfigManager([
+            'EDS' => $this->edsConfig,
+            'Primo' => $this->primoConfig,
+            'Blender' => $this->blenderConfig,
+        ]);
 
         $result = [];
         $result[] = new \VuFind\Search\Solr\Params(
-            new \VuFind\Search\Solr\Options($solrConfigMgr),
-            $solrConfigMgr
+            new \VuFind\Search\Solr\Options($mockConfigManager),
+            $mockConfigManager
         );
         $result[] = new \VuFind\Search\Primo\Params(
-            new \VuFind\Search\Primo\Options($configMgr),
-            $configMgr
+            new \VuFind\Search\Primo\Options($mockConfigManager),
+            $mockConfigManager
         );
         $result[] = new \VuFind\Search\EDS\Params(
-            new \VuFind\Search\EDS\Options($configMgr, $this->edsApiConfig),
-            $configMgr
+            new \VuFind\Search\EDS\Options($mockConfigManager, $this->edsApiConfig),
+            $mockConfigManager
         );
 
         return $result;
     }
 
     /**
-     * Get Params class
+     * Get Params class.
      *
-     * @param array $config   Blender configuration, overrides defaults
      * @param array $mappings Blender mappings, overrides defaults
-     *
-     * @return Params
      */
-    protected function getParams($config = null, $mappings = null): Params
+    protected function getParams($mappings = null): Params
     {
-        $configMgr = $this->createMock(\VuFind\Config\PluginManager::class);
+        $mockConfigManager = $this->createMock(ConfigManagerInterface::class);
         return new Params(
-            new Options($configMgr),
-            $configMgr,
+            new Options($mockConfigManager),
+            $mockConfigManager,
             new HierarchicalFacetHelper(),
             $this->getParamsClassesArray(),
-            new Config($config ?? $this->config),
             $mappings ?? $this->mappings
         );
     }

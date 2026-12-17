@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Controller
@@ -31,6 +31,7 @@ namespace VuFind\Controller;
 
 use VuFind\AjaxHandler\AjaxHandlerInterface as Ajax;
 use VuFind\AjaxHandler\PluginManager;
+use VuFind\Http\HttpStatus;
 
 /**
  * Trait to allow AJAX response generation.
@@ -48,7 +49,7 @@ use VuFind\AjaxHandler\PluginManager;
 trait AjaxResponseTrait
 {
     /**
-     * AJAX Handler plugin manager
+     * AJAX Handler plugin manager.
      *
      * @var PluginManager
      */
@@ -119,7 +120,7 @@ trait AjaxResponseTrait
         return $this->getAjaxResponse(
             $type,
             $this->translate('An error has occurred') . $debugMsg,
-            Ajax::STATUS_HTTP_ERROR
+            HttpStatus::ERROR
         );
     }
 
@@ -153,7 +154,7 @@ trait AjaxResponseTrait
         return $this->getAjaxResponse(
             $type,
             $this->translate('Invalid Method'),
-            Ajax::STATUS_HTTP_BAD_REQUEST
+            HttpStatus::BAD_REQUEST
         );
     }
 }

@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,9 +29,8 @@
 
 namespace VuFindTest\AjaxHandler;
 
-use Laminas\Session\SessionManager;
+use Laminas\Session\ManagerInterface;
 use VuFind\AjaxHandler\KeepAlive;
-use VuFind\AjaxHandler\KeepAliveFactory;
 
 /**
  * KeepAlive test class.
@@ -51,12 +50,9 @@ class KeepAliveTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      */
     public function testResponse()
     {
-        $sm = $this->container->createMock(SessionManager::class, ['getId']);
+        $sm = $this->container->createMock(ManagerInterface::class);
         $sm->expects($this->once())->method('getId');
-        $this->container->set(SessionManager::class, $sm);
-        $factory = new KeepAliveFactory();
-        $handler = $factory($this->container, KeepAlive::class);
-        $params = new \Laminas\Mvc\Controller\Plugin\Params();
-        $this->assertEquals([true], $handler->handleRequest($params));
+        $handler = new KeepAlive($sm);
+        $this->assertEquals([true], $handler->handleRequest($this->getRequest()));
     }
 }

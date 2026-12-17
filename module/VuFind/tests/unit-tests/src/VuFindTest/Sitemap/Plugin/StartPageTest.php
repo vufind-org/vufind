@@ -1,7 +1,7 @@
 <?php
 
 /**
- * StartPage Plugin Test Class
+ * StartPage Plugin Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -32,7 +32,7 @@ namespace VuFindTest\Sitemap\Plugin;
 use VuFind\Sitemap\Plugin\StartPage;
 
 /**
- * StartPage Plugin Test Class
+ * StartPage Plugin Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -44,35 +44,31 @@ class StartPageTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test defaults.
-     *
-     * @return void
      */
     public function testDefaults(): void
     {
         // By default, plugin returns nothing and uses 'pages' name.
         $plugin = new StartPage();
-        $this->assertEquals('pages', $plugin->getSitemapName());
-        $this->assertEquals([], iterator_to_array($plugin->getUrls()));
-        $this->assertEquals('', $plugin->getFrequency());
+        $this->assertSame('pages', $plugin->getSitemapName());
+        $this->assertSame([], iterator_to_array($plugin->getUrls()));
+        $this->assertSame('', $plugin->getFrequency());
         $this->assertTrue($plugin->supportsVuFindLanguages());
     }
 
     /**
      * Test behavior with options configured.
-     *
-     * @return void
      */
     public function testOptions(): void
     {
         // Use anonymous class to test the callable verbose message option:
         $messageCollector = new class () {
             /**
-             * Messages collected
+             * Messages collected.
              */
             public $messages = [];
 
             /**
-             * Receive a message
+             * Receive a message.
              *
              * @param string $msg Message
              *
@@ -90,7 +86,7 @@ class StartPageTest extends \PHPUnit\Framework\TestCase
                 'baseUrl' => 'http://foo',
             ]
         );
-        $this->assertEquals(['http://foo'], iterator_to_array($plugin->getUrls()));
+        $this->assertSame(['http://foo'], iterator_to_array($plugin->getUrls()));
         $this->assertEquals(
             ['Adding start page http://foo'],
             $messageCollector->messages

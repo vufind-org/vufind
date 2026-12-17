@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Authentication
@@ -30,6 +30,8 @@
 namespace VuFind\Auth;
 
 use Laminas\Http\PhpEnvironment\Request;
+use VuFind\Db\Entity\UserEntityInterface;
+use VuFind\Db\Service\ExternalSessionServiceInterface;
 use VuFind\Exception\Auth as AuthException;
 
 use function is_array;
@@ -46,14 +48,14 @@ use function is_array;
 class SimulatedSSO extends AbstractBase
 {
     /**
-     * Session initiator URL callback
+     * Session initiator URL callback.
      *
      * @var callable
      */
     protected $getSessionInitiatorCallback;
 
     /**
-     * Configuration settings
+     * Configuration settings.
      *
      * @var array
      */
@@ -71,14 +73,19 @@ class SimulatedSSO extends AbstractBase
     ];
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param callable         $url              Session initiator URL callback
      * @param array            $config           Configuration settings
      * @param ILSAuthenticator $ilsAuthenticator ILS authenticator
+     * @param string           $sessionId        Session ID
      */
-    public function __construct($url, array $config, protected ILSAuthenticator $ilsAuthenticator)
-    {
+    public function __construct(
+        $url,
+        array $config,
+        protected ILSAuthenticator $ilsAuthenticator,
+        protected string $sessionId,
+    ) {
         $this->getSessionInitiatorCallback = $url;
         $this->simulatedSSOConfig = $config;
     }
@@ -89,16 +96,23 @@ class SimulatedSSO extends AbstractBase
      * @param Request $request Request object containing account credentials.
      *
      * @throws AuthException
-     * @return \VuFind\Db\Row\User Object representing logged-in user.
+     * @return UserEntityInterface Object representing logged-in user.
      */
     public function authenticate($request)
     {
+        // We expect to have gotten here using the target URL from getSessionInitiator below.
+        // If the auth_method set there is missing, we're not in a normal authentication workflow.
+        if ($request->getQuery('auth_method') !== 'SimulatedSSO') {
+            throw new AuthException('Simulated failure');
+        }
+
         // If we made it this far, we should log in the user!
         $username = $this->simulatedSSOConfig['General']['username'] ?? 'fakeuser1';
         if (!$username) {
             throw new AuthException('Simulated failure');
         }
-        $user = $this->getUserTable()->getByUsername($username);
+        $userService = $this->getUserService();
+        $user = $this->getOrCreateUserByUsername($username);
 
         // Get attribute configuration -- use defaults if no value is set, and use an
         // empty array if something invalid was provided.
@@ -111,22 +125,15 @@ class SimulatedSSO extends AbstractBase
         $catPassword = null;
         foreach ($attribs as $attribute => $value) {
             if ($attribute == 'email') {
-                $user->updateEmail($value);
+                $userService->updateUserEmail($user, $value);
             } elseif ($attribute != 'cat_password') {
-                $user->$attribute = $value ?? '';
+                $this->setUserValueByField($user, $attribute, $value ?? '');
             } else {
                 $catPassword = $value;
             }
         }
-        if (!empty($user->cat_username)) {
-            $user->saveCredentials(
-                $user->cat_username,
-                empty($catPassword) ? $this->ilsAuthenticator->getCatPasswordForUser($user) : $catPassword
-            );
-        }
-
-        // Save and return the user object:
-        $user->save();
+        $this->saveUserAndCredentials($user, $catPassword, $this->ilsAuthenticator);
+        $this->storeExternalSession();
         return $user;
     }
 
@@ -136,12 +143,21 @@ class SimulatedSSO extends AbstractBase
      *
      * @param string $target Full URL where external authentication method should
      * send user after login (some drivers may override this).
-     *
-     * @return bool|string
      */
-    public function getSessionInitiator($target)
+    public function getSessionInitiator(string $target): ?string
     {
         $target .= (str_contains($target, '?') ? '&' : '?') . 'auth_method=SimulatedSSO';
         return ($this->getSessionInitiatorCallback)($target);
+    }
+
+    /**
+     * Add session id mapping to external_session table for single logout support.
+     *
+     * Using 'EXTERNAL_SESSION_ID' as the id -- for testing only.
+     */
+    protected function storeExternalSession(): void
+    {
+        $this->getDbService(ExternalSessionServiceInterface::class)
+            ->addSessionMapping($this->sessionId, 'EXTERNAL_SESSION_ID');
     }
 }

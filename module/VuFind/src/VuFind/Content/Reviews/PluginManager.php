@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Reviews content loader plugin manager
+ * Reviews content loader plugin manager.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Content
@@ -29,10 +29,8 @@
 
 namespace VuFind\Content\Reviews;
 
-use VuFind\Content\Deprecated;
-
 /**
- * Reviews content loader plugin manager
+ * Reviews content loader plugin manager.
  *
  * @category VuFind
  * @package  Content
@@ -42,37 +40,6 @@ use VuFind\Content\Deprecated;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        Amazon::class => Deprecated::class,
-        AmazonEditorial::class => Deprecated::class,
-        'amazon' => Deprecated::class,
-        'amazoneditorial' => Deprecated::class,
-        'booksite' => Booksite::class,
-        'demo' => Demo::class,
-        'guardian' => Guardian::class,
-        'syndetics' => Syndetics::class,
-        'syndeticsplus' => SyndeticsPlus::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        Booksite::class => BooksiteFactory::class,
-        Demo::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
-        Deprecated::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
-        Guardian::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
-        Syndetics::class => \VuFind\Content\AbstractSyndeticsFactory::class,
-        SyndeticsPlus::class => \VuFind\Content\AbstractSyndeticsFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

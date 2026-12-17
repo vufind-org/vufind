@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -28,8 +28,6 @@
  */
 
 namespace VuFind\Search\Params;
-
-use Laminas\Config\Config;
 
 use function in_array;
 
@@ -45,87 +43,71 @@ use function in_array;
 trait FacetLimitTrait
 {
     /**
-     * Default facet result limit
-     *
-     * @var int
+     * Default facet result limit.
      */
-    protected $facetLimit = 30;
+    protected int $facetLimit = 30;
 
     /**
-     * Per-field facet result limit
-     *
-     * @var array
+     * Per-field facet result limit.
      */
-    protected $facetLimitByField = [];
+    protected array $facetLimitByField = [];
 
     /**
      * Hierarchical facet limit when facets are requested.
      *
      * -1 = unlimited
-     *
-     * @var int
      */
-    protected $hierarchicalFacetLimit = -1;
+    protected int $hierarchicalFacetLimit = -1;
 
     /**
-     * Initialize facet limit from a Config object.
+     * Initialize facet limit from a Config array.
      *
-     * @param Config $config Configuration
-     *
-     * @return void
+     * @param ?array $config Configuration
      */
-    protected function initFacetLimitsFromConfig(Config $config = null)
+    protected function initFacetLimitsFromConfig(?array $config = null): void
     {
-        if (is_numeric($config->facet_limit ?? null)) {
-            $this->setFacetLimit($config->facet_limit);
+        if (is_numeric($config['facet_limit'] ?? null)) {
+            $this->setFacetLimit($config['facet_limit']);
         }
-        foreach ($config->facet_limit_by_field ?? [] as $k => $v) {
+        foreach ($config['facet_limit_by_field'] ?? [] as $k => $v) {
             $this->facetLimitByField[$k] = $v;
         }
     }
 
     /**
-     * Set Facet Limit
+     * Set Facet Limit.
      *
      * @param int $l the new limit value
-     *
-     * @return void
      */
-    public function setFacetLimit($l)
+    public function setFacetLimit(int $l): void
     {
         $this->facetLimit = $l;
     }
 
     /**
-     * Set Facet Limit by Field
+     * Set Facet Limit by Field.
      *
      * @param array $new Associative array of $field name => $limit
-     *
-     * @return void
      */
-    public function setFacetLimitByField(array $new)
+    public function setFacetLimitByField(array $new): void
     {
         $this->facetLimitByField = $new;
     }
 
     /**
-     * Get current limit for hierarchical facets
-     *
-     * @return int
+     * Get current limit for hierarchical facets.
      */
-    public function getHierarchicalFacetLimit()
+    public function getHierarchicalFacetLimit(): int
     {
         return $this->hierarchicalFacetLimit;
     }
 
     /**
-     * Set limit for hierarchical facets
+     * Set limit for hierarchical facets.
      *
      * @param int $limit New limit
-     *
-     * @return void
      */
-    public function setHierarchicalFacetLimit($limit)
+    public function setHierarchicalFacetLimit(int $limit): void
     {
         $this->hierarchicalFacetLimit = $limit;
     }
@@ -134,10 +116,8 @@ trait FacetLimitTrait
      * Get the facet limit for the specified field.
      *
      * @param string $field Field to look up
-     *
-     * @return int
      */
-    protected function getFacetLimitForField($field)
+    protected function getFacetLimitForField(string $field): int
     {
         $limit = $this->facetLimitByField[$field] ?? $this->facetLimit;
 

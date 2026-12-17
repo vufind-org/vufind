@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -30,8 +30,11 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Helper\AbstractHelper;
+use Laminas\View\Helper\EscapeHtml;
+use VuFind\Http\RouteHelper;
 use VuFind\Search\Memory;
+use VuFind\Search\Params\PluginManager;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * View helper for remembering recent user searches/parameters.
@@ -43,23 +46,31 @@ use VuFind\Search\Memory;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class SearchMemory extends AbstractHelper
+class SearchMemory
 {
     /**
-     * Search memory
+     * Constructor.
      *
-     * @var Memory
+     * @param Memory        $memory       Search memory service
+     * @param RouteHelper   $routeHelper  Route helper
+     * @param EscapeHtml    $escapeHtml   EscapeHtml view helper
+     * @param PluginManager $searchParams Search Params plugin manager
      */
-    protected $memory;
+    public function __construct(
+        protected Memory $memory,
+        protected RouteHelper $routeHelper,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected EscapeHtml $escapeHtml,
+        protected PluginManager $searchParams
+    ) {
+    }
 
     /**
-     * Constructor
-     *
-     * @param Memory $memory Search memory
+     * Invoke the helper.
      */
-    public function __construct(Memory $memory)
+    public function __invoke(): static
     {
-        $this->memory = $memory;
+        return $this;
     }
 
     /**
@@ -74,21 +85,30 @@ class SearchMemory extends AbstractHelper
      */
     public function getLastSearchLink($link, $prefix = '', $suffix = '')
     {
+        if ($url = $this->getLastSearchUrl()) {
+            return $prefix . '<a href="' . ($this->escapeHtml)($url) . '">' . $link . '</a>' . $suffix;
+        }
+        return '';
+    }
+
+    /**
+     * If a previous search is recorded in the session, return its URL.
+     */
+    public function getLastSearchUrl(): ?string
+    {
         if ($lastSearch = $this->getLastSearch()) {
-            $searchClassId = $lastSearch->getBackendId();
             $params = $lastSearch->getParams();
+            $searchClassId = $params->getSearchClassId();
             // Use last settings for params that are not stored in the search:
             foreach (['limit', 'view', 'sort'] as $setting) {
-                $value
-                    = $this->memory->retrieveLastSetting($searchClassId, $setting);
+                $value = $this->memory->retrieveLastSetting($searchClassId, $setting);
                 if ($value) {
                     $method = 'set' . ucfirst($setting);
                     $params->$method($value);
                 }
             }
 
-            $urlHelper = $this->getView()->plugin('url');
-            $url = $urlHelper($lastSearch->getOptions()->getSearchAction());
+            $url = $this->routeHelper->getUrlFromRoute($lastSearch->getOptions()->getSearchAction());
             $queryHelper = $lastSearch->getUrlQuery();
             // Try to append page number and page size from search context parameters saved in params object
             $searchContext = $params->getSavedSearchContextParameters();
@@ -98,14 +118,18 @@ class SearchMemory extends AbstractHelper
             if (!empty($searchContext['page'])) {
                 $queryHelper = $queryHelper->setPage($searchContext['page']);
             }
+            $queryHelper = $queryHelper->setJumpto(false);
 
             $url .= $queryHelper->getParams(false);
 
-            $escaper = $this->getView()->plugin('escapeHtml');
-            return $prefix . '<a href="' . $escaper($url) . '">' . $link . '</a>'
-                . $suffix;
+            // Make sure the URL stored in search memory stays in sync; if the stored URL has been manipulated
+            // through the EditMemory action and the user goes back to a page with a sid parameter, things can
+            // get into a bad state. Refreshing the value here ensures consistent behavior.
+            $this->memory->rememberSearch($url);
+
+            return $url;
         }
-        return '';
+        return null;
     }
 
     /**
@@ -156,12 +180,11 @@ class SearchMemory extends AbstractHelper
     public function getEditLink($searchClassId, $action, $value)
     {
         $query = compact('searchClassId') + [$action => $value];
-        $url = $this->getView()->plugin('url');
-        return $url('search-editmemory', [], compact('query'));
+        return $this->routeHelper->getUrlFromRoute('search-editmemory', queryParams: $query);
     }
 
     /**
-     * Retrieve the parameters of the last search by the search class
+     * Retrieve the parameters of the last search by the search class.
      *
      * @param string $searchClassId Search class
      *
@@ -171,16 +194,15 @@ class SearchMemory extends AbstractHelper
     {
         $lastUrl = $this->memory->retrieveSearch();
         $queryParams = $lastUrl ? parse_url($lastUrl, PHP_URL_QUERY) : '';
-        $request = new \Laminas\Stdlib\Parameters();
-        $request->fromString($queryParams ?? '');
-        $paramsPlugin = $this->getView()->plugin('searchParams');
-        $params = $paramsPlugin($searchClassId);
+        $request = [];
+        parse_str($queryParams ?? '', $request);
+        $params = $this->searchParams->get($searchClassId);
         // Make sure the saved URL represents search results from $searchClassId;
         // if the user jumps from search results of one backend to a record of a
         // different backend, we don't want to display irrelevant filters. If there
         // is a backend mismatch, don't initialize the parameter object!
         if ($lastUrl) {
-            $expectedPath = $this->view->url($params->getOptions()->getSearchAction());
+            $expectedPath = $this->routeHelper->getUrlFromRoute($params->getOptions()->getSearchAction());
             if (str_starts_with($lastUrl, $expectedPath)) {
                 $params->initFromRequest($request);
             }
@@ -189,9 +211,7 @@ class SearchMemory extends AbstractHelper
     }
 
     /**
-     * Get current search id
-     *
-     * @return ?int
+     * Get current search id.
      */
     public function getCurrentSearchId(): ?int
     {
@@ -199,9 +219,7 @@ class SearchMemory extends AbstractHelper
     }
 
     /**
-     * Get current search
-     *
-     * @return ?\VuFind\Search\Base\Results
+     * Get current search.
      */
     public function getCurrentSearch(): ?\VuFind\Search\Base\Results
     {
@@ -209,9 +227,7 @@ class SearchMemory extends AbstractHelper
     }
 
     /**
-     * Get last search id
-     *
-     * @return ?int
+     * Get last search id.
      */
     public function getLastSearchId(): ?int
     {
@@ -219,9 +235,7 @@ class SearchMemory extends AbstractHelper
     }
 
     /**
-     * Get last search
-     *
-     * @return ?\VuFind\Search\Base\Results
+     * Get last search.
      */
     public function getLastSearch(): ?\VuFind\Search\Base\Results
     {

@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -29,8 +29,6 @@
  */
 
 namespace VuFind\Search\Params;
-
-use Laminas\Config\Config;
 
 /**
  * Trait to add facet limiting settings to a Params object.
@@ -44,56 +42,46 @@ use Laminas\Config\Config;
 trait FacetRestrictionsTrait
 {
     /**
-     * Per-field facet prefix
-     *
-     * @var array
+     * Per-field facet prefix.
      */
-    protected $facetPrefixByField = [];
+    protected array $facetPrefixByField = [];
 
     /**
-     * Per-field facet matches
-     *
-     * @var array
+     * Per-field facet matches.
      */
-    protected $facetMatchesByField = [];
+    protected array $facetMatchesByField = [];
 
     /**
      * Initialize facet prefix and matches from a Config object.
      *
-     * @param Config $config Configuration
-     *
-     * @return void
+     * @param ?array $config Configuration
      */
-    protected function initFacetRestrictionsFromConfig(Config $config = null)
+    protected function initFacetRestrictionsFromConfig(?array $config = null): void
     {
-        foreach ($config->facet_prefix_by_field ?? [] as $k => $v) {
+        foreach ($config['facet_prefix_by_field'] ?? [] as $k => $v) {
             $this->facetPrefixByField[$k] = $v;
         }
-        foreach ($config->facet_matches_by_field ?? [] as $k => $v) {
+        foreach ($config['facet_matches_by_field'] ?? [] as $k => $v) {
             $this->facetMatchesByField[$k] = $v;
         }
     }
 
     /**
-     * Set Facet Prefix by Field
+     * Set Facet Prefix by Field.
      *
      * @param array $new Associative array of $field name => $limit
-     *
-     * @return void
      */
-    public function setFacetPrefixByField(array $new)
+    public function setFacetPrefixByField(array $new): void
     {
         $this->facetPrefixByField = $new;
     }
 
     /**
-     * Set Facet Matches by Field
+     * Set Facet Matches by Field.
      *
      * @param array $new Associative array of $field name => $limit
-     *
-     * @return void
      */
-    public function setFacetMatchesByField(array $new)
+    public function setFacetMatchesByField(array $new): void
     {
         $this->facetMatchesByField = $new;
     }
@@ -102,10 +90,8 @@ trait FacetRestrictionsTrait
      * Get the facet prefix for the specified field.
      *
      * @param string $field Field to look up
-     *
-     * @return string
      */
-    protected function getFacetPrefixForField($field)
+    protected function getFacetPrefixForField(string $field): string
     {
         $prefix = $this->facetPrefixByField[$field] ?? '';
         return $prefix;
@@ -115,10 +101,8 @@ trait FacetRestrictionsTrait
      * Get the facet matches for the specified field.
      *
      * @param string $field Field to look up
-     *
-     * @return string
      */
-    protected function getFacetMatchesForField($field)
+    protected function getFacetMatchesForField(string $field): string
     {
         $matches = $this->facetMatchesByField[$field] ?? '';
         return $matches;

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class Sorter
+ * Class Sorter.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  I18n
@@ -31,8 +31,10 @@ declare(strict_types=1);
 
 namespace VuFind\I18n;
 
+use function sprintf;
+
 /**
- * Class Sorter
+ * Class Sorter.
  *
  * @category VuFind
  * @package  I18n
@@ -43,7 +45,7 @@ namespace VuFind\I18n;
 class Sorter implements SorterInterface
 {
     /**
-     * Intl Collator
+     * Intl Collator.
      *
      * @var \Collator
      */
@@ -57,7 +59,7 @@ class Sorter implements SorterInterface
     protected $respectLocale;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param \Collator $collator      Current user locale
      * @param bool      $respectLocale Do respect current locale?
@@ -69,12 +71,10 @@ class Sorter implements SorterInterface
     }
 
     /**
-     * Compare function
+     * Compare function.
      *
      * @param string $string1 First string to compare
      * @param string $string2 Second string to compare
-     *
-     * @return int
      */
     public function compare(string $string1, string $string2): int
     {
@@ -84,11 +84,9 @@ class Sorter implements SorterInterface
     }
 
     /**
-     * Sort array by values
+     * Sort array by values.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     public function sort(array &$array): bool
     {
@@ -98,11 +96,9 @@ class Sorter implements SorterInterface
     }
 
     /**
-     * Sort array by values and maintain index association
+     * Sort array by values and maintain index association.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     public function asort(array &$array): bool
     {
@@ -112,11 +108,9 @@ class Sorter implements SorterInterface
     }
 
     /**
-     * Natural sort by values and maintain index association
+     * Natural sort by values and maintain index association.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     public function natsort(array &$array): bool
     {
@@ -126,11 +120,9 @@ class Sorter implements SorterInterface
     }
 
     /**
-     * Function to actually do natural sorting
+     * Function to actually do natural sorting.
      *
      * @param array $array Array to sort
-     *
-     * @return bool
      */
     protected function collatorNatsort(array &$array): bool
     {
@@ -143,7 +135,7 @@ class Sorter implements SorterInterface
             $data
         );
         $success = $this->collator->asort($data);
-        foreach ($data as $key => $item) {
+        foreach (array_keys($data) as $key) {
             $data[$key] = $array[$key];
         }
         $array = $data;

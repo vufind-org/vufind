@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -65,8 +65,6 @@ trait QueryOffsetLimitTrait
 
     /**
      * Return search query.
-     *
-     * @return QueryInterface
      */
     public function getQuery(): QueryInterface
     {
@@ -77,8 +75,6 @@ trait QueryOffsetLimitTrait
      * Set search query.
      *
      * @param QueryInterface $query Query
-     *
-     * @return void
      */
     public function setQuery(QueryInterface $query): void
     {
@@ -87,8 +83,6 @@ trait QueryOffsetLimitTrait
 
     /**
      * Return search offset.
-     *
-     * @return int
      */
     public function getOffset(): int
     {
@@ -99,8 +93,6 @@ trait QueryOffsetLimitTrait
      * Set search offset.
      *
      * @param int $offset Offset
-     *
-     * @return void
      */
     public function setOffset($offset): void
     {
@@ -109,8 +101,6 @@ trait QueryOffsetLimitTrait
 
     /**
      * Return search limit.
-     *
-     * @return int
      */
     public function getLimit(): int
     {
@@ -121,8 +111,6 @@ trait QueryOffsetLimitTrait
      * Set search limit.
      *
      * @param int $limit Limit
-     *
-     * @return void
      */
     public function setLimit($limit): void
     {

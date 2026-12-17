@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Factory for a second Solr backend
+ * Factory for a second Solr backend.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search_Factory
@@ -30,7 +30,7 @@
 namespace VuFind\Search\Factory;
 
 /**
- * Factory for a second Solr backend
+ * Factory for a second Solr backend.
  *
  * @category VuFind
  * @package  Search_Factory
@@ -41,26 +41,23 @@ namespace VuFind\Search\Factory;
 class Search2BackendFactory extends SolrDefaultBackendFactory
 {
     /**
-     * Constructor
+     * Constructor.
      */
     public function __construct()
     {
         parent::__construct();
         $this->mainConfig = $this->searchConfig = $this->facetConfig = 'Search2';
-        $this->searchYaml = 'searchspecs2.yaml';
+        $this->searchSpecsConfig = 'searchspecs2';
     }
 
     /**
      * Get the callback for creating a record.
      *
      * Returns a callable or null to use RecordCollectionFactory's default method.
-     *
-     * @return callable|null
      */
     protected function getCreateRecordCallback(): ?callable
     {
-        $manager = $this->serviceLocator
-            ->get(\VuFind\RecordDriver\PluginManager::class);
+        $manager = $this->getService(\VuFind\RecordDriver\PluginManager::class);
         return [$manager, 'getSearch2Record'];
     }
 }

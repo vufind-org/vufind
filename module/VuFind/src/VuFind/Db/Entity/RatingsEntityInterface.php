@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for ratings table
+ * Entity model interface for ratings table.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Database
@@ -29,8 +29,10 @@
 
 namespace VuFind\Db\Entity;
 
+use DateTime;
+
 /**
- * Entity model interface for ratings table
+ * Entity model interface for ratings table.
  *
  * @category VuFind
  * @package  Database
@@ -40,4 +42,56 @@ namespace VuFind\Db\Entity;
  */
 interface RatingsEntityInterface extends EntityInterface
 {
+    /**
+     * Get identifier (returns null for an uninitialized or non-persisted object).
+     */
+    public function getId(): ?int;
+
+    /**
+     * Get user.
+     */
+    public function getUser(): ?UserEntityInterface;
+
+    /**
+     * Set user.
+     *
+     * @param ?UserEntityInterface $user User
+     */
+    public function setUser(?UserEntityInterface $user): static;
+
+    /**
+     * Get resource.
+     */
+    public function getResource(): ResourceEntityInterface;
+
+    /**
+     * Set resource.
+     *
+     * @param ResourceEntityInterface $resource Resource
+     */
+    public function setResource(ResourceEntityInterface $resource): static;
+
+    /**
+     * Get rating.
+     */
+    public function getRating(): int;
+
+    /**
+     * Set rating.
+     *
+     * @param int $rating Rating
+     */
+    public function setRating(int $rating): static;
+
+    /**
+     * Get created date.
+     */
+    public function getCreated(): DateTime;
+
+    /**
+     * Set created date.
+     *
+     * @param DateTime $dateTime Created date
+     */
+    public function setCreated(DateTime $dateTime): static;
 }

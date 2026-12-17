@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search_Base
@@ -30,8 +30,7 @@
 
 namespace VuFind\Search\Base;
 
-use Laminas\Log\LoggerAwareInterface;
-use VuFind\Log\LoggerAwareTrait;
+use VuFind\Config\ConfigManagerInterface;
 use VuFindSearch\Service as SearchService;
 
 /**
@@ -46,64 +45,41 @@ use VuFindSearch\Service as SearchService;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Page
  */
-abstract class Explanation implements LoggerAwareInterface
+abstract class Explanation
 {
-    use LoggerAwareTrait;
+    /**
+     * Configuration.
+     */
+    protected array $config;
 
     /**
-     * Configuration
-     *
-     * @var \Laminas\Config\Config
+     * Configuration file to read search settings from.
      */
-    protected $config;
-
-    /**
-     * Configuration file to read search settings from
-     *
-     * @var string
-     */
-    protected $searchIni = 'searches';
-
-    /**
-     * Search Service
-     *
-     * @var SearchService
-     */
-    protected $searchService;
+    protected string $searchIni = 'searches';
 
     /**
      * Search string used for query.
-     *
-     * @var string
      */
-    protected $lookfor;
+    protected string $lookfor;
 
     /**
      * RecordId of title the explanation is built for.
-     *
-     * @var string
      */
-    protected $recordId;
+    protected string $recordId;
 
     /**
-     * Search parameters object
+     * Constructor.
      *
-     * @var \VuFind\Search\Base\Params
+     * @param \VuFind\Search\Base\Params $params        Search parameters object
+     * @param SearchService              $searchService Search Service
+     * @param ConfigManagerInterface     $configManager Config manager
      */
-    protected $params;
-
-    /**
-     * Constructor
-     *
-     * @param \VuFind\Search\Base\Params   $params        Search Parameter
-     * @param SearchService                $searchService Search Service
-     * @param \VuFind\Config\PluginManager $configLoader  Config Loader
-     */
-    public function __construct($params, $searchService, $configLoader)
-    {
-        $this->params = $params;
-        $this->searchService = $searchService;
-        $this->config = $configLoader->get($this->searchIni);
+    public function __construct(
+        protected \VuFind\Search\Base\Params $params,
+        protected SearchService $searchService,
+        ConfigManagerInterface $configManager
+    ) {
+        $this->config = $configManager->getConfigArray($this->searchIni);
     }
 
     /**
@@ -112,36 +88,29 @@ abstract class Explanation implements LoggerAwareInterface
      * @param string $recordId Record Id
      *
      * @throws \VuFindSearch\Backend\Exception\BackendException
-     * @return void
      */
-    abstract public function performRequest($recordId);
+    abstract public function performRequest(string $recordId): void;
 
     /**
      * Get the search string used for query.
-     *
-     * @return string
      */
-    public function getLookfor()
+    public function getLookfor(): string
     {
         return $this->lookfor;
     }
 
     /**
      * Get the record id of title the explanation is built for.
-     *
-     * @return string
      */
-    public function getRecordId()
+    public function getRecordId(): string
     {
         return $this->recordId;
     }
 
     /**
      * Get the search parameters object.
-     *
-     * @return \VuFind\Search\Base\Params
      */
-    public function getParams()
+    public function getParams(): \VuFind\Search\Base\Params
     {
         return $this->params;
     }

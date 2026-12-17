@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Facet Helper
+ * Facet Helper.
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2014.
+ * Copyright (C) The National Library of Finland 2014-2025.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -33,20 +33,23 @@ namespace VuFind\Search\Solr;
 use Laminas\View\Renderer\RendererInterface;
 use VuFind\I18n\HasSorterInterface;
 use VuFind\I18n\HasSorterTrait;
+use VuFind\I18n\Sorter;
+use VuFind\I18n\SorterInterface;
 use VuFind\I18n\TranslatableString;
+use VuFind\I18n\TranslatableStringInterface;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\I18n\Translator\TranslatorAwareTrait;
 use VuFind\Search\Base\HierarchicalFacetHelperInterface;
 use VuFind\Search\Base\Options;
 use VuFind\Search\UrlQueryHelper;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function array_slice;
 use function count;
-use function is_string;
 use function strlen;
 
 /**
- * Functions for manipulating facets
+ * Functions for manipulating facets.
  *
  * @category VuFind
  * @package  Search
@@ -64,18 +67,69 @@ class HierarchicalFacetHelper implements
     use HasSorterTrait;
 
     /**
-     * View renderer
+     * Internal constant for sorting by count.
      *
-     * @var RendererInterface
+     * @var int
      */
-    protected $viewRenderer = null;
+    protected const SORT_COUNT = 0;
 
     /**
-     * Set view renderer
+     * Internal constant for sorting top level alphabetically and the rest by count.
+     *
+     * @var int
+     */
+    protected const SORT_TOP = 1;
+
+    /**
+     * Internal constant for sorting all levels alphabetically.
+     *
+     * @var int
+     */
+    protected const SORT_ALL = 2;
+
+    /**
+     * Internal constant for sorting top level alphabetically by field value and the rest by count.
+     *
+     * @var int
+     */
+    protected const SORT_TOP_VALUE = 3;
+
+    /**
+     * Internal constant for sorting all levels alphabetically by field value.
+     *
+     * @var int
+     */
+    protected const SORT_ALL_VALUE = 4;
+
+    /**
+     * View renderer.
+     */
+    protected ?RendererInterface $viewRenderer = null;
+
+    /**
+     * Constructor.
+     *
+     * @param ?SorterInterface   $sorter   Sort helper (optional)
+     * @param ?RendererInterface $renderer Renderer (optional)
+     */
+    public function __construct(
+        #[Autowire(service: Sorter::class)]
+        ?SorterInterface $sorter = null,
+        #[Autowire(service: 'ViewRenderer')]
+        ?RendererInterface $renderer = null
+    ) {
+        if ($sorter) {
+            $this->setSorter($sorter);
+        }
+        if ($renderer) {
+            $this->setViewRenderer($renderer);
+        }
+    }
+
+    /**
+     * Set view renderer.
      *
      * @param RendererInterface $renderer View renderer
-     *
-     * @return void
      */
     public function setViewRenderer(RendererInterface $renderer): void
     {
@@ -84,40 +138,27 @@ class HierarchicalFacetHelper implements
 
     /**
      * Helper method for building hierarchical facets:
-     * Sort a facet list according to the given sort order
+     * Sort a facet list according to the given sort order.
      *
-     * @param array          $facetList Facet list returned from Solr
-     * @param boolean|string $order     Sort order:
-     * - true|top  sort top level alphabetically and the rest by count
-     * - false|all sort all levels alphabetically
-     * - count     sort all levels by count
+     * Supports both flattened and hierarchical facet lists.
      *
-     * @return void
+     * @param array            $facetList Facet list returned from Solr
+     * @param bool|string|null $order     Sort order:
+     * - true|top   sort top level alphabetically and the rest by count
+     * - false|all  sort all levels alphabetically
+     * - null|count sort all levels by count
      */
-    public function sortFacetList(&$facetList, $order = null)
+    public function sortFacetList(array &$facetList, bool|string|null $order = null): void
     {
-        // We need a boolean flag indicating whether or not to sort only the top
-        // level of the hierarchy. If we received a string configuration option,
-        // we should set the flag accordingly (boolean values of $order are
-        // supported for backward compatibility).
-        $topLevel = $order ?? 'count';
-        if (is_string($topLevel)) {
-            switch (strtolower(trim($topLevel))) {
-                case 'top':
-                    $topLevel = true;
-                    break;
-                case 'all':
-                    $topLevel = false;
-                    break;
-                case '':
-                case 'count':
-                    // At present, we assume the incoming list is already sorted by
-                    // count, so no further action is needed. If in future we need
-                    // to support re-sorting an arbitrary list, rather than simply
-                    // operating on raw Solr values, we may need to implement logic.
-                    return;
-            }
-        }
+        // Map $order to a sort setting that's simple and fast to compare (boolean values of $order are
+        // supported for backward compatibility with legacy code):
+        $sort = match ($order) {
+            true, 'top' => static::SORT_TOP,
+            false, 'all' => static::SORT_ALL,
+            'top-value' => static::SORT_TOP_VALUE,
+            'all-value' => static::SORT_ALL_VALUE,
+            default => static::SORT_COUNT,
+        };
 
         // Parse level from each facet value so that the sort function
         // can run faster
@@ -129,8 +170,17 @@ class HierarchicalFacetHelper implements
         }
         // Avoid problems having the reference set further below
         unset($facetItem);
-        $sortFunc = function ($a, $b) use ($topLevel) {
-            if ($a['level'] == $b['level'] && (!$topLevel || $a['level'] == 0)) {
+        $sortFunc = function ($a, $b) use ($sort) {
+            // Different level?
+            if ($a['level'] != $b['level']) {
+                return $a['level'] <=> $b['level'];
+            }
+            // Exclude first
+            if ($a['isExcluded'] != $b['isExcluded']) {
+                return $a['isExcluded'] ? -1 : 1;
+            }
+            // Sort by display text:
+            if (($sort === static::SORT_ALL || ($a['level'] == 0 && $sort === static::SORT_TOP))) {
                 $aText = $a['displayText'] == $a['value']
                     ? $this->formatDisplayText($a['displayText'])
                     : $a['displayText'];
@@ -139,21 +189,32 @@ class HierarchicalFacetHelper implements
                     : $b['displayText'];
                 return $this->getSorter()->compare($aText, $bText);
             }
-            return $a['level'] == $b['level']
-                ? $b['count'] - $a['count']
-                : $a['level'] - $b['level'];
+            // Sort by display index value:
+            if (($sort === static::SORT_ALL_VALUE || ($a['level'] == 0 && $sort === static::SORT_TOP_VALUE))) {
+                return $a['value'] <=> $b['value'];
+            }
+            return $b['count'] <=> $a['count'];
         };
         usort($facetList, $sortFunc);
+
+        // Sort children too if available:
+        foreach ($facetList as &$facetItem) {
+            if (!empty($facetItem['children'])) {
+                $this->sortFacetList($facetItem['children'], static::SORT_ALL === $sort ? 'all' : 'count');
+            }
+        }
+        // Unset reference:
+        unset($facetItem);
     }
 
     /**
      * Helper method for building hierarchical facets:
      * Convert facet list to a hierarchical array
      *
-     * @param string    $facet     Facet name
-     * @param array     $facetList Facet list
-     * @param UrlHelper $urlHelper Query URL helper for building facet URLs
-     * @param bool      $escape    Whether to escape URLs
+     * @param string          $facet     Facet name
+     * @param array           $facetList Facet list
+     * @param ?UrlQueryHelper $urlHelper Query URL helper for building facet URLs
+     * @param bool            $escape    Whether to escape URLs
      *
      * @return array Facet hierarchy
      *
@@ -162,11 +223,11 @@ class HierarchicalFacetHelper implements
      * Based on this example
      */
     public function buildFacetArray(
-        $facet,
-        $facetList,
-        $urlHelper = false,
-        $escape = true
-    ) {
+        string $facet,
+        array $facetList,
+        ?UrlQueryHelper $urlHelper = null,
+        bool $escape = true
+    ): array {
         // Create a keyed (for conversion to hierarchical) array of facet data
         $keyedList = [];
         foreach ($facetList as $item) {
@@ -195,13 +256,13 @@ class HierarchicalFacetHelper implements
     }
 
     /**
-     * Flatten a hierarchical facet list to a simple array
+     * Flatten a hierarchical facet list to a simple array.
      *
      * @param array $facetList Facet list
      *
      * @return array Simple array of facets
      */
-    public function flattenFacetHierarchy($facetList)
+    public function flattenFacetHierarchy(array $facetList): array
     {
         $results = [];
         foreach ($facetList as $facetItem) {
@@ -221,7 +282,7 @@ class HierarchicalFacetHelper implements
     }
 
     /**
-     * Format a facet display text for displaying
+     * Format a facet display text for displaying.
      *
      * @param string       $displayText Display text
      * @param bool         $allLevels   Whether to display all levels or only the
@@ -230,14 +291,14 @@ class HierarchicalFacetHelper implements
      * @param string|false $domain      Translation domain for default translations
      * of a multilevel string or false to omit translation
      *
-     * @return TranslatableString Formatted text
+     * @return TranslatableStringInterface Formatted text
      */
     public function formatDisplayText(
-        $displayText,
-        $allLevels = false,
-        $separator = '/',
-        $domain = false
-    ) {
+        string $displayText,
+        bool $allLevels = false,
+        string $separator = '/',
+        string|false $domain = false
+    ): TranslatableStringInterface {
         $originalText = $displayText;
         $parts = explode('/', $displayText);
         if (count($parts) > 1 && is_numeric($parts[0])) {
@@ -265,13 +326,11 @@ class HierarchicalFacetHelper implements
     }
 
     /**
-     * Format a filter string in parts suitable for displaying or translation
+     * Format a filter string in parts suitable for displaying or translation.
      *
      * @param string $filter Filter value
-     *
-     * @return array
      */
-    public function getFilterStringParts($filter)
+    public function getFilterStringParts(string $filter): array
     {
         $parts = explode('/', $filter);
         if (count($parts) <= 1 || !is_numeric($parts[0])) {
@@ -293,10 +352,8 @@ class HierarchicalFacetHelper implements
      *
      * @param array  $facetList Facet list
      * @param string $value     Facet value
-     *
-     * @return bool
      */
-    public function isDeepestFacetLevel($facetList, $value)
+    public function isDeepestFacetLevel(array $facetList, string $value): bool
     {
         $parts = explode('/', $value);
         $level = array_shift($parts);
@@ -319,21 +376,25 @@ class HierarchicalFacetHelper implements
     }
 
     /**
-     * Create an item for the hierarchical facet array
+     * Create an item for the hierarchical facet array.
      *
-     * @param string         $facet     Facet name
-     * @param array          $item      Facet item received from Solr
-     * @param UrlQueryHelper $urlHelper UrlQueryHelper for creating facet URLs
-     * @param bool           $escape    Whether to escape URLs
+     * @param string          $facet     Facet name
+     * @param array           $item      Facet item received from Solr
+     * @param ?UrlQueryHelper $urlHelper UrlQueryHelper for creating facet URLs
+     * @param bool            $escape    Whether to escape URLs
      *
      * @return array Facet item
      */
-    protected function createFacetItem($facet, $item, $urlHelper, $escape = true)
-    {
+    protected function createFacetItem(
+        string $facet,
+        array $item,
+        ?UrlQueryHelper $urlHelper,
+        bool $escape = true
+    ): array {
         $href = '';
         $exclude = '';
         // Build URLs only if we were given an URL helper
-        if ($urlHelper !== false) {
+        if ($urlHelper !== null) {
             if ($item['isApplied']) {
                 $href = $urlHelper->removeFacet(
                     $facet,
@@ -389,19 +450,19 @@ class HierarchicalFacetHelper implements
     }
 
     /**
-     * Update 'opened' of all facet items
+     * Update 'opened' of all facet items.
      *
      * @param array $list Facet list
      *
      * @return bool Whether any items are applied (for recursive calls)
      */
-    protected function updateAppliedChildrenStatus($list)
+    protected function updateAppliedChildrenStatus(array $list): bool
     {
         $result = false;
         foreach ($list as &$item) {
             $item['hasAppliedChildren'] = !empty($item['children'])
                 && $this->updateAppliedChildrenStatus($item['children']);
-            if ($item['isApplied'] || $item['hasAppliedChildren']) {
+            if ($item['isApplied'] || $item['isExcluded'] || $item['hasAppliedChildren']) {
                 $result = true;
             }
         }
@@ -409,15 +470,13 @@ class HierarchicalFacetHelper implements
     }
 
     /**
-     * Filter hierarchical facets
+     * Filter hierarchical facets.
      *
      * @param string  $name    Facet name
      * @param array   $facets  Facet list
      * @param Options $options Options
-     *
-     * @return array
      */
-    public function filterFacets($name, $facets, $options): array
+    public function filterFacets(string $name, array $facets, Options $options): array
     {
         $filters = $options->getHierarchicalFacetFilters($name);
         $excludeFilters = $options->getHierarchicalExcludeFilters($name);
@@ -437,7 +496,7 @@ class HierarchicalFacetHelper implements
                     if ($level === $filterLevel) {
                         $levelSpecified = true;
                     }
-                    if (strncmp($value, $filterItem, strlen($filterItem)) == 0) {
+                    if (strncmp($value, $filterItem, strlen($filterItem)) === 0) {
                         $match = true;
                     }
                 }
@@ -457,7 +516,7 @@ class HierarchicalFacetHelper implements
             foreach ($facets as $key => &$facet) {
                 $value = $facet['value'];
                 foreach ($excludeFilters as $filterItem) {
-                    if (strncmp($value, $filterItem, strlen($filterItem)) == 0) {
+                    if (strncmp($value, $filterItem, strlen($filterItem)) === 0) {
                         unset($facets[$key]);
                         continue 2;
                     }

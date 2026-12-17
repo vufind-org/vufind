@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -31,7 +31,7 @@ namespace VuFind\Search\Solr;
 
 use Laminas\EventManager\EventInterface;
 use Laminas\EventManager\SharedEventManagerInterface;
-use Laminas\Log\LoggerInterface;
+use Psr\Log\LoggerInterface;
 use VuFind\Log\LoggerAwareTrait;
 use VuFindSearch\Backend\BackendInterface;
 use VuFindSearch\Backend\Solr\Response\Json\Spellcheck;
@@ -53,42 +53,24 @@ class InjectSpellingListener
     use LoggerAwareTrait;
 
     /**
-     * Backend.
-     *
-     * @var BackendInterface
-     */
-    protected $backend;
-
-    /**
      * Is spelling active?
-     *
-     * @var bool
      */
-    protected $active = false;
-
-    /**
-     * Dictionaries for spellcheck.
-     *
-     * @var array
-     */
-    protected $dictionaries;
+    protected bool $active = false;
 
     /**
      * Constructor.
      *
      * @param BackendInterface $backend      Backend
      * @param array            $dictionaries Spelling dictionaries to use.
-     * @param LoggerInterface  $logger       Logger
+     * @param ?LoggerInterface $logger       Logger
      *
      * @return void
      */
     public function __construct(
-        BackendInterface $backend,
-        array $dictionaries,
-        LoggerInterface $logger = null
+        protected BackendInterface $backend,
+        protected array $dictionaries,
+        ?LoggerInterface $logger = null
     ) {
-        $this->backend = $backend;
-        $this->dictionaries = $dictionaries;
         $this->setLogger($logger);
     }
 
@@ -96,10 +78,8 @@ class InjectSpellingListener
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
-    public function attach(SharedEventManagerInterface $manager)
+    public function attach(SharedEventManagerInterface $manager): void
     {
         $manager->attach(
             Service::class,
@@ -117,10 +97,8 @@ class InjectSpellingListener
      * Set up spelling parameters.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
-    public function onSearchPre(EventInterface $event)
+    public function onSearchPre(EventInterface $event): EventInterface
     {
         $command = $event->getParam('command');
         if ($command->getContext() !== 'search') {
@@ -160,10 +138,8 @@ class InjectSpellingListener
      * Inject additional spelling suggestions.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
-    public function onSearchPost(EventInterface $event)
+    public function onSearchPost(EventInterface $event): EventInterface
     {
         // Do nothing if spelling is disabled or context is wrong
         $command = $event->getParam('command');
@@ -191,10 +167,8 @@ class InjectSpellingListener
      *
      * @param Spellcheck $spellcheck Aggregating spellcheck object
      * @param string     $query      Spellcheck query
-     *
-     * @return void
      */
-    protected function aggregateSpellcheck(Spellcheck $spellcheck, $query)
+    protected function aggregateSpellcheck(Spellcheck $spellcheck, string $query): void
     {
         while (next($this->dictionaries) !== false) {
             $params = new ParamBag();
@@ -209,7 +183,7 @@ class InjectSpellingListener
                 if ($this->logger instanceof \VuFind\Log\ExtendedLoggerInterface) {
                     $this->logger->logException(
                         $e,
-                        new \Laminas\Stdlib\Parameters()
+                        []
                     );
                 }
             }

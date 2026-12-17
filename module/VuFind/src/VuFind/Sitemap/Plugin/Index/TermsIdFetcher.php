@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -46,9 +46,7 @@ use function count;
 class TermsIdFetcher extends AbstractIdFetcher
 {
     /**
-     * Get the initial offset to seed the search process
-     *
-     * @return string
+     * Get the initial offset to seed the search process.
      */
     public function getInitialOffset(): string
     {
@@ -59,8 +57,6 @@ class TermsIdFetcher extends AbstractIdFetcher
      * Set up the backend.
      *
      * @param string $backend Search backend ID
-     *
-     * @return void
      */
     public function setupBackend(string $backend): void
     {
@@ -78,8 +74,6 @@ class TermsIdFetcher extends AbstractIdFetcher
      * @param string $lastTerm     String representing progress through set
      * @param int    $countPerPage Page size
      * @param array  $filters      Filters to apply to the search
-     *
-     * @return array
      */
     public function getIdsFromBackend(
         string $backend,

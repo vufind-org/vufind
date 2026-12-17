@@ -1,7 +1,7 @@
 <?php
 
 /**
- * CollectionSideFacets recommendation module Test Class
+ * CollectionSideFacets recommendation module Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,10 +29,11 @@
 
 namespace VuFindTest\Recommend;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Recommend\CollectionSideFacets;
 
 /**
- * CollectionSideFacets recommendation module Test Class
+ * CollectionSideFacets recommendation module Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -42,45 +43,37 @@ use VuFind\Recommend\CollectionSideFacets;
  */
 class CollectionSideFacetsTest extends \PHPUnit\Framework\TestCase
 {
-    use \VuFindTest\Feature\ConfigPluginManagerTrait;
     use \VuFindTest\Feature\SolrSearchObjectTrait;
 
     /**
-     * Test "getResults"
+     * Test "getResults".
      *
      * @return void
      */
     public function testKeywordFilter()
     {
         $results = $this->getSolrResults($this->getMockParams());
-        $results->getParams()->expects($this->once())->method('getDisplayQuery')->will($this->returnValue('foo'));
-        $csf = $this->getSideFacets(null, $results, '::facets:true');
+        $results->getParams()->expects($this->once())->method('getDisplayQuery')->willReturn('foo');
+        $csf = $this->getSideFacets($results, '::facets:true');
         $this->assertEquals('foo', $csf->getKeywordFilter());
         $this->assertTrue($csf->keywordFilterEnabled());
     }
 
     /**
-     * Get a fully configured module
+     * Get a fully configured module.
      *
-     * @param \VuFind\Config\PluginManager $configLoader config loader
-     * @param \VuFind\Search\Solr\Results  $results      results
-     * object
-     * @param string                       $settings     settings
-     * @param \Laminas\Stdlib\Parameters   $request      request
-     *
-     * @return SideFacets
+     * @param ?\VuFind\Search\Solr\Results $results  results object
+     * @param string                       $settings settings
      */
     protected function getSideFacets(
-        $configLoader = null,
-        $results = null,
-        $settings = '',
-        $request = null
-    ) {
-        $sf = new CollectionSideFacets($configLoader ?? $this->getMockConfigPluginManager([]));
+        ?\VuFind\Search\Solr\Results $results = null,
+        string $settings = ''
+    ): CollectionSideFacets {
+        $sf = new CollectionSideFacets($this->getMockConfigManager([]));
         $sf->setConfig($settings);
         $sf->init(
             $results->getParams(),
-            $request ?? new \Laminas\Stdlib\Parameters([])
+            []
         );
         $sf->process($results ?? $this->getSolrResults());
         return $sf;
@@ -90,18 +83,14 @@ class CollectionSideFacetsTest extends \PHPUnit\Framework\TestCase
      * Get a mock params object.
      *
      * @param \VuFindSearch\Query\Query $query Query to include in container.
-     *
-     * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($query = null)
+    protected function getMockParams($query = null): MockObject&\VuFind\Search\Solr\Params
     {
         if (null === $query) {
             $query = new \VuFindSearch\Query\Query('foo', 'bar');
         }
-        $params = $this->getMockBuilder(\VuFind\Search\Solr\Params::class)
-            ->disableOriginalConstructor()->getMock();
-        $params->expects($this->any())->method('getQuery')
-            ->will($this->returnValue($query));
+        $params = $this->createMock(\VuFind\Search\Solr\Params::class);
+        $params->method('getQuery')->willReturn($query);
         return $params;
     }
 }

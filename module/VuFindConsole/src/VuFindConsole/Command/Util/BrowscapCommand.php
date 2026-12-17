@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Console command: browscap
+ * Console command: update browscap cache.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Console
@@ -43,9 +43,10 @@ use Symfony\Component\Console\Logger\ConsoleLogger;
 use Symfony\Component\Console\Output\OutputInterface;
 use VuFind\Cache\Manager as CacheManager;
 use VuFind\Http\GuzzleService;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
- * Console command: browscap
+ * Console command: update browscap cache.
  *
  * @category VuFind
  * @package  Console
@@ -60,32 +61,17 @@ use VuFind\Http\GuzzleService;
 class BrowscapCommand extends Command
 {
     /**
-     * Cache manager
-     *
-     * @var CacheManager
-     */
-    protected $cacheManager;
-
-    /**
-     * Guzzle service
-     *
-     * @var GuzzleService
-     */
-    protected $guzzleService;
-
-    /**
-     * Constructor
+     * Constructor.
      *
      * @param CacheManager  $cacheManager  Cache manager
      * @param GuzzleService $guzzleService Guzzle service
      */
+    #[Autowire]
     public function __construct(
-        CacheManager $cacheManager,
-        GuzzleService $guzzleService
+        protected CacheManager $cacheManager,
+        protected GuzzleService $guzzleService
     ) {
         parent::__construct();
-        $this->cacheManager = $cacheManager;
-        $this->guzzleService = $guzzleService;
     }
 
     /**
@@ -162,12 +148,12 @@ class BrowscapCommand extends Command
      *
      * @return int 0 for success
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         ini_set('memory_limit', '1024M');
         if ($input->getArgument('function') !== 'update') {
             $output->writeln('<error>Invalid function specified</error>');
-            return Command::FAILURE;
+            return self::FAILURE;
         }
         switch ($input->getOption('file-type')) {
             case 'full':
@@ -181,7 +167,7 @@ class BrowscapCommand extends Command
                 break;
             default:
                 $output->writeln('<error>Invalid file-type specified</error>');
-                return Command::FAILURE;
+                return self::FAILURE;
         }
 
         $browscapCache = $this->cacheManager->getCache('browscap');
@@ -195,7 +181,7 @@ class BrowscapCommand extends Command
             $bc->checkUpdate();
         } catch (\BrowscapPHP\Exception\NoNewVersionException $e) {
             $logger->info('No newer version available.');
-            return Command::SUCCESS;
+            return self::SUCCESS;
         } catch (\BrowscapPHP\Exception\NoCachedVersionException $e) {
             $logger->info('No cached version available.');
         } catch (\Exception $e) {
@@ -208,6 +194,6 @@ class BrowscapCommand extends Command
 
         $this->checkCachePermissions($logger, $browscapCache);
 
-        return Command::SUCCESS;
+        return self::SUCCESS;
     }
 }

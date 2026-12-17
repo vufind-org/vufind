@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Http
@@ -58,22 +58,32 @@ trait CachingDownloaderAwareTrait
     protected $cacheOptionsSection = null;
 
     /**
-     * Caching downloader
+     * Cache Options file. This can be overridden by child classes to declare
+     * which .ini file contains the $cacheOptionsSection above.
+     */
+    protected $cacheOptionsFile = null;
+
+    /**
+     * Caching downloader.
      *
      * @var CachingDownloader
      */
     protected $cachingDownloader = null;
 
     /**
-     * Set caching downloader
+     * Set caching downloader.
      *
-     * @param $cachingDownloader CachingDownloader
+     * @param CachingDownloader $cachingDownloader Caching downloader
      *
      * @return void
      */
     public function setCachingDownloader(CachingDownloader $cachingDownloader)
     {
         $this->cachingDownloader = $cachingDownloader;
-        $this->cachingDownloader->setUpCache($this->downloaderCacheId, $this->cacheOptionsSection);
+        $this->cachingDownloader->setUpCache(
+            $this->downloaderCacheId,
+            $this->cacheOptionsSection,
+            $this->cacheOptionsFile
+        );
     }
 }

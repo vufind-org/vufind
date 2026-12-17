@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Random Test Class
+ * Random Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,13 +29,14 @@
 
 namespace VuFindTest\ChannelProvider;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\ChannelProvider\Random;
 use VuFindSearch\ParamBag;
 use VuFindSearch\Query\Query;
 use VuFindTest\RecordDriver\TestHarness;
 
 /**
- * Random Test Class
+ * Random Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -47,14 +48,11 @@ class RandomTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test deriving channel information from a record driver object.
-     *
-     * @return void
      */
     public function testGetFromRecord(): void
     {
         [$random, $expectedResult] = $this->setUpTestInputsAndExpectations();
-        $recordDriver = $this->getMockBuilder(\VuFind\RecordDriver\AbstractBase::class)
-            ->getMock();
+        $recordDriver = $this->createMock(\VuFind\RecordDriver\AbstractBase::class);
         $recordDriver->expects($this->once())->method('getSourceIdentifier')
             ->willReturn('Solr');
         $this->assertSame($expectedResult, $random->getFromRecord($recordDriver));
@@ -62,14 +60,10 @@ class RandomTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test deriving channel information from a search results object.
-     *
-     * @return void
      */
     public function testGetFromSearch(): void
     {
-        $results = $this->getMockBuilder(\VuFind\Search\Base\Results::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $results = $this->createMock(\VuFind\Search\Base\Results::class);
         [$random, $expectedResult, $params] = $this->setUpTestInputsAndExpectations();
         $results->expects($this->once())->method('getParams')
             ->willReturn($params);
@@ -86,33 +80,27 @@ class RandomTest extends \PHPUnit\Framework\TestCase
         $query = new Query('bar');
         $paramBag = new ParamBag(['far' => 'rar']);
         $params = $this->getConfiguredParamsMock($query, $paramBag);
-        $search = $this->getMockBuilder(\VuFindSearch\Service::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $paramManager = $this->getMockBuilder(\VuFind\Search\Params\PluginManager::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $search = $this->createMock(\VuFindSearch\Service::class);
+        $paramManager = $this->createMock(\VuFind\Search\Params\PluginManager::class);
         $options = ['mode' => 'notRetain'];
         $random =  new Random($search, $paramManager, $options);
         $paramManager->expects($this->once())->method('get')
-            ->with($this->equalTo('Solr'))
+            ->with('Solr')
             ->willReturn($params);
-        $commandObj = $this->getMockBuilder(\VuFindSearch\Command\AbstractBase::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $rci = $this->getMockBuilder(\VuFindSearch\Response\RecordCollectionInterface::class)
-            ->disableOriginalConstructor()->getMock();
+        $commandObj = $this->createMock(\VuFindSearch\Command\AbstractBase::class);
+        $rci = $this->createMock(\VuFindSearch\Response\RecordCollectionInterface::class);
         $commandObj->expects($this->once())->method('getResult')
             ->willReturn($rci);
         $recordDriver = $this->getDriver();
         $rci->expects($this->once())->method('getRecords')
             ->willReturn([$recordDriver]);
         $search->expects($this->once())->method('invoke')
-            ->with($this->callback($this->getCommandChecker([$query, 20, $paramBag])))
+            ->with($this->callback($this->getCommandChecker([$query, 24, $paramBag])))
             ->willReturn($commandObj);
         $expectedResult = [[
             'title' => 'random_recommendation_title',
             'providerId' => 'foo_ProviderID',
+            'limit' => 24,
             'contents' => [[
                 'title' => 'foo_Title',
                 'source' => 'foo_Identifier',
@@ -126,23 +114,23 @@ class RandomTest extends \PHPUnit\Framework\TestCase
         $recordRouter = $this->getConfiguredRecordRouterMock($recordDriver);
         $random->setCoverRouter($coverRouter);
         $random->setRecordRouter($recordRouter);
-        return [$random, $expectedResult, $params];
+        return [
+            $random,
+            $expectedResult,
+            $params,
+        ];
     }
 
     /**
      * Get a configured cover router mock.
      *
      * @param mixed $recordDriver expected input record driver for getUrl method.
-     *
-     * @return MockObject
      */
-    protected function getConfiguredCoverRouterMock($recordDriver)
+    protected function getConfiguredCoverRouterMock($recordDriver): MockObject&\VuFind\Cover\Router
     {
-        $coverRouter = $this->getMockBuilder(\VuFind\Cover\Router::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $coverRouter = $this->createMock(\VuFind\Cover\Router::class);
         $coverRouter->expects($this->once())->method('getUrl')
-            ->with($this->equalTo($recordDriver), $this->equalTo('medium'))
+            ->with($recordDriver, 'medium')
             ->willReturn('foo_Thumbnail');
         return $coverRouter;
     }
@@ -152,16 +140,12 @@ class RandomTest extends \PHPUnit\Framework\TestCase
      *
      * @param mixed $recordDriver expected input record driver for
      * getTabRouteDetails method.
-     *
-     * @return MockObject
      */
-    protected function getConfiguredRecordRouterMock($recordDriver)
+    protected function getConfiguredRecordRouterMock($recordDriver): MockObject&\VuFind\Record\Router
     {
-        $recordRouter = $this->getMockBuilder(\VuFind\Record\Router::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $recordRouter = $this->createMock(\VuFind\Record\Router::class);
         $recordRouter->expects($this->once())->method('getTabRouteDetails')
-            ->with($this->equalTo($recordDriver))
+            ->with($recordDriver)
             ->willReturn('foo_Route');
         return $recordRouter;
     }
@@ -181,9 +165,10 @@ class RandomTest extends \PHPUnit\Framework\TestCase
         $target = 'Solr'
     ) {
         return function ($command) use ($class, $args, $target) {
-            return $command::class === $class
-                && $command->getArguments() == $args
-                && $command->getTargetIdentifier() === $target;
+            $this->assertSame($command::class, $class);
+            $this->assertEquals($args, $command->getArguments());
+            $this->assertSame($target, $command->getTargetIdentifier());
+            return true;
         };
     }
 
@@ -194,27 +179,19 @@ class RandomTest extends \PHPUnit\Framework\TestCase
      * returned by getQuery method.
      * @param \VuFindSearch\ParamBag    $paramBag Request parameters to be returned by
      * getBackendParameters method.
-     *
-     * @return MockObject
      */
-    protected function getConfiguredParamsMock($query, $paramBag)
+    protected function getConfiguredParamsMock($query, $paramBag): MockObject&\VuFind\Search\Solr\Params
     {
-        $params = $this->getMockBuilder(\VuFind\Search\Base\Params::class)
-            ->disableOriginalConstructor()
-            ->onlyMethods(['getQuery', 'getSearchClassId'])
-            ->addMethods(['getBackendParameters'])
-            ->getMock();
-        $params->expects($this->once())->method('getQuery')
-            ->willReturn($query);
-        $params->expects($this->once())->method('getBackendParameters')
-            ->willReturn($paramBag);
-        $params->expects($this->atMost(2))->method('getSearchClassId')
-            ->willReturn('Solr');
+        // Use Solr instead of Base to ensure we can mock getBackendParameters:
+        $params = $this->createMock(\VuFind\Search\Solr\Params::class);
+        $params->expects($this->once())->method('getQuery')->willReturn($query);
+        $params->expects($this->once())->method('getBackendParameters')->willReturn($paramBag);
+        $params->expects($this->atMost(2))->method('getSearchClassId')->willReturn('Solr');
         return $params;
     }
 
     /**
-     * Get a fake record driver
+     * Get a fake record driver.
      *
      * @return TestHarness
      */

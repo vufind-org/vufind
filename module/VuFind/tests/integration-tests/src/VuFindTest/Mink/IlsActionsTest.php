@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -51,8 +51,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -61,8 +59,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing ILS functions.
-     *
-     * @return array
      */
     public function getConfigIniOverrides(): array
     {
@@ -79,10 +75,8 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Move the current page to a record by performing a search.
      *
      * @param string $id ID of record to access.
-     *
-     * @return Element
      */
-    protected function gotoRecordById(string $id = 'testsample1'): Element
+    protected function goToRecordById(string $id = 'testsample1'): Element
     {
         $session = $this->getMinkSession();
         $session->visit($this->getVuFindUrl() . '/Record/' . urlencode($id));
@@ -95,8 +89,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Support method to place an ILL request and end up on the ILL screen.
      *
      * @param Element $page Page element.
-     *
-     * @return void
      */
     protected function placeIllRequestAndGoToIllScreen(Element $page): void
     {
@@ -121,9 +113,9 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Make sure we arrived where we expected to:
         $this->waitForPageLoad($page);
-        $this->assertEquals(
+        $this->assertSame(
             'Interlibrary Loan Requests',
-            $this->findCssAndGetText($page, 'h2')
+            $this->findCssAndGetText($page, 'h1')
         );
     }
 
@@ -132,8 +124,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      * screen.
      *
      * @param Element $page Page element.
-     *
-     * @return void
      */
     protected function placeStorageRetrievalRequestAndGoToSRRScreen(
         Element $page
@@ -156,9 +146,9 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Make sure we arrived where we expected to:
         $this->waitForPageLoad($page);
-        $this->assertEquals(
+        $this->assertSame(
             'Storage Retrieval Requests',
-            $this->findCssAndGetText($page, 'h2')
+            $this->findCssAndGetText($page, 'h1')
         );
     }
 
@@ -167,12 +157,10 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param Element $page Page element.
      * @param string  $text Text to match on link.
-     *
-     * @return void
      */
     protected function clickButtonGroupLink(Element $page, string $text): void
     {
-        $link = $this->findCss($page, '.btn-group.open')->findLink($text);
+        $link = $this->findCss($page, $this->btnGroupDropdownMenuSelector)->findLink($text);
         $this->assertIsObject($link);
         $link->click();
     }
@@ -181,14 +169,11 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Test canceling a request with the "cancel selected" button.
      *
      * @param Element $page Page element.
-     * @param string  $type Request type being tested.
-     *
-     * @return void
      */
-    protected function cancelSelectedProcedure(Element $page, string $type): void
+    protected function cancelSelectedProcedure(Element $page): void
     {
         // First make sure item is there before cancel is pushed:
-        $this->assertEquals(
+        $this->assertSame(
             'Journal of rational emotive therapy :'
             . ' the journal of the Institute for Rational-Emotive Therapy.',
             $this->findCssAndGetText($page, 'a.title')
@@ -196,14 +181,14 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Test that control is disabled upon empty selection
         $this->clickCss($page, '#cancelSelected');
-        $this->assertNull($page->find('css', '.btn-group.open'));
+        $this->unFindCss($page, '.btn-group.open');
 
         // Test that control becomes active if we click a checkbox (but don't
         // actually cancel anything yet).
         $this->clickCss($page, '#checkbox_testsample1');
         $this->clickCss($page, '#cancelSelected');
         $this->clickButtonGroupLink($page, 'No');
-        $this->assertEquals(
+        $this->assertSame(
             'Journal of rational emotive therapy :'
             . ' the journal of the Institute for Rational-Emotive Therapy.',
             $this->findCssAndGetText($page, 'a.title')
@@ -212,25 +197,22 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         // Now cancel for real:
         $this->clickCss($page, '#cancelSelected');
         $this->clickButtonGroupLink($page, 'Yes');
-        $this->assertEquals(
+        $this->assertSame(
             '1 request(s) were successfully canceled',
             $this->findCssAndGetText($page, '.alert.alert-success')
         );
-        $this->assertNull($page->find('css', 'a.title'));
+        $this->unFindCss($page, 'a.title');
     }
 
     /**
      * Test canceling a request with the "cancel all" button.
      *
      * @param Element $page Page element.
-     * @param string  $type Request type being tested.
-     *
-     * @return void
      */
-    protected function cancelAllProcedure(Element $page, string $type): void
+    protected function cancelAllProcedure(Element $page): void
     {
         // First make sure item is there before cancel is pushed:
-        $this->assertEquals(
+        $this->assertSame(
             'Journal of rational emotive therapy :'
             . ' the journal of the Institute for Rational-Emotive Therapy.',
             $this->findCssAndGetText($page, 'a.title')
@@ -240,7 +222,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickCss($page, '#cancelAll');
         $this->clickButtonGroupLink($page, 'No');
         $this->waitForPageLoad($page);
-        $this->assertEquals(
+        $this->assertSame(
             'Journal of rational emotive therapy :'
             . ' the journal of the Institute for Rational-Emotive Therapy.',
             $this->findCssAndGetText($page, 'a.title')
@@ -249,19 +231,17 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         // Now cancel for real:
         $this->clickCss($page, '#cancelAll');
         $this->clickButtonGroupLink($page, 'Yes');
-        $this->assertEquals(
+        $this->assertSame(
             '1 request(s) were successfully canceled',
             $this->findCssAndGetText($page, '.alert.alert-success')
         );
-        $this->assertNull($page->find('css', 'a.title'));
+        $this->unFindCss($page, 'a.title');
     }
 
     /**
-     * Routine to place an ILL request
+     * Routine to place an ILL request.
      *
      * @param Element $page Page element.
-     *
-     * @return void
      */
     protected function illRequestProcedure(Element $page): void
     {
@@ -276,20 +256,18 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Verify the request is correct:
         $this->waitForPageLoad($page);
-        $this->assertEquals(
+        $this->assertSame(
             'Journal of rational emotive therapy :'
             . ' the journal of the Institute for Rational-Emotive Therapy.',
             $this->findCssAndGetText($page, 'a.title')
         );
-        $this->assertTrue(false !== strstr($page->getContent(), 'Main Desk'));
+        $this->assertNotFalse(strstr($page->getContent(), 'Main Desk'));
     }
 
     /**
-     * Routine to place a storage retrieval request
+     * Routine to place a storage retrieval request.
      *
      * @param Element $page Page element.
-     *
-     * @return void
      */
     protected function storageRetrievalRequestProcedure(Element $page): void
     {
@@ -304,20 +282,18 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Verify the request is correct:
         $this->waitForPageLoad($page);
-        $this->assertEquals(
+        $this->assertSame(
             'Journal of rational emotive therapy :'
             . ' the journal of the Institute for Rational-Emotive Therapy.',
             $this->findCssAndGetText($page, 'a.title')
         );
-        $this->assertTrue(false !== strstr($page->getContent(), 'Campus C'));
+        $this->assertNotFalse(strstr($page->getContent(), 'Campus C'));
     }
 
     /**
      * Test that user profile action blocks login with catalog login is disabled.
      * Note that we need to run this test FIRST, because after this, VuFind will
      * remember the credentials and won't display the login form again.
-     *
-     * @return void
      */
     public function testDisabledUserLogin(): void
     {
@@ -332,7 +308,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Go to user profile screen:
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/MyResearch/Profile');
+        $session->visit($this->getVuFindUrl() . '/Account/Profile');
         $page = $session->getPage();
 
         // Set up user account:
@@ -342,7 +318,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Confirm that login form is disabled:
         $this->unFindCss($page, '#profile_cat_username');
-        $this->assertEquals(
+        $this->assertSame(
             'Connection to the library management system failed. '
             . 'Information related to your library account cannot be displayed. '
             . 'If the problem persists, please contact your library.',
@@ -355,8 +331,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test user profile action.
-     *
-     * @return void
      */
     public function testProfile(): void
     {
@@ -369,7 +343,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Go to user profile screen:
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/MyResearch/Profile');
+        $session->visit($this->getVuFindUrl() . '/Account/Profile');
         $page = $session->getPage();
 
         // Set up user account:
@@ -392,11 +366,8 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test ILL requests.
-     *
-     * @depends testProfile
-     *
-     * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testIllRequest(): void
     {
         $this->changeConfigs(
@@ -407,7 +378,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         // Log in the user on the record page:
-        $page = $this->gotoRecordById();
+        $page = $this->goToRecordById();
         $this->illRequestProcedure($page);
 
         // Confirm that no cancel buttons appear, since they are not configured:
@@ -417,8 +388,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Set up a cancel ILL request test.
-     *
-     * @return Element
      */
     protected function setUpCancelIllTest(): Element
     {
@@ -433,44 +402,35 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         // Log in the user on the record page:
-        $page = $this->gotoRecordById();
+        $page = $this->goToRecordById();
         $this->illRequestProcedure($page);
         return $page;
     }
 
     /**
-     * Test canceling an ILL request with "cancel all."
-     *
-     * @depends testProfile
-     *
-     * @return void
+     * Test canceling an ILL request with "cancel all.".
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testCancelAllIllRequest(): void
     {
         $page = $this->setUpCancelIllTest();
-        $this->cancelAllProcedure($page, 'interlibrary loan requests');
+        $this->cancelAllProcedure($page);
     }
 
     /**
-     * Test canceling an ILL request with "cancel selected."
-     *
-     * @depends testProfile
-     *
-     * @return void
+     * Test canceling an ILL request with "cancel selected.".
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testCancelSelectedIllRequest(): void
     {
         $page = $this->setUpCancelIllTest();
-        $this->cancelSelectedProcedure($page, 'interlibrary loan requests');
+        $this->cancelSelectedProcedure($page);
     }
 
     /**
      * Test storage retrieval requests.
-     *
-     * @depends testProfile
-     *
-     * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testStorageRetrievalRequest(): void
     {
         $this->changeConfigs(
@@ -481,7 +441,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         // Log in the user on the record page:
-        $page = $this->gotoRecordById();
+        $page = $this->goToRecordById();
         $this->storageRetrievalRequestProcedure($page);
 
         // Confirm that no cancel buttons appear, since they are not configured:
@@ -491,8 +451,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Set up a cancel storage retrieval request test.
-     *
-     * @return Element
      */
     protected function setUpCancelStorageRetrievalTest(): Element
     {
@@ -507,44 +465,35 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         // Log in the user on the record page:
-        $page = $this->gotoRecordById();
+        $page = $this->goToRecordById();
         $this->storageRetrievalRequestProcedure($page);
         return $page;
     }
 
     /**
-     * Test canceling storage retrieval requests with "cancel all."
-     *
-     * @depends testProfile
-     *
-     * @return void
+     * Test canceling storage retrieval requests with "cancel all.".
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testCancelAllStorageRetrievalRequest(): void
     {
         $page = $this->setUpCancelStorageRetrievalTest();
-        $this->cancelAllProcedure($page, 'storage retrieval requests');
+        $this->cancelAllProcedure($page);
     }
 
     /**
-     * Test canceling storage retrieval requests with "cancel selected."
-     *
-     * @depends testProfile
-     *
-     * @return void
+     * Test canceling storage retrieval requests with "cancel selected.".
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testCancelSelectedStorageRetrievalRequest(): void
     {
         $page = $this->setUpCancelStorageRetrievalTest();
-        $this->cancelSelectedProcedure($page, 'storage retrieval requests');
+        $this->cancelSelectedProcedure($page);
     }
 
     /**
      * Test renewal action.
-     *
-     * @depends testProfile
-     *
-     * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testRenewal(): void
     {
         $this->changeConfigs(
@@ -554,9 +503,9 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
             ]
         );
 
-        // Go to user profile screen:
+        // Go to checkouts:
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/MyResearch/CheckedOut');
+        $session->visit($this->getVuFindUrl() . '/Checkouts/List');
         $page = $session->getPage();
 
         // Log in
@@ -566,7 +515,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         // Test submitting with no selected checkboxes:
         $this->clickCss($page, '#renewSelected');
         $this->clickButtonGroupLink($page, 'Yes');
-        $this->assertEquals(
+        $this->assertSame(
             'No items were selected',
             $this->findCssAndGetText($page, '.alert.alert-danger')
         );
@@ -574,19 +523,16 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         // Test "renew all":
         $this->clickCss($page, '#renewAll');
         $this->clickButtonGroupLink($page, 'Yes');
-        $this->assertEquals(
-            'Renewal Successful',
+        $this->assertSame(
+            'Successfully renewed 1 item.',
             $this->findCssAndGetText($page, '.alert.alert-success')
         );
     }
 
     /**
      * Test loan history.
-     *
-     * @depends testProfile
-     *
-     * @return void
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testLoanHistory(): void
     {
         $this->changeConfigs(
@@ -621,7 +567,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         // Test submitting with no selected checkboxes:
         $this->clickCss($page, '#purgeSelected');
         $this->clickButtonGroupLink($page, 'Yes');
-        $this->assertEquals(
+        $this->assertSame(
             'No Items were Selected',
             $this->findCssAndGetText($page, '.alert.alert-danger')
         );
@@ -630,7 +576,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickCss($page, '.checkbox-select-item');
         $this->clickCss($page, '#purgeSelected');
         $this->clickButtonGroupLink($page, 'Yes');
-        $this->assertEquals(
+        $this->assertSame(
             'Selected loans have been purged from your loan history',
             $this->findCssAndGetText($page, '.alert.alert-success')
         );
@@ -640,7 +586,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         // Purge all:
         $this->clickCss($page, '#purgeAll');
         $this->clickButtonGroupLink($page, 'Yes');
-        $this->assertEquals(
+        $this->assertSame(
             'Your loan history has been purged',
             $this->findCssAndGetText($page, '.alert.alert-success')
         );
@@ -648,17 +594,13 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Data provider for testLoanHistoryWithPurgeDisabled
-     *
-     * @return array
+     * Data provider for testLoanHistoryWithPurgeDisabled.
      */
-    public static function loanHistoryWithPurgeDisabledProvider(): array
+    public static function loanHistoryWithPurgeDisabledProvider(): \Iterator
     {
-        return [
-            [false, false],
-            [false, true],
-            [true, false],
-        ];
+        yield [false, false];
+        yield [false, true];
+        yield [true, false];
     }
 
     /**
@@ -666,12 +608,9 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool $selected Whether to enable Purge Selected
      * @param bool $all      Whether to enable Purge All
-     *
-     * @return void
-     *
-     * @dataProvider loanHistoryWithPurgeDisabledProvider
-     * @depends      testProfile
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('loanHistoryWithPurgeDisabledProvider')]
     public function testLoanHistoryWithPurgeDisabled(bool $selected, bool $all): void
     {
         $demoConfig = $this->getDemoIniOverrides();
@@ -699,9 +638,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Log in and open loan history page
-     *
-     * @return DocumentElement
+     * Log in and open loan history page.
      */
     protected function goToLoanHistory(): DocumentElement
     {
@@ -719,8 +656,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

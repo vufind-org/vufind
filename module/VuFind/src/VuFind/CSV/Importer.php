@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VuFind CSV importer configuration
+ * VuFind CSV importer configuration.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  CSV
@@ -30,12 +30,13 @@
 namespace VuFind\CSV;
 
 use Laminas\ServiceManager\ServiceLocatorInterface;
+use VuFind\Service\GetServiceTrait;
 use VuFindSearch\Backend\Solr\Document\RawJSONDocument;
 
 use function count;
 
 /**
- * VuFind CSV importer configuration
+ * VuFind CSV importer configuration.
  *
  * @category VuFind
  * @package  CSV
@@ -45,22 +46,17 @@ use function count;
  */
 class Importer
 {
-    /**
-     * Service locator
-     *
-     * @var ServiceLocatorInterface
-     */
-    protected $serviceLocator;
+    use GetServiceTrait;
 
     /**
-     * Base path for loading .ini files
+     * Base path for loading .ini files.
      *
      * @var string
      */
     protected $configBaseDir;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param ServiceLocatorInterface $sm      Service manager
      * @param array                   $options Configuration options
@@ -97,7 +93,7 @@ class Importer
         $encoding = $config->getEncoding();
         $data = [];
         $output = '';
-        while ($line = fgetcsv($in)) {
+        while ($line = fgetcsv($in, escape: '\\')) {
             $data[] = $this->collectValuesFromLine(
                 $this->adjustEncoding($line, $encoding),
                 $config
@@ -162,7 +158,7 @@ class Importer
         if ($testMode) {
             return $json;
         }
-        $solr = $this->serviceLocator->get(\VuFind\Solr\Writer::class);
+        $solr = $this->getService(\VuFind\Solr\Writer::class);
         $solr->save($index, new RawJSONDocument($json), 'update');
         return ''; // no output when not in test mode!
     }
@@ -173,22 +169,20 @@ class Importer
      * @param ImporterConfig $config Configuration to be updated
      * @param resource       $in     File handle to CSV
      * @param string         $mode   Header processing mode (fields/none/skip)
-     *
-     * @return void
      */
     protected function processHeader(ImporterConfig $config, $in, string $mode): void
     {
         switch (strtolower(trim($mode))) {
             case 'fields':
                 // Load configuration from the header row:
-                $row = fgetcsv($in);
+                $row = fgetcsv($in, escape: '\\');
                 foreach ($row as $i => $field) {
                     $config->configureColumn($i, ['field' => $field]);
                 }
                 break;
             case 'skip':
                 //  Just skip a row:
-                fgetcsv($in);
+                fgetcsv($in, escape: '\\');
                 break;
             case 'none':
             default:
@@ -204,12 +198,11 @@ class Importer
      * @param resource $in      File handle to input file
      *
      * @throws \Exception
-     * @return ImporterConfig
      */
     protected function getConfiguration(string $iniFile, $in): ImporterConfig
     {
         // Load properties file:
-        $resolver = $this->serviceLocator->get(\VuFind\Config\PathResolver::class);
+        $resolver = $this->getService(\VuFind\Config\PathResolver::class);
         $ini = $resolver->getConfigPath($iniFile, $this->configBaseDir);
         if (!file_exists($ini)) {
             throw new \Exception("Cannot load .ini file: {$ini}.");
@@ -225,7 +218,6 @@ class Importer
      * @param resource $in      File handle to input file
      *
      * @throws \Exception
-     * @return ImporterConfig
      */
     protected function processConfiguration(array $options, $in): ImporterConfig
     {
@@ -253,8 +245,6 @@ class Importer
      * Inject dependencies into the callback, if necessary.
      *
      * @param string $callable Callback function
-     *
-     * @return void
      */
     protected function injectCallbackDependencies(string $callable): void
     {
@@ -393,8 +383,6 @@ class Importer
      *
      * @param array          $line   Line to process.
      * @param ImporterConfig $config Configuration object.
-     *
-     * @return array
      */
     protected function collectValuesFromLine(
         array $line,

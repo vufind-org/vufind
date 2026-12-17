@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Database
@@ -28,6 +28,8 @@
  */
 
 namespace VuFind\Db\Entity;
+
+use DateTime;
 
 /**
  * Entity model interface for access tokens.
@@ -41,27 +43,67 @@ namespace VuFind\Db\Entity;
 interface AccessTokenEntityInterface extends EntityInterface
 {
     /**
-     * Set user ID.
+     * Set access token identifier.
+     *
+     * @param string $id Access Token Identifier
+     */
+    public function setId(string $id): static;
+
+    /**
+     * Get identifier (returns null for an uninitialized or non-persisted object).
+     */
+    public function getId(): ?string;
+
+    /**
+     * Get type of access token.
+     */
+    public function getType(): ?string;
+
+    /**
+     * Set type of access token.
+     *
+     * @param ?string $type Access Token Type
+     */
+    public function setType(?string $type): static;
+
+    /**
+     * Set user.
      *
      * @param ?UserEntityInterface $user User owning token
-     *
-     * @return AccessTokenEntityInterface
      */
-    public function setUser(?UserEntityInterface $user): AccessTokenEntityInterface;
+    public function setUser(?UserEntityInterface $user): static;
+
+    /**
+     * Get user.
+     */
+    public function getUser(): ?UserEntityInterface;
+
+    /**
+     * Get created date.
+     */
+    public function getCreated(): DateTime;
+
+    /**
+     * Set created date.
+     *
+     * @param DateTime $dateTime Created date
+     */
+    public function setCreated(DateTime $dateTime): static;
+
+    /**
+     * Get data.
+     */
+    public function getData(): ?string;
 
     /**
      * Set data.
      *
-     * @param string $data Data
-     *
-     * @return AccessTokenEntityInterface
+     * @param ?string $data Data
      */
-    public function setData(string $data): AccessTokenEntityInterface;
+    public function setData(?string $data): static;
 
     /**
      * Is the access token revoked?
-     *
-     * @return bool
      */
     public function isRevoked(): bool;
 
@@ -69,8 +111,6 @@ interface AccessTokenEntityInterface extends EntityInterface
      * Set revoked status.
      *
      * @param bool $revoked Revoked
-     *
-     * @return AccessTokenEntityInterface
      */
-    public function setRevoked(bool $revoked): AccessTokenEntityInterface;
+    public function setRevoked(bool $revoked): static;
 }

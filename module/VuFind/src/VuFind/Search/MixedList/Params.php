@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Mixed List aspect of the Search Multi-class (Params)
+ * Mixed List aspect of the Search Multi-class (Params).
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search_MixedList
@@ -32,7 +32,7 @@ namespace VuFind\Search\MixedList;
 use function count;
 
 /**
- * Search Mixed List Parameters
+ * Search Mixed List Parameters.
  *
  * @category VuFind
  * @package  Search_MixedList
@@ -43,24 +43,20 @@ use function count;
 class Params extends \VuFind\Search\Base\Params
 {
     /**
-     * Array of target record ids
-     *
-     * @var array
+     * Array of target record ids.
      */
-    protected $recordsToRequest;
+    protected array $recordsToRequest;
 
     /**
      * Initialize the object's search settings from a request object.
      *
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
-    protected function initSearch($request)
+    protected function initSearch(array $request): void
     {
         // Convert special 'id' parameter into a standard hidden filter:
-        $idParam = $request->get('id', []);
+        $idParam = $request['id'] ?? [];
         if (!empty($idParam)) {
             $this->addHiddenFilter('ids:' . implode("\t", $idParam));
         }
@@ -70,10 +66,8 @@ class Params extends \VuFind\Search\Base\Params
      * Parse record ids from a filter value and set as the ID list.
      *
      * @param string $filterValue Filter value
-     *
-     * @return void
      */
-    protected function setRecordIdsFromFilter($filterValue)
+    protected function setRecordIdsFromFilter(string $filterValue): void
     {
         $this->recordsToRequest = explode("\t", $filterValue);
         $this->setLimit(count($this->recordsToRequest));
@@ -86,10 +80,8 @@ class Params extends \VuFind\Search\Base\Params
      * Special case for 'ids': populate the ID list and remove from hidden filters.
      *
      * @param string $newFilter A filter string from url : "field:value"
-     *
-     * @return void
      */
-    public function addHiddenFilter($newFilter)
+    public function addHiddenFilter(string $newFilter): void
     {
         [$field, $value] = $this->parseFilter($newFilter);
         if ($field == 'ids') {
@@ -103,10 +95,8 @@ class Params extends \VuFind\Search\Base\Params
      * Restore settings from a minified object found in the database.
      *
      * @param \VuFind\Search\Minified $minified Minified Search Object
-     *
-     * @return void
      */
-    public function deminify($minified)
+    public function deminify(\VuFind\Search\Minified $minified): void
     {
         parent::deminify($minified);
         if (isset($this->hiddenFilters['ids'][0])) {
@@ -117,10 +107,8 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Build a string for onscreen display.
-     *
-     * @return string
      */
-    public function getDisplayQuery()
+    public function getDisplayQuery(): string
     {
         return $this->translate(
             'result_count',
@@ -131,10 +119,8 @@ class Params extends \VuFind\Search\Base\Params
     /**
      * Return record ids as a hidden filter list so that it is properly stored when
      * the search is represented as an URL or stored in the database.
-     *
-     * @return array
      */
-    public function getHiddenFilters()
+    public function getHiddenFilters(): array
     {
         $filters = parent::getHiddenFilters();
         $filters['ids'] = [implode("\t", $this->recordsToRequest)];
@@ -143,10 +129,8 @@ class Params extends \VuFind\Search\Base\Params
 
     /**
      * Get list of records to display.
-     *
-     * @return array
      */
-    public function getRecordsToRequest()
+    public function getRecordsToRequest(): array
     {
         return $this->recordsToRequest;
     }

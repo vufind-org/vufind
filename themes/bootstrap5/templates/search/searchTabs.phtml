@@ -1,0 +1,57 @@
+<?php if (count($searchTabs) > 0): ?>
+  <?php
+    $hasSelectedTab = false;
+    $resultTotal = $this->results?->getResultTotal() ?? -1;
+    $showDisabledTabs = $this->config()->getArray('config')['SearchTabsSettings']['show_disabled_tabs'] ?? false;
+  ?>
+  <ul class="nav nav-tabs">
+    <?php foreach ($searchTabs as $tab): ?>
+      <?php if ($this->permission()->allowDisplay($tab['permission'])): ?>
+        <?php
+          $linkAttributes = [
+            'data-source' => $tab['class'],
+            'class' => 'nav-link',
+          ];
+          $liAttributes = [
+            'class' => 'nav-item',
+          ];
+          if ($tab['disabled'] ?? false) {
+            if (!$showDisabledTabs) {
+              continue;
+            }
+            $linkAttributes['class'] .= ' disabled';
+            $linkAttributes['aria-disabled'] = 'true';
+            $linkAttributes['tabindex'] = '-1';
+          } elseif ($tab['selected']) {
+            $hasSelectedTab = true;
+            $linkAttributes['class'] .= ' active';
+            $linkAttributes['aria-current'] = 'page';
+            if ($this->showCounts && $resultTotal >= 0) {
+              $linkAttributes['data-result-total'] = $resultTotal;
+            } elseif ($this->showCounts) {
+              $linkAttributes['data-search-url'] = $tab['url'];
+            }
+          } else {
+            $linkAttributes['href'] = $tab['url'];
+          }
+          if ($this->showCounts) {
+            $liAttributes['data-show-counts'] = true;
+          }
+        ?>
+        <li<?=$this->htmlAttributes($liAttributes)?>>
+          <a<?=$this->htmlAttributes($linkAttributes)?>><?=$this->transEsc($tab['label']); ?></a>
+        </li>
+      <?php elseif ($block = $this->permission()->getAlternateContent($tab['permission'])): ?>
+        <?=$block?>
+      <?php endif; ?>
+    <?php endforeach; ?>
+    <?php if (!$hasSelectedTab && !$this->translationEmpty('temporary_search_tab_title')): ?>
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="page"><?=$this->transEsc('temporary_search_tab_title')?></a>
+      </li>
+    <?php endif; ?>
+  </ul>
+  <?php if ($this->showCounts): ?>
+    <?php $this->assetManager()->appendScriptLink('resultcount.js'); ?>
+  <?php endif; ?>
+<?php endif; ?>

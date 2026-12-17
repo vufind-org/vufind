@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -46,20 +46,16 @@ class LibGuidesAZBackendFactory extends LibGuidesBackendFactory
 {
     /**
      * Return the service name.
-     *
-     * @return string
      */
-    protected function getServiceName()
+    protected function getServiceName(): string
     {
         return 'LibGuidesAZ';
     }
 
     /**
      * Create the LibGuides query builder.
-     *
-     * @return QueryBuilder
      */
-    protected function createQueryBuilder()
+    protected function createQueryBuilder(): QueryBuilder
     {
         $builder = new QueryBuilder();
 

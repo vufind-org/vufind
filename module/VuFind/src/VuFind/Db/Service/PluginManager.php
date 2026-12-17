@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Database service plugin manager
+ * Database service plugin manager.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Database
@@ -30,7 +30,7 @@
 namespace VuFind\Db\Service;
 
 /**
- * Database service plugin manager
+ * Database service plugin manager.
  *
  * @category VuFind
  * @package  Database
@@ -40,38 +40,6 @@ namespace VuFind\Db\Service;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        AccessTokenServiceInterface::class => AccessTokenService::class,
-        CommentsServiceInterface::class => CommentsService::class,
-        OaiResumptionServiceInterface::class => OaiResumptionService::class,
-        RatingsServiceInterface::class => RatingsService::class,
-        ResourceServiceInterface::class => ResourceService::class,
-        SessionServiceInterface::class => SessionService::class,
-        TagServiceInterface::class => TagService::class,
-        UserServiceInterface::class => UserService::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        AccessTokenService::class => AccessTokenServiceFactory::class,
-        CommentsService::class => AbstractDbServiceFactory::class,
-        OaiResumptionService::class => AbstractDbServiceFactory::class,
-        RatingsService::class => AbstractDbServiceFactory::class,
-        ResourceService::class => ResourceServiceFactory::class,
-        SessionService::class => SessionServiceFactory::class,
-        TagService::class => AbstractDbServiceFactory::class,
-        UserService::class => UserServiceFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

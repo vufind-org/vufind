@@ -1,7 +1,7 @@
 <?php
 
 /**
- * GoogleTagManager view helper
+ * GoogleTagManager view helper.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -29,8 +29,11 @@
 
 namespace VuFind\View\Helper\Root;
 
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFindTheme\View\Helper\AssetManager;
+
 /**
- * GoogleTagManager view helper
+ * GoogleTagManager view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -38,37 +41,31 @@ namespace VuFind\View\Helper\Root;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
  */
-class GoogleTagManager extends \Laminas\View\Helper\AbstractHelper
+class GoogleTagManager
 {
     /**
-     * GTM Container ID (false if disabled)
+     * Constructor.
      *
-     * @var string|bool
+     * @param string|bool  $gtmContainerId Container ID (false if disabled)
+     * @param AssetManager $assetManager   Asset manager helper
      */
-    protected $gtmContainerId;
-
-    /**
-     * Constructor
-     *
-     * @param string|bool $gtmContainerId Container ID (false if disabled)
-     */
-    public function __construct($gtmContainerId)
-    {
-        $this->gtmContainerId = $gtmContainerId;
+    public function __construct(
+        #[Autowire(config: 'config', path: 'GoogleTagManager/gtmContainerId', default: false)]
+        protected $gtmContainerId,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected AssetManager $assetManager
+    ) {
     }
 
     /**
      * Returns GTM code block meant for the <head> element.
-     *
-     * @return string
      */
-    public function getHeadCode()
+    public function getHeadCode(): string
     {
         if (!$this->gtmContainerId) {
             return '';
         }
 
-        // phpcs:disable -- line length should be kept for this vendor snippet
         $js = <<<END
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -77,31 +74,31 @@ class GoogleTagManager extends \Laminas\View\Helper\AbstractHelper
             n&&j.setAttribute('nonce',n.nonce||n.getAttribute('nonce'));f.parentNode.insertBefore(j,f);
             })(window,document,'script','dataLayer','{$this->gtmContainerId}');
             END;
-        // phpcs:enable
-        $inlineScript = $this->getView()->plugin('inlinescript');
-        $js = $inlineScript(\Laminas\View\Helper\HeadScript::SCRIPT, $js, 'SET');
-        return $js;
+        return $this->assetManager->outputInlineScriptString($js);
     }
 
     /**
      * Returns GTM code block meant for the <body> element.
-     *
-     * @return string
      */
-    public function getBodyCode()
+    public function getBodyCode(): string
     {
         if (!$this->gtmContainerId) {
             return '';
         }
 
-        // phpcs:disable -- line length should be kept for this vendor snippet
-        $js = <<<END
+        return <<<END
             <!-- Google Tag Manager (noscript) -->
             <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={$this->gtmContainerId}"
             height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <!-- End Google Tag Manager (noscript) -->
             END;
-        // phpcs:enable
-        return $js;
+    }
+
+    /**
+     * Make helper invokable.
+     */
+    public function __invoke(): static
+    {
+        return $this;
     }
 }

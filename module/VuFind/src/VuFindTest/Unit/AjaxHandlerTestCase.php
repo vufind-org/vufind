@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,9 +29,11 @@
 
 namespace VuFindTest\Unit;
 
-use Laminas\Http\Request;
-use Laminas\Mvc\Controller\Plugin\Params;
-use Laminas\Stdlib\Parameters;
+use GuzzleHttp\Psr7\ServerRequest;
+use PHPUnit\Framework\MockObject\MockObject;
+use Psr\Http\Message\ServerRequestInterface;
+use VuFind\Auth\Manager as AuthManager;
+use VuFind\Db\Entity\UserEntityInterface;
 
 /**
  * Base class for AjaxHandler tests.
@@ -45,7 +47,7 @@ use Laminas\Stdlib\Parameters;
 abstract class AjaxHandlerTestCase extends \PHPUnit\Framework\TestCase
 {
     /**
-     * Mock container
+     * Mock container.
      *
      * @var \VuFindTest\Container\MockContainer
      */
@@ -53,8 +55,6 @@ abstract class AjaxHandlerTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -63,55 +63,43 @@ abstract class AjaxHandlerTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Create mock user object.
-     *
-     * @return \VuFind\Db\Row\User
      */
-    protected function getMockUser()
+    protected function getMockUser(): MockObject&UserEntityInterface
     {
-        return $this->container->get(\VuFind\Db\Row\User::class);
+        return $this->container->get(UserEntityInterface::class);
     }
 
     /**
      * Get an auth manager with a value set for getUserObject.
      *
-     * @param \VuFind\Db\Row\User $user Return value for getUserObject()
-     *
-     * @return \VuFind\Auth\Manager
+     * @param ?UserEntityInterface $user Return value for getUserObject()
      */
-    protected function getMockAuthManager($user)
+    protected function getMockAuthManager(?UserEntityInterface $user = null): MockObject&AuthManager
     {
         $authManager = $this->container->createMock(
             \VuFind\Auth\Manager::class,
             ['getUserObject', 'loginEnabled']
         );
-        $authManager->expects($this->any())->method('getUserObject')
-            ->willReturn($user);
-        $authManager->expects($this->any())->method('loginEnabled')
-            ->willReturn(true);
+        $authManager->method('getUserObject')->willReturn($user);
+        $authManager->method('loginEnabled')->willReturn(true);
         return $authManager;
     }
 
     /**
-     * Build a Params helper for testing.
+     * Build a request for testing.
      *
-     * @param array $get  GET parameters
-     * @param array $post POST parameters
-     *
-     * @return Params
+     * @param array   $get     GET parameters
+     * @param array   $post    POST parameters
+     * @param ?string $content Body content
      */
-    protected function getParamsHelper($get = [], $post = [])
+    protected function getRequest(array $get = [], array $post = [], ?string $content = null): ServerRequestInterface
     {
-        $params = new Params();
-        $request = new Request();
-        $request->setQuery(new Parameters($get));
-        $request->setPost(new Parameters($post));
-        $controller = $this->container->createMock(
-            'Laminas\Mvc\Controller\AbstractActionController',
-            ['getRequest']
-        );
-        $controller->expects($this->any())->method('getRequest')
-            ->will($this->returnValue($request));
-        $params->setController($controller);
-        return $params;
+        $request = (new ServerRequest($post ? 'POST' : 'GET', 'http://localhost'))
+            ->withQueryParams($get)
+            ->withParsedBody($post);
+        if (null !== $content) {
+            $request->getBody()->write($content);
+        }
+        return $request;
     }
 }

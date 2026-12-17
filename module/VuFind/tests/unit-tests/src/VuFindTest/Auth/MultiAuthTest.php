@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,7 +29,6 @@
 
 namespace VuFindTest\Auth;
 
-use Laminas\Config\Config;
 use Laminas\ServiceManager\Exception\InvalidServiceException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use VuFind\Auth\MultiAuth;
@@ -48,15 +47,23 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
     /**
      * Get an authentication object.
      *
-     * @param Config $config Configuration to use (null for default)
-     *
-     * @return MultiAuth
+     * @param ?array $config Configuration to use (null for default)
      */
-    public function getAuthObject(Config $config = null): MultiAuth
+    public function getAuthObject(?array $config = null): MultiAuth
     {
         $container = new \VuFindTest\Container\MockContainer($this);
-        $container->set(\VuFind\Log\Logger::class, $this->createMock(\Laminas\Log\LoggerInterface::class));
-        $manager = new \VuFind\Auth\PluginManager($container);
+        $container->set(\VuFind\Log\Logger::class, $this->createMock(\Psr\Log\LoggerInterface::class));
+        $manager = new \VuFind\Auth\PluginManager(
+            $container,
+            [
+                'abstract_factories' => [
+                    \VuFind\Auth\PluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+            ]
+        );
         $obj = $manager->get('MultiAuth');
         $obj->setPluginManager($manager);
         $obj->setConfig($config ?? $this->getAuthConfig());
@@ -64,25 +71,18 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a working configuration for the auth object
-     *
-     * @return Config
+     * Get a working configuration for the auth object.
      */
-    public function getAuthConfig(): Config
+    public function getAuthConfig(): array
     {
-        $config = new Config(
-            [
-                'method_order' => 'Database,ILS',
-            ],
-            true
-        );
-        return new Config(['MultiAuth' => $config], true);
+        $config = [
+            'method_order' => 'Database,ILS',
+        ];
+        return ['MultiAuth' => $config];
     }
 
     /**
      * Verify that missing host causes failure.
-     *
-     * @return void
      */
     public function testWithMissingMethodOrder(): void
     {
@@ -92,7 +92,7 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
         );
 
         $config = $this->getAuthConfig();
-        unset($config->MultiAuth->method_order);
+        unset($config['MultiAuth']['method_order']);
         $this->getAuthObject($config)->getConfig();
     }
 
@@ -101,8 +101,6 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
      * individual parameters so we can test different scenarios).
      *
      * @param array $overrides Associative array of parameters to override.
-     *
-     * @return \Laminas\Http\Request
      */
     protected function getLoginRequest(array $overrides = []): \Laminas\Http\Request
     {
@@ -116,8 +114,6 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with handler configured to load a service which does not exist.
-     *
-     * @return void
      */
     public function testLoginWithBadService(): void
     {
@@ -128,7 +124,7 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
         );
 
         $config = $this->getAuthConfig();
-        $config->MultiAuth->method_order = 'InappropriateService,Database';
+        $config['MultiAuth']['method_order'] = 'InappropriateService,Database';
 
         $request = $this->getLoginRequest();
         $this->getAuthObject($config)->authenticate($request);
@@ -138,19 +134,17 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
      * Test login with handler configured to load a class which does not conform
      * to the appropriate authentication interface. (We'll use the factory class
      * as an arbitrary inappropriate class).
-     *
-     * @return void
      */
     public function testLoginWithBadClass(): void
     {
         $this->expectException(InvalidServiceException::class);
         $badClass = \VuFind\Auth\MultiAuthFactory::class;
         $this->expectExceptionMessage(
-            'Plugin ' . ltrim($badClass, '\\') . ' does not belong to VuFind\Auth\AbstractBase'
+            'Plugin ' . ltrim($badClass, '\\') . ' does not belong to VuFind\Auth\AuthInterface'
         );
 
         $config = $this->getAuthConfig();
-        $config->MultiAuth->method_order = $badClass . ',Database';
+        $config['MultiAuth']['method_order'] = $badClass . ',Database';
 
         $request = $this->getLoginRequest();
         $this->getAuthObject($config)->authenticate($request);
@@ -158,8 +152,6 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank username.
-     *
-     * @return void
      */
     public function testLoginWithBlankUsername(): void
     {
@@ -172,8 +164,6 @@ class MultiAuthTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank password.
-     *
-     * @return void
      */
     public function testLoginWithBlankPassword(): void
     {

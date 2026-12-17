@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Overdrive view helper
+ * Overdrive view helper.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -32,7 +32,7 @@ namespace VuFind\View\Helper\Root;
 use VuFind\DigitalContent\OverdriveConnector;
 
 /**
- * Overdrive view helper
+ * Overdrive view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -40,23 +40,15 @@ use VuFind\DigitalContent\OverdriveConnector;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class Overdrive extends \Laminas\View\Helper\AbstractHelper
+class Overdrive
 {
     /**
-     * Overdrive connector.
+     * Constructor.
      *
-     * @var OverdriveConnector
+     * @param ?OverdriveConnector $connector Overdrive connector
      */
-    protected $connector;
-
-    /**
-     * Constructor
-     *
-     * @param OverdriveConnector $connector Overdrive connector
-     */
-    public function __construct(OverdriveConnector $connector = null)
+    public function __construct(protected ?OverdriveConnector $connector = null)
     {
-        $this->connector = $connector;
     }
 
     /**
@@ -70,20 +62,7 @@ class Overdrive extends \Laminas\View\Helper\AbstractHelper
         if (null === $this->connector) {
             return false;
         }
-        $config = $this->connector->getConfig();
-        if ($config->showMyContent == 'always') {
-            return true;
-        } elseif ($config->showMyContent == 'never') {
-            return false;
-        } else {
-            //assume that it is accessOnly
-            $result = $this->connector->getAccess();
-
-            if (!$result->status && $result->code == 'od_account_noaccess') {
-                return false;
-            }
-            return true;
-        }
+        return $this->connector->isContentActive();
     }
 
     /**
@@ -99,5 +78,13 @@ class Overdrive extends \Laminas\View\Helper\AbstractHelper
         }
         $config = $this->connector->getConfig();
         return (bool)($config->showOverdriveAdminMenu ?? false);
+    }
+
+    /**
+     * Make helper invokable.
+     */
+    public function __invoke(): static
+    {
+        return $this;
     }
 }

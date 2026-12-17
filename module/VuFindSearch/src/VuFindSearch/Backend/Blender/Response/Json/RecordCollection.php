@@ -17,14 +17,14 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     http://vufind.org
+ * @link     https://vufind.org
  */
 
 namespace VuFindSearch\Backend\Blender\Response\Json;
@@ -45,57 +45,38 @@ use function is_string;
  * @package  Search
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     http://vufind.org
+ * @link     https://vufind.org
  */
 class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCollection
 {
     /**
-     * Blender configuration
-     *
-     * @var \Laminas\Config\Config
-     */
-    protected $config;
-
-    /**
-     * Mappings configuration
-     *
-     * @var array
-     */
-    protected $mappings;
-
-    /**
-     * Backends to be used for initial results
+     * Backends to be used for initial results.
      *
      * @var array
      */
     protected $initialResultsBackends;
 
     /**
-     * Any errors encountered
+     * Any errors encountered.
      *
      * @var array
      */
     protected $errors = [];
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param \Laminas\Config\Config $config   Configuration
-     * @param array                  $mappings Mappings configuration
+     * @param ?array $config   Blender configuration
+     * @param array  $mappings Mappings configuration
      */
-    public function __construct($config = null, $mappings = [])
+    public function __construct(protected ?array $config = null, protected array $mappings = [])
     {
-        $this->config = $config;
-        $this->mappings = $mappings;
         $this->response = static::$template;
-        $this->initialResultsBackends
-            = isset($this->config->Blending->initialResults)
-            ? $this->config->Blending->initialResults->toArray()
-            : [];
+        $this->initialResultsBackends = $config['Blending']['initialResults'] ?? [];
     }
 
     /**
-     * Initialize blended results
+     * Initialize blended results.
      *
      * Creates a record list from 0 to $limit
      *
@@ -149,11 +130,9 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
     }
 
     /**
-     * Add an error message
+     * Add an error message.
      *
      * @param mixed $error Error
-     *
-     * @return void
      */
     public function addError($error): void
     {
@@ -191,19 +170,17 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
     }
 
     /**
-     * Get delimiter for the given facet field
+     * Get delimiter for the given facet field.
      *
      * @param string $field Facet field
-     *
-     * @return string
      */
     public function getFacetDelimiter(string $field): string
     {
-        $delimitedFacets = $this->config->Advanced_Settings->delimited_facets ?? [];
+        $delimitedFacets = $this->config['Advanced_Settings']['delimited_facets'] ?? [];
         foreach ($delimitedFacets as $current) {
             $parts = explode('|', $current);
             if ($parts[0] === $field) {
-                return $parts[1] ?? $this->config->Advanced_Settings->delimiter
+                return $parts[1] ?? $this->config['Advanced_Settings']['delimiter']
                     ?? '';
             }
         }
@@ -211,11 +188,9 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
     }
 
     /**
-     * Collect records from all backends to an associative array
+     * Collect records from all backends to an associative array.
      *
      * @param array $collections Array of record collections
-     *
-     * @return array
      */
     protected function collectBackendRecords(array $collections): array
     {
@@ -245,7 +220,7 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
      */
     public function add(RecordInterface $record, $checkExisting = true)
     {
-        $label = $this->config->Backends[$record->getSearchBackendIdentifier()]
+        $label = $this->config['Backends'][$record->getSearchBackendIdentifier()]
             ?? '';
         if ($label) {
             $record->addLabel($label, 'source');
@@ -254,17 +229,15 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
     }
 
     /**
-     * Store errors from all backends
+     * Store errors from all backends.
      *
      * @param array $collections Array of record collections
-     *
-     * @return void
      */
     protected function addErrorsFromBackends(array $collections): void
     {
         foreach ($collections as $backendId => $collection) {
             foreach ($collection->getErrors() as $error) {
-                $label = $this->config->Backends[$backendId];
+                $label = $this->config['Backends'][$backendId] ?? null;
                 if (is_string($error) && $label) {
                     $error = [
                         'msg' => '%%error%% -- %%label%%',
@@ -282,7 +255,7 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
     }
 
     /**
-     * Calculate the backend to be used for a record at the given position
+     * Calculate the backend to be used for a record at the given position.
      *
      * Note: This does not take into account whether there are enough records in the
      * source.
@@ -292,8 +265,6 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
      * @param array $backendIds             Available backends
      * @param array $initialResultsBackends List of backends for initial result
      * boosts
-     *
-     * @return string
      */
     protected function getBackendAtPosition(
         int $position,
@@ -312,11 +283,9 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
     }
 
     /**
-     * Merge facets
+     * Merge facets.
      *
      * @param array $collections Result collections
-     *
-     * @return array
      */
     protected function getMergedFacets(array $collections): array
     {
@@ -355,12 +324,10 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
     }
 
     /**
-     * Map facet values from the backends into a merged list
+     * Map facet values from the backends into a merged list.
      *
      * @param array $collections Result collections
      * @param array $settings    Settings for a single facet field
-     *
-     * @return array
      */
     protected function mapFacetValues(array $collections, array $settings): array
     {
@@ -412,7 +379,7 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
     }
 
     /**
-     * Get parent hierarchy keys for a facet value
+     * Get parent hierarchy keys for a facet value.
      *
      * For example with '2/Main/Sub/Shelf/' the result is:
      * [
@@ -421,8 +388,6 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
      * ]
      *
      * @param string $value Hierarchical facet value
-     *
-     * @return array
      */
     protected function getHierarchyParentKeys(string $value): array
     {
@@ -437,20 +402,18 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
     }
 
     /**
-     * Get facet counts for Blender backend facet
+     * Get facet counts for Blender backend facet.
      *
      * @param array $collections Collections
-     *
-     * @return array
      */
     protected function getBlenderFacetStats(array $collections): array
     {
         $delimiter = $this->getFacetDelimiter('blender_backend');
-        $orFacets = $this->config->Results_Settings->orFacets ?? '';
+        $orFacets = $this->config['Results_Settings']['orFacets'] ?? '';
         $orFacetList = array_map('trim', explode(',', $orFacets));
         $isOrFacet = '*' === $orFacets || in_array('blender_backend', $orFacetList);
         $result = [];
-        foreach ($this->config->Backends as $backendId => $name) {
+        foreach ($this->config['Backends'] ?? [] as $backendId => $name) {
             $key = $delimiter ? ($backendId . $delimiter . $name) : $backendId;
             if (isset($collections[$backendId])) {
                 if ($total = $collections[$backendId]->getTotal()) {
@@ -464,15 +427,13 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
     }
 
     /**
-     * Convert a facet value from a backend
+     * Convert a facet value from a backend.
      *
      * @param string $value        Facet value
      * @param string $type         Facet type
      * @param string $unmapped     Unmapped facet handling rule
      * @param array  $valueMap     Value map for the field
      * @param bool   $hierarchical Whether the facet is hierarchical
-     *
-     * @return string
      */
     protected function convertFacetValue(
         string $value,

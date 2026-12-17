@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Content
@@ -30,6 +30,7 @@
 namespace VuFind\Content\Covers;
 
 use DOMDocument;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Syndetics cover content loader.
@@ -45,13 +46,6 @@ class Syndetics extends \VuFind\Content\AbstractCover implements \VuFind\Http\Ca
     use \VuFind\Http\CachingDownloaderAwareTrait;
 
     /**
-     * Use SSL URLs?
-     *
-     * @var bool
-     */
-    protected $useSSL;
-
-    /**
      * Use Syndetics image fallback ?
      *
      * @var bool
@@ -59,14 +53,15 @@ class Syndetics extends \VuFind\Content\AbstractCover implements \VuFind\Http\Ca
     protected $useSyndeticsCoverImageFallback;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param ?\Laminas\Config\Config $config Syndetics configuration
+     * @param ?array $config Syndetics configuration
      */
-    public function __construct(?\Laminas\Config\Config $config = null)
-    {
-        $this->useSSL = $config->use_ssl ?? false;
-        $this->useSyndeticsCoverImageFallback = $config->use_syndetics_cover_image_fallback ?? false;
+    public function __construct(
+        #[Autowire(config: 'config', path: 'Syndetics')]
+        ?array $config = null
+    ) {
+        $this->useSyndeticsCoverImageFallback = $config['use_syndetics_cover_image_fallback'] ?? false;
         $this->supportsIsbn = $this->supportsIssn = $this->supportsOclc
             = $this->supportsUpc = $this->cacheAllowed = true;
     }
@@ -116,9 +111,7 @@ class Syndetics extends \VuFind\Content\AbstractCover implements \VuFind\Http\Ca
      */
     protected function getBaseUrl($key, $ids)
     {
-        $url = $this->useSSL
-            ? 'https://secure.syndetics.com' : 'http://syndetics.com';
-        $url .= "/index.aspx?client={$key}";
+        $url = "https://www.syndetics.com/index.aspx?client={$key}";
         $ident = '';
         if (isset($ids['isbn']) && $ids['isbn']->isValid()) {
             $isbn = $ids['isbn']->get13();
@@ -159,7 +152,7 @@ class Syndetics extends \VuFind\Content\AbstractCover implements \VuFind\Http\Ca
     /**
      * Get the Syndetics metadata as XML, using a cache.
      *
-     * @param $baseUrl string  Base URL for the Syndetics query
+     * @param string $baseUrl Base URL for the Syndetics query
      *
      * @return DOMDocument|bool The metadata as a DOM XML document, or false if the document cannot be parsed.
      */
@@ -203,8 +196,8 @@ class Syndetics extends \VuFind\Content\AbstractCover implements \VuFind\Http\Ca
     /**
      * Return the full image url.
      *
-     * @param $baseUrl  string  Base URL for the Syndetics query
-     * @param $filename string  Image filename
+     * @param string $baseUrl  Base URL for the Syndetics query
+     * @param string $filename Image filename
      *
      * @return string Full url of the image
      */

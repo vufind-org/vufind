@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Databases Test Class
+ * Databases Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,10 +30,12 @@
 namespace VuFindTest\Recommend;
 
 use Laminas\Cache\Storage\StorageInterface as CacheAdapter;
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Recommend\Databases;
+use VuFind\Search\EDS\Results;
 
 /**
- * Databases Test Class
+ * Databases Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -45,10 +47,8 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test forgetting the Databases config section.
-     *
-     * @return void
      */
-    public function testEmptyConfig()
+    public function testEmptyConfig(): void
     {
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage("must have section 'Databases'");
@@ -59,10 +59,8 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a default config.
-     *
-     * @return void
      */
-    public function testNormal()
+    public function testNormal(): void
     {
         $configData = $this->mockConfigData();
         $module = $this->buildModuleAndProcessResults($configData);
@@ -75,10 +73,8 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting useQuery to false.
-     *
-     * @return void
      */
-    public function testDontUseQuery()
+    public function testDontUseQuery(): void
     {
         $configData = $this->mockConfigData();
         $configData['Databases']['useQuery'] = false;
@@ -90,11 +86,49 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test setting useLibGuides to true.
-     *
-     * @return void
+     * Test a query with punctuation.
      */
-    public function testUseLibGuides()
+    public function testQueryWithPunctuation(): void
+    {
+        $configData = $this->mockConfigData();
+        $module = $this->buildModuleAndProcessResults($configData, 'His-tory.');
+
+        $databases = $module->getResults();
+        $this->assertCount(3, $databases);
+        $this->assertArrayHasKey('http://thepast.com', $databases);
+    }
+
+    /**
+     * Test a database name with punctuation.
+     */
+    public function testDatabaseNameWithPunctuation(): void
+    {
+        $configData = $this->mockConfigData();
+        $module = $this->buildModuleAndProcessResults($configData, 'ABC DB');
+
+        $databases = $module->getResults();
+        $this->assertCount(3, $databases);
+        $this->assertArrayHasKey('http://spelling.com', $databases);
+    }
+
+    /**
+     * Test a database name with punctuation but regex disabled.
+     */
+    public function testQueryRegexDisabled(): void
+    {
+        $configData = $this->mockConfigData();
+        $configData['Databases']['useQueryReplacePattern'] = false;
+        $module = $this->buildModuleAndProcessResults($configData, 'ABC DB');
+
+        $databases = $module->getResults();
+        $this->assertCount(2, $databases);
+        $this->assertArrayNotHasKey('http://spelling.com', $databases);
+    }
+
+    /**
+     * Test setting useLibGuides to true.
+     */
+    public function testUseLibGuides(): void
     {
         $configData = $this->mockConfigData();
         $configData['Databases']['useLibGuides'] = true;
@@ -107,10 +141,8 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test using LibGuides with a query that matches an alternate name.
-     *
-     * @return void
      */
-    public function testUseLibGuidesWithAlternateName()
+    public function testUseLibGuidesWithAlternateName(): void
     {
         $configData = $this->mockConfigData();
         $configData['Databases']['useLibGuides'] = true;
@@ -124,10 +156,8 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
     /**
      * Test using LibGuides with a query that matches an alternate name,
      * but that config disabled.
-     *
-     * @return void
      */
-    public function testUseLibGuidesWithAlternateNameDisabled()
+    public function testUseLibGuidesWithAlternateNameDisabled(): void
     {
         $configData = $this->mockConfigData();
         $configData['Databases']['useLibGuides'] = true;
@@ -142,21 +172,19 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
     /**
      * Build a Databases module, set config and process results.
      *
-     * @param $configData  array  A Databases config section
-     * @param $queryString string Query string
-     *
-     * @return object
+     * @param array  $configData  A Databases config section
+     * @param string $queryString Query string
      */
-    protected function buildModuleAndProcessResults($configData, $queryString = 'History')
-    {
-        $configManager = $this->createMock(\VuFind\Config\PluginManager::class);
-        $configManager->expects($this->any())->method('get')
-            ->will($this->returnValue(new \Laminas\Config\Config($configData)));
+    protected function buildModuleAndProcessResults(
+        array $configData,
+        string $queryString = 'History'
+    ): MockObject&Databases {
+        $configManager = $this->createMock(\VuFind\Config\ConfigManagerInterface::class);
+        $configManager->method('getConfigArray')
+            ->willReturn($configData);
 
         $libGuidesGetter = function () {
-            $libGuides = $this->getMockBuilder(\VuFind\Connection\LibGuides::class)
-                ->disableOriginalConstructor()
-                ->getMock();
+            $libGuides = $this->createMock(\VuFind\Connection\LibGuides::class);
             $libGuidesData = $this->mockLibGuidesData();
             $libGuides->method('getAZ')->willReturn($libGuidesData);
             return $libGuides;
@@ -181,25 +209,17 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
     /**
      * Mock up search results.
      *
-     * @param $facetList   array Result facets
-     * @param $queryString string Query string
-     *
-     * @return object
+     * @param array  $facetList   Result facets
+     * @param string $queryString Query string
      */
-    protected function mockResults($facetList, $queryString)
+    protected function mockResults(array $facetList, string $queryString): MockObject&Results
     {
-        $results = $this->getMockBuilder(\VuFind\Search\EDS\Results::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $results = $this->createMock(Results::class);
         $results->method('getFacetList')->willReturn($facetList);
 
-        $params = $this->getMockBuilder(\VuFind\Search\Base\Params::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $params = $this->createMock(\VuFind\Search\Base\Params::class);
         $results->method('getParams')->willReturn($params);
-        $query = $this->getMockBuilder(\VuFindSearch\Query\Query::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $query = $this->createMock(\VuFindSearch\Query\Query::class);
         $params->method('getQuery')->willReturn($query);
         $query->method('getString')->willReturn($queryString);
 
@@ -208,10 +228,8 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Mock up a results facet list.
-     *
-     * @return array
      */
-    protected function mockFacetList()
+    protected function mockFacetList(): array
     {
         return [
             'ContentProvider' => [
@@ -232,10 +250,8 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Mock up a standard Databases config section.
-     *
-     * @return array
      */
-    protected function mockConfigData()
+    protected function mockConfigData(): array
     {
         return [
             'Databases' => [
@@ -249,6 +265,7 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
                     'Sociology DB' => 'http://people.com',
                     'Biology DB' => 'http://cells.com',
                     'History DB' => 'http://thepast.com',
+                    'A.B.C. DB' => 'http://spelling.com',
                 ],
             ],
         ];
@@ -256,10 +273,8 @@ class DatabasesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Mock up LibGuides API databases data.
-     *
-     * @return array
      */
-    protected function mockLibGuidesData()
+    protected function mockLibGuidesData(): array
     {
         return [
             'db_4' => (object)[

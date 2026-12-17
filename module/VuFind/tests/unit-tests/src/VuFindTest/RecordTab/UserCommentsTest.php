@@ -1,7 +1,7 @@
 <?php
 
 /**
- * UserComments Test Class
+ * UserComments Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -32,7 +32,7 @@ namespace VuFindTest\RecordTab;
 use VuFind\RecordTab\UserComments;
 
 /**
- * UserComments Test Class
+ * UserComments Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -44,8 +44,6 @@ class UserCommentsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
@@ -55,12 +53,11 @@ class UserCommentsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsActive.
-     *
-     * @return array
      */
-    public static function isActiveProvider(): array
+    public static function isActiveProvider(): \Iterator
     {
-        return ['Enabled' => [true, true], 'Not Enabled' => [false, false]];
+        yield 'Enabled' => [true, true];
+        yield 'Not Enabled' => [false, false];
     }
 
     /**
@@ -68,11 +65,8 @@ class UserCommentsTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool $enable         is this tab enabled
      * @param bool $expectedResult Expected return value from isActive
-     *
-     * @return void
-     *
-     * @dataProvider isActiveProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('isActiveProvider')]
     public function testIsActive(bool $enable, bool $expectedResult): void
     {
         $obj = new UserComments($enable);
@@ -81,12 +75,11 @@ class UserCommentsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsCaptchaActive.
-     *
-     * @return array
      */
-    public static function isCaptchaActiveProvider(): array
+    public static function isCaptchaActiveProvider(): \Iterator
     {
-        return ['Active' => [true, true], 'InActive' => [false, false]];
+        yield 'Active' => [true, true];
+        yield 'InActive' => [false, false];
     }
 
     /**
@@ -94,11 +87,8 @@ class UserCommentsTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool $captcha        is captcha active
      * @param bool $expectedResult Expected return value from isActive
-     *
-     * @return void
-     *
-     * @dataProvider isCaptchaActiveProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('isCaptchaActiveProvider')]
     public function testIsCaptchaActive(bool $captcha, bool $expectedResult): void
     {
         $obj = new UserComments(true, $captcha);

@@ -1,11 +1,11 @@
 <?php
 
 /**
- * RecordLinker view helper Test Class
+ * RecordLinker view helper Test Class.
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2019.
+ * Copyright (C) The National Library of Finland 2019-2025.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -29,13 +29,19 @@
 
 namespace VuFindTest\View\Helper\Root;
 
-use Laminas\Config\Config;
+use Laminas\View\Helper\EscapeHtml;
+use VuFind\Escaper\Escaper;
+use VuFind\Http\RouteHelper;
 use VuFind\Record\Router;
+use VuFind\Search\Base\Results;
 use VuFind\View\Helper\Root\RecordLinker;
+use VuFind\View\Helper\Root\Translate;
+use VuFind\View\Helper\Root\Truncate;
 use VuFind\View\Helper\Root\Url;
+use VuFindTest\RecordDriver\TestHarness;
 
 /**
- * RecordLinker view helper Test Class
+ * RecordLinker view helper Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -49,8 +55,6 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test record URL creation.
-     *
-     * @return void
      */
     public function testRecordUrl(): void
     {
@@ -62,9 +66,7 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Make sure any percent signs in record ID are properly URL-encoded
-     *
-     * @return void
+     * Make sure any percent signs in record ID are properly URL-encoded.
      */
     public function testPercentEscaping(): void
     {
@@ -80,9 +82,7 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test behavior when there are multiple GET parameters
-     *
-     * @return void
+     * Test behavior when there are multiple GET parameters.
      */
     public function testMultiQueryParams(): void
     {
@@ -94,9 +94,7 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test record URL creation with a non-tab action
-     *
-     * @return void
+     * Test record URL creation with a non-tab action.
      */
     public function testGetActionUrl(): void
     {
@@ -120,35 +118,120 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a RecordLinker object ready for testing.
-     *
-     * @return RecordLinker
+     * Data provider for testGetBreadcrumbParams().
      */
-    protected function getRecordLinker(): RecordLinker
+    public static function getBreadcrumbParamsProvider(): \Iterator
     {
-        $view = $this->getPhpRenderer(
-            [
-                'searchMemory' => $this->getSearchMemoryViewHelper(),
-                'url' => $this->getUrl(),
-            ]
+        yield 'empty' => [''];
+        yield 'non-empty' => ['foo'];
+    }
+
+    /**
+     * Test getBreadcrumbParams.
+     *
+     * @param string $breadcrumb Breadcrumb text to test with
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getBreadcrumbParamsProvider')]
+    public function testGetBreadcrumbParams(string $breadcrumb): void
+    {
+        if (empty($breadcrumb)) {
+            $translate = $this->createMock(Translate::class);
+            $expected = 'Title not available';
+            $translate->expects($this->once())->method('__invoke')->with($expected)->willReturn($expected);
+            $helpers = compact('translate');
+        } else {
+            $truncate = $this->createMock(Truncate::class);
+            $expected = $breadcrumb;
+            $truncate->expects($this->once())->method('__invoke')->with($breadcrumb, 30)->willReturn($expected);
+            $helpers = compact('truncate');
+        }
+        $recordLinker = $this->getRecordLinker($helpers);
+        $driver = new TestHarness();
+        $driver->setRawData(['Breadcrumb' => $breadcrumb]);
+        $this->assertEquals([$expected, '/Record/?sid=-123'], $recordLinker->getBreadcrumbParams($driver));
+    }
+
+    /**
+     * Test handling of Results in __invoke.
+     */
+    public function testInvoke(): void
+    {
+        $recordLinker = $this->getRecordLinker();
+        $results = $this->createMock(Results::class);
+        $results->expects($this->exactly(2))
+            ->method('getSearchId')
+            ->willReturn(234);
+        $this->assertEquals(
+            '/Record/foo?sid=234',
+            $recordLinker($results)->getUrl('Solr|foo')
+        );
+        $recordLinker(null);
+        $this->assertEquals(
+            '/Record/foo?sid=234',
+            $recordLinker->getUrl('Solr|foo')
+        );
+        $recordLinker->resetStoredResults();
+        $this->assertEquals(
+            '/Record/foo?sid=-123',
+            $recordLinker->getUrl('Solr|foo')
         );
 
-        $recordLinker = new RecordLinker(new Router(new Config([])));
-        $recordLinker->setView($view);
+        $results2 = $this->createMock(Results::class);
+        $results2->expects($this->once())
+            ->method('getSearchId')
+            ->willReturn(345);
+        $this->assertEquals(
+            '/Record/foo?sid=345',
+            $recordLinker($results2)->getUrl('Solr|foo')
+        );
+    }
+
+    /**
+     * Get a RecordLinker object ready for testing.
+     *
+     * @param array $extraHelpers Extra helpers to provide to the linker
+     */
+    protected function getRecordLinker(array $extraHelpers = []): RecordLinker
+    {
+        $url = $this->getUrl();
+        $memory = $this->createMock(\VuFind\Search\Memory::class);
+        $memory->method('getLastSearchId')->willReturn(-123);
+
+        $translate = $extraHelpers['translate'] ?? $this->createMock(Translate::class);
+        if (!isset($extraHelpers['translate'])) {
+            $translate->method('__invoke')->willReturnArgument(0);
+        }
+
+        $truncate = $extraHelpers['truncate'] ?? $this->createMock(Truncate::class);
+        if (!isset($extraHelpers['truncate'])) {
+            $truncate->method('__invoke')->willReturnArgument(0);
+        }
+
+        $escapeHtml = new EscapeHtml(new Escaper());
+
+        $searchOptionManager = $this->createMock(\VuFind\Search\Options\PluginManager::class);
+
+        $recordLinker = new RecordLinker(
+            new Router([]),
+            $memory,
+            new RouteHelper(fn () => $url),
+            $searchOptionManager,
+            $translate,
+            $truncate,
+            $escapeHtml
+        );
+
         return $recordLinker;
     }
 
     /**
      * Get a URL helper.
-     *
-     * @return Url
      */
     protected function getUrl(): Url
     {
         $request = $this->getMockBuilder(\Laminas\Http\PhpEnvironment\Request::class)
             ->onlyMethods(['getQuery'])->getMock();
-        $request->expects($this->any())->method('getQuery')
-            ->will($this->returnValue(new \Laminas\Stdlib\Parameters()));
+        $request->method('getQuery')->willReturn(new \Laminas\Stdlib\Parameters());
 
         $url = new \VuFind\View\Helper\Root\Url($request);
 

@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -42,13 +42,12 @@ namespace VuFindTest\Mink;
  */
 final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 {
+    use \VuFindTest\Feature\EmailTrait;
     use \VuFindTest\Feature\LiveDatabaseTrait;
     use \VuFindTest\Feature\UserCreationTrait;
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -57,10 +56,8 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing ChoiceAuth.
-     *
-     * @return array
      */
-    public function getConfigIniOverrides()
+    protected function getConfigIniOverrides(): array
     {
         return [
             'Catalog' => [
@@ -77,10 +74,8 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing ChoiceAuth with SSO.
-     *
-     * @return array
      */
-    public function getConfigIniSSOOverrides()
+    protected function getConfigIniSSOOverrides(): array
     {
         return [
             'ChoiceAuth' => [
@@ -90,13 +85,27 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Get Demo.ini override settings for testing ILS functions.
-     *
-     * @param string $bibId Bibliographic record ID to create fake item info for.
-     *
-     * @return array
+     * Get config.ini override settings for testing ChoiceAuth with Email authentication.
      */
-    public function getDemoIniOverrides($bibId = 'testsample1')
+    protected function getConfigIniEmailOverrides(): array
+    {
+        return [
+            'ChoiceAuth' => [
+                'choice_order' => 'Database, Email',
+            ],
+            'Mail' => [
+                'testOnly' => true,
+                'message_log' => $this->getEmailLogPath(),
+                'message_log_format' => $this->getEmailLogFormat(),
+                'default_from' => 'noreply@vufind.org',
+            ],
+        ];
+    }
+
+    /**
+     * Get Demo.ini override settings for testing ILS functions.
+     */
+    protected function getDemoIniOverrides(): array
     {
         return [
             'Users' => ['catuser' => 'catpass'],
@@ -105,10 +114,8 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get SimulatedSSO.ini override settings for testing ChoiceAuth with SSO.
-     *
-     * @return array
      */
-    public function getSimulatedSSOIniOverrides()
+    protected function getSimulatedSSOIniOverrides(): array
     {
         return [
             'General' => [
@@ -119,10 +126,8 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test creating a DB user....
-     *
-     * @return void
      */
-    public function testCreateDatabaseUser()
+    public function testCreateDatabaseUser(): void
     {
         $this->changeConfigs(
             [
@@ -158,10 +163,8 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test user profile action.
-     *
-     * @return void
      */
-    public function testProfile()
+    public function testProfile(): void
     {
         $this->changeConfigs(
             [
@@ -172,7 +175,7 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
         // Go to user profile screen:
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/MyResearch/Profile');
+        $session->visit($this->getVuFindUrl() . '/Account/Profile');
         $page = $session->getPage();
 
         // Log in
@@ -189,11 +192,9 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test login on record page with ILS and SSO authentication
-     *
-     * @return void
+     * Test login on record page with ILS and SSO authentication.
      */
-    public function testRecordPageWithILSAndSSO()
+    public function testRecordPageWithILSAndSSO(): void
     {
         // Set up configs and session
         $this->changeConfigs(
@@ -212,13 +213,12 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickCss($page, '#loginOptions a');
 
         // login with ILS
-        $this->clickCss($page, '#loginOptions a');
         $this->fillInLoginForm($page, 'catuser', 'catpass', false, '.authmethod0 ');
         $this->submitLoginForm($page, false, '.authmethod0 ');
 
         // Check that we're still on the same page after login
         $this->findCss($page, '.logoutOptions');
-        $this->assertEquals($recordUrl, $this->getCurrentUrlWithoutSid());
+        $this->assertSame($recordUrl, $this->getCurrentUrlWithoutSid());
 
         // Log out
         $this->clickCss($page, '.logoutOptions a.logout');
@@ -227,7 +227,7 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickCss($page, '#loginOptions a');
 
         // Login with SSO
-        $this->assertEquals(
+        $this->assertSame(
             'Institutional Login',
             $this->findCssAndGetText($page, '.modal-body .authmethod1 .btn.btn-link')
         );
@@ -235,16 +235,62 @@ final class ChoiceAuthTest extends \VuFindTest\Integration\MinkTestCase
 
         // Check that we're still on the same page after login
         $this->findCss($page, '.logoutOptions');
-        $this->assertEquals($recordUrl, $this->getCurrentUrlWithoutSid());
+        $this->assertSame($recordUrl, $this->getCurrentUrlWithoutSid());
 
         // Log out
         $this->clickCss($page, '.logoutOptions a.logout');
     }
 
     /**
+     * Test login with Email authentication.
+     */
+    public function testEmailAuthentication(): void
+    {
+        // Set up configs, session and message logging:
+        $this->changeConfigs(
+            [
+                'config' => $this->getConfigIniEmailOverrides() + $this->getConfigIniOverrides(),
+                // Include Demo config to avoid exceptions:
+                'Demo' => $this->getDemoIniOverrides(),
+            ]
+        );
+        $session = $this->getMinkSession();
+        $session->visit($this->getVuFindUrl());
+        $page = $session->getPage();
+        $this->resetEmailLog();
+
+        // Click login and request email:
+        $this->clickCss($page, '#loginOptions a');
+        $this->findCssAndSetValue($page, '#login_Email_username', 'username1@ignore.com');
+        $this->clickCss($page, '.authmethod1 input[type="submit"]');
+        $this->assertSame(
+            'We have sent a login code to your email address. It may take a few moments for the code to arrive. '
+            . "If you don't receive the code shortly, please check also your spam filter.",
+            $this->findCssAndGetText($page, '.modal .alert-info')
+        );
+
+        // Try wrong code first:
+        $this->findCssAndSetValue($page, '#login_Email_password', '123');
+        $this->clickCss($page, '.form-login .btn-primary');
+        $this->assertSame(
+            'Invalid login -- please try again.',
+            $this->findCssAndGetText($page, '.modal .alert-danger')
+        );
+
+        // Enter the one-time code:
+        $code = $this->extractLoginCodeFromEmail('username1@ignore.com');
+        $this->findCssAndSetValue($page, '#login_Email_password', $code);
+        $this->clickCss($page, '.form-login .btn-primary');
+
+        // Log out (we can't log out unless we successfully logged in):
+        $this->clickCss($page, '.logoutOptions a.logout');
+
+        // Clean up the email log:
+        $this->resetEmailLog();
+    }
+
+    /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

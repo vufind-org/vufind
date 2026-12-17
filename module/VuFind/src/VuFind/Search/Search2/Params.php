@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Search Params for second Solr index
+ * Search Params for second Solr index.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search_Search2
@@ -30,7 +30,7 @@
 namespace VuFind\Search\Search2;
 
 /**
- * Search Params for second Solr index
+ * Search Params for second Solr index.
  *
  * @category VuFind
  * @package  Search_Search2
@@ -43,30 +43,24 @@ class Params extends \VuFind\Search\Solr\Params
     /**
      * Config sections to search for facet labels if no override configuration
      * is set.
-     *
-     * @var array
      */
-    protected $defaultFacetLabelSections = [
+    protected array $defaultFacetLabelSections = [
         'Advanced_Facets', 'HomePage_Facets', 'ResultsTop', 'Results',
         'ExtraFacetLabels',
     ];
 
     /**
      * Initialize facet settings for the advanced search screen.
-     *
-     * @return void
      */
-    public function initAdvancedFacets()
+    public function initAdvancedFacets(): void
     {
         $this->initFacetList('Advanced_Facets', 'Advanced_Settings');
     }
 
     /**
      * Initialize facet settings for the home page.
-     *
-     * @return void
      */
-    public function initHomePageFacets()
+    public function initHomePageFacets(): void
     {
         // Load Advanced settings if HomePage settings are missing (legacy support):
         if (!$this->initFacetList('HomePage_Facets', 'HomePage_Facet_Settings')) {

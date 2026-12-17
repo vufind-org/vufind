@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Entity model interface for user_resource table
+ * Entity model interface for user_resource table.
  *
  * PHP version 8
  *
@@ -17,11 +17,11 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
- * @package  Db_Interface
+ * @package  Database
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
@@ -29,15 +29,81 @@
 
 namespace VuFind\Db\Entity;
 
+use DateTime;
+
 /**
- * Entity model interface for user_resource table
+ * Entity model interface for user_resource table.
  *
  * @category VuFind
- * @package  Db_Interface
+ * @package  Database
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
  */
 interface UserResourceEntityInterface extends EntityInterface
 {
+    /**
+     * Get identifier (returns null for an uninitialized or non-persisted object).
+     */
+    public function getId(): ?int;
+
+    /**
+     * Get user.
+     */
+    public function getUser(): UserEntityInterface;
+
+    /**
+     * Set user.
+     *
+     * @param UserEntityInterface $user User
+     */
+    public function setUser(UserEntityInterface $user): static;
+
+    /**
+     * Get resource.
+     */
+    public function getResource(): ResourceEntityInterface;
+
+    /**
+     * Set resource.
+     *
+     * @param ResourceEntityInterface $resource Resource
+     */
+    public function setResource(ResourceEntityInterface $resource): static;
+
+    /**
+     * Get user list.
+     */
+    public function getUserList(): ?UserListEntityInterface;
+
+    /**
+     * Set user list.
+     *
+     * @param ?UserListEntityInterface $list User list
+     */
+    public function setUserList(?UserListEntityInterface $list): static;
+
+    /**
+     * Get notes.
+     */
+    public function getNotes(): ?string;
+
+    /**
+     * Set notes.
+     *
+     * @param ?string $notes Notes associated with the resource
+     */
+    public function setNotes(?string $notes): static;
+
+    /**
+     * Get saved date.
+     */
+    public function getSaved(): DateTime;
+
+    /**
+     * Set saved date.
+     *
+     * @param DateTime $dateTime Created date
+     */
+    public function setSaved(DateTime $dateTime): static;
 }

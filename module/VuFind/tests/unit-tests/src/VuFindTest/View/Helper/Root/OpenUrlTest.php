@@ -1,7 +1,7 @@
 <?php
 
 /**
- * OpenUrl Test Class
+ * OpenUrl Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,11 +30,14 @@
 
 namespace VuFindTest\View\Helper\Root;
 
-use Laminas\Config\Config;
+use PHPUnit\Framework\MockObject\MockObject;
+use VuFind\RecordDriver\AbstractBase;
+use VuFind\RecordDriver\SolrDefault;
+use VuFind\View\Helper\Root\Context;
 use VuFind\View\Helper\Root\OpenUrl;
 
 /**
- * OpenUrl Test Class
+ * OpenUrl Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -49,7 +52,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
     use \VuFindTest\Feature\ViewTrait;
 
     /**
-     * Configuration array providing basic settings for testing OpenUrlRules
+     * Configuration array providing basic settings for testing OpenUrlRules.
      *
      * @var array
      */
@@ -92,7 +95,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Test checkContext() with no URL set (everything should be false!)
+     * Test checkContext() with no URL set (everything should be false!).
      *
      * @return void
      */
@@ -107,7 +110,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test checkExcludedRecordRules() with rule not applying (isActive() will return
-     * TRUE!!)
+     * TRUE!!).
      *
      * @return void
      */
@@ -121,7 +124,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test checkExcludedRecordRules() with matching rule (isActive() will return
-     * FALSE!!)
+     * FALSE!!).
      *
      * @return void
      */
@@ -156,7 +159,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test checkSupportedRecordRules() with no matching rule (isActive() will return
-     * FALSE!!)
+     * FALSE!!).
      *
      * @return void
      */
@@ -190,7 +193,7 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test checkSupportedRecordRules() with matching rule (isActive() will return
-     * TRUE!!)
+     * TRUE!!).
      *
      * @return void
      */
@@ -229,13 +232,10 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock context helper.
-     *
-     * @return \VuFind\View\Helper\Root\Context
      */
-    protected function getMockContext()
+    protected function getMockContext(): MockObject&Context
     {
-        return $this->getMockBuilder(\VuFind\View\Helper\Root\Context::class)
-            ->disableOriginalConstructor()->getMock();
+        return $this->createMock(Context::class);
     }
 
     /**
@@ -245,28 +245,22 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
      * @param string $class   Class to mock
      * @param array  $formats Formats to return from getFormats
      * @param string $issn    ISSN to return from getCleanISSN
-     *
-     * @return \VuFind\RecordDriver\SolrDefault
      */
     protected function getMockDriver(
         $openUrl = 'fake-data',
-        $class = \VuFind\RecordDriver\SolrDefault::class,
+        $class = SolrDefault::class,
         $formats = ['ElectronicArticle', 'Article'],
         $issn = '1234-5678'
-    ) {
-        $driver = $this->getMockBuilder($class)
-            ->disableOriginalConstructor()->getMock();
-        $driver->expects($this->any())->method('getOpenUrl')
-            ->will($this->returnValue($openUrl));
-        $driver->expects($this->any())->method('getCleanISSN')
-            ->will($this->returnValue($issn));
-        $driver->expects($this->any())->method('getFormats')
-            ->will($this->returnValue($formats));
+    ): MockObject&AbstractBase {
+        $driver = $this->createMock($class);
+        $driver->method('getOpenUrl')->willReturn($openUrl);
+        $driver->method('getCleanISSN')->willReturn($issn);
+        $driver->method('getFormats')->willReturn($formats);
         return $driver;
     }
 
     /**
-     * Get the object to test
+     * Get the object to test.
      *
      * @param array  $rules       JSON-decoded array containing rules (optional)
      * @param array  $config      Configuration settings (optional)
@@ -282,10 +276,8 @@ class OpenUrlTest extends \PHPUnit\Framework\TestCase
         if (null === $mockContext) {
             $mockContext = $this->getMockContext();
         }
-        $mockPm = $this->getMockBuilder(\VuFind\Resolver\Driver\PluginManager::class)
-            ->disableOriginalConstructor()->getMock();
-        $openUrl = new OpenUrl($mockContext, $rules, $mockPm, new Config($config));
-        $openUrl->setView($this->getPhpRenderer());
+        $mockPm = $this->createMock(\VuFind\Resolver\Driver\PluginManager::class);
+        $openUrl = new OpenUrl($mockContext, $rules, $mockPm, $config);
         return $openUrl;
     }
 }

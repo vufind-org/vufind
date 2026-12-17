@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Map Test Class
+ * Map Test Class.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Tests
@@ -30,9 +30,10 @@
 namespace VuFindTest\RecordTab;
 
 use VuFind\RecordTab\Map;
+use VuFindTest\Feature\ConfigRelatedServicesTrait;
 
 /**
- * Map Test Class
+ * Map Test Class.
  *
  * @category VuFind
  * @package  Tests
@@ -43,9 +44,10 @@ use VuFind\RecordTab\Map;
 class MapTest extends \PHPUnit\Framework\TestCase
 {
     use \VuFindTest\Feature\WithConsecutiveTrait;
+    use ConfigRelatedServicesTrait;
 
     /**
-     * Get a Map object
+     * Get a Map object.
      *
      * @return Map
      */
@@ -61,14 +63,12 @@ class MapTest extends \PHPUnit\Framework\TestCase
             'mapLabels'     => null,
             'graticule'     => true,
         ];
-        $obj = new Map($mapTabDisplay, $basemapOptions, $mapTabOptions);
+        $obj = new Map($this->getPathResolver(), $mapTabDisplay, $basemapOptions, $mapTabOptions);
         return $obj;
     }
 
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
@@ -79,8 +79,6 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test if the tab loaded via AJAX.
-     *
-     * @return void
      */
     public function testSupportsAjax(): void
     {
@@ -90,21 +88,17 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting Graticule.
-     *
-     * @return void
      */
     public function testGetMapGraticule(): void
     {
         $configuredMap = $this->getMap();
-        $defaultMap = new Map();
+        $defaultMap = new Map($this->getPathResolver());
         $this->assertTrue($configuredMap->getMapGraticule());
         $this->assertFalse($defaultMap->getMapGraticule());
     }
 
     /**
      * Test getting basemap Configuration.
-     *
-     * @return void
      */
     public function testGetBasemap(): void
     {
@@ -115,17 +109,13 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test if the tab is Active.
-     *
-     * @return void
      */
     public function testIsActive(): void
     {
         $obj = $this->getMap();
-        $recordDriver = $this->getMockBuilder(\VuFind\RecordDriver\SolrDefault::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $recordDriver = $this->createMock(\VuFind\RecordDriver\SolrDefault::class);
         $recordDriver->expects($this->exactly(2))->method('tryMethod')
-            ->with($this->equalTo('getGeoLocation'))
+            ->with('getGeoLocation')
             ->willReturnOnConsecutiveCalls('555', null);
         $obj->setRecordDriver($recordDriver);
         $this->assertTrue($obj->isActive());
@@ -134,19 +124,15 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test get map display coordinates.
-     *
-     * @return void
      */
     public function testGetDisplayCoords(): void
     {
         $obj = $this->getMap();
         $coordinates = ['00 00 56 56', '45 56 87 89'];
-        $recordDriver = $this->getMockBuilder(\VuFind\RecordDriver\SolrDefault::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $recordDriver = $this->createMock(\VuFind\RecordDriver\SolrDefault::class);
         $recordDriver->expects($this->once())->method('tryMethod')
-            ->with($this->equalTo('getDisplayCoordinates'))
-            ->will($this->returnValue($coordinates));
+            ->with('getDisplayCoordinates')
+            ->willReturn($coordinates);
         $obj->setRecordDriver($recordDriver);
         $value = ['56 00', '89 87 45 56'];
         $this->assertSame($value, $obj->getDisplayCoords());
@@ -154,37 +140,29 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test geo-location coordinates.
-     *
-     * @return void
      */
     public function testGetGeoLocationCoords(): void
     {
         $obj = $this->getMap();
         $coordinates = ['ENVELOPE(25.8,43.9,5.0,4.6)'];
-        $recordDriver = $this->getMockBuilder(\VuFind\RecordDriver\SolrDefault::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $recordDriver = $this->createMock(\VuFind\RecordDriver\SolrDefault::class);
         $recordDriver->expects($this->once())->method('tryMethod')
-            ->with($this->equalTo('getGeoLocation'))
-            ->will($this->returnValue($coordinates));
+            ->with('getGeoLocation')
+            ->willReturn($coordinates);
         $obj->setRecordDriver($recordDriver);
         $value = [[25.8,4.6,43.9,5.0]];
         $this->assertSame($value, $obj->getGeoLocationCoords());
     }
 
     /**
-     * Test construction of map-coordinates adn labels.
-     *
-     * @return void
+     * Test construction of map-coordinates and labels.
      */
     public function testGetMapTabData(): void
     {
         $obj = $this->getMap();
         $coordinates = ['ENVELOPE(25.8,43.9,5.0,4.6)'];
         $displayCoord = ['45 56 87 89'];
-        $recordDriver = $this->getMockBuilder(\VuFind\RecordDriver\SolrDefault::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $recordDriver = $this->createMock(\VuFind\RecordDriver\SolrDefault::class);
         $this->expectConsecutiveCalls(
             $recordDriver,
             'tryMethod',

@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -34,11 +34,13 @@ use Laminas\EventManager\SharedEventManagerInterface;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use SplObjectStorage;
 use UnexpectedValueException;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Backend\BackendInterface;
 use VuFindSearch\Service;
 
 use function gettype;
 use function is_object;
+use function sprintf;
 
 /**
  * Manager for search backends.
@@ -72,8 +74,10 @@ class BackendManager
      *
      * @return void
      */
-    public function __construct(ServiceLocatorInterface $registry)
-    {
+    public function __construct(
+        #[Autowire(service: BackendRegistry::class)]
+        ServiceLocatorInterface $registry
+    ) {
         $this->registry  = $registry;
         $this->listeners = new SplObjectStorage();
     }
@@ -162,7 +166,7 @@ class BackendManager
         if (!$this->listeners->offsetExists($events)) {
             $listener = [$this, 'onResolve'];
             $events->attach(Service::class, Service::EVENT_RESOLVE, $listener);
-            $this->listeners->attach($events, $listener);
+            $this->listeners->offsetSet($events, $listener);
         }
     }
 
@@ -178,7 +182,7 @@ class BackendManager
         if ($this->listeners->offsetExists($events)) {
             $listener = $this->listeners->offsetGet($events);
             $events->detach($listener, Service::class);
-            $this->listeners->detach($events);
+            $this->listeners->offsetUnset($events);
         }
     }
 }

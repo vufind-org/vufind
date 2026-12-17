@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Persistent login token manager
+ * Persistent login token manager.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  VuFind\Auth
@@ -33,14 +33,14 @@ declare(strict_types=1);
 namespace VuFind\Auth;
 
 use BrowscapPHP\BrowscapInterface;
-use Laminas\Config\Config;
-use Laminas\Log\LoggerAwareInterface;
-use Laminas\Session\SessionManager;
+use Laminas\Session\ManagerInterface;
 use Laminas\View\Renderer\RendererInterface;
+use Psr\Log\LoggerAwareInterface;
+use VuFind\Config\Feature\EmailSettingsTrait;
 use VuFind\Cookie\CookieManager;
 use VuFind\Db\Entity\UserEntityInterface;
+use VuFind\Db\Service\LoginTokenServiceInterface;
 use VuFind\Db\Service\UserServiceInterface;
-use VuFind\Db\Table\LoginToken as LoginTokenTable;
 use VuFind\Exception\Auth as AuthException;
 use VuFind\Exception\LoginToken as LoginTokenException;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
@@ -49,7 +49,7 @@ use VuFind\Log\LoggerAwareTrait;
 use VuFind\Mailer\Mailer;
 
 /**
- * Class LoginTokenManager
+ * Class LoginTokenManager.
  *
  * @category VuFind
  * @package  VuFind\Auth
@@ -60,6 +60,7 @@ use VuFind\Mailer\Mailer;
  */
 class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterface
 {
+    use EmailSettingsTrait;
     use LoggerAwareTrait;
     use TranslatorAwareTrait;
 
@@ -72,7 +73,7 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
     protected $browscapCallback;
 
     /**
-     * Browscap
+     * Browscap.
      *
      * @var BrowscapInterface
      */
@@ -86,14 +87,14 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
     protected $themeInitialized = false;
 
     /**
-     * User that needs to receive a warning (or null for no warning needed)
+     * User that needs to receive a warning (or null for no warning needed).
      *
      * @var ?UserEntityInterface
      */
     protected $userToWarn = null;
 
     /**
-     * Token data for deferred token update
+     * Token data for deferred token update.
      *
      * @var ?array
      */
@@ -102,21 +103,21 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
     /**
      * LoginToken constructor.
      *
-     * @param Config               $config          Configuration
-     * @param UserServiceInterface $userService     User database service
-     * @param LoginTokenTable      $loginTokenTable Login Token table gateway
-     * @param CookieManager        $cookieManager   Cookie manager
-     * @param SessionManager       $sessionManager  Session manager
-     * @param Mailer               $mailer          Mailer
-     * @param RendererInterface    $viewRenderer    View Renderer
-     * @param callable             $browscapCB      Callback for creating Browscap
+     * @param array                      $config            Configuration
+     * @param UserServiceInterface       $userService       User database service
+     * @param LoginTokenServiceInterface $loginTokenService Login Token database service
+     * @param CookieManager              $cookieManager     Cookie manager
+     * @param ManagerInterface           $sessionManager    Session manager
+     * @param Mailer                     $mailer            Mailer
+     * @param RendererInterface          $viewRenderer      View Renderer
+     * @param callable                   $browscapCB        Callback for creating Browscap
      */
     public function __construct(
-        protected Config $config,
+        protected array $config,
         protected UserServiceInterface $userService,
-        protected LoginTokenTable $loginTokenTable,
+        protected LoginTokenServiceInterface $loginTokenService,
         protected CookieManager $cookieManager,
-        protected SessionManager $sessionManager,
+        protected ManagerInterface $sessionManager,
         protected Mailer $mailer,
         protected RendererInterface $viewRenderer,
         callable $browscapCB
@@ -125,7 +126,7 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
     }
 
     /**
-     * Authenticate user using a login token cookie
+     * Authenticate user using a login token cookie.
      *
      * @param string $sessionId Session identifier
      *
@@ -138,15 +139,15 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
         if ($cookie) {
             try {
                 if (
-                    ($token = $this->loginTokenTable->matchToken($cookie))
-                    && ($user = $this->userService->getUserById($token->user_id))
+                    ($token = $this->loginTokenService->matchToken($cookie))
+                    && ($user = $token->getUser())
                 ) {
                     // Queue token update to be done after everything else is
                     // successfully processed:
                     $this->tokenToUpdate = compact('user', 'token', 'sessionId');
                     $this->debug(
-                        "Token login successful for user {$token->user_id}"
-                        . ", token {$token->token} series {$token->series}"
+                        "Token login successful for user {$user->getId()}"
+                        . ", token {$token->getToken()} series {$token->getSeries()}"
                     );
                 } else {
                     $this->cookieManager->clear($this->getCookieName());
@@ -176,13 +177,12 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
     }
 
     /**
-     * Create a new login token series
+     * Create a new login token series.
      *
      * @param UserEntityInterface $user      User
      * @param string              $sessionId Session identifier
      *
      * @throws AuthException
-     * @return void
      */
     public function createToken(UserEntityInterface $user, string $sessionId = ''): void
     {
@@ -191,8 +191,6 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
 
     /**
      * Event hook -- called after the theme has initialized.
-     *
-     * @return void
      */
     public function themeIsReady(): void
     {
@@ -206,8 +204,6 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
 
     /**
      * Event hook -- called after the request has been processed.
-     *
-     * @return void
      */
     public function requestIsFinished(): void
     {
@@ -217,9 +213,9 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
             $this->createOrRotateToken(
                 $this->tokenToUpdate['user'],
                 $this->tokenToUpdate['sessionId'],
-                $token->series,
-                $token->expires,
-                $token->id
+                $token->getSeries(),
+                $token->getExpires(),
+                $token->getId()
             );
             $this->tokenToUpdate = null;
         }
@@ -230,21 +226,20 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
      * sessions associated with the login token.
      *
      * @param string $series Series to identify the token
-     * @param int    $userId User identifier
      *
      * @return void
      */
-    public function deleteTokenSeries(string $series, int $userId)
+    public function deleteTokenSeries(string $series)
     {
         $cookie = $this->getLoginTokenCookie();
         if (!empty($cookie) && $cookie['series'] === $series) {
             $this->cookieManager->clear($this->getCookieName());
         }
         $handler = $this->sessionManager->getSaveHandler();
-        foreach ($this->loginTokenTable->getBySeries($series) as $token) {
-            $handler->destroy($token->last_session_id);
+        foreach ($this->loginTokenService->getBySeries($series) as $token) {
+            $handler->destroy($token->getLastSessionId());
         }
-        $this->loginTokenTable->deleteBySeries($series);
+        $this->loginTokenService->deleteBySeries($series);
     }
 
     /**
@@ -257,28 +252,24 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
      */
     public function deleteUserLoginTokens($userId)
     {
-        $userTokens = $this->loginTokenTable->getByUserId($userId, false);
+        $userTokens = $this->loginTokenService->getByUser($userId, false);
         $handler = $this->sessionManager->getSaveHandler();
         foreach ($userTokens as $t) {
-            $handler->destroy($t->last_session_id);
+            $handler->destroy($t->getLastSessionId());
         }
-        $this->loginTokenTable->deleteByUserId($userId);
+        $this->loginTokenService->deleteByUser($userId);
     }
 
     /**
-     * Get login token cookie lifetime (days)
-     *
-     * @return int
+     * Get login token cookie lifetime (days).
      */
     public function getCookieLifetime(): int
     {
-        return (int)($this->config->Authentication->persistent_login_lifetime ?? 14);
+        return (int)($this->config['Authentication']['persistent_login_lifetime'] ?? 14);
     }
 
     /**
-     * Get login token cookie name
-     *
-     * @return string
+     * Get login token cookie name.
      */
     public function getCookieName(): string
     {
@@ -286,7 +277,7 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
     }
 
     /**
-     * Delete a login token from cookies and database
+     * Delete a login token from cookies and database.
      *
      * @return void
      */
@@ -294,13 +285,13 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
     {
         $cookie = $this->getLoginTokenCookie();
         if (!empty($cookie) && $cookie['series']) {
-            $this->loginTokenTable->deleteBySeries($cookie['series']);
+            $this->loginTokenService->deleteBySeries($cookie['series']);
         }
         $this->cookieManager->clear($this->getCookieName());
     }
 
     /**
-     * Create a new login token series or rotate login token in given series
+     * Create a new login token series or rotate login token in given series.
      *
      * @param UserEntityInterface $user           User
      * @param string              $sessionId      Session identifier
@@ -309,7 +300,6 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
      * @param ?int                $currentTokenId ID of current token to keep intact
      *
      * @throws AuthException
-     * @return void
      */
     protected function createOrRotateToken(
         UserEntityInterface $user,
@@ -331,15 +321,15 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
         $userId = $user->getId();
         try {
             if ($series) {
-                $lenient = ($this->config->Authentication->lenient_token_rotation ?? true);
-                $this->loginTokenTable->deleteBySeries($series, $lenient ? $currentTokenId : null);
+                $lenient = ($this->config['Authentication']['lenient_token_rotation'] ?? true);
+                $this->loginTokenService->deleteBySeries($series, $lenient ? $currentTokenId : null);
                 $this->debug("Updating login token $token series $series for user {$userId}");
             } else {
                 $series = bin2hex(random_bytes(32));
                 $this->debug("Creating login token $token series $series for user {$userId}");
             }
-            $this->loginTokenTable->saveToken(
-                $userId,
+            $this->loginTokenService->createAndPersistToken(
+                $user,
                 $token,
                 $series,
                 $browser->browser,
@@ -355,7 +345,7 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
     }
 
     /**
-     * Send email warning to user
+     * Send email warning to user.
      *
      * @param UserEntityInterface $user User
      *
@@ -363,22 +353,22 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
      */
     protected function sendLoginTokenWarningEmail(UserEntityInterface $user)
     {
-        if (!($this->config->Authentication->send_login_warnings ?? true)) {
+        if (!($this->config['Authentication']['send_login_warnings'] ?? true)) {
             return;
         }
-        $title = $this->config->Site->title ?? '';
+        $title = $this->config['Site']['title'] ?? '';
         if ($toAddr = $user->getEmail()) {
             $message = $this->viewRenderer->render(
                 'Email/login-warning.phtml',
                 compact('title')
             );
-            $subject = $this->config->Authentication->persistent_login_warning_email_subject
+            $subject = $this->config['Authentication']['persistent_login_warning_email_subject']
                 ?? 'persistent_login_warning_email_subject';
 
             try {
                 $this->mailer->send(
                     $toAddr,
-                    $this->config->Mail->default_from ?? $this->config->Site->email,
+                    $this->getEmailSenderAddress($this->config),
                     $this->translate($subject, ['%%title%%' => $title]),
                     $message
                 );
@@ -389,13 +379,11 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
     }
 
     /**
-     * Set login token cookie
+     * Set login token cookie.
      *
      * @param string $token   Login token
      * @param string $series  Series the token belongs to
      * @param int    $expires Token expiration timestamp
-     *
-     * @return void
      */
     protected function setLoginTokenCookie(string $token, string $series, int $expires): void
     {
@@ -409,9 +397,7 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
     }
 
     /**
-     * Get login token cookie in array format
-     *
-     * @return array
+     * Get login token cookie in array format.
      */
     protected function getLoginTokenCookie(): array
     {
@@ -433,9 +419,7 @@ class LoginTokenManager implements LoggerAwareInterface, TranslatorAwareInterfac
     }
 
     /**
-     * Get Browscap
-     *
-     * @return BrowscapInterface
+     * Get Browscap.
      */
     protected function getBrowscap(): BrowscapInterface
     {

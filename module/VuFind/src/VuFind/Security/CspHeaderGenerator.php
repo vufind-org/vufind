@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Class CspHeaderGenerator
+ * Class CspHeaderGenerator.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Security
@@ -32,6 +32,7 @@ namespace VuFind\Security;
 use Laminas\Http\Header\ContentSecurityPolicy;
 use Laminas\Http\Header\ContentSecurityPolicyReportOnly;
 use Laminas\Http\Header\GenericHeader;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function in_array;
 
@@ -45,30 +46,21 @@ use function in_array;
  * @author   Josef Moravec <moravec@mzk.cz>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/ Wiki
- *
- * @SuppressWarnings(PHPMD.NumberOfChildren)
  */
 class CspHeaderGenerator implements
-    \Laminas\Log\LoggerAwareInterface
+    \Psr\Log\LoggerAwareInterface
 {
     use \VuFind\Log\LoggerAwareTrait;
 
     /**
-     * Configuration for generator from contensecuritypolicy.ini
-     *
-     * @var \Laminas\Config\Config
-     */
-    protected $config;
-
-    /**
-     * Generated nonce used for one request
+     * Generated nonce used for one request.
      *
      * @var string
      */
     protected $nonce;
 
     /**
-     * List of directives that can work with nonce
+     * List of directives that can work with nonce.
      *
      * @var string[]
      */
@@ -77,17 +69,19 @@ class CspHeaderGenerator implements
     /**
      * CspHeaderGenerator constructor.
      *
-     * @param \Laminas\Config\Config          $config         Configuration
+     * @param array                           $config         Configuration
      * @param \VuFind\Security\NonceGenerator $nonceGenerator Nonce generator
      */
-    public function __construct($config, $nonceGenerator)
-    {
+    public function __construct(
+        #[Autowire(config: 'contentsecuritypolicy')]
+        protected array $config,
+        NonceGenerator $nonceGenerator
+    ) {
         $this->nonce = $nonceGenerator->getNonce();
-        $this->config = $config;
     }
 
     /**
-     * Create all relevant CSP-related headers based on given configuration
+     * Create all relevant CSP-related headers based on given configuration.
      *
      * @return array
      */
@@ -107,34 +101,21 @@ class CspHeaderGenerator implements
     }
 
     /**
-     * Create CSP header base on given configuration
-     *
-     * @return ContentSecurityPolicy
-     *
-     * @deprecated Use getCspHeader instead
-     */
-    public function getHeader()
-    {
-        return $this->getCspHeader();
-    }
-
-    /**
-     * Create CSP header base on given configuration
+     * Create CSP header base on given configuration.
      *
      * @return ContentSecurityPolicy
      */
     public function getCspHeader()
     {
         $cspHeader = $this->createHeaderObject();
-        $directives = $this->config->Directives ?? [];
+        $directives = $this->config['Directives'] ?? [];
         if (!$cspHeader || !$directives) {
             return null;
         }
-        foreach ($directives as $name => $value) {
-            $sources = $value->toArray();
+        foreach ($directives as $name => $sources) {
             if (
                 in_array($name, $this->scriptDirectives)
-                && $this->config->CSP->use_nonce
+                && ($this->config['CSP']['use_nonce'] ?? null)
             ) {
                 $sources[] = "'nonce-$this->nonce'";
             }
@@ -152,13 +133,13 @@ class CspHeaderGenerator implements
     }
 
     /**
-     * Create header object
+     * Create header object.
      *
      * @return ContentSecurityPolicy
      */
     protected function createHeaderObject()
     {
-        $mode = $this->config->CSP->enabled[APPLICATION_ENV] ?? 'report_only';
+        $mode = $this->config['CSP']['enabled'][APPLICATION_ENV] ?? 'report_only';
         if (!$mode) {
             return null;
         }
@@ -168,7 +149,7 @@ class CspHeaderGenerator implements
     }
 
     /**
-     * Create Report-To header based on given configuration
+     * Create Report-To header based on given configuration.
      *
      * @return ?GenericHeader
      */
@@ -178,17 +159,17 @@ class CspHeaderGenerator implements
         $reportToHeader->setFieldName('Report-To');
         $groupsText = [];
 
-        $reportTo = $this->config->ReportTo;
+        $reportTo = $this->config['ReportTo'] ?? [];
         foreach ($reportTo['groups'] ?? [] as $groupName) {
             $configSectionName = 'ReportTo' . $groupName;
-            $groupConfig = $this->config->$configSectionName ?? false;
+            $groupConfig = $this->config[$configSectionName] ?? false;
             if ($groupConfig) {
                 $group = [
                     'group' => $groupName,
-                    'max_age' => $groupConfig->max_age ?? 86400, // one day
+                    'max_age' => $groupConfig['max_age'] ?? 86400, // one day
                     'endpoints' => [],
                 ];
-                foreach ($groupConfig->endpoints_url ?? [] as $url) {
+                foreach ($groupConfig['endpoints_url'] ?? [] as $url) {
                     $group['endpoints'][] = [
                         'url' => $url,
                     ];
@@ -205,7 +186,7 @@ class CspHeaderGenerator implements
     }
 
     /**
-     * Create NEL (Network Error Logging) header based on given configuration
+     * Create NEL (Network Error Logging) header based on given configuration.
      *
      * @return ?GenericHeader
      */
@@ -215,7 +196,7 @@ class CspHeaderGenerator implements
         $nelHeader->setFieldName('NEL');
         $nelData = [];
 
-        $nelConfig = $this->config->NetworkErrorLogging;
+        $nelConfig = $this->config['NetworkErrorLogging'] ?? [];
         if ($reportTo = $nelConfig['report_to'] ?? null) {
             $nelData['report_to'] = $reportTo;
         } else {

@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search
@@ -60,8 +60,6 @@ class DeleteDocument implements DocumentInterface
 
     /**
      * Return content MIME type.
-     *
-     * @return string
      */
     public function getContentType(): string
     {
@@ -70,8 +68,6 @@ class DeleteDocument implements DocumentInterface
 
     /**
      * Return serialized representation.
-     *
-     * @return string
      */
     public function getContent(): string
     {
@@ -94,8 +90,6 @@ class DeleteDocument implements DocumentInterface
      * Add unique key to delete.
      *
      * @param string $key Unique key
-     *
-     * @return void
      */
     public function addKey(string $key): void
     {
@@ -106,8 +100,6 @@ class DeleteDocument implements DocumentInterface
      * Add array of unique keys to delete.
      *
      * @param string[] $keys Unique keys
-     *
-     * @return void
      */
     public function addKeys(array $keys): void
     {
@@ -118,8 +110,6 @@ class DeleteDocument implements DocumentInterface
      * Add delete query.
      *
      * @param string $query Delete query
-     *
-     * @return void
      */
     public function addQuery(string $query): void
     {

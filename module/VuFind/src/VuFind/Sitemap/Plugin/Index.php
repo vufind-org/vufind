@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Index-based generator plugin
+ * Index-based generator plugin.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Sitemap
@@ -30,7 +30,7 @@
 namespace VuFind\Sitemap\Plugin;
 
 /**
- * Index-based generator plugin
+ * Index-based generator plugin.
  *
  * @category VuFind
  * @package  Sitemap
@@ -41,7 +41,7 @@ namespace VuFind\Sitemap\Plugin;
 class Index extends AbstractGeneratorPlugin
 {
     /**
-     * Base URL for site
+     * Base URL for site.
      *
      * @var string
      */
@@ -62,21 +62,21 @@ class Index extends AbstractGeneratorPlugin
     protected $idFetcher;
 
     /**
-     * Page size for data retrieval
+     * Page size for data retrieval.
      *
      * @var int
      */
     protected $countPerPage;
 
     /**
-     * Search filters
+     * Search filters.
      *
      * @var string[]
      */
     protected $filters;
 
     /**
-     * Constructor
+     * Constructor.
      *
      * @param array                   $backendSettings Settings specifying which
      * backends to index
@@ -101,8 +101,6 @@ class Index extends AbstractGeneratorPlugin
      * Get the name of the sitemap used to create the sitemap file. This will be
      * appended to the configured base name, and may be blank to use the base
      * name without a suffix.
-     *
-     * @return string
      */
     public function getSitemapName(): string
     {
@@ -112,7 +110,7 @@ class Index extends AbstractGeneratorPlugin
     /**
      * Generate urls for the sitemap.
      *
-     * @return \Generator
+     * May yield a string per URL or an array that defines lastmod in addition to url.
      */
     public function getUrls(): \Generator
     {
@@ -135,13 +133,17 @@ class Index extends AbstractGeneratorPlugin
                     $this->countPerPage,
                     $this->filters
                 );
-                foreach ($result['ids'] as $item) {
+                foreach ($result['ids'] as $index => $item) {
                     $loc = htmlspecialchars($recordUrl . urlencode($item));
                     if (!str_contains($loc, 'http')) {
                         $loc = 'http://' . $loc;
                     }
                     $recordCount++;
-                    yield $loc;
+                    if (isset($result['lastmods'][$index])) {
+                        yield ['url' => $loc, 'lastmod' => $result['lastmods'][$index]];
+                    } else {
+                        yield $loc;
+                    }
                 }
                 $currentPage++;
                 $this->verboseMsg("Page $currentPage, $recordCount processed");
@@ -157,8 +159,6 @@ class Index extends AbstractGeneratorPlugin
      * Set plugin options.
      *
      * @param array $options Options
-     *
-     * @return void
      */
     public function setOptions(array $options): void
     {

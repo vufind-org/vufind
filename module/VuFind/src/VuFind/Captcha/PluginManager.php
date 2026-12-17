@@ -1,7 +1,7 @@
 <?php
 
 /**
- * CAPTCHA plugin manager
+ * CAPTCHA plugin manager.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  CAPTCHA
@@ -29,10 +29,8 @@
 
 namespace VuFind\Captcha;
 
-use Laminas\ServiceManager\Factory\InvokableFactory;
-
 /**
- * CAPTCHA plugin manager
+ * CAPTCHA plugin manager.
  *
  * @category VuFind
  * @package  CAPTCHA
@@ -42,34 +40,6 @@ use Laminas\ServiceManager\Factory\InvokableFactory;
  */
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
-    /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'demo' => Demo::class,
-        'dumb' => Dumb::class,
-        'figlet' => Figlet::class,
-        'image' => Image::class,
-        'interval' => Interval::class,
-        'recaptcha' => ReCaptcha::class,
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * @var array
-     */
-    protected $factories = [
-        Demo::class => InvokableFactory::class,
-        Dumb::class => DumbFactory::class,
-        Figlet::class => FigletFactory::class,
-        Image::class => ImageFactory::class,
-        Interval::class => IntervalFactory::class,
-        ReCaptcha::class => ReCaptchaFactory::class,
-    ];
-
     /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.

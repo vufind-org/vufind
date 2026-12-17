@@ -1,7 +1,8 @@
 <?php
 
 /**
- * WorldCat Search Results
+ * WorldCat Search Results (legacy -- retained only for compatibility
+ * with stored searches, which will be redirected to WorldCat v2).
  *
  * PHP version 8
  *
@@ -17,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Search_WorldCat
@@ -29,10 +30,9 @@
 
 namespace VuFind\Search\WorldCat;
 
-use VuFindSearch\Command\SearchCommand;
-
 /**
- * WorldCat Search Parameters
+ * WorldCat Search Results (legacy -- retained only for compatibility
+ * with stored searches, which will be redirected to WorldCat v2).
  *
  * @category VuFind
  * @package  Search_WorldCat
@@ -44,48 +44,28 @@ class Results extends \VuFind\Search\Base\Results
 {
     /**
      * Search backend identifier.
-     *
-     * @var string
      */
-    protected $backendId = 'WorldCat';
+    protected ?string $backendId = 'WorldCat';
 
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
-    protected function performSearch()
+    protected function performSearch(): void
     {
-        $query  = $this->getParams()->getQuery();
-        $limit  = $this->getParams()->getLimit();
-        $offset = $this->getStartRecord();
-        $params = $this->getParams()->getBackendParameters();
-        $command = new SearchCommand(
-            $this->backendId,
-            $query,
-            $offset,
-            $limit,
-            $params
-        );
-        $collection = $this->getSearchService()
-            ->invoke($command)->getResult();
-
-        $this->resultTotal = $collection->getTotal();
-        $this->results = $collection->getRecords();
+        throw new \Exception('WorldCat v1 API no longer supported.');
     }
 
     /**
-     * Returns the stored list of facets for the last search
+     * Returns the stored list of facets for the last search.
      *
-     * @param array $filter Array of field => on-screen description listing
+     * @param ?array $filter Array of field => on-screen description listing
      * all of the desired facet fields; set to null to get all configured values.
      *
      * @return array        Facets data arrays
      */
-    public function getFacetList($filter = null)
+    public function getFacetList(?array $filter = null): array
     {
-        // No facets in WorldCat:
-        return [];
+        throw new \Exception('WorldCat v1 API no longer supported.');
     }
 }

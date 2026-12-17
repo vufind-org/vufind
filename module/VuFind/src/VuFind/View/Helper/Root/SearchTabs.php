@@ -1,7 +1,7 @@
 <?php
 
 /**
- * "Search tabs" view helper
+ * "Search tabs" view helper.
  *
  * PHP version 8
  *
@@ -18,8 +18,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -31,15 +31,16 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\Http\Request;
-use Laminas\View\Helper\Url;
+use Psr\Log\LoggerAwareInterface;
+use VuFind\Log\LoggerAwareTrait;
 use VuFind\Search\Base\Results;
 use VuFind\Search\Results\PluginManager;
 use VuFind\Search\SearchTabsHelper;
 use VuFind\Search\UrlQueryHelper;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
- * "Search tabs" view helper
+ * "Search tabs" view helper.
  *
  * @category VuFind
  * @package  View_Helpers
@@ -48,62 +49,52 @@ use VuFind\Search\UrlQueryHelper;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class SearchTabs extends \Laminas\View\Helper\AbstractHelper
+class SearchTabs implements LoggerAwareInterface
 {
-    /**
-     * Search manager
-     *
-     * @var PluginManager
-     */
-    protected $results;
+    use LoggerAwareTrait;
 
     /**
-     * Request
-     *
-     * @var Request
-     */
-    protected $request;
-
-    /**
-     * Url
-     *
-     * @var Url
-     */
-    protected $url;
-
-    /**
-     * Search tab helper
-     *
-     * @var SearchTabsHelper
-     */
-    protected $helper;
-
-    /**
-     * Cached hidden filter url params
+     * Cached hidden filter url params.
      *
      * @var array
      */
     protected $cachedHiddenFilterParams = [];
 
     /**
-     * Constructor
+     * Should we force getCurrentHiddenFilterParams() to return an empty string?
      *
-     * @param PluginManager    $results Search results plugin manager
-     * @param Url              $url     URL helper
-     * @param SearchTabsHelper $helper  Search tabs helper
+     * @var bool
+     */
+    protected $currentHiddenFilterParamsDisabled = false;
+
+    /**
+     * Constructor.
+     *
+     * @param PluginManager    $results      Search results plugin manager
+     * @param Url              $url          URL helper
+     * @param SearchTabsHelper $helper       Search tabs helper
+     * @param SearchMemory     $searchMemory Search memory view helper
      */
     public function __construct(
-        PluginManager $results,
-        Url $url,
-        SearchTabsHelper $helper
+        protected PluginManager $results,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected Url $url,
+        protected SearchTabsHelper $helper,
+        #[Autowire(container: 'ViewHelperManager')]
+        protected SearchMemory $searchMemory
     ) {
-        $this->results = $results;
-        $this->url = $url;
-        $this->helper = $helper;
     }
 
     /**
-     * Determine information about search tabs
+     * Invoke the helper.
+     */
+    public function __invoke(): static
+    {
+        return $this;
+    }
+
+    /**
+     * Determine information about search tabs.
      *
      * @param string $activeSearchClass The search class ID of the active search
      * @param string $query             The current search query
@@ -126,44 +117,47 @@ class SearchTabs extends \Laminas\View\Helper\AbstractHelper
         $allSettings = $this->helper->getSettings();
         $retVal['showCounts'] = $allSettings['show_result_counts'] ?? false;
         foreach ($this->helper->getTabConfig() as $key => $label) {
-            $permissionName = null;
-            if (isset($allPermissions[$key])) {
-                $permissionName = $allPermissions[$key];
-            }
+            $permissionName = $allPermissions[$key] ?? null;
             $class = $this->helper->extractClassName($key);
             $filters = isset($allFilters[$key]) ? (array)$allFilters[$key] : [];
-            $selected = $class == $activeSearchClass && $this->helper->filtersMatch($class, $hiddenFilters, $filters);
-            if ($type == 'basic') {
-                if (!isset($activeOptions)) {
-                    $activeOptions
-                        = $this->results->get($activeSearchClass)->getOptions();
-                }
-                $url = $this->remapBasicSearch(
-                    $activeOptions,
-                    $class,
-                    $query,
-                    $handler,
-                    $filters,
-                );
-            } elseif ($type == 'advanced') {
-                $url = $this->getAdvancedTabUrl(
-                    $class,
-                    $filters,
-                );
-            } else {
-                $url = $this->getHomeTabUrl(
-                    $class,
-                    $filters,
-                );
-            }
+            $selected = $class == $activeSearchClass
+                && $this->helper->filtersMatch($class, $hiddenFilters, $filters);
             $tab = [
                 'id' => $key,
                 'class' => $class,
                 'label' => $label,
                 'permission' => $permissionName,
                 'selected' => $selected,
-                'url' => $url,
             ];
+            try {
+                if ($type == 'basic') {
+                    if (!isset($activeOptions)) {
+                        $activeOptions = $this->results->get($activeSearchClass)->getOptions();
+                    }
+                    $tab['url'] = $this->remapBasicSearch(
+                        $activeOptions,
+                        $class,
+                        $query,
+                        $handler,
+                        $filters,
+                    );
+                } elseif ($type == 'advanced') {
+                    $tab['url'] = $this->getAdvancedTabUrl(
+                        $class,
+                        $filters,
+                    );
+                } else {
+                    $tab['url'] = $this->getHomeTabUrl(
+                        $class,
+                        $filters,
+                    );
+                }
+            } catch (\Exception $e) {
+                // Log the error and just don't add tabs that we couldn't get the data for
+                $this->logError("Could not add tab for {$key}.");
+                $this->logException($e);
+                $tab['disabled'] = true;
+            }
             $retVal['tabs'][] = $tab;
             if ($selected) {
                 $retVal['selected'] = $tab;
@@ -174,7 +168,7 @@ class SearchTabs extends \Laminas\View\Helper\AbstractHelper
     }
 
     /**
-     * Get the tab configuration
+     * Get the tab configuration.
      *
      * @param \VuFind\Search\Base\Params $params Search parameters
      *
@@ -193,7 +187,7 @@ class SearchTabs extends \Laminas\View\Helper\AbstractHelper
     }
 
     /**
-     * Get an array of hidden filters
+     * Get an array of hidden filters.
      *
      * @param string $searchClassId         Active search class
      * @param bool   $returnDefaultsIfEmpty Whether to return default tab filters if
@@ -216,13 +210,11 @@ class SearchTabs extends \Laminas\View\Helper\AbstractHelper
     }
 
     /**
-     * Get current hidden filters as a string suitable for search URLs
+     * Get current hidden filters as a string suitable for search URLs.
      *
      * @param string $searchClassId            Active search class
-     * @param bool   $ignoreHiddenFilterMemory Whether to ignore hidden filters in
-     * search memory
-     * @param string $prepend                  String to prepend to the hidden
-     * filters if they're not empty
+     * @param bool   $ignoreHiddenFilterMemory Whether to ignore hidden filters in search memory
+     * @param string $prepend                  String to prepend to the hidden filters if they're not empty
      *
      * @return string
      */
@@ -231,15 +223,16 @@ class SearchTabs extends \Laminas\View\Helper\AbstractHelper
         $ignoreHiddenFilterMemory = false,
         $prepend = '&amp;'
     ) {
+        if ($this->currentHiddenFilterParamsDisabled) {
+            return '';
+        }
         if (!isset($this->cachedHiddenFilterParams[$searchClassId])) {
-            $view = $this->getView();
             $hiddenFilters = $this->getHiddenFilters(
                 $searchClassId,
                 $ignoreHiddenFilterMemory
             );
             if (empty($hiddenFilters) && !$ignoreHiddenFilterMemory) {
-                $hiddenFilters = $view->plugin('searchMemory')
-                    ->getLastHiddenFilters($searchClassId);
+                $hiddenFilters = $this->searchMemory->getLastHiddenFilters($searchClassId);
                 if (empty($hiddenFilters)) {
                     $hiddenFilters = $this->getHiddenFilters($searchClassId);
                 }
@@ -263,7 +256,10 @@ class SearchTabs extends \Laminas\View\Helper\AbstractHelper
                 $this->cachedHiddenFilterParams[$searchClassId] = '';
             }
         }
-        return $prepend . $this->cachedHiddenFilterParams[$searchClassId];
+        if ('' !== ($filters = $this->cachedHiddenFilterParams[$searchClassId])) {
+            return $prepend . $filters;
+        }
+        return '';
     }
 
     /**
@@ -290,15 +286,12 @@ class SearchTabs extends \Laminas\View\Helper\AbstractHelper
         foreach ($filters as $filter) {
             $params->addHiddenFilter($filter);
         }
-
         // Find matching handler for new query (and use default if no match):
         $options = $results->getOptions();
-        $targetHandler = $options->getHandlerForLabel(
-            $activeOptions->getLabelForBasicHandler($handler)
-        );
+        $handlerLabel = $activeOptions->getLabelForBasicHandler($handler);
 
         // Build new URL:
-        $results->getParams()->setBasicSearch($query, $targetHandler);
+        $params->setBasicSearch($query, $handlerLabel ? 'label:' . $handlerLabel : null);
         return ($this->url)($options->getSearchAction())
             . $results->getUrlQuery()->getParams(false);
     }
@@ -313,12 +306,9 @@ class SearchTabs extends \Laminas\View\Helper\AbstractHelper
      */
     protected function getHomeTabUrl($class, $filters)
     {
-        // If an advanced search is available, link there; otherwise, just go
-        // to the search home:
         $results = $this->results->get($class);
-        $url = ($this->url)($results->getOptions()->getSearchHomeAction())
+        return ($this->url)($results->getOptions()->getSearchHomeAction())
             . $this->buildUrlHiddenFilters($results, $filters);
-        return $url;
     }
 
     /**
@@ -341,7 +331,7 @@ class SearchTabs extends \Laminas\View\Helper\AbstractHelper
     }
 
     /**
-     * Build a hidden filter query fragment from the given filters
+     * Build a hidden filter query fragment from the given filters.
      *
      * @param Results $results Search results
      * @param array   $filters Filters
@@ -369,5 +359,14 @@ class SearchTabs extends \Laminas\View\Helper\AbstractHelper
             );
         }
         return '';
+    }
+
+    /**
+     * Force getCurrentHiddenFilterParams() to return an empty string (used in contexts like
+     * New Items where we don't want to persist hidden filters through links).
+     */
+    public function disableCurrentHiddenFilterParams(): void
+    {
+        $this->currentHiddenFilterParamsDisabled = true;
     }
 }

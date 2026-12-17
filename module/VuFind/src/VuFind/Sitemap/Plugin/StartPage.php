@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Start page generator plugin
+ * Start page generator plugin.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  Sitemap
@@ -30,7 +30,7 @@
 namespace VuFind\Sitemap\Plugin;
 
 /**
- * Start page generator plugin
+ * Start page generator plugin.
  *
  * @category VuFind
  * @package  Sitemap
@@ -41,7 +41,7 @@ namespace VuFind\Sitemap\Plugin;
 class StartPage extends AbstractGeneratorPlugin
 {
     /**
-     * Base URL for site
+     * Base URL for site.
      *
      * @var string
      */
@@ -51,8 +51,6 @@ class StartPage extends AbstractGeneratorPlugin
      * Set plugin options.
      *
      * @param array $options Options
-     *
-     * @return void
      */
     public function setOptions(array $options): void
     {
@@ -64,8 +62,6 @@ class StartPage extends AbstractGeneratorPlugin
      * Get the name of the sitemap used to create the sitemap file. This will be
      * appended to the configured base name, and may be blank to use the base
      * name without a suffix.
-     *
-     * @return string
      */
     public function getSitemapName(): string
     {
@@ -74,8 +70,6 @@ class StartPage extends AbstractGeneratorPlugin
 
     /**
      * Generate urls for the sitemap.
-     *
-     * @return \Generator
      */
     public function getUrls(): \Generator
     {

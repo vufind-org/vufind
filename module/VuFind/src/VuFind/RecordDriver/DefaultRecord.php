@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Default model for records
+ * Default model for records.
  *
  * PHP version 8
  *
@@ -17,8 +17,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ * along with this program; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
  * @package  RecordDrivers
@@ -29,25 +29,28 @@
 
 namespace VuFind\RecordDriver;
 
+use PHPMD\Attribute\SuppressWarnings;
+use PHPMD\Rule\ExcessivePublicCount;
+use VuFind\String\PropertyString;
 use VuFind\View\Helper\Root\RecordLinker;
 use VuFindCode\ISBN;
 
 use function count;
 use function in_array;
 use function is_array;
+use function sprintf;
 use function strlen;
 
 /**
- * Default model for records
+ * Default model for records.
  *
  * @category VuFind
  * @package  RecordDrivers
  * @author   Demian Katz <demian.katz@villanova.edu>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:record_drivers Wiki
- *
- * @SuppressWarnings(PHPMD.ExcessivePublicCount)
  */
+#[SuppressWarnings(ExcessivePublicCount::class)]
 class DefaultRecord extends AbstractBase
 {
     /**
@@ -58,14 +61,11 @@ class DefaultRecord extends AbstractBase
     protected $highlight = false;
 
     /**
-     * Constructor
+     * Constructor.
      *
-     * @param \Laminas\Config\Config $mainConfig     VuFind main configuration (omit
-     * for built-in defaults)
-     * @param \Laminas\Config\Config $recordConfig   Record-specific configuration
-     * file (omit to use $mainConfig as $recordConfig)
-     * @param \Laminas\Config\Config $searchSettings Search-specific configuration
-     * file
+     * @param ?array $mainConfig     VuFind main configuration (omit for built-in defaults)
+     * @param ?array $recordConfig   Record-specific configuration file (omit to use $mainConfig as $recordConfig)
+     * @param ?array $searchSettings Search-specific configuration file
      */
     public function __construct(
         $mainConfig = null,
@@ -73,7 +73,7 @@ class DefaultRecord extends AbstractBase
         $searchSettings = null
     ) {
         // Turn on highlighting as needed:
-        $this->highlight = $searchSettings->General->highlighting ?? false;
+        $this->highlight = $searchSettings['General']['highlighting'] ?? false;
 
         parent::__construct($mainConfig, $recordConfig);
     }
@@ -124,6 +124,23 @@ class DefaultRecord extends AbstractBase
     }
 
     /**
+     * Get the subject headings as a flat array of strings.
+     *
+     * @return array Subject headings
+     */
+    public function getAllSubjectHeadingsFlattened()
+    {
+        $headings = [];
+        $subjects = $this->getAllSubjectHeadings();
+        if (is_array($subjects)) {
+            foreach ($subjects as $subj) {
+                $headings[] = implode(' -- ', $subj);
+            }
+        }
+        return $headings;
+    }
+
+    /**
      * Get all record links related to the current record. Each link is returned as
      * array.
      * NB: to use this method you must override it.
@@ -137,7 +154,7 @@ class DefaultRecord extends AbstractBase
      *        ),
      *        ...
      * )
-     * </code>
+     * </code>.
      *
      * @return null|array
      */
@@ -147,15 +164,14 @@ class DefaultRecord extends AbstractBase
     }
 
     /**
-     * Get Author Information with Associated Data Fields
+     * Get Author Information with Associated Data Fields.
      *
      * @param string $index      The author index [primary, corporate, or secondary]
-     * used to construct a method name for retrieving author data (e.g.
-     * getPrimaryAuthors).
+     * used to construct a method name for retrieving author data (e.g. getPrimaryAuthors).
      * @param array  $dataFields An array of fields to used to construct method
-     * names for retrieving author-related data (e.g., if you pass 'role' the
-     * data method will be similar to getPrimaryAuthorsRoles). This value will also
-     * be used as a key associated with each author in the resulting data array.
+     * names for retrieving author-related data (e.g., if you pass 'role' the data method will
+     * be similar to getPrimaryAuthorsRoles). This value will also be used as a key associated
+     * with each author in the resulting data array.
      *
      * @return array
      */
@@ -242,7 +258,7 @@ class DefaultRecord extends AbstractBase
      */
     public function getCallNumbers()
     {
-        return (array)($this->fields['callnumber-raw'] ?? []);
+        return array_unique((array)($this->fields['callnumber-raw'] ?? []));
     }
 
     /**
@@ -296,8 +312,6 @@ class DefaultRecord extends AbstractBase
      *  - 'prefer10' returns ISBN-10s if available, otherwise ISBN-13s (default)
      *  - 'normalize13' returns ISBN-13s, normalizing ISBN-10s to ISBN-13s
      * @param bool   $filterInvalid Whether to filter out invalid ISBNs
-     *
-     * @return array
      */
     public function getCleanISBNs(
         string $mode = 'prefer10',
@@ -443,7 +457,7 @@ class DefaultRecord extends AbstractBase
         }
 
         // deduplicate
-        $dedup = function (&$array1, &$array2) {
+        $dedup = function (&$array1, &$array2): void {
             if (!empty($array1) && !empty($array2)) {
                 $keys = array_keys($array1);
                 foreach ($keys as $author) {
@@ -462,7 +476,7 @@ class DefaultRecord extends AbstractBase
         $dedup($authors['secondary'], $authors['corporate']);
         $dedup($authors['primary'], $authors['secondary']);
 
-        $dedup_data = function (&$array) {
+        $dedup_data = function (&$array): void {
             foreach ($array as $author => $data) {
                 foreach ($data as $field => $values) {
                     if (is_array($values)) {
@@ -533,7 +547,7 @@ class DefaultRecord extends AbstractBase
     }
 
     /**
-     * Get primary author information with highlights applied (if applicable)
+     * Get primary author information with highlights applied (if applicable).
      *
      * @return array
      */
@@ -575,9 +589,8 @@ class DefaultRecord extends AbstractBase
      * @param string $field Field name
      *
      * @return mixed        Caption if found, false if none available.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getSnippetCaption($field)
     {
         // Not supported by default.
@@ -669,7 +682,7 @@ class DefaultRecord extends AbstractBase
     }
 
     /**
-     * Get a LCCN, normalised according to info:lccn
+     * Get a LCCN, normalised according to info:lccn.
      *
      * @return string
      */
@@ -771,17 +784,11 @@ class DefaultRecord extends AbstractBase
         // Get the COinS ID -- it should be in the OpenURL section of config.ini,
         // but we'll also check the COinS section for compatibility with legacy
         // configurations (this moved between the RC2 and 1.0 releases).
-        if (
-            isset($this->mainConfig->OpenURL->rfr_id)
-            && !empty($this->mainConfig->OpenURL->rfr_id)
-        ) {
-            return $this->mainConfig->OpenURL->rfr_id;
+        if (!empty($this->mainConfig['OpenURL']['rfr_id'])) {
+            return $this->mainConfig['OpenURL']['rfr_id'];
         }
-        if (
-            isset($this->mainConfig->COinS->identifier)
-            && !empty($this->mainConfig->COinS->identifier)
-        ) {
-            return $this->mainConfig->COinS->identifier;
+        if (!empty($this->mainConfig['COinS']['identifier'])) {
+            return $this->mainConfig['COinS']['identifier'];
         }
         return 'vufind.svn.sourceforge.net';
     }
@@ -797,12 +804,20 @@ class DefaultRecord extends AbstractBase
         $pubDate = $this->getPublicationDates();
         $pubDate = empty($pubDate) ? '' : $pubDate[0];
 
+        // Add DOI to rft_id (if available)
+        $rftId = [];
+        $doi = (string)$this->getCleanDOI();
+        if ($doi !== '') {
+            $rftId[] = 'info:doi/' . $doi;
+        }
+
         // Start an array of OpenURL parameters:
         return [
             'url_ver' => 'Z39.88-2004',
             'ctx_ver' => 'Z39.88-2004',
             'ctx_enc' => 'info:ofi/enc:UTF-8',
             'rfr_id' => 'info:sid/' . $this->getCoinsID() . ':generator',
+            'rft_id' => $rftId,
             'rft.title' => $this->getTitle(),
             'rft.date' => $pubDate,
         ];
@@ -921,7 +936,7 @@ class DefaultRecord extends AbstractBase
         // If we're working with the SFX or Alma resolver, we should add a
         // special parameter to ensure that electronic holdings links
         // are shown even though no specific date or issue is specified:
-        $resolver = strtolower($this->mainConfig->OpenURL->resolver ?? '');
+        $resolver = strtolower($this->mainConfig['OpenURL']['resolver'] ?? '');
         if ('sfx' === $resolver) {
             $params['sfx.ignore_date_threshold'] = 1;
         } elseif ('alma' === $resolver) {
@@ -949,17 +964,16 @@ class DefaultRecord extends AbstractBase
         // Set up parameters based on the format of the record:
         $format = $this->getOpenUrlFormat();
         $method = "get{$format}OpenUrlParams";
-        if (method_exists($this, $method)) {
-            $params = $this->$method();
-        } else {
-            $params = $this->getUnknownFormatOpenUrlParams($format);
-        }
+        $params = method_exists($this, $method)
+            ? $this->$method()
+            : $this->getUnknownFormatOpenUrlParams($format);
 
         // Assemble the URL:
         $query = [];
         foreach ($params as $key => $value) {
-            $value = (array)$value;
-            foreach ($value as $sub) {
+            // Avoid casting since the field can be a PropertyString too (and casting would return an array of object
+            // properties):
+            foreach (is_array($value) ? $value : [$value] as $sub) {
                 $query[] = urlencode($key) . '=' . urlencode($sub);
             }
         }
@@ -1210,7 +1224,10 @@ class DefaultRecord extends AbstractBase
      */
     public function getShortTitle()
     {
-        return $this->fields['title_short'] ?? '';
+        // title_short is a single-valued field in the default schema, but tolerating
+        // multi-values improves compatibility with custom schemas (e.g. K10plus-Zentral)
+        $titles = (array)($this->fields['title_short'] ?? []);
+        return $titles[0] ?? '';
     }
 
     /**
@@ -1231,7 +1248,10 @@ class DefaultRecord extends AbstractBase
      */
     public function getSubtitle()
     {
-        return $this->fields['title_sub'] ?? '';
+        // title_sub is a single-valued field in the default schema, but tolerating
+        // multi-values improves compatibility with custom schemas (e.g. K10plus-Zentral)
+        $titles = (array)($this->fields['title_sub'] ?? []);
+        return $titles[0] ?? '';
     }
 
     /**
@@ -1253,9 +1273,9 @@ class DefaultRecord extends AbstractBase
     public function getSummary()
     {
         // We need to return an array, so if we have a description, turn it into an
-        // array (it should be a flat string according to the default schema, but we
-        // might as well support the array case just to be on the safe side:
-        return (array)($this->fields['description'] ?? []);
+        // array (it is a flat string in the default Solr schema, but we also
+        // support multivalued fields for other backends):
+        return $this->getFieldAsArray('description');
     }
 
     /**
@@ -1286,10 +1306,10 @@ class DefaultRecord extends AbstractBase
             return $this->fields['thumbnail'];
         }
         $arr = [
-            'author'     => mb_substr($this->getPrimaryAuthor(), 0, 300, 'utf-8'),
+            'author'     => mb_substr($this->getPrimaryAuthor(), 0, 300, 'UTF-8'),
             'callnumber' => $this->getCallNumber(),
             'size'       => $size,
-            'title'      => mb_substr($this->getTitle(), 0, 300, 'utf-8'),
+            'title'      => mb_substr($this->getTitle(), 0, 300, 'UTF-8'),
             'recordid'   => $this->getUniqueID(),
             'source'   => $this->getSourceIdentifier(),
         ];
@@ -1336,7 +1356,10 @@ class DefaultRecord extends AbstractBase
      */
     public function getTitle()
     {
-        return $this->fields['title'] ?? '';
+        // title is a single-valued field in the default schema, but tolerating multi-
+        // values improves compatibility with custom schemas (e.g. K10plus-Zentral)
+        $titles = (array)($this->fields['title'] ?? []);
+        return $titles[0] ?? '';
     }
 
     /**
@@ -1347,7 +1370,7 @@ class DefaultRecord extends AbstractBase
     public function getTitleSection()
     {
         // Not currently stored in the default index schema
-        return null;
+        return '';
     }
 
     /**
@@ -1359,7 +1382,7 @@ class DefaultRecord extends AbstractBase
     public function getTitleStatement()
     {
         // Not currently stored in the default index schema
-        return null;
+        return '';
     }
 
     /**
@@ -1373,7 +1396,7 @@ class DefaultRecord extends AbstractBase
     }
 
     /**
-     * Get hierarchical place names
+     * Get hierarchical place names.
      *
      * @return array
      */
@@ -1473,7 +1496,7 @@ class DefaultRecord extends AbstractBase
     }
 
     /**
-     * Get the value of whether or not this is a collection level record
+     * Get the value of whether or not this is a collection level record.
      *
      * NOTE: \VuFind\Hierarchy\TreeDataFormatter\AbstractBase::isCollection()
      * duplicates some of this logic.
@@ -1493,9 +1516,8 @@ class DefaultRecord extends AbstractBase
      *
      * @return mixed An associative array of hierarchy trees on success
      * (id => title), false if no hierarchies found
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getHierarchyTrees($hierarchyID = false)
     {
         // Unsupported by default:
@@ -1503,7 +1525,7 @@ class DefaultRecord extends AbstractBase
     }
 
     /**
-     * Get the Hierarchy Type (false if none)
+     * Get the Hierarchy Type (false if none).
      *
      * @return string|bool
      */
@@ -1688,6 +1710,7 @@ class DefaultRecord extends AbstractBase
     public function getSchemaOrgFormatsArray()
     {
         $types = [];
+
         foreach ($this->getFormats() as $format) {
             switch ($format) {
                 case 'Book':
@@ -1711,6 +1734,14 @@ class DefaultRecord extends AbstractBase
                     $types['CreativeWork'] = 1;
             }
         }
+
+        // Check for functionality from IlsAwareTrait. If this record comes from a real ILS, we need
+        // to add a type of "Product" to support the system's use of https://schema.org/Offer to
+        // represent availability.
+        if ($this->tryMethod('hasILS') && isset($this->ils) && $this->ils->getOfflineMode() !== 'ils-none') {
+            $types['Product'] = 1;
+        }
+
         return array_keys($types);
     }
 
@@ -1720,6 +1751,8 @@ class DefaultRecord extends AbstractBase
      * itself if nothing else matches.
      *
      * @return string
+     *
+     * @deprecated Use \VuFind\View\Helper\Root\SchemaOrg::getRecordTypes()
      */
     public function getSchemaOrgFormats()
     {
@@ -1727,7 +1760,7 @@ class DefaultRecord extends AbstractBase
     }
 
     /**
-     * Get information on records deduplicated with this one
+     * Get information on records deduplicated with this one.
      *
      * @return array Array keyed by source id containing record id
      */
@@ -1737,7 +1770,7 @@ class DefaultRecord extends AbstractBase
     }
 
     /**
-     * Get the number of child records belonging to this record
+     * Get the number of child records belonging to this record.
      *
      * @return int Number of records
      */
@@ -1769,7 +1802,7 @@ class DefaultRecord extends AbstractBase
     }
 
     /**
-     * Get the map display (lat/lon) coordinates
+     * Get the map display (lat/lon) coordinates.
      *
      * @return array
      */
@@ -1779,12 +1812,37 @@ class DefaultRecord extends AbstractBase
     }
 
     /**
-     * Get the map display (lat/lon) labels
+     * Get the map display (lat/lon) labels.
      *
      * @return array
      */
     public function getCoordinateLabels()
     {
         return (array)($this->fields['long_lat_label'] ?? []);
+    }
+
+    /**
+     * Get class name for RecordDataFormatter spec.
+     */
+    public function getRecordDataFormatterSpecClass(): ?string
+    {
+        return \VuFind\RecordDataFormatter\Specs\DefaultRecord::class;
+    }
+
+    /**
+     * Get a field as an array.
+     *
+     * @param string $field Field
+     */
+    protected function getFieldAsArray(string $field): array
+    {
+        // Make sure to return only non-empty values:
+        $value = $this->fields[$field] ?? '';
+        if ('' === $value) {
+            return [];
+        }
+        // Avoid casting since the field can be a PropertyString too (and casting would return an array of object
+        // properties):
+        return is_array($value) ? $value : [$value];
     }
 }
