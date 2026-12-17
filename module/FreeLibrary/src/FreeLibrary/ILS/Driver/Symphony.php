@@ -426,9 +426,17 @@ class Symphony extends \VuFind\ILS\Driver\Symphony
                             if (empty($loc['sirsi_id'])) {
                                 continue;
                             }
+
+                            $display = $loc['name'] ?? $loc['sirsi_id'];
+                            $address = trim($loc['street_address'] ?? '');
+
+                            if ($address !== '') {
+                                $display .= " ($address)";
+                            }
+
                             $locations[] = [
                                 'locationID' => $loc['sirsi_id'],
-                                'locationDisplay' => $loc['name'] ?? $loc['sirsi_id'],
+                                'locationDisplay' => $display,
                             ];
                         }
 
