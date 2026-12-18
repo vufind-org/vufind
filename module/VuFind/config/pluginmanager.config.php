@@ -482,6 +482,7 @@ return [
             \VuFind\ServiceManager\ServiceInitializer::class,
         ],
         'aliases' => [
+            'altcha' => \VuFind\Captcha\Altcha::class,
             'demo' => \VuFind\Captcha\Demo::class,
             'dumb' => \VuFind\Captcha\Dumb::class,
             'image' => \VuFind\Captcha\Image::class,
