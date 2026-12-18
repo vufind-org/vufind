@@ -504,8 +504,7 @@ class FormTest extends \PHPUnit\Framework\TestCase
     public function testCommonFieldsValidation(): void
     {
         $form = $this->getMockTestForm('TestCommonFields');
-        // Both fields are required in commonFields, but the form overrides
-        // common_topic to be optional:
+        // Both fields are required in commonFields, but the form overrides common_topic to be optional:
         $form->setData(['common_topic' => 'foo']);
         $this->assertFalse($form->isValid());
         $form->setData(['common_message' => 'Hello']);
