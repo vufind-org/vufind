@@ -1,6 +1,9 @@
 <?php $suggestions = $this->recommend->getSuggestions(); ?>
 <?php if (!empty($suggestions)): ?>
   <div class="querySuggestions alert alert-info">
+     <p class="mb-0">
+      <?=sprintf($this->translate('nohit_ill_message'), '<a href="https://libwww.freelibrary.org/locations/departments/interlibrary-loan">Interlibrary Loan Department</a>')?>
+    </p>
     <h2><?=$this->transEsc('switchquery_intro')?></h2>
     <ul>
       <?php foreach ($suggestions as $desc => $query): ?>
