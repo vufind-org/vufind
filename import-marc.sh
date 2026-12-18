@@ -160,6 +160,12 @@ then
     find $SOLRJ_DIR -type l -exec rm {} \+
     REGENERATE_SOLRJ_DIR=1
   fi
+  # an empty directory is left behind when no Solr .jar files were found;
+  # try again in case Solr has been installed in the meantime:
+  if [ -z "$(ls -A "$SOLRJ_DIR")" ]
+  then
+    REGENERATE_SOLRJ_DIR=1
+  fi
 fi
 
 if [ ! -d "$SOLRJ_DIR" ]
@@ -172,8 +178,17 @@ if [ $REGENERATE_SOLRJ_DIR -eq 1 ]
 then
   for file in $VUFIND_HOME/solr/vendor/server/solr-webapp/webapp/WEB-INF/lib/solr*.jar $VUFIND_HOME/solr/vendor/server/solr-webapp/webapp/WEB-INF/lib/http*.jar
   do
+    # Newer Solr versions (10 and later) no longer ship http*.jar files in the
+    # webapp, so an unmatched glob pattern would be passed through literally by
+    # the shell; only link files that actually exist.
+    [ -e "$file" ] || continue
     ln -s $file $SOLRJ_DIR/`basename "$file"`
   done
+  if [ -z "$(ls -A "$SOLRJ_DIR")" ]
+  then
+    echo "WARNING: No SolrJ .jar files found in $VUFIND_HOME/solr/vendor/server/solr-webapp/webapp/WEB-INF/lib." >&2
+    echo "Is Solr installed? The import will probably fail." >&2
+  fi
 fi
 
 #####################################################
