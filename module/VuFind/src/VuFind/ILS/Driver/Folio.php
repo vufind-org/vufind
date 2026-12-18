@@ -874,10 +874,11 @@ class Folio extends AbstractAPI implements
                 ) as $location
             ) {
                 $name = $location->discoveryDisplayName ?? $location->name;
+                $folioName = $location->name;
                 $code = $location->code;
                 $isActive = $location->isActive ?? true;
                 $servicePointIds = $location->servicePointIds;
-                $locationMap[$location->id] = compact('name', 'code', 'isActive', 'servicePointIds');
+                $locationMap[$location->id] = compact('name', 'folioName', 'code', 'isActive', 'servicePointIds');
             }
             $this->putCachedData($cacheKey, $locationMap);
         }
@@ -889,12 +890,13 @@ class Folio extends AbstractAPI implements
      *
      * @param string $locationId UUID of item location
      *
-     * @return array with the display name and code of location
+     * @return array with the display name, FOLIO name, and code of location
      */
     protected function getLocationData($locationId)
     {
         $locationMap = $this->getLocations();
         $name = '';
+        $folioName = '';
         $code = '';
         $isActive = true;
         $servicePointIds = [];
@@ -910,13 +912,14 @@ class Folio extends AbstractAPI implements
             if ($locationResponse->isSuccess()) {
                 $location = json_decode($locationResponse->getBody());
                 $name = $location->discoveryDisplayName ?? $location->name;
+                $folioName = $location->name;
                 $code = $location->code;
                 $isActive = $location->isActive ?? $isActive;
                 $servicePointIds = $location->servicePointIds;
             }
         }
 
-        return compact('name', 'code', 'isActive', 'servicePointIds');
+        return compact('name', 'folioName', 'code', 'isActive', 'servicePointIds');
     }
 
     /**
@@ -2349,7 +2352,8 @@ class Folio extends AbstractAPI implements
     {
         $userQuery = '(requesterId == "' . $patron['id'] . '" '
             . 'or proxyUserId == "' . $patron['id'] . '")';
-        $query = ['query' => '(' . $userQuery . ' and status == Open*)'];
+        $excludeLocationsQuery = $this->getHoldsExcludeLocationsQuery();
+        $query = ['query' => '(' . $userQuery . ' and status == Open*' . $excludeLocationsQuery . ')'];
         $holds = [];
 
         if ($limit = $params['limit'] ?? null) {
@@ -2434,6 +2438,42 @@ class Folio extends AbstractAPI implements
         $count ??= count($holds);
 
         return ['count' => $count, 'records' => $holds];
+    }
+
+    /**
+     * Helper function to getMyHolds. Generate a query to exclude items from
+     * the results if their itemEffectiveLocation is one of a configured list.
+     * Could be used to exclude items that will also be retrieved in getMyILLRequests.
+     *
+     * @return string The subquery string, or empty string if no exclusions are configured.
+     */
+    protected function getHoldsExcludeLocationsQuery(): string
+    {
+        $excludeLocationCodes = $this->config['Holds']['list_exclude_location_codes'] ?? [];
+        if (!$excludeLocationCodes) {
+            return '';
+        }
+        $excludeLocationNames = array_map(
+            function ($locationCode) {
+                foreach ($this->getLocations() as $location) {
+                    if ($location['code'] == $locationCode) {
+                        return $location['folioName'];
+                    }
+                }
+                $this->logWarning('Cannot find location with code ' . $locationCode);
+                return '';
+            },
+            $excludeLocationCodes
+        );
+        $locationQuery = implode(
+            ' or ',
+            array_map(
+                fn ($locationName) => 'item.itemEffectiveLocationName == "' . $this->escapeCql($locationName) . '"',
+                $excludeLocationNames
+            )
+        );
+        // The leading space here is important, since this will be combined with a larger query:
+        return ' not (' . $locationQuery . ')';
     }
 
     /**
