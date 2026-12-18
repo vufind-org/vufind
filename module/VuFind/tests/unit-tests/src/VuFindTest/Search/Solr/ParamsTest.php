@@ -484,6 +484,21 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
+     * Test index sorting configuration.
+     *
+     * @return void
+     */
+    public function testIndexSortingConfiguration(): void
+    {
+        $facetConfig = ['Results_Settings' => ['sorted_by_index' => ['foo']]];
+        $configManager = $this->getMockConfigManager(['facets' => $facetConfig]);
+        $params = $this->getParams(mockConfigManager: $configManager);
+        $params->addFacet('foo');
+        $facetSettings = $params->getFacetSettings();
+        $this->assertEquals('index', $facetSettings['f.foo.facet.sort']);
+    }
+
+    /**
      * Get Params object.
      *
      * @param ?Options                $options           Options object (null to create)
