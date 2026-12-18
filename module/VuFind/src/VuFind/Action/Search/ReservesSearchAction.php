@@ -51,6 +51,7 @@ use VuFind\Search\ResultScroller;
 use VuFind\Search\SearchNormalizer;
 use VuFind\Search\SearchRunner;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Session\SessionContainerRegistry;
 use VuFind\View\Helper\Root\ResultFeed;
 use VuFindTheme\ThemeInfo;
 
@@ -85,6 +86,7 @@ class ReservesSearchAction extends AbstractSearchAndResultsAction
      * @param ThemeInfo                  $themeInfo                  Theme info
      * @param SearchHistory              $searchHistory              Search history
      * @param SearchOptionsPluginManager $searchOptionsPluginManager Search options plugin manager
+     * @param SessionContainerRegistry   $registry                   Registry for session containers
      * @param ReservesHelper             $reservesHelper             Reserves helper
      * @param Connection                 $ilsConnection              ILS connection
      */
@@ -109,6 +111,7 @@ class ReservesSearchAction extends AbstractSearchAndResultsAction
         ThemeInfo $themeInfo,
         SearchHistory $searchHistory,
         SearchOptionsPluginManager $searchOptionsPluginManager,
+        SessionContainerRegistry $registry,
         protected ReservesHelper $reservesHelper,
         protected Connection $ilsConnection,
     ) {
@@ -129,6 +132,7 @@ class ReservesSearchAction extends AbstractSearchAndResultsAction
             $themeInfo,
             $searchHistory,
             $searchOptionsPluginManager,
+            $registry,
         );
     }
 
