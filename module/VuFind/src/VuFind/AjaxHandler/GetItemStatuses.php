@@ -539,11 +539,10 @@ class GetItemStatuses extends AbstractBase implements
      * @param array[]             $holdings      The holdings to sort
      * @param array<string,mixed> $sortingFields Config on how to sort the fields
      *                                           (first values are prioritized for sorting)
-     * @param array               $extras        Extra data to be used by the sorting method
      */
-    protected function sortStatuses(array &$holdings, array $sortingFields, array $extras = []): void
+    protected function sortStatuses(array &$holdings, array $sortingFields): void
     {
-        usort($holdings, function ($a, $b) use ($sortingFields, $extras) {
+        usort($holdings, function ($a, $b) use ($sortingFields) {
             foreach ($sortingFields as $field => $order) {
                 if (isset($a[$field], $b[$field])) {
                     $result = $a[$field] <=> $b[$field];
@@ -554,7 +553,7 @@ class GetItemStatuses extends AbstractBase implements
                         $this->logError($message);
                     }
                     try {
-                        $result = call_user_func([$this, $field], $a, $b, $extras);
+                        $result = call_user_func([$this, $field], $a, $b);
                     } catch (Throwable $e) {
                         $this->logError(
                             'An error happened during call to function "' . $field . '" : '
