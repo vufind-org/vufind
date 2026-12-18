@@ -1,10 +1,17 @@
-<?php $results = $this->recommend->getResults(); ?>
+<?php
+  $results = $this->recommend->getResults();
+  $collapsed = $this->recommend->isCollapsed();
+?>
 <?php if (!empty($results)): ?>
   <ul class="list-group" id="side-panel-dpla">
-    <li class="list-group-item title<?php if ($this->recommend->isCollapsed()): ?> collapsed<?php endif ?>" data-bs-toggle="collapse" data-bs-target="#side-collapse-dpla">
+    <li
+      class="list-group-item title<?php if ($collapsed): ?> collapsed<?php endif ?>"
+      data-bs-toggle="collapse" data-bs-target="#side-collapse-dpla"
+      aria-expanded="<?= $collapsed ? 'false' : 'true' ?>" aria-controls="side-collapse-dpla"
+    >
       DPLA
     </li>
-    <div id="side-collapse-dpla" class="collapse<?php if (!$this->recommend->isCollapsed()): ?> show<?php endif ?>">
+    <div id="side-collapse-dpla" class="collapse<?php if (!$collapsed): ?> show<?php endif ?>">
     <?php foreach ($results as $item): ?>
       <li class="list-group-item">
         <a href="<?=$this->escapeHtmlAttr($item['link']) ?>" target="_blank"><?=$this->escapeHtml($item['title']) ?></a><br>
