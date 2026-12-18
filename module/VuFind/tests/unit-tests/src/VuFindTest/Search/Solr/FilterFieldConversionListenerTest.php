@@ -49,10 +49,8 @@ class FilterFieldConversionListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test attaching listener.
-     *
-     * @return void
      */
-    public function testAttach()
+    public function testAttach(): void
     {
         $listener = new FilterFieldConversionListener(['foo' => 'bar']);
         $mock = $this->createMock(\Laminas\EventManager\SharedEventManagerInterface::class);
@@ -67,10 +65,8 @@ class FilterFieldConversionListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the listener without setting an authorization service.
      * This should return an empty array.
-     *
-     * @return void
      */
-    public function testFilterTranslation()
+    public function testFilterTranslation(): void
     {
         $params   = new ParamBag(
             [

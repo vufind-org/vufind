@@ -46,10 +46,8 @@ class AbstractHandlerMapTest extends TestCase
 {
     /**
      * Test parameter preparation, defaults.
-     *
-     * @return void
      */
-    public function testPrepareDefaults()
+    public function testPrepareDefaults(): void
     {
         $map = $this->getMockBuilder(AbstractHandlerMap::class)
                 ->onlyMethods(['getDefaults', 'getAppends', 'getInvariants'])
@@ -77,10 +75,8 @@ class AbstractHandlerMapTest extends TestCase
 
     /**
      * Test parameter preparation, appends.
-     *
-     * @return void
      */
-    public function testPrepareAppends()
+    public function testPrepareAppends(): void
     {
         $map = $this->getMockBuilder(AbstractHandlerMap::class)
                 ->onlyMethods(['getDefaults', 'getAppends', 'getInvariants'])
@@ -103,10 +99,8 @@ class AbstractHandlerMapTest extends TestCase
 
     /**
      * Test parameter preparation, invariants.
-     *
-     * @return void
      */
-    public function testPrepareInvariants()
+    public function testPrepareInvariants(): void
     {
         $map = $this->getMockBuilder(AbstractHandlerMap::class)
                 ->onlyMethods(['getDefaults', 'getAppends', 'getInvariants'])

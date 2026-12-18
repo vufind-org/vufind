@@ -46,10 +46,8 @@ class ThemeInjectTemplateListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test prefix stripping.
-     *
-     * @return void
      */
-    public function testPrefixStripping()
+    public function testPrefixStripping(): void
     {
         $l = new InjectTemplateListener(['VuFind/']);
         // We should strip a registered prefix:
@@ -66,10 +64,8 @@ class ThemeInjectTemplateListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test camelcase handling.
-     *
-     * @return void
      */
-    public function testCamelCaseToLowerCase()
+    public function testCamelCaseToLowerCase(): void
     {
         $l = new InjectTemplateListener(['VuFind/']);
         $this->assertEquals(

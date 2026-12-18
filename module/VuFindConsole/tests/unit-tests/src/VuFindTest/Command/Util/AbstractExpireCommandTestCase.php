@@ -92,10 +92,8 @@ abstract class AbstractExpireCommandTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an illegal age parameter.
-     *
-     * @return void
      */
-    public function testIllegalAgeInput()
+    public function testIllegalAgeInput(): void
     {
         $service = $this->createMock($this->validServiceClass);
         $command = new $this->targetClass($service, 'foo');
@@ -114,10 +112,8 @@ abstract class AbstractExpireCommandTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the command expires rows correctly.
-     *
-     * @return void
      */
-    public function testSuccessfulExpiration()
+    public function testSuccessfulExpiration(): void
     {
         $date = new DateTime();
         $service = $this->createMock($this->validServiceClass);
@@ -152,10 +148,8 @@ abstract class AbstractExpireCommandTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Test correct behavior when no rows need to be expired.
-     *
-     * @return void
      */
-    public function testSuccessfulNonExpiration()
+    public function testSuccessfulNonExpiration(): void
     {
         $date = new DateTime();
         $service = $this->createMock($this->validServiceClass);

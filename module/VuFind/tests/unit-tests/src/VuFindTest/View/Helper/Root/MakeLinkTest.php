@@ -56,10 +56,8 @@ class MakeLinkTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
 
     /**
      * Test that responds to common inputs.
-     *
-     * @return void
      */
-    public function testLink()
+    public function testLink(): void
     {
         $helper = $this->getHelper();
 
@@ -81,10 +79,8 @@ class MakeLinkTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
 
     /**
      * Test that helper returns unescaped text when href is falsey.
-     *
-     * @return void
      */
-    public function testSpan()
+    public function testSpan(): void
     {
         $helper = $this->getHelper();
 
@@ -95,10 +91,8 @@ class MakeLinkTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
 
     /**
      * Test that responds to common inputs.
-     *
-     * @return void
      */
-    public function testAttributes()
+    public function testAttributes(): void
     {
         $helper = $this->getHelper();
 
@@ -144,10 +138,8 @@ class MakeLinkTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
 
     /**
      * Test escaping with other plugins.
-     *
-     * @return void
      */
-    public function testOptionEscaping()
+    public function testOptionEscaping(): void
     {
         $helper = $this->getHelper();
 
@@ -183,10 +175,8 @@ class MakeLinkTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
 
     /**
      * Test that helper obeys options.
-     *
-     * @return void
      */
-    public function testOptionProxy()
+    public function testOptionProxy(): void
     {
         $helper = $this->getHelper();
 

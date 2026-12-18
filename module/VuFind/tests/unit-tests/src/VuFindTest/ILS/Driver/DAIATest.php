@@ -148,10 +148,8 @@ class DAIATest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test.
-     *
-     * @return void
      */
-    public function testJSONgetStatus()
+    public function testJSONgetStatus(): void
     {
         $conn = $this->createConnector('daia.json');
         $conn->setConfig(
@@ -174,10 +172,8 @@ class DAIATest extends \VuFindTest\Unit\ILSDriverTestCase
 
     /**
      * Test.
-     *
-     * @return void
      */
-    public function testXMLgetStatus()
+    public function testXMLgetStatus(): void
     {
         $conn = $this->createConnector('daia.xml');
         $conn->setConfig(

@@ -54,10 +54,8 @@ class SetupThemeResourcesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the helper.
-     *
-     * @return void
      */
-    public function testHelper()
+    public function testHelper(): void
     {
         $escaper = new Escaper();
         $renderer = new PhpRenderer();
@@ -88,10 +86,8 @@ class SetupThemeResourcesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test configuration parsing.
-     *
-     * @return void
      */
-    public function testConfigParsing()
+    public function testConfigParsing(): void
     {
         $tests = [
             'foo:bar:baz' => ['foo', 'bar', 'baz'],

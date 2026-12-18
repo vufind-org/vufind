@@ -57,10 +57,8 @@ class SearchServiceTest extends TestCase
 
     /**
      * Test invoke action.
-     *
-     * @return void
      */
-    public function testInvoke()
+    public function testInvoke(): void
     {
         $service = $this->getService();
         $backend = $this->getBackend();
@@ -78,10 +76,8 @@ class SearchServiceTest extends TestCase
 
     /**
      * Test exception-throwing invoke action.
-     *
-     * @return void
      */
-    public function testInvokeException()
+    public function testInvokeException(): void
     {
         $this->expectException(BackendException::class);
         $this->expectExceptionMessage('test');
@@ -103,10 +99,8 @@ class SearchServiceTest extends TestCase
 
     /**
      * Test a failure to resolve using a command object.
-     *
-     * @return void
      */
-    public function testFailedResolveWithCommand()
+    public function testFailedResolveWithCommand(): void
     {
         $this->expectException(\VuFindSearch\Exception\RuntimeException::class);
         $this->expectExceptionMessage('Unable to resolve backend: getInfo, EDS');

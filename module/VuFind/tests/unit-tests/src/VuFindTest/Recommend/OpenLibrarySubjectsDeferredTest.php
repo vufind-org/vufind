@@ -44,10 +44,8 @@ class OpenLibrarySubjectsDeferredTest extends \VuFindTest\Unit\RecommendDeferred
 {
     /**
      * Test standard operation.
-     *
-     * @return void
      */
-    public function testStandardOperation()
+    public function testStandardOperation(): void
     {
         $mod = $this->getRecommend(OpenLibrarySubjectsDeferred::class);
         $this->assertEquals(

@@ -53,10 +53,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 {
     /**
      * Test that driver handles missing ILS driver configuration properly.
-     *
-     * @return void
      */
-    public function testMissingILSConfiguration()
+    public function testMissingILSConfiguration(): void
     {
         $driver = new MultiBackend(
             $this->getMockFailingConfigManager(new RuntimeException()),
@@ -72,10 +70,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      *  Tests that logging works correctly.
-     *
-     * @return void
      */
-    public function testLogging()
+    public function testLogging(): void
     {
         $objs = parent::testLogging();
 
@@ -89,10 +85,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getSourceFromParams.
-     *
-     * @return void
      */
-    public function testGetSourceFromParams()
+    public function testGetSourceFromParams(): void
     {
         $driver = $this->initDriver();
 
@@ -139,10 +133,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for addIdPrefixes.
-     *
-     * @return void
      */
-    public function testAddIdPrefixes()
+    public function testAddIdPrefixes(): void
     {
         $driver = $this->initDriver();
         $source = 'source';
@@ -223,10 +215,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for stripIdPrefixes.
-     *
-     * @return void
      */
-    public function testStripIdPrefixes()
+    public function testStripIdPrefixes(): void
     {
         $driver = $this->initDriver();
         $source = 'source';
@@ -306,10 +296,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for driverSupportsMethod.
-     *
-     * @return void
      */
-    public function testDriverSupportsMethod()
+    public function testDriverSupportsMethod(): void
     {
         $driver = $this->initDriver();
         $voyager = $this->getMockILS('Voyager', ['init']);
@@ -344,10 +332,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getHolding.
-     *
-     * @return void
      */
-    public function testGetHolding()
+    public function testGetHolding(): void
     {
         $ils1 = $this->getMockILS('Voyager', ['init', 'getHolding']);
         $ils1->expects($this->exactly(2))
@@ -404,10 +390,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getPurchaseHistory.
-     *
-     * @return void
      */
-    public function testGetPurchaseHistory()
+    public function testGetPurchaseHistory(): void
     {
         $driverReturn = ['purchases' => '123456'];
         $ILS = $this->getMockILS('Voyager', ['init', 'getPurchaseHistory']);
@@ -431,10 +415,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getLoginDrivers.
-     *
-     * @return void
      */
-    public function testGetLoginDrivers()
+    public function testGetLoginDrivers(): void
     {
         $driver = $this->initDriver();
 
@@ -444,10 +426,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getDefaultLoginDriver.
-     *
-     * @return void
      */
-    public function testGetDefaultLoginDriver()
+    public function testGetDefaultLoginDriver(): void
     {
         $driver = $this->initDriver();
 
@@ -478,10 +458,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getStatus.
-     *
-     * @return void
      */
-    public function testGetStatus()
+    public function testGetStatus(): void
     {
         $ILS = $this->getMockILS('Voyager', ['init', 'getStatus']);
         $ILS->expects($this->exactly(2))
@@ -523,10 +501,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getStatuses.
-     *
-     * @return void
      */
-    public function testGetStatuses()
+    public function testGetStatuses(): void
     {
         $ils1 = $this->getMockILS('Voyager', ['init', 'getStatuses']);
         $ils1->expects($this->exactly(2))
@@ -676,7 +652,7 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
      *
      * @return mixed A MultiBackend instance.
      */
-    public function testGetLocalId()
+    public function testGetLocalId(): void
     {
         $driver = $this->initDriver();
         $term = 'source.local';
@@ -687,10 +663,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
     /**
      * Test that MultiBackend can find and use the default ILS driver if parameters
      * don't include a detectable source id.
-     *
-     * @return void
      */
-    public function testDefaultDriver()
+    public function testDefaultDriver(): void
     {
         //Case: The parameters let it know what driver to use
         //Result: return the function results for that driver
@@ -743,10 +717,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getCourses without a default driver.
-     *
-     * @return void
      */
-    public function testGetCoursesNoDefault()
+    public function testGetCoursesNoDefault(): void
     {
         $driver = $this->initDriver();
 
@@ -757,10 +729,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getCourses with a default driver.
-     *
-     * @return void
      */
-    public function testGetCourses()
+    public function testGetCourses(): void
     {
         $expected = ['test' => 'true'];
         $driver = $this->initSimpleMethodTest(
@@ -779,10 +749,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getDepartments without a default driver.
-     *
-     * @return void
      */
-    public function testGetDepartmentsNoDefault()
+    public function testGetDepartmentsNoDefault(): void
     {
         $driver = $this->initDriver();
 
@@ -793,10 +761,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getDepartments.
-     *
-     * @return void
      */
-    public function testGetDepartments()
+    public function testGetDepartments(): void
     {
         $expected = ['test' => 'true'];
         $driver = $this->initSimpleMethodTest(
@@ -815,10 +781,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getInstructors without a default driver.
-     *
-     * @return void
      */
-    public function testGetInstructorsNoDefault()
+    public function testGetInstructorsNoDefault(): void
     {
         $driver = $this->initDriver();
 
@@ -829,10 +793,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getInstructors.
-     *
-     * @return void
      */
-    public function testGetInstructors()
+    public function testGetInstructors(): void
     {
         $expected = ['test' => 'true'];
         $driver = $this->initSimpleMethodTest(
@@ -851,10 +813,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for findReserves without a default driver.
-     *
-     * @return void
      */
-    public function testFindReservesNoDefault()
+    public function testFindReservesNoDefault(): void
     {
         $driver = $this->initDriver();
 
@@ -865,10 +825,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for findReserves.
-     *
-     * @return void
      */
-    public function testFindReserves()
+    public function testFindReserves(): void
     {
         $reservesReturn = [
             [
@@ -906,10 +864,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getMyProfile.
-     *
-     * @return void
      */
-    public function testGetMyProfile()
+    public function testGetMyProfile(): void
     {
         $expected1 = ['test' => '1'];
         $expected2 = ['test' => '2'];
@@ -935,10 +891,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
     /**
      * Test that MultiBackend can properly find a driver and pass
      * log in credentials to it.
-     *
-     * @return void
      */
-    public function testPatronLogin()
+    public function testPatronLogin(): void
     {
         $driver = $this->initDriver();
         $patronReturn = $this->getPatron('username');
@@ -972,10 +926,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getMyTransactions.
-     *
-     * @return void
      */
-    public function testGetMyTransactions()
+    public function testGetMyTransactions(): void
     {
         $expected1 = [['id' => 'd1.1']];
         $expected2 = [['id' => 'd2.1']];
@@ -1003,10 +955,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getRenewDetails.
-     *
-     * @return void
      */
-    public function testGetRenewDetails()
+    public function testGetRenewDetails(): void
     {
         $expected1 = [['id' => 'd1.1']];
         $expected2 = [['id' => 'd2.1']];
@@ -1044,10 +994,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for renewMyItems.
-     *
-     * @return void
      */
-    public function testRenewMyItems()
+    public function testRenewMyItems(): void
     {
         $expected1 = [
             ['id' => 'd1.1'],
@@ -1085,10 +1033,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getMyFines.
-     *
-     * @return void
      */
-    public function testGetMyFines()
+    public function testGetMyFines(): void
     {
         $expected1 = [['id' => 'd1.1']];
         $expected2 = [['id' => 'd2.1']];
@@ -1114,10 +1060,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getHoldLink.
-     *
-     * @return void
      */
-    public function testGetHoldLink()
+    public function testGetHoldLink(): void
     {
         $expected1 = 'http://driver1/1';
         $expected2 = 'http://driver2/1';
@@ -1143,10 +1087,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getMyHolds.
-     *
-     * @return void
      */
-    public function testGetMyHolds()
+    public function testGetMyHolds(): void
     {
         $expected1 = [['id' => 'd1.1']];
         $expected2 = [['id' => 'd2.1']];
@@ -1172,10 +1114,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getAccountBlocks.
-     *
-     * @return void
      */
-    public function testGetAccountBlocks()
+    public function testGetAccountBlocks(): void
     {
         $driver = $this->initSimpleMethodTest(
             $this->once(),
@@ -1202,10 +1142,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getRequestBlocks.
-     *
-     * @return void
      */
-    public function testGetRequestBlocks()
+    public function testGetRequestBlocks(): void
     {
         $driver = $this->initSimpleMethodTest(
             $this->once(),
@@ -1232,10 +1170,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getMyStorageRetrievalRequests.
-     *
-     * @return void
      */
-    public function testGetMyStorageRetrievalRequests()
+    public function testGetMyStorageRetrievalRequests(): void
     {
         $expected1 = [['id' => 'd1.1']];
         $expected2 = [['id' => 'd2.1']];
@@ -1273,10 +1209,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for checkRequestIsValid.
-     *
-     * @return void
      */
-    public function testCheckRequestIsValid()
+    public function testCheckRequestIsValid(): void
     {
         $ils1 = $this->getMockILS('Voyager', ['init', 'checkRequestIsValid']);
         $ils1->expects($this->once())
@@ -1359,10 +1293,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for checkStorageRetrievalRequestIsValid.
-     *
-     * @return void
      */
-    public function testCheckStorageRetrievalRequestIsValid()
+    public function testCheckStorageRetrievalRequestIsValid(): void
     {
         $expected1 = true;
         $expected2 = false;
@@ -1419,10 +1351,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getPickUpLocations.
-     *
-     * @return void
      */
-    public function testGetPickUpLocations()
+    public function testGetPickUpLocations(): void
     {
         $expected1 = [['locationID' => '1']];
         $expected2 = [['locationID' => '2']];
@@ -1467,10 +1397,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getDefaultPickUpLocation.
-     *
-     * @return void
      */
-    public function testGetDefaultPickUpLocation()
+    public function testGetDefaultPickUpLocation(): void
     {
         $expected1 = '1';
         $expected2 = '1';
@@ -1515,10 +1443,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getRequestGroups.
-     *
-     * @return void
      */
-    public function testGetRequestGroups()
+    public function testGetRequestGroups(): void
     {
         $expected1 = [['locationID' => '1']];
         $expected2 = [['locationID' => '2']];
@@ -1563,10 +1489,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getDefaultRequestGroup.
-     *
-     * @return void
      */
-    public function testGetDefaultRequestGroup()
+    public function testGetDefaultRequestGroup(): void
     {
         $expected1 = '1';
         $expected2 = '1';
@@ -1611,10 +1535,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for placeHold.
-     *
-     * @return void
      */
-    public function testPlaceHold()
+    public function testPlaceHold(): void
     {
         $expected1 = [
             'success' => true,
@@ -1676,10 +1598,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for cancelHolds.
-     *
-     * @return void
      */
-    public function testCancelHolds()
+    public function testCancelHolds(): void
     {
         $expected = [
             '1' => [
@@ -1734,10 +1654,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getCancelHoldDetails.
-     *
-     * @return void
      */
-    public function testGetCancelHoldDetails()
+    public function testGetCancelHoldDetails(): void
     {
         $expected = ['1', '2'];
         $driver = $this->initSimpleMethodTest(
@@ -1776,10 +1694,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for placeStorageRetrievalRequest.
-     *
-     * @return void
      */
-    public function testPlaceStorageRetrievalRequest()
+    public function testPlaceStorageRetrievalRequest(): void
     {
         $expected1 = [
             'success' => true,
@@ -1841,10 +1757,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for cancelStorageRetrievalRequests.
-     *
-     * @return void
      */
-    public function testCancelStorageRetrievalRequests()
+    public function testCancelStorageRetrievalRequests(): void
     {
         $expected = [
             '1' => [
@@ -1899,10 +1813,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getCancelStorageRetrievalRequestDetails.
-     *
-     * @return void
      */
-    public function testGetCancelStorageRetrievalRequestDetails()
+    public function testGetCancelStorageRetrievalRequestDetails(): void
     {
         $expected = ['1', '2'];
         $driver = $this->initSimpleMethodTest(
@@ -1936,10 +1848,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for checkILLRequestIsValid.
-     *
-     * @return void
      */
-    public function testCheckILLRequestIsValid()
+    public function testCheckILLRequestIsValid(): void
     {
         $expected1 = true;
         $expected2 = false;
@@ -1993,10 +1903,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getILLPickupLibraries.
-     *
-     * @return void
      */
-    public function testGetILLPickupLibraries()
+    public function testGetILLPickupLibraries(): void
     {
         $expected1 = [['locationID' => '1']];
         $expected2 = [['locationID' => '2']];
@@ -2037,10 +1945,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getILLPickupLocations.
-     *
-     * @return void
      */
-    public function testGetILLPickupLocations()
+    public function testGetILLPickupLocations(): void
     {
         $expected1 = [['locationID' => '1']];
         $expected2 = [['locationID' => '2']];
@@ -2085,10 +1991,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for placeILLRequest.
-     *
-     * @return void
      */
-    public function testPlaceILLRequest()
+    public function testPlaceILLRequest(): void
     {
         $expected1 = [
             'success' => true,
@@ -2146,10 +2050,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getMyILLRequests.
-     *
-     * @return void
      */
-    public function testGetMyILLRequests()
+    public function testGetMyILLRequests(): void
     {
         $expected1 = [['id' => 'd1.1']];
         $expected2 = [['id' => 'd2.1']];
@@ -2181,10 +2083,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for cancelILLRequests.
-     *
-     * @return void
      */
-    public function testCancelILLRequests()
+    public function testCancelILLRequests(): void
     {
         $expected = [
             '1' => [
@@ -2239,10 +2139,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getCancelILLRequestDetails.
-     *
-     * @return void
      */
-    public function testGetCancelILLRequestDetails()
+    public function testGetCancelILLRequestDetails(): void
     {
         $expected = ['1', '2'];
         $driver = $this->initSimpleMethodTest(
@@ -2276,10 +2174,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
 
     /**
      * Testing method for getConfig.
-     *
-     * @return void
      */
-    public function testGetConfig()
+    public function testGetConfig(): void
     {
         $expected1 = ['config' => 'ok1'];
         $expected2 = ['config' => 'ok2'];
@@ -2331,10 +2227,8 @@ class MultiBackendTest extends AbstractMultiDriverTestCase
     /**
      * Test that MultiBackend can properly tell whether or not
      * a driver is has contains a specified method.
-     *
-     * @return void
      */
-    public function testSupportsMethod()
+    public function testSupportsMethod(): void
     {
         //Set up the mock driver to be retrieved
         $ILS = $this->getMockILS('Voyager', ['setConfig', 'init']);

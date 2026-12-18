@@ -49,10 +49,8 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search.
-     *
-     * @return void
      */
-    public function testSearch()
+    public function testSearch(): void
     {
         $responseBody = $this->getFixture('proquestfsg/searchresult.xml');
         $connector = $this->getConnector(
@@ -72,10 +70,8 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search on invalid database key.
-     *
-     * @return void
      */
-    public function testSearchInvalidDatabase()
+    public function testSearchInvalidDatabase(): void
     {
         $responseBody = $this->getFixture('proquestfsg/searchresult.xml');
         $connector = $this->getConnector(
@@ -100,10 +96,8 @@ class ConnectorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getRecord.
-     *
-     * @return void
      */
-    public function testGetRecord()
+    public function testGetRecord(): void
     {
         $responseBody = $this->getFixture('proquestfsg/record.xml');
         $connector = $this->getConnector(

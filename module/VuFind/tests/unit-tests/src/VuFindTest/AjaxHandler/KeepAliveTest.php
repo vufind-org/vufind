@@ -45,10 +45,8 @@ class KeepAliveTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 {
     /**
      * Test the AJAX handler's basic response.
-     *
-     * @return void
      */
-    public function testResponse()
+    public function testResponse(): void
     {
         $sm = $this->container->createMock(ManagerInterface::class);
         $sm->expects($this->once())->method('getId');

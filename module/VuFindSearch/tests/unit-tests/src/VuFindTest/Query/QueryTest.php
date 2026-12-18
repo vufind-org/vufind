@@ -45,10 +45,8 @@ class QueryTest extends TestCase
 {
     /**
      * Test containsTerm() method.
-     *
-     * @return void
      */
-    public function testContainsTerm()
+    public function testContainsTerm(): void
     {
         $q = new Query('test query we<(ird and/or');
 
@@ -70,10 +68,8 @@ class QueryTest extends TestCase
 
     /**
      * Test replaceTerm() method.
-     *
-     * @return void
      */
-    public function testReplaceTerm()
+    public function testReplaceTerm(): void
     {
         $q = new Query('test query we<(ird and/or');
         $q->replaceTerm('we<(ird', 'we>(ird');
@@ -92,10 +88,8 @@ class QueryTest extends TestCase
     /**
      * Test replacing a term containing punctuation; this exercises a special case
      * in the code.
-     *
-     * @return void
      */
-    public function testReplacePunctuatedTerm()
+    public function testReplacePunctuatedTerm(): void
     {
         $q = new Query('this, that');
         $q->replaceTerm('this,', 'the other,');
@@ -105,10 +99,8 @@ class QueryTest extends TestCase
     /**
      * Test multiple replacements -- this simulates the scenario discussed in the
      * VUFIND-1423 JIRA ticket.
-     *
-     * @return void
      */
-    public function testMultipleReplacements()
+    public function testMultipleReplacements(): void
     {
         $normalizer = new \VuFind\Normalizer\DefaultSpellingNormalizer();
         $q = new Query('color code');
@@ -131,10 +123,8 @@ class QueryTest extends TestCase
 
     /**
      * Test normalization-related logic.
-     *
-     * @return void
      */
-    public function testNormalization()
+    public function testNormalization(): void
     {
         $q = new Query('this is a tést OF THINGS');
         $normalizer = new \VuFind\Normalizer\DefaultSpellingNormalizer();
@@ -155,10 +145,8 @@ class QueryTest extends TestCase
 
     /**
      * Test setHandler() method.
-     *
-     * @return void
      */
-    public function testSetHandler()
+    public function testSetHandler(): void
     {
         $q = new Query('foo', 'bar');
         $q->setHandler('baz');
@@ -167,10 +155,8 @@ class QueryTest extends TestCase
 
     /**
      * Test setOperator() method.
-     *
-     * @return void
      */
-    public function testSetOperator()
+    public function testSetOperator(): void
     {
         $q = new Query('foo', 'bar');
         $q->setOperator('baz');

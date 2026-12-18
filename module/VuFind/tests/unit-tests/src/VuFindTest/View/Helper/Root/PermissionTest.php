@@ -113,10 +113,8 @@ class PermissionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the message display.
-     *
-     * @return void
      */
-    public function testMessageDisplay()
+    public function testMessageDisplay(): void
     {
         $mockPdmMessage = $this->getMockPdm(
             [
@@ -136,10 +134,8 @@ class PermissionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the template display.
-     *
-     * @return void
      */
-    public function testTemplateDisplay()
+    public function testTemplateDisplay(): void
     {
         $this->expectException(\Laminas\View\Exception\RuntimeException::class);
 
@@ -161,10 +157,8 @@ class PermissionTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the template display with an existing template.
-     *
-     * @return void
      */
-    public function testExistingTemplateDisplay()
+    public function testExistingTemplateDisplay(): void
     {
         $mockPdm = $this->getMockPdm(
             [

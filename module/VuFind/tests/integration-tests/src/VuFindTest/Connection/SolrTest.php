@@ -58,10 +58,8 @@ class SolrTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Check AlphaBrowse "see also" functionality.
-     *
-     * @return void
      */
-    public function testAlphaBrowseSeeAlso()
+    public function testAlphaBrowseSeeAlso(): void
     {
         $solr = $this->getBackend();
         $extras = new ParamBag(['extras' => 'id']);
@@ -76,10 +74,8 @@ class SolrTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Check AlphaBrowse "use instead" functionality.
-     *
-     * @return void
      */
-    public function testAlphaBrowseUseInstead()
+    public function testAlphaBrowseUseInstead(): void
     {
         $solr = $this->getBackend();
         $extras = new ParamBag(['extras' => 'id']);
@@ -95,10 +91,8 @@ class SolrTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Check that expected Dewey values are present (tests VUFIND-701).
-     *
-     * @return void
      */
-    public function testDeweyValues()
+    public function testDeweyValues(): void
     {
         $solr = $this->getBackend();
         $extras = new ParamBag(['extras' => 'id']);
@@ -116,10 +110,8 @@ class SolrTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Check that the terms handler is working.
-     *
-     * @return void
      */
-    public function testTermsHandler()
+    public function testTermsHandler(): void
     {
         $solr = $this->getBackend();
         $currentPageInfo = $solr->terms('id', 'test', 1)->getFieldTerms('id');

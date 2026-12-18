@@ -45,10 +45,8 @@ class UserIpReaderTest extends \PHPUnit\Framework\TestCase
     /**
      * Test X-Real-IP; it should take priority over all other settings when
      * forwarding is allowed.
-     *
-     * @return void
      */
-    public function testMultipleHeaders()
+    public function testMultipleHeaders(): void
     {
         $params = [
             'HTTP_X_REAL_IP' => '1.2.3.4',
@@ -105,10 +103,8 @@ class UserIpReaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that filters are applied correctly.
-     *
-     * @return void
      */
-    public function testMultipleHeadersWithFilter()
+    public function testMultipleHeadersWithFilter(): void
     {
         // Run the same tests twice, once in "first" mode and once in "last" mode,
         // to make sure both cases are covered correctly (we use different parameters
@@ -131,10 +127,8 @@ class UserIpReaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that a single value is extracted correctly after a filter is applied.
-     *
-     * @return void
      */
-    public function testFilteredSingle()
+    public function testFilteredSingle(): void
     {
         // This is a contrived test because it is unlikely that you would really
         // want to extract the middle value of a list, but just making sure edge
@@ -155,10 +149,8 @@ class UserIpReaderTest extends \PHPUnit\Framework\TestCase
     /**
      * Test X-Forwarded-For (multi-value); the leftmost IP should take priority over
      * REMOTE_ADDR when forwarding is allowed.
-     *
-     * @return void
      */
-    public function testXForwardedForMultiValued()
+    public function testXForwardedForMultiValued(): void
     {
         $params = [
             'HTTP_X_FORWARDED_FOR' => '5.6.7.8, 9.10.11.12',
@@ -181,10 +173,8 @@ class UserIpReaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test what happens when only REMOTE_ADDR is provided.
-     *
-     * @return void
      */
-    public function testXForwardedForWithoutHeaders()
+    public function testXForwardedForWithoutHeaders(): void
     {
         $params = [
             'REMOTE_ADDR' => '127.0.0.1',

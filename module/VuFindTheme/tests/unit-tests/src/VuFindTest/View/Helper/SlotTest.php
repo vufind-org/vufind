@@ -44,10 +44,8 @@ class SlotTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test the helper.
-     *
-     * @return void
      */
-    public function testInstance()
+    public function testInstance(): void
     {
         $helper = $this->getHelper();
         $ret = $helper('test');
@@ -56,10 +54,8 @@ class SlotTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test get value of slot.
-     *
-     * @return void
      */
-    public function testGet()
+    public function testGet(): void
     {
         $helper = $this->getHelper();
 
@@ -75,10 +71,8 @@ class SlotTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting value of slot blocking later sets.
-     *
-     * @return void
      */
-    public function testSet()
+    public function testSet(): void
     {
         $helper = $this->getHelper();
 
@@ -121,10 +115,8 @@ class SlotTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test capturing echo with start and end.
-     *
-     * @return void
      */
-    public function testCapture()
+    public function testCapture(): void
     {
         $helper = $this->getHelper();
 
@@ -143,10 +135,8 @@ class SlotTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test clearing blocks and allowing for override.
-     *
-     * @return void
      */
-    public function testClear()
+    public function testClear(): void
     {
         $helper = $this->getHelper();
         $set1 = $helper('test')->set('ONE');
@@ -167,10 +157,8 @@ class SlotTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test prepending more to blocks.
-     *
-     * @return void
      */
-    public function testPrepend()
+    public function testPrepend(): void
     {
         $helper = $this->getHelper();
 
@@ -209,10 +197,8 @@ class SlotTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test appending more to blocks.
-     *
-     * @return void
      */
-    public function testAppend()
+    public function testAppend(): void
     {
         $helper = $this->getHelper();
 
@@ -251,10 +237,8 @@ class SlotTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test nested slots.
-     *
-     * @return void
      */
-    public function testNesting()
+    public function testNesting(): void
     {
         $helper = $this->getHelper();
 
@@ -273,10 +257,8 @@ class SlotTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test nested slots showing that children don't appear in parent without echo.
-     *
-     * @return void
      */
-    public function testNestingWithoutEcho()
+    public function testNestingWithoutEcho(): void
     {
         $helper = $this->getHelper();
 

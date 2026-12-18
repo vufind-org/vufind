@@ -94,10 +94,8 @@ class DedupeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that missing file yields an error message.
-     *
-     * @return void
      */
-    public function testWithMissingFile()
+    public function testWithMissingFile(): void
     {
         $command = new DedupeCommand();
         $commandTester = new CommandTester($command);
@@ -111,10 +109,8 @@ class DedupeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test success with command line arguments.
-     *
-     * @return void
      */
-    public function testSuccessWithArguments()
+    public function testSuccessWithArguments(): void
     {
         $outputFilename = '/fake/outfile';
         $command = $this->getMockCommand();
@@ -133,10 +129,8 @@ class DedupeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test success with interactive input.
-     *
-     * @return void
      */
-    public function testSuccessWithoutArguments()
+    public function testSuccessWithoutArguments(): void
     {
         $fixture = $this->getFixtureDir('VuFindConsole') . 'fileWithDuplicateLines';
         $outputFilename = '/fake/outfile';

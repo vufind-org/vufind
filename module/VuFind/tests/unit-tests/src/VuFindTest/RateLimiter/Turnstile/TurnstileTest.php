@@ -87,10 +87,8 @@ class TurnstileTest extends \PHPUnit\Framework\TestCase
     /**
      * Test validating and returning positive and negative results,
      * and test reporting that there was no prior result.
-     *
-     * @return void
      */
-    public function testValidateAndCacheResults()
+    public function testValidateAndCacheResults(): void
     {
         $policyId = 'policy1';
         $clientIp = '111.222.123.213';

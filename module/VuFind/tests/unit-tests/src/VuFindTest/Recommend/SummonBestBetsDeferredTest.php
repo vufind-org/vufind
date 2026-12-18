@@ -42,10 +42,8 @@ class SummonBestBetsDeferredTest extends \VuFindTest\Unit\RecommendDeferredTestC
 {
     /**
      * Test standard operation.
-     *
-     * @return void
      */
-    public function testStandardOperation()
+    public function testStandardOperation(): void
     {
         $this->assertEquals(
             'mod=SummonBestBets&params=lookfor&lookfor=foo',

@@ -429,10 +429,8 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getUniqueHtmlElementId.
-     *
-     * @return void
      */
-    public function testGetUniqueHtmlElementId()
+    public function testGetUniqueHtmlElementId(): void
     {
         $driver = $this->loadRecordFixture('testbug1.json');
         $record = $this->getRecord($driver);

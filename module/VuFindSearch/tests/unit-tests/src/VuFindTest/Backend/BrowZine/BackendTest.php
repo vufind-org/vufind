@@ -53,10 +53,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving a record (not supported).
-     *
-     * @return void
      */
-    public function testRetrieve()
+    public function testRetrieve(): void
     {
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('retrieve() not supported by BrowZine.');
@@ -68,10 +66,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test performing a search.
-     *
-     * @return void
      */
-    public function testSearch()
+    public function testSearch(): void
     {
         $conn = $this->getConnector('search');
         $back = new Backend($conn, $this->getRCFactory());
@@ -95,10 +91,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting a query builder.
-     *
-     * @return void
      */
-    public function testSetQueryBuilder()
+    public function testSetQueryBuilder(): void
     {
         $qb = new QueryBuilder();
         $back = new Backend($this->getConnector(), $this->getRCFactory());
@@ -108,10 +102,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generation of a default query builder.
-     *
-     * @return void
      */
-    public function testDefaultQueryBuilder()
+    public function testDefaultQueryBuilder(): void
     {
         $back = new Backend($this->getConnector(), $this->getRCFactory());
         $this->assertInstanceOf(QueryBuilder::class, $back->getQueryBuilder());
@@ -119,10 +111,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting a custom record collection factory.
-     *
-     * @return void
      */
-    public function testConstructorSetters()
+    public function testConstructorSetters(): void
     {
         $fact = $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
         $conn = $this->getConnector();
@@ -133,10 +123,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test construction of default record collection factory.
-     *
-     * @return void
      */
-    public function testDefaultRecordCollectionFactory()
+    public function testDefaultRecordCollectionFactory(): void
     {
         $back = new Backend($this->getConnector());
         $this->assertInstanceOf(RecordCollectionFactory::class, $back->getRecordCollectionFactory());

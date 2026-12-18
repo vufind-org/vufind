@@ -88,10 +88,8 @@ final class ListViewsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that we can add a comment from tab mode.
-     *
-     * @return void
      */
-    public function testCommentsInTabMode()
+    public function testCommentsInTabMode(): void
     {
         // Change the theme:
         $this->changeConfigs(
@@ -126,11 +124,9 @@ final class ListViewsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that we can add a comment from accordion mode.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testCommentsInTabMode')]
-    public function testCommentsInAccordionMode()
+    public function testCommentsInAccordionMode(): void
     {
         // Change the theme:
         $this->changeConfigs(
@@ -159,10 +155,8 @@ final class ListViewsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that we can save a favorite from tab mode.
-     *
-     * @return void
      */
-    public function testFavoritesInTabMode()
+    public function testFavoritesInTabMode(): void
     {
         // Change the theme:
         $this->changeConfigs(
@@ -190,11 +184,9 @@ final class ListViewsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that we can save a favorite from accordion mode.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testFavoritesInTabMode')]
-    public function testFavoritesInAccordionMode()
+    public function testFavoritesInAccordionMode(): void
     {
         // Change the theme:
         $this->changeConfigs(
@@ -262,10 +254,8 @@ final class ListViewsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test localStorage saving from tab mode.
-     *
-     * @return void
      */
-    public function testSavedOpenInTabsMode()
+    public function testSavedOpenInTabsMode(): void
     {
         // Change the theme:
         $this->changeConfigs(
@@ -276,10 +266,8 @@ final class ListViewsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test localStorage saving from accordion mode.
-     *
-     * @return void
      */
-    public function testSavedOpenInAccordionMode()
+    public function testSavedOpenInAccordionMode(): void
     {
         // Change the theme:
         $this->changeConfigs(

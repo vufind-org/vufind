@@ -92,10 +92,8 @@ class BlendedSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test disabled blended search.
-     *
-     * @return void
      */
-    public function testDisabledSearch()
+    public function testDisabledSearch(): void
     {
         // Disable logging of a known exception:
         $this->changeConfigs(

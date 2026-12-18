@@ -61,10 +61,8 @@ class SymphonyTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that driver complains about invalid base URL configuration.
-     *
-     * @return void
      */
-    public function testBadBaseUrl()
+    public function testBadBaseUrl(): void
     {
         // Without SOAP functionality, we can't proceed:
         if (!class_exists('SoapClient')) {

@@ -136,10 +136,8 @@ class LinkResolverTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test a link in the search results (default behavior, click required).
-     *
-     * @return void
      */
-    public function testLinkInSearchResults()
+    public function testLinkInSearchResults(): void
     {
         // Set up configs
         $this->changeConfigs(
@@ -160,10 +158,8 @@ class LinkResolverTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test a link in the search results (optional autoloading enabled).
-     *
-     * @return void
      */
-    public function testLinkInSearchResultsWithAutoloading()
+    public function testLinkInSearchResultsWithAutoloading(): void
     {
         // Set up configs
         $this->changeConfigs(
@@ -183,10 +179,8 @@ class LinkResolverTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that link is missing from the record page by default.
-     *
-     * @return void
      */
-    public function testLinkOnRecordPageWithDefaultConfig()
+    public function testLinkOnRecordPageWithDefaultConfig(): void
     {
         // By default, no OpenURL on record page:
         $page = $this->setupRecordPage();
@@ -195,10 +189,8 @@ class LinkResolverTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test a link on the record page (in core metadata).
-     *
-     * @return void
      */
-    public function testLinkOnRecordPageWithLinkInCore()
+    public function testLinkOnRecordPageWithLinkInCore(): void
     {
         // By default, no OpenURL on record page:
         $page = $this->setupRecordPage(['show_in_record' => true]);
@@ -207,10 +199,8 @@ class LinkResolverTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test a link on the record page (in holdings tab).
-     *
-     * @return void
      */
-    public function testLinkOnRecordPageWithLinkInHoldings()
+    public function testLinkOnRecordPageWithLinkInHoldings(): void
     {
         // By default, no OpenURL on record page:
         $page = $this->setupRecordPage(['show_in_holdings' => true]);

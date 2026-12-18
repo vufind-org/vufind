@@ -46,10 +46,8 @@ class ServerParamTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test single option with matching string.
-     *
-     * @return void
      */
-    public function testStringTrue()
+    public function testStringTrue(): void
     {
         $this->checkServerParams(
             ['testheader' => 'testvalue'],
@@ -60,10 +58,8 @@ class ServerParamTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test option array with matching string.
-     *
-     * @return void
      */
-    public function testArrayTrue()
+    public function testArrayTrue(): void
     {
         $this->checkServerParams(
             ['testheader' => 'testvalue'],
@@ -74,10 +70,8 @@ class ServerParamTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test multiple options with matching headers.
-     *
-     * @return void
      */
-    public function testOptionsAndTrue()
+    public function testOptionsAndTrue(): void
     {
         $this->checkServerParams(
             ['testheader1' => 'testvalue1', 'testheader2' => 'testvalue2'],
@@ -88,10 +82,8 @@ class ServerParamTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test multiple options with no matching header.
-     *
-     * @return void
      */
-    public function testOptionsAndFalse()
+    public function testOptionsAndFalse(): void
     {
         $this->checkServerParams(
             ['testheader1' => 'testvalue1'],
@@ -102,10 +94,8 @@ class ServerParamTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test option with multiple values and matching header.
-     *
-     * @return void
      */
-    public function testOptionValuesOrTrue()
+    public function testOptionValuesOrTrue(): void
     {
         $this->checkServerParams(
             ['testheader' => 'testvalue1'],
@@ -116,10 +106,8 @@ class ServerParamTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test option with multiple values and no matching header.
-     *
-     * @return void
      */
-    public function testOptionValuesOrFalse()
+    public function testOptionValuesOrFalse(): void
     {
         $this->checkServerParams(
             ['testheader' => 'testvalue'],
@@ -130,10 +118,8 @@ class ServerParamTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test option with regex modifier and matching header.
-     *
-     * @return void
      */
-    public function testOptionRegexTrue()
+    public function testOptionRegexTrue(): void
     {
         $this->checkServerParams(
             ['testheader' => 'testvalue'],
@@ -144,10 +130,8 @@ class ServerParamTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test option with regex modifier and no matching header.
-     *
-     * @return void
      */
-    public function testOptionRegexFalse()
+    public function testOptionRegexFalse(): void
     {
         $this->checkServerParams(
             ['testheader' => 'testvalue'],
@@ -158,10 +142,8 @@ class ServerParamTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test option with not modifier and matching header.
-     *
-     * @return void
      */
-    public function testOptionNotTrue()
+    public function testOptionNotTrue(): void
     {
         $this->checkServerParams(
             ['testheader' => 'testvalue'],
@@ -172,10 +154,8 @@ class ServerParamTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test option with not modifier and no matching header.
-     *
-     * @return void
      */
-    public function testOptionNotFalse()
+    public function testOptionNotFalse(): void
     {
         $this->checkServerParams(
             ['testheader' => 'testvalue'],
@@ -186,10 +166,8 @@ class ServerParamTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test option with not regex modifier and matching header.
-     *
-     * @return void
      */
-    public function testOptionNotRegexTrue()
+    public function testOptionNotRegexTrue(): void
     {
         $this->checkServerParams(
             ['testheader' => 'testvalue'],
@@ -200,10 +178,8 @@ class ServerParamTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test option with not regex modifier and no matching header.
-     *
-     * @return void
      */
-    public function testOptionNotRegexFalse()
+    public function testOptionNotRegexFalse(): void
     {
         $this->checkServerParams(
             ['testheader' => 'testvalue'],

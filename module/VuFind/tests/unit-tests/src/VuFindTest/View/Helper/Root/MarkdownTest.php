@@ -65,10 +65,8 @@ class MarkdownTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test basic markdown conversion.
-     *
-     * @return void
      */
-    public function testMarkdown()
+    public function testMarkdown(): void
     {
         $markdown = "# Main heading\n## Second heading";
         $html = "<h1>Main heading</h1>\n<h2>Second heading</h2>\n";

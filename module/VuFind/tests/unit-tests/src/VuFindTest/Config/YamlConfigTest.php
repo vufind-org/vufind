@@ -52,10 +52,8 @@ class YamlConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading of a config.
-     *
-     * @return void
      */
-    public function testSearchSpecsRead()
+    public function testSearchSpecsRead(): void
     {
         // The searchspecs config should define author dismax fields (among many
         // other things).
@@ -66,10 +64,8 @@ class YamlConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading of a non-existent config.
-     *
-     * @return void
      */
-    public function testMissingFileRead()
+    public function testMissingFileRead(): void
     {
         $configManager = $this->getContainerWithConfigRelatedServices()->get(ConfigManagerInterface::class);
         $specs = $configManager->getConfigArray('notreallyasearchspecs');
@@ -78,10 +74,8 @@ class YamlConfigTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test @parent_yaml directive.
-     *
-     * @return void
      */
-    public function testParentYaml()
+    public function testParentYaml(): void
     {
         $configManager = $this->getContainerWithConfigRelatedServices(
             baseDir: $this->getFixtureDir() . 'configs/inheritance'

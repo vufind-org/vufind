@@ -46,20 +46,16 @@ class EITTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getAllSubjectHeadings for a record.
-     *
-     * @return void
      */
-    public function testGetAllSubjectHeadings()
+    public function testGetAllSubjectHeadings(): void
     {
         $this->assertEquals([], $this->getDriver()->getAllSubjectHeadings());
     }
 
     /**
      * Test getBreadcrumb for a record.
-     *
-     * @return void
      */
-    public function testGetBreadcrumb()
+    public function testGetBreadcrumb(): void
     {
         $driver = $this->getDriver();
         $this->assertEquals('', $driver->getBreadcrumb());
@@ -67,50 +63,40 @@ class EITTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getCleanISSN for a record.
-     *
-     * @return void
      */
-    public function testGetCleanISSN()
+    public function testGetCleanISSN(): void
     {
         $this->assertEquals(false, $this->getDriver()->getCleanISSN());
     }
 
     /**
      * Test getFormats for a record.
-     *
-     * @return void
      */
-    public function testGetFormats()
+    public function testGetFormats(): void
     {
         $this->assertEquals([], $this->getDriver()->getFormats());
     }
 
     /**
      * Test getPrimaryAuthors for a record.
-     *
-     * @return void
      */
-    public function testGetPrimaryAuthors()
+    public function testGetPrimaryAuthors(): void
     {
         $this->assertEquals([], $this->getDriver()->getPrimaryAuthors());
     }
 
     /**
      * Test getPublicationDates for a record.
-     *
-     * @return void
      */
-    public function testGetPublicationDates()
+    public function testGetPublicationDates(): void
     {
         $this->assertEquals([], $this->getDriver()->getPublicationDates());
     }
 
     /**
      * Test getPublishers for a record.
-     *
-     * @return void
      */
-    public function testGetPublishers()
+    public function testGetPublishers(): void
     {
         $overrides = [
             'header' => [

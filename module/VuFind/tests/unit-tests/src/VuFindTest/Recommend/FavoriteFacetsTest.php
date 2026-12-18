@@ -47,10 +47,8 @@ class FavoriteFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test facet initialization with disabled tags.
-     *
-     * @return void
      */
-    public function testFacetInitWithDisabledTags()
+    public function testFacetInitWithDisabledTags(): void
     {
         $results = $this->getMockResults();
         $params = $results->getParams();
@@ -60,10 +58,8 @@ class FavoriteFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test facet initialization with enabled tags.
-     *
-     * @return void
      */
-    public function testFacetInitWithEnabledTags()
+    public function testFacetInitWithEnabledTags(): void
     {
         $results = $this->getMockResults();
         $params = $results->getParams();

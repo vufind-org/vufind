@@ -256,10 +256,8 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test an identifier link lookup in two handlers, with "first" mode turned on by default.
-     *
-     * @return void
      */
-    public function testFirstDefaultLookup()
+    public function testFirstDefaultLookup(): void
     {
         // Set up config manager:
         $this->setupConfig(['IdentifierLinks' => ['resolver' => 'foo,foo2']]);
@@ -294,10 +292,8 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test an identifier link lookup in two handlers, with "first" mode turned on explicitly.
-     *
-     * @return void
      */
-    public function testFirstExplicitLookup()
+    public function testFirstExplicitLookup(): void
     {
         // Set up config manager:
         $this->setupConfig(
@@ -335,10 +331,8 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
     /**
      * Test an identifier link lookup in two handlers, with "first" mode turned on explicitly,
      * where each handler returns results for a different DOI.
-     *
-     * @return void
      */
-    public function testFirstExplicitLookupMultipleDOIs()
+    public function testFirstExplicitLookupMultipleDOIs(): void
     {
         // Set up config manager:
         $this->setupConfig(
@@ -388,10 +382,8 @@ class IdentifierLinksLookupTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test an identifier link lookup in two handlers, with "merge" mode turned on.
-     *
-     * @return void
      */
-    public function testMergeLookup()
+    public function testMergeLookup(): void
     {
         // Set up config manager:
         $this->setupConfig(

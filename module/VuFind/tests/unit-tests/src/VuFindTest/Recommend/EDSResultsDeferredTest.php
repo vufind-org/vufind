@@ -42,10 +42,8 @@ class EDSResultsDeferredTest extends \VuFindTest\Unit\RecommendDeferredTestCase
 {
     /**
      * Test standard operation.
-     *
-     * @return void
      */
-    public function testStandardOperation()
+    public function testStandardOperation(): void
     {
         $mod = $this->getRecommend(
             \VuFind\Recommend\EDSResultsDeferred::class,
@@ -61,10 +59,8 @@ class EDSResultsDeferredTest extends \VuFindTest\Unit\RecommendDeferredTestCase
     /**
      * Test behavior when lookfor is an array (unexpected, but possible through
      * query manipulation).
-     *
-     * @return void
      */
-    public function testLookforArray()
+    public function testLookforArray(): void
     {
         $mod = $this->getRecommend(
             \VuFind\Recommend\EDSResultsDeferred::class,

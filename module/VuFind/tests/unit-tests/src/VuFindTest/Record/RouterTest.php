@@ -46,10 +46,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test routing with driver object.
-     *
-     * @return void
      */
-    public function testRoutingWithDriver()
+    public function testRoutingWithDriver(): void
     {
         $driver = $this->getDriver();
         $router = $this->getRouter();
@@ -67,10 +65,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test routing with source|id string.
-     *
-     * @return void
      */
-    public function testRoutingWithString()
+    public function testRoutingWithString(): void
     {
         $router = $this->getRouter();
         $this->assertEquals(
@@ -87,10 +83,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test tab routing with source|id string.
-     *
-     * @return void
      */
-    public function testTabRoutingWithString()
+    public function testTabRoutingWithString(): void
     {
         $router = $this->getRouter();
         $this->assertEquals(
@@ -107,10 +101,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test collection special case with source|id string.
-     *
-     * @return void
      */
-    public function testCollectionSpecialCaseWithString()
+    public function testCollectionSpecialCaseWithString(): void
     {
         $router = $this->getRouter(['Collections' => ['collections' => true]]);
         $this->assertEquals(
@@ -128,10 +120,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test routing with source|id string including percent signs.
-     *
-     * @return void
      */
-    public function testRoutingWithIDContainingPercent()
+    public function testRoutingWithIDContainingPercent(): void
     {
         $router = $this->getRouter();
         $this->assertEquals(
@@ -148,10 +138,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test collection special case with id string having no source prefix.
-     *
-     * @return void
      */
-    public function testCollectionSpecialCaseWithStringMissingSource()
+    public function testCollectionSpecialCaseWithStringMissingSource(): void
     {
         $router = $this->getRouter(['Collections' => ['collections' => true]]);
         $this->assertEquals(
@@ -169,10 +157,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test collection special case with driver.
-     *
-     * @return void
      */
-    public function testCollectionSpecialCaseWithDriver()
+    public function testCollectionSpecialCaseWithDriver(): void
     {
         $driver = $this->getDriver();
         $driver->expects($this->once())
@@ -194,10 +180,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test routing with id string having no source prefix.
-     *
-     * @return void
      */
-    public function testRoutingWithStringMissingSource()
+    public function testRoutingWithStringMissingSource(): void
     {
         $router = $this->getRouter();
         $this->assertEquals(
@@ -214,10 +198,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test action routing with driver object.
-     *
-     * @return void
      */
-    public function testActionRoutingWithDriver()
+    public function testActionRoutingWithDriver(): void
     {
         $driver = $this->getDriver();
         $router = $this->getRouter();

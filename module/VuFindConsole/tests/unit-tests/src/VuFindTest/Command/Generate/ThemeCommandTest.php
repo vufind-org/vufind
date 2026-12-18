@@ -47,10 +47,8 @@ class ThemeCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test the simplest possible success case.
-     *
-     * @return void
      */
-    public function testSuccessWithMinimalParameters()
+    public function testSuccessWithMinimalParameters(): void
     {
         $config = [];
         $generator = $this->getMockGenerator();
@@ -74,10 +72,8 @@ class ThemeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a failure scenario.
-     *
-     * @return void
      */
-    public function testFailure()
+    public function testFailure(): void
     {
         $config = [];
         $generator = $this->getMockGenerator();

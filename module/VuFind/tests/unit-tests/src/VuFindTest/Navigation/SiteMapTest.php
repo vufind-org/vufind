@@ -46,10 +46,8 @@ class SiteMapTest extends AbstractSectionTestCase
     /**
      * Test that the default configuration file matches the default
      * configuration returned by the section class.
-     *
-     * @return void
      */
-    public function testDefaultConfiguration()
+    public function testDefaultConfiguration(): void
     {
         $container = $this->getContainerWithSectionRelatedServices();
         $this->assertEquals(
@@ -61,10 +59,8 @@ class SiteMapTest extends AbstractSectionTestCase
     /**
      * Test that the menu is the default menu if configuration is missing and
      * that the section key in the default configuration is working.
-     *
-     * @return void
      */
-    public function testMissingConfigurationAndSectionKey()
+    public function testMissingConfigurationAndSectionKey(): void
     {
         $container = $this->getContainerWithSectionRelatedServices();
         $this->assertEquals(
@@ -75,10 +71,8 @@ class SiteMapTest extends AbstractSectionTestCase
 
     /**
      * Test that a section key specifying a SiteMap plugin section is caught.
-     *
-     * @return void
      */
-    public function testSectionKeySpecifyingSiteMap()
+    public function testSectionKeySpecifyingSiteMap(): void
     {
         $this->expectExceptionMessage('Specifying SiteMap plugin sections is not possible');
         $container = $this->getContainerWithSectionRelatedServices();
@@ -92,10 +86,8 @@ class SiteMapTest extends AbstractSectionTestCase
 
     /**
      * Test that clashing group keys are caught when section key is used.
-     *
-     * @return void
      */
-    public function testClashingGroupKeysFromUsingSectionKey()
+    public function testClashingGroupKeysFromUsingSectionKey(): void
     {
         $this->expectExceptionMessage('Group key clash in configuration: Header');
         $container = $this->getContainerWithSectionRelatedServices();

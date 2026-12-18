@@ -47,10 +47,8 @@ class ThemeCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test that missing parameters yield an error message.
-     *
-     * @return void
      */
-    public function testWithoutParameters()
+    public function testWithoutParameters(): void
     {
         $this->expectException(
             \Symfony\Component\Console\Exception\RuntimeException::class
@@ -65,10 +63,8 @@ class ThemeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the simplest possible success case.
-     *
-     * @return void
      */
-    public function testSuccessWithMinimalParameters()
+    public function testSuccessWithMinimalParameters(): void
     {
         $compiler = $this->getMockCompiler(['compile']);
         $compiler->expects($this->once())->method('compile')
@@ -89,10 +85,8 @@ class ThemeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Simulate failure caused by existing theme and no '--force' option.
-     *
-     * @return void
      */
-    public function testFailureWithMissingForce()
+    public function testFailureWithMissingForce(): void
     {
         $compiler = $this->getMockCompiler(['compile', 'getLastError']);
         $compiler->expects($this->once())->method('compile')
@@ -120,10 +114,8 @@ class ThemeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Simulate success with '--force' option.
-     *
-     * @return void
      */
-    public function testSuccessWithForceOption()
+    public function testSuccessWithForceOption(): void
     {
         $compiler = $this->getMockCompiler(['compile']);
         $compiler->expects($this->once())->method('compile')

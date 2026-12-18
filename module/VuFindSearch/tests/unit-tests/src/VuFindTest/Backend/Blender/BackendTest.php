@@ -652,10 +652,8 @@ class BackendTest extends TestCase
 
     /**
      * Test getRecordCollectionFactory.
-     *
-     * @return void
      */
-    public function testGetRecordCollectionFactory()
+    public function testGetRecordCollectionFactory(): void
     {
         $this->expectExceptionMessage(
             'getRecordCollectionFactory not supported in Blender'
@@ -698,10 +696,8 @@ class BackendTest extends TestCase
 
     /**
      * Test search with a total failure.
-     *
-     * @return void
      */
-    public function testSearchTotalFailure()
+    public function testSearchTotalFailure(): void
     {
         $backend = $this->getBackend(
             null,

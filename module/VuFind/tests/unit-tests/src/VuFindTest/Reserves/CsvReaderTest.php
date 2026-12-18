@@ -46,10 +46,8 @@ class CsvReaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getInstructors().
-     *
-     * @return void
      */
-    public function testGetInstructors()
+    public function testGetInstructors(): void
     {
         $instructors = [
             'Mr. English' => 'Mr. English',
@@ -62,10 +60,8 @@ class CsvReaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getCourses().
-     *
-     * @return void
      */
-    public function testGetCourses()
+    public function testGetCourses(): void
     {
         $courses = [
             'English 101' => 'English 101',
@@ -78,10 +74,8 @@ class CsvReaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getDepartments().
-     *
-     * @return void
      */
-    public function testGetDepartments()
+    public function testGetDepartments(): void
     {
         $departments = [
             'English' => 'English',
@@ -94,10 +88,8 @@ class CsvReaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getReserves().
-     *
-     * @return void
      */
-    public function testGetReserves()
+    public function testGetReserves(): void
     {
         $reserves = [
             [
@@ -124,10 +116,8 @@ class CsvReaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getErrors().
-     *
-     * @return void
      */
-    public function testGetErrors()
+    public function testGetErrors(): void
     {
         $reader = $this->getReader();
         $reader->getReserves();
@@ -138,10 +128,8 @@ class CsvReaderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test loading an empty file.
-     *
-     * @return void
      */
-    public function testEmptyFile()
+    public function testEmptyFile(): void
     {
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('Could not find valid data. Details:');

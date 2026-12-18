@@ -42,10 +42,8 @@ class SearchViewsTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Test that AJAX availability status is working in grid view.
-     *
-     * @return void
      */
-    public function testGridAjaxStatus()
+    public function testGridAjaxStatus(): void
     {
         $this->changeConfigs(
             ['searches' => ['Views' => ['list' => 'List', 'grid' => 'Grid']]]

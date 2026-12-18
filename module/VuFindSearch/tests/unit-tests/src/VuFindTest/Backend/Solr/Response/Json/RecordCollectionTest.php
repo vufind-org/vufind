@@ -47,10 +47,8 @@ class RecordCollectionTest extends TestCase
 {
     /**
      * Test that the object returns appropriate defaults for missing elements.
-     *
-     * @return void
      */
-    public function testDefaults()
+    public function testDefaults(): void
     {
         $coll = new RecordCollection([]);
         $this->assertInstanceOf(Spellcheck::class, $coll->getSpellcheck());
@@ -66,10 +64,8 @@ class RecordCollectionTest extends TestCase
     /**
      * Test that the object returns appropriate defaults when given a null response
      * element.
-     *
-     * @return void
      */
-    public function testDefaultsWithNullResponse()
+    public function testDefaultsWithNullResponse(): void
     {
         $coll = new RecordCollection(['response' => null]);
         $this->assertInstanceOf(Spellcheck::class, $coll->getSpellcheck());
@@ -84,10 +80,8 @@ class RecordCollectionTest extends TestCase
 
     /**
      * Test that the object handles offsets properly.
-     *
-     * @return void
      */
-    public function testOffsets()
+    public function testOffsets(): void
     {
         $coll = new RecordCollection(
             [
@@ -105,10 +99,8 @@ class RecordCollectionTest extends TestCase
 
     /**
      * Test spelling query retrieval.
-     *
-     * @return void
      */
-    public function testSpellingQuery()
+    public function testSpellingQuery(): void
     {
         $input = [
             'responseHeader' => [
@@ -127,10 +119,8 @@ class RecordCollectionTest extends TestCase
 
     /**
      * Test spelling suggestion retrieval.
-     *
-     * @return void
      */
-    public function testSpellingSuggestions()
+    public function testSpellingSuggestions(): void
     {
         $input = [
             'spellcheck' => [
@@ -165,10 +155,8 @@ class RecordCollectionTest extends TestCase
 
     /**
      * Test the replace method.
-     *
-     * @return void
      */
-    public function testReplace()
+    public function testReplace(): void
     {
         $coll = new RecordCollection([]);
         $r1 = new TestHarness();
@@ -185,10 +173,8 @@ class RecordCollectionTest extends TestCase
 
     /**
      * Test the shuffle method.
-     *
-     * @return void
      */
-    public function testShuffle()
+    public function testShuffle(): void
     {
         // Since shuffle is random, there is no 100% reliable way to test its
         // behavior, but we can at least test that it doesn't corrupt anything.
@@ -212,10 +198,8 @@ class RecordCollectionTest extends TestCase
 
     /**
      * Test that the object handles offsets properly.
-     *
-     * @return void
      */
-    public function testAdd()
+    public function testAdd(): void
     {
         $coll = new RecordCollection(
             [
@@ -236,10 +220,8 @@ class RecordCollectionTest extends TestCase
 
     /**
      * Test facet methods.
-     *
-     * @return void
      */
-    public function testFacets()
+    public function testFacets(): void
     {
         $coll = new RecordCollection(
             [

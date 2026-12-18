@@ -50,10 +50,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that getConnector works.
-     *
-     * @return void
      */
-    public function testGetConnector()
+    public function testGetConnector(): void
     {
         $connector = $this->getMockBuilder(\VuFindSearch\Backend\Pazpar2\Connector::class)
             ->setConstructorArgs(['http://fake', $this->createMock(\Laminas\Http\Client::class)])
@@ -67,10 +65,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test performing a search.
-     *
-     * @return void
      */
-    public function testSearch()
+    public function testSearch(): void
     {
         $conn = $this->getConnectorMock(['search', 'show', 'stat']);
         $conn->expects($this->once())
@@ -106,10 +102,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setter.
-     *
-     * @return void
      */
-    public function testSetSearchProgressTarget()
+    public function testSetSearchProgressTarget(): void
     {
         $back = new Backend($this->getConnectorMock());
         $back->setSearchProgressTarget(0.75);
@@ -118,10 +112,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setter.
-     *
-     * @return void
      */
-    public function testSetMaxQueryTime()
+    public function testSetMaxQueryTime(): void
     {
         $back = new Backend($this->getConnectorMock());
         $back->setMaxQueryTime(3);
