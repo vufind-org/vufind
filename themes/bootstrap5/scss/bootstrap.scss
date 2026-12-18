@@ -110,24 +110,25 @@
  */
 
 html { font-size: 14px; } // Root font size from Bootstrap, allows consistent use of rem units
-a,
-label,
-select,
-input[type="checkbox"] { cursor: pointer; }
 
-// Set up our own margins for headings
-h1, .h1,
-h2, .h2,
-h3, .h3 {
-  margin-top: $line-height-base * 1rem;
-  margin-bottom: math.div($line-height-base, 2) * 1rem;
+h1, .h1 {
+  margin-block: 1rem;
 }
+
+h2, .h2,
+h3, .h3,
 h4, .h4,
 h5, .h5,
 h6, .h6 {
-  margin-top: math.div($line-height-base, 2) * 1rem;
-  margin-bottom: math.div($line-height-base, 2) * 1rem;
+  margin-top: 1em;
 }
+
+// Remove top margin for sidebar heading
+.sidebar h2,
+.record h1 /* Align record heading */ {
+  margin-top: 0;
+}
+
 // Reset popover-header margins here (N.B. intentionally not using :not() above to avoid specificity issues)
 h3.popover-header {
   margin: 0;
@@ -204,14 +205,6 @@ h2 { font-size: 20px; }
 h3 { font-size: 16px; }
 
 @include media-breakpoint-up(sm) {
-  h2 {
-    font-size: 23px;
-    font-weight: normal;
-  }
-  h3 {
-    font-size: 20px;
-    font-weight: normal;
-  }
   .form-control, .form-select {
     max-width: 400px;
   }
@@ -304,10 +297,6 @@ body.rtl .dropdown-menu {
 }
 
 /* ------ Navigation ------ */
-.navbar-brand {
-  font-size: 1.4rem;
-  text-decoration: underline;
-}
 
 .nav > li > a, .nav > li > button {
   @extend .icon-link;
