@@ -30,6 +30,7 @@
 namespace VuFind\Navigation;
 
 use Symfony\Component\Yaml\Yaml;
+use VuFind\Content\CustomLinkManager;
 use VuFind\Exception\BadConfig;
 use VuFind\Section\SectionServiceInterface;
 use VuFind\ServiceManager\Factory\Autowire;
@@ -54,10 +55,11 @@ class SiteMap extends AbstractMenu
     /**
      * Constructor.
      *
-     * @param SectionServiceInterface   $sectionService   Section service
-     * @param array                     $sectionConfig    Section configuration
-     * @param array                     $config           Main configuration
-     * @param TemplateRendererInterface $templateRenderer Template renderer
+     * @param SectionServiceInterface   $sectionService    Section service
+     * @param array                     $sectionConfig     Section configuration
+     * @param array                     $config            Main configuration
+     * @param CustomLinkManager         $customLinkManager Custom link manager
+     * @param TemplateRendererInterface $templateRenderer  Template renderer
      */
     public function __construct(
         SectionServiceInterface $sectionService,
@@ -65,6 +67,7 @@ class SiteMap extends AbstractMenu
         array $sectionConfig,
         #[Autowire(config: 'config')]
         array $config,
+        CustomLinkManager $customLinkManager,
         protected TemplateRendererInterface $templateRenderer,
     ) {
         $this->addRequiredSettings(
@@ -88,7 +91,7 @@ class SiteMap extends AbstractMenu
             ],
             self::ITEM_CONTEXT
         );
-        parent::__construct($sectionService, $sectionConfig, $config);
+        parent::__construct($sectionService, $sectionConfig, $config, $customLinkManager);
     }
 
     /**
