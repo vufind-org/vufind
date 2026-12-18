@@ -60,7 +60,7 @@ trait MarcReaderTrait
     /**
      * MARC reader. Access only via getMarcReader() as this is initialized lazily.
      */
-    protected $lazyMarcReader = null;
+    protected $lazyMarcReader;
 
     /**
      * Retrieve the raw MARC data for this record; note that format may vary

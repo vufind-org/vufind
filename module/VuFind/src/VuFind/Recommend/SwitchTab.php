@@ -48,7 +48,7 @@ class SwitchTab implements RecommendInterface
      *
      * @var array
      */
-    protected $tabSelections = null;
+    protected $tabSelections;
 
     /**
      * Store the configuration of the recommendation module.

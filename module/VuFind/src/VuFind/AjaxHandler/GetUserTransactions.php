@@ -51,7 +51,7 @@ class GetUserTransactions extends AbstractIlsUserAndRendererAction
      *
      * @var \VuFind\ILS\PaginationHelper
      */
-    protected $paginationHelper = null;
+    protected $paginationHelper;
 
     /**
      * Handle a request.

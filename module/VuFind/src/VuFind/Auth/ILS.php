@@ -54,7 +54,7 @@ class ILS extends AbstractBase
      *
      * @var \VuFind\ILS\Connection
      */
-    protected $catalog = null;
+    protected $catalog;
 
     /**
      * Constructor.

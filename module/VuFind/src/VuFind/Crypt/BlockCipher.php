@@ -153,7 +153,7 @@ class BlockCipher implements LoggerAwareInterface
      *
      * @var string
      */
-    protected $openSslKey = null;
+    protected $openSslKey;
 
     /**
      * Should we use the legacy pbkdf2 algorithm by default?

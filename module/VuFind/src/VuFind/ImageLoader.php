@@ -53,28 +53,28 @@ class ImageLoader implements \Psr\Log\LoggerAwareInterface
      *
      * @var string
      */
-    protected $image = null;
+    protected $image;
 
     /**
      * Content type of data in $image property.
      *
      * @var string
      */
-    protected $contentType = null;
+    protected $contentType;
 
     /**
      * Theme tools.
      *
      * @var \VuFindTheme\ThemeInfo
      */
-    protected $themeTools = null;
+    protected $themeTools;
 
     /**
      * User-configured image to load from theme on error.
      *
      * @var ?string
      */
-    protected $configuredFailImage = null;
+    protected $configuredFailImage;
 
     /**
      * Default image to load from theme if user-configured option fails.

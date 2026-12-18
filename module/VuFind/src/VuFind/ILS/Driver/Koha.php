@@ -75,7 +75,7 @@ class Koha extends AbstractBase
      *
      * @var \VuFind\Date\Converter
      */
-    protected $dateConverter = null;
+    protected $dateConverter;
 
     /**
      * Should we validate passwords against Koha system?

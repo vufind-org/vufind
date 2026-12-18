@@ -48,5 +48,5 @@ return RectorConfig::configure()
         UseIdenticalOverEqualWithSameTypeRector::class,
     ])
     ->withTypeCoverageLevel(1)
-    ->withDeadCodeLevel(6)
+    ->withDeadCodeLevel(8)
     ->withCodeQualityLevel(23);

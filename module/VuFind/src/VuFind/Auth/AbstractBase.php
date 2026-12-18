@@ -72,7 +72,7 @@ abstract class AbstractBase implements
      *
      * @var ?array
      */
-    protected $config = null;
+    protected $config;
 
     /**
      * Pre-authentication data, if any.

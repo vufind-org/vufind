@@ -47,7 +47,7 @@ trait ConsoleOutputTrait
      *
      * @var OutputInterface
      */
-    protected $outputInterface = null;
+    protected $outputInterface;
 
     /**
      * Set the output interface. Implements a fluent interface.

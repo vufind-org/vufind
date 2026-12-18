@@ -50,7 +50,7 @@ class Url extends \Laminas\View\Helper\Url
      *
      * @var Request
      */
-    protected $request = null;
+    protected $request;
 
     /**
      * Constructor.

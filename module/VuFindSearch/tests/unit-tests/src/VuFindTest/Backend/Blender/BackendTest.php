@@ -223,7 +223,7 @@ class BackendTest extends TestCase
      *
      * @var SharedEventManager
      */
-    protected $sharedEventManager = null;
+    protected $sharedEventManager;
 
     /**
      * Standard setup method.

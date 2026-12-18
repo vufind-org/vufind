@@ -55,20 +55,20 @@ trait CachingDownloaderAwareTrait
      *
      * @var string
      */
-    protected $cacheOptionsSection = null;
+    protected $cacheOptionsSection;
 
     /**
      * Cache Options file. This can be overridden by child classes to declare
      * which .ini file contains the $cacheOptionsSection above.
      */
-    protected $cacheOptionsFile = null;
+    protected $cacheOptionsFile;
 
     /**
      * Caching downloader.
      *
      * @var CachingDownloader
      */
-    protected $cachingDownloader = null;
+    protected $cachingDownloader;
 
     /**
      * Set caching downloader.

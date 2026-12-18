@@ -61,7 +61,7 @@ abstract class AbstractContent extends AbstractBase
      *
      * @var array
      */
-    protected $results = null;
+    protected $results;
 
     /**
      * Constructor.

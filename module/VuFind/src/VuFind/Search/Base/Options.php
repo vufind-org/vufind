@@ -234,7 +234,7 @@ abstract class Options implements TranslatorAwareInterface
      *
      * @var ?bool
      */
-    protected $autocompleteApplyActiveFilters = null;
+    protected $autocompleteApplyActiveFilters;
 
     /*
      * Autocomplete max display items setting

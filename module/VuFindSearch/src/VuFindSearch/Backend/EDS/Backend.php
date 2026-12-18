@@ -119,7 +119,7 @@ class Backend extends AbstractBackend
      *
      * @var \VuFind\Auth\Manager
      */
-    protected $authManager = null;
+    protected $authManager;
 
     /**
      * Object cache (for storing authentication tokens).
@@ -147,7 +147,7 @@ class Backend extends AbstractBackend
      *
      * @var string
      */
-    protected $backendType = null;
+    protected $backendType;
 
     /**
      * Validation config.

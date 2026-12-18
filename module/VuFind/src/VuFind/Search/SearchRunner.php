@@ -60,7 +60,7 @@ class SearchRunner
      *
      * @var EventManager
      */
-    protected $events = null;
+    protected $events;
 
     /**
      * Counter of how many searches we have run (for differentiating listeners).

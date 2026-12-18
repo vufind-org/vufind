@@ -56,7 +56,7 @@ class Virtua extends AbstractBase implements \VuFindHttp\HttpServiceAwareInterfa
      *
      * @var ?Oracle
      */
-    protected $db = null;
+    protected $db;
 
     /**
      * Initialize the driver.

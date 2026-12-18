@@ -63,7 +63,7 @@ class NamedList implements Countable, Iterator
      *
      * @var array
      */
-    protected $current = null;
+    protected $current;
 
     /**
      * Constructor.

@@ -54,14 +54,14 @@ abstract class AbstractBackend implements BackendInterface, LoggerAwareInterface
      *
      * @var RecordCollectionFactoryInterface
      */
-    protected $collectionFactory = null;
+    protected $collectionFactory;
 
     /**
      * Backend identifier.
      *
      * @var string
      */
-    protected $identifier = null;
+    protected $identifier;
 
     /**
      * Set the backend identifier.

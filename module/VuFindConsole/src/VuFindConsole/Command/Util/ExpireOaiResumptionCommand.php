@@ -88,7 +88,7 @@ class ExpireOaiResumptionCommand extends AbstractExpireCommand
      *
      * @var int|float|null
      */
-    protected $minAge = null;
+    protected $minAge;
 
     /**
      * Convert days to a date threshold.

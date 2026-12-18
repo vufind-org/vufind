@@ -71,14 +71,14 @@ class ConsortialVuFind implements RecommendInterface, \Psr\Log\LoggerAwareInterf
      *
      * @var string
      */
-    protected $resultsBaseUrl = null;
+    protected $resultsBaseUrl;
 
     /**
      * Base URL of a record page.
      *
      * @var string
      */
-    protected $recordBaseUrl = null;
+    protected $recordBaseUrl;
 
     /**
      * Any filters used in the search.
@@ -99,7 +99,7 @@ class ConsortialVuFind implements RecommendInterface, \Psr\Log\LoggerAwareInterf
      *
      * @var ?string
      */
-    protected $queryString = null;
+    protected $queryString;
 
     /**
      * Constructor.

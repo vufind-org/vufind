@@ -55,7 +55,7 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
      *
      * @var MockContainer
      */
-    protected $container = null;
+    protected $container;
 
     /**
      * Theme data for testing.

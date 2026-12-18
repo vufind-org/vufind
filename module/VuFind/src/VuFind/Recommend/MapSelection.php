@@ -75,14 +75,14 @@ class MapSelection implements
      *
      * @var string
      */
-    protected $selectedCoordinates = null;
+    protected $selectedCoordinates;
 
     /**
      * Search parameters.
      *
      * @var object
      */
-    protected $searchParams = null;
+    protected $searchParams;
 
     /**
      * Search Results coordinates.

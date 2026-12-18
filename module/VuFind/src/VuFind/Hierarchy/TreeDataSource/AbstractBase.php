@@ -49,7 +49,7 @@ abstract class AbstractBase implements \Psr\Log\LoggerAwareInterface
      *
      * @var \VuFind\Hierarchy\Driver\AbstractBase
      */
-    protected $hierarchyDriver = null;
+    protected $hierarchyDriver;
 
     /**
      * Collection page route.

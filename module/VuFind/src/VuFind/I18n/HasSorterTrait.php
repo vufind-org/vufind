@@ -49,7 +49,7 @@ trait HasSorterTrait
      *
      * @var ?SorterInterface
      */
-    protected $sorter = null;
+    protected $sorter;
 
     /**
      * Set the sorter.

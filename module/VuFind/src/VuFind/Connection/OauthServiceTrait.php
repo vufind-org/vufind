@@ -55,7 +55,7 @@ trait OauthServiceTrait
      *
      * @var stdClass
      */
-    protected $tokenData = null;
+    protected $tokenData;
 
     /**
      * Authenticate via the OAuth Client Credentials grant type.

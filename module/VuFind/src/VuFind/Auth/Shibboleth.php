@@ -95,7 +95,7 @@ class Shibboleth extends AbstractBase
      *
      * @var string
      */
-    protected $shibSessionId = null;
+    protected $shibSessionId;
 
     /**
      * Constructor.

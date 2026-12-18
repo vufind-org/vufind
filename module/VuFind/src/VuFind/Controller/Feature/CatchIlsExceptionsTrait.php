@@ -52,7 +52,7 @@ trait CatchIlsExceptionsTrait
      *
      * @var mixed
      */
-    protected $ilsExceptionResponse = null;
+    protected $ilsExceptionResponse;
 
     /**
      * Execute the request.

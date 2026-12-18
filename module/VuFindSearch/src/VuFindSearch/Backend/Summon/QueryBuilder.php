@@ -57,7 +57,7 @@ class QueryBuilder
      *
      * @var LuceneSyntaxHelper
      */
-    protected $luceneHelper = null;
+    protected $luceneHelper;
 
     /// Public API
 

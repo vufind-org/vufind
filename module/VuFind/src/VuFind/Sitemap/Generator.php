@@ -106,7 +106,7 @@ class Generator
      *
      * @var callable
      */
-    protected $verbose = null;
+    protected $verbose;
 
     /**
      * Constructor.

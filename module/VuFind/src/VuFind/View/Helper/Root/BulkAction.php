@@ -53,7 +53,7 @@ class BulkAction
      *
      * @var ?string
      */
-    protected $buttonClass = null;
+    protected $buttonClass;
 
     /**
      * Constructor.

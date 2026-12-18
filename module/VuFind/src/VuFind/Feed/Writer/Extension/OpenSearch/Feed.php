@@ -59,28 +59,28 @@ class Feed extends ParentFeed
      *
      * @var int
      */
-    protected $totalResults = null;
+    protected $totalResults;
 
     /**
      * Start index.
      *
      * @var int
      */
-    protected $startIndex = null;
+    protected $startIndex;
 
     /**
      * Items per page.
      *
      * @var int
      */
-    protected $itemsPerPage = null;
+    protected $itemsPerPage;
 
     /**
      * Search terms.
      *
      * @var string
      */
-    protected $searchTerms = null;
+    protected $searchTerms;
 
     /**
      * Links.

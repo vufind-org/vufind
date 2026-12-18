@@ -56,7 +56,7 @@ class RecordCollection extends AbstractRecordCollection
      *
      * @var array
      */
-    protected $facetFields = null;
+    protected $facetFields;
 
     /**
      * Constructor.

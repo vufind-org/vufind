@@ -60,14 +60,14 @@ class ThemeInfo
      *
      * @var array
      */
-    protected $allThemeInfo = null;
+    protected $allThemeInfo;
 
     /**
      * Cache for merged configs.
      *
      * @var StorageInterface
      */
-    protected $cache = null;
+    protected $cache;
 
     // Constant for use with findContainingTheme:
     public const RETURN_ALL_DETAILS = 'all';

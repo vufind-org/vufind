@@ -53,7 +53,7 @@ trait AjaxResponseTrait
      *
      * @var PluginManager
      */
-    protected $ajaxManager = null;
+    protected $ajaxManager;
 
     /**
      * Format the content of the AJAX response based on the response type.

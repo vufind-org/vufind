@@ -62,7 +62,7 @@ class Settings
      *
      * @var ManagerInterface
      */
-    protected $manager = null;
+    protected $manager;
 
     /**
      * Disable session writes after this point in time.

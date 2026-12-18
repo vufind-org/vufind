@@ -77,7 +77,7 @@ class NotifyCommand extends Command implements TranslatorAwareInterface
      *
      * @var OutputInterface
      */
-    protected $output = null;
+    protected $output;
 
     /**
      * Useful date format value.

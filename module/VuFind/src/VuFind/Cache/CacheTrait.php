@@ -49,7 +49,7 @@ trait CacheTrait
      *
      * @var StorageInterface
      */
-    protected $cache = null;
+    protected $cache;
 
     /**
      * Lifetime of cache (in seconds).

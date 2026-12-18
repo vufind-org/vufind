@@ -84,7 +84,7 @@ class XCNCIP2 extends AbstractBase implements
      *
      * @var array
      */
-    protected $pickupLocations = null;
+    protected $pickupLocations;
 
     /**
      * Date converter object.
@@ -105,7 +105,7 @@ class XCNCIP2 extends AbstractBase implements
      *
      * @var string
      */
-    protected $fromAgency = null;
+    protected $fromAgency;
 
     /**
      * Statuses of available items lowercased status string from CirculationStatus
