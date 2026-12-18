@@ -3,8 +3,7 @@
   if (isset($this->iconMethod) && null === $icon) {
     $icon = $this->sectionPlugin->{$this->iconMethod}();
   }
-
-  $url = $this->url ?: $this->url($this->route, $this->routeParams ?? []);
+  $url = $this->url;
 ?>
 <li>
   <a href="<?=$url?>" class="<?=$this->name?> nav-link icon-link<?=$this->active == $this->name ? ' active' : ''?>">
