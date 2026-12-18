@@ -220,7 +220,7 @@ class VuFind
      * @param string $output name of output file
      * @param string $method webcrawler | filecrawler
      *
-     * @return string        command to be executed
+     * @return array         Parameters for proc_open command
      */
     public static function getApertureCommand(
         $input,
@@ -230,7 +230,7 @@ class VuFind
         // get the path to our sh/bat from the config
         $settings = static::getConfigArray('fulltext');
         if (!isset($settings['Aperture']['webcrawler'])) {
-            return '';
+            return [];
         }
         $cmd = $settings['Aperture']['webcrawler'];
 
@@ -238,8 +238,13 @@ class VuFind
         $cmd = ($method != 'webcrawler')
             ? str_replace('webcrawler', $method, $cmd) : $cmd;
 
-        // return the full command
-        return "{$cmd} -o {$output} -x {$input}";
+        // Use an array so that special characters in the arguments are passed on
+        // unchanged; discard the standard output because we only need the output file
+        return [
+            [$cmd, '-o', $output, '-x', $input],
+            [0 => ['null'], 1 => ['null']],
+            [],
+        ];
     }
 
     /**
@@ -251,8 +256,9 @@ class VuFind
      */
     public static function stripBadChars($in)
     {
-        $badChars = '/[^\\x0009\\x000A\\x000D\\x0020-\\xD7FF\\xE000-\\xFFFD]/';
-        return preg_replace($badChars, ' ', $in);
+        $badChars = '/[^\x{0009}\x{000A}\x{000D}\x{0020}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]/u';
+        // Replace invalid UTF-8 first; otherwise, preg_replace would fail:
+        return preg_replace($badChars, ' ', mb_scrub($in, 'UTF-8'));
     }
 
     /**
@@ -278,7 +284,9 @@ class VuFind
         }
 
         // Call Aperture:
-        exec($aptCmd);
+        if ($process = proc_open(...$aptCmd)) {
+            proc_close($process);
+        }
 
         // If we failed to process the file, give up now:
         if (!file_exists($xmlFile)) {
@@ -320,8 +328,13 @@ class VuFind
             1 => ['file', $output, 'w'],
             2 => ['pipe', 'w'],
         ];
+        // Use an array instead of a string to bypass the shell; $input may come from
+        // harvested metadata and must not be interpreted as shell code.
+        $args = preg_split('/\s+/', $arg, -1, PREG_SPLIT_NO_EMPTY);
         return [
-            "java -jar $tika $arg -eUTF8 $input", $descriptorspec, [],
+            ['java', '-jar', $tika, ...$args, '--encoding=UTF8', $input],
+            $descriptorspec,
+            [],
         ];
     }
 
