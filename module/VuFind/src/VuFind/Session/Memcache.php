@@ -167,4 +167,28 @@ class Memcache extends AbstractBase
             $this->lifetime
         );
     }
+
+    /**
+     * Check which sessions expired based on an array of IDs.
+     *
+     * @param array $sessionIds Session IDs to check.
+     */
+    public function expiredSessionIds(array $sessionIds): array
+    {
+        if ($this->connection instanceof \Memcache) {
+            return array_filter(
+                $sessionIds,
+                fn ($sessionId) => !$this->connection->get("vufind_sessions/{$sessionId}")
+            );
+        }
+        $sessionKeys = array_map(
+            fn ($sessionId) => "vufind_sessions/{$sessionId}",
+            $sessionIds
+        );
+        $sessions = $this->connection->getMulti($sessionKeys);
+        return array_filter(
+            $sessionIds,
+            fn ($sessionId) => !($sessions["vufind_sessions/{$sessionId}"] ?? false)
+        );
+    }
 }
