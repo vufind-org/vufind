@@ -358,7 +358,7 @@ class Citation implements TranslatorAwareInterface
             '',
             ' (%s)',
             ':',
-            true,
+            (int)$this->getYear() < 1900, // Include publication place only for books before 1900
             'https://doi.org/',
             false,
             false
