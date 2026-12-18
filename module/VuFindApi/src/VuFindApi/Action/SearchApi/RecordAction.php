@@ -33,7 +33,7 @@ namespace VuFindApi\Action\SearchApi;
 use Exception;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use VuFind\Config\ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\DeveloperSettings\DeveloperSettingsService;
 use VuFind\Record\Loader as RecordLoader;
 use VuFind\ResumptionToken\ResumptionTokenTrait;
@@ -71,7 +71,7 @@ class RecordAction extends AbstractApiSearchAndRecordAction
      * @param DeveloperSettingsService      $developerSettingsService   Developer settings service
      * @param array                         $config                     VuFind configuration
      * @param RecordFormatter               $recordFormatter            Record formatter
-     * @param ConfigManager                 $configManager              Configuration manager
+     * @param ConfigManagerInterface        $configManager              Configuration manager
      * @param SearchOptionsPluginManager    $searchOptionsPluginManager Search options plugin manager
      * @param RecordLoader                  $recordLoader               Record loader
      */
@@ -81,7 +81,7 @@ class RecordAction extends AbstractApiSearchAndRecordAction
         #[Autowire(config: 'config')]
         array $config,
         RecordFormatter $recordFormatter,
-        ConfigManager $configManager,
+        ConfigManagerInterface $configManager,
         SearchOptionsPluginManager $searchOptionsPluginManager,
         protected RecordLoader $recordLoader,
     ) {
