@@ -103,7 +103,7 @@ class GetItemStatuses extends AbstractBase implements
         protected Holds $holdLogic,
         protected AvailabilityStatusManager $availabilityStatusManager,
         protected ?GetThisLoader $getThisLoader,
-        protected RouteHelper $routeHelper,
+        protected RouteHelper $routeHelper
     ) {
         parent::__construct($ss);
     }
