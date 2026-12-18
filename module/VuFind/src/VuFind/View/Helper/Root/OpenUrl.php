@@ -171,9 +171,9 @@ class OpenUrl
             $embedAutoLoad = in_array(
                 strtolower($this->area),
                 array_map(
-                    'trim',
+                    trim(...),
                     array_map(
-                        'strtolower',
+                        strtolower(...),
                         explode(',', $embedAutoLoad)
                     )
                 )

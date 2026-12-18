@@ -296,7 +296,7 @@ class GeniePlus extends AbstractAPI
             ];
         }
         $sortParts = array_map(
-            'trim',
+            trim(...),
             explode(
                 ' ',
                 strtolower($this->config['Item']['sort'] ?? 'none')

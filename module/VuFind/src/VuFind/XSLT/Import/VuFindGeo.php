@@ -72,10 +72,10 @@ class VuFindGeo
      */
     protected static function parseCoverage($coverage)
     {
-        $parts = array_map('trim', explode(';', $coverage));
+        $parts = array_map(trim(...), explode(';', $coverage));
         $parsed = [];
         foreach ($parts as $part) {
-            $chunks = array_map('trim', explode('=', $part, 2));
+            $chunks = array_map(trim(...), explode('=', $part, 2));
             if (count($chunks) === 2) {
                 [$key, $value] = $chunks;
                 $parsed[$key] = $value;

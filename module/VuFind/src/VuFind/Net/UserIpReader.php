@@ -58,7 +58,7 @@ class UserIpReader
     ) {
         $this->server = $server;
         $this->allowForwardedIps = $allowForwardedIps;
-        $this->ipFilter = array_map('trim', $ipFilter);
+        $this->ipFilter = array_map(trim(...), $ipFilter);
     }
 
     /**
@@ -81,7 +81,7 @@ class UserIpReader
 
                 // Split up the field value, if it is delimited, then filter it:
                 $parts = array_diff(
-                    array_map('trim', explode(',', $fieldValue)),
+                    array_map(trim(...), explode(',', $fieldValue)),
                     $this->ipFilter
                 );
 

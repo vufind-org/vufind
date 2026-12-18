@@ -331,7 +331,7 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
         if (isset($search['StripFields']) && isset($search['IndexShards'])) {
             $strip = $search['StripFields'];
             foreach ($strip as $k => $v) {
-                $strip[$k] = array_map('trim', explode(',', $v));
+                $strip[$k] = array_map(trim(...), explode(',', $v));
             }
             $mindexListener = new MultiIndexListener(
                 $backend,

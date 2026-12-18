@@ -100,7 +100,7 @@ class DeletesCommand extends AbstractSolrCommand
     protected function getIdsFromFlatFile(string $filename): array
     {
         $ids = [];
-        foreach (array_map('trim', file($filename)) as $id) {
+        foreach (array_map(trim(...), file($filename)) as $id) {
             if (strlen($id)) {
                 $ids[] = $id;
             }

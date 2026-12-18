@@ -72,7 +72,7 @@ class Preview extends AbstractBase
             $this->active = false;
             if (isset($cfg['Content']['previews'])) {
                 $previews = array_map(
-                    'trim',
+                    trim(...),
                     explode(',', strtolower($cfg['Content']['previews']))
                 );
                 if (

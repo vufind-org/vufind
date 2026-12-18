@@ -153,7 +153,7 @@ class Importer
         $parts = explode('\\', ltrim($class, '\\'));
         $namespace = count($parts) > 1 ? array_shift($parts) : null;
         $localModules = ($localModulesEnv = getenv('VUFIND_LOCAL_MODULES'))
-            ? array_map('trim', explode(',', $localModulesEnv)) : [];
+            ? array_map(trim(...), explode(',', $localModulesEnv)) : [];
         if (empty($localModules)) {
             $extraMsg = 'Did you forget to set VUFIND_LOCAL_MODULES?';
         } elseif ($namespace && $namespace !== 'VuFind' && !in_array($namespace, $localModules)) {

@@ -129,8 +129,8 @@ trait MarcAdvancedTrait
 
         // Remove duplicates and then send back everything we collected:
         return array_map(
-            'unserialize',
-            array_unique(array_map('serialize', $returnValues))
+            unserialize(...),
+            array_unique(array_map(serialize(...), $returnValues))
         );
     }
 
@@ -402,7 +402,7 @@ trait MarcAdvancedTrait
     {
         // If the MARC links are being used, return blank array
         $fieldsNames = isset($this->mainConfig['Record']['marc_links'])
-            ? array_map('trim', explode(',', $this->mainConfig['Record']['marc_links']))
+            ? array_map(trim(...), explode(',', $this->mainConfig['Record']['marc_links']))
             : [];
         return in_array('785', $fieldsNames) ? [] : parent::getNewerTitles();
     }
@@ -446,7 +446,7 @@ trait MarcAdvancedTrait
     {
         // If the MARC links are being used, return blank array
         $fieldsNames = isset($this->mainConfig['Record']['marc_links'])
-            ? array_map('trim', explode(',', $this->mainConfig['Record']['marc_links']))
+            ? array_map(trim(...), explode(',', $this->mainConfig['Record']['marc_links']))
             : [];
         return in_array('780', $fieldsNames) ? [] : parent::getPreviousTitles();
     }
@@ -618,7 +618,7 @@ trait MarcAdvancedTrait
                 }
                 $toc = array_merge(
                     $toc,
-                    array_filter(array_map('trim', preg_split('/[.\s]--/', $str)))
+                    array_filter(array_map(trim(...), preg_split('/[.\s]--/', $str)))
                 );
             }
         }

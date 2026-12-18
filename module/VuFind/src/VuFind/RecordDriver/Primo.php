@@ -84,7 +84,7 @@ class Primo extends DefaultRecord
     public function getPrimaryAuthors()
     {
         return isset($this->fields['creator'])
-            ? array_map('trim', $this->fields['creator']) : [];
+            ? array_map(trim(...), $this->fields['creator']) : [];
     }
 
     /**
@@ -113,7 +113,7 @@ class Primo extends DefaultRecord
     {
         $base = $this->fields['subjects'] ?? [];
         $callback = function ($str) use ($extended) {
-            $s = array_map('trim', explode(' -- ', $str));
+            $s = array_map(trim(...), explode(' -- ', $str));
             return $extended
                 ? ['heading' => $s, 'type' => '', 'source' => '']
                 : $s;

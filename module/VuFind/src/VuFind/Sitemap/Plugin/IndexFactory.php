@@ -91,7 +91,7 @@ class IndexFactory implements FactoryInterface
             return [];
         }
         $callback = function ($n) {
-            $parts = array_map('trim', explode(',', $n));
+            $parts = array_map(trim(...), explode(',', $n));
             return ['id' => $parts[0], 'url' => $parts[1]];
         };
         return array_map($callback, $backendConfig);

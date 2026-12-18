@@ -28,7 +28,7 @@ if (APPLICATION_ENV === 'development' || APPLICATION_ENV === 'testing') {
     $modules[] = 'VuFindDevTools';
 }
 if ($localModules = getenv('VUFIND_LOCAL_MODULES')) {
-    $localModules = array_map('trim', explode(',', $localModules));
+    $localModules = array_map(trim(...), explode(',', $localModules));
     foreach ($localModules as $current) {
         if (!empty($current)) {
             $modules[] = $current;

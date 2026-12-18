@@ -500,7 +500,7 @@ class DAIA extends AbstractBase implements
         if ($this->contentTypesResponse != null) {
             if ($this->contentTypesResponse[$this->daiaResponseFormat]) {
                 $contentTypesResponse = array_map(
-                    'trim',
+                    trim(...),
                     explode(
                         ',',
                         $this->contentTypesResponse[$this->daiaResponseFormat]

@@ -103,7 +103,7 @@ abstract class AbstractContentFactory implements \Laminas\ServiceManager\Factory
         if ($setting === 'true' || $setting === '1') {
             return true;
         }
-        $hide = array_map('trim', array_map('strtolower', explode(',', $setting)));
+        $hide = array_map(trim(...), array_map(strtolower(...), explode(',', $setting)));
         return in_array(strtolower($this->tabName), $hide);
     }
 }

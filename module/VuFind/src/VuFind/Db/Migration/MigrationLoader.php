@@ -124,6 +124,6 @@ class MigrationLoader
         // Split apart:
         $parts = preg_split('/;\s*([\r\n]|$)/', $noComments);
         // Trim, filter, and re-key:
-        return array_values(array_filter(array_map('trim', $parts)));
+        return array_values(array_filter(array_map(trim(...), $parts)));
     }
 }

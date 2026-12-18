@@ -149,7 +149,7 @@ class DatabaseCommand extends Command
         $driver = $input->getOption('driver');
         $dbHost = $input->getOption('dbHost');
         $vufindHost = $input->getOption('vufindHost');
-        $steps = array_filter(array_map('trim', explode(',', $input->getOption('steps'))));
+        $steps = array_filter(array_map(trim(...), explode(',', $input->getOption('steps'))));
         $rootUser = $input->getOption('rootUser');
         $rootPass = $input->getOption('rootPass');
         $newName = $input->getArgument('newName');

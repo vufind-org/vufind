@@ -127,7 +127,7 @@ class MarkdownFactory implements FactoryInterface
         $this->config = $container->get(\VuFind\Config\ConfigManagerInterface::class)->getConfigArray('markdown');
         $this->extensions = isset($this->config['Markdown']['extensions'])
             ? array_map(
-                'trim',
+                trim(...),
                 explode(',', $this->config['Markdown']['extensions'])
             )
             : self::$defaultExtensions;
@@ -286,12 +286,12 @@ class MarkdownFactory implements FactoryInterface
 
         $parseAttributes = function (string $attributes): array {
             $attributes = array_map(
-                'trim',
+                trim(...),
                 explode(',', $attributes)
             );
             $attributesArray = [];
             foreach ($attributes as $attribute) {
-                $parts = array_map('trim', explode(':', $attribute));
+                $parts = array_map(trim(...), explode(':', $attribute));
                 if (2 === count($parts)) {
                     $attributesArray[$parts[0]] = $parts[1];
                 }

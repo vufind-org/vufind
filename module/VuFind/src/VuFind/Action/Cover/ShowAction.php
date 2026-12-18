@@ -112,7 +112,7 @@ class ShowAction extends AbstractCoverAction
     {
         $validTypes = $this->config['Content']['coverproxyAllowedTypes']
             ?? ['image/gif', 'image/jpeg', 'image/png'];
-        return in_array(strtolower($contentType), array_map('strtolower', $validTypes));
+        return in_array(strtolower($contentType), array_map(strtolower(...), $validTypes));
     }
 
     /**

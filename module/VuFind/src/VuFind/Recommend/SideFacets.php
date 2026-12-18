@@ -420,7 +420,7 @@ class SideFacets extends AbstractFacets
         } elseif ($this->collapsedFacets == '*') {
             return array_keys($this->mainFacets);
         }
-        return array_map('trim', explode(',', $this->collapsedFacets));
+        return array_map(trim(...), explode(',', $this->collapsedFacets));
     }
 
     /**

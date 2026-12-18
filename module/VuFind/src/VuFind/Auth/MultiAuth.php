@@ -135,13 +135,13 @@ class MultiAuth extends AbstractBase
         parent::setConfig($config);
         if (isset($config['MultiAuth']['method_order'])) {
             $this->methods = array_map(
-                'trim',
+                trim(...),
                 explode(',', $config['MultiAuth']['method_order'])
             );
         }
         if (strlen($config['MultiAuth']['filters'] ?? '')) {
             $this->filters = array_map(
-                'trim',
+                trim(...),
                 explode(',', $config['MultiAuth']['filters'])
             );
         }

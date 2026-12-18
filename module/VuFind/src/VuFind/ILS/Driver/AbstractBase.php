@@ -214,7 +214,7 @@ abstract class AbstractBase implements DriverInterface
             $fullname .= ',';
         }
         [$lastName, $firstName] = explode(',', $fullname, 2);
-        return array_map('trim', [$lastName, $firstName]);
+        return array_map(trim(...), [$lastName, $firstName]);
     }
 
     /**

@@ -1150,7 +1150,7 @@ class VoyagerRestful extends Voyager implements
     protected function extractBlockReasons($borrowBlocks)
     {
         $ignoredConfig = $this->config['Patron']['ignoredBlockCodes'] ?? '';
-        $ignored = array_map('trim', explode(',', $ignoredConfig));
+        $ignored = array_map(trim(...), explode(',', $ignoredConfig));
         $blockReason = [];
         foreach ($borrowBlocks as $borrowBlock) {
             if (!in_array((string)$borrowBlock->blockCode, $ignored)) {

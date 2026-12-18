@@ -410,7 +410,7 @@ class RecordCollection extends \VuFindSearch\Backend\Solr\Response\Json\RecordCo
     {
         $delimiter = $this->getFacetDelimiter('blender_backend');
         $orFacets = $this->config['Results_Settings']['orFacets'] ?? '';
-        $orFacetList = array_map('trim', explode(',', $orFacets));
+        $orFacetList = array_map(trim(...), explode(',', $orFacets));
         $isOrFacet = '*' === $orFacets || in_array('blender_backend', $orFacetList);
         $result = [];
         foreach ($this->config['Backends'] ?? [] as $backendId => $name) {

@@ -560,7 +560,7 @@ class Holds
         $groupKey = '';
 
         // Multiple keys may be used here (delimited by comma)
-        foreach (array_map('trim', explode(',', $grouping)) as $key) {
+        foreach (array_map(trim(...), explode(',', $grouping)) as $key) {
             // Legacy backwards-compatibility:
             // The config.ini file originally expected only
             //   two possible settings: holdings_id and location_name.

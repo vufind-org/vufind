@@ -604,7 +604,7 @@ class Record implements DbServiceAwareInterface
         if (false === $previewContexts) {
             $previewContexts = isset($this->config['Content']['linkPreviewsToCovers'])
                 ? array_map(
-                    'trim',
+                    trim(...),
                     explode(',', $this->config['Content']['linkPreviewsToCovers'])
                 ) : ['*'];
         }

@@ -83,7 +83,7 @@ class ImageLink
         }
 
         $parts = explode('/', $relPath);
-        $encodedRelPath = implode('/', array_map('rawurlencode', $parts));
+        $encodedRelPath = implode('/', array_map(rawurlencode(...), $parts));
         $url = $this->baseUrlPath . "themes/{$details['theme']}/" . $encodedRelPath;
         $url .= strstr($url, '?') ? '&_=' : '?_=';
         $url .= filemtime($details['path']);
