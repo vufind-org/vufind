@@ -352,7 +352,8 @@ class Citation implements TranslatorAwareInterface
     public function getCitationChicago()
     {
         return $this->getCitationMLA(
-            9,
+            6,
+            3,
             ', no. ',
             ' ',
             '',
@@ -372,8 +373,8 @@ class Citation implements TranslatorAwareInterface
      * citation. By adjusting the parameters below, it can also render a Chicago
      * Style citation.
      *
-     * @param int    $etAlThreshold   The number of authors to abbreviate with 'et
-     * al.'
+     * @param int    $etAlThreshold   The number of authors to abbreviate with 'et al.'
+     * @param int    $etAlListSize    The number of authors to list when exceeding etAlThreshold.
      * @param string $volNumSeparator String to separate volume and issue number
      * in citation.
      * @param string $numPrefix       String to display in front of numbering
@@ -391,6 +392,7 @@ class Citation implements TranslatorAwareInterface
      */
     public function getCitationMLA(
         $etAlThreshold = 2,
+        $etAlListSize = 1,
         $volNumSeparator = ', no. ',
         $numPrefix = ', ',
         $volPrefix = 'vol. ',
@@ -403,7 +405,7 @@ class Citation implements TranslatorAwareInterface
     ) {
         $mla = [
             'title' => $this->getMLATitle(),
-            'authors' => $this->getMLAAuthors($etAlThreshold),
+            'authors' => $this->getMLAAuthors($etAlThreshold, $etAlListSize),
             'labelPageRange' => $labelPageRange,
             'pageNumberSeparator' => $pageNoSeparator,
         ];
@@ -905,14 +907,15 @@ class Citation implements TranslatorAwareInterface
     }
 
     /**
-     * Get an array of authors for an MLA or Chicago Style citation.
+     * Get a string of authors for an MLA or Chicago Style citation.
      *
      * @param int $etAlThreshold The number of authors to abbreviate with 'et al.'
      * This is a major difference between MLA/Chicago Style.
+     * @param int $etAlListSize  The number of authors to list when exceeding etAlThreshold.
      *
-     * @return array
+     * @return false|string
      */
-    protected function getMLAAuthors($etAlThreshold = 2)
+    protected function getMLAAuthors(int $etAlThreshold = 2, int $etAlListSize = 1): false|string
     {
         $authorStr = '';
         if (
@@ -920,29 +923,30 @@ class Citation implements TranslatorAwareInterface
             && is_array($this->details['authors'])
         ) {
             $i = 0;
-            if (count($this->details['authors']) > $etAlThreshold) {
-                $author = $this->details['authors'][0];
-                $authorStr = $this->formatPrimaryMLAAuthor($author) . ', et al.';
-            } else {
-                foreach ($this->details['authors'] as $rawAuthor) {
-                    $author = $this->formatPrimaryMLAAuthor($rawAuthor);
-                    if (($i + 1 === count($this->details['authors'])) && ($i > 0)) {
-                        // Last
-                        // Only add a comma if there are commas already in the
-                        // preceding text. This helps, for example, with cases where
-                        // the first author is a corporate author.
-                        $finalJoin = str_contains($authorStr, ',') ? ', ' : ' ';
-                        $authorStr .= $finalJoin . $this->translate('and') . ' '
-                            . $this->formatSecondaryMLAAuthor($author);
-                    } elseif ($i > 0) {
-                        $authorStr .= ', '
-                            . $this->formatSecondaryMLAAuthor($author);
-                    } else {
-                        // First
-                        $authorStr .= $author;
-                    }
-                    $i++;
+            $numberToDisplay = ($c = count($this->details['authors'])) > $etAlThreshold ? $etAlListSize : $c;
+            $etAl = $numberToDisplay < $c ? ', et al.' : '';
+            foreach ($this->details['authors'] as $rawAuthor) {
+                $author = $this->formatPrimaryMLAAuthor($rawAuthor);
+                if ($i + 1 > $numberToDisplay) {
+                    // Everyone already listed, abbreviate the rest.
+                    $authorStr .= $etAl;
+                    break;
+                } elseif (($i + 1 === $numberToDisplay) && ($i > 0)) {
+                    // Last
+                    // Only add a comma if there are commas already in the
+                    // preceding text. This helps, for example, with cases where
+                    // the first author is a corporate author.
+                    $finalJoin = str_contains($authorStr, ',') ? ', ' : ' ';
+                    // Only add 'and' if not abbreviated with et al.
+                    $finalJoin .= $etAl ? '' : $this->translate('and') . ' ';
+                    $authorStr .= $finalJoin . $this->formatSecondaryMLAAuthor($author);
+                } elseif ($i > 0) {
+                    $authorStr .= ', ' . $this->formatSecondaryMLAAuthor($author);
+                } else {
+                    // First
+                    $authorStr .= $author;
                 }
+                $i++;
             }
         }
         return empty($authorStr) ? false : $this->stripPunctuation($authorStr);
