@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "757de502d9d90630a13cab1c100bfef9",
+    "content-hash": "7f91a51bb4c3a04132030ec7cd8312f6",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3912,16 +3912,16 @@
         },
         {
             "name": "laminas/laminas-view",
-            "version": "3.1.0",
+            "version": "3.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-view.git",
-                "reference": "b734610c8a83bc49b32536dd7dccd2f13ab3f601"
+                "reference": "9f8751ea7e74d3dd1b95863fc7ddf7b99eb69d3f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-view/zipball/b734610c8a83bc49b32536dd7dccd2f13ab3f601",
-                "reference": "b734610c8a83bc49b32536dd7dccd2f13ab3f601",
+                "url": "https://api.github.com/repos/laminas/laminas-view/zipball/9f8751ea7e74d3dd1b95863fc7ddf7b99eb69d3f",
+                "reference": "9f8751ea7e74d3dd1b95863fc7ddf7b99eb69d3f",
                 "shasum": ""
             },
             "require": {
@@ -3930,17 +3930,19 @@
                 "laminas/laminas-servicemanager": "^4.4.0",
                 "laminas/laminas-stdlib": "^3.10.1",
                 "laminas/laminas-translator": "^1.1 || ^2.0",
-                "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+                "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
                 "psr/container": "^1 || ^2"
             },
             "require-dev": {
-                "amphp/dns": "^2.4.0",
-                "amphp/socket": "^2.4.0",
+                "amphp/dns": "^2.4.2",
+                "amphp/socket": "^2.4.2",
+                "boundwize/structarmed": "^0.21.8",
+                "laminas/internal-tooling": "^1.2",
                 "laminas/laminas-coding-standard": "~3.1.0",
-                "phpunit/phpunit": "^11.5.55 || ^12.5.9",
-                "psalm/plugin-phpunit": "^0.19.7",
-                "symfony/console": "7.4.13",
-                "vimeo/psalm": "^6.16.1"
+                "phpunit/phpunit": "^11.5.55 || ^12.5.43",
+                "psalm/plugin-phpunit": "^0.22.2",
+                "symfony/console": "7.4.23",
+                "vimeo/psalm": "^6.20.11"
             },
             "suggest": {
                 "laminas/laminas-authentication": "Laminas\\Authentication component",
@@ -3986,11 +3988,11 @@
             },
             "funding": [
                 {
-                    "url": "https://funding.communitybridge.org/projects/laminas-project",
-                    "type": "community_bridge"
+                    "url": "https://crowdfunding.linuxfoundation.org/initiatives/laminas-project",
+                    "type": "custom"
                 }
             ],
-            "time": "2026-06-02T22:39:05+00:00"
+            "time": "2026-11-12T14:11:14+00:00"
         },
         {
             "name": "lcobucci/jwt",
