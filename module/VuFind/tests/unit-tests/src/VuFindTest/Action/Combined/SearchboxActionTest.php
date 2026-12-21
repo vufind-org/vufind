@@ -33,6 +33,7 @@ declare(strict_types=1);
 namespace VuFindTest\Action\Combined;
 
 use Laminas\Diactoros\Response as DiactorosResponse;
+use Laminas\Session\ManagerInterface;
 use Laminas\View\HelperPluginManager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\Action\Combined\SearchboxAction;
@@ -41,6 +42,7 @@ use VuFind\Application\CurrentContext;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Search\Base\Options;
 use VuFind\Search\Options\PluginManager as OptionsManager;
+use VuFind\Session\SessionContainerRegistry;
 use VuFind\View\Helper\Root\ResultFeed;
 use VuFindTest\Action\AbstractActionTestCase;
 use VuFindTest\Feature\AutowireTrait;
@@ -133,12 +135,13 @@ class SearchboxActionTest extends AbstractActionTestCase
         $redirectHelper->method('redirectToRoute')->willReturnCallback(function () use (&$routeArgs): void {
             $routeArgs = func_get_args();
         });
-        $configManager = $this->getMockConfigManager($configs);
+        $sessionContainerRegistry = new SessionContainerRegistry($this->createMock(ManagerInterface::class));
         $action = $this->getAutowiredObject(SearchboxAction::class, [
-            ConfigManagerInterface::class => $configManager,
+            ConfigManagerInterface::class => $this->getMockConfigManager($configs),
             CurrentContext::class => $currentContext,
             OptionsManager::class => $optionsManager,
             HelperPluginManager::class => $helperManager,
+            SessionContainerRegistry::class => $sessionContainerRegistry,
         ]);
         $action->setBackendId('Combined');
         $this->initializeAction($action, helpers: [RedirectHelper::class => $redirectHelper]);
