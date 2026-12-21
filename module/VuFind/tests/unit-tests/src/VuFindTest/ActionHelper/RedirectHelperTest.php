@@ -52,8 +52,6 @@ class RedirectHelperTest extends TestCase
 {
     /**
      * Test redirecting to an invalid route.
-     *
-     * @return void
      */
     public function testInvalidRoute(): void
     {
@@ -78,8 +76,6 @@ class RedirectHelperTest extends TestCase
 
     /**
      * Test redirecting to a URL.
-     *
-     * @return void
      */
     public function testRedirectToUrl(): void
     {
@@ -94,8 +90,6 @@ class RedirectHelperTest extends TestCase
      *
      * @param array $routeParams Route params
      * @param array $queryParams Query params
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('validRouteProvider')]
     public function testValidRoute(array $routeParams, array $queryParams): void
@@ -111,8 +105,6 @@ class RedirectHelperTest extends TestCase
      *
      * @param array $expectedRouteParams Expected route parameters
      * @param array $expectedQueryParams Expected query parameters
-     *
-     * @return RouteHelper
      */
     protected function getRouteHelper(array $expectedRouteParams, array $expectedQueryParams): RouteHelper
     {

@@ -105,8 +105,6 @@ class JsTranslationsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get translate view helper.
-     *
-     * @return Translate
      */
     protected function getTranslateHelper(): Translate
     {

@@ -48,8 +48,6 @@ class SessionCsrf implements CsrfInterface
 {
     /**
      * Laminas CSRF class.
-     *
-     * @var Csrf
      */
     protected Csrf $csrf;
 

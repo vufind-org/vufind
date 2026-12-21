@@ -42,8 +42,6 @@ interface BackendIdInterface extends ActionConfigInterface
 {
     /**
      * Get backend identifier.
-     *
-     * @return string
      */
     public function getBackendId(): string;
 
@@ -51,8 +49,6 @@ interface BackendIdInterface extends ActionConfigInterface
      * Set backend identifier.
      *
      * @param string $id Backend identifier
-     *
-     * @return static
      */
     public function setBackendId(string $id): static;
 }

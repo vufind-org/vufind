@@ -51,36 +51,26 @@ class BlenderBackendFactory implements FactoryInterface
 {
     /**
      * Service manager.
-     *
-     * @var ContainerInterface
      */
     protected ContainerInterface $container;
 
     /**
      * VuFind configuration reader.
-     *
-     * @var ConfigManagerInterface
      */
     protected ConfigManagerInterface $configManager;
 
     /**
      * Search configuration file identifier.
-     *
-     * @var string
      */
     protected string $searchConfig = 'Blender';
 
     /**
      * Facet configuration file identifier.
-     *
-     * @var string
      */
     protected string $facetConfig = 'Blender';
 
     /**
      * Mappings YAML configuration file identifier.
-     *
-     * @var string
      */
     protected string $mappingsConfig = 'BlenderMappings';
 
@@ -131,8 +121,6 @@ class BlenderBackendFactory implements FactoryInterface
      * Create Blender listeners.
      *
      * @param Backend $backend Backend
-     *
-     * @return void
      */
     protected function attachEvents(Backend $backend): void
     {

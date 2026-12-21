@@ -58,8 +58,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that database is the default method.
-     *
-     * @return void
      */
     public function testDefaultConfig(): void
     {
@@ -68,8 +66,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getSessionInitiator.
-     *
-     * @return void
      */
     public function testGetSessionInitiator(): void
     {
@@ -83,8 +79,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getSelectableAuthOptions.
-     *
-     * @return void
      */
     public function testGetSelectableAuthOptions(): void
     {
@@ -108,8 +102,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getLoginTargets.
-     *
-     * @return void
      */
     public function testGetLoginTargets(): void
     {
@@ -123,8 +115,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getDefaultLoginTarget.
-     *
-     * @return void
      */
     public function testGetDefaultLoginTarget(): void
     {
@@ -138,8 +128,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getLogoutRedirectUrl.
-     *
-     * @return void
      */
     public function testGetLogoutRedirectUrl(): void
     {
@@ -153,8 +141,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test clearLoginState (with destruction).
-     *
-     * @return void
      */
     public function testClearLoginStateWithDestruction(): void
     {
@@ -169,8 +155,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test clearLoginState (without destruction).
-     *
-     * @return void
      */
     public function testClearLoginStateWithoutDestruction(): void
     {
@@ -185,8 +169,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that login is enabled by default.
-     *
-     * @return void
      */
     public function testLoginEnabled(): void
     {
@@ -195,8 +177,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that login can be disabled by configuration.
-     *
-     * @return void
      */
     public function testLoginDisabled(): void
     {
@@ -206,8 +186,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test security features of switching between auth options (part 1).
-     *
-     * @return void
      */
     public function testSwitchingSuccess(): void
     {
@@ -222,8 +200,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test security features of switching between auth options (part 2).
-     *
-     * @return void
      */
     public function testSwitchingFailure(): void
     {
@@ -240,8 +216,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test supportsCreation.
-     *
-     * @return void
      */
     public function testSupportsCreation(): void
     {
@@ -258,8 +232,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test supportsRecovery.
-     *
-     * @return void
      */
     public function testSupportsRecovery(): void
     {
@@ -276,8 +248,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test supportsEmailChange.
-     *
-     * @return void
      */
     public function testSupportsEmailChange(): void
     {
@@ -294,8 +264,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test supportsPasswordChange.
-     *
-     * @return void
      */
     public function testSupportsPasswordChange(): void
     {
@@ -314,8 +282,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getAuthClassForTemplateRendering.
-     *
-     * @return void
      */
     public function testGetAuthClassForTemplateRendering(): void
     {
@@ -333,8 +299,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test userHasLoggedOut.
-     *
-     * @return void
      */
     public function testUserHasLoggedOut(): void
     {
@@ -344,8 +308,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test create.
-     *
-     * @return void
      */
     public function testCreate(): void
     {
@@ -362,8 +324,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful login.
-     *
-     * @return void
      */
     public function testSuccessfulLogin(): void
     {
@@ -381,8 +341,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test CSRF failure (same setup as successful login, but minus token).
-     *
-     * @return void
      */
     public function testMissingCsrf(): void
     {
@@ -397,8 +355,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test CSRF failure (same setup as successful login, but with bad token).
-     *
-     * @return void
      */
     public function testIncorrectCsrf(): void
     {
@@ -414,8 +370,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unsuccessful login (\VuFind\Exception\PasswordSecurity).
-     *
-     * @return void
      */
     public function testPasswordSecurityException(): void
     {
@@ -434,8 +388,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unsuccessful login (\VuFind\Exception\Auth).
-     *
-     * @return void
      */
     public function testAuthException(): void
     {
@@ -454,8 +406,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that unexpected exceptions get mapped to technical errors.
-     *
-     * @return void
      */
     public function testUnanticipatedException(): void
     {
@@ -474,8 +424,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test update password.
-     *
-     * @return void
      */
     public function testUpdatePassword(): void
     {
@@ -491,8 +439,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test checkForExpiredCredentials.
-     *
-     * @return void
      */
     public function testCheckForExpiredCredentials(): void
     {
@@ -513,8 +459,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the persistence of a user account in the session.
-     *
-     * @return void
      */
     public function testUserLoginFromSession(): void
     {
@@ -528,8 +472,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Confirm default setting of allowsUserIlsLogin().
-     *
-     * @return void
      */
     public function testAllowsUserIlsLoginDefault(): void
     {
@@ -538,8 +480,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Confirm configurability of allowsUserIlsLogin().
-     *
-     * @return void
      */
     public function testAllowsUserIlsLoginConfiguration(): void
     {
@@ -554,8 +494,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
      * @param ?UserSessionPersistenceInterface $userSession    User session persistence service
      * @param ?ManagerInterface                $sessionManager Session manager
      * @param ?PluginManager                   $pm             Authentication plugin manager
-     *
-     * @return Manager
      */
     protected function getManager(
         array $config = [],
@@ -590,8 +528,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock session manager.
-     *
-     * @return MockObject&ManagerInterface
      */
     protected function getMockSessionManager(): MockObject&ManagerInterface
     {
@@ -603,8 +539,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock plugin manager.
-     *
-     * @return PluginManager
      */
     protected function getMockPluginManager(): PluginManager
     {
@@ -642,8 +576,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock user object.
-     *
-     * @return MockObject&UserEntityInterface
      */
     protected function getMockUser(): MockObject&UserEntityInterface
     {
@@ -654,8 +586,6 @@ class ManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock request object.
-     *
-     * @return MockObject&Request
      */
     protected function getMockRequest(): MockObject&Request
     {

@@ -74,8 +74,6 @@ class BrowZine implements IdentifierLinkerInterface, TranslatorAwareInterface
      *
      * @param string $key  Key to check
      * @param array  $data Available data
-     *
-     * @return bool
      */
     protected function arrayKeyAvailable(string $key, ?array $data): bool
     {
@@ -150,8 +148,6 @@ class BrowZine implements IdentifierLinkerInterface, TranslatorAwareInterface
      * theme) key.
      *
      * @param array[] $idArray Identifiers to look up
-     *
-     * @return array
      */
     public function getLinks(array $idArray): array
     {
@@ -201,8 +197,6 @@ class BrowZine implements IdentifierLinkerInterface, TranslatorAwareInterface
      * Unpack service configuration into more useful array format.
      *
      * @param array $config Raw (pipe-delimited) configuration from BrowZine.ini
-     *
-     * @return array
      */
     protected function unpackServiceConfig(array $config): array
     {
@@ -224,8 +218,6 @@ class BrowZine implements IdentifierLinkerInterface, TranslatorAwareInterface
 
     /**
      * Get an array of DOI services and their configuration.
-     *
-     * @return array
      */
     protected function getDoiServices(): array
     {
@@ -234,8 +226,6 @@ class BrowZine implements IdentifierLinkerInterface, TranslatorAwareInterface
 
     /**
      * Get an array of ISSN services and their configuration.
-     *
-     * @return array
      */
     protected function getIssnServices(): array
     {
@@ -244,8 +234,6 @@ class BrowZine implements IdentifierLinkerInterface, TranslatorAwareInterface
 
     /**
      * Get an array of configuration for 'bestIntegratorLink' values.
-     *
-     * @return array
      */
     protected function getBestIntegratorLinks(): array
     {

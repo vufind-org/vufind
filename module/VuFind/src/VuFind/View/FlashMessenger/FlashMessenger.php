@@ -85,8 +85,6 @@ class FlashMessenger implements FlashMessengerInterface
 
     /**
      * Lazily instantiated session container.
-     *
-     * @var ?Container
      */
     protected ?Container $container = null;
 
@@ -105,8 +103,6 @@ class FlashMessenger implements FlashMessengerInterface
      * Add a message with "error" type.
      *
      * @param string|array $message Message as a string, or a complex message as an array
-     *
-     * @return static
      */
     public function addErrorMessage(string|array $message): static
     {
@@ -117,8 +113,6 @@ class FlashMessenger implements FlashMessengerInterface
      * Add a message with "info" type.
      *
      * @param string|array $message Message as a string, or a complex message as an array
-     *
-     * @return static
      */
     public function addInfoMessage(string|array $message): static
     {
@@ -129,8 +123,6 @@ class FlashMessenger implements FlashMessengerInterface
      * Add a message with "success" type.
      *
      * @param string|array $message Message as a string, or a complex message as an array
-     *
-     * @return static
      */
     public function addSuccessMessage(string|array $message): static
     {
@@ -141,8 +133,6 @@ class FlashMessenger implements FlashMessengerInterface
      * Add a message with "warning" type.
      *
      * @param string|array $message Message as a string, or a complex message as an array
-     *
-     * @return static
      */
     public function addWarningMessage(string|array $message): static
     {
@@ -156,8 +146,6 @@ class FlashMessenger implements FlashMessengerInterface
      *
      * @param string|array $message   Message as a string, or a complex message as an array
      * @param string       $namespace Namespace
-     *
-     * @return static
      */
     public function addMessage(string|array $message, string $namespace): static
     {
@@ -173,8 +161,6 @@ class FlashMessenger implements FlashMessengerInterface
 
     /**
      * Get error messages.
-     *
-     * @return array
      */
     public function getErrorMessages(): array
     {
@@ -183,8 +169,6 @@ class FlashMessenger implements FlashMessengerInterface
 
     /**
      * Get info messages.
-     *
-     * @return array
      */
     public function getInfoMessages(): array
     {
@@ -193,8 +177,6 @@ class FlashMessenger implements FlashMessengerInterface
 
     /**
      * Get success messages.
-     *
-     * @return array
      */
     public function getSuccessMessages(): array
     {
@@ -203,8 +185,6 @@ class FlashMessenger implements FlashMessengerInterface
 
     /**
      * Get warning messages.
-     *
-     * @return array
      */
     public function getWarningMessages(): array
     {
@@ -217,8 +197,6 @@ class FlashMessenger implements FlashMessengerInterface
      * Note: The namespace-specific methods (e.g. getSuccessMessages) above should be used whenever possible.
      *
      * @param string $namespace Namespace
-     *
-     * @return array
      */
     public function getMessages(string $namespace): array
     {
@@ -229,8 +207,6 @@ class FlashMessenger implements FlashMessengerInterface
 
     /**
      * Clear messages from all namespaces.
-     *
-     * @return void
      */
     public function clearAllMessages(): void
     {
@@ -247,8 +223,6 @@ class FlashMessenger implements FlashMessengerInterface
      * Clear messages from the given namespace.
      *
      * @param string $namespace Namespace
-     *
-     * @return void
      */
     public function clearMessages(string $namespace): void
     {
@@ -258,8 +232,6 @@ class FlashMessenger implements FlashMessengerInterface
 
     /**
      * Get the session container.
-     *
-     * @return Container
      */
     protected function getContainer(): Container
     {

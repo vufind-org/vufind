@@ -152,7 +152,7 @@ class Syndetics extends \VuFind\Content\AbstractCover implements \VuFind\Http\Ca
     /**
      * Get the Syndetics metadata as XML, using a cache.
      *
-     * @param $baseUrl string  Base URL for the Syndetics query
+     * @param string $baseUrl Base URL for the Syndetics query
      *
      * @return DOMDocument|bool The metadata as a DOM XML document, or false if the document cannot be parsed.
      */
@@ -196,8 +196,8 @@ class Syndetics extends \VuFind\Content\AbstractCover implements \VuFind\Http\Ca
     /**
      * Return the full image url.
      *
-     * @param $baseUrl  string  Base URL for the Syndetics query
-     * @param $filename string  Image filename
+     * @param string $baseUrl  Base URL for the Syndetics query
+     * @param string $filename Image filename
      *
      * @return string Full url of the image
      */

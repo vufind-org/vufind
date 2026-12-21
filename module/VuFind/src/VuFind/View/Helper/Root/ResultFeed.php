@@ -274,8 +274,6 @@ class ResultFeed implements TranslatorAwareInterface
      * link is available.
      *
      * @param RecordDriver $record Record to add to feed
-     *
-     * @return ?string
      */
     protected function getLinkFromRecordLinker(RecordDriver $record): ?string
     {
@@ -294,8 +292,6 @@ class ResultFeed implements TranslatorAwareInterface
      * null if no link is available.
      *
      * @param RecordDriver $record Record to add to feed
-     *
-     * @return ?string
      */
     protected function getLinkFromRecordDriver(RecordDriver $record): ?string
     {
@@ -321,7 +317,6 @@ class ResultFeed implements TranslatorAwareInterface
      * @param RecordDriver $record Record to add to feed
      *
      * @throws \Exception
-     * @return string
      */
     protected function getLinkForRecord(RecordDriver $record): string
     {

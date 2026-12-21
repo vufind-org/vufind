@@ -79,8 +79,6 @@ class LaminasTemplateRendererTest extends TestCase
      * @param ?string $action           Action id, or null for default
      * @param ?string $expectedTemplate Expected template based on action id, or null for default
      * @param bool    $inLightbox       Are we in lightbox?
-     *
-     * @return void
      */
     #[DataProvider('renderTemplateProvider')]
     public function testRenderTemplate(?string $action, ?string $expectedTemplate, bool $inLightbox): void
@@ -104,8 +102,6 @@ class LaminasTemplateRendererTest extends TestCase
 
     /**
      * Test renderErrorPage method.
-     *
-     * @return void
      */
     public function testRenderErrorPage(): void
     {
@@ -124,8 +120,6 @@ class LaminasTemplateRendererTest extends TestCase
 
     /**
      * Test renderNotFoundPage method.
-     *
-     * @return void
      */
     public function testRenderNotFoundPage(): void
     {
@@ -144,8 +138,6 @@ class LaminasTemplateRendererTest extends TestCase
 
     /**
      * Test missing action-id attribute.
-     *
-     * @return void
      */
     public function testMissingActionIdAttribute(): void
     {
@@ -161,8 +153,6 @@ class LaminasTemplateRendererTest extends TestCase
 
     /**
      * Test missing view-model attribute.
-     *
-     * @return void
      */
     public function testMissingViewModelAttribute(): void
     {
@@ -178,8 +168,6 @@ class LaminasTemplateRendererTest extends TestCase
 
     /**
      * Test renderTemplateAsString.
-     *
-     * @return void
      */
     public function testRenderTemplateAsString(): void
     {
@@ -194,8 +182,6 @@ class LaminasTemplateRendererTest extends TestCase
 
     /**
      * Test missing request with layout in renderTemplateAsString.
-     *
-     * @return void
      */
     public function testMissingRequest(): void
     {
@@ -256,8 +242,6 @@ class LaminasTemplateRendererTest extends TestCase
      *
      * @param bool   $inLightbox       Are we in lightbox?
      * @param string $expectedTemplate Expected template
-     *
-     * @return MockObject&ModelInterface
      */
     protected function getLayout(bool $inLightbox, string $expectedTemplate): MockObject&ModelInterface
     {
@@ -269,11 +253,9 @@ class LaminasTemplateRendererTest extends TestCase
      *
      * @param ModelInterface $layout       Layout
      * @param ?string        $content      Page content, null to not expect a call to render() method or true to return
-     *                                     rendering context
+     * rendering context
      * @param array          $appConfig    Application configuration
      * @param array          $dependencies Additional dependencies
-     *
-     * @return LaminasTemplateRenderer
      */
     protected function getRenderer(
         ?ModelInterface $layout,

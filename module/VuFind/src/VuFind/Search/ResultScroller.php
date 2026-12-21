@@ -118,8 +118,6 @@ class ResultScroller
      * Add data to session for a search.
      *
      * @param Results $searchObject Search object
-     *
-     * @return void
      */
     protected function addData(Results $searchObject): void
     {
@@ -148,8 +146,6 @@ class ResultScroller
 
     /**
      * Make room for a new entry in the session storage as necessary.
-     *
-     * @return void
      */
     protected function ensureRoomInSessionStorage(): void
     {
@@ -515,8 +511,6 @@ class ResultScroller
      * @param array      $retVal     Return values (in progress)
      * @param BaseRecord $driver     Driver for the record currently being displayed
      * @param Results    $lastSearch Representation of last search
-     *
-     * @return array
      */
     protected function buildScrollDataArray(
         array $retVal,
@@ -626,8 +620,6 @@ class ResultScroller
      * Restore a saved search.
      *
      * @param int $searchId Search ID
-     *
-     * @return ?Results
      */
     protected function restoreSearch(int $searchId): ?Results
     {

@@ -72,7 +72,7 @@ abstract class AbstractChannelProvider implements ChannelProviderInterface
      *
      * @param HttpRequest $request Current HTTP request
      *
-     * @return void
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function applyPaginationFromRequest(HttpRequest $request): void
@@ -85,8 +85,6 @@ abstract class AbstractChannelProvider implements ChannelProviderInterface
      *
      * @param Params      $params  Search parameters to adjust
      * @param HttpRequest $request Current HTTP request
-     *
-     * @return void
      */
     #[\Override]
     public function configureSearchParams(Params $params, HttpRequest $request): void

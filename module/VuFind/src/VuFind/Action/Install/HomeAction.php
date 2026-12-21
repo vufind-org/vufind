@@ -107,8 +107,6 @@ class HomeAction extends AbstractInstallAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -127,8 +125,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if basic configuration is taken care of.
-     *
-     * @return array
      */
     protected function checkMethodBasicConfig(): array
     {
@@ -152,8 +148,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if the cache directory is writable.
-     *
-     * @return array
      */
     protected function checkMethodCache(): array
     {
@@ -166,8 +160,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if the database is accessible.
-     *
-     * @return array
      */
     protected function checkMethodDatabase(): array
     {
@@ -187,8 +179,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check for missing dependencies.
-     *
-     * @return array
      */
     protected function checkMethodDependencies(): array
     {
@@ -201,8 +191,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if ILS configuration is appropriate.
-     *
-     * @return array
      */
     protected function checkMethodILS(): array
     {
@@ -225,8 +213,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if Security configuration is set.
-     *
-     * @return array
      */
     protected function checkMethodSecurity(): array
     {
@@ -244,8 +230,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if the Solr index is working.
-     *
-     * @return array
      */
     protected function checkMethodSolr(): array
     {
@@ -264,8 +248,6 @@ class HomeAction extends AbstractInstallAction
 
     /**
      * Check if SSL configuration is set properly.
-     *
-     * @return array
      */
     public function checkMethodSslCerts(): array
     {

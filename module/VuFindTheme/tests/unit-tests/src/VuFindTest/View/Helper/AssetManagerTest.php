@@ -51,8 +51,6 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for testOutputInlineScriptLink().
-     *
-     * @return \Iterator
      */
     public static function outputInlineScriptLinkProvider(): \Iterator
     {
@@ -75,8 +73,6 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $attrs    Attributes array
      * @param string $expected Expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('outputInlineScriptLinkProvider')]
     public function testOutputInlineScriptLink(array $attrs, string $expected): void
@@ -88,8 +84,6 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testOutputInlineScriptString().
-     *
-     * @return \Iterator
      */
     public static function outputInlineScriptStringProvider(): \Iterator
     {
@@ -124,8 +118,6 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $attrs    Attributes array
      * @param string $expected Expected output
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('outputInlineScriptStringProvider')]
     public function testOutputInlineScriptString(array $attrs, string $expected): void
@@ -137,8 +129,6 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test manipulation of the script list.
-     *
-     * @return void
      */
     public function testScriptListManipulation(): void
     {
@@ -196,8 +186,6 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test manipulation of the style list.
-     *
-     * @return void
      */
     public function testStyleListManipulation(): void
     {
@@ -258,8 +246,6 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get HeadLink helper.
-     *
-     * @return HeadLink
      */
     protected function getHeadLink(): HeadLink
     {
@@ -268,8 +254,6 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get HeadStyle helper.
-     *
-     * @return HeadStyle
      */
     protected function getHeadStyle(): HeadStyle
     {
@@ -278,8 +262,6 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get InlineScript helper.
-     *
-     * @return InlineScript
      */
     protected function getInlineScript(): InlineScript
     {
@@ -288,8 +270,6 @@ class AssetManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get AssetManager.
-     *
-     * @return AssetManager
      */
     protected function getAssetManager(): AssetManager
     {

@@ -220,8 +220,6 @@ class QueryBuilder implements QueryBuilderInterface
      * @param AbstractQuery $query      Search query
      * @param ?ParamBag     $params     Search backend parameters
      * @param array         $conditions Required conditions
-     *
-     * @return bool
      */
     protected function checkParamConditions(
         AbstractQuery $query,
@@ -285,8 +283,6 @@ class QueryBuilder implements QueryBuilderInterface
      *
      * @param array  $searchTypes Search types to check
      * @param string $field       Field to check for
-     *
-     * @return bool
      */
     protected function hasDismaxParamsField(array $searchTypes, string $field): bool
     {
@@ -306,8 +302,6 @@ class QueryBuilder implements QueryBuilderInterface
      * Get an array of search types used in the given search.
      *
      * @param AbstractQuery $query Query
-     *
-     * @return array
      */
     protected function getSearchTypes(AbstractQuery $query): array
     {

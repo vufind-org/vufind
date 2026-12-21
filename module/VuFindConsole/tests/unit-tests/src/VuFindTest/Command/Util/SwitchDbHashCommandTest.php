@@ -70,8 +70,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock user database service object.
-     *
-     * @return MockObject&UserServiceInterface
      */
     protected function getMockUserService(): MockObject&UserServiceInterface
     {
@@ -80,8 +78,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock card table object.
-     *
-     * @return MockObject&UserCardServiceInterface
      */
     protected function getMockCardService(): MockObject&UserCardServiceInterface
     {
@@ -94,8 +90,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
      * @param array                     $config      Config settings
      * @param ?UserServiceInterface     $userService User table gateway
      * @param ?UserCardServiceInterface $cardService User table gateway
-     *
-     * @return MockObject&SwitchDbHashCommand
      */
     protected function getMockCommand(
         array $config = [],
@@ -121,8 +115,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock config writer.
-     *
-     * @return MockObject&Writer
      */
     protected function getMockConfigWriter(): MockObject&Writer
     {
@@ -131,8 +123,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -142,8 +132,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that missing parameters yield an error message.
-     *
-     * @return void
      */
     public function testWithoutParameters(): void
     {
@@ -160,8 +148,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test missing key parameter (not in config or on command line).
-     *
-     * @return void
      */
     public function testWithoutKeyParameter(): void
     {
@@ -177,8 +163,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test no action needed because no changes requested.
-     *
-     * @return void
      */
     public function testNoActionNeeded(): void
     {
@@ -204,8 +188,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test failed configuration write.
-     *
-     * @return void
      */
     public function testFailedConfigWrite(): void
     {
@@ -226,8 +208,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test success with no users to update.
-     *
-     * @return void
      */
     public function testSuccessNoUsers(): void
     {
@@ -266,8 +246,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock row representing a user.
-     *
-     * @return MockObject&UserEntityInterface
      */
     protected function getMockUserObject(): MockObject&UserEntityInterface
     {
@@ -303,8 +281,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock row representing a card.
-     *
-     * @return MockObject&UserCardEntityInterface
      */
     protected function getMockUserCardEntity(): MockObject&UserCardEntityInterface
     {
@@ -336,8 +312,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
      * Decode a hash to confirm that it was encoded correctly.
      *
      * @param string $hash Hash to decode
-     *
-     * @return string
      */
     protected function decode(string $hash): string
     {
@@ -348,8 +322,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test success with a user to update.
-     *
-     * @return void
      */
     public function testSuccessWithUser(): void
     {
@@ -392,8 +364,6 @@ class SwitchDbHashCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test success with a card to update.
-     *
-     * @return void
      */
     public function testSuccessWithCard(): void
     {

@@ -114,8 +114,6 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
      * Get cache adapter.
      *
      * @param ContainerInterface $container Service manager
-     *
-     * @return CacheItemPoolInterface
      */
     protected function getCache(ContainerInterface $container): CacheItemPoolInterface
     {

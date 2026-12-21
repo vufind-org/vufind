@@ -61,8 +61,6 @@ class HtmlSafeJsonEncodeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the helper uses escapeHtmlAttr by default.
-     *
-     * @return void
      */
     public function testDefaultEscaping(): void
     {
@@ -80,8 +78,6 @@ class HtmlSafeJsonEncodeTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for JSON encoding tests.
-     *
-     * @return \Iterator
      */
     public static function getJsonTests(): \Iterator
     {
@@ -97,8 +93,6 @@ class HtmlSafeJsonEncodeTest extends \PHPUnit\Framework\TestCase
      *
      * @param mixed  $input          Input
      * @param string $expectedOutput Expected output
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getJsonTests')]
     public function testCoreEncoding($input, string $expectedOutput): void

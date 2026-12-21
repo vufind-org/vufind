@@ -46,8 +46,6 @@ trait ViewOptionsTrait
      * Set up the view options.
      *
      * @param ?array $searchSettings Search settings.
-     *
-     * @return void
      */
     public function initViewOptions(?array $searchSettings): void
     {

@@ -66,8 +66,6 @@ class ForwardHelper implements HelperInterface
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
      * @param string                 $actionId Action ('category/action')
-     *
-     * @return ResponseInterface
      */
     public function forwardTo(
         ServerRequestInterface $request,
@@ -95,8 +93,6 @@ class ForwardHelper implements HelperInterface
      * @param string                 $noTarget  Form target for "cancel" action
      * @param string|array           $messages  Info messages for confirm dialog
      * @param array                  $extras    Extra details to include in form
-     *
-     * @return ResponseInterface
      */
     public function forwardToConfirm(
         ServerRequestInterface $request,

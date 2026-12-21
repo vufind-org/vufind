@@ -30,12 +30,11 @@ on:
         default: 'default'
         type: choice
         options:
-          - '8.2'
           - '8.3'
           - '8.4'
           - '8.5'
           - 'default'
-          - '8.2, default (8.3), 8.4'
+          - 'default (8.3), 8.4'
           - 'all'
       debug_enabled:
         type: boolean

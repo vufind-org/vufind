@@ -48,7 +48,6 @@ interface UserSessionPersistenceInterface
      *
      * @param UserEntityInterface $user User to store in session.
      *
-     * @return void
      * @throws Exception
      */
     public function addUserDataToSession(UserEntityInterface $user): void;
@@ -57,30 +56,22 @@ interface UserSessionPersistenceInterface
      * Update session container to store user ID (used outside of privacy mode).
      *
      * @param int $id User ID
-     *
-     * @return void
      */
     public function addUserIdToSession(int $id): void;
 
     /**
      * Clear the user data from the session.
-     *
-     * @return void
      */
     public function clearUserFromSession(): void;
 
     /**
      * Build a user entity using data from a session container. Return null if user
      * data cannot be found.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUserFromSession(): ?UserEntityInterface;
 
     /**
      * Is there user data currently stored in the session container?
-     *
-     * @return bool
      */
     public function hasUserSessionData(): bool;
 
@@ -89,15 +80,12 @@ interface UserSessionPersistenceInterface
      *
      * @param ?array $data Pre-authentication data, or null for none
      *
-     * @return void
      * @throws Exception
      */
     public function setPreAuthenticationData(?array $data): void;
 
     /**
      * Get pre-authentication data, if any, from session.
-     *
-     * @return ?array
      */
     public function getPreAuthenticationData(): ?array;
 
@@ -106,15 +94,12 @@ interface UserSessionPersistenceInterface
      *
      * @param ?array $data Library card authentication data, or null for none
      *
-     * @return void
      * @throws Exception
      */
     public function setLibraryCardAuthenticationData(?array $data): void;
 
     /**
      * Get library card authentication data, if any, from session.
-     *
-     * @return ?array
      */
     public function getLibraryCardAuthenticationData(): ?array;
 
@@ -123,15 +108,12 @@ interface UserSessionPersistenceInterface
      *
      * @param ?array $data Account recovery data, or null for none
      *
-     * @return void
      * @throws Exception
      */
     public function setAccountRecoveryData(?array $data): void;
 
     /**
      * Get account recovery data, if any, from session.
-     *
-     * @return ?array
      */
     public function getAccountRecoveryData(): ?array;
 
@@ -140,15 +122,12 @@ interface UserSessionPersistenceInterface
      *
      * @param ?array $data Email verification data, or null for none
      *
-     * @return void
      * @throws Exception
      */
     public function setEmailVerificationData(?array $data): void;
 
     /**
      * Get email verification data, if any, from session.
-     *
-     * @return ?array
      */
     public function getEmailVerificationData(): ?array;
 }

@@ -70,15 +70,13 @@ class PaginationControl
      * @param string    $scrollingStyle Scrolling style
      * @param string    $partial        View partial
      * @param array     $params         Params to pass to the partial
-     *
-     * @return string
      */
     public function __invoke(
         Paginator $paginator,
         string $scrollingStyle,
         string $partial,
         array|string|null $params = []
-    ) {
+    ): string {
         $pages = get_object_vars($paginator->getPages($scrollingStyle));
         $params = array_merge($pages, $params);
         return $this->templateRenderer->renderTemplateAsString(template: $partial, params: $params);

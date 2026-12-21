@@ -55,8 +55,6 @@ class CleanHtmlFactory implements FactoryInterface
 {
     /**
      * Service manager.
-     *
-     * @var ContainerInterface
      */
     protected ContainerInterface $container;
 
@@ -114,8 +112,6 @@ class CleanHtmlFactory implements FactoryInterface
      * @param array $options Additional options. Currently supported:
      *   bool   targetBlank Whether to add target="_blank" to external links
      *   string context     Rendering context ('default' or 'heading')
-     *
-     * @return HTMLPurifier
      */
     protected function createPurifier(array $options): HTMLPurifier
     {
@@ -151,8 +147,6 @@ class CleanHtmlFactory implements FactoryInterface
      *
      * @param HTMLPurifier_Config $config  Configuration
      * @param array               $options Additional options
-     *
-     * @return void
      */
     protected function setAdditionalConfiguration(HTMLPurifier_Config $config, array $options): void
     {

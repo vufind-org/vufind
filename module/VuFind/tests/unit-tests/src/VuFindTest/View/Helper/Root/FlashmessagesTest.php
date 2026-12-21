@@ -52,8 +52,6 @@ class FlashmessagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testFlashmessageData.
-     *
-     * @return \Iterator
      */
     public static function getTestFlashmessageData(): \Iterator
     {
@@ -199,8 +197,6 @@ class FlashmessagesTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $messages Messages
      * @param string $expected Expected HTML
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestFlashmessageData')]
     public function testFlashmessages(array $messages, string $expected): void
@@ -214,8 +210,6 @@ class FlashmessagesTest extends \PHPUnit\Framework\TestCase
      * Get a Flashmessages helper with the given messages in the queue.
      *
      * @param array $messages Messages
-     *
-     * @return Flashmessages
      */
     protected function getFlashmessages(array $messages): Flashmessages
     {
@@ -242,8 +236,6 @@ class FlashmessagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get view helpers needed by test.
-     *
-     * @return array
      */
     protected function getViewHelpers(): array
     {

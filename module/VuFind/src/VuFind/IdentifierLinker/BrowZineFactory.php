@@ -47,22 +47,16 @@ class BrowZineFactory implements \Laminas\ServiceManager\Factory\FactoryInterfac
 {
     /**
      * Default DOI services to return if no configuration is provided.
-     *
-     * @var array
      */
     protected array $defaultDoiServices;
 
     /**
      * Default ISSN services to return if no configuration is provided.
-     *
-     * @var array
      */
     protected array $defaultIssnServices;
 
     /**
      * Default labels and icons for 'bestIntegratorLink' service to return if no configuration is provided.
-     *
-     * @var array
      */
     protected array $defaultBestIntegratorLinks;
 

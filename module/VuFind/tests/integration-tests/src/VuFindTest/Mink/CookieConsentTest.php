@@ -46,8 +46,6 @@ final class CookieConsentTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Test cookie consent disabled.
-     *
-     * @return void
      */
     public function testCookieConsentDisabled(): void
     {
@@ -72,8 +70,6 @@ final class CookieConsentTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test cookie consent.
-     *
-     * @return void
      */
     public function testCookieConsent(): void
     {
@@ -138,8 +134,6 @@ final class CookieConsentTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test cookie consent with only essential categories.
-     *
-     * @return void
      */
     public function testEssentialOnly(): void
     {
@@ -167,8 +161,6 @@ final class CookieConsentTest extends \VuFindTest\Integration\MinkTestCase
      * Setup configs for cookie consent.
      *
      * @param string $categories Enabled categories
-     *
-     * @return void
      */
     protected function setupConfigs(?string $categories = null): void
     {
@@ -202,8 +194,6 @@ final class CookieConsentTest extends \VuFindTest\Integration\MinkTestCase
      * Get start page.
      *
      * @param string $path Path to load
-     *
-     * @return Element
      */
     protected function getStartPage(string $path = ''): Element
     {
@@ -218,8 +208,6 @@ final class CookieConsentTest extends \VuFindTest\Integration\MinkTestCase
      * Wait for the cookie consent overlay to be displayed.
      *
      * @param Element $page Page
-     *
-     * @return void
      */
     protected function waitForCookieConsentOverlay(Element $page): void
     {
@@ -236,8 +224,6 @@ final class CookieConsentTest extends \VuFindTest\Integration\MinkTestCase
      * @param Element $page             Page
      * @param bool    $consentGiven     Has consent been given?
      * @param bool    $analyticsAllowed Should analytics cookies be allowed?
-     *
-     * @return void
      */
     protected function verifyCurrentAllowStatus(Element $page, bool $consentGiven, bool $analyticsAllowed): void
     {
@@ -291,8 +277,6 @@ final class CookieConsentTest extends \VuFindTest\Integration\MinkTestCase
      * Click the "Accept All Cookies" button.
      *
      * @param Element $page Page
-     *
-     * @return void
      */
     protected function clickAcceptAll(Element $page): void
     {
@@ -303,8 +287,6 @@ final class CookieConsentTest extends \VuFindTest\Integration\MinkTestCase
      * Click the "Accept Only Essential Cookies" button.
      *
      * @param Element $page Page
-     *
-     * @return void
      */
     protected function clickAcceptEssential(Element $page): void
     {
@@ -315,8 +297,6 @@ final class CookieConsentTest extends \VuFindTest\Integration\MinkTestCase
      * Click the Cookie Settings button.
      *
      * @param Element $page Page
-     *
-     * @return void
      */
     protected function clickSettings(Element $page): void
     {
@@ -327,8 +307,6 @@ final class CookieConsentTest extends \VuFindTest\Integration\MinkTestCase
      * Click the Save button.
      *
      * @param Element $page Page
-     *
-     * @return void
      */
     protected function clickSave(Element $page): void
     {

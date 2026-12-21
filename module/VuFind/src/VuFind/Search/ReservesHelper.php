@@ -66,8 +66,6 @@ class ReservesHelper
     /**
      * Do we need to use the Solr index for reserves (true) or the ILS driver
      * (false)?
-     *
-     * @return bool
      */
     public function useIndex(): bool
     {
@@ -80,8 +78,6 @@ class ReservesHelper
      * @param ?string $course Course ID to use as limit (optional)
      * @param ?string $inst   Instructor ID to use as limit (optional)
      * @param ?string $dept   Department ID to use as limit (optional)
-     *
-     * @return array
      */
     public function findReserves(?string $course = null, ?string $inst = null, ?string $dept = null): array
     {

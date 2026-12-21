@@ -47,8 +47,6 @@ class WebSearchTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Data provider for testWebSearch().
-     *
-     * @return \Iterator
      */
     public static function webSearchProvider(): \Iterator
     {
@@ -77,8 +75,6 @@ class WebSearchTest extends \VuFindTest\Integration\MinkTestCase
      * @param string   $expectedFirstHighlight Expected first highlighted text on page
      * @param string[] $expectedSubjectFacets  Expected subject facet values
      * @param ?string  $sort                   Sort to apply (null for default)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('webSearchProvider')]
     public function testWebSearch(

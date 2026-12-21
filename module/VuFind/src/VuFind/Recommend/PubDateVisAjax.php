@@ -48,36 +48,26 @@ class PubDateVisAjax implements RecommendInterface
 
     /**
      * Raw settings string.
-     *
-     * @var string
      */
     protected string $settings;
 
     /**
      * Search results object.
-     *
-     * @var \VuFind\Search\Base\Results
      */
     protected \VuFind\Search\Base\Results $searchObject;
 
     /**
      * Should we allow zooming?
-     *
-     * @var bool
      */
     protected bool $zooming = false;
 
     /**
      * Should we initially hide controls?
-     *
-     * @var bool
      */
     protected bool $initiallyHideControls = false;
 
     /**
      * Facet fields to use.
-     *
-     * @var array
      */
     protected array $dateFacets = [];
 
@@ -116,8 +106,6 @@ class PubDateVisAjax implements RecommendInterface
      * @param \VuFind\Search\Base\Params $params  Search parameter object
      * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
@@ -140,8 +128,6 @@ class PubDateVisAjax implements RecommendInterface
 
     /**
      * Get visual facet details.
-     *
-     * @return array
      */
     public function getVisFacets(): array
     {
@@ -159,8 +145,6 @@ class PubDateVisAjax implements RecommendInterface
 
     /**
      * Get zoom setting.
-     *
-     * @return bool
      */
     public function getZooming(): bool
     {
@@ -169,8 +153,6 @@ class PubDateVisAjax implements RecommendInterface
 
     /**
      * Get zoom setting.
-     *
-     * @return bool
      */
     public function getInitiallyHideControlsSetting(): bool
     {
@@ -179,8 +161,6 @@ class PubDateVisAjax implements RecommendInterface
 
     /**
      * Get facet fields.
-     *
-     * @return string
      */
     public function getFacetFields(): string
     {
@@ -200,8 +180,6 @@ class PubDateVisAjax implements RecommendInterface
 
     /**
      * Get search results object.
-     *
-     * @return \VuFind\Search\Base\Results
      */
     public function getSearchResults(): \VuFind\Search\Base\Results
     {

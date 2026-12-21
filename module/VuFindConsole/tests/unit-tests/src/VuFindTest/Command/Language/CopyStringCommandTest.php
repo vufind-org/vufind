@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Language;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFind\I18n\ExtendedIniNormalizer;
 use VuFind\I18n\Translator\Loader\ExtendedIniReader;
@@ -56,8 +57,6 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -89,10 +88,8 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
      * Get a command mock with expectations of success.
      *
      * @param string $expectedString The expected output string of the process.
-     *
-     * @return CopyStringCommand
      */
-    protected function getSuccessfulMockCommand($expectedString = 'baz')
+    protected function getSuccessfulMockCommand($expectedString = 'baz'): MockObject&CopyStringCommand
     {
         $expectedPath = realpath($this->languageFixtureDir) . '/foo/en.ini';
         $normalizer = $this->getMockNormalizer();
@@ -202,15 +199,13 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
      * @param ?ExtendedIniReader     $reader      Reader for .ini files
      * @param string                 $languageDir Base language file directory
      * @param array                  $methods     Methods to mock
-     *
-     * @return CopyStringCommand
      */
     protected function getMockCommand(
         ?ExtendedIniNormalizer $normalizer = null,
         ?ExtendedIniReader $reader = null,
         $languageDir = null,
         array $methods = ['addLineToFile']
-    ) {
+    ): MockObject&CopyStringCommand {
         return $this->getMockBuilder(CopyStringCommand::class)
             ->setConstructorArgs(
                 [
@@ -226,10 +221,8 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock normalizer object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ExtendedIniNormalizer
      */
-    protected function getMockNormalizer($methods = [])
+    protected function getMockNormalizer($methods = []): MockObject&ExtendedIniNormalizer
     {
         $builder = $this->getMockBuilder(ExtendedIniNormalizer::class)
             ->disableOriginalConstructor();
@@ -243,10 +236,8 @@ class CopyStringCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock reader object.
      *
      * @param array $methods Methods to mock
-     *
-     * @return ExtendedIniReader
      */
-    protected function getMockReader($methods = [])
+    protected function getMockReader($methods = []): MockObject&ExtendedIniReader
     {
         $builder = $this->getMockBuilder(ExtendedIniReader::class)
             ->disableOriginalConstructor();

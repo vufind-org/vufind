@@ -57,8 +57,6 @@ class NoticeService extends AbstractDbService implements
 
     /**
      * Create a notice entity object.
-     *
-     * @return NoticeEntityInterface
      */
     public function createEntity(): NoticeEntityInterface
     {
@@ -69,8 +67,6 @@ class NoticeService extends AbstractDbService implements
      * Get a notice from the database based on id.
      *
      * @param int $id Notice id
-     *
-     * @return ?NoticeEntityInterface
      */
     public function getById(int $id): ?NoticeEntityInterface
     {
@@ -101,8 +97,6 @@ class NoticeService extends AbstractDbService implements
      *
      * @param NoticeEntityInterface $notice Notice entity
      * @param array                 $data   Data
-     *
-     * @return void
      */
     protected function setNoticeData(NoticeEntityInterface $notice, array $data): void
     {
@@ -132,8 +126,6 @@ class NoticeService extends AbstractDbService implements
      * @param NoticeEntityInterface $notice          Notice entity
      * @param array                 $translationData Translation data (keys are language
      * codes and values are the translations)
-     *
-     * @return void
      */
     protected function setTranslations(NoticeEntityInterface $notice, array $translationData): void
     {
@@ -164,8 +156,6 @@ class NoticeService extends AbstractDbService implements
      * Insert a new notice into the database.
      *
      * @param array $data Notice data
-     *
-     * @return NoticeEntityInterface
      */
     public function insert(array $data): NoticeEntityInterface
     {
@@ -194,8 +184,6 @@ class NoticeService extends AbstractDbService implements
      *
      * @param int   $id   Notice id
      * @param array $data Notice data
-     *
-     * @return NoticeEntityInterface
      */
     public function update(int $id, array $data): NoticeEntityInterface
     {
@@ -217,8 +205,6 @@ class NoticeService extends AbstractDbService implements
      * Delete an existing notice.
      *
      * @param int $id Notice id
-     *
-     * @return void
      */
     public function delete(int $id): void
     {

@@ -68,8 +68,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Setup method.
-     *
-     * @return void
      */
     public function setup(): void
     {
@@ -78,8 +76,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test behavior when no notifications are waiting to be sent.
-     *
-     * @return void
      */
     public function testNoNotifications(): void
     {
@@ -101,8 +97,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
     /**
      * Test behavior when notifications are waiting to be sent but there is no
      * matching frequency configuration.
-     *
-     * @return void
      */
     public function testNotificationWithIllegalFrequency(): void
     {
@@ -126,8 +120,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test behavior when notifications have already been sent recently.
-     *
-     * @return void
      */
     public function testNotificationWithRecentExecution(): void
     {
@@ -154,8 +146,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
     /**
      * Test behavior when notifications are waiting to be sent but an illegal backend
      * is involved.
-     *
-     * @return void
      */
     public function testNotificationsWithUnsupportedBackend(): void
     {
@@ -185,8 +175,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
     /**
      * Test behavior when notifications are waiting to be sent but no search
      * results exist.
-     *
-     * @return void
      */
     public function testNotificationsWithNoSearchResults(): void
     {
@@ -218,8 +206,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
     /**
      * Test behavior when notifications are waiting to be sent but no search
      * results exist.
-     *
-     * @return void
      */
     public function testNotificationsWithNoNewSearchResults(): void
     {
@@ -253,8 +239,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
     /**
      * Test behavior when notifications are waiting to be sent and new search
      * results exist.
-     *
-     * @return void
      */
     public function testNotificationsWithNewSearchResults(): void
     {
@@ -335,8 +319,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
      * Get mock search results.
      *
      * @param ?\VuFind\RecordDriver\AbstractBase $record Record to return
-     *
-     * @return array
      */
     protected function getMockSearchResultsSet(?\VuFind\RecordDriver\AbstractBase $record = null): array
     {
@@ -352,8 +334,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
      * @param ?callable $optionsCallback Callback to set expectations on options object
      * @param ?callable $paramsCallback  Callback to set expectations on params object
      * @param ?callable $resultsCallback Callback to set expectations on results object
-     *
-     * @return array
      */
     protected function getMockNotifications(
         array $overrides = [],
@@ -407,8 +387,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
      * @param ?callable $optionsCallback Callback to set expectations on options object
      * @param ?callable $paramsCallback  Callback to set expectations on params object
      * @param ?callable $resultsCallback Callback to set expectations on results object
-     *
-     * @return MockObject&\VuFind\Search\Solr\Results
      */
     protected function getMockSearchResults(
         ?callable $optionsCallback = null,
@@ -440,8 +418,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
      * @param ?callable $optionsCallback Callback to set expectations on options object
      * @param ?callable $paramsCallback  Callback to set expectations on params object
      * @param ?callable $resultsCallback Callback to set expectations on results object
-     *
-     * @return MockObject&\VuFind\Search\Minified
      */
     protected function getMockSearch(
         ?callable $optionsCallback = null,
@@ -465,8 +441,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
      * Get a mock row representing a user.
      *
      * @param string $userId User ID to be returned by mock.
-     *
-     * @return MockObject&UserEntityInterface
      */
     protected function getMockUserObject($userId = 2): MockObject&UserEntityInterface
     {
@@ -483,8 +457,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
      * Get a notify command for testing.
      *
      * @param array $options Options to override
-     *
-     * @return NotifyCommand
      */
     protected function getCommand(array $options = []): NotifyCommand
     {
@@ -524,8 +496,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Create a mock results manager.
-     *
-     * @return MockObject&\VuFind\Search\Results\PluginManager
      */
     protected function getMockResultsManager(): MockObject&\VuFind\Search\Results\PluginManager
     {
@@ -546,8 +516,6 @@ class NotifyCommandTest extends \PHPUnit\Framework\TestCase
      * @param ?callable $optionsCallback Callback to set expectations on options object
      * @param ?callable $paramsCallback  Callback to set expectations on params object
      * @param ?callable $resultsCallback Callback to set expectations on results object
-     *
-     * @return MockObject&SearchServiceInterface
      */
     protected function getMockSearchService(
         array $overrides = [],

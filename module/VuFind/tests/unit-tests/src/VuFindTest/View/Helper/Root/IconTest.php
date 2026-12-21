@@ -52,8 +52,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a default test configuration.
-     *
-     * @return array
      */
     protected function getDefaultTestConfig(): array
     {
@@ -100,8 +98,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
      * Get a mock ImageLink helper.
      *
      * @param string $expected Expected image
-     *
-     * @return ImageLink
      */
     protected function getMockImageLink(string $expected): ImageLink
     {
@@ -119,8 +115,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
      * @param ?StorageInterface $cache   Cache storage adapter (null for BlackHole)
      * @param array             $plugins Array of extra plugins for renderer
      * @param bool              $rtl     Are we in right-to-left mode?
-     *
-     * @return Icon
      */
     protected function getIconHelper(
         ?array $config = null,
@@ -143,8 +137,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we can generate a font-based icon.
-     *
-     * @return void
      */
     public function testFontIcon(): void
     {
@@ -156,8 +148,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we can generate a font-based icon with an extra class.
-     *
-     * @return void
      */
     public function testFontIconWithExtraClass(): void
     {
@@ -169,8 +159,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we can generate a font-based icon with extra attributes.
-     *
-     * @return void
      */
     public function testFontIconWithExtras(): void
     {
@@ -190,8 +178,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testUnicodeIcons.
-     *
-     * @return \Iterator
      */
     public static function unicodeIconProvider(): \Iterator
     {
@@ -259,8 +245,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
      * @param string       $expectedIcon    Expected icon code
      * @param string       $icon            Icon alias
      * @param string|array $attrs           Classes or attributes
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('unicodeIconProvider')]
     public function testUnicodeIcons(
@@ -280,8 +264,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that caching works correctly.
-     *
-     * @return void
      */
     public function testCaching(): void
     {
@@ -308,8 +290,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we can generate an image-based icon.
-     *
-     * @return void
      */
     public function testImageIcon(): void
     {
@@ -322,8 +302,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we can generate an image-based icon where the icon contains a special character.
-     *
-     * @return void
      */
     public function testImageIconWithSpecialChars(): void
     {
@@ -337,8 +315,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that we can generate an image-based icon with extra classes in the
      * configuration (including a class name with a colon in it).
-     *
-     * @return void
      */
     public function testImageIconWithExtraClasses(): void
     {
@@ -351,8 +327,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we can generate an image-based icon with extras.
-     *
-     * @return void
      */
     public function testImageIconWithExtras(): void
     {
@@ -367,8 +341,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test RTL.
-     *
-     * @return void
      */
     public function testRTL(): void
     {
@@ -389,8 +361,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we can use an alias.
-     *
-     * @return void
      */
     public function testAlias(): void
     {
@@ -403,8 +373,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we can detect a direct circular alias.
-     *
-     * @return void
      */
     public function testDirectCircularAlias(): void
     {
@@ -414,8 +382,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we can detect an indirect circular alias.
-     *
-     * @return void
      */
     public function testIndirectCircularAlias(): void
     {
@@ -425,8 +391,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we can generate an SVG icon.
-     *
-     * @return void
      */
     public function testSvgIcon(): void
     {
@@ -442,8 +406,6 @@ class IconTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we can generate an SVG icon with extras.
-     *
-     * @return void
      */
     public function testSvgIconWithExtras(): void
     {

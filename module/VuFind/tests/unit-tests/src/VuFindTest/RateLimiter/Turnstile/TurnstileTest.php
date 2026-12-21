@@ -31,6 +31,7 @@ namespace VuFindTest\RateLimiter\Turnstile;
 
 use Laminas\Http\Response;
 use Laminas\Router\Http\HttpRouteMatch;
+use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\EventManager\Event;
 use VuFind\RateLimiter\Turnstile\Turnstile;
 use VuFindHttp\HttpService;
@@ -47,12 +48,36 @@ use VuFindHttp\HttpService;
 class TurnstileTest extends \PHPUnit\Framework\TestCase
 {
     /**
+     * Data provider for testIsChallengeAllowed.
+     *
+     * @return \Iterator<(int | string), mixed>
+     */
+    public static function isChallengeAllowedProvider(): \Iterator
+    {
+        // Configured to skip the challenge in the default config
+        yield 'AJAX' => ['AJAX', false];
+        yield 'SearchApi' => ['SearchApi', false];
+        yield 'Cover' => ['Cover', false];
+        // Controllers are dispatched case-insensitively, so skipping must be too
+        yield 'ajax (lower case)' => ['ajax', false];
+        yield 'Ajax (mixed case)' => ['Ajax', false];
+        yield 'searchapi (lower case)' => ['searchapi', false];
+        yield 'cover (lower case)' => ['cover', false];
+        // Other example routes
+        yield 'Search' => ['Search', true];
+        yield 'search (lower case)' => ['search', true];
+        yield 'Record' => ['Record', true];
+    }
+
+    /**
      * Test reporting if a Turnstile challenge is allowed based
      * on the controller class.
      *
-     * @return void
+     * @param string $controller Controller in route match
+     * @param bool   $expected   Whether a challenge is expected to be allowed
      */
-    public function testIsChallengeAllowed()
+    #[DataProvider('isChallengeAllowedProvider')]
+    public function testIsChallengeAllowed(string $controller, bool $expected): void
     {
         $event = new Event();
         $turnstile = $this->buildTurnstile();
@@ -104,9 +129,7 @@ class TurnstileTest extends \PHPUnit\Framework\TestCase
     /**
      * Build a Turnstile object.
      *
-     * @param $cacheResult The result to report for a cache lookup.
-     *
-     * @return Turnstile
+     * @param mixed $cacheResult The result to report for a cache lookup.
      */
     protected function buildTurnstile($cacheResult = null): Turnstile
     {
@@ -134,9 +157,7 @@ class TurnstileTest extends \PHPUnit\Framework\TestCase
      * Build a mock HttpService that returns a JSON
      * representation of the given data.
      *
-     * @param $returnData The data
-     *
-     * @return HttpService
+     * @param array $returnData The data
      */
     protected function buildHttpService($returnData): HttpService
     {

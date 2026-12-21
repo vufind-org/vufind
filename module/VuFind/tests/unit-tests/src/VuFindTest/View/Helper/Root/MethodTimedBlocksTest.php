@@ -53,8 +53,6 @@ class MethodTimedBlocksTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testMethodTimedBlocks.
-     *
-     * @return \Iterator
      */
     public static function methodTimedBlocksProvider(): \Iterator
     {
@@ -122,8 +120,6 @@ class MethodTimedBlocksTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $timedBlocks Timed blocks
      * @param bool  $blocked     Is the method blocked
-     *
-     * @return array
      */
     protected function getDependencies(array $timedBlocks, bool $blocked): array
     {

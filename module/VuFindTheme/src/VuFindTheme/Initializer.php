@@ -170,8 +170,6 @@ class Initializer
 
     /**
      * Get a map of theme aliases to theme names.
-     *
-     * @return array
      */
     protected function getThemeAliasMap(): array
     {
@@ -252,8 +250,6 @@ class Initializer
      *
      * @param string $selectedUI   Current UI setting
      * @param string $currentTheme Active theme
-     *
-     * @return void
      */
     protected function sendThemeOptionsToView(string $selectedUI, string $currentTheme): void
     {
@@ -270,8 +266,6 @@ class Initializer
      *
      * @param string $selectedUI   Current UI setting
      * @param string $currentTheme Active theme
-     *
-     * @return array
      */
     protected function getThemeOptions(string $selectedUI, string $currentTheme): array
     {

@@ -79,8 +79,6 @@ class Context
      * Get template variables.
      *
      * @param array $extra Extra variables
-     *
-     * @return array
      */
     public function getVars(array $extra = []): array
     {

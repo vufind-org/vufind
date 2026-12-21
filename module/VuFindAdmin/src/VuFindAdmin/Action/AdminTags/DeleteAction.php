@@ -61,8 +61,6 @@ class DeleteAction extends AbstractTagsAction implements TranslatorAwareInterfac
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -129,8 +127,6 @@ class DeleteAction extends AbstractTagsAction implements TranslatorAwareInterfac
      * Get confirmation messages.
      *
      * @param int $count Count of tags that are about to be deleted
-     *
-     * @return array
      */
     protected function getConfirmDeleteMessages(int $count): array
     {
@@ -185,8 +181,6 @@ class DeleteAction extends AbstractTagsAction implements TranslatorAwareInterfac
      * @param array  $ids       A list of resource tag Ids
      * @param string $originUrl An origin url
      * @param string $newUrl    The url of the desired action
-     *
-     * @return ResponseInterface
      */
     protected function confirmTagsDelete(array $ids, string $originUrl, string $newUrl): ResponseInterface
     {
@@ -214,8 +208,6 @@ class DeleteAction extends AbstractTagsAction implements TranslatorAwareInterfac
      *
      * @param string $originUrl An origin url
      * @param string $newUrl    The url of the desired action
-     *
-     * @return ResponseInterface
      */
     protected function confirmTagsDeleteByFilter(string $originUrl, string $newUrl): ResponseInterface
     {

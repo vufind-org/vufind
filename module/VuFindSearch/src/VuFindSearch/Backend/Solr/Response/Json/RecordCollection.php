@@ -168,8 +168,6 @@ class RecordCollection extends AbstractRecordCollection
      * Set filtered facet data.
      *
      * @param array $counts Counts of filtered facet values, indexed by field name.
-     *
-     * @return void
      */
     public function setFilteredFacetCounts(array $counts): void
     {
@@ -178,8 +176,6 @@ class RecordCollection extends AbstractRecordCollection
 
     /**
      * Get filtered facet data.
-     *
-     * @return array
      */
     public function getFilteredFacetCounts(): array
     {
@@ -190,8 +186,6 @@ class RecordCollection extends AbstractRecordCollection
      * Set facets.
      *
      * @param array $facets Facet fields
-     *
-     * @return void
      */
     public function setFacets(array $facets): void
     {
@@ -232,6 +226,29 @@ class RecordCollection extends AbstractRecordCollection
             }
         }
         return $result;
+    }
+
+    /**
+     * Get field stats.
+     *
+     * Returns an associative array with the field name as key. The value is an associative
+     * array of the minimal and maximal value of the field.
+     */
+    public function getFieldStats(): array
+    {
+        $fieldStats = [];
+        foreach (
+            $this->response['stats']['stats_fields'] ?? [] as $field => $stats
+        ) {
+            $fieldStats[$field] = [];
+            if ($min = $stats['min'] ?? null) {
+                $fieldStats[$field]['min'] = $min;
+            }
+            if ($max = $stats['max'] ?? null) {
+                $fieldStats[$field]['max'] = $max;
+            }
+        }
+        return $fieldStats;
     }
 
     /**

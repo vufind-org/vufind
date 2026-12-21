@@ -48,8 +48,6 @@ trait LanguageInitializerTrait
 {
     /**
      * Path resolver.
-     *
-     * @var ?PathResolver
      */
     protected ?PathResolver $pathResolver = null;
 
@@ -57,8 +55,6 @@ trait LanguageInitializerTrait
      * Set path resolver.
      *
      * @param PathResolver $pathResolver Path resolver
-     *
-     * @return void
      */
     public function setPathResolver(PathResolver $pathResolver): void
     {
@@ -67,8 +63,6 @@ trait LanguageInitializerTrait
 
     /**
      * Look up all text domains.
-     *
-     * @return array
      */
     protected function getTextDomains(): array
     {

@@ -75,8 +75,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test attempting to display a template that does not exist.
-     *
-     * @return void
      */
     public function testMissingTemplate(): void
     {
@@ -106,8 +104,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
     /**
      * Test attempting to display a template that does not exist without throwing an
      * exception.
-     *
-     * @return void
      */
     public function testMissingTemplateWithoutException(): void
     {
@@ -120,8 +116,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test template inheritance.
-     *
-     * @return void
      */
     public function testTemplateInheritance(): void
     {
@@ -141,8 +135,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getExport.
-     *
-     * @return void
      */
     public function testGetExport(): void
     {
@@ -153,8 +145,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFormatClass.
-     *
-     * @return void
      */
     public function testGetFormatClass(): void
     {
@@ -170,8 +160,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFormatList.
-     *
-     * @return void
      */
     public function testGetFormatList(): void
     {
@@ -182,8 +170,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getToolbar.
-     *
-     * @return void
      */
     public function testGetToolbar(): void
     {
@@ -194,8 +180,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getCollectionMetadata.
-     *
-     * @return void
      */
     public function testGetCollectionMetadata(): void
     {
@@ -206,8 +190,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getSearchResult.
-     *
-     * @return void
      */
     public function testGetSearchResult(): void
     {
@@ -218,8 +200,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getListEntry.
-     *
-     * @return void
      */
     public function testGetListEntry(): void
     {
@@ -259,8 +239,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPreviewIds.
-     *
-     * @return void
      */
     public function testGetPreviewIds(): void
     {
@@ -281,8 +259,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPreviews.
-     *
-     * @return void
      */
     public function testGetPreviews(): void
     {
@@ -310,8 +286,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetLink().
-     *
-     * @return \Iterator
      */
     public static function getLinkProvider(): \Iterator
     {
@@ -332,8 +306,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
      * @param string $expectedSeparator Separator expected by getCurrentHiddenFilterParams
      * @param string $hiddenFilter      Return value from getCurrentHiddenFilterParams
      * @param string $expected          Expected final result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getLinkProvider')]
     public function testGetLink(
@@ -364,8 +336,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getCheckbox.
-     *
-     * @return void
      */
     public function testGetCheckbox(): void
     {
@@ -414,8 +384,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getCheckboxWithoutIdAndWithoutPrefix.
-     *
-     * @return void
      */
     public function testGetCheckboxWithoutIdAndWithEmptyPrefix(): void
     {
@@ -502,8 +470,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getTab.
-     *
-     * @return void
      */
     public function testGetTab(): void
     {
@@ -519,8 +485,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test various ways of making getQrCode() fail.
-     *
-     * @return void
      */
     public function testGetQrCodeFailures(): void
     {
@@ -539,8 +503,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful getQrCode() call.
-     *
-     * @return void
      */
     public function testGetQrCodeSuccess(): void
     {
@@ -557,8 +519,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getThumbnail() - no thumbnail case.
-     *
-     * @return void
      */
     public function testGetThumbnailNone(): void
     {
@@ -571,8 +531,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getThumbnail() - hardcoded thumbnail case.
-     *
-     * @return void
      */
     public function testGetThumbnailHardCoded(): void
     {
@@ -585,8 +543,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getThumbnail() - dynamic thumbnail case.
-     *
-     * @return void
      */
     public function testGetThumbnailDynamic(): void
     {
@@ -599,8 +555,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getLinkDetails with an empty list.
-     *
-     * @return void
      */
     public function testGetLinkDetailsEmpty(): void
     {
@@ -612,8 +566,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getLinkDetails with valid details.
-     *
-     * @return void
      */
     public function testGetLinkDetailsSuccess(): void
     {
@@ -641,8 +593,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getLinkDetails with invalid details.
-     *
-     * @return void
      */
     public function testGetLinkDetailsFailure(): void
     {
@@ -673,8 +623,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getLinkDetails with duplicate URLs.
-     *
-     * @return void
      */
     public function testGetLinkDetailsWithDuplicateURLs(): void
     {
@@ -707,8 +655,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getUrlList.
-     *
-     * @return void
      */
     public function testGetUrlList(): void
     {
@@ -737,8 +683,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
      * @param bool         $serverurl                Should we add a ServerURL helper?
      * @param bool         $setSearchTabExpectations Should we set default search tab expectations?
      * @param ?SearchTabs  $searchTabs               SearchTabs helper
-     *
-     * @return Record
      */
     protected function getRecord(
         RecordDriver $driver,
@@ -791,8 +735,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock resolver object.
-     *
-     * @return MockObject&ResolverInterface
      */
     protected function getMockResolver(): MockObject&ResolverInterface
     {
@@ -801,8 +743,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock context object.
-     *
-     * @return MockObject&Context
      */
     protected function getMockContext(): MockObject&Context
     {
@@ -814,9 +754,7 @@ class RecordTest extends \PHPUnit\Framework\TestCase
     /**
      * Get a mock router.
      *
-     * @param ?string $expectedRoute Expected route
-     *
-     * @return MockObject&RouteStackInterface
+     * @param string $expectedRoute Route expected by mock helper
      */
     protected function getMockRouter(?string $expectedRoute): MockObject&RouteStackInterface
     {
@@ -838,8 +776,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
      * Get a mock server URL helper.
      *
      * @param bool $expectCall Whether the helper is expected to be executed.
-     *
-     * @return MockObject&ServerUrlHelper
      */
     protected function getMockServerUrl(bool $expectCall = false): MockObject&ServerUrlHelper
     {
@@ -857,8 +793,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
      * Get a mock search tabs view helper.
      *
      * @param bool $setDefaultExpectations Should we set up default expectations?
-     *
-     * @return MockObject&SearchTabs
      */
     protected function getMockSearchTabs(bool $setDefaultExpectations = true): MockObject&SearchTabs
     {
@@ -873,8 +807,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
      * Load a fixture file.
      *
      * @param string $file File to load from fixture directory.
-     *
-     * @return object
      */
     protected function loadRecordFixture(string $file): object
     {
@@ -916,8 +848,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
      * @param ?ThemeInfo                            $theme       Theme info object (null to create default)
      * @param ?\VuFindHttp\HttpService              $httpService HTTP client factory
      * @param array|bool                            $mock        Array of functions to mock, or false for real object
-     *
-     * @return Loader
      */
     protected function getCoverLoader(
         array $config = [],
@@ -946,8 +876,6 @@ class RecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get the theme directory.
-     *
-     * @return string
      */
     protected function getThemeDir(): string
     {

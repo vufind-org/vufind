@@ -56,8 +56,6 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -69,8 +67,6 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get plugins to register to support view helper being tested.
-     *
-     * @return array
      */
     protected function getPlugins(): array
     {
@@ -107,8 +103,6 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testRSS.
-     *
-     * @return \Iterator
      */
     public static function rssProvider(): \Iterator
     {
@@ -124,8 +118,6 @@ class ResultFeedTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $options      Options to pass to the ResultFeed object.
      * @param string $expectedLink The link URL we expect to find in the first result in the feed.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('rssProvider')]
     public function testRSS(array $options, string $expectedLink): void

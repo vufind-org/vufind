@@ -98,8 +98,6 @@ trait TranslatorAwareTrait
      * @param string $domain Text domain
      * @param string $str    String to translate
      * @param array  $tokens Tokens to inject into the translated string
-     *
-     * @return string
      */
     protected function getDebugTranslation(string $domain, string $str, array $tokens): string
     {

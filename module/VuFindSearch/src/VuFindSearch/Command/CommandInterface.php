@@ -49,8 +49,6 @@ interface CommandInterface
 {
     /**
      * Return target backend identifier.
-     *
-     * @return string
      */
     public function getTargetIdentifier(): string;
 
@@ -65,8 +63,6 @@ interface CommandInterface
 
     /**
      * Was the command executed?
-     *
-     * @return bool
      */
     public function isExecuted(): bool;
 
@@ -81,8 +77,6 @@ interface CommandInterface
 
     /**
      * Return search parameters.
-     *
-     * @return ParamBag
      */
     public function getSearchParameters(): ParamBag;
 
