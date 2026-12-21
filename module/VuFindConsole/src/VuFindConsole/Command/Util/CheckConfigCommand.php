@@ -40,8 +40,6 @@ use VuFind\Config\ConfigSettingCaseChecker;
 use VuFind\Config\Feature\ExplodeSettingTrait;
 use VuFind\ServiceManager\Factory\Autowire;
 
-use function in_array;
-
 /**
  * Console command: check configuration.
  *
