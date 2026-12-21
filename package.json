@@ -38,7 +38,7 @@
     "clean-css": "^5.3.3",
     "commander": "^15.1.0",
     "nodemon": "^3.1.10",
-    "sass-embedded": "^1.108.2"
+    "sass-embedded": "^2.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
