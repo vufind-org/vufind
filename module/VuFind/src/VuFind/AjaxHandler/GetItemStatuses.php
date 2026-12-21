@@ -557,8 +557,7 @@ class GetItemStatuses extends AbstractBase implements
                     } catch (Throwable $e) {
                         $this->logError(
                             'An error happened during call to function "' . $field . '" : '
-                            . $e->getMessage() . ' line ' . $e->getLine() . ' of file ' . $e->getFile(),
-                            $e->getTrace()
+                            . $e->getMessage() . ' line ' . $e->getLine() . ' of file ' . $e->getFile()
                         );
                         continue;
                     }
