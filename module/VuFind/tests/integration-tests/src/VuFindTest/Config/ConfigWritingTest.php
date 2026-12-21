@@ -96,6 +96,7 @@ class ConfigWritingTest extends ConfigTestCase
 
         $baseDirPath = $pathResolver->getBaseConfigDirPath();
         $baseConfigLocation = $pathResolver->getMatchingConfigLocation($baseDirPath, $configName);
+        $this->assertInstanceOf(\VuFind\Config\Location\ConfigLocationInterface::class, $baseConfigLocation);
 
         $destinationLocation = clone $baseConfigLocation;
         $destinationLocation->setBasePath($this->localDirPath);
@@ -144,6 +145,7 @@ class ConfigWritingTest extends ConfigTestCase
 
         $baseDirPath = $pathResolver->getBaseConfigDirPath();
         $baseConfigLocation = $pathResolver->getMatchingConfigLocation($baseDirPath, $configName);
+        $this->assertInstanceOf(\VuFind\Config\Location\ConfigLocationInterface::class, $baseConfigLocation);
 
         $destinationLocation = clone $baseConfigLocation;
         $destinationLocation->setBasePath($this->localDirPath);
@@ -175,6 +177,7 @@ class ConfigWritingTest extends ConfigTestCase
 
         $baseDirPath = $pathResolver->getBaseConfigDirPath();
         $baseConfigLocation = $pathResolver->getMatchingConfigLocation($baseDirPath, $configName);
+        $this->assertInstanceOf(\VuFind\Config\Location\ConfigLocationInterface::class, $baseConfigLocation);
 
         $destinationLocation = clone $baseConfigLocation;
         $destinationLocation->setBasePath($this->localDirPath);
@@ -186,6 +189,7 @@ class ConfigWritingTest extends ConfigTestCase
 
         $newConfigDir = $fixtureDir . '/new';
         $newConfigLocation = $pathResolver->getMatchingConfigLocation($newConfigDir, $configName);
+        $this->assertInstanceOf(\VuFind\Config\Location\ConfigLocationInterface::class, $newConfigLocation);
         $config = $configManager->loadConfigFromLocation($newConfigLocation);
         $configManager->writeConfig($destinationLocation, $config, $baseConfigLocation);
 
