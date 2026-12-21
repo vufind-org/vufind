@@ -1,6 +1,9 @@
 <?php
 return [
     'extends' => 'root',
+    'mixins' => [
+        'mixin-icons-fontawesome-6',
+    ],
     'css' => [
         /**
          * Entries in this section can either be specified as array or as string.
