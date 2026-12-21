@@ -51,10 +51,6 @@ class UnavailableAction extends AbstractCoverAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function action(
         ServerRequestInterface $request,

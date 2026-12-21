@@ -30,7 +30,6 @@
 namespace VuFindTest\Session;
 
 use PHPUnit\Framework\MockObject\MockObject;
-use VuFind\Config\Config;
 use VuFind\Db\Service\SessionServiceInterface;
 use VuFind\Session\Database;
 
@@ -47,8 +46,6 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 {
     /**
      * Test reading a session from the database.
-     *
-     * @return void
      */
     public function testRead(): void
     {
@@ -62,12 +59,10 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test reading a session from the database with a non-default lifetime config.
-     *
-     * @return void
      */
     public function testReadWithNonDefaultLifetime(): void
     {
-        $handler = $this->getHandler(new Config(['lifetime' => 1000]));
+        $handler = $this->getHandler(['lifetime' => 1000]);
         $session = $this->getMockSessionService();
         $session->expects($this->once())->method('readSession')
             ->with('foo', 1000)
@@ -77,8 +72,6 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test garbage collection.
-     *
-     * @return void
      */
     public function testGc(): void
     {
@@ -92,8 +85,6 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test writing a session.
-     *
-     * @return void
      */
     public function testWrite(): void
     {
@@ -107,8 +98,6 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Test destroying a session.
-     *
-     * @return void
      */
     public function testDestroy(): void
     {
@@ -123,11 +112,9 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
     /**
      * Get the session handler to test.
      *
-     * @param ?Config $config Optional configuration
-     *
-     * @return Database
+     * @param ?array $config Optional configuration
      */
-    protected function getHandler(?Config $config = null): Database
+    protected function getHandler(?array $config = null): Database
     {
         $handler = new Database($config);
         $this->injectMockDatabaseDependencies($handler);
@@ -136,8 +123,6 @@ class DatabaseTest extends \VuFindTest\Unit\SessionHandlerTestCase
 
     /**
      * Get a mock session service.
-     *
-     * @return MockObject&SessionServiceInterface
      */
     protected function getMockSessionService(): MockObject&SessionServiceInterface
     {

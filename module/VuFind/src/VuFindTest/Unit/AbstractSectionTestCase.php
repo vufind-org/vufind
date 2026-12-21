@@ -5,7 +5,7 @@
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2025.
+ * Copyright (C) The National Library of Finland 2025-2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -30,9 +30,6 @@
 namespace VuFindTest\Unit;
 
 use Laminas\Http\PhpEnvironment\Request;
-use Laminas\Mvc\View\Http\ViewManager;
-use Laminas\View\Model\ViewModel;
-use Laminas\View\Renderer\PhpRenderer;
 use VuFind\Auth\Manager;
 use VuFind\Cart;
 use VuFind\Config\AccountCapabilities;
@@ -45,18 +42,17 @@ use VuFind\Navigation\AbstractMenu;
 use VuFind\Navigation\AccountMenu;
 use VuFind\Navigation\AccountMenuFactory;
 use VuFind\Navigation\AdminMenu;
-use VuFind\Navigation\AdminMenuFactory;
 use VuFind\Navigation\FooterMenu;
-use VuFind\Navigation\FooterMenuFactory;
 use VuFind\Navigation\HeaderBar;
-use VuFind\Navigation\HeaderBarFactory;
 use VuFind\Navigation\SiteMap;
-use VuFind\Navigation\SiteMapFactory;
 use VuFind\Section\Plugin\PluginManager as SectionManager;
 use VuFind\Section\Plugin\SectionInterface;
 use VuFind\Section\SectionService;
 use VuFind\Section\SectionServiceInterface;
+use VuFind\View\GlobalsContainer;
+use VuFind\View\Renderer\TemplateRendererInterface;
 use VuFindTest\Container\MockContainer;
+use VuFindTest\Feature\AutowireTrait;
 use VuFindTest\Feature\ConfigRelatedServicesTrait;
 
 /**
@@ -70,6 +66,7 @@ use VuFindTest\Feature\ConfigRelatedServicesTrait;
  */
 abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
 {
+    use AutowireTrait;
     use ConfigRelatedServicesTrait;
 
     /**
@@ -83,8 +80,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * Get default configuration.
      *
      * @param string $configName Config name
-     *
-     * @return array
      */
     protected function getDefaultConfig(string $configName): array
     {
@@ -98,8 +93,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param string $userLocale      User locale (optional)
      * @param array  $fallbackLocales Fallback locale(s) (optional)
-     *
-     * @return MockContainer
      */
     protected function getContainerWithSectionRelatedServices(
         string $userLocale = 'en',
@@ -116,8 +109,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * @param MockContainer $container       Mock container
      * @param string        $userLocale      User locale (optional)
      * @param array         $fallbackLocales Fallback locale(s) (optional)
-     *
-     * @return void
      */
     protected function addSectionRelatedServicesToContainer(
         MockContainer $container,
@@ -128,7 +119,24 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
         $container->set(ConfigManagerInterface::class, $this->getMockConfigManager(
             fn () => $this->mockConfigFiles
         ));
-        $sectionManager = new SectionManager($container);
+        $sectionManager = new SectionManager(
+            $container,
+            [
+                'abstract_factories' => [
+                    \VuFind\ServiceManager\AbstractPluginFactory::class,
+                ],
+                'initializers' => [
+                    \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+                'aliases' => [
+                    'accountMenu' => \VuFind\Navigation\AccountMenu::class,
+                    'adminMenu' => \VuFind\Navigation\AdminMenu::class,
+                    'footerMenu' => \VuFind\Navigation\FooterMenu::class,
+                    'headerBar' => \VuFind\Navigation\HeaderBar::class,
+                    'siteMap' => \VuFind\Navigation\SiteMap::class,
+                ],
+            ]
+        );
         $container->set(SectionManager::class, $sectionManager);
         $service = new SectionService(
             $container->get(ConfigManagerInterface::class),
@@ -146,8 +154,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock section service.
-     *
-     * @return \VuFind\Section\SectionServiceInterface
      */
     protected function getSectionService(): SectionServiceInterface
     {
@@ -161,8 +167,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * @param MockContainer    $container Mock container with section related services
      * @param SectionInterface $plugin    Section plugin
      * @param string           $alias     Plugin alias
-     *
-     * @return MockContainer
      */
     protected function setSectionPlugin(
         MockContainer $container,
@@ -191,8 +195,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * @param MockContainer $container    Mock container
      * @param ?array        $config       Configuration to use, null for default configuration
      * @param array         $checkMethods Values to return for specific check methods
-     *
-     * @return AccountMenu
      */
     protected function getAccountMenu(
         MockContainer $container,
@@ -253,8 +255,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * Get all AccountMenu check methods.
      *
      * @param bool $value Value for the check methods to return
-     *
-     * @return array
      */
     protected function getAccountMenuCheckMethods(bool $value = true): array
     {
@@ -281,8 +281,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * @param MockContainer $container    Mock container
      * @param ?array        $config       Configuration to use, null for default configuration
      * @param array         $checkMethods Values to return for specific check methods
-     *
-     * @return AdminMenu
      */
     protected function getAdminMenu(
         MockContainer $container,
@@ -295,7 +293,7 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
             'showOverdriveAdminMenu' => $checkMethods['checkCookieSettings'] ?? true,
         ];
 
-        $adminMenu = (new AdminMenuFactory())($container, AdminMenu::class);
+        $adminMenu = $this->getAutowiredObject(AdminMenu::class, $container);
         $this->setSectionPlugin($container, $adminMenu, 'adminMenu');
         return $adminMenu;
     }
@@ -304,8 +302,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * Get all AdminMenu check methods.
      *
      * @param bool $value Value for the check methods to return
-     *
-     * @return array
      */
     protected function getAdminMenuCheckMethods(bool $value = true): array
     {
@@ -320,8 +316,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * @param MockContainer $container    Mock container
      * @param ?array        $config       Configuration to use, null for default configuration
      * @param array         $checkMethods Values to return for specific check methods
-     *
-     * @return FooterMenu
      */
     protected function getFooterMenu(
         MockContainer $container,
@@ -331,7 +325,7 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
         $config ??= $this->getDefaultConfig('FooterMenu');
         $this->mockConfigFiles['FooterMenu'] = $config;
         $this->mockConfigFiles['config'] = ['Cookies' => ['consent' => $checkMethods['checkCookieSettings'] ?? true]];
-        $footer = (new FooterMenuFactory())($container, FooterMenu::class);
+        $footer = $this->getAutowiredObject(FooterMenu::class, $container);
         $this->setSectionPlugin($container, $footer, 'footer');
         return $footer;
     }
@@ -340,8 +334,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * Get all FooterMenu check methods.
      *
      * @param bool $value Value for the check methods to return
-     *
-     * @return array
      */
     protected function getFooterMenuCheckMethods(bool $value = true): array
     {
@@ -356,8 +348,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * @param MockContainer $container    Mock container
      * @param ?array        $config       Configuration to use, null for default configuration
      * @param array         $checkMethods Values to return for specific check methods
-     *
-     * @return HeaderBar
      */
     protected function getHeaderBar(
         MockContainer $container,
@@ -379,13 +369,9 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
         $container->set(Manager::class, $mockAuthManager);
 
         $checkThemeOptions = $checkMethods['checkThemeOptions'] ?? true;
-        $mockViewModel = $this->createMock(ViewModel::class);
-        $mockViewModel->method('getVariable')->with('themeOptions')
-            ->willReturn($checkThemeOptions ? [[], []] : []);
-        $mockViewManager = $this->createMock(ViewManager::class);
-        $mockViewManager->method('getViewModel')
-            ->willReturn($mockViewModel);
-        $container->set('ViewManager', $mockViewManager);
+        $globalsContainer = new GlobalsContainer();
+        $globalsContainer['themeOptions'] = $checkThemeOptions ? [[], []] : [];
+        $container->set(GlobalsContainer::class, $globalsContainer);
 
         $checkAllLangs = $checkMethods['checkAllLangs'] ?? true;
         $mockLocaleSettings = $this->createMock(LocaleSettings::class);
@@ -396,7 +382,7 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
         $mockRequest = $this->createMock(Request::class);
         $container->set('Request', $mockRequest);
 
-        $header = (new HeaderBarFactory())($container, HeaderBar::class);
+        $header = $this->getAutowiredObject(HeaderBar::class, $container);
         $this->setSectionPlugin($container, $header, 'header');
         return $header;
     }
@@ -405,8 +391,6 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      * Get all HeaderBar check methods.
      *
      * @param bool $value Value for the check methods to return
-     *
-     * @return array
      */
     protected function getHeaderBarCheckMethods(bool $value = true): array
     {
@@ -424,23 +408,20 @@ abstract class AbstractSectionTestCase extends \PHPUnit\Framework\TestCase
      *
      * @param MockContainer $container Mock container
      * @param ?array        $config    Configuration to use, null for default configuration
-     *
-     * @return SiteMap
      */
     protected function getSiteMap(
         MockContainer $container,
         ?array $config = null
     ): SiteMap {
-        $config ??= $this->getDefaultConfig('SiteMap');
-        $this->mockConfigFiles['SiteMap'] = $config;
+        $config ??= $this->getDefaultConfig('SiteMap.yaml');
+        $this->mockConfigFiles['SiteMap.yaml'] = $config;
 
-        $mockViewRenderer = $this->createMock(PhpRenderer::class);
-        // We are only testing that the templates are getting rendered, not the
-        // actual templates themselves.
-        $mockViewRenderer->method('render')->willReturn('<li></li>');
-        $container->set('ViewRenderer', $mockViewRenderer);
+        $mockRenderer = $this->createMock(TemplateRendererInterface::class);
+        // We are only testing that the templates are getting rendered, not the actual templates themselves.
+        $mockRenderer->method('renderTemplateAsString')->willReturn('<li></li>');
+        $container->set(TemplateRendererInterface::class, $mockRenderer);
 
-        $siteMap = (new SiteMapFactory())($container, SiteMap::class);
+        $siteMap = $this->getAutowiredObject(SiteMap::class, $container);
         $this->setSectionPlugin($container, $siteMap, 'siteMap');
         return $siteMap;
     }

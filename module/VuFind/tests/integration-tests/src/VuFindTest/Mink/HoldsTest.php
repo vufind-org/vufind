@@ -52,8 +52,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Sample record titles.
-     *
-     * @var array
      */
     protected array $sampleRecordTitles = [
         'Journal of rational emotive therapy : the journal of the Institute for Rational-Emotive Therapy.',
@@ -66,8 +64,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -78,8 +74,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
      * Get config.ini override settings for testing ILS functions.
      *
      * @param bool $pagination If pagination on holds is enabled
-     *
-     * @return array
      */
     public function getConfigIniOverrides(bool $pagination = false): array
     {
@@ -98,8 +92,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param int  $itemCount Number of items to be set up
      * @param bool $ilsPaging If ils paging should be enabled
-     *
-     * @return array
      */
     public function getDemoIniOverridesForTestsWithMultipleItems(int $itemCount = 1, bool $ilsPaging = false): array
     {
@@ -119,10 +111,8 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
      * Move the current page to a record with a direct link.
      *
      * @param string $id ID of record to access.
-     *
-     * @return DocumentElement
      */
-    protected function gotoRecordById(string $id = 'testsample1'): DocumentElement
+    protected function goToRecordById(string $id = 'testsample1'): DocumentElement
     {
         $session = $this->getMinkSession();
         $session->visit($this->getVuFindUrl() . '/Record/' . urlencode($id));
@@ -135,10 +125,8 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
      * Move the current page to a record by performing a search.
      *
      * @param string $id ID of record to access.
-     *
-     * @return DocumentElement
      */
-    protected function gotoRecordWithSearch(
+    protected function goToRecordWithSearch(
         string $id = 'testsample1'
     ): DocumentElement {
         $session = $this->getMinkSession();
@@ -160,8 +148,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
      * form values to set.
      * @param ?string $expectedStatus The status value expected in the hold URL
      * (null to skip the check)
-     *
-     * @return void
      */
     protected function placeHold(
         Element $page,
@@ -192,6 +178,8 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
             $this->findCssAndSetValue($page, $selector, $value);
         }
         $this->clickCss($page, '.modal-body .btn.btn-primary');
+        // Ensure that the page has loaded and the "place hold" dialog is no longer present:
+        $this->waitForPageLoad($page);
     }
 
     /**
@@ -202,8 +190,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
      * form values to set.
      * @param ?string $expectedStatus The status value expected in the hold URL
      * (null to skip the check)
-     *
-     * @return void
      */
     protected function placeHoldAndGoToHoldsScreen(
         Element $page,
@@ -226,8 +212,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test placing a hold.
-     *
-     * @return void
      */
     public function testPlaceHold(): void
     {
@@ -238,7 +222,7 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
             ]
         );
         // Use search to find a record to simulate a typical use case:
-        $page = $this->gotoRecordWithSearch();
+        $page = $this->goToRecordWithSearch();
         $element = $this->findCss($page, '.alert.alert-info a');
         $this->assertEquals('Login for hold and recall information', $element->getText());
         $element->click();
@@ -301,8 +285,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test placing a hold using SSO.
-     *
-     * @return void
      */
     public function testPlaceHoldWithSSO(): void
     {
@@ -317,7 +299,7 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
             ]
         );
         // Use search to find a record to simulate a typical use case:
-        $page = $this->gotoRecordWithSearch();
+        $page = $this->goToRecordWithSearch();
         $element = $this->findCss($page, '.alert.alert-info a');
         $this->assertEquals('Login for hold and recall information', $element->getText());
         $element->click();
@@ -349,8 +331,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test placing a hold using SSO and an existing catalog account.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPlaceHoldWithSSO')]
     public function testPlaceSecondHoldWithSSO(): void
@@ -366,7 +346,7 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
             ]
         );
         // Use search to find a record to simulate a typical use case:
-        $page = $this->gotoRecordWithSearch('testsample2');
+        $page = $this->goToRecordWithSearch('testsample2');
         $element = $this->findCss($page, '.alert.alert-info a');
         $this->assertEquals('Login for hold and recall information', $element->getText());
         $element->click();
@@ -400,8 +380,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test placing a hold with an optional "required by" date, and with the
      * status included in the URL.
-     *
-     * @return void
      */
     public function testPlaceHoldWithOptionalRequiredBy(): void
     {
@@ -419,7 +397,7 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
             ]
         );
         // Use search to find a record to simulate a typical use case:
-        $page = $this->gotoRecordWithSearch();
+        $page = $this->goToRecordWithSearch();
         $element = $this->findCss($page, '.alert.alert-info a');
         $this->assertEquals(
             'Login for hold and recall information',
@@ -477,8 +455,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param Element $page Page element.
      * @param string  $text Text to match on link.
-     *
-     * @return void
      */
     protected function clickButtonGroupLink(Element $page, string $text): void
     {
@@ -489,8 +465,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for tests with multiple items and pagination.
-     *
-     * @return Iterator
      */
     public static function multipleItemsAndPaginationTestProvider(): Iterator
     {
@@ -508,8 +482,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool $testWithMultipleItems If testing with multiple items
      * @param bool $pagination            If pagination on holds is enabled
      * @param bool $ilsPaging             If ILS paging should be enabled
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPlaceHold')]
     #[\PHPUnit\Framework\Attributes\DataProvider('multipleItemsAndPaginationTestProvider')]
@@ -528,7 +500,7 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         // Log in the user on the record page:
-        $page = $this->gotoRecordById();
+        $page = $this->goToRecordById();
         $element = $this->findCss($page, '.alert.alert-info a');
         $this->assertEquals('Login for hold and recall information', $element->getText());
         $element->click();
@@ -539,7 +511,7 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
         for ($i = 2; $i <= $itemCount; $i++) {
             $this->placeHold($page);
             $this->closeLightbox($page);
-            $page = $this->gotoRecordById('testsample' . $i);
+            $page = $this->goToRecordById('testsample' . $i);
         }
 
         // Place the hold on last item:
@@ -700,13 +672,11 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
      * object that was set up during the process.
      *
      * @param int $itemCount Number of items to place holds on
-     *
-     * @return DocumentElement
      */
     protected function setUpFrozenHold(int $itemCount = 1): DocumentElement
     {
         // Log in the user on the record page:
-        $page = $this->gotoRecordById();
+        $page = $this->goToRecordById();
         $element = $this->findCss($page, '.alert.alert-info a');
         $this->assertEquals('Login for hold and recall information', $element->getText());
         $element->click();
@@ -721,7 +691,7 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
         for ($i = 2; $i <= $itemCount; $i++) {
             $this->placeHold($page, ['#startDate' => $futureDate]);
             $this->closeLightbox($page);
-            $page = $this->gotoRecordById('testsample' . $i);
+            $page = $this->goToRecordById('testsample' . $i);
         }
 
         $this->placeHoldAndGoToHoldsScreen($page, ['#startDate' => $futureDate]);
@@ -741,8 +711,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test creating a frozen hold.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPlaceHold')]
     public function testFrozenHoldCreation(): void
@@ -772,8 +740,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
      * @param bool $testWithMultipleItems If testing with multiple items
      * @param bool $pagination            If pagination on holds is enabled
      * @param bool $ilsPaging             If ils paging should be enabled
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPlaceHold')]
     #[\PHPUnit\Framework\Attributes\DataProvider('multipleItemsAndPaginationTestProvider')]
@@ -880,7 +846,7 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
         $this->setUpFrozenHold();
 
         // Place the second hold:
-        $page = $this->gotoRecordById('dollar$ign/slashcombo');
+        $page = $this->goToRecordById('dollar$ign/slashcombo');
         $this->placeHoldAndGoToHoldsScreen($page, ['#pickUpLocation' => 'C']);
 
         // Open the edit dialog box using the button:
@@ -910,7 +876,7 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
         $this->assertFalse(strstr($page->getContent(), 'Campus B'));
 
         // Place a third hold:
-        $page = $this->gotoRecordById('dollar$ign/slashcombo');
+        $page = $this->goToRecordById('dollar$ign/slashcombo');
         $this->placeHoldAndGoToHoldsScreen($page, ['#pickUpLocation' => 'A']);
 
         // Update the two holds that have same possible pick up locations to
@@ -930,8 +896,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test creating, and then editing, and then canceling, a frozen hold.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPlaceHold')]
     public function testFrozenHoldEditingWithCancellation(): void
@@ -982,8 +946,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
      * IMPORTANT: this test uses an ID with a slash in it; if it fails, ensure
      * that Apache is configured with "AllowEncodedSlashes on" inside the
      * VirtualHost used for your VuFind test instance!
-     *
-     * @return void
      */
     public function testHoldsAll(): void
     {
@@ -996,7 +958,7 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
                 'Demo' => $this->getDemoIniOverrides(),
             ]
         );
-        $page = $this->gotoRecordById('dollar$ign/slashcombo');
+        $page = $this->goToRecordById('dollar$ign/slashcombo');
         // No login at top
         $this->unFindCss($page, '.alert.alert-info a');
         // Hold links should be visible
@@ -1036,8 +998,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test placing a hold with no valid pick up locations.
-     *
-     * @return void
      */
     public function testPlaceHoldWithoutPickUpLocations(): void
     {
@@ -1051,7 +1011,7 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         // Create account and log in the user on the record page:
-        $page = $this->gotoRecordById();
+        $page = $this->goToRecordById();
         $element = $this->findCss($page, '.alert.alert-info a');
         $this->assertEquals('Login for hold and recall information', $element->getText());
         $element->click();
@@ -1081,8 +1041,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test placing a hold for a proxy user.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testPlaceHoldWithoutPickUpLocations')]
     public function testPlaceHoldForProxyUser(): void
@@ -1100,7 +1058,7 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         // Create account and log in the user on the record page:
-        $page = $this->gotoRecordById();
+        $page = $this->goToRecordById();
         $element = $this->findCss($page, '.alert.alert-info a');
         $this->assertEquals('Login for hold and recall information', $element->getText());
         $element->click();
@@ -1119,8 +1077,6 @@ final class HoldsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

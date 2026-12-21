@@ -19,17 +19,13 @@ use Iterator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Psr\Container\ContainerExceptionInterface;
 use ReflectionException;
-use Throwable;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Config\YamlReader;
 use VuFind\GetThis\GetThisLoader;
-use VuFind\GetThis\GetThisLoaderFactory;
 use VuFind\ILS\Logic\AvailabilityStatus;
 use VuFind\RecordDriver\SolrDefault;
 use VuFind\Regex\Regex;
-use VuFindTest\Container\MockContainer;
 use VuFindTest\Feature\ConfigRelatedServicesTrait;
 use VuFindTest\Feature\FixtureTrait;
 use VuFindTest\Feature\ReflectionTrait;
@@ -51,29 +47,21 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Yaml reader needed for GetThis.
-     *
-     * @var YamlReader
      */
     protected YamlReader $yamlReader;
 
     /**
      * GetThis base config.
-     *
-     * @var array
      */
     protected array $baseConfig;
 
     /**
      * GetThis regex config.
-     *
-     * @var array
      */
     protected array $regexConfig;
 
     /**
      * Test setUp function, before every test.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -87,8 +75,6 @@ class GetThisLoaderTest extends TestCase
      * Getter for the loader.
      *
      * @param ?array $config Config to use instead of default
-     *
-     * @return GetThisLoader
      */
     public function getGetThis(?array $config = null): GetThisLoader
     {
@@ -100,8 +86,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Create a mock record driver for Solr.
-     *
-     * @return SolrDefault&MockObject
      */
     public function getMockRecordDriver(): SolrDefault&MockObject
     {
@@ -146,8 +130,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method areItemsSupported.
-     *
-     * @return void
      */
     public function testItemsSupported(): void
     {
@@ -158,8 +140,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method getItems, getItem, setItems, setItemById.
-     *
-     * @return void
      */
     public function testItems(): void
     {
@@ -187,6 +167,7 @@ class GetThisLoaderTest extends TestCase
             [
                 // Expected templates
                 'biblio-info',
+                'place-request',
             ],
         ];
         yield [
@@ -195,6 +176,7 @@ class GetThisLoaderTest extends TestCase
                 // Expected templates
                 'holdings',
                 'biblio-info',
+                'place-request',
                 'staff-office-delivery',
                 'inter-library',
                 'remote-delivery',
@@ -214,6 +196,7 @@ class GetThisLoaderTest extends TestCase
             [
                 // Expected templates
                 'biblio-info',
+                'place-request',
                 'inter-library',
             ],
         ];
@@ -231,6 +214,7 @@ class GetThisLoaderTest extends TestCase
             [
                 // Expected templates
                 'biblio-info',
+                'place-request',
                 'inter-library',
             ],
         ];
@@ -248,6 +232,7 @@ class GetThisLoaderTest extends TestCase
             [
                 // Expected templates
                 'biblio-info',
+                'place-request',
             ],
         ];
         yield [
@@ -264,6 +249,7 @@ class GetThisLoaderTest extends TestCase
             [
                 // Expected templates
                 'biblio-info',
+                'place-request',
                 'inter-library',
             ],
         ];
@@ -281,6 +267,7 @@ class GetThisLoaderTest extends TestCase
             [
                 // Expected templates
                 'biblio-info',
+                'place-request',
                 'micro-form',
                 'staff-office-delivery',
                 'remote-delivery',
@@ -291,10 +278,9 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test the conditions functions including the "show" prefixed function.
      *
-     * @param $items    array Items for GetThis loader
-     * @param $expected array Expected templates to display
+     * @param array $items    Items for GetThis loader
+     * @param array $expected Expected templates to display
      *
-     * @return void
      * @throws Exception
      */
     #[DataProvider('provideConfigConditionsFunctionsData')]
@@ -357,15 +343,52 @@ class GetThisLoaderTest extends TestCase
                 // Expected templates
             ],
         ];
+        yield [
+            [
+                // Config
+                'my_template1' => [
+                    'enabled' => true,
+                ],
+                'my_template2' => [
+                    'enabled' => true,
+                    'exclusive' => 'only',
+                ],
+                'my_template3' => [
+                    'enabled' => true,
+                ],
+
+            ],
+            [
+                'my_template2',
+            ],
+        ];
+        yield [
+            [
+                // Config
+                'my_template1' => [
+                    'enabled' => true,
+                ],
+                'my_template2' => [
+                    'enabled' => true,
+                    'exclusive' => 'preventFollowing',
+                ],
+                'my_template3' => [
+                    'enabled' => true,
+                ],
+            ],
+            [
+                'my_template1',
+                'my_template2',
+            ],
+        ];
     }
 
     /**
      * Test method getSubTemplates and indirect functions relating to GetThis config.
      *
-     * @param $templateConfig array Sub config for GetThis loader templates
-     * @param $expected       array Expected templates to display
+     * @param array $templateConfig Sub config for GetThis loader templates
+     * @param array $expected       Expected templates to display
      *
-     * @return void
      * @throws Exception
      */
     #[DataProvider('provideAdvancedConfigConditionsFunctionsData')]
@@ -380,9 +403,95 @@ class GetThisLoaderTest extends TestCase
     }
 
     /**
+     * Data provider.
+     *
+     * @return Iterator<(int | string), array>
+     */
+    public static function provideRegexData(): Iterator
+    {
+        yield [
+            [
+                // Config
+                'my_template1' => [
+                    'regex' => [
+                        'name' => 'LOCATION_ONLINE',
+                        'function' => 'getLocation',
+                    ],
+                ],
+                'my_template2' => [
+                    'enabled' => true,
+                    'regex' => [
+                        'name' => '!LOCATION_ONLINE',
+                        'function' => 'getLocation',
+                    ],
+                ],
+                'my_template3' => [
+                    'enabled' => true,
+                ],
+            ],
+            [
+                'my_template1',
+                'my_template3',
+            ],
+        ];
+        yield [
+            [
+                // Config
+                'my_template1' => [
+                    'regex' => [
+                        'name' => 'LOCATION_ONLINE',
+                        'itemKey' => 'location',
+                    ],
+                ],
+                'my_template2' => [
+                    'enabled' => true,
+                    'regex' => [
+                        'name' => '!LOCATION_ONLINE',
+                        'itemKey' => 'location',
+                    ],
+                ],
+                'my_template3' => [
+                    'enabled' => true,
+                ],
+            ],
+            [
+                'my_template1',
+                'my_template3',
+            ],
+        ];
+    }
+
+    /**
+     * Test method getSubTemplates for regex conditional display in GetThis config.
+     *
+     * @param array $templateConfig Sub config for GetThis loader templates
+     * @param array $expected       Expected templates to display
+     *
+     * @throws Exception
+     */
+    #[DataProvider('provideRegexData')]
+    public function testRegexConditionsFunctions(array $templateConfig, array $expected): void
+    {
+        $config = $this->baseConfig;
+        $config['templates'] = $templateConfig;
+        $getThis = $this->getGetThis($config);
+        $items = [
+            [
+                'item_id' => 8,
+                'location' => 'Online resource',
+                'location_code' => 'some_website',
+                'temporary_loan_type' => 'Available',
+                'callnumber' => 'call_the_internet',
+            ],
+        ];
+        $getThis->setItems($items);
+        $templates = $getThis->getSubTemplates();
+        $this->assertEquals($expected, $templates);
+    }
+
+    /**
      * Test method getSubTemplates with error in config.
      *
-     * @return void
      * @throws Exception
      */
     public function testConfigFormattingError(): void
@@ -401,7 +510,6 @@ class GetThisLoaderTest extends TestCase
      * Test method getSubTemplates with error in config.
      * String instead of array for a condition block.
      *
-     * @return void
      * @throws Exception
      */
     public function testConfigErrorRandomErrorInConfig(): void
@@ -420,7 +528,6 @@ class GetThisLoaderTest extends TestCase
      * Test method getSubTemplates with error in config.
      * Wrong function name.
      *
-     * @return void
      * @throws Exception
      */
     public function testConfigErrorRandomErrorInConfig2(): void
@@ -430,8 +537,8 @@ class GetThisLoaderTest extends TestCase
         $getThis = $this->getGetThis($config);
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage(
-            'Error with the get this configuration : The condition function "wrong" does not exist'
+        $this->expectExceptionMessageMatches(
+            '/^Error with the get this configuration :.*The condition function "wrong" does not exist/'
         );
         $getThis->getSubTemplates();
     }
@@ -475,10 +582,9 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method getSubTemplateParams.
      *
-     * @param $templateConfig array Sub config for GetThis loader templates
-     * @param $expected       array Expected templates params
+     * @param array $templateConfig Sub config for GetThis loader templates
+     * @param array $expected       Expected templates params
      *
-     * @return void
      * @throws Exception
      */
     #[DataProvider('provideSubTemplateParamsData')]
@@ -496,7 +602,6 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method setSubTemplateParam.
      *
-     * @return void
      * @throws ReflectionException
      */
     public function testSetSubTemplateParam(): void
@@ -508,8 +613,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method getItem, setItems, setItemById.
-     *
-     * @return void
      */
     public function testGetItemAndGetItemId(): void
     {
@@ -533,8 +636,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method getStatus.
-     *
-     * @return void
      */
     public function testStatus(): void
     {
@@ -555,8 +656,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test getLocation + getLocationCode.
-     *
-     * @return void
      */
     public function testGetLocationAndCode(): void
     {
@@ -572,7 +671,6 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method getLink.
      *
-     * @return void
      * @throws ReflectionException
      */
     public function testGetLink(): void
@@ -581,6 +679,7 @@ class GetThisLoaderTest extends TestCase
         $getThis->setItems([
             ['item_id' => 2],
             ['item_id' => 3],
+            ['item_id' => 4],
             ['item_id' => 1],
         ]);
         $driver = $this->getMockRecordDriver();
@@ -611,6 +710,14 @@ class GetThisLoaderTest extends TestCase
                 [
                     'items' => [
                         [
+                            'item_id' => 4,
+                            'link' => 'https://really_good_link.com',
+                        ],
+                    ],
+                ],
+                [
+                    'items' => [
+                        [
                             'item_id' => 1,
                             'link' => 'https://what_a_great_link.com',
                         ],
@@ -620,13 +727,13 @@ class GetThisLoaderTest extends TestCase
         ]);
         $getThis->setRecordDriver($driver);
         $this->assertSame('https://what_a_great_link.com', $getThis->getLink());
+        $getThis->setDefaultItemId('4');
+        $this->assertSame('https://really_good_link.com', $getThis->getLink());
         $this->assertSame('https://what_another_great_link.com', $getThis->getLink('3'));
     }
 
     /**
      * Test method getCallNumber.
-     *
-     * @return void
      */
     public function testGetCallNumber(): void
     {
@@ -694,8 +801,6 @@ class GetThisLoaderTest extends TestCase
      * @param bool|null $showCopyNumber Value for the config property of the same name
      * @param array     $holdings       Holdings available for the record
      * @param bool      $result         Expected result whether the copy number should be shown
-     *
-     * @return void
      */
     #[DataProvider('provideShowCopyNumberData')]
     public function testShowCopyNumber(?bool $showCopyNumber, array $holdings, bool $result): void
@@ -713,8 +818,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method getCopyNumber.
-     *
-     * @return void
      */
     public function testGetCopyNumber(): void
     {
@@ -730,7 +833,6 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method getSummary.
      *
-     * @return void
      * @throws ReflectionException
      */
     public function testGetSummary(): void
@@ -747,8 +849,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method isOnlineResource.
-     *
-     * @return void
      */
     public function testIsOnlineResource(): void
     {
@@ -779,7 +879,6 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method isSerial.
      *
-     * @return void
      * @throws ReflectionException
      */
     public function testIsSerial(): void
@@ -804,8 +903,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method isOut.
-     *
-     * @return void
      */
     public function testIsOut(): void
     {
@@ -850,8 +947,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method isAudioVideoMedia.
-     *
-     * @return void
      */
     public function testIsAudioVideoMedia(): void
     {
@@ -884,8 +979,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method isLibUseOnly.
-     *
-     * @return void
      */
     public function testIsLibUseOnly(): void
     {
@@ -899,8 +992,6 @@ class GetThisLoaderTest extends TestCase
 
     /**
      * Test method isUnavailable.
-     *
-     * @return void
      */
     public function testIsUnavailable(): void
     {
@@ -916,7 +1007,6 @@ class GetThisLoaderTest extends TestCase
     /**
      * Test method setRecord.
      *
-     * @return void
      * @throws ReflectionException
      * @throws Exception
      */
@@ -930,30 +1020,5 @@ class GetThisLoaderTest extends TestCase
         $getThis->setRecordDriver($driver);
         $templates = $this->getProperty($getThis, 'subTemplates');
         $this->assertNull($templates);
-    }
-
-    /**
-     * Test factory.
-     *
-     * @return void
-     * @throws \PHPUnit\Framework\MockObject\Exception
-     * @throws ContainerExceptionInterface&Throwable
-     */
-    public function testFactory(): void
-    {
-        $cm = $this->createMock(ConfigManagerInterface::class);
-        $cm->expects($this->once())->method('getConfigArray')->willReturn([]);
-
-        $regex = $this->createMock(Regex::class);
-
-        $container = $this->createMock(MockContainer::class);
-        $container->expects($this->exactly(2))->method('get')->willReturnMap([
-            [Regex::class, $regex],
-            [ConfigManagerInterface::class, $cm],
-        ]);
-
-        $factory = new GetThisLoaderFactory();
-        $getThis = $factory($container, GetThisLoader::class);
-        $this->assertInstanceOf(GetThisLoader::class, $getThis);
     }
 }

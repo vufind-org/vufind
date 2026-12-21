@@ -56,14 +56,11 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
      * Note: while Bug2 below is named for consistency with VuFind 1.x, this is
      * named Bug1 simply to fill the gap. It's related to a problem that was
      * discovered later. See VUFIND-1034 in JIRA.
-     *
-     * @return void
      */
     public function testBug1(): void
     {
         $configArr = ['Record' => ['marc_links' => '760,765,770,772,774,773,775,777,780,785']];
-        $config = new \VuFind\Config\Config($configArr);
-        $record = new \VuFind\RecordDriver\SolrMarc($config);
+        $record = new \VuFind\RecordDriver\SolrMarc($configArr);
         $fixture = $this->getJsonFixture('misc/testbug1.json');
         $record->setRawData($fixture['response']['docs'][0]);
         $expected = [
@@ -89,8 +86,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
     /**
      * Test a record that used to be known to cause problems because of the way
      * series name was handled (the old "Bug2" test from VuFind 1.x).
-     *
-     * @return void
      */
     public function testBug2(): void
     {
@@ -116,12 +111,10 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test regular and extended subject heading support.
-     *
-     * @return void
      */
     public function testSubjectHeadings(): void
     {
-        $config = new \VuFind\Config\Config([]);
+        $config = [];
         $record = new \VuFind\RecordDriver\SolrMarc($config);
         $fixture = $this->getJsonFixture('misc/testbug1.json');
         $record->setRawData($fixture['response']['docs'][0]);
@@ -149,8 +142,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
      * $this->mainConfig->Record->marcSubjectHeadingsSort
      * @param array   $expectedResults               Array of the expected values returned from
      * $record->getAllSubjectHeadings()
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('marcSubjectHeadingsSortOptionsProvider')]
     public function testSubjectHeadingsOrder(?string $marcSubjectHeadingsSortConfig, array $expectedResults): void
@@ -161,16 +152,13 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
             ],
         ];
         $marc = $this->getFixture('marc/subjectheadingsorder.xml');
-        $config = new \VuFind\Config\Config($configArray);
-        $record = new \VuFind\RecordDriver\SolrMarc($config);
+        $record = new \VuFind\RecordDriver\SolrMarc($configArray);
         $record->setRawData(['fullrecord' => $marc]);
         $this->assertEquals($expectedResults, $record->getAllSubjectHeadings());
     }
 
     /**
      * Config and data for assertion of Subject Headings Order (testSubjectHeadingsOrder).
-     *
-     * @return \Iterator
      */
     public static function marcSubjectHeadingsSortOptionsProvider(): \Iterator
     {
@@ -222,13 +210,11 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test table of contents support.
-     *
-     * @return void
      */
     public function testTOC(): void
     {
         $marc = $this->getFixture('marc/toc1.xml');
-        $config = new \VuFind\Config\Config([]);
+        $config = [];
         $record = new \VuFind\RecordDriver\SolrMarc($config);
         $record->setRawData(['fullrecord' => $marc]);
         $this->assertEquals(
@@ -280,8 +266,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetSchemaOrgFormatsArray().
-     *
-     * @return \Iterator
      */
     public static function getSchemaOrgFormatsArrayProvider(): \Iterator
     {
@@ -294,14 +278,12 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
      *
      * @param bool  $useIls          Should we attach an ILS to the record driver?
      * @param array $expectedFormats The expected method output
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getSchemaOrgFormatsArrayProvider')]
     public function testGetSchemaOrgFormatsArray(bool $useIls, array $expectedFormats): void
     {
         // Set up record driver:
-        $config = new \VuFind\Config\Config([]);
+        $config = [];
         $record = new \VuFind\RecordDriver\SolrMarc($config);
 
         // Load data:
@@ -323,12 +305,10 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFormattedMarcDetails() method.
-     *
-     * @return void
      */
     public function testGetFormattedMarcDetails(): void
     {
-        $config = new \VuFind\Config\Config([]);
+        $config = [];
         $record = new \VuFind\RecordDriver\SolrMarc($config);
         $fixture = $this->getJsonFixture('misc/testbug1.json');
         $record->setRawData($fixture['response']['docs'][0]);
@@ -362,8 +342,6 @@ class SolrMarcTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test methods in MarcReaderTrait.
-     *
-     * @return void
      */
     public function testMarcReaderTrait(): void
     {

@@ -44,51 +44,6 @@ namespace VuFind\Session;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'database' => Database::class,
-        'file' => File::class,
-        'memcache' => Memcache::class,
-        'redis' => Redis::class,
-        // for legacy 1.x compatibility
-        'filesession' => File::class,
-        'memcachesession' => Memcache::class,
-        'mysqlsession' => Database::class,
-    ];
-
-    /**
-     * Default delegator factories.
-     *
-     * @var string[][]|\Laminas\ServiceManager\Factory\DelegatorFactoryInterface[][]
-     */
-    protected $delegators = [
-        Database::class => [SecureDelegatorFactory::class],
-        File::class => [SecureDelegatorFactory::class],
-        Memcache::class => [SecureDelegatorFactory::class],
-        Redis::class => [SecureDelegatorFactory::class],
-    ];
-
-    /**
-     * Constructor.
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param mixed $configOrContainerInstance Configuration or container instance
-     * @param array $v3config                  If $configOrContainerInstance is a
-     * container, this value will be passed to the parent constructor.
-     */
-    public function __construct(
-        $configOrContainerInstance = null,
-        array $v3config = []
-    ) {
-        $this->addAbstractFactory(PluginFactory::class);
-        parent::__construct($configOrContainerInstance, $v3config);
-    }
-
-    /**
      * Return the name of the base class or interface that plug-ins must conform
      * to.
      *

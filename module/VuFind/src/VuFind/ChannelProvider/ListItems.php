@@ -29,12 +29,12 @@
 
 namespace VuFind\ChannelProvider;
 
-use Laminas\Stdlib\Parameters;
 use VuFind\Db\Entity\UserListEntityInterface;
 use VuFind\Db\Service\UserListServiceInterface;
 use VuFind\Http\RouteHelper;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Results;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Tags\TagsService;
 
 use function count;
@@ -99,6 +99,7 @@ class ListItems extends AbstractChannelProvider
      * @param array                                $options         Settings (optional)
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected UserListServiceInterface $userListService,
         protected RouteHelper $routeHelper,
         protected \VuFind\Search\Results\PluginManager $resultsManager,
@@ -133,15 +134,17 @@ class ListItems extends AbstractChannelProvider
      * Return channel information derived from a record driver object.
      *
      * @param RecordDriver $driver       Record driver
-     * @param string       $channelToken Token identifying a single specific channel
-     * to load (if omitted, all channels will be loaded)
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     * @param ?string      $channelToken Token identifying a single specific channel
+     * to load (if omitted, all channels will be loaded) -- not used in this provider
+     * @param string       $context      Context of channel load ('default' for normal
+     * Channels page, 'tab' for record tab)
      */
-    public function getFromRecord(RecordDriver $driver, $channelToken = null)
-    {
+    #[\Override]
+    public function getFromRecord(
+        RecordDriver $driver,
+        ?string $channelToken = null,
+        string $context = 'default'
+    ): array {
         return $this->buildListChannels($channelToken);
     }
 
@@ -149,14 +152,11 @@ class ListItems extends AbstractChannelProvider
      * Return channel information derived from a search results object.
      *
      * @param Results $results      Search results
-     * @param string  $channelToken Token identifying a single specific channel
+     * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded)
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function getFromSearch(Results $results, $channelToken = null)
+    #[\Override]
+    public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         return $this->buildListChannels($channelToken);
     }
@@ -259,8 +259,6 @@ class ListItems extends AbstractChannelProvider
      *
      * @param UserListEntityInterface $list      User list
      * @param bool                    $tokenOnly Return only token information?
-     *
-     * @return array
      */
     protected function getChannelFromList(UserListEntityInterface $list, bool $tokenOnly): array
     {
@@ -274,7 +272,8 @@ class ListItems extends AbstractChannelProvider
             return $retVal;
         }
         $results = $this->resultsManager->get('Favorites');
-        $results->getParams()->initFromRequest(new Parameters(['id' => $list->getId()]));
+        $results->getParams()->initFromRequest(['id' => $list->getId(), 'page' => $this->page]);
+        $results->getParams()->setLimit($this->limit ?? $this->batchSize);
         $retVal['contents'] = $this->summarizeRecordDrivers($results->getResults());
         $retVal['links'][] = [
             'label' => 'channel_search',

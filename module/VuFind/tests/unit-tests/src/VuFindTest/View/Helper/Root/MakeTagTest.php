@@ -48,8 +48,6 @@ class MakeTagTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
 {
     /**
      * Test that responds to common inputs.
-     *
-     * @return \Iterator
      */
     public static function htmlAttributesTests(): \Iterator
     {
@@ -73,8 +71,6 @@ class MakeTagTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
 
     /**
      * Void elements for test below.
-     *
-     * @return \Iterator
      */
     public static function helperOptionTests(): \Iterator
     {
@@ -107,8 +103,6 @@ class MakeTagTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
 
     /**
      * Void elements for test below.
-     *
-     * @return \Iterator
      */
     public static function voidTags(): \Iterator
     {
@@ -142,8 +136,6 @@ class MakeTagTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
      *
      * @param string $expected Expected value
      * @param array  $params   Parameters to test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('htmlAttributesTests')]
     #[\PHPUnit\Framework\Attributes\DataProvider('helperOptionTests')]
@@ -160,8 +152,6 @@ class MakeTagTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
 
     /**
      * Good tag names for test below.
-     *
-     * @return \Iterator
      */
     public static function validTags(): \Iterator
     {
@@ -180,8 +170,6 @@ class MakeTagTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
      * Test tag name edge cases.
      *
      * @param string $tagName Tag name to use in test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('validTags')]
     public function testValidTagNames($tagName): void
@@ -198,8 +186,6 @@ class MakeTagTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
 
     /**
      * Bad tag names for test below.
-     *
-     * @return \Iterator
      */
     public static function invalidTags(): \Iterator
     {
@@ -216,8 +202,6 @@ class MakeTagTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
      * Test exception on bad tag names.
      *
      * @param string $tagName Tag name to use in test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('invalidTags')]
     public function testInvalidTagNames($tagName): void
@@ -234,8 +218,6 @@ class MakeTagTest extends \VuFindTest\Unit\AbstractMakeTagTestCase
 
     /**
      * Test deprecated elements.
-     *
-     * @return void
      */
     public function testDeprecatedElementTriggersWarning(): void
     {

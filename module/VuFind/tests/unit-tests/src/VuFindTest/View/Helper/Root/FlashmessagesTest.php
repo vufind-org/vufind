@@ -30,9 +30,8 @@
 namespace VuFindTest\View\Helper\Root;
 
 use Laminas\View\Helper\EscapeHtml;
-use Laminas\View\Helper\Layout;
-use Laminas\View\Model\ViewModel;
 use VuFind\View\FlashMessenger\FlashMessenger;
+use VuFind\View\GlobalsContainer;
 use VuFind\View\Helper\Root\Flashmessages;
 use VuFind\View\Helper\Root\TransEsc;
 use VuFind\View\Helper\Root\Translate;
@@ -52,8 +51,6 @@ class FlashmessagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testFlashmessageData.
-     *
-     * @return \Iterator
      */
     public static function getTestFlashmessageData(): \Iterator
     {
@@ -199,8 +196,6 @@ class FlashmessagesTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $messages Messages
      * @param string $expected Expected HTML
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getTestFlashmessageData')]
     public function testFlashmessages(array $messages, string $expected): void
@@ -214,8 +209,6 @@ class FlashmessagesTest extends \PHPUnit\Framework\TestCase
      * Get a Flashmessages helper with the given messages in the queue.
      *
      * @param array $messages Messages
-     *
-     * @return Flashmessages
      */
     protected function getFlashmessages(array $messages): Flashmessages
     {
@@ -229,15 +222,11 @@ class FlashmessagesTest extends \PHPUnit\Framework\TestCase
         $mockMessenger->method('getSuccessMessages')->willReturnCallback(fn (): array => $getMessages('success'));
         $mockMessenger->method('getWarningMessages')->willReturnCallback(fn (): array => $getMessages('warning'));
 
-        $layoutModel = new ViewModel();
-        $mockLayout = $this->createMock(Layout::class);
-        $mockLayout->method('__invoke')->willReturn($layoutModel);
-
         $dependencies = $this->getViewHelpers();
 
         return new Flashmessages(
             $mockMessenger,
-            $mockLayout,
+            new GlobalsContainer(),
             $dependencies['translate'],
             $dependencies['escapeHtml'],
             $dependencies['transEsc']
@@ -246,8 +235,6 @@ class FlashmessagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get view helpers needed by test.
-     *
-     * @return array
      */
     protected function getViewHelpers(): array
     {

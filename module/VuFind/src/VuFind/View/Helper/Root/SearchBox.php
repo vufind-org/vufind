@@ -60,15 +60,11 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
 
     /**
      * Array of placeholders keyed by backend.
-     *
-     * @var array
      */
     protected array $placeholders;
 
     /**
      * Source => label config for alphabrowse options to display in combined box (empty for none).
-     *
-     * @var array
      */
     protected array $alphabrowseConfig;
 
@@ -100,8 +96,6 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
 
     /**
      * Make the helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -113,8 +107,6 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
      * colon-delimited filter identifier as part of its name).
      *
      * @param string $target Target
-     *
-     * @return Options
      */
     protected function getOptionsForTarget(string $target): Options
     {
@@ -157,8 +149,6 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
      * Is autocomplete configured to apply active filters for the current context?
      *
      * @param string $activeSearchClass Active search class ID
-     *
-     * @return bool
      */
     public function autocompleteApplyActiveFilters(string $activeSearchClass): bool
     {
@@ -182,8 +172,6 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
      * Get JSON-encoded configuration for autocomplete query formatting.
      *
      * @param string $activeSearchClass Active search class ID
-     *
-     * @return string
      */
     public function autocompleteFormattingRulesJson($activeSearchClass): string
     {
@@ -201,21 +189,8 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
                     } catch (\Exception $e) {
                         // Log a warning and ignore when we can't add the autocomplete rules for
                         // any of the handlers
-                        $baseMsg = "Could not determine autocomplete formatting rules for {$target}.";
-                        $shortDetails = $e->getMessage();
-                        $fullDetails = (string)$e;
-                        $this->logWarning(
-                            $baseMsg,
-                            [
-                                'details' => [
-                                    1 => "$baseMsg $shortDetails",
-                                    2 => "$baseMsg $shortDetails",
-                                    3 => "$baseMsg $shortDetails",
-                                    4 => "$baseMsg $fullDetails",
-                                    5 => "$baseMsg $fullDetails",
-                                ],
-                            ]
-                        );
+                        $this->logWarning("Could not determine autocomplete formatting rules for {$target}.");
+                        $this->logException($e, level: 'warn');
                     }
                 }
             }
@@ -423,8 +398,8 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
             }
             $typeCount = count($settings['type']);
             if (
-                $typeCount != count($settings['target'])
-                || $typeCount != count($settings['label'])
+                $typeCount !== count($settings['target'])
+                || $typeCount !== count($settings['label'])
             ) {
                 throw new \Exception('CombinedHandlers configuration incomplete.');
             }
@@ -483,8 +458,6 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
      * @param array  $handlerConfig     Settings from getCombinedHandlerConfig()
      * @param string $activeSearchClass Current active backend
      * @param array  $hiddenFilters     Current applied hidden filters
-     *
-     * @return string
      */
     protected function getFilteredActiveSearchClass(
         array $handlerConfig,
@@ -552,21 +525,8 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
                 } catch (\Exception $e) {
                     // If we can't get the options or basic handlers for the search
                     // target, then log it and don't add it to the search box
-                    $baseMsg = "Missing required data for {$target}. Could not add to search box.";
-                    $shortDetails = $e->getMessage();
-                    $fullDetails = (string)$e;
-                    $this->logError(
-                        $baseMsg,
-                        [
-                            'details' => [
-                                1 => "$baseMsg $shortDetails",
-                                2 => "$baseMsg $shortDetails",
-                                3 => "$baseMsg $shortDetails",
-                                4 => "$baseMsg $fullDetails",
-                                5 => "$baseMsg $fullDetails",
-                            ],
-                        ]
-                    );
+                    $this->logError("Missing required data for {$target}. Could not add to search box.");
+                    $this->logException($e);
                     continue;
                 }
                 if (empty($basic)) {
@@ -593,8 +553,8 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
                         $finalLabel = $searchDesc;
                         $indent = false;
                     } else {
-                        $finalLabel = $j == 1 ? $label : $searchDesc;
-                        $indent = $j != 1;
+                        $finalLabel = $j === 1 ? $label : $searchDesc;
+                        $indent = $j !== 1;
                     }
                     $handlers[] = [
                         'value' => $type . ':' . $target . '|' . $searchVal,
@@ -616,7 +576,7 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
                     $handlers = array_merge(
                         $handlers,
                         // Only indent alphabrowse handlers if label is non-empty:
-                        $this->getAlphaBrowseHandlers($activeHandler, !empty($label))
+                        $this->getAlphabrowseHandlers($activeHandler, !empty($label))
                     );
                 }
             } elseif ($type == 'External') {
@@ -633,7 +593,7 @@ class SearchBox implements \Psr\Log\LoggerAwareInterface, \VuFind\I18n\Translato
         if (!$addedBrowseHandlers && $this->alphaBrowseOptionsEnabled()) {
             $handlers = array_merge(
                 $handlers,
-                $this->getAlphaBrowseHandlers($activeHandler, false)
+                $this->getAlphabrowseHandlers($activeHandler, false)
             );
         }
 

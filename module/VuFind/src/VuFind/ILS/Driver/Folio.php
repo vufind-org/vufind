@@ -148,15 +148,11 @@ class Folio extends AbstractAPI implements
 
     /**
      * Cache for request preference data.
-     *
-     * @var array
      */
     protected array $requestPreferenceCache = [];
 
     /**
      * Timeout in seconds for webhook calls.
-     *
-     * @var float
      */
     protected float $webhookTimeout = 5;
 
@@ -183,8 +179,6 @@ class Folio extends AbstractAPI implements
      *
      * @param Response $response      HTTP response
      * @param int      $attemptNumber Counter to keep track of attempts (starts at 1 for the first attempt)
-     *
-     * @return bool
      */
     protected function shouldRetryAfterUnexpectedStatusCode(Response $response, int $attemptNumber): bool
     {
@@ -376,8 +370,6 @@ class Folio extends AbstractAPI implements
 
     /**
      * Should we use a global cache for FOLIO API tokens?
-     *
-     * @return bool
      */
     protected function useGlobalTokenCache(): bool
     {
@@ -523,8 +515,6 @@ class Folio extends AbstractAPI implements
      * Escape a string for use in a CQL query.
      *
      * @param string $in Input string
-     *
-     * @return string
      */
     protected function escapeCql(string $in): string
     {
@@ -547,7 +537,7 @@ class Folio extends AbstractAPI implements
      */
     protected function getByBatch($ids, $idField, $responseKey, $endpoint, $querySuffix = '')
     {
-        if (count($ids) == 0) {
+        if (count($ids) === 0) {
             return;
         }
         $idToKey = fn ($id) => $endpoint . '[' . $idField . '=' . $id . ']';
@@ -599,7 +589,7 @@ class Folio extends AbstractAPI implements
      */
     protected function getHoldingsByInstanceIds(array $instanceIds)
     {
-        if (count($instanceIds) == 0) {
+        if (count($instanceIds) === 0) {
             return [];
         }
         $holdings = [];
@@ -628,13 +618,13 @@ class Folio extends AbstractAPI implements
      */
     protected function getItemsByHoldingIds(array $holdingsIds)
     {
-        if (count($holdingsIds) == 0) {
+        if (count($holdingsIds) === 0) {
             return [];
         }
         $items = [];
         $folioItemSort = $this->config['Holdings']['folio_sort'] ?? '';
         $querySuffix = empty($folioItemSort) ? '' : ' sortby ' . $folioItemSort;
-        if (count($holdingsIds) == 1) {
+        if (count($holdingsIds) === 1) {
             // /inventory/items-by-holdings-id returns bound-with items too (but it only takes one holdingsRecordId)
             foreach (
                 $this->getByBatch(
@@ -732,7 +722,7 @@ class Folio extends AbstractAPI implements
         ) {
             $instances[] = $instance;
         }
-        if (count($instances) != count($bibIds)) {
+        if (count($instances) !== count($bibIds)) {
             throw new ILSException('An instance was not found, bibIds=' . implode(',', $bibIds));
         }
         return $instances;
@@ -787,9 +777,8 @@ class Folio extends AbstractAPI implements
      * @param array  $params   Optional feature-specific parameters (array)
      *
      * @return array An array with key-value pairs.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getConfig(string $function, array $params = []): array
     {
         $key = match ($function) {
@@ -829,7 +818,7 @@ class Folio extends AbstractAPI implements
         $excludeLocs = (array)($this->config['Holds']['excludeHoldLocations'] ?? []);
 
         // Exclude checking by regex match
-        if (trim(strtolower($mode)) == 'regex') {
+        if (trim(strtolower($mode)) === 'regex') {
             foreach ($excludeLocs as $pattern) {
                 $match = @preg_match($pattern, $locationName);
                 // Invalid regex, skip this pattern
@@ -885,10 +874,11 @@ class Folio extends AbstractAPI implements
                 ) as $location
             ) {
                 $name = $location->discoveryDisplayName ?? $location->name;
+                $folioName = $location->name;
                 $code = $location->code;
                 $isActive = $location->isActive ?? true;
                 $servicePointIds = $location->servicePointIds;
-                $locationMap[$location->id] = compact('name', 'code', 'isActive', 'servicePointIds');
+                $locationMap[$location->id] = compact('name', 'folioName', 'code', 'isActive', 'servicePointIds');
             }
             $this->putCachedData($cacheKey, $locationMap);
         }
@@ -900,12 +890,13 @@ class Folio extends AbstractAPI implements
      *
      * @param string $locationId UUID of item location
      *
-     * @return array with the display name and code of location
+     * @return array with the display name, FOLIO name, and code of location
      */
     protected function getLocationData($locationId)
     {
         $locationMap = $this->getLocations();
         $name = '';
+        $folioName = '';
         $code = '';
         $isActive = true;
         $servicePointIds = [];
@@ -921,13 +912,14 @@ class Folio extends AbstractAPI implements
             if ($locationResponse->isSuccess()) {
                 $location = json_decode($locationResponse->getBody());
                 $name = $location->discoveryDisplayName ?? $location->name;
+                $folioName = $location->name;
                 $code = $location->code;
                 $isActive = $location->isActive ?? $isActive;
                 $servicePointIds = $location->servicePointIds;
             }
         }
 
-        return compact('name', 'code', 'isActive', 'servicePointIds');
+        return compact('name', 'folioName', 'code', 'isActive', 'servicePointIds');
     }
 
     /**
@@ -981,8 +973,6 @@ class Folio extends AbstractAPI implements
      * Support method: format a note for display.
      *
      * @param object $note Note object decoded from FOLIO JSON.
-     *
-     * @return string
      */
     protected function formatNote($note): string
     {
@@ -995,8 +985,6 @@ class Folio extends AbstractAPI implements
      * will be needed by formatHoldingItem() below.
      *
      * @param object $holding FOLIO holding record (decoded from JSON)
-     *
-     * @return array
      */
     protected function getHoldingDetailsForItem($holding): array
     {
@@ -1052,8 +1040,6 @@ class Folio extends AbstractAPI implements
      * @param string     $locationId     Location identifier from FOLIO
      * @param array      $holdingDetails Holding details produced by getHoldingDetailsForItem()
      * @param ?\stdClass $currentLoan    Any current loan on this item
-     *
-     * @return array
      */
     protected function getItemFieldsFromNonItemData(
         string $locationId,
@@ -1088,8 +1074,6 @@ class Folio extends AbstractAPI implements
      * @param string     $dueDateValue     The due date to display to the user
      * @param array      $boundWithRecords Any bib records this holding is bound with
      * @param ?\stdClass $currentLoan      Any current loan on this item
-     *
-     * @return array
      */
     protected function formatHoldingItem(
         string $bibId,
@@ -1159,8 +1143,6 @@ class Folio extends AbstractAPI implements
      *
      * @param array  $holdings  Holdings to sort
      * @param string $sortField Sort field
-     *
-     * @return array
      */
     protected function sortHoldings(array $holdings, string $sortField): array
     {
@@ -1172,8 +1154,6 @@ class Folio extends AbstractAPI implements
      *
      * @param array  $data      Array to sort
      * @param string $sortField Sort field
-     *
-     * @return array
      */
     protected function sortArray(array $data, string $sortField): array
     {
@@ -1299,7 +1279,7 @@ class Folio extends AbstractAPI implements
             // If there are no item records on this holding, we're going to create a fake one,
             // fill it with data from the FOLIO holdings record, and make it not appear in
             // the full record display using a non-visible AvailabilityStatus.
-            if ($number == 0 && $showHoldingsNoItems) {
+            if ($number === 0 && $showHoldingsNoItems) {
                 $nextBatch[] = $this->buildHoldingsNoItemsData($bibId, $holdingDetails, $holding);
             }
             $items = array_merge(
@@ -1352,9 +1332,8 @@ class Folio extends AbstractAPI implements
      *
      * @return array An associative array with the keys: total, holdings, electronic_holdings
      * @throws ILSException if there is an issue with a FOLIO response or the instance is not found
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getHolding($bibId, ?array $patron = null, array $options = [])
     {
         // NOTE: getHoldings() always returns something for a bibId, unless the instance is not found.
@@ -1389,7 +1368,7 @@ class Folio extends AbstractAPI implements
         }
         $holdings = $this->getHoldingsByInstanceIds($instanceIds);
         $holdingIds = array_map(fn ($holding) => $holding->id, $holdings);
-        $folioItems = count($holdings) == 0 ? [] : $this->getItemsByHoldingIds($holdingIds);
+        $folioItems = count($holdings) === 0 ? [] : $this->getItemsByHoldingIds($holdingIds);
         $results = [];
         foreach ($bibIds as $bibId) {
             $instanceId = $bibIdToInstanceId[$bibId];
@@ -1403,8 +1382,6 @@ class Folio extends AbstractAPI implements
      * Convert a FOLIO date string to a DateTime object.
      *
      * @param string $str FOLIO date string
-     *
-     * @return DateTime
      */
     protected function getDateTimeFromString(string $str): DateTime
     {
@@ -1464,8 +1441,6 @@ class Folio extends AbstractAPI implements
 
     /**
      * Should we use the legacy authentication mechanism?
-     *
-     * @return bool
      */
     protected function useLegacyAuthentication(): bool
     {
@@ -1477,8 +1452,6 @@ class Folio extends AbstractAPI implements
      *
      * @param string $username The patron username
      * @param string $password The patron password
-     *
-     * @return Response
      */
     protected function performOkapiUsernamePasswordAuthentication(string $username, string $password): Response
     {
@@ -1499,8 +1472,6 @@ class Folio extends AbstractAPI implements
      *
      * @param Response $response   Response from performOkapiUsernamePasswordAuthentication().
      * @param string   $cookieName Name of the cookie to get from the response.
-     *
-     * @return \Laminas\Http\Header\SetCookie
      */
     protected function getCookieByName(Response $response, string $cookieName): \Laminas\Http\Header\SetCookie
     {
@@ -1581,8 +1552,6 @@ class Folio extends AbstractAPI implements
      *
      * @param string  $username The patron username
      * @param ?string $password The patron password
-     *
-     * @return string
      */
     protected function getUserWithCql(string $username, ?string $password): string
     {
@@ -1627,8 +1596,6 @@ class Folio extends AbstractAPI implements
      *
      * @param string $interface FOLIO api interface to call
      * @param array  $query     Extra GET parameters (e.g. ['query' => 'your cql here'])
-     *
-     * @return int
      */
     protected function getResultCount(string $interface, array $query = []): int
     {
@@ -1769,8 +1736,6 @@ class Folio extends AbstractAPI implements
      * Given a user UUID, return the user's profile object (null if not found).
      *
      * @param string $id User UUID
-     *
-     * @return ?object
      */
     protected function getUserById(string $id): ?object
     {
@@ -1806,10 +1771,38 @@ class Folio extends AbstractAPI implements
                     $profile->expirationDate
                 )
                 : null,
+            group: isset($profile->patronGroup)
+                ? $this->getPatronGroups()[$profile->patronGroup] ?? null
+                : null,
             nonDefaultFields: [
                 'id' => $profile->id,
             ]
         );
+    }
+
+    /**
+     * Get list of patron groups from FOLIO. Cache as needed.
+     *
+     * @return array An array mapping a patron group UUID to its group name.
+     */
+    protected function getPatronGroups(): array
+    {
+        $cacheKey = 'patronGroups';
+        $patronGroups = $this->getCachedData($cacheKey);
+        if (null == $patronGroups) {
+            $patronGroups = [];
+            // usergroups.collection.get
+            foreach (
+                $this->getPagedResults(
+                    'usergroups',
+                    '/groups'
+                ) as $patronGroup
+            ) {
+                $patronGroups[$patronGroup->id] = $patronGroup->group;
+            }
+            $this->putCachedData($cacheKey, $patronGroups);
+        }
+        return $patronGroups;
     }
 
     /**
@@ -1925,7 +1918,7 @@ class Folio extends AbstractAPI implements
         } elseif ($now > $dueDateTimestamp - (1 * 24 * 60 * 60)) {
             $dueStatus = 'due';
         }
-        return [
+        $formattedItem = [
             'duedate' =>
                 $this->dateConverter->convertToDisplayDate(
                     'U',
@@ -1944,6 +1937,18 @@ class Folio extends AbstractAPI implements
             'renewable' => true,
             'title' => $transaction->item->title,
         ];
+        $borrowingLocationPatterns = $this->config['Loans']['display_borrowing_location_pattern'] ?? [];
+        $itemLocationName = $transaction->item?->location?->name ?? '';
+        if ($itemLocationName) {
+            foreach ($borrowingLocationPatterns as $pattern) {
+                if (preg_match($pattern, $itemLocationName)) {
+                    $formattedItem['borrowingLocation'] = $itemLocationName;
+                    break;
+                }
+            }
+        }
+
+        return $formattedItem;
     }
 
     /**
@@ -2037,8 +2042,6 @@ class Folio extends AbstractAPI implements
      *
      * @return array An array of associative arrays with locationID and
      * locationDisplay keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getPickupLocations($patron, $holdInfo = null)
     {
@@ -2141,14 +2144,12 @@ class Folio extends AbstractAPI implements
      *
      * @return false|string      The default pickup location for the patron or false
      * if the user has to choose.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getDefaultPickUpLocation($patron = false, $holdDetails = null)
     {
         if ('Delivery' == ($holdDetails['requestGroupId'] ?? null)) {
             $deliveryPickupLocations = $this->getPickupLocations($patron, $holdDetails);
-            if (count($deliveryPickupLocations) == 1) {
+            if (count($deliveryPickupLocations) === 1) {
                 return $deliveryPickupLocations[0]['locationDisplay'];
             }
         }
@@ -2168,9 +2169,8 @@ class Folio extends AbstractAPI implements
      *
      * @return array  False if request groups not in use or an array of
      * associative arrays with id and name keys
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getRequestGroups(
         $bibId = null,
         $patron = null,
@@ -2216,6 +2216,7 @@ class Folio extends AbstractAPI implements
      *
      * @return false|string       The default request group for the patron.
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getDefaultRequestGroup($patron, $holdDetails = null)
     {
         $requestPreference = $this->getRequestPreference($patron['id']);
@@ -2351,7 +2352,8 @@ class Folio extends AbstractAPI implements
     {
         $userQuery = '(requesterId == "' . $patron['id'] . '" '
             . 'or proxyUserId == "' . $patron['id'] . '")';
-        $query = ['query' => '(' . $userQuery . ' and status == Open*)'];
+        $excludeLocationsQuery = $this->getHoldsExcludeLocationsQuery();
+        $query = ['query' => '(' . $userQuery . ' and status == Open*' . $excludeLocationsQuery . ')'];
         $holds = [];
 
         if ($limit = $params['limit'] ?? null) {
@@ -2439,6 +2441,42 @@ class Folio extends AbstractAPI implements
     }
 
     /**
+     * Helper function to getMyHolds. Generate a query to exclude items from
+     * the results if their itemEffectiveLocation is one of a configured list.
+     * Could be used to exclude items that will also be retrieved in getMyILLRequests.
+     *
+     * @return string The subquery string, or empty string if no exclusions are configured.
+     */
+    protected function getHoldsExcludeLocationsQuery(): string
+    {
+        $excludeLocationCodes = $this->config['Holds']['list_exclude_location_codes'] ?? [];
+        if (!$excludeLocationCodes) {
+            return '';
+        }
+        $excludeLocationNames = array_map(
+            function ($locationCode) {
+                foreach ($this->getLocations() as $location) {
+                    if ($location['code'] == $locationCode) {
+                        return $location['folioName'];
+                    }
+                }
+                $this->logWarning('Cannot find location with code ' . $locationCode);
+                return '';
+            },
+            $excludeLocationCodes
+        );
+        $locationQuery = implode(
+            ' or ',
+            array_map(
+                fn ($locationName) => 'item.itemEffectiveLocationName == "' . $this->escapeCql($locationName) . '"',
+                $excludeLocationNames
+            )
+        );
+        // The leading space here is important, since this will be combined with a larger query:
+        return ' not (' . $locationQuery . ')';
+    }
+
+    /**
      * Get latest major version of a $moduleName enabled for a tenant.
      * Result is cached.
      *
@@ -2491,8 +2529,6 @@ class Folio extends AbstractAPI implements
      * Support method for placeHold(): get a list of request types to try.
      *
      * @param string $preferred Method to try first.
-     *
-     * @return array
      */
     protected function getRequestTypeList(string $preferred): array
     {
@@ -2508,7 +2544,6 @@ class Folio extends AbstractAPI implements
      *
      * @param array $requestBody Request body
      *
-     * @return array
      * @throws ILSException
      */
     protected function performHoldRequest(array $requestBody): array
@@ -2563,8 +2598,6 @@ class Folio extends AbstractAPI implements
      * @param ?string $itemId      Item UUID being requested (or null if unavailable/inapplicable)
      * @param string  $requesterId Patron UUID placing request
      * @param string  $operation   Operation type (default = create)
-     *
-     * @return ?array
      */
     protected function getAllowedServicePoints(
         string $instanceId,
@@ -2594,8 +2627,6 @@ class Folio extends AbstractAPI implements
      * Get the preferred request type for the provided hold details.
      *
      * @param array $holdDetails An array of item and patron data
-     *
-     * @return string
      */
     protected function getPreferredRequestType(array $holdDetails): string
     {
@@ -2704,9 +2735,8 @@ class Folio extends AbstractAPI implements
      * @param array $patron Patron information from patronLogin
      *
      * @return string request ID for this request
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getCancelHoldDetails($hold, $patron = [])
     {
         return $hold['reqnum'];
@@ -2868,8 +2898,6 @@ class Folio extends AbstractAPI implements
 
     /**
      * Get the callback (or null for no callback) for filtering the course listings used to retrieve instructor data.
-     *
-     * @return ?callable
      */
     protected function getInstructorsCourseListingsFilterCallback(): ?callable
     {
@@ -3096,8 +3124,6 @@ class Folio extends AbstractAPI implements
      * Given a user object from the FOLIO API, return a name string.
      *
      * @param object $user User object
-     *
-     * @return string
      */
     protected function userObjectToNameString(object $user): string
     {
@@ -3115,8 +3141,6 @@ class Folio extends AbstractAPI implements
      * the user's name.
      *
      * @param object $proxy User object from FOLIO
-     *
-     * @return string
      */
     protected function formatUserNameForProxyList(object $proxy): string
     {
@@ -3132,8 +3156,6 @@ class Folio extends AbstractAPI implements
      * @param array  $patron       The patron array with username and password
      * @param string $lookupField  Field to use for looking up matching users
      * @param string $displayField Field in response to use for displaying user names
-     *
-     * @return array
      */
     protected function loadProxyUserData(array $patron, string $lookupField, string $displayField): array
     {
@@ -3160,8 +3182,6 @@ class Folio extends AbstractAPI implements
      * Get list of users for whom the provided patron is a proxy.
      *
      * @param array $patron The patron array with username and password
-     *
-     * @return array
      */
     public function getProxiedUsers(array $patron): array
     {
@@ -3172,10 +3192,6 @@ class Folio extends AbstractAPI implements
      * Get list of users who act as proxies for the provided patron.
      *
      * @param array $patron The patron array with username and password
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function getProxyingUsers(array $patron): array
     {
@@ -3192,9 +3208,8 @@ class Folio extends AbstractAPI implements
      * @param array $patron The patron array with username and password
      *
      * @return array|bool An array of block messages or false if there are no blocks
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getRequestBlocks($patron)
     {
         return false;
@@ -3211,9 +3226,8 @@ class Folio extends AbstractAPI implements
      * @param string $bibID The record id to retrieve the info for
      *
      * @return array An array with the acquisitions data on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getPurchaseHistory($bibID)
     {
         return [];
@@ -3229,9 +3243,8 @@ class Folio extends AbstractAPI implements
      * @param array $params Parameters
      *
      * @return array Array of the patron's transactions on success.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyTransactionHistory($patron, $params)
     {
         return[];

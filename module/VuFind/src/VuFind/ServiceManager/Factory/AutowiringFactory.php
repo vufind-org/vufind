@@ -40,6 +40,7 @@ use VuFind\Config\ConfigManagerInterface;
 use VuFind\Config\Feature\ExplodeSettingTrait;
 use VuFind\Config\YamlReader;
 
+use function array_key_exists;
 use function is_array;
 
 /**
@@ -57,15 +58,11 @@ class AutowiringFactory implements FactoryInterface
 
     /**
      * Configuration manager.
-     *
-     * @var ?ConfigManagerInterface
      */
     protected ?ConfigManagerInterface $configManager = null;
 
     /**
      * YAML reader.
-     *
-     * @var ?YamlReader
      */
     protected ?YamlReader $yamlReader = null;
 
@@ -77,8 +74,6 @@ class AutowiringFactory implements FactoryInterface
      * @param ?array             $options       Options (unused)
      *
      * @return object
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __invoke(
         ContainerInterface $container,
@@ -153,8 +148,6 @@ class AutowiringFactory implements FactoryInterface
      * @param ContainerInterface $container    Service container
      * @param string             $config       Configuration name
      * @param ?array             $autowireArgs Autowire attribute arguments
-     *
-     * @return mixed
      */
     protected function getConfig(
         ContainerInterface $container,
@@ -183,10 +176,6 @@ class AutowiringFactory implements FactoryInterface
      * @param ContainerInterface  $container           Service container
      * @param ReflectionParameter $reflectionParameter Parameter
      * @param ?array              $autowireArgs        Autowire attribute arguments
-     *
-     * @return mixed
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function resolveService(
         ContainerInterface $container,
@@ -196,21 +185,43 @@ class AutowiringFactory implements FactoryInterface
         $name = $autowireArgs['service'] ?? null;
         if (null === $name) {
             $type = $reflectionParameter->getType();
-            $name = $type?->getName();
-            if (null === $name || !($type instanceof ReflectionNamedType)) {
+            if (!($type instanceof ReflectionNamedType)) {
                 throw new LogicException('Unable to resolve type of parameter ' . $reflectionParameter->getName());
             }
+            $name = $type->getName();
             if ($type->isBuiltIn()) {
-                throw new LogicException(
-                    'Unable to autowire parameter ' . $reflectionParameter->getName() . ' of type ' . $type->getName()
-                );
+                $builtInError = 'Unable to autowire parameter "' . $reflectionParameter->getName() . '" of type '
+                    . $name;
+                // If we have a literal default, we can use it now -- but if a path is set, something is misconfigured
+                // and we should go ahead with throwing an exception.
+                if (isset($autowireArgs['path'])) {
+                    $builtInError .= '; unexpected path attribute set';
+                } elseif (array_key_exists('default', $autowireArgs ?? [])) { // can't use isset; value could be null
+                    // If the parameter has a default value, specifying a different (or duplicate) default via the
+                    // Autowire attribute is confusing and unnecessary, so we should not allow it:
+                    if ($reflectionParameter->isDefaultValueAvailable()) {
+                        throw new LogicException($builtInError . '; redundant default autowire parameter specified');
+                    }
+                    return $autowireArgs['default'];
+                } elseif ($reflectionParameter->isDefaultValueAvailable()) {
+                    return $reflectionParameter->getDefaultValue();
+                }
+                throw new LogicException($builtInError);
             }
         }
 
         $containerToUse = ($containerName = $autowireArgs['container'] ?? null)
             ? $container->get($containerName)
             : $container;
-        return $containerToUse->get((string)$name);
+
+        // Special case for ContainerInterface; return the container itself:
+        if ((string)$name === ContainerInterface::class) {
+            return $containerToUse;
+        }
+
+        return ($autowireArgs['lazyLoad'] ?? false)
+            ? fn () => $containerToUse->get((string)$name)
+            : $containerToUse->get((string)$name);
     }
 
     /**
@@ -220,8 +231,6 @@ class AutowiringFactory implements FactoryInterface
      * @param string              $path                Path
      * @param ReflectionParameter $reflectionParameter Parameter
      * @param ?array              $autowireArgs        Autowire attribute arguments
-     *
-     * @return mixed
      */
     protected function extractValueByPath(
         mixed $value,

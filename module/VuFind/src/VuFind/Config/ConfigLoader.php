@@ -37,6 +37,7 @@ use VuFind\Config\Handler\PluginManager as HandlerPluginManager;
 use VuFind\Config\Location\ConfigLocationInterface;
 use VuFind\Exception\ConfigException;
 use VuFind\Feature\MergeRecursiveTrait;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function in_array;
 use function is_array;
@@ -61,8 +62,6 @@ class ConfigLoader
 
     /**
      * Simple configuration cache.
-     *
-     * @var array
      */
     protected array $configCache = [];
 
@@ -72,6 +71,7 @@ class ConfigLoader
      * @param HandlerPluginManager $configHandlerManager Config handler plugin manager
      * @param PathResolver         $pathResolver         Path resolver
      */
+    #[Autowire]
     public function __construct(
         protected HandlerPluginManager $configHandlerManager,
         protected PathResolver $pathResolver
@@ -84,8 +84,6 @@ class ConfigLoader
      * @param string $configName     Config name (typically mapping to a file path inside the configuration
      * directory; e.g. "config" or "RecordDataFormatter/EDS")
      * @param bool   $useLocalConfig Use local configuration if available
-     *
-     * @return ?ConfigLocationInterface
      */
     public function getConfigLocation(string $configName, bool $useLocalConfig = true): ?ConfigLocationInterface
     {
@@ -106,8 +104,6 @@ class ConfigLoader
      * Get cached config from config location.
      *
      * @param ConfigLocationInterface $configLocation Config location
-     *
-     * @return mixed
      */
     public function getCachedConfigFromLocation(ConfigLocationInterface $configLocation): mixed
     {
@@ -119,8 +115,6 @@ class ConfigLoader
      *
      * @param ConfigLocationInterface $configLocation Config location
      * @param mixed                   $config         Config
-     *
-     * @return void
      */
     public function setCachedConfigForLocation(ConfigLocationInterface $configLocation, mixed $config): void
     {
@@ -134,8 +128,6 @@ class ConfigLoader
      * @param bool                    $handleParentConfig If parent configuration should be handled
      * @param bool                    $forceReload        If cache should be ignored
      * @param bool                    $useLocalConfig     Use local configuration if available
-     *
-     * @return mixed
      */
     public function loadConfigFromLocation(
         ConfigLocationInterface $configLocation,
@@ -208,8 +200,6 @@ class ConfigLoader
      *
      * @param mixed  $config   Config
      * @param string $basePath Base path used for relative includes
-     *
-     * @return mixed
      */
     protected function handleIncludeStatements(
         mixed $config,

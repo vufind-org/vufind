@@ -30,9 +30,10 @@
 
 namespace VuFindTest\Form;
 
-use Symfony\Component\Yaml\Yaml;
 use VuFind\Config\ConfigManagerInterface;
+use VuFind\Date\Converter;
 use VuFind\Form\Form;
+use VuFind\Validator\EmailAddressValidator;
 use VuFindTest\Feature\ConfigRelatedServicesTrait;
 
 /**
@@ -59,7 +60,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
      * @param array   $config               VuFind config
      * @param bool    $useFormConfigFixture If the test feedback form config fixtrue should be used
      *
-     * @return Form
      * @throws \Exception
      */
     protected function getMockTestForm(
@@ -81,6 +81,8 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $form = new Form(
             $this->createMock(\Laminas\View\HelperPluginManager::class),
             $this->createMock(\VuFind\Form\Handler\PluginManager::class),
+            new Converter(),
+            new EmailAddressValidator(),
             $config,
             $feedBackFormConfig
         );
@@ -92,8 +94,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test defaults with no configuration.
-     *
-     * @return void
      */
     public function testDefaultsWithoutConfiguration(): void
     {
@@ -118,17 +118,11 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $this->assertSame([[], 'Email/form.phtml'], $form->formatEmailMessage([]));
         $this->assertSame([], $form->mapRequestParamsToFieldValues([]));
 
-        $this->assertInstanceOf(
-            \Laminas\InputFilter\InputFilter::class,
-            $form->getInputFilter()
-        );
         $this->assertCount(0, $form->getSecondaryHandlers());
     }
 
     /**
      * Test defaults with defaults passed to constructor.
-     *
-     * @return void
      */
     public function testDefaultsWithConfiguration(): void
     {
@@ -150,8 +144,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the class blocks unknown form IDs.
-     *
-     * @return void
      */
     public function testUndefinedFormId(): void
     {
@@ -166,8 +158,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test defaults with no configuration.
-     *
-     * @return void
      */
     public function testDefaultsWithFormSet(): void
     {
@@ -267,10 +257,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
             $expectedFields,
             $form->mapRequestParamsToFieldValues($postParams)
         );
-        $this->assertInstanceOf(
-            \Laminas\InputFilter\InputFilter::class,
-            $form->getInputFilter()
-        );
 
         // Validators: Required field problems
         $form->setData(['email' => 'foo@bar.com', 'message' => null]);
@@ -295,8 +281,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sender field merging.
-     *
-     * @return void
      */
     public function testSenderFieldMerging(): void
     {
@@ -380,8 +364,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sender field merging.
-     *
-     * @return void
      */
     public function testSenderFieldMergingWithSettings(): void
     {
@@ -433,8 +415,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test element options (select, radio, checkbox).
-     *
-     * @return void
      */
     public function testElementOptions(): void
     {
@@ -455,43 +435,43 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $el = $getElement('select', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'value' => 'value-1',
                     'label' => 'label-1',
                 ],
-                'o2' => [
+                [
                     'value' => 'value-2',
                     'label' => 'label-2',
                 ],
             ],
-            $el['optionGroups']['group-1']['options']
+            $el['optionGroups'][0]['options']
         );
 
         // Select element optionGroup: options with values
         $el = $getElement('select2', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'value' => 'option-1',
                     'label' => 'option-1',
                 ],
-                'o2' => [
+                [
                     'value' => 'option-2',
                     'label' => 'option-2',
                 ],
             ],
-            $el['optionGroups']['group-1']['options']
+            $el['optionGroups'][0]['options']
         );
 
         // Select element options with labels and values
         $el = $getElement('select3', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'label' => 'label-1',
                     'value' => 'value-1',
                 ],
-                'o2' => [
+                [
                     'label' => 'label-2',
                     'value' => 'value-2',
                 ],
@@ -503,11 +483,11 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $el = $getElement('select4', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'label' => 'option-1',
                     'value' => 'option-1',
                 ],
-                'o2' => [
+                [
                     'label' => 'option-2',
                     'value' => 'option-2',
                 ],
@@ -519,11 +499,11 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $el = $getElement('radio', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'label' => 'label-1',
                     'value' => 'value-1',
                 ],
-                'o2' => [
+                [
                     'label' => 'label-2',
                     'value' => 'value-2',
                 ],
@@ -535,11 +515,11 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $el = $getElement('radio2', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'label' => 'option-1',
                     'value' => 'option-1',
                 ],
-                'o2' => [
+                [
                     'label' => 'option-2',
                     'value' => 'option-2',
                 ],
@@ -551,11 +531,11 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $el = $getElement('checkbox', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'label' => 'label-1',
                     'value' => 'value-1',
                 ],
-                'o2' => [
+                [
                     'label' => 'label-2',
                     'value' => 'value-2',
                 ],
@@ -567,11 +547,11 @@ class FormTest extends \PHPUnit\Framework\TestCase
         $el = $getElement('checkbox2', $elements);
         $this->assertEquals(
             [
-                'o1' => [
+                [
                     'label' => 'option-1',
                     'value' => 'option-1',
                 ],
-                'o2' => [
+                [
                     'label' => 'option-2',
                     'value' => 'option-2',
                 ],
@@ -582,8 +562,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test element option value validators (select, radio, checkbox).
-     *
-     * @return void
      */
     public function testElementOptionValueValidators(): void
     {
@@ -660,8 +638,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test checkbox element 'required' and 'requireOne' option validators.
-     *
-     * @return void
      */
     public function testCheckboxRequiredValidators(): void
     {
@@ -788,15 +764,35 @@ class FormTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
+     * Test date validation.
+     */
+    public function testDateValidators(): void
+    {
+        $form = $this->getMockTestForm('TestDate');
+        $form->setData(['date' => '']);
+        $this->assertFalse($form->isValid());
+        $form->setData(['date' => '2131-']);
+        $this->assertFalse($form->isValid());
+        $form->setData(['date' => '2026-01-01']);
+        $this->assertTrue($form->isValid());
+
+        $form = $this->getMockTestForm('TestDateWithLimits');
+        $form->setData(['date' => '2026-01-01']);
+        $this->assertTrue($form->isValid());
+        $form->setData(['date' => '2025-31-12']);
+        $this->assertFalse($form->isValid());
+        $form->setData(['date' => '2027-01-01']);
+        $this->assertFalse($form->isValid());
+    }
+
+    /**
      * Function to get testEmailSubjects data.
-     *
-     * @return \Iterator
      */
     public static function getEmailSubjectsData(): \Iterator
     {
         yield 'with placeholders' => [
             'TestSubjectEmailWithPlaceholders',
-            'Subject One Two option-1',
+            'Subject One Two option-1, option-2 select-2 radio-3',
         ];
         yield 'without placeholders' => [
             'TestSubjectEmailWithoutPlaceholders',
@@ -809,8 +805,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $formToTest      ID of the form to test.
      * @param string $expectedSubject String to be expected.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getEmailSubjectsData')]
     public function testEmailSubjects(
@@ -822,7 +816,9 @@ class FormTest extends \PHPUnit\Framework\TestCase
             [
                 'text1' => 'One',
                 'text2' => 'Two',
-                'checkbox' => ['o1'],
+                'checkbox' => ['o1', 'o2'],
+                'select' => 'o2',
+                'radio' => 'o3',
             ]
         );
         $this->assertTrue($form->isValid());
@@ -834,8 +830,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Function to get form action route test data.
-     *
-     * @return \Iterator
      */
     public static function getFormActionRouteData(): \Iterator
     {
@@ -854,8 +848,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $id       Form id
      * @param string $expected Expected value
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getFormActionRouteData')]
     public function testFormActionRoute(string $id, string $expected): void
@@ -866,8 +858,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test prefilling values for inputs from form configuration.
-     *
-     * @return void
      */
     public function testPrefill(): void
     {
@@ -932,8 +922,6 @@ class FormTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test protecting fields from being prefilled.
-     *
-     * @return void
      */
     public function testPrefillProtectedFields(): void
     {

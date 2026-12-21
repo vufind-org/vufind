@@ -30,9 +30,14 @@
 namespace VuFind\AjaxHandler;
 
 use Psr\Http\Message\ServerRequestInterface;
+use VuFind\Application\CurrentContext;
+use VuFind\Config\AccountCapabilities;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\CommentsServiceInterface;
+use VuFind\Db\Service\PluginManager as DbServicePluginManager;
+use VuFind\Http\HttpStatus;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * AJAX handler to delete a comment on a record.
@@ -50,14 +55,16 @@ class DeleteRecordComment extends AbstractBase implements TranslatorAwareInterfa
     /**
      * Constructor.
      *
-     * @param CommentsServiceInterface $commentsService Comments database service
-     * @param ?UserEntityInterface     $user            Logged in user (or null)
-     * @param bool                     $enabled         Are comments enabled?
+     * @param CommentsServiceInterface $commentsService     Comments database service
+     * @param ?UserEntityInterface     $user                Logged in user (or null)
+     * @param AccountCapabilities      $accountCapabilities Account capabilities helper
      */
     public function __construct(
+        #[Autowire(container: DbServicePluginManager::class)]
         protected CommentsServiceInterface $commentsService,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
         protected ?UserEntityInterface $user,
-        protected bool $enabled = true
+        protected AccountCapabilities $accountCapabilities,
     ) {
         parent::__construct(null);
     }
@@ -72,17 +79,17 @@ class DeleteRecordComment extends AbstractBase implements TranslatorAwareInterfa
     public function handleRequest(ServerRequestInterface $request): array
     {
         // Make sure comments are enabled:
-        if (!$this->enabled) {
+        if ($this->accountCapabilities->getCommentSetting() === 'disabled') {
             return $this->formatResponse(
                 $this->translate('Comments disabled'),
-                self::STATUS_HTTP_FORBIDDEN
+                HttpStatus::FORBIDDEN
             );
         }
 
         if (!$this->user) {
             return $this->formatResponse(
                 $this->translate('You must be logged in first'),
-                self::STATUS_HTTP_NEED_AUTH
+                HttpStatus::NEED_AUTH
             );
         }
 
@@ -90,14 +97,14 @@ class DeleteRecordComment extends AbstractBase implements TranslatorAwareInterfa
         if (empty($id)) {
             return $this->formatResponse(
                 $this->translate('bulk_error_missing'),
-                self::STATUS_HTTP_BAD_REQUEST
+                HttpStatus::BAD_REQUEST
             );
         }
 
         if (!$this->commentsService->deleteIfOwnedByUser($id, $this->user)) {
             return $this->formatResponse(
                 $this->translate('edit_list_fail'),
-                self::STATUS_HTTP_FORBIDDEN
+                HttpStatus::FORBIDDEN
             );
         }
 

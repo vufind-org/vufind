@@ -56,7 +56,7 @@ abstract class AbstractCartAction extends AbstractTemplateRenderingAction
      * @param Cart           $cart           Cart handler
      * @param FollowupHelper $followupHelper Followup helper
      */
-    #[Autowire()]
+    #[Autowire]
     public function __construct(
         protected Export $export,
         protected Cart $cart,
@@ -69,8 +69,6 @@ abstract class AbstractCartAction extends AbstractTemplateRenderingAction
      * Figure out an action from the request.
      *
      * @param string $default Default action if none can be determined.
-     *
-     * @return string
      */
     protected function getCartActionFromRequest(string $default = 'Home'): string
     {
@@ -80,6 +78,8 @@ abstract class AbstractCartAction extends AbstractTemplateRenderingAction
             return 'PrintCart';
         } elseif ('' !== $this->getPostParam('saveCart', '')) {
             return 'Save';
+        } elseif ('' !== $this->getPostParam('cite', '')) {
+            return 'Cite';
         } elseif ('' !== $this->getPostParam('export', '')) {
             return 'Export';
         }

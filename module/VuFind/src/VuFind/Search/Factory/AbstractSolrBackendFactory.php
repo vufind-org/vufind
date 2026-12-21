@@ -34,7 +34,6 @@ use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
-use VuFind\Config\Config;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Search\Solr\CustomFilterListener;
 use VuFind\Search\Solr\DeduplicationListener;
@@ -83,59 +82,43 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
 
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * Primary configuration file identifier.
-     *
-     * @var string
      */
     protected string $mainConfig = 'config';
 
     /**
      * Search configuration file identifier.
-     *
-     * @var string
      */
     protected string $searchConfig;
 
     /**
      * Facet configuration file identifier.
-     *
-     * @var string
      */
     protected string $facetConfig;
 
     /**
      * Search specs config name.
-     *
-     * @var string
      */
     protected string $searchSpecsConfig;
 
     /**
      * VuFind configuration reader.
-     *
-     * @var ConfigManagerInterface
      */
     protected ConfigManagerInterface $configManager;
 
     /**
      * Name of index configuration setting to use to retrieve Solr index name
      * (core or collection).
-     *
-     * @var string
      */
     protected string $indexNameSetting = 'default_core';
 
     /**
      * Solr index name (used as default if $this->indexNameSetting is unset in
      * the config).
-     *
-     * @var string
      */
     protected string $defaultIndexName = '';
 
@@ -143,50 +126,36 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
      * When looking up the Solr index name config setting, should we allow fallback
      * into the main configuration (true), or limit ourselves to the search
      * config (false)?
-     *
-     * @var bool
      */
     protected bool $allowFallbackForIndexName = false;
 
     /**
      * Solr field used to store unique identifiers.
-     *
-     * @var string
      */
     protected string $uniqueKey = 'id';
 
     /**
      * Solr connector class.
-     *
-     * @var string
      */
     protected string $connectorClass = Connector::class;
 
     /**
      * Solr backend class.
-     *
-     * @var string
      */
     protected string $backendClass = Backend::class;
 
     /**
      * Record collection class for RecordCollectionFactory.
-     *
-     * @var string
      */
     protected string $recordCollectionClass = RecordCollection::class;
 
     /**
      * Record collection factory class.
-     *
-     * @var string
      */
     protected string $recordCollectionFactoryClass = RecordCollectionFactory::class;
 
     /**
      * Merged index configuration.
-     *
-     * @var ?array
      */
     protected ?array $mergedIndexConfig = null;
 
@@ -203,9 +172,8 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
@@ -216,8 +184,9 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
         if ($this->serviceLocator->has(\VuFind\Log\Logger::class)) {
             $this->logger = $this->getService(\VuFind\Log\Logger::class);
         }
-        $connector = $this->createConnector();
-        $backend   = $this->createBackend($connector);
+        $similarBuilder = $this->createSimilarBuilder();
+        $connector = $this->createConnector($similarBuilder);
+        $backend   = $this->createBackend($connector, $similarBuilder);
         $backend->setIdentifier($requestedName);
         $this->createListeners($backend);
         return $backend;
@@ -236,8 +205,6 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
     /**
      * Merge together the Index sections of all eligible configuration files and
      * return the result as an array.
-     *
-     * @return array
      */
     protected function getMergedIndexConfig(): array
     {
@@ -258,8 +225,6 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
     /**
      * Get the Index section of the highest-priority configuration file (for use
      * in cases where fallback is not desired).
-     *
-     * @return array
      */
     protected function getFlatIndexConfig(): array
     {
@@ -277,8 +242,6 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
      * @param mixed  $default  Default value if unset
      * @param bool   $fallback Should we fall back to main config if the
      * setting is absent from the search config file?
-     *
-     * @return mixed
      */
     protected function getIndexConfig(
         string $setting,
@@ -293,12 +256,13 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
     /**
      * Create the SOLR backend.
      *
-     * @param Connector $connector Connector
-     *
-     * @return Backend
+     * @param Connector      $connector      Connector
+     * @param SimilarBuilder $similarBuilder Similar records query builder
      */
-    protected function createBackend(Connector $connector): Backend
-    {
+    protected function createBackend(
+        Connector $connector,
+        SimilarBuilder $similarBuilder
+    ): Backend {
         $backend = new $this->backendClass($connector);
         $pageSize = $this->getIndexConfig('record_batch_size', 100);
         $maxClauses = $this->getIndexConfig('maxBooleanClauses', $pageSize);
@@ -306,7 +270,7 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
             $backend->setPageSize(min($pageSize, $maxClauses));
         }
         $backend->setQueryBuilder($this->createQueryBuilder());
-        $backend->setSimilarBuilder($this->createSimilarBuilder());
+        $backend->setSimilarBuilder($similarBuilder);
         if ($this->logger) {
             $backend->setLogger($this->logger);
         }
@@ -318,8 +282,6 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
      * Create listeners.
      *
      * @param Backend $backend Backend
-     *
-     * @return void
      */
     protected function createListeners(Backend $backend): void
     {
@@ -327,15 +289,15 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
 
         // Load configurations:
         $config = $this->configManager->getConfigArray($this->mainConfig);
-        $search = $this->configManager->getConfigObject($this->searchConfig);
-        $facet = $this->configManager->getConfigObject($this->facetConfig);
+        $search = $this->configManager->getConfigArray($this->searchConfig);
+        $facet = $this->configManager->getConfigArray($this->facetConfig);
 
         // Attach default parameters listener first so that any other listeners can
         // override the parameters as necessary:
-        if (!empty($search->General->default_parameters)) {
+        if (!empty($search['General']['default_parameters'])) {
             $this->getDefaultParametersListener(
                 $backend,
-                $search->General->default_parameters->toArray()
+                $search['General']['default_parameters']
             )->attach($events);
         }
 
@@ -344,8 +306,7 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
 
         // Conditional Filters
         if (
-            isset($search->ConditionalHiddenFilters)
-            && $search->ConditionalHiddenFilters->count() > 0
+            count($search['ConditionalHiddenFilters'] ?? []) > 0
         ) {
             $this->getInjectConditionalFilterListener($backend, $search)->attach($events);
         }
@@ -367,14 +328,14 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
         }
 
         // Apply field stripping if applicable:
-        if (isset($search->StripFields) && isset($search->IndexShards)) {
-            $strip = $search->StripFields->toArray();
+        if (isset($search['StripFields']) && isset($search['IndexShards'])) {
+            $strip = $search['StripFields'];
             foreach ($strip as $k => $v) {
                 $strip[$k] = array_map('trim', explode(',', $v));
             }
             $mindexListener = new MultiIndexListener(
                 $backend,
-                $search->IndexShards->toArray(),
+                $search['IndexShards'],
                 $strip,
                 $this->loadSpecs()
             );
@@ -382,10 +343,10 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
         }
 
         // Apply deduplication if applicable:
-        if (isset($search->Records->deduplication)) {
+        if (isset($search['Records']['deduplication'])) {
             $this->getDeduplicationListener(
                 $backend,
-                $search->Records->deduplication
+                $search['Records']['deduplication']
             )->attach($events);
         }
 
@@ -393,9 +354,9 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
         $this->getHierarchicalFacetListener($backend)->attach($events);
 
         // Apply legacy filter conversion if necessary:
-        if (!empty($facet->LegacyFields)) {
+        if (!empty($facet['LegacyFields'])) {
             $filterFieldConversionListener = new FilterFieldConversionListener(
-                $facet->LegacyFields->toArray()
+                $facet['LegacyFields']
             );
             $filterFieldConversionListener->attach($events);
         }
@@ -417,8 +378,6 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
 
     /**
      * Get the name of the Solr index (core or collection).
-     *
-     * @return string
      */
     protected function getIndexName(): string
     {
@@ -459,8 +418,6 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
 
     /**
      * Get all hidden filter settings.
-     *
-     * @return array
      */
     protected function getHiddenFilters(): array
     {
@@ -483,15 +440,15 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
     /**
      * Create the SOLR connector.
      *
-     * @return Connector
+     * @param SimilarBuilder $similarBuilder Similar records query builder
      */
-    protected function createConnector(): Connector
+    protected function createConnector(SimilarBuilder $similarBuilder): Connector
     {
         $timeout = $this->getIndexConfig('timeout', 30);
-        $searchConfig = $this->configManager->getConfigObject($this->searchConfig);
-        $defaultFields = $searchConfig->General->default_record_fields ?? '*';
+        $searchConfig = $this->configManager->getConfigArray($this->searchConfig);
+        $defaultFields = $searchConfig['General']['default_record_fields'] ?? '*';
 
-        if (($searchConfig->Explain->enabled ?? false) && !str_contains($defaultFields, 'score')) {
+        if (($searchConfig['Explain']['enabled'] ?? false) && !str_contains($defaultFields, 'score')) {
             $defaultFields .= ',score';
         }
 
@@ -504,10 +461,14 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
             'terms' => [
                 'functions' => ['terms'],
             ],
-            'morelikethis' => [
-                'functions' => ['similar'],
-            ],
         ];
+
+        // Only route similar() to /morelikethis if not using legacy qt= approach.
+        if (!$similarBuilder->usesQtParam()) {
+            $handlers['morelikethis'] = [
+                'functions' => ['similar'],
+            ];
+        }
 
         foreach ($this->getHiddenFilters() as $filter) {
             array_push($handlers['select']['appends']['fq'], $filter);
@@ -541,11 +502,8 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
      * Get HTTP options for the client.
      *
      * @param string $url URL being requested
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getHttpOptions(string $url): array
     {
         return $this->getIndexConfig(static::HTTP_CONFIG_KEY, []);
@@ -553,8 +511,6 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -570,8 +526,6 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
 
     /**
      * Create Lucene syntax helper.
-     *
-     * @return LuceneSyntaxHelper
      */
     protected function createLuceneSyntaxHelper(): LuceneSyntaxHelper
     {
@@ -583,21 +537,17 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the similar records query builder.
-     *
-     * @return SimilarBuilder
      */
     protected function createSimilarBuilder(): SimilarBuilder
     {
         return new SimilarBuilder(
-            $this->configManager->getConfigObject($this->searchConfig),
+            $this->configManager->getConfigArray($this->searchConfig),
             $this->uniqueKey
         );
     }
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactoryInterface
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactoryInterface
     {
@@ -611,8 +561,6 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
      * Get the callback for creating a record.
      *
      * Returns a callable or null to use RecordCollectionFactory's default method.
-     *
-     * @return ?callable
      */
     protected function getCreateRecordCallback(): ?callable
     {
@@ -621,8 +569,6 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
 
     /**
      * Load the search specs.
-     *
-     * @return array
      */
     protected function loadSpecs(): array
     {
@@ -635,8 +581,6 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
      *
      * @param Backend $backend Search backend
      * @param bool    $enabled Whether deduplication is enabled
-     *
-     * @return DeduplicationListener
      */
     protected function getDeduplicationListener(Backend $backend, bool $enabled): DeduplicationListener
     {
@@ -653,21 +597,19 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
      * Get a custom filter listener for the backend (or null if not needed).
      *
      * @param BackendInterface $backend Search backend
-     * @param Config           $facet   Configuration of facets
-     *
-     * @return ?CustomFilterListener
+     * @param array            $facet   Configuration of facets
      */
     protected function getCustomFilterListener(
         BackendInterface $backend,
-        Config $facet
+        array $facet
     ): ?CustomFilterListener {
-        $customField = $facet->CustomFilters->custom_filter_field ?? 'vufind';
+        $customField = $facet['CustomFilters']['custom_filter_field'] ?? 'vufind';
         $normal = $inverted = [];
 
-        foreach ($facet->CustomFilters->translated_filters ?? [] as $key => $val) {
+        foreach ($facet['CustomFilters']['translated_filters'] ?? [] as $key => $val) {
             $normal[$customField . ':"' . $key . '"'] = $val;
         }
-        foreach ($facet->CustomFilters->inverted_filters ?? [] as $key => $val) {
+        foreach ($facet['CustomFilters']['inverted_filters'] ?? [] as $key => $val) {
             $inverted[$customField . ':"' . $key . '"'] = $val;
         }
         return empty($normal) && empty($inverted)
@@ -679,8 +621,6 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
      * Get a hierarchical facet listener for the backend.
      *
      * @param BackendInterface $backend Search backend
-     *
-     * @return HierarchicalFacetListener
      */
     protected function getHierarchicalFacetListener(BackendInterface $backend): HierarchicalFacetListener
     {
@@ -695,16 +635,14 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
      * Get a highlighting listener for the backend.
      *
      * @param BackendInterface $backend Search backend
-     * @param Config           $search  Search configuration
-     *
-     * @return InjectHighlightingListener
+     * @param array            $search  Search configuration
      */
     protected function getInjectHighlightingListener(
         BackendInterface $backend,
-        Config $search
+        array $search
     ): InjectHighlightingListener {
-        $fl = $search->General->highlighting_fields ?? '*';
-        $extras = $search->General->extra_hl_params ?? [];
+        $fl = $search['General']['highlighting_fields'] ?? '*';
+        $extras = $search['General']['extra_hl_params'] ?? [];
         return new InjectHighlightingListener($backend, $fl, $extras);
     }
 
@@ -712,20 +650,18 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
      * Get a Conditional Filter Listener.
      *
      * @param BackendInterface $backend Search backend
-     * @param Config           $search  Search configuration
-     *
-     * @return InjectConditionalFilterListener
+     * @param array            $search  Search configuration
      */
     protected function getInjectConditionalFilterListener(
         BackendInterface $backend,
-        Config $search
+        array $search
     ): InjectConditionalFilterListener {
         $listener = new InjectConditionalFilterListener(
             $backend,
-            $search->ConditionalHiddenFilters->toArray()
+            $search['ConditionalHiddenFilters']
         );
         $listener->setAuthorizationService(
-            $this->getService(\Lmc\Rbac\Mvc\Service\AuthorizationService::class)
+            $this->getService(\VuFind\Service\AuthorizationServiceInterface::class)
         );
         return $listener;
     }
@@ -735,8 +671,6 @@ abstract class AbstractSolrBackendFactory extends AbstractBackendFactory
      *
      * @param Backend $backend Search backend
      * @param array   $params  Default parameters
-     *
-     * @return DefaultParametersListener
      */
     protected function getDefaultParametersListener(Backend $backend, array $params): DefaultParametersListener
     {

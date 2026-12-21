@@ -49,14 +49,11 @@ class SearchAction extends AbstractSearchAndResultsAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
         ResponseInterface $response,
     ): ResponseInterface {
-        $this->searchClassId = 'SolrAuthorFacets';
         $this->saveToHistory = false;
         $this->rememberSearch = false;
         return $this->renderSearchResults($request, $response);

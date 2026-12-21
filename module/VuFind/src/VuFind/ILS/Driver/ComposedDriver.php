@@ -298,7 +298,8 @@ class ComposedDriver extends AbstractMultiDriver
      */
     public function getConfig(string $function, array $params = []): array
     {
-        return $this->defaultCall('getConfig', func_get_args());
+        $driverName = $this->getMainDriverNameForMethod($function);
+        return $this->callDriverMethod($driverName, 'getConfig', func_get_args());
     }
 
     /**
@@ -396,9 +397,8 @@ class ComposedDriver extends AbstractMultiDriver
      * @return array         On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         return $this->combineArraysOfAssociativeArrays(
@@ -639,10 +639,7 @@ class ComposedDriver extends AbstractMultiDriver
     /**
      * Get Renew Details.
      *
-     * In order to renew an item, the ILS requires information on the item and
-     * patron. This function returns the information as a string which is then used
-     * as submitted form data in checkedOut.php. This value is then extracted by
-     * the RenewMyItems function.
+     * This function returns the details required to renew items.
      *
      * @param array $checkoutDetails An array of item data
      *
@@ -761,8 +758,6 @@ class ComposedDriver extends AbstractMultiDriver
      * @param string $id The record id to retrieve the holdings for
      *
      * @return bool True if holdings exist, False if they do not
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function hasHoldings($id)
     {
@@ -993,7 +988,7 @@ class ComposedDriver extends AbstractMultiDriver
     /**
      * Determines which driver should be used for the specified method.
      *
-     * @param $method string name of the method
+     * @param string $method name of the method
      *
      * @return string
      */
@@ -1058,9 +1053,9 @@ class ComposedDriver extends AbstractMultiDriver
      * the main driver and all support drivers. Then adds specified fields of the
      * support drivers to the main driver's result.
      *
-     * @param $methodName              string Name of the method to be called
-     * @param $params                  array  Arguments for the method call
-     * @param $optionalResultSubfields array  Keys of possible result subfields
+     * @param string $methodName              Name of the method to be called
+     * @param array  $params                  Arguments for the method call
+     * @param array  $optionalResultSubfields Keys of possible result subfields
      *
      * @return mixed
      */
@@ -1112,10 +1107,10 @@ class ComposedDriver extends AbstractMultiDriver
      * the main driver and all support drivers. Then adds specified fields of the
      * support drivers to the main driver's result.
      *
-     * @param $methodName              string Name of the method to be called
-     * @param $params                  array  Arguments for the method
-     * @param $baseMergeKey            string Key to match arrays on the first level
-     * @param $optionalResultSubfields array  Keys of possible result subfields
+     * @param string $methodName              Name of the method to be called
+     * @param array  $params                  Arguments for the method
+     * @param string $baseMergeKey            Key to match arrays on the first level
+     * @param array  $optionalResultSubfields Keys of possible result subfields
      *
      * @return mixed
      */
@@ -1204,8 +1199,8 @@ class ComposedDriver extends AbstractMultiDriver
     /**
      * Extracts results from support drivers where the result can be split into named subfields.
      *
-     * @param $result                  array Result of a support driver
-     * @param $optionalResultSubfields array Keys of possible result subfields
+     * @param array $result                  Result of a support driver
+     * @param array $optionalResultSubfields Keys of possible result subfields
      *
      * @return array
      */
@@ -1228,10 +1223,10 @@ class ComposedDriver extends AbstractMultiDriver
     /**
      * Merges results where the result can be split into named subfields.
      *
-     * @param $mainResult              array Result of the main driver
-     * @param $supportResults          array Result of a support driver
-     * @param $mergeKeys               array Merge keys
-     * @param $optionalResultSubfields array Keys of possible result subfields
+     * @param array $mainResult              Result of the main driver
+     * @param array $supportResults          Result of a support driver
+     * @param array $mergeKeys               Merge keys
+     * @param array $optionalResultSubfields Keys of possible result subfields
      *
      * @return array
      */

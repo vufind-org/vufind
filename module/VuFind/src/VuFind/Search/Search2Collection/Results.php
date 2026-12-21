@@ -41,9 +41,7 @@ namespace VuFind\Search\Search2Collection;
 class Results extends \VuFind\Search\SolrCollection\Results
 {
     /**
-     * Search backend identifiers.
-     *
-     * @var string
+     * Search backend identifier.
      */
-    protected string $backendId = 'Search2Collection';
+    protected ?string $backendId = 'Search2Collection';
 }

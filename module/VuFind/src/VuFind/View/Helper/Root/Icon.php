@@ -31,7 +31,7 @@ namespace VuFind\View\Helper\Root;
 
 use Laminas\Cache\Storage\StorageInterface;
 use Laminas\View\Helper\EscapeHtmlAttr;
-use Laminas\View\Renderer\RendererInterface;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function in_array;
 use function is_string;
@@ -78,17 +78,17 @@ class Icon
     /**
      * Constructor.
      *
-     * @param array             $config Icon configuration
-     * @param StorageInterface  $cache  Cache instance
-     * @param EscapeHtmlAttr    $esc    EscapeHtmlAttr view helper
-     * @param RendererInterface $view   View renderer
-     * @param bool              $rtl    Are we in right to left text mode?
+     * @param array                     $config           Icon configuration
+     * @param StorageInterface          $cache            Cache instance
+     * @param EscapeHtmlAttr            $esc              EscapeHtmlAttr view helper
+     * @param TemplateRendererInterface $templateRenderer Template renderer
+     * @param bool                      $rtl              Are we in right to left text mode?
      */
     public function __construct(
         protected array $config,
         protected StorageInterface $cache,
         protected EscapeHtmlAttr $esc,
-        protected RendererInterface $view,
+        protected TemplateRendererInterface $templateRenderer,
         protected bool $rtl = false
     ) {
         $this->defaultSet = $this->config['defaultSet'] ?? 'FontAwesome';
@@ -102,8 +102,6 @@ class Icon
      *
      * @param string $name       Icon name or key from theme.config.php
      * @param array  $aliasTrail Safety mechanism to prevent circular aliases
-     *
-     * @return array
      */
     protected function mapIcon(string $name, $aliasTrail = []): array
     {
@@ -142,8 +140,6 @@ class Icon
      * Broken out for easier customization.
      *
      * @param array $attrs Additional HTML attributes for the HTML tag
-     *
-     * @return string
      */
     protected function compileAttrs(array $attrs): string
     {
@@ -163,8 +159,6 @@ class Icon
      *
      * @param string $name  Icon name or key from theme.config.php
      * @param array  $attrs Additional HTML attributes for the HTML tag
-     *
-     * @return string
      */
     protected function cacheKey(string $name, $attrs = []): string
     {
@@ -180,8 +174,6 @@ class Icon
      *
      * @param string       $name  Which icon?
      * @param array|string $attrs Additional HTML attributes
-     *
-     * @return string
      */
     public function __invoke(string $name, $attrs = []): string
     {
@@ -193,15 +185,15 @@ class Icon
         $cacheKey = $this->cacheKey($name, $attrs);
         $cached = $this->cache->getItem($cacheKey);
 
-        if ($cached == null) {
+        if ($cached === null) {
             [$icon, $set, $template, $class] = $this->mapIcon($name);
             $attrs['class'] = trim(($attrs['class'] ?? '') . ' ' . $class);
 
             // Surface set config and add icon and attrs
             $cached = trim(
-                $this->view->render(
-                    'Helpers/icons/' . $template,
-                    array_merge(
+                $this->templateRenderer->renderTemplateAsString(
+                    template: 'Helpers/icons/' . $template,
+                    params: array_merge(
                         $this->config['sets'][$set] ?? [],
                         [
                             'icon' => $icon,

@@ -47,8 +47,6 @@ class ExpandFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getEmptyResults().
-     *
-     * @return void
      */
     public function testGetEmptyResults(): void
     {
@@ -59,8 +57,6 @@ class ExpandFacetsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test facet initialization.
-     *
-     * @return void
      */
     public function testFacetInit(): void
     {
@@ -94,16 +90,14 @@ class ExpandFacetsTest extends \PHPUnit\Framework\TestCase
      * @param ?\VuFind\Search\Solr\Results           $results       populated results object
      * @param ?\VuFind\Search\Solr\Results           $emptyResults  empty results object
      * @param string                                 $settings      settings
-     * @param ?\Laminas\Stdlib\Parameters            $request       request
-     *
-     * @return ExpandFacets
+     * @param ?array                                 $request       request
      */
     protected function getExpandFacets(
         ?\VuFind\Config\ConfigManagerInterface $configManager = null,
         ?\VuFind\Search\Solr\Results $results = null,
         ?\VuFind\Search\Solr\Results $emptyResults = null,
         string $settings = '',
-        ?\Laminas\Stdlib\Parameters $request = null
+        ?array $request = null
     ): ExpandFacets {
         if (null === $results) {
             $results = $this->getMockResults();
@@ -115,7 +109,7 @@ class ExpandFacetsTest extends \PHPUnit\Framework\TestCase
         $sf->setConfig($settings);
         $sf->init(
             $results->getParams(),
-            $request ?? new \Laminas\Stdlib\Parameters([])
+            $request ?? []
         );
         $sf->process($results);
         return $sf;
@@ -125,8 +119,6 @@ class ExpandFacetsTest extends \PHPUnit\Framework\TestCase
      * Get a mock results object.
      *
      * @param ?\VuFind\Search\Solr\Params $params Params to include in container.
-     *
-     * @return \VuFind\Search\Solr\Results&MockObject
      */
     protected function getMockResults(
         ?\VuFind\Search\Solr\Params $params = null
@@ -143,8 +135,6 @@ class ExpandFacetsTest extends \PHPUnit\Framework\TestCase
      * Get a mock params object.
      *
      * @param ?\VuFindSearch\Query\Query $query Query to include in container.
-     *
-     * @return \VuFind\Search\Solr\Params&MockObject
      */
     protected function getMockParams(?\VuFindSearch\Query\Query $query = null): \VuFind\Search\Solr\Params&MockObject
     {

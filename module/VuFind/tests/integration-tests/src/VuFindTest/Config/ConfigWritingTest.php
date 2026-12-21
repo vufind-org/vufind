@@ -46,8 +46,6 @@ class ConfigWritingTest extends ConfigTestCase
 {
     /**
      * Write with inheritance fails test provider.
-     *
-     * @return \Iterator
      */
     public static function writeWithInheritanceFailsTestProvider(): \Iterator
     {
@@ -84,8 +82,6 @@ class ConfigWritingTest extends ConfigTestCase
      * @param string $fixture          Fixture
      * @param string $configName       Config name
      * @param string $exceptionMessage Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('writeWithInheritanceFailsTestProvider')]
     public function testWritingWithInheritanceFails(string $fixture, string $configName, string $exceptionMessage): void
@@ -113,8 +109,6 @@ class ConfigWritingTest extends ConfigTestCase
 
     /**
      * Write test provider.
-     *
-     * @return \Iterator
      */
     public static function writeTestProvider(): \Iterator
     {
@@ -133,18 +127,16 @@ class ConfigWritingTest extends ConfigTestCase
     }
 
     /**
-     * Test writing.
+     * Test writing without existing destination.
      *
      * @param string $fixture    Fixture
      * @param string $configName Config name
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('writeTestProvider')]
-    public function testWriting(string $fixture, string $configName): void
+    public function testWritingWithoutExistingDestination(string $fixture, string $configName): void
     {
         $container = $this->getContainerWithConfigRelatedServices(
-            baseDir: $this->getFixtureDir() . 'configs/write/' . $fixture,
+            baseDir: $this->getFixtureDir() . 'configs/write/' . $fixture . '/base',
             baseSubDir: ''
         );
         $pathResolver = $container->get(PathResolver::class);
@@ -157,34 +149,105 @@ class ConfigWritingTest extends ConfigTestCase
         $destinationLocation->setBasePath($this->localDirPath);
 
         $config = $configManager->loadConfigFromLocation($baseConfigLocation);
+
+        $this->assertFileDoesNotExist($destinationLocation->getPath());
         $configManager->writeConfig($destinationLocation, $config, $baseConfigLocation);
 
         $this->assertDirsEqual($baseDirPath, $this->localDirPath);
     }
 
     /**
+     * Test writing with existing destination.
+     *
+     * @param string $fixture    Fixture
+     * @param string $configName Config name
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('writeTestProvider')]
+    public function testWritingWithExistingDestination(string $fixture, string $configName): void
+    {
+        $fixtureDir = $this->getFixtureDir() . 'configs/write/' . $fixture;
+        $container = $this->getContainerWithConfigRelatedServices(
+            baseDir: $fixtureDir . '/base',
+            baseSubDir: ''
+        );
+        $pathResolver = $container->get(PathResolver::class);
+        $configManager = $container->get(ConfigManagerInterface::class);
+
+        $baseDirPath = $pathResolver->getBaseConfigDirPath();
+        $baseConfigLocation = $pathResolver->getMatchingConfigLocation($baseDirPath, $configName);
+
+        $destinationLocation = clone $baseConfigLocation;
+        $destinationLocation->setBasePath($this->localDirPath);
+
+        $this->cpDir(
+            $baseConfigLocation->getBasePath(),
+            $destinationLocation->getBasePath()
+        );
+
+        $newConfigDir = $fixtureDir . '/new';
+        $newConfigLocation = $pathResolver->getMatchingConfigLocation($newConfigDir, $configName);
+        $config = $configManager->loadConfigFromLocation($newConfigLocation);
+        $configManager->writeConfig($destinationLocation, $config, $baseConfigLocation);
+
+        $expectedConfigDir = $fixtureDir . '/expected';
+
+        $this->assertDirsEqual($expectedConfigDir, $this->localDirPath, ignoreBackups: true);
+    }
+
+    /**
+     * Test writing when the base and destination locations are identical.
+     */
+    public function testWritingWithIdenticalBaseAndDestination(): void
+    {
+        $this->setUpLocalConfigDir('write/ini/base');
+        $container = $this->getContainerWithConfigRelatedServices(
+            baseDir: $this->getFixtureDir() . 'configs/write/ini/base',
+            baseSubDir: ''
+        );
+        $pathResolver = $container->get(PathResolver::class);
+        $configManager = $container->get(ConfigManagerInterface::class);
+
+        $configLocation = $pathResolver->getForcedLocalConfigLocation('config');
+        $config = $configManager->loadConfigFromLocation($configLocation);
+        $config['Section1']['key1'] = 'newval';
+
+        $configManager->writeConfig($configLocation, $config, $configLocation);
+
+        $result = $this->readConfig('config');
+        $this->assertSame('newval', $result['Section1']['key1']);
+    }
+
+    /**
      * Assert that two configuration dirs are equal.
      *
-     * @param string $expected Expected directory
-     * @param string $actual   Actual directory
-     *
-     * @return void
+     * @param string $expected      Expected directory
+     * @param string $actual        Actual directory
+     * @param bool   $ignoreBackups If backup files should be ignored
      */
-    protected function assertDirsEqual(string $expected, string $actual): void
+    protected function assertDirsEqual(string $expected, string $actual, bool $ignoreBackups = false): void
     {
         $this->assertDirectoryExists($expected);
         $this->assertDirectoryExists($actual);
 
         $expectedContent = scandir($expected);
         $actualContent = scandir($actual);
+
+        // Filter backups
+        if ($ignoreBackups) {
+            $actualContent = array_values(array_filter(
+                $actualContent,
+                fn ($item) => !preg_match('/\.bak\.\d+/', $item)
+            ));
+        }
+
         $this->assertEquals($expectedContent, $actualContent);
 
         foreach ($expectedContent as $item) {
-            if ($item == '.' || $item == '..') {
+            if ($item === '.' || $item === '..') {
                 continue;
             }
             if (is_dir($expected . '/' . $item)) {
-                $this->assertDirsEqual($expected . '/' . $item, $actual . '/' . $item);
+                $this->assertDirsEqual($expected . '/' . $item, $actual . '/' . $item, $ignoreBackups);
             } else {
                 $expectedFileContent = $this->readFileAndNormalizeWhitespace($expected . '/' . $item);
                 $actualFileContent = $this->readFileAndNormalizeWhitespace($actual . '/' . $item);
@@ -197,8 +260,6 @@ class ConfigWritingTest extends ConfigTestCase
      * Read file and clean up whitespaces.
      *
      * @param string $path File path
-     *
-     * @return string
      */
     protected function readFileAndNormalizeWhitespace(string $path): string
     {

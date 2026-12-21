@@ -42,10 +42,8 @@ class RecordMissing extends NotFound implements SeverityLevelInterface
 {
     /**
      * Get the logging severity level for this exception.
-     *
-     * @return int
      */
-    public function getSeverityLevel()
+    public function getSeverityLevel(): string
     {
         return \Psr\Log\LogLevel::DEBUG;
     }

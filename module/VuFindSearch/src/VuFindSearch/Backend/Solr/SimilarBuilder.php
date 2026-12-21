@@ -67,6 +67,14 @@ class SimilarBuilder implements SimilarBuilderInterface
     protected $useHandler = false;
 
     /**
+     * Whether to use qt=morelikethis instead of direct handler path (for
+     * legacy Solr instances that don't support /morelikethis directly).
+     *
+     * @var bool
+     */
+    protected $useQtParam = false;
+
+    /**
      * MoreLikeThis Handler parameters.
      *
      * @var string
@@ -83,27 +91,29 @@ class SimilarBuilder implements SimilarBuilderInterface
     /**
      * Constructor.
      *
-     * @param ?\VuFind\Config\Config $searchConfig Search config
-     * @param string                 $uniqueKey    Solr field used to store unique identifier
+     * @param ?array $searchConfig Search config
+     * @param string $uniqueKey    Solr field used to store unique identifier
      *
      * @return void
      */
     public function __construct(
-        ?\VuFind\Config\Config $searchConfig = null,
+        ?array $searchConfig = null,
         $uniqueKey = 'id'
     ) {
         $this->uniqueKey = $uniqueKey;
-        if (isset($searchConfig->MoreLikeThis)) {
-            $mlt = $searchConfig->MoreLikeThis;
+        if (isset($searchConfig['MoreLikeThis'])) {
+            $mlt = $searchConfig['MoreLikeThis'];
             if (
-                isset($mlt->useMoreLikeThisHandler)
-                && $mlt->useMoreLikeThisHandler
+                $mlt['useMoreLikeThisHandler'] ?? false
             ) {
                 $this->useHandler = true;
-                $this->handlerParams = $mlt->params ?? '';
+                $this->handlerParams = $mlt['params'] ?? '';
             }
-            if (isset($mlt->count)) {
-                $this->count = $mlt->count;
+            if ($mlt['useQtParam'] ?? false) {
+                $this->useQtParam = true;
+            }
+            if (isset($mlt['count'])) {
+                $this->count = $mlt['count'];
             }
         }
     }
@@ -111,12 +121,18 @@ class SimilarBuilder implements SimilarBuilderInterface
     /// Public API
 
     /**
+     * Whether to use qt=morelikethis instead of direct handler path.
+     */
+    public function usesQtParam(): bool
+    {
+        return $this->useQtParam;
+    }
+
+    /**
      * Return SOLR search parameters based on a record Id and params.
      *
      * @param string    $id     Record Id
      * @param ?ParamBag $params Existing params
-     *
-     * @return ParamBag
      */
     public function build(string $id, ?ParamBag $params = null): ParamBag
     {
@@ -132,6 +148,9 @@ class SimilarBuilder implements SimilarBuilderInterface
                 'q',
                 sprintf('%s:"%s"', $this->uniqueKey, addcslashes($id, '"'))
             );
+            if ($this->useQtParam) {
+                $params->set('qt', 'morelikethis');
+            }
         }
         if (null === $params->get('rows')) {
             $params->set('rows', $this->count);

@@ -31,7 +31,6 @@ namespace VuFindTest\Config;
 
 use VuFind\Auth\Manager;
 use VuFind\Config\AccountCapabilities;
-use VuFind\Config\Config;
 
 /**
  * Account Capabilities Test Class.
@@ -49,8 +48,6 @@ class AccountCapabilitiesTest extends \PHPUnit\Framework\TestCase
      *
      * @param array    $config Configuration
      * @param ?Manager $auth   Optional auth manager (if omitted, a mock will be created)
-     *
-     * @return AccountCapabilities
      */
     protected function getCapabilities(array $config = [], ?Manager $auth = null): AccountCapabilities
     {
@@ -58,13 +55,11 @@ class AccountCapabilitiesTest extends \PHPUnit\Framework\TestCase
         $getAuth = function () use ($auth) {
             return $auth;
         };
-        return new AccountCapabilities(new Config($config), $getAuth);
+        return new AccountCapabilities($config, $getAuth);
     }
 
     /**
      * Data provider for testGetEmailActionSettings().
-     *
-     * @return \Iterator
      */
     public static function emailActionSettingsProvider(): \Iterator
     {
@@ -79,8 +74,6 @@ class AccountCapabilitiesTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $mailConfig Settings for Mail configuration section
      * @param string $expected   Expected return value
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('emailActionSettingsProvider')]
     public function testGetEmailActionSettings(array $mailConfig, string $expected): void
@@ -91,8 +84,6 @@ class AccountCapabilitiesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIsEmailActionAvailable().
-     *
-     * @return \Iterator
      */
     public static function emailActionAvailableProvider(): \Iterator
     {
@@ -110,8 +101,6 @@ class AccountCapabilitiesTest extends \PHPUnit\Framework\TestCase
      * @param string $mailSetting  The email_action config setting
      * @param bool   $loginEnabled Is login enabled?
      * @param bool   $expected     The expected result
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('emailActionAvailableProvider')]
     public function testIsEmailActionAvailable(string $mailSetting, bool $loginEnabled, bool $expected): void

@@ -32,7 +32,10 @@ namespace VuFind\Action;
 use Exception;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use Psr\Log\LoggerAwareInterface;
 use Throwable;
+use VuFind\Log\ExtendedLoggerInterface;
+use VuFind\Log\LoggerAwareTrait;
 use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
@@ -44,12 +47,12 @@ use VuFind\View\Renderer\TemplateRendererInterface;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:hierarchy_components Wiki
  */
-abstract class AbstractTemplateRenderingAction extends AbstractAction
+abstract class AbstractTemplateRenderingAction extends AbstractAction implements LoggerAwareInterface
 {
+    use LoggerAwareTrait;
+
     /**
      * Template renderer.
-     *
-     * @var ?TemplateRendererInterface
      */
     protected ?TemplateRendererInterface $templateRenderer = null;
 
@@ -57,8 +60,6 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction
      * Set template renderer.
      *
      * @param TemplateRendererInterface $templateRenderer Template renderer
-     *
-     * @return static
      */
     public function setTemplateRenderer(TemplateRendererInterface $templateRenderer): static
     {
@@ -70,11 +71,13 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction
      * Handle an exception during action.
      *
      * @param Throwable $exception Exception
-     *
-     * @return ResponseInterface
      */
     protected function handleException(Throwable $exception): ResponseInterface
     {
+        if ($this->logger instanceof ExtendedLoggerInterface) {
+            $this->logger->logException($exception, $this->request->getServerParams());
+        }
+
         $message = 'An error occurred during execution; please try again later.';
         return $this->renderErrorPage(
             $this->request,
@@ -90,8 +93,6 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction
      * @param ResponseInterface      $response Response object
      * @param array                  $params   Template parameters
      * @param ?string                $template Template name, or null to use default for the action
-     *
-     * @return ResponseInterface
      */
     protected function renderTemplate(
         ServerRequestInterface $request,
@@ -108,8 +109,6 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response object
      * @param array                  $params   Template parameters
-     *
-     * @return ResponseInterface
      */
     protected function renderErrorPage(
         ServerRequestInterface $request,
@@ -125,8 +124,6 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response object
      * @param array                  $params   Template parameters
-     *
-     * @return ResponseInterface
      */
     protected function renderNotFoundPage(
         ServerRequestInterface $request,
@@ -138,8 +135,6 @@ abstract class AbstractTemplateRenderingAction extends AbstractAction
 
     /**
      * Get template renderer.
-     *
-     * @return TemplateRendererInterface
      */
     protected function getTemplateRenderer(): TemplateRendererInterface
     {

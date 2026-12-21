@@ -30,7 +30,7 @@
 namespace VuFindTest\AjaxHandler;
 
 use VuFind\AjaxHandler\CommentRecord;
-use VuFind\AjaxHandler\CommentRecordFactory;
+use VuFind\Application\CurrentContext;
 use VuFind\Config\AccountCapabilities;
 use VuFind\Db\Entity\ResourceEntityInterface;
 use VuFind\Db\Entity\UserEntityInterface;
@@ -39,6 +39,7 @@ use VuFind\Ratings\RatingsService;
 use VuFind\Record\Loader as RecordLoader;
 use VuFind\Record\ResourcePopulator;
 use VuFind\RecordDriver\DefaultRecord;
+use VuFindTest\Feature\AutowireTrait;
 
 /**
  * CommentRecord test class.
@@ -51,13 +52,13 @@ use VuFind\RecordDriver\DefaultRecord;
  */
 class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 {
+    use AutowireTrait;
+
     /**
      * Set up a CommentRecord handler for testing.
      *
      * @param bool                 $enabled Are comments enabled?
      * @param ?UserEntityInterface $user    Return value for getUserObject() in auth manager
-     *
-     * @return CommentRecord
      */
     protected function getHandler(bool $enabled = true, ?UserEntityInterface $user = null): CommentRecord
     {
@@ -67,12 +68,16 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
         // Set up auth manager with user:
         $authManager = $this->getMockAuthManager($user);
-        $this->container->set(\VuFind\Auth\Manager::class, $authManager);
+
+        // Set up current context with user:
+        $currentContext = $this->createMock(CurrentContext::class);
+        $currentContext->method('get')
+            ->with('CurrentUser')
+            ->willReturn($user);
+        $this->container->set(CurrentContext::class, $currentContext);
 
         // Set up capability configuration:
-        $cfg = new \VuFind\Config\Config(
-            ['Social' => ['comments' => $enabled ? 'enabled' : 'disabled']]
-        );
+        $cfg = ['Social' => ['comments' => $enabled ? 'enabled' : 'disabled']];
         $capabilities = new AccountCapabilities(
             $cfg,
             function () use ($authManager) {
@@ -82,14 +87,11 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
         $this->container->set(AccountCapabilities::class, $capabilities);
 
         // Build the handler:
-        $factory = new CommentRecordFactory();
-        return $factory($this->container, CommentRecord::class);
+        return $this->getAutowiredObject(CommentRecord::class, $this->container);
     }
 
     /**
      * Test the AJAX handler's response when comments are disabled.
-     *
-     * @return void
      */
     public function testDisabledResponse(): void
     {
@@ -102,8 +104,6 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's response when no one is logged in.
-     *
-     * @return void
      */
     public function testLoggedOutUser(): void
     {
@@ -116,8 +116,6 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's response when the query is empty.
-     *
-     * @return void
      */
     public function testEmptyQuery(): void
     {
@@ -130,8 +128,6 @@ class CommentRecordTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test a successful scenario.
-     *
-     * @return void
      */
     public function testSuccessfulTransaction(): void
     {

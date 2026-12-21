@@ -58,15 +58,13 @@ class FavoritesServiceTest extends \PHPUnit\Framework\TestCase
      * Get a FavoritesService object.
      *
      * @param UserListServiceInterface $listService Mock list service (optional)
-     *
-     * @return FavoritesService
      */
     protected function getFavoritesService(?UserListServiceInterface $listService = null): FavoritesService
     {
         return new FavoritesService(
             $this->createMock(ResourceServiceInterface::class),
             $this->createMock(ResourceTagsService::class),
-            $listService ?? $this->createMock(UserListServiceInterface::class),
+            $listService ?? $this->createStub(UserListServiceInterface::class),
             $this->createMock(UserResourceServiceInterface::class),
             $this->createMock(UserServiceInterface::class),
             $this->createMock(ResourcePopulator::class),
@@ -77,8 +75,6 @@ class FavoritesServiceTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Create a mock user object.
-     *
-     * @return MockObject&UserEntityInterface
      */
     protected function getMockUser(): MockObject&UserEntityInterface
     {
@@ -90,8 +86,6 @@ class FavoritesServiceTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that an exception is thrown if a non-logged-in user tries to create a new
      * list.
-     *
-     * @return void
      */
     public function testLoginRequiredToCreateList(): void
     {

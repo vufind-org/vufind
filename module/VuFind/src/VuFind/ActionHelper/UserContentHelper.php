@@ -52,7 +52,7 @@ class UserContentHelper implements HelperInterface
      * @param RecordLoader        $recordLoader        Record loader
      * @param AccountCapabilities $accountCapabilities Account capabilities helper
      */
-    #[Autowire()]
+    #[Autowire]
     public function __construct(
         protected RecordLoader $recordLoader,
         protected AccountCapabilities $accountCapabilities,
@@ -64,8 +64,6 @@ class UserContentHelper implements HelperInterface
      *
      * @param array  $options Array of sort options
      * @param string $active  Currently active sort
-     *
-     * @return array
      */
     public function getSortList(array $options, string $active): array
     {
@@ -84,11 +82,11 @@ class UserContentHelper implements HelperInterface
      * Get record titles for user content.
      *
      * @param Paginator $contents User content
-     *
-     * @return Paginator
      */
     public function getUserContentRecordTitles(Paginator $contents): Paginator
     {
+        // Clone the object to avoid modifying the original data as a side-effect:
+        $contents = clone $contents;
         $ids = array_map(
             fn (array $content) => $content['source'] . '|' . $content['record_id'],
             iterator_to_array($contents)
@@ -101,12 +99,18 @@ class UserContentHelper implements HelperInterface
     }
 
     /**
+     * Get enabled tabs for user content as an array with controller names as keys and tab titles as values.
+     */
+    public function getUserContentTabs(): array
+    {
+        return $this->accountCapabilities->getUserContentTabs();
+    }
+
+    /**
      * Get paging parameters from query parameters.
      *
      * @param ServerRequestInterface $request  Request
      * @param array                  $sortList Allowed sort options
-     *
-     * @return array
      */
     public function getPagingParams(ServerRequestInterface $request, array $sortList): array
     {
@@ -124,8 +128,6 @@ class UserContentHelper implements HelperInterface
 
     /**
      * Are comments enabled?
-     *
-     * @return bool
      */
     public function commentsEnabled(): bool
     {
@@ -134,8 +136,6 @@ class UserContentHelper implements HelperInterface
 
     /**
      * Are ratings enabled?
-     *
-     * @return bool
      */
     public function ratingsEnabled(): bool
     {
@@ -144,8 +144,6 @@ class UserContentHelper implements HelperInterface
 
     /**
      * Can ratings be removed?
-     *
-     * @return bool
      */
     public function isRatingRemovalAllowed(): bool
     {
@@ -154,8 +152,6 @@ class UserContentHelper implements HelperInterface
 
     /**
      * Are lists enabled?
-     *
-     * @return bool
      */
     public function listsEnabled(): bool
     {
@@ -164,11 +160,17 @@ class UserContentHelper implements HelperInterface
 
     /**
      * Are tags enabled?
-     *
-     * @return bool
      */
     public function tagsEnabled(): bool
     {
         return $this->accountCapabilities->getTagSetting() !== 'disabled';
+    }
+
+    /**
+     * Are list tags enabled?
+     */
+    public function listTagsEnabled(): bool
+    {
+        return $this->accountCapabilities->getListTagSetting() === 'enabled';
     }
 }

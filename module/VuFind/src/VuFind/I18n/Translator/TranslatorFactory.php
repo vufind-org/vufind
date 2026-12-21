@@ -29,7 +29,7 @@
 
 namespace VuFind\I18n\Translator;
 
-use Laminas\Mvc\I18n\Translator;
+use Laminas\I18n\Translator\Translator;
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Laminas\ServiceManager\Factory\DelegatorFactoryInterface;
@@ -66,9 +66,8 @@ class TranslatorFactory implements DelegatorFactoryInterface
      * @throws ServiceNotCreatedException if an exception is raised when
      *     creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $name,
@@ -96,8 +95,6 @@ class TranslatorFactory implements DelegatorFactoryInterface
      *
      * @param Translator         $translator Translator object
      * @param ContainerInterface $container  Service manager
-     *
-     * @return void
      */
     protected function enableCaching(
         Translator $translator,

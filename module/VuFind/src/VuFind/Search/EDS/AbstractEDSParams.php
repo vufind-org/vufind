@@ -53,8 +53,6 @@ class AbstractEDSParams extends \VuFind\Search\Base\Params
 {
     /**
      * Fields that the EDS API will always filter multiple values using OR, not AND.
-     *
-     * @var array
      */
     protected array $forcedOrFields = [
     ];
@@ -63,8 +61,6 @@ class AbstractEDSParams extends \VuFind\Search\Base\Params
      * Set up filters based on VuFind settings.
      *
      * @param ParamBag $params Parameter collection to update
-     *
-     * @return void
      */
     public function createBackendFilterParameters(ParamBag $params): void
     {
@@ -97,8 +93,6 @@ class AbstractEDSParams extends \VuFind\Search\Base\Params
      * or a special filter which should not.
      *
      * @param string $field Filter field name
-     *
-     * @return bool
      */
     protected function filterRequiresFacetOperator(string $field): bool
     {
@@ -110,8 +104,6 @@ class AbstractEDSParams extends \VuFind\Search\Base\Params
 
     /**
      * Return the value for which search view we use.
-     *
-     * @return string
      */
     public function getView(): string
     {
@@ -124,12 +116,10 @@ class AbstractEDSParams extends \VuFind\Search\Base\Params
      *
      * @param string  $field             Field name
      * @param ?string $specifiedOperator Operator specified on a config filter line
-     *
-     * @return string
      */
     public function getFacetOperator(string $field, ?string $specifiedOperator = null): string
     {
-        if ($specifiedOperator && $specifiedOperator != 'AND') {
+        if ($specifiedOperator && $specifiedOperator !== 'AND') {
             return $specifiedOperator;
         }
         if (in_array($field, $this->forcedOrFields)) {
@@ -140,8 +130,6 @@ class AbstractEDSParams extends \VuFind\Search\Base\Params
 
     /**
      * Return the value for which search view we use.
-     *
-     * @return string
      */
     public function getEbscoView(): string
     {
@@ -151,8 +139,6 @@ class AbstractEDSParams extends \VuFind\Search\Base\Params
 
     /**
      * Basic 'getter' for list of available view options.
-     *
-     * @return array
      */
     public function getViewList(): array
     {

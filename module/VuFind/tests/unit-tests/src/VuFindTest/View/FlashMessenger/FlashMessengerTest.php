@@ -57,7 +57,7 @@ class FlashMessengerTest extends \PHPUnit\Framework\TestCase
     {
         $messages = [];
         for ($i = 0; $i < $count; $i++) {
-            $messages[] = ($i % 2 == 0) ? "$prefix $i" : ['msg' => "$prefix $i"];
+            $messages[] = ($i % 2 === 0) ? "$prefix $i" : ['msg' => "$prefix $i"];
         }
         return $messages;
     }
@@ -71,8 +71,6 @@ class FlashMessengerTest extends \PHPUnit\Framework\TestCase
      * @param array                   $success   Success messages to add
      * @param array                   $warning   Warning messages to add
      * @param array                   $custom    Custom messages to add
-     *
-     * @return void
      */
     protected function populateMessenger(
         FlashMessengerInterface $messenger,
@@ -102,8 +100,6 @@ class FlashMessengerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test fetching from an undefined namespace.
-     *
-     * @return void
      */
     public function testUndefinedNamespace(): void
     {
@@ -113,8 +109,6 @@ class FlashMessengerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setters and getters.
-     *
-     * @return void
      */
     public function testSettersAndGetters(): void
     {

@@ -44,8 +44,11 @@ class Explanation extends \VuFind\Search\Solr\Explanation
 {
     /**
      * Configuration file to read search settings from.
-     *
-     * @var string
      */
     protected string $searchIni = 'Search2';
+
+    /**
+     * Search backend identifier.
+     */
+    protected string $backendId = 'Search2';
 }

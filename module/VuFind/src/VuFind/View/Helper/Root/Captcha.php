@@ -30,8 +30,8 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Renderer\RendererInterface;
 use Laminas\View\Resolver\ResolverInterface;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function count;
 
@@ -52,26 +52,24 @@ class Captcha
     /**
      * Constructor.
      *
-     * @param \VuFind\Config\Config          $config       Config
-     * @param \VuFind\Captcha\AbstractBase[] $captchas     Captchas
-     * @param RendererInterface              $viewRenderer View renderer
-     * @param ResolverInterface              $viewResolver View resolver
-     * @param Context                        $context      Context helper
+     * @param array                          $config           Config
+     * @param \VuFind\Captcha\AbstractBase[] $captchas         Captchas
+     * @param TemplateRendererInterface      $templateRenderer Template renderer
+     * @param ResolverInterface              $viewResolver     View resolver
+     * @param Context                        $context          Context helper
      */
     public function __construct(
-        protected \VuFind\Config\Config $config,
+        protected array $config,
         protected array $captchas,
-        RendererInterface $viewRenderer,
+        TemplateRendererInterface $templateRenderer,
         ResolverInterface $viewResolver,
         Context $context
     ) {
-        $this->setClassBasedTemplateRendererDependencies($viewRenderer, $viewResolver, $context);
+        $this->setClassBasedTemplateRendererDependencies($templateRenderer, $viewResolver, $context);
     }
 
     /**
      * Return this object.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
@@ -82,8 +80,6 @@ class Captcha
      * Generate HTML of a single CAPTCHA (redirect to template).
      *
      * @param \VuFind\Captcha\AbstractBase $captcha Captcha
-     *
-     * @return string
      */
     public function getHtmlForCaptcha(\VuFind\Captcha\AbstractBase $captcha): string
     {
@@ -99,18 +95,16 @@ class Captcha
      *
      * @param bool $useCaptcha Boolean of active state, for compact templating
      * @param bool $wrapHtml   Wrap in a form-group?
-     *
-     * @return string
      */
     public function html(bool $useCaptcha = true, bool $wrapHtml = true): string
     {
-        if (count($this->captchas) == 0 || !$useCaptcha) {
+        if (count($this->captchas) === 0 || !$useCaptcha) {
             return '';
         }
 
-        return $this->viewRenderer->render(
-            'Helpers/captcha',
-            [
+        return $this->templateRenderer->renderTemplateAsString(
+            template: 'Helpers/captcha',
+            params: [
                 'wrapHtml' => $wrapHtml,
                 'captchas' => $this->captchas,
             ]
@@ -119,8 +113,6 @@ class Captcha
 
     /**
      * Get list of URLs with JS dependencies to load for the active CAPTCHA type.
-     *
-     * @return array
      */
     public function js(): array
     {
@@ -133,12 +125,10 @@ class Captcha
 
     /**
      * Return whether Captcha is active in the config.
-     *
-     * @return bool
      */
     protected function active(): bool
     {
         return count($this->captchas) > 0
-            && isset($this->config->Captcha->forms);
+            && isset($this->config['Captcha']['forms']);
     }
 }

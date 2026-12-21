@@ -35,7 +35,6 @@ use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
-use VuFind\Config\Config;
 use VuFindSearch\Backend\ProQuestFSG\Backend;
 use VuFindSearch\Backend\ProQuestFSG\Connector;
 use VuFindSearch\Backend\ProQuestFSG\Response\XML\RecordCollectionFactory;
@@ -54,24 +53,13 @@ class ProQuestFSGBackendFactory extends AbstractBackendFactory
 {
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
-     * VuFind configuration.
-     *
-     * @var Config
-     */
-    protected Config $config;
-
-    /**
      * ProQuestFSG configuration.
-     *
-     * @var Config
      */
-    protected Config $proQuestFSGConfig;
+    protected array $proQuestFSGConfig;
 
     /**
      * Create an object.
@@ -86,9 +74,8 @@ class ProQuestFSGBackendFactory extends AbstractBackendFactory
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
@@ -96,8 +83,7 @@ class ProQuestFSGBackendFactory extends AbstractBackendFactory
     ) {
         $this->setup($container);
         $configManager = $this->getService(\VuFind\Config\ConfigManagerInterface::class);
-        $this->config = $configManager->getConfigObject('config');
-        $this->proQuestFSGConfig = $configManager->getConfigObject('ProQuestFSG');
+        $this->proQuestFSGConfig = $configManager->getConfigArray('ProQuestFSG');
         if ($this->serviceLocator->has(\VuFind\Log\Logger::class)) {
             $this->logger = $this->getService(\VuFind\Log\Logger::class);
         }
@@ -110,8 +96,6 @@ class ProQuestFSGBackendFactory extends AbstractBackendFactory
      * Create the ProQuestFSG backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
@@ -122,12 +106,10 @@ class ProQuestFSGBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the ProQuestFSG connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
-        $connector = new Connector($this->createHttpClient(), $this->proQuestFSGConfig->toArray());
+        $connector = new Connector($this->createHttpClient(), $this->proQuestFSGConfig);
         $connector->setLogger($this->logger);
         if ($cache = $this->createConnectorCache($this->proQuestFSGConfig)) {
             $connector->setCache($cache);
@@ -137,8 +119,6 @@ class ProQuestFSGBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {

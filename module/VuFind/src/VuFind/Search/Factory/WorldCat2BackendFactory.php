@@ -38,7 +38,6 @@ use League\OAuth2\Client\Provider\GenericProvider;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
-use VuFind\Config\Config;
 use VuFind\Http\GuzzleService;
 use VuFindSearch\Backend\WorldCat2\Backend;
 use VuFindSearch\Backend\WorldCat2\Connector;
@@ -59,24 +58,13 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
 {
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
-     * VuFind configuration.
-     *
-     * @var Config
-     */
-    protected Config $config;
-
-    /**
      * WorldCat v2 configuration.
-     *
-     * @var Config
      */
-    protected Config $wcConfig;
+    protected array $wcConfig;
 
     /**
      * Create an object.
@@ -91,9 +79,8 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
@@ -101,8 +88,7 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
     ) {
         $this->setup($container);
         $configManager = $this->getService(\VuFind\Config\ConfigManagerInterface::class);
-        $this->config = $configManager->getConfigObject('config');
-        $this->wcConfig = $configManager->getConfigObject('WorldCat2');
+        $this->wcConfig = $configManager->getConfigArray('WorldCat2');
         if ($this->serviceLocator->has(\VuFind\Log\Logger::class)) {
             $this->logger = $this->getService(\VuFind\Log\Logger::class);
         }
@@ -115,8 +101,6 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
      * Create the WorldCat backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
@@ -130,8 +114,6 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
      * Create the OAuth2 provider for the connector.
      *
      * @param array $options Configuration options
-     *
-     * @return GenericProvider
      */
     protected function createAuthProvider(array $options): GenericProvider
     {
@@ -157,16 +139,14 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the WorldCat connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
-        $connectorOptions = $this?->wcConfig?->Connector?->toArray() ?? [];
+        $connectorOptions = $this->wcConfig['Connector'] ?? [];
         $connector = new Connector(
             $this->createHttpClient(),
             $this->createAuthProvider($connectorOptions),
-            new Container('WorldCat2', $this->getService(\Laminas\Session\SessionManager::class)),
+            new Container('WorldCat2', $this->getService(\Laminas\Session\ManagerInterface::class)),
             $connectorOptions
         );
         $connector->setLogger($this->logger);
@@ -175,19 +155,15 @@ class WorldCat2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the WorldCat query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
-        $exclude = $this->wcConfig->General->exclude_code ?? null;
+        $exclude = $this->wcConfig['General']['exclude_code'] ?? null;
         return new QueryBuilder($exclude);
     }
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {

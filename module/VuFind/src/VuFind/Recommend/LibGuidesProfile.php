@@ -30,10 +30,9 @@
 namespace VuFind\Recommend;
 
 use Laminas\Cache\Storage\StorageInterface as CacheAdapter;
-use VuFind\Config\Config;
 use VuFind\Connection\LibGuides;
+use VuFind\ServiceManager\Factory\Autowire;
 
-use function intval;
 use function is_string;
 use function strlen;
 
@@ -46,8 +45,7 @@ use function strlen;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:recommendation_modules Wiki
  */
-class LibGuidesProfile implements
-    RecommendInterface
+class LibGuidesProfile implements RecommendInterface
 {
     use \VuFind\Cache\CacheTrait;
     use \VuFindHttp\HttpServiceAwareTrait;
@@ -105,21 +103,23 @@ class LibGuidesProfile implements
      * Constructor.
      *
      * @param LibGuides    $libGuides LibGuides API connection
-     * @param Config       $config    LibGuides API configuration object
+     * @param array        $config    LibGuides API configuration object
      * @param CacheAdapter $cache     Object cache
      */
     public function __construct(
         LibGuides $libGuides,
-        Config $config,
+        #[Autowire(config: 'LibGuidesAPI')]
+        array $config,
+        #[Autowire(container: \VuFind\Cache\Manager::class, service: 'object')]
         CacheAdapter $cache
     ) {
         $this->libGuides = $libGuides;
         $this->setCacheStorage($cache);
 
         // Cache the data related to profiles for up to 10 minutes:
-        $this->cacheLifetime = intval($config->GetAccounts->cache_lifetime ?? 600);
+        $this->cacheLifetime = (int)($config['GetAccounts']['cache_lifetime'] ?? 600);
 
-        if ($profile = $config->Profile->toArray()) {
+        if ($profile = $config['Profile'] ?? []) {
             $strategies = $profile['strategies'] ?? [];
             $this->strategies = is_string($strategies) ? [$strategies] : $strategies;
 
@@ -150,14 +150,11 @@ class LibGuidesProfile implements
      * be needed.
      *
      * @param \VuFind\Search\Base\Params $params  Search parameter object
-     * @param \Laminas\Stdlib\Parameters $request Parameter object representing user
+     * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function init($params, $request)
+    #[\Override]
+    public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
         // No action needed.
     }

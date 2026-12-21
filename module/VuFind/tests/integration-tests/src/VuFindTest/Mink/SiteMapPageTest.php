@@ -46,8 +46,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Standard setup method that runs before each test.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -68,21 +66,19 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Apply a non-default SiteMap.yaml configuration that includes submenu items.
-     *
-     * @return void
      */
     protected function applySiteMapConfigWithSubmenuItems(): void
     {
         $yaml = <<<YAML
             "@parent_yaml": false
-            
+
             GroupWithoutLabelAndWithoutSubmenuItems:
               MenuItems:
                 - label: 'Item 1 rendered as heading'
                   url: '#'
                 - label: 'Item 2 rendered as heading'
                   url: '#'
-            
+
             GroupWithoutLabelAndWithSubmenuItems:
               MenuItems:
                 - label: 'Item 1 rendered as heading'
@@ -96,7 +92,7 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
                       url: '#'
                 - label: 'Item 3 rendered as heading'
                   url: '#'
-            
+
             GroupWithLabelAndWithoutSubmenuItems:
               label: 'Group label rendered as heading'
               MenuItems:
@@ -104,7 +100,7 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
                   url: '#'
                 - label: 'Item 2 rendered as list item'
                   url: '#'
-            
+
             GroupWithLabelAndWithSubmenuItems:
               label: 'Group label rendered as heading'
               MenuItems:
@@ -119,19 +115,19 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
                       url: '#'
                 - label: 'Item 3 rendered as list item'
                   url: '#'
-            
+
             NestedSubmenuItems:
               label: 'Nested Submenu Items'
               MenuItems:
                 - label: 'Linked Parent Item 1'
                   route: content-page
                   routeParams:
-                    page: askLibrary
+                    page: asklibrary
                   submenuItems:
                     - label: 'Submenu 1 Item 1'
                       route: content-page
                       routeParams:
-                        page: askLibrary
+                        page: asklibrary
                     - label: 'Submenu 1 Item 2'
                       url: '#'
                       submenuItems:
@@ -161,21 +157,19 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Apply a non-default HeaderBar.yaml configuration with excluded groups and items.
-     *
-     * @return void
      */
     protected function applyHeaderBarConfigWithExcludedGroupsAndItems(): void
     {
         $yaml = <<<YAML
             "@parent_yaml": false
-            
+
             ExcludedGroup:
               label: 'Group 1 excluded from site map page'
               MenuItems:
                 - label: 'Group 1 Item 1'
                   url: '#'
               excludeFromSiteMapPage: true
-            
+
             GroupWithOneExcludedItem:
               label: 'Group 2 with one item excluded from site map page'
               MenuItems:
@@ -186,7 +180,7 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
                   excludeFromSiteMapPage: true
                 - label: 'Group 2 Item 3'
                   url: '#'
-            
+
             GroupWithAllItemsExcluded:
               label: 'Group 3 with all items excluded from site map page'
               MenuItems:
@@ -207,8 +201,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
      * Load Site Map page.
      *
      * @param ?Session $session Mink session (will be automatically established if not provided).
-     *
-     * @return Element
      */
     protected function getSiteMapPage(?Session $session = null): Element
     {
@@ -219,8 +211,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that the page is working with default settings.
-     *
-     * @return void
      */
     public function testPageWorks(): void
     {
@@ -234,7 +224,7 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
             $this->findCssAndGetText($page, '#content > h2:nth-child(2) > a:nth-child(1)')
         );
         $this->assertStringEndsWith(
-            '/Content/askLibrary',
+            '/Content/asklibrary',
             $this->findCss($page, '#content')->findLink('Ask a Librarian')->getAttribute('href')
         );
 
@@ -257,8 +247,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test that when disabled a 'Page not found' message is shown and status
      * code 404 is returned.
-     *
-     * @return void
      */
     public function testDisabledPage(): void
     {
@@ -285,8 +273,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test rendering of group labels, menu items and submenu items.
-     *
-     * @return void
      */
     public function testLabelAndItemRendering(): void
     {
@@ -356,8 +342,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test nested submenu items with linked and unlinked parents and with
      * failing checkMethods.
-     *
-     * @return void
      */
     public function testNestedSubmenuItems(): void
     {
@@ -408,8 +392,6 @@ class SiteMapPageTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test groups and items excluded from site map page.
-     *
-     * @return void
      */
     public function testExcludedGroupsAndItems(): void
     {

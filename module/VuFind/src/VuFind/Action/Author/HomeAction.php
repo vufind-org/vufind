@@ -31,7 +31,6 @@ namespace VuFind\Action\Author;
 
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use VuFind\Action\Search\AbstractSearchAndResultsAction;
 use VuFind\ActionHelper\ForwardHelper;
 
 /**
@@ -43,15 +42,13 @@ use VuFind\ActionHelper\ForwardHelper;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org Main Site
  */
-class HomeAction extends AbstractSearchAndResultsAction
+class HomeAction extends \VuFind\Action\Search\HomeAction
 {
     /**
      * Display home page.
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -61,7 +58,7 @@ class HomeAction extends AbstractSearchAndResultsAction
         // display the search form:
         $author = $this->getQueryParam('author');
         return !empty($author)
-            ? $this->getHelper(ForwardHelper::class)->forwardTo($request, $response, 'Author/Results')
-            : $this->renderHomePage();
+            ? $this->getHelper(ForwardHelper::class)->forwardTo($request, $response, 'author/results')
+            : parent::action($request, $response);
     }
 }

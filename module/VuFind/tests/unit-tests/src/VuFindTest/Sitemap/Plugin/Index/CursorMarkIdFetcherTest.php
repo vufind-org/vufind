@@ -73,8 +73,6 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock search service.
-     *
-     * @return MockObject&Service
      */
     protected function getMockService(): MockObject&Service
     {
@@ -111,8 +109,6 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock "GetUniqueKeyCommand" for testing purposes.
-     *
-     * @return MockObject&GetUniqueKeyCommand
      */
     protected function getMockKeyCommand(): MockObject&GetUniqueKeyCommand
     {
@@ -125,8 +121,6 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that calling the setupBackend method runs the
      * SetRecordCollectionFactoryCommand.
-     *
-     * @return void
      */
     public function testSetupBackend(): void
     {
@@ -143,8 +137,6 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
      *
      * @param string   $expectedCursorMark Expected cursor mark
      * @param string[] $expectedFq         Expected filter query
-     *
-     * @return callable
      */
     protected function getIdsExpectation(
         string $expectedCursorMark,
@@ -175,8 +167,6 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the cursor-mark ID retrieval process.
-     *
-     * @return void
      */
     public function testFetching(): void
     {
@@ -247,8 +237,6 @@ class CursorMarkIdFetcherTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test passing filters.
-     *
-     * @return void
      */
     public function testWithFilters(): void
     {

@@ -61,8 +61,6 @@ class ThemeCompilerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -224,8 +222,6 @@ class ThemeCompilerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Teardown method: clean up test directory.
-     *
-     * @return void
      */
     public function tearDown(): void
     {

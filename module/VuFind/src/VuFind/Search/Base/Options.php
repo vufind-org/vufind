@@ -59,99 +59,71 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Available sort options.
-     *
-     * @var array
      */
     protected array $sortOptions;
 
     /**
      * Allowed hidden sort options.
-     *
-     * @var array
      */
     protected array $hiddenSortOptions = [];
 
     /**
      * Available sort options for facets.
-     *
-     * @var array
      */
     protected array $facetSortOptions = [];
 
     /**
      * Overall default sort option.
-     *
-     * @var string
      */
     protected string $defaultSort;
 
     /**
      * Handler-specific defaults.
-     *
-     * @var array
      */
     protected array $defaultSortByHandler;
 
     /**
      * RSS-specific sort option.
-     *
-     * @var ?string
      */
     protected ?string $rssSort;
 
     /**
      * Default search handler.
-     *
-     * @var ?string
      */
     protected ?string $defaultHandler;
 
     /**
      * Advanced search handlers.
-     *
-     * @var array
      */
     protected array $advancedHandlers;
 
     /**
      * Basic search handlers.
-     *
-     * @var array
      */
     protected array $basicHandlers;
 
     /**
      * Special advanced facet settings.
-     *
-     * @var string
      */
     protected string $specialAdvancedFacets = '';
 
     /**
      * Should we retain filters by default?
-     *
-     * @var bool
      */
     protected bool $retainFiltersByDefault;
 
     /**
      * Should we display a "Reset Filters" link regardless of retainFiltersByDefault?
-     *
-     * @var bool
      */
     protected bool $alwaysDisplayResetFilters;
 
     /**
      * Default filters to apply to new searches.
-     *
-     * @var array
      */
     protected array $defaultFilters;
 
     /**
      * Default limit option.
-     *
-     * @var ?int
      */
     protected ?int $defaultLimit;
 
@@ -164,134 +136,96 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * If result scroller is used.
-     *
-     * @var bool
      */
     protected bool $resultScrollerActive = false;
 
     /**
      * Default view option.
-     *
-     * @var string
      */
     protected string $defaultView = 'list';
 
     /**
      * Available view options.
-     *
-     * @var array
      */
     protected array $viewOptions = [];
 
     /**
      * Default delimiter used for delimited facets.
-     *
-     * @var string
      */
     protected string $defaultFacetDelimiter = '{{{_:::_}}}';
 
     /**
      * Facet settings.
-     *
-     * @var array
      */
     protected array $delimitedFacets = [];
 
     /**
      * Convenient field => delimiter lookup array derived from $delimitedFacets.
-     *
-     * @var ?array
      */
     protected ?array $processedDelimitedFacets = null;
 
     /**
      * Facet settings.
-     *
-     * @var array
      */
     protected array $translatedFacets = [];
 
     /**
      * Text domains for translated facets.
-     *
-     * @var array
      */
     protected array $translatedFacetsTextDomains = [];
 
     /**
      * Formats for translated facets.
-     *
-     * @var array
      */
     protected array $translatedFacetsFormats = [];
 
     /**
      * Hierarchical facets.
-     *
-     * @var array
      */
     protected array $hierarchicalFacets = [];
 
     /**
      * Hierarchical facet separators.
-     *
-     * @var array
      */
     protected array $hierarchicalFacetSeparators = [];
 
     /**
      * Hierarchical facet sort settings.
-     *
-     * @var array
      */
     protected array $hierarchicalFacetSortSettings = [];
 
     /**
      * Spelling setting.
-     *
-     * @var bool
      */
     protected bool $spellcheck = true;
 
     /**
      * Available shards.
-     *
-     * @var array
      */
     protected array $shards = [];
 
     /**
      * Default selected shards.
-     *
-     * @var array
      */
     protected array $defaultSelectedShards = [];
 
     /**
      * Should we present shard checkboxes to the user?
-     *
-     * @var bool
      */
     protected bool $visibleShardCheckboxes = false;
 
     /**
      * Highlighting setting.
-     *
-     * @var bool
      */
     protected bool $highlight = false;
 
     /**
      * Autocomplete setting.
-     *
-     * @var bool
      */
     protected bool $autocompleteEnabled = false;
 
     /**
      * Autocomplete auto submit setting.
-     *
-     * @var bool
      */
     protected bool $autocompleteAutoSubmit = true;
 
@@ -311,8 +245,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Autocomplete query formatting rules.
-     *
-     * @var array
      */
     protected array $autocompleteFormattingRules = [];
 
@@ -320,8 +252,6 @@ abstract class Options implements TranslatorAwareInterface
      * Configuration file to read global settings from.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var string
      */
     protected string $mainIni = 'config';
 
@@ -329,8 +259,6 @@ abstract class Options implements TranslatorAwareInterface
      * Configuration file to read search settings from.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var string
      */
     protected string $searchIni = 'searches';
 
@@ -338,22 +266,16 @@ abstract class Options implements TranslatorAwareInterface
      * Configuration file to read facet settings from.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var string
      */
     protected string $facetsIni = 'facets';
 
     /**
      * Active list view option (see [List] in searches.ini).
-     *
-     * @var string
      */
     protected string $listviewOption;
 
     /**
      * Maximum number of results (-1 = unlimited).
-     *
-     * @var int
      */
     protected int $resultLimit;
 
@@ -361,8 +283,6 @@ abstract class Options implements TranslatorAwareInterface
      * Default result limit if not set in configuration.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var int
      */
     protected int $defaultResultLimit = -1;
 
@@ -370,100 +290,72 @@ abstract class Options implements TranslatorAwareInterface
      * Maximum supported value for $resultLimit above, or null for no limit.
      *
      * Note that any change to this must be made before calling the constructor of this class.
-     *
-     * @var ?int
      */
     protected ?int $maxResultLimit = null;
 
     /**
      * Is first/last navigation supported by the backend?
-     *
-     * @var bool
      */
     protected bool $firstLastNavigationSupported = true;
 
     /**
      * Is the record page first/last navigation scroller enabled?
-     *
-     * @var bool
      */
     protected bool $recordPageFirstLastNavigation = false;
 
     /**
      * Should hierarchicalFacetFilters and hierarchicalExcludeFilters
      * apply in advanced search.
-     *
-     * @var bool
      */
     protected bool $filterHierarchicalFacetsInAdvanced;
 
     /**
      * Hierarchical exclude filters.
-     *
-     * @var array
      */
     protected array $hierarchicalExcludeFilters;
 
     /**
      * Hierarchical facet filters.
-     *
-     * @var array
      */
     protected array $hierarchicalFacetFilters;
 
     /**
      * Top pagination control style (none, simple or full).
-     *
-     * @var string
      */
     protected string $topPaginatorStyle;
 
     /**
      * Is loading of results with JavaScript enabled?
-     *
-     * @var bool
      */
     protected bool $loadResultsWithJs;
 
     /**
      * Should we display citation search links in results?
-     *
-     * @var bool
      */
     protected bool $displayCitationLinksInResults;
 
     /**
-     * Should we display a warning in restricted views?
-     *
-     * @var bool
+     * Contexts where the restricted view warning is being displayed.
      */
-    protected bool $showRestrictedViewWarning;
+    protected array $restrictedViewWarningContexts;
 
     /**
      * VuFind main configuration.
-     *
-     * @var array
      */
     protected array $mainConfig;
 
     /**
      * Search settings.
-     *
-     * @var array
      */
     protected array $searchSettings;
 
     /**
      * Facet settings.
-     *
-     * @var array
      */
     protected array $facetSettings;
 
     /**
      * Section name for advanced facet settings.
-     *
-     * @var string
      */
     protected string $advancedFacetSettingsSection = 'Advanced_Settings';
 
@@ -543,14 +435,16 @@ abstract class Options implements TranslatorAwareInterface
 
         $this->displayCitationLinksInResults
             = (bool)($this->searchSettings['Results_Settings']['display_citation_links'] ?? true);
-        $this->showRestrictedViewWarning
-            = (bool)($this->searchSettings['General']['show_restricted_view_warning'] ?? false);
+        $restrictedViewWarningSetting = $this->searchSettings['General']['show_restricted_view_warning'] ?? '';
+        // support legacy config
+        if ($restrictedViewWarningSetting === '1') {
+            $restrictedViewWarningSetting = 'result_list_top,record_view';
+        }
+        $this->restrictedViewWarningContexts = $this->explodeListSetting($restrictedViewWarningSetting);
     }
 
     /**
      * Get string listing special advanced facet types.
-     *
-     * @return string
      */
     public function getSpecialAdvancedFacets(): string
     {
@@ -559,8 +453,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Basic 'getter' for advanced search handlers.
-     *
-     * @return array
      */
     public function getAdvancedHandlers(): array
     {
@@ -569,8 +461,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Basic 'getter' for basic search handlers.
-     *
-     * @return array
      */
     public function getBasicHandlers(): array
     {
@@ -583,8 +473,6 @@ abstract class Options implements TranslatorAwareInterface
      * if no match is found.
      *
      * @param ?string $label Label to search for
-     *
-     * @return string
      */
     public function getHandlerForLabel(?string $label): string
     {
@@ -608,8 +496,6 @@ abstract class Options implements TranslatorAwareInterface
      * if none found):
      *
      * @param ?string $handler Handler name to look up.
-     *
-     * @return string
      */
     public function getLabelForBasicHandler(?string $handler): string
     {
@@ -619,8 +505,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get default search handler.
-     *
-     * @return string
      */
     public function getDefaultHandler(): string
     {
@@ -632,8 +516,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get default limit setting.
-     *
-     * @return int
      */
     public function getDefaultLimit(): int
     {
@@ -655,8 +537,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * If result scroller is used.
-     *
-     * @return bool
      */
     public function resultScrollerActive(): bool
     {
@@ -666,8 +546,6 @@ abstract class Options implements TranslatorAwareInterface
     /**
      * Get the name of the ini file used for configuring facet parameters in this
      * object.
-     *
-     * @return string
      */
     public function getFacetsIni(): string
     {
@@ -677,8 +555,6 @@ abstract class Options implements TranslatorAwareInterface
     /**
      * Get the name of the ini file used for loading primary settings in this
      * object.
-     *
-     * @return string
      */
     public function getMainIni(): string
     {
@@ -688,8 +564,6 @@ abstract class Options implements TranslatorAwareInterface
     /**
      * Get the name of the ini file used for configuring search parameters in this
      * object.
-     *
-     * @return string
      */
     public function getSearchIni(): string
     {
@@ -700,8 +574,6 @@ abstract class Options implements TranslatorAwareInterface
      * Override the limit options.
      *
      * @param int[] $options New options to set.
-     *
-     * @return void
      */
     public function setLimitOptions(array $options): void
     {
@@ -718,8 +590,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get an array of sort options.
-     *
-     * @return array
      */
     public function getSortOptions(): array
     {
@@ -740,8 +610,6 @@ abstract class Options implements TranslatorAwareInterface
      * Get an array of sort options for a facet.
      *
      * @param string $facet Facet
-     *
-     * @return array
      */
     public function getFacetSortOptions(string $facet = '*'): array
     {
@@ -752,8 +620,6 @@ abstract class Options implements TranslatorAwareInterface
      * Get the default sort option for the specified search handler.
      *
      * @param ?string $handler Search handler being used (null for default)
-     *
-     * @return string
      */
     public function getDefaultSortByHandler(?string $handler = null): string
     {
@@ -773,15 +639,13 @@ abstract class Options implements TranslatorAwareInterface
      * Return the sorting value for RSS mode.
      *
      * @param string $sort Sort setting to modify for RSS mode
-     *
-     * @return string
      */
     public function getRssSort(string $sort): string
     {
         if (empty($this->rssSort)) {
             return $sort;
         }
-        if ($sort == 'relevance') {
+        if ($sort === 'relevance') {
             return $this->rssSort;
         }
         return $this->rssSort . ',' . $sort;
@@ -789,8 +653,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get the configured default view.
-     *
-     * @return string
      */
     protected function getConfiguredDefaultView(): string
     {
@@ -801,8 +663,6 @@ abstract class Options implements TranslatorAwareInterface
      * Set the configured default view.
      *
      * @param string $defaultView Default view
-     *
-     * @return void
      */
     protected function setConfiguredDefaultView(string $defaultView): void
     {
@@ -813,8 +673,6 @@ abstract class Options implements TranslatorAwareInterface
      * Get default view setting.
      *
      * This determines how the results are presented (e.g. as list or grid)
-     *
-     * @return string
      */
     public function getDefaultView(): string
     {
@@ -823,8 +681,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get an array of view options.
-     *
-     * @return array
      */
     public function getViewOptions(): array
     {
@@ -833,8 +689,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Returns the defaultFacetDelimiter value.
-     *
-     * @return string
      */
     public function getDefaultFacetDelimiter(): string
     {
@@ -846,8 +700,6 @@ abstract class Options implements TranslatorAwareInterface
      *
      * @param string $defaultFacetDelimiter A default delimiter to be used with
      * delimited facets
-     *
-     * @return void
      */
     public function setDefaultFacetDelimiter(string $defaultFacetDelimiter): void
     {
@@ -860,8 +712,6 @@ abstract class Options implements TranslatorAwareInterface
      *
      * @param bool $processed False = return raw values; true = process values into
      * field => delimiter associative array.
-     *
-     * @return array
      */
     public function getDelimitedFacets(bool $processed = false): array
     {
@@ -873,7 +723,7 @@ abstract class Options implements TranslatorAwareInterface
             $defaultDelimiter = $this->getDefaultFacetDelimiter();
             foreach ($this->delimitedFacets as $current) {
                 $parts = explode('|', $current, 2);
-                $this->processedDelimitedFacets[$parts[0]] = count($parts) == 2
+                $this->processedDelimitedFacets[$parts[0]] = count($parts) === 2
                     ? $parts[1]
                     : $defaultDelimiter;
             }
@@ -885,8 +735,6 @@ abstract class Options implements TranslatorAwareInterface
      * Set the delimitedFacets value.
      *
      * @param array $delimitedFacets An array of delimited facet names
-     *
-     * @return void
      */
     public function setDelimitedFacets(array $delimitedFacets): void
     {
@@ -896,8 +744,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get a list of facets that are subject to translation.
-     *
-     * @return array
      */
     public function getTranslatedFacets(): array
     {
@@ -909,8 +755,6 @@ abstract class Options implements TranslatorAwareInterface
      * colon-separated text domains.
      *
      * @param array $facets Incoming configuration.
-     *
-     * @return void
      */
     public function setTranslatedFacets(array $facets): void
     {
@@ -936,8 +780,6 @@ abstract class Options implements TranslatorAwareInterface
      * field.
      *
      * @param string $field Field name being translated
-     *
-     * @return string
      */
     public function getTextDomainForTranslatedFacet(string $field): string
     {
@@ -949,8 +791,6 @@ abstract class Options implements TranslatorAwareInterface
      * field.
      *
      * @param string $field Field name being translated
-     *
-     * @return ?string
      */
     public function getFormatForTranslatedFacet(string $field): ?string
     {
@@ -959,8 +799,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get hierarchical facet fields.
-     *
-     * @return array
      */
     public function getHierarchicalFacets(): array
     {
@@ -969,8 +807,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get hierarchical facet separators.
-     *
-     * @return array
      */
     public function getHierarchicalFacetSeparators(): array
     {
@@ -979,8 +815,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get hierarchical facet sort settings.
-     *
-     * @return array
      */
     public function getHierarchicalFacetSortSettings(): array
     {
@@ -991,8 +825,6 @@ abstract class Options implements TranslatorAwareInterface
      * Get current spellcheck setting and (optionally) change it.
      *
      * @param ?bool $bool True to enable, false to disable, null to leave alone
-     *
-     * @return bool
      */
     public function spellcheckEnabled(?bool $bool = null): bool
     {
@@ -1004,8 +836,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Is highlighting enabled?
-     *
-     * @return bool
      */
     public function highlightEnabled(): bool
     {
@@ -1033,8 +863,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Turn off highlighting.
-     *
-     * @return void
      */
     public function disableHighlighting(): void
     {
@@ -1043,8 +871,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Is autocomplete enabled?
-     *
-     * @return bool
      */
     public function autocompleteEnabled(): bool
     {
@@ -1053,8 +879,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Should autocomplete auto submit?
-     *
-     * @return bool
      */
     public function autocompleteAutoSubmit(): bool
     {
@@ -1063,8 +887,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Should autocomplete apply active filters?
-     *
-     * @return bool
      */
     public function autocompleteApplyActiveFilters(): bool
     {
@@ -1083,8 +905,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get autocomplete query formatting rules.
-     *
-     * @return array
      */
     public function getAutocompleteFormattingRules(): array
     {
@@ -1093,8 +913,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get a string of the listviewOption (full or tab).
-     *
-     * @return string
      */
     public function getListViewOption(): string
     {
@@ -1103,15 +921,11 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Return the route name for the search results action.
-     *
-     * @return string
      */
     abstract public function getSearchAction(): string;
 
     /**
      * Return the route name for the search home action.
-     *
-     * @return string
      */
     public function getSearchHomeAction(): string
     {
@@ -1124,8 +938,6 @@ abstract class Options implements TranslatorAwareInterface
     /**
      * Return the route name of the action used for performing advanced searches.
      * Returns null if the feature is not supported.
-     *
-     * @return ?string
      */
     public function getAdvancedSearchAction(): ?string
     {
@@ -1136,8 +948,6 @@ abstract class Options implements TranslatorAwareInterface
     /**
      * Return the route name for the facet list action. Returns null to cover
      * unimplemented support.
-     *
-     * @return ?string
      */
     public function getFacetListAction(): ?string
     {
@@ -1147,8 +957,6 @@ abstract class Options implements TranslatorAwareInterface
     /**
      * Return the route name for the versions search action. Returns null to cover
      * unimplemented support.
-     *
-     * @return ?string
      */
     public function getVersionsAction(): ?string
     {
@@ -1158,8 +966,6 @@ abstract class Options implements TranslatorAwareInterface
     /**
      * Return the route name for the "cites" search action. Returns null to cover
      * unimplemented support.
-     *
-     * @return ?string
      */
     public function getCitesAction(): ?string
     {
@@ -1169,8 +975,6 @@ abstract class Options implements TranslatorAwareInterface
     /**
      * Return the route name for the "cited by" search action. Returns null to cover
      * unimplemented support.
-     *
-     * @return ?string
      */
     public function getCitedByAction(): ?string
     {
@@ -1179,8 +983,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Does this search option support the cart/book bag?
-     *
-     * @return bool
      */
     public function supportsCart(): bool
     {
@@ -1190,8 +992,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get default filters to apply to an empty search.
-     *
-     * @return array
      */
     public function getDefaultFilters(): array
     {
@@ -1200,8 +1000,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Should filter settings be retained across searches by default?
-     *
-     * @return bool
      */
     public function getRetainFilterSetting(): bool
     {
@@ -1210,8 +1008,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Should the "Reset Filters" button be displayed?
-     *
-     * @return bool
      */
     public function shouldDisplayResetFilters(): bool
     {
@@ -1226,8 +1022,6 @@ abstract class Options implements TranslatorAwareInterface
      * Although this mechanism was originally designed for Solr's sharding
      * capabilities, it could also be useful for multi-database search situations
      * (i.e. federated search, EBSCO's API, etc., etc.).
-     *
-     * @return array
      */
     public function getShards(): array
     {
@@ -1237,8 +1031,6 @@ abstract class Options implements TranslatorAwareInterface
     /**
      * Get an array of default selected shards (values correspond with keys returned
      * by getShards().
-     *
-     * @return array
      */
     public function getDefaultSelectedShards(): array
     {
@@ -1247,8 +1039,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Should we display shard checkboxes for this object?
-     *
-     * @return bool
      */
     public function showShardCheckboxes(): bool
     {
@@ -1258,8 +1048,6 @@ abstract class Options implements TranslatorAwareInterface
     /**
      * If there is a limit to how many search results a user can access, this
      * method will return that limit. If there is no limit, this will return -1.
-     *
-     * @return int
      */
     public function getVisibleSearchResultLimit(): int
     {
@@ -1268,8 +1056,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Load all API-related settings from the relevant ini file(s).
-     *
-     * @return array
      */
     public function getAPISettings(): array
     {
@@ -1302,29 +1088,12 @@ abstract class Options implements TranslatorAwareInterface
         // otherwise:
         $recommend = [];
 
-        if (
-            null !== $handler
-            && isset($searchSettings['TopRecommendations'][$handler])
-        ) {
-            $recommend['top'] = $searchSettings['TopRecommendations'][$handler];
-        } else {
-            $recommend['top'] = $searchSettings['General']['default_top_recommend'] ?? [];
-        }
-        if (
-            null !== $handler
-            && isset($searchSettings['SideRecommendations'][$handler])
-        ) {
-            $recommend['side'] = $searchSettings['SideRecommendations'][$handler];
-        } else {
-            $recommend['side'] = $searchSettings['General']['default_side_recommend'] ?? [];
-        }
-        if (
-            null !== $handler
-            && isset($searchSettings['NoResultsRecommendations'][$handler])
-        ) {
-            $recommend['noresults'] = $searchSettings['NoResultsRecommendations'][$handler];
-        } else {
-            $recommend['noresults'] = $searchSettings['General']['default_noresults_recommend'] ?? [];
+        foreach (['Top', 'Bottom', 'Side', 'NoResults'] as $position) {
+            $lcPosition = strtolower($position);
+            $recommend[$lcPosition]
+                = (null !== $handler ? $searchSettings[$position . 'Recommendations'][$handler] ?? null : null)
+                ?? $searchSettings['General']['default_' . $lcPosition . '_recommend']
+                ?? [];
         }
 
         return $recommend;
@@ -1332,8 +1101,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get the identifier used for naming the various search classes in this family.
-     *
-     * @return string
      */
     public function getSearchClassId(): string
     {
@@ -1358,8 +1125,6 @@ abstract class Options implements TranslatorAwareInterface
      * the same as the current search class ID, but some "special purpose" search
      * namespaces (e.g. SolrAuthor) need to point to a different ID for search box
      * generation.
-     *
-     * @return string
      */
     public function getSearchBoxSearchClassId(): string
     {
@@ -1368,8 +1133,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Is first/last navigation supported by the backend.
-     *
-     * @return bool
      */
     public function firstLastNavigationSupported(): bool
     {
@@ -1378,8 +1141,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Should we include first/last options in record page navigation?
-     *
-     * @return bool
      */
     public function recordFirstLastNavigationEnabled(): bool
     {
@@ -1388,8 +1149,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Does this search backend support scheduled searching?
-     *
-     * @return bool
      */
     public function supportsScheduledSearch(): bool
     {
@@ -1399,8 +1158,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Should we load results with JavaScript?
-     *
-     * @return bool
      */
     public function loadResultsWithJsEnabled(): bool
     {
@@ -1411,8 +1168,6 @@ abstract class Options implements TranslatorAwareInterface
      * Override the setting for loading results with JavaScript.
      *
      * @param bool $enable Enable JS?
-     *
-     * @return void
      */
     public function setLoadResultsWithJs(bool $enable): void
     {
@@ -1421,8 +1176,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Get top paginator style.
-     *
-     * @return string
      */
     public function getTopPaginatorStyle(): string
     {
@@ -1431,8 +1184,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Return the callback used for normalization within this backend.
-     *
-     * @return callable
      */
     public function getSpellingNormalizer(): callable
     {
@@ -1441,8 +1192,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Should we display citation search links in results?
-     *
-     * @return bool
      */
     public function displayCitationLinksInResults(): bool
     {
@@ -1454,8 +1203,6 @@ abstract class Options implements TranslatorAwareInterface
      * display at the top.
      *
      * @param string $limit advanced search limit
-     *
-     * @return array
      */
     public function limitOrderOverride(string $limit): array
     {
@@ -1467,8 +1214,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Are hierarchicalFacetFilters and hierarchicalExcludeFilters enabled in advanced search?
-     *
-     * @return bool
      */
     public function getFilterHierarchicalFacetsInAdvanced(): bool
     {
@@ -1480,8 +1225,6 @@ abstract class Options implements TranslatorAwareInterface
      *
      * @param string|null $field Field to get or null for all values.
      *                           Default is null.
-     *
-     * @return array
      */
     public function getHierarchicalExcludeFilters(?string $field = null): array
     {
@@ -1496,8 +1239,6 @@ abstract class Options implements TranslatorAwareInterface
      *
      * @param string|null $field Field to get or null for all values.
      *                           Default is null.
-     *
-     * @return array
      */
     public function getHierarchicalFacetFilters(?string $field = null): array
     {
@@ -1510,19 +1251,19 @@ abstract class Options implements TranslatorAwareInterface
     /**
      * Should we display a warning in restricted views?
      *
-     * @return bool
+     * @param ?string $context Optional context (If omitted, returns true if ANY contexts are enabled)
      */
-    public function showRestrictedViewWarning(): bool
+    public function showRestrictedViewWarning(?string $context = null): bool
     {
-        return $this->showRestrictedViewWarning;
+        return ($context === null)
+            ? !empty($this->restrictedViewWarningContexts)
+            : (bool)array_intersect([$context, '*'], $this->restrictedViewWarningContexts);
     }
 
     /**
      * Get minimum value for date range sliders.
      *
      * @param string $field Field name
-     *
-     * @return ?int
      */
     public function getDateRangeSliderMinValue(string $field): ?int
     {
@@ -1533,8 +1274,6 @@ abstract class Options implements TranslatorAwareInterface
      * Get maximum value for date range sliders.
      *
      * @param string $field Field name
-     *
-     * @return ?int
      */
     public function getDateRangeSliderMaxValue(string $field): ?int
     {
@@ -1545,8 +1284,6 @@ abstract class Options implements TranslatorAwareInterface
      * Configure autocomplete preferences from an .ini file.
      *
      * @param ?array $searchSettings Object representation of .ini file
-     *
-     * @return void
      */
     protected function configureAutocomplete(?array $searchSettings = null): void
     {
@@ -1570,8 +1307,6 @@ abstract class Options implements TranslatorAwareInterface
 
     /**
      * Initialize hidden sort options by combining the settings into a single array.
-     *
-     * @return void
      */
     protected function initializeHiddenSortOptions(): void
     {
@@ -1591,8 +1326,6 @@ abstract class Options implements TranslatorAwareInterface
      * Parse a date range slider value setting.
      *
      * @param string $setting Setting to parse
-     *
-     * @return ?int
      */
     protected function parseDateRangeSliderSetting(string $setting): ?int
     {

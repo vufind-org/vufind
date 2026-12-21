@@ -49,9 +49,8 @@ class HasVerifiedEmailAssertion implements AssertionInterface
      * @param string  $permission Permission
      * @param ?object $identity   Identity to check
      * @param mixed   $context    Permission context
-     *
-     * @return bool
      */
+    #[\Override]
     public function assert(
         string $permission,
         ?object $identity = null,

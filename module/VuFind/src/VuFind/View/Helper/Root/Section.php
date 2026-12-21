@@ -29,11 +29,11 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Renderer\RendererInterface;
 use Laminas\View\Resolver\ResolverInterface;
 use VuFind\Section\Plugin\SectionInterface;
 use VuFind\Section\SectionServiceInterface;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function call_user_func_array;
 use function is_callable;
@@ -69,42 +69,35 @@ class Section
 
     /**
      * Default template directory.
-     *
-     * @var string
      */
     protected string $defaultTemplateDir = 'Section';
 
     /**
      * Section.
-     *
-     * @var SectionInterface
      */
     protected SectionInterface $section;
 
     /**
      * Template to use for the section.
-     *
-     * @var string
      */
     protected string $template;
 
     /**
      * Constructor.
      *
-     * @param SectionServiceInterface $sectionService Section service
-     * @param Context                 $contextHelper  Context helper
-     * @param RendererInterface       $viewRenderer   View renderer
-     * @param ResolverInterface       $viewResolver   View resolver
+     * @param SectionServiceInterface   $sectionService   Section service
+     * @param Context                   $contextHelper    Context helper
+     * @param TemplateRendererInterface $templateRenderer Template renderer
+     * @param ResolverInterface         $viewResolver     View resolver
      */
-    #[Autowire()]
     public function __construct(
         protected SectionServiceInterface $sectionService,
         #[Autowire(container: 'ViewHelperManager')]
         Context $contextHelper,
-        RendererInterface $viewRenderer,
+        TemplateRendererInterface $templateRenderer,
         ResolverInterface $viewResolver
     ) {
-        $this->setClassBasedTemplateRendererDependencies($viewRenderer, $viewResolver, $contextHelper);
+        $this->setClassBasedTemplateRendererDependencies($templateRenderer, $viewResolver, $contextHelper);
     }
 
     /**
@@ -113,8 +106,6 @@ class Section
      * @param string       $key      Section key
      * @param array|string $config   Configuration or configuration path (optional)
      * @param ?string      $template File name of template used to render section (optional)
-     *
-     * @return static
      */
     public function __invoke(
         string $key,
@@ -156,8 +147,6 @@ class Section
      * Render a section.
      *
      * @param array $context Additional context to be merged with section context (optional)
-     *
-     * @return string
      */
     public function render(array $context = []): string
     {
@@ -167,7 +156,7 @@ class Section
         $mergedContext[self::SECTION_CONTEXT_KEY] = $sectionContext;
         $mergedContext[self::ADDITIONAL_CONTEXT_KEY] = $context;
         if ($this->viewResolver->resolve($this->template)) {
-            return $this->viewRenderer->render($this->template, $mergedContext);
+            return $this->templateRenderer->renderTemplateAsString(template: $this->template, params: $mergedContext);
         } else {
             // Default to class-based template.
             $template = $this->defaultTemplateDir . '/%s.phtml';

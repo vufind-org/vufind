@@ -146,23 +146,23 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
     /**
      * Constructor.
      *
-     * @param \VuFind\Config\Config                 $config        Configuration
+     * @param array                                 $config        Configuration
      * representing the [Catalog] section of config.ini
      * @param \VuFind\ILS\Driver\PluginManager      $driverManager Driver plugin manager
      * @param \VuFind\Config\ConfigManagerInterface $configManager Configuration manager
      * @param ?\Laminas\Http\Request                $request       Request object
      */
     public function __construct(
-        protected \VuFind\Config\Config $config,
+        protected array $config,
         protected \VuFind\ILS\Driver\PluginManager $driverManager,
         protected \VuFind\Config\ConfigManagerInterface $configManager,
         protected ?\Laminas\Http\Request $request = null
     ) {
-        if (!isset($config->driver)) {
+        if (!isset($config['driver'])) {
             throw new \Exception('ILS driver setting missing.');
         }
-        if (!$driverManager->has($config->driver)) {
-            throw new \Exception('ILS driver missing: ' . $config->driver);
+        if (!$driverManager->has($config['driver'])) {
+            throw new \Exception('ILS driver missing: ' . $config['driver']);
         }
     }
 
@@ -197,8 +197,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * Set cache lifetime settings.
      *
      * @param array $settings Lifetime settings
-     *
-     * @return void
      */
     public function setCacheLifeTime(array $settings): void
     {
@@ -243,8 +241,7 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
     protected function hasNoILSFailover()
     {
         // If we're configured to fail over to the NoILS driver, do so now:
-        return isset($this->config->loadNoILSOnFailure)
-            && $this->config->loadNoILSOnFailure;
+        return $this->config['loadNoILSOnFailure'] ?? false;
     }
 
     /**
@@ -292,7 +289,7 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
     public function getDriver($init = true)
     {
         if (null === $this->driver) {
-            $this->setDriver($this->driverManager->get($this->config->driver));
+            $this->setDriver($this->driverManager->get($this->config['driver']));
         }
         if (!$this->driverInitialized && $init) {
             try {
@@ -342,8 +339,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param string $function The name of the function to check.
      * @param array  $params   (optional) An array of function-specific parameters
-     *
-     * @return array
      */
     public function checkFunction(string $function, array $params = []): array
     {
@@ -383,8 +378,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The Hold configuration values
      * @param array $params         An array of function-specific params
-     *
-     * @return array
      */
     protected function checkMethodHolds(array $functionConfig, array $params): array
     {
@@ -440,11 +433,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The Cancel Hold configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodcancelHolds(array $functionConfig, array $params): array
     {
         $response = [];
@@ -453,14 +443,12 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
         // context, so we'll just pass along $params as the best available
         // approximation.
         if (
-            isset($this->config->cancel_holds_enabled)
-            && $this->config->cancel_holds_enabled == true
+            ($this->config['cancel_holds_enabled'] ?? false)
             && $this->checkCapability('cancelHolds', [$params ?: []])
         ) {
             $response = ['function' => 'cancelHolds'];
         } elseif (
-            isset($this->config->cancel_holds_enabled)
-            && $this->config->cancel_holds_enabled == true
+            ($this->config['cancel_holds_enabled'] ?? false)
             && $this->checkCapability('getCancelHoldLink', [$params ?: []])
         ) {
             $response = ['function' => 'getCancelHoldLink'];
@@ -476,11 +464,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The Renewal configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodRenewals(array $functionConfig, array $params): array
     {
         $response = [];
@@ -489,14 +474,12 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
         // context, so we'll just pass along $params as the best available
         // approximation.
         if (
-            isset($this->config->renewals_enabled)
-            && $this->config->renewals_enabled == true
+            ($this->config['renewals_enabled'] ?? false)
             && $this->checkCapability('renewMyItems', [$params ?: []])
         ) {
             $response = ['function' => 'renewMyItems'];
         } elseif (
-            isset($this->config->renewals_enabled)
-            && $this->config->renewals_enabled == true
+            ($this->config['renewals_enabled'] ?? false)
             && $this->checkCapability('renewMyItemsLink', [$params ?: []])
         ) {
             $response = ['function' => 'renewMyItemsLink'];
@@ -513,8 +496,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The storage retrieval request configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     protected function checkMethodStorageRetrievalRequests(array $functionConfig, array $params): array
     {
@@ -547,11 +528,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The Cancel function configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodcancelStorageRetrievalRequests(
         array $functionConfig,
         array $params
@@ -559,8 +537,7 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
         $response = [];
 
         if (
-            isset($this->config->cancel_storage_retrieval_requests_enabled)
-            && $this->config->cancel_storage_retrieval_requests_enabled
+            $this->config['cancel_storage_retrieval_requests_enabled'] ?? false
         ) {
             $check = $this->checkCapability(
                 'cancelStorageRetrievalRequests',
@@ -596,8 +573,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The ILL request configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     protected function checkMethodILLRequests(array $functionConfig, array $params): array
     {
@@ -619,7 +594,7 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
                 $response['extraFields'] = $functionConfig['extraFields'];
             }
             $response['helpText']
-                = $this->getHelpText($functionConfig['helpText']);
+                = $this->getHelpText($functionConfig['helpText'] ?? '');
         }
         return $response;
     }
@@ -633,18 +608,14 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The Cancel function configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodcancelILLRequests(array $functionConfig, array $params): array
     {
         $response = [];
 
         if (
-            isset($this->config->cancel_ill_requests_enabled)
-            && $this->config->cancel_ill_requests_enabled
+            $this->config['cancel_ill_requests_enabled'] ?? false
         ) {
             $check = $this->checkCapability(
                 'cancelILLRequests',
@@ -680,11 +651,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The password change configuration values
      * @param array $params         Patron data
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodchangePassword(array $functionConfig, array $params): array
     {
         if ($this->checkCapability('changePassword', [$params ?: []])) {
@@ -698,8 +666,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     protected function checkMethodgetPasswordRecoveryData(array $functionConfig, array $params): array
     {
@@ -714,8 +680,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
      */
     protected function checkMethodresetPassword(array $functionConfig, array $params): array
     {
@@ -734,10 +698,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration
      * @param array $params         Patron data
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function checkMethodgetMyTransactions(array $functionConfig, array $params): array
     {
@@ -756,10 +716,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration
      * @param array $params         Patron data
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function checkMethodgetMyTransactionHistory(array $functionConfig, array $params): array
     {
@@ -778,10 +734,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration
      * @param array $params         Patron data
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function checkMethodpurgeTransactionHistory(array $functionConfig, array $params): array
     {
@@ -800,10 +752,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration
      * @param array $params         Patron data
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     protected function checkMethodgetMyHolds(array $functionConfig, array $params): array
     {
@@ -822,11 +770,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig The patronLogin configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodpatronLogin(array $functionConfig, array $params): array
     {
         return $functionConfig;
@@ -837,11 +782,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $functionConfig Function configuration values
      * @param array $params         An array of function-specific params (or null)
-     *
-     * @return array
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function checkMethodregisterPayment(array $functionConfig, array $params): array
     {
         if ($this->checkCapability('registerPayment', [$params ?: []])) {
@@ -1002,7 +944,7 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
         // If we need to perform a health check, try to do a random item lookup
         // before proceeding.
         if ($healthCheck) {
-            $this->getStatus($this->config->healthCheckId ?? '1');
+            $this->getStatus($this->config['healthCheckId'] ?? '1');
         }
 
         // If we're encountering failures, let's go into ils-offline mode if
@@ -1123,9 +1065,8 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      */
     public function getHoldingsTextFieldNames()
     {
-        return isset($this->config->holdings_text_fields)
-            ? $this->config->holdings_text_fields->toArray()
-            : ['holdings_notes', 'summary', 'supplements', 'indexes'];
+        return $this->config['holdings_text_fields']
+            ?? ['holdings_notes', 'summary', 'supplements', 'indexes'];
     }
 
     /**
@@ -1438,8 +1379,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * Get data for an ILS method from shared or session cache.
      *
      * @param array $cacheSettings Cache settings
-     *
-     * @return ?array
      */
     protected function getCachedData(array $cacheSettings): ?array
     {
@@ -1461,8 +1400,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param array $cacheSettings Cache settings
      * @param array $data          Data to cache
-     *
-     * @return void
      */
     protected function putCachedData(array $cacheSettings, array $data): void
     {
@@ -1483,8 +1420,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      * Clear session cache if the given method requires it.
      *
      * @param string $methodName Method name
-     *
-     * @return void
      */
     protected function clearSessionCacheIfRequired($methodName): void
     {
@@ -1498,8 +1433,6 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
      *
      * @param string $methodName The name of the called method.
      * @param array  $params     Array of passed parameters.
-     *
-     * @return ?array
      */
     protected function getCacheSettings($methodName, $params): ?array
     {

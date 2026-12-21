@@ -29,7 +29,7 @@
 
 namespace VuFind\Search;
 
-use function intval;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Helper to perform new items-related actions.
@@ -47,14 +47,14 @@ class NewItemsHelper
      *
      * @param array $config Configuration
      */
-    public function __construct(protected array $config)
-    {
+    public function __construct(
+        #[Autowire(config: 'searches', path: 'NewItem', default: [])]
+        protected array $config
+    ) {
     }
 
     /**
      * Get default setting (null to use regular default).
-     *
-     * @return ?string
      */
     public function getDefaultSort(): ?string
     {
@@ -63,8 +63,6 @@ class NewItemsHelper
 
     /**
      * Should we include facets in the new items search page?
-     *
-     * @return bool
      */
     public function includeFacets(): bool
     {
@@ -73,8 +71,6 @@ class NewItemsHelper
 
     /**
      * Get the hidden filter settings.
-     *
-     * @return array
      */
     public function getHiddenFilters(): array
     {
@@ -83,8 +79,6 @@ class NewItemsHelper
 
     /**
      * Get the maximum range setting (or return 0 for no limit).
-     *
-     * @return int
      */
     public function getMaxAge(): int
     {
@@ -93,8 +87,6 @@ class NewItemsHelper
 
     /**
      * Get method setting.
-     *
-     * @return string
      */
     public function getMethod(): string
     {
@@ -103,8 +95,6 @@ class NewItemsHelper
 
     /**
      * Get range settings.
-     *
-     * @return array
      */
     public function getRanges(): array
     {
@@ -114,7 +104,7 @@ class NewItemsHelper
         if (isset($this->config['ranges'])) {
             $tmp = explode(',', $this->config['ranges']);
             foreach ($tmp as $range) {
-                $range = intval($range);
+                $range = (int)($range);
                 if ($range > 0) {
                     $ranges[] = $range;
                 }
@@ -128,13 +118,11 @@ class NewItemsHelper
 
     /**
      * Get the result pages setting.
-     *
-     * @return int
      */
     public function getResultPages(): int
     {
         if (isset($this->config['result_pages'])) {
-            $resultPages = intval($this->config['result_pages']);
+            $resultPages = (int)($this->config['result_pages']);
             if ($resultPages < 1) {
                 $resultPages = 10;
             }
@@ -148,8 +136,6 @@ class NewItemsHelper
      * Get a Solr filter to limit to the specified number of days.
      *
      * @param int $range Days to search
-     *
-     * @return string
      */
     public function getSolrFilter(int $range): string
     {

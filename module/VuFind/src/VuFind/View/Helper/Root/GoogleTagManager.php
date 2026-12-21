@@ -59,8 +59,6 @@ class GoogleTagManager
 
     /**
      * Returns GTM code block meant for the <head> element.
-     *
-     * @return string
      */
     public function getHeadCode(): string
     {
@@ -81,8 +79,6 @@ class GoogleTagManager
 
     /**
      * Returns GTM code block meant for the <body> element.
-     *
-     * @return string
      */
     public function getBodyCode(): string
     {
@@ -100,8 +96,6 @@ class GoogleTagManager
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

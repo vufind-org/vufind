@@ -15,6 +15,7 @@
 namespace VuFind\Regex;
 
 use Exception;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function array_key_exists;
 
@@ -34,16 +35,16 @@ class Regex
      *
      * @param array $config Regular expression configuration
      */
-    public function __construct(protected array $config)
-    {
+    public function __construct(
+        #[Autowire(config: 'Regex')]
+        protected array $config
+    ) {
     }
 
     /**
      * Set the config to use.
      *
      * @param array $config Config (usually from Regex.yaml)
-     *
-     * @return void
      */
     public function setConfig(array $config): void
     {
@@ -57,7 +58,6 @@ class Regex
      * @param string $string    The string to test against
      * @param ?bool  $default   Boolean to return if the regex doesn't exist, or null to throw an error (default)
      *
-     * @return bool
      * @throws Exception        If the regex given as parameter does not exist and default is not set
      */
     public function matches(string $regexName, string $string, ?bool $default = null): bool

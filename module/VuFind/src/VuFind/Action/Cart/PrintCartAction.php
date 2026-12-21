@@ -37,7 +37,6 @@ use VuFind\ActionHelper\BulkActionHelper;
 use VuFind\ActionHelper\RedirectHelper;
 
 use function count;
-use function is_array;
 
 /**
  * Cart print action.
@@ -56,8 +55,6 @@ class PrintCartAction extends AbstractCartAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -67,9 +64,9 @@ class PrintCartAction extends AbstractCartAction
         $bulkActionHelper = $this->getHelper(BulkActionHelper::class);
         $ids = $bulkActionHelper->getSelectedIds($request);
 
-        if (!is_array($ids) || empty($ids)) {
+        if (!$ids) {
             return $bulkActionHelper->redirectToSource($request, $response, 'error', 'bulk_noitems_advice')
-                ?? $this->getHelper(RedirectHelper::class)->redirectToRoute($response, 'Cart/Home');
+                ?? $this->getHelper(RedirectHelper::class)->redirectToRoute($response, 'cart-home');
         }
 
         // Check if id limit is exceeded

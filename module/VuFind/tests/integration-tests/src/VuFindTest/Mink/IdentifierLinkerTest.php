@@ -42,8 +42,6 @@ class IdentifierLinkerTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Test identifier linker also works if first used on second page loaded via JS.
-     *
-     * @return void
      */
     public function testIdentifierLinksViaJS(): void
     {
@@ -64,7 +62,7 @@ class IdentifierLinkerTest extends \VuFindTest\Integration\MinkTestCase
         );
         $page = $session->getPage();
         $this->waitForPageLoad($page);
-        $this->unfindCss($page, '.identifierLink a');
+        $this->unFindCss($page, '.identifierLink a');
         $this->clickCss($page, '.page-next .page-link');
         $this->waitForPageLoad($page);
         $this->findCss($page, '.identifierLink a');

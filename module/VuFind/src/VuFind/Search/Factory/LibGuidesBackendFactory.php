@@ -34,7 +34,6 @@ use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
-use VuFind\Config\Config;
 use VuFindSearch\Backend\LibGuides\Backend;
 use VuFindSearch\Backend\LibGuides\Connector;
 use VuFindSearch\Backend\LibGuides\QueryBuilder;
@@ -53,8 +52,6 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
 {
     /**
      * Return the service name.
-     *
-     * @return string
      */
     protected function getServiceName(): string
     {
@@ -63,17 +60,13 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
 
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * LibGuides configuration.
-     *
-     * @var Config
      */
-    protected Config $libGuidesConfig;
+    protected array $libGuidesConfig;
 
     /**
      * Create an object.
@@ -88,9 +81,8 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
@@ -98,7 +90,7 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
     ) {
         $this->setup($container);
         $this->libGuidesConfig = $this->getService(\VuFind\Config\ConfigManagerInterface::class)
-            ->getConfigObject($this->getServiceName());
+            ->getConfigArray($this->getServiceName());
         if ($this->serviceLocator->has(\VuFind\Log\Logger::class)) {
             $this->logger = $this->getService(\VuFind\Log\Logger::class);
         }
@@ -111,12 +103,10 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
      * Create the LibGuides backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
-        $defaultSearch = $this->libGuidesConfig->General->defaultSearch ?? null;
+        $defaultSearch = $this->libGuidesConfig['General']['defaultSearch'] ?? null;
         $backend = new Backend(
             $connector,
             $this->createRecordCollectionFactory(),
@@ -129,27 +119,25 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the LibGuides connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
         // Load credentials:
-        $iid = $this->libGuidesConfig->General->iid ?? null;
+        $iid = $this->libGuidesConfig['General']['iid'] ?? null;
 
         // Pick version:
-        $ver = $this->libGuidesConfig->General->version ?? 1;
+        $ver = $this->libGuidesConfig['General']['version'] ?? 1;
 
         // Get base URI, if available:
-        $baseUrl = $this->libGuidesConfig->General->baseUrl ?? null;
+        $baseUrl = $this->libGuidesConfig['General']['baseUrl'] ?? null;
 
         // Optionally parse the resource description
-        $displayDescription = $this->libGuidesConfig->General->displayDescription ?? false;
+        $displayDescription = $this->libGuidesConfig['General']['displayDescription'] ?? false;
 
         // Create connector:
         $connector = new Connector(
             $iid,
-            $this->createHttpClient($this->libGuidesConfig->General->timeout ?? 30),
+            $this->createHttpClient($this->libGuidesConfig['General']['timeout'] ?? 30),
             $ver,
             $baseUrl,
             $displayDescription
@@ -160,8 +148,6 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the LibGuides query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -170,8 +156,6 @@ class LibGuidesBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {

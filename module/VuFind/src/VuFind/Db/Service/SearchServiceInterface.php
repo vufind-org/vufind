@@ -45,8 +45,6 @@ interface SearchServiceInterface extends DbServiceInterface
 {
     /**
      * Create a search entity.
-     *
-     * @return SearchEntityInterface
      */
     public function createEntity(): SearchEntityInterface;
 
@@ -57,7 +55,6 @@ interface SearchServiceInterface extends DbServiceInterface
      *
      * @param int $checksum Checksum
      *
-     * @return SearchEntityInterface
      * @throws Exception
      */
     public function createAndPersistEntityWithChecksum(int $checksum): SearchEntityInterface;
@@ -67,8 +64,6 @@ interface SearchServiceInterface extends DbServiceInterface
      *
      * @param string                       $sessionId Session ID of current user.
      * @param UserEntityInterface|int|null $userOrId  User entity or ID of current user (optional).
-     *
-     * @return void
      */
     public function destroySession(string $sessionId, UserEntityInterface|int|null $userOrId = null): void;
 
@@ -76,8 +71,6 @@ interface SearchServiceInterface extends DbServiceInterface
      * Get a SearchEntityInterface object by ID.
      *
      * @param int $id Search identifier
-     *
-     * @return ?SearchEntityInterface
      */
     public function getSearchById(int $id): ?SearchEntityInterface;
 
@@ -87,8 +80,6 @@ interface SearchServiceInterface extends DbServiceInterface
      * @param int                          $id        Search identifier
      * @param string                       $sessionId Session ID of current user.
      * @param UserEntityInterface|int|null $userOrId  User entity or ID of current user (optional).
-     *
-     * @return ?SearchEntityInterface
      */
     public function getSearchByIdAndOwner(
         int $id,
@@ -141,8 +132,6 @@ interface SearchServiceInterface extends DbServiceInterface
      * Delete a search entity.
      *
      * @param SearchEntityInterface|int $searchOrId Search entity object or ID to delete
-     *
-     * @return void
      */
     public function deleteSearch(SearchEntityInterface|int $searchOrId): void;
 }

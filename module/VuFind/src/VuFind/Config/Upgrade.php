@@ -35,6 +35,7 @@ use VuFind\Config\Location\ConfigDirectory;
 use VuFind\Config\Location\ConfigLocationInterface;
 use VuFind\Exception\FileAccess as FileAccessException;
 use VuFind\Log\LoggerAwareTrait;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 use function dirname;
@@ -57,8 +58,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Default full sections.
-     *
-     * @var array
      */
     protected array $defaultFullSections = [
         'Results', 'ResultsTop', 'Advanced', 'Author', 'CheckboxFacets',
@@ -68,36 +67,26 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Parsed old configurations.
-     *
-     * @var array
      */
     protected array $oldConfigs = [];
 
     /**
      * Processed new configurations.
-     *
-     * @var array
      */
     protected array $newConfigs = [];
 
     /**
      * Warnings generated during upgrade process.
-     *
-     * @var array
      */
     protected array $warnings = [];
 
     /**
      * Have we modified permissions.ini?
-     *
-     * @var bool
      */
     protected bool $permissionsModified = false;
 
     /**
      * If writing of configuration is enabled (disabled in tests).
-     *
-     * @var bool
      */
     protected bool $writeMode = true;
 
@@ -112,6 +101,7 @@ class Upgrade implements LoggerAwareInterface
      * @param PathResolver           $pathResolver  Path Resolver
      * @param ConfigManagerInterface $configManager Config Manager
      */
+    #[Autowire]
     public function __construct(
         protected PathResolver $pathResolver,
         protected ConfigManagerInterface $configManager,
@@ -122,8 +112,6 @@ class Upgrade implements LoggerAwareInterface
      * Set write mode.
      *
      * @param bool $writeMode Write mode (true for enabling and false for disabling writing)
-     *
-     * @return void
      */
     public function setWriteMode(bool $writeMode): void
     {
@@ -134,8 +122,6 @@ class Upgrade implements LoggerAwareInterface
      * Run through all of the necessary upgrading.
      *
      * @param string $newVersion Version to upgrade to
-     *
-     * @return void
      */
     public function run(string $newVersion): void
     {
@@ -149,10 +135,11 @@ class Upgrade implements LoggerAwareInterface
         // Load all old configurations:
         $this->loadConfigs();
 
-        // Upgrade them one by one and write the results to disk; order is
-        // important since in some cases, settings may migrate out of config.ini
-        // and into other files.
+        // Upgrade them one by one and write the results to disk; order is important since in some cases, settings may
+        // migrate out of config.ini and into other files.
         $this->applyOldSettings('searches');
+        $this->applyOldSettings('permissions');
+
         $this->upgradeConfig($newVersion);
         $this->upgradeFacetsAndCollection();
         $this->upgradeSearches();
@@ -178,8 +165,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Get processed configurations (used by test routines).
-     *
-     * @return array
      */
     public function getNewConfigs(): array
     {
@@ -188,8 +173,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Get warning strings generated during upgrade process.
-     *
-     * @return array
      */
     public function getWarnings(): array
     {
@@ -200,8 +183,6 @@ class Upgrade implements LoggerAwareInterface
      * Add a warning message.
      *
      * @param string $msg Warning message.
-     *
-     * @return void
      */
     protected function addWarning(string $msg): void
     {
@@ -209,34 +190,10 @@ class Upgrade implements LoggerAwareInterface
     }
 
     /**
-     * Support function -- merge the contents of two arrays parsed from ini files.
-     *
-     * @param array $config_ini The base config array.
-     * @param array $custom_ini Overrides to apply on top of the base array.
-     *
-     * @return array             The merged results.
-     *
-     * @deprecated
-     */
-    public static function iniMerge($config_ini, $custom_ini)
-    {
-        foreach ($custom_ini as $k => $v) {
-            // Make a recursive call if we need to merge array values into an
-            // existing key... otherwise just drop the value in place.
-            $config_ini[$k] = is_array($v) && isset($config_ini[$k])
-                ? self::iniMerge($config_ini[$k], $custom_ini[$k])
-                : $v;
-        }
-        return $config_ini;
-    }
-
-    /**
      * Move configuration that was renamed to new location.
      *
      * @param string $from Relative path of source
      * @param string $to   Relative path of destination
-     *
-     * @return void
      */
     protected function moveRenamedConfig(string $from, string $to): void
     {
@@ -262,8 +219,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Load all of the user's existing configurations.
-     *
-     * @return void
      */
     protected function loadConfigs(): void
     {
@@ -301,8 +256,6 @@ class Upgrade implements LoggerAwareInterface
      * @param string                   $name        Identifier for the configuration
      * @param ConfigLocationInterface  $newLocation Location of new configuration
      * @param ?ConfigLocationInterface $oldLocation Optional location of old configuration
-     *
-     * @return void
      */
     protected function registerConfigToUpgrade(
         string $name,
@@ -326,8 +279,6 @@ class Upgrade implements LoggerAwareInterface
      * @param string $configName   Name of the configuration being updated.
      * @param ?array $fullSections Array of section names that need to be fully
      * overridden (as opposed to overridden on a setting-by-setting basis).
-     *
-     * @return void
      */
     protected function applyOldSettings(string $configName, ?array $fullSections = null): void
     {
@@ -350,7 +301,6 @@ class Upgrade implements LoggerAwareInterface
      * @param bool   $forceCreation Force the creation of the config even if it does not exist yet.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function saveModifiedConfig(string $configName, bool $forceCreation = false): void
     {
@@ -390,8 +340,6 @@ class Upgrade implements LoggerAwareInterface
      *
      * @param string  $setting Name of setting in [Site] section to check.
      * @param ?string $default Default value to use if invalid option was found.
-     *
-     * @return void
      */
     protected function checkTheme(string $setting, ?string $default = null): void
     {
@@ -431,8 +379,6 @@ class Upgrade implements LoggerAwareInterface
      *
      * @param array  $config Configuration to check
      * @param string $site   Site name to check
-     *
-     * @return void
      */
     protected function checkObsoleteCoverOrReviewConfig(array $config, string $site): void
     {
@@ -454,7 +400,6 @@ class Upgrade implements LoggerAwareInterface
      * @param string $newVersion Version to upgrade to
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeConfig(string $newVersion): void
     {
@@ -493,7 +438,7 @@ class Upgrade implements LoggerAwareInterface
         }
         if (
             isset($newConfig['Content']['recordMap'])
-            && 'google' == strtolower($newConfig['Content']['recordMap'])
+            && 'google' === strtolower($newConfig['Content']['recordMap'])
         ) {
             unset($newConfig['Content']['recordMap']);
             unset($newConfig['Content']['googleMapApiKey']);
@@ -571,7 +516,7 @@ class Upgrade implements LoggerAwareInterface
                 = ['link' => $newConfig['Content']['GoogleOptions']];
         }
 
-        // Disable unused, obsolete settings:
+        // Remove unused, obsolete settings:
         unset($newConfig['Index']['local']);
         if (isset($newConfig['Cache']['umask'])) {
             unset($newConfig['Cache']['umask']);
@@ -580,16 +525,25 @@ class Upgrade implements LoggerAwareInterface
                 . 'if you need a custom umask, please configure it at the operating system level.'
             );
         }
+        unset($newConfig['Site']['loadInitialTabWithAjax']);
 
         // Warn the user if they are using an unsupported theme:
         $this->checkTheme('theme', 'sandal5');
         $this->checkTheme('mobile_theme', null);
 
+        // Warn the user if they are using a deprecated encryption algorithm:
+        if ($newConfig['Security']['legacyPbkdf2'] ?? true) {
+            $this->addWarning(
+                'Support for the "true" value of legacyPbkdf2 in config.ini is deprecated. '
+                . 'See https://vufind.org/wiki/configuration:pbkdf2 for important details.'
+            );
+        }
+
         // Translate legacy auth settings:
-        if (strtolower($newConfig['Authentication']['method']) == 'db') {
+        if (strtolower($newConfig['Authentication']['method']) === 'db') {
             $newConfig['Authentication']['method'] = 'Database';
         }
-        if (strtolower($newConfig['Authentication']['method']) == 'sip') {
+        if (strtolower($newConfig['Authentication']['method']) === 'sip') {
             $newConfig['Authentication']['method'] = 'SIP2';
         }
 
@@ -680,6 +634,38 @@ class Upgrade implements LoggerAwareInterface
             unset($newConfig['LDAP']['port']);
         }
 
+        // If obsolete image captcha settings are present, warn the user about their removal.
+        $captcha = $newConfig['Captcha'] ?? [];
+        if (
+            isset($captcha['image_fontSize'])
+            || isset($captcha['image_dotNoiseLevel'])
+            || isset($captcha['image_lineNoiseLevel'])
+        ) {
+            $this->addWarning(
+                'The image captcha settings in the [Captcha] section of config.ini have changed. Please review and'
+                . ' adjust as required.'
+            );
+        }
+
+        // Update citation format settings
+        if ($citationFormats = $newConfig['Record']['citation_formats'] ?? null) {
+            if (!($newConfig['Citation']['formats'] ?? null)) {
+                $newConfig['Citation']['formats'] = $citationFormats;
+            }
+            unset($newConfig['Record']['citation_formats']);
+        }
+
+        $this->applyOldSettings('RecordDataFormatter/DefaultRecord');
+        if ($subjectLimit = $newConfig['Record']['subjectLimit'] ?? null) {
+            unset($newConfig['Record']['subjectLimit']);
+            $this->newConfigs['RecordDataFormatter/DefaultRecord']['Field_Subjects'] = [
+                'truncateRows' => $subjectLimit,
+                'truncateTopToggle' => 30,
+                'truncateElement' => '.subject-line',
+            ];
+            $this->saveModifiedConfig('RecordDataFormatter/DefaultRecord', true);
+        }
+
         // Translate obsolete permission settings:
         $this->upgradeAdminPermissions();
 
@@ -692,8 +678,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Translate obsolete permission settings.
-     *
-     * @return void
      */
     protected function upgradeAdminPermissions(): void
     {
@@ -729,8 +713,6 @@ class Upgrade implements LoggerAwareInterface
      * @param array  $array Array to rewrite
      * @param string $old   Old key name
      * @param string $new   New key name
-     *
-     * @return array
      */
     protected function changeArrayKey(array $array, string $old, string $new): array
     {
@@ -750,8 +732,6 @@ class Upgrade implements LoggerAwareInterface
      *
      * @param string $old Old field name
      * @param string $new New field name
-     *
-     * @return void
      */
     protected function renameFacet(string $old, string $new): void
     {
@@ -781,7 +761,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade facets.ini and Collection.ini (since these are tied together).
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeFacetsAndCollection(): void
     {
@@ -808,7 +787,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade searches.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeSearches(): void
     {
@@ -844,7 +822,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade sms.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeSms(): void
     {
@@ -856,7 +833,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade EDS.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeEDS(): void
     {
@@ -867,7 +843,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade EPF.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeEPF(): void
     {
@@ -880,7 +855,6 @@ class Upgrade implements LoggerAwareInterface
      * @param string $configName Config name
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeEbsco(string $configName): void
     {
@@ -896,6 +870,10 @@ class Upgrade implements LoggerAwareInterface
 
         if (!str_contains($newBaseConfig['General']['default_view'], '_')) {
             $newBaseConfig['General']['default_view'] = 'list_' . $newBaseConfig['General']['default_view'];
+        }
+
+        if (($newBaseConfig['General']['show_restricted_view_warning'] ?? '') == '1') {
+            $newBaseConfig['General']['show_restricted_view_warning'] = 'result_list_top,record_view';
         }
 
         // Move several settings to RecordDataFormatter/EDS
@@ -958,8 +936,6 @@ class Upgrade implements LoggerAwareInterface
      * @param string $section                      Section to change
      * @param string $lineIdentifierKey            Identifier key to filter
      * @param string $lineIdentifierValue          Identifier value to filter
-     *
-     * @return void
      */
     protected function setEbscoItemFilter(
         array &$newRecordDataFormatterConfig,
@@ -980,7 +956,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade Summon.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradeSummon(): void
     {
@@ -1003,8 +978,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Translate obsolete permission settings.
-     *
-     * @return void
      */
     protected function upgradeSummonPermissions(): void
     {
@@ -1040,7 +1013,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade Primo.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradePrimo(): void
     {
@@ -1060,8 +1032,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Translate obsolete permission settings.
-     *
-     * @return void
      */
     protected function upgradePrimoPermissions(): void
     {
@@ -1073,7 +1043,7 @@ class Upgrade implements LoggerAwareInterface
         ) {
             $codes = $config['Institutions']['code'];
             $regex = $config['Institutions']['regex'];
-            if (count($regex) != count($codes)) {
+            if (count($regex) !== count($codes)) {
                 $this->addWarning(
                     'Mismatched code/regex counts in Primo.ini [Institutions].'
                 );
@@ -1096,7 +1066,7 @@ class Upgrade implements LoggerAwareInterface
                 $perm = "access.PrimoInstitution.$code";
                 $config['Institutions']["onCampusRule['$code']"] = $perm;
                 $permissions[$perm] = [
-                    'ipRegEx' => count($regexes) == 1 ? $regexes[0] : $regexes,
+                    'ipRegEx' => count($regexes) === 1 ? $regexes[0] : $regexes,
                     'permission' => $perm,
                 ];
                 $this->permissionsModified = true;
@@ -1113,8 +1083,6 @@ class Upgrade implements LoggerAwareInterface
 
     /**
      * Translate obsolete server settings.
-     *
-     * @return void
      */
     protected function upgradePrimoServerSettings(): void
     {
@@ -1148,8 +1116,6 @@ class Upgrade implements LoggerAwareInterface
      * being worked on and will be written to disk shortly), but we need to
      * modify the searches.ini/facets.ini settings in the oldConfigs property
      * (because they have not been processed yet).
-     *
-     * @return void
      */
     protected function upgradeShardSettings(): void
     {
@@ -1191,7 +1157,6 @@ class Upgrade implements LoggerAwareInterface
      * Upgrade permissionBehavior.ini.
      *
      * @throws FileAccessException
-     * @return void
      */
     protected function upgradePermissionBehavior(): void
     {

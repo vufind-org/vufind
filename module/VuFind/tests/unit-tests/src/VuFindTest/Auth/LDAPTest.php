@@ -31,7 +31,6 @@ namespace VuFindTest\Auth;
 
 use Laminas\Http\Request;
 use VuFind\Auth\LDAP;
-use VuFind\Config\Config;
 
 /**
  * LDAP authentication test class.
@@ -50,20 +49,16 @@ class LDAPTest extends \PHPUnit\Framework\TestCase
      * Get an authentication object.
      *
      * @param ?array $config Configuration to use (null for default)
-     *
-     * @return LDAP
      */
     public function getAuthObject(?array $config = null): LDAP
     {
         $obj = new LDAP($this->createMock(\VuFind\Auth\ILSAuthenticator::class));
-        $obj->setConfig(new Config($config ?? $this->getAuthConfig()));
+        $obj->setConfig($config ?? $this->getAuthConfig());
         return $obj;
     }
 
     /**
      * Get a working configuration for the LDAP object.
-     *
-     * @return array
      */
     public function getAuthConfig(): array
     {
@@ -77,8 +72,6 @@ class LDAPTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testWithMissingConfiguration.
-     *
-     * @return \Iterator
      */
     public static function configKeyProvider(): \Iterator
     {
@@ -91,8 +84,6 @@ class LDAPTest extends \PHPUnit\Framework\TestCase
      * Verify that missing configuration causes failure.
      *
      * @param string $key Configuration key to exclude
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('configKeyProvider')]
     public function testWithMissingConfiguration(string $key): void
@@ -106,8 +97,6 @@ class LDAPTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test case normalization of parameters.
-     *
-     * @return void
      */
     public function testCaseNormalization(): void
     {
@@ -129,8 +118,6 @@ class LDAPTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test account creation is disallowed.
-     *
-     * @return void
      */
     public function testCreateIsDisallowed(): void
     {
@@ -142,8 +129,6 @@ class LDAPTest extends \PHPUnit\Framework\TestCase
      * individual parameters so we can test different scenarios).
      *
      * @param array $overrides Associative array of parameters to override.
-     *
-     * @return Request
      */
     protected function getLoginRequest(array $overrides = []): Request
     {
@@ -157,8 +142,6 @@ class LDAPTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank username.
-     *
-     * @return void
      */
     public function testLoginWithBlankUsername(): void
     {
@@ -170,8 +153,6 @@ class LDAPTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test login with blank password.
-     *
-     * @return void
      */
     public function testLoginWithBlankPassword(): void
     {

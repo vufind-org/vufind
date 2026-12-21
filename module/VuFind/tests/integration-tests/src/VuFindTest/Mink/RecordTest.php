@@ -45,8 +45,6 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string $id       ID to load
      * @param bool   $encodeId Should we URL encode the ID?
-     *
-     * @return void
      */
     protected function tryRecordTabsOnId(string $id, bool $encodeId = true): void
     {
@@ -60,7 +58,7 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
         $staffViewTab = $this->findCss($page, '.record-tabs #tab-button-details');
         $this->assertEquals('Staff View', $staffViewTab->getText());
         $staffViewTab->click();
-        $this->assertEqualsWithTimeout(
+        $this->assertSameWithTimeout(
             $url . '/Details',
             [$session, 'getCurrentUrl']
         );
@@ -74,8 +72,6 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param string $id       ID to load
      * @param bool   $encodeId Should we URL encode the ID?
-     *
-     * @return void
      */
     protected function tryLoadingTabHashAndReturningToDefault(string $id, bool $encodeId = true): void
     {
@@ -102,8 +98,6 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that record tabs work with a "normal" ID.
-     *
-     * @return void
      */
     public function testRecordTabsOnNormalId(): void
     {
@@ -113,8 +107,6 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that record tabs work with an ID with a space in it.
-     *
-     * @return void
      */
     public function testRecordTabsOnSpacedId(): void
     {
@@ -126,8 +118,6 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that record tabs work with an ID with a plus in it.
-     *
-     * @return void
      */
     public function testRecordTabsOnPlusId(): void
     {
@@ -141,23 +131,7 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test that tabs work correctly with loadInitialTabWithAjax turned on.
-     *
-     * @return void
-     */
-    public function testLoadInitialTabWithAjax(): void
-    {
-        $this->changeConfigs(
-            ['config' => ['Site' => ['loadInitialTabWithAjax' => 1]]]
-        );
-        $this->tryRecordTabsOnId('testsample1');
-        $this->tryLoadingTabHashAndReturningToDefault('testsample2');
-    }
-
-    /**
      * Data provider for testPermalink().
-     *
-     * @return \Iterator
      */
     public static function permalinkProvider(): \Iterator
     {
@@ -171,8 +145,6 @@ class RecordTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param ?bool  $enabled Are permalinks enabled? (Null = use default config)
      * @param string $id      Record ID to test with
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('permalinkProvider')]
     public function testPermalink(?bool $enabled, $id = 'testbug1'): void

@@ -32,6 +32,7 @@ namespace VuFind\Record;
 use VuFind\Db\Entity\ResourceEntityInterface;
 use VuFind\Db\Service\ResourceServiceInterface;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Class for populating record rows in the resource table of the database.
@@ -53,6 +54,7 @@ class ResourcePopulator
      * @return void
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ResourceServiceInterface $resourceService,
         protected Loader $loader
     ) {
@@ -63,8 +65,6 @@ class ResourcePopulator
      * it does not.
      *
      * @param RecordDriver $driver Record driver
-     *
-     * @return ResourceEntityInterface
      */
     public function getOrCreateResourceForDriver(RecordDriver $driver): ResourceEntityInterface
     {
@@ -79,8 +79,6 @@ class ResourcePopulator
      *
      * @param string $id     Record id
      * @param string $source Record source
-     *
-     * @return ResourceEntityInterface
      */
     public function getOrCreateResourceForRecordId(string $id, string $source): ResourceEntityInterface
     {
@@ -93,13 +91,11 @@ class ResourcePopulator
      * the provided record driver.
      *
      * @param RecordDriver $driver Record driver
-     *
-     * @return ResourceEntityInterface
      */
     public function createResourceForDriver(RecordDriver $driver): ResourceEntityInterface
     {
         return $this->assignMetadata($this->resourceService->createEntity(), $driver)
-            ->setRecordId($driver->getUniqueId())
+            ->setRecordId($driver->getUniqueID())
             ->setSource($driver->getSourceIdentifier());
     }
 
@@ -109,8 +105,6 @@ class ResourcePopulator
      *
      * @param string $id     Record id
      * @param string $source Record source
-     *
-     * @return ResourceEntityInterface
      */
     public function createResourceForRecordId(string $id, string $source): ResourceEntityInterface
     {
@@ -121,8 +115,6 @@ class ResourcePopulator
      * Create and a ResourceEntityInterface object populated with data from the provided record driver.
      *
      * @param RecordDriver $driver Record driver
-     *
-     * @return ResourceEntityInterface
      */
     public function createAndPersistResourceForDriver(RecordDriver $driver): ResourceEntityInterface
     {
@@ -137,8 +129,6 @@ class ResourcePopulator
      *
      * @param string $id     Record id
      * @param string $source Record source
-     *
-     * @return ResourceEntityInterface
      */
     public function createAndPersistResourceForRecordId(string $id, string $source): ResourceEntityInterface
     {
@@ -152,8 +142,6 @@ class ResourcePopulator
      *
      * @param ResourceEntityInterface $resource The resource to populate
      * @param RecordDriver            $driver   The record driver to populate from
-     *
-     * @return ResourceEntityInterface
      */
     public function assignMetadata(ResourceEntityInterface $resource, RecordDriver $driver): ResourceEntityInterface
     {

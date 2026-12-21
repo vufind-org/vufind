@@ -5,7 +5,7 @@
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2024.
+ * Copyright (C) The National Library of Finland 2024-2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -30,6 +30,8 @@
 namespace VuFind\Navigation;
 
 use Symfony\Component\Yaml\Yaml;
+use VuFind\Section\SectionServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Admin menu.
@@ -43,14 +45,26 @@ use Symfony\Component\Yaml\Yaml;
 class AdminMenu extends AbstractMenu
 {
     /**
+     * Show Overdrive admin menu item?
+     */
+    protected bool $showOverdriveAdminMenu;
+
+    /**
      * Constructor.
      *
-     * @param array $sectionConfig          Menu configuration
-     * @param bool  $showOverdriveAdminMenu Show Overdrive admin menu item?
+     * @param SectionServiceInterface $sectionService  Section service
+     * @param array                   $sectionConfig   Section configuration
+     * @param array                   $config          Main configuration
+     * @param array                   $overdriveConfig Overdrive configuration
      */
     public function __construct(
+        SectionServiceInterface $sectionService,
+        #[Autowire(config: 'AdminMenu')]
         array $sectionConfig,
-        protected bool $showOverdriveAdminMenu
+        #[Autowire(config: 'config')]
+        array $config,
+        #[Autowire(config: 'Overdrive')]
+        array $overdriveConfig
     ) {
         $this->addRequiredSettings(
             [
@@ -59,13 +73,13 @@ class AdminMenu extends AbstractMenu
             ],
             self::ITEM_CONTEXT
         );
-        parent::__construct($sectionConfig);
+        parent::__construct($sectionService, $sectionConfig, $config);
+        $this->showOverdriveAdminMenu
+            = $overdriveConfig['Overdrive']['showOverdriveAdminMenu'] ?? false;
     }
 
     /**
      * Return context variables that can be used to render the section.
-     *
-     * @return array
      */
     public function getSectionContext(): array
     {
@@ -76,8 +90,6 @@ class AdminMenu extends AbstractMenu
 
     /**
      * Get default menu configuration.
-     *
-     * @return array
      */
     public static function getDefaultMenuConfig(): array
     {
@@ -126,8 +138,6 @@ class AdminMenu extends AbstractMenu
 
     /**
      * Check whether to show Overdrive admin menu item.
-     *
-     * @return bool
      */
     public function checkShowOverdrive(): bool
     {

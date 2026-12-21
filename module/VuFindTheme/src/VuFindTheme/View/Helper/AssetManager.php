@@ -33,7 +33,6 @@ use Laminas\View\Helper\HeadLink;
 use Laminas\View\Helper\HeadScript;
 use Laminas\View\Helper\HeadStyle;
 use Laminas\View\Helper\InlineScript;
-use Laminas\View\Helper\Url;
 use VuFindTheme\AssetPipeline;
 use VuFindTheme\ThemeInfo;
 
@@ -73,17 +72,15 @@ class AssetManager
 
     /**
      * Should we allow arbitrary attributes on scripts by default?
-     *
-     * @var bool
      */
-    protected bool $allowArbitraryScriptAttributesByDefault = false;
+    protected bool $allowArbitraryScriptAttributesByDefault = true;
 
     /**
      * Constructor.
      *
      * @param ThemeInfo     $themeInfo    Theme information service
      * @param AssetPipeline $pipeline     Asset pipeline helper
-     * @param Url           $url          Url view helper
+     * @param string        $baseUrlPath  Path part of the base URL
      * @param HeadLink      $headLink     HeadLink view helper
      * @param HeadStyle     $headStyle    HeadStyle view helper
      * @param InlineScript  $inlineScript InlineScript view helper
@@ -92,7 +89,7 @@ class AssetManager
     public function __construct(
         protected ThemeInfo $themeInfo,
         protected AssetPipeline $pipeline,
-        protected Url $url,
+        protected string $baseUrlPath,
         protected HeadLink $headLink,
         protected HeadStyle $headStyle,
         protected InlineScript $inlineScript,
@@ -108,8 +105,6 @@ class AssetManager
      * @param string $css        Raw CSS.
      * @param array  $attributes Extra attributes for style tag
      * @param array  $options    Additional options (supported: exclude_from_pipeline)
-     *
-     * @return static
      */
     public function appendStyleString(string $css, array $attributes = [], array $options = []): static
     {
@@ -122,11 +117,9 @@ class AssetManager
      *
      * @param string $href                  Stylesheet href
      * @param string $media                 Media
-     * @param string $conditionalStylesheet Any conditions
+     * @param string $conditionalStylesheet Any conditions (no longer supported, but exists for back-compatibility)
      * @param array  $extras                Array of extra attributes
      * @param array  $options               Additional options (supported: exclude_from_pipeline)
-     *
-     * @return void
      */
     public function appendStyleLink(
         string $href,
@@ -144,11 +137,9 @@ class AssetManager
      *
      * @param string $href                  Stylesheet href
      * @param string $media                 Media
-     * @param string $conditionalStylesheet Any conditions
+     * @param string $conditionalStylesheet Any conditions (no longer supported, but exists for back-compatibility)
      * @param array  $extras                Array of extra attributes
      * @param array  $options               Additional options (supported: exclude_from_pipeline)
-     *
-     * @return static
      */
     public function forcePrependStyleLink(
         string $href,
@@ -169,8 +160,6 @@ class AssetManager
 
     /**
      * Clear the list of styles and stylesheets.
-     *
-     * @return static
      */
     public function clearStyleList(): static
     {
@@ -186,12 +175,10 @@ class AssetManager
      *
      * @param HeadScript $helper  View helper to configure (note that InlineScript is a child of HeadScript)
      * @param array      $options Options array to evaluate
-     *
-     * @return ?bool
      */
     protected function applyArbitraryScriptAttributesOption(HeadScript $helper, array $options): ?bool
     {
-        $newValue = $options['allow_arbitrary_attributes'] ?? $this->allowArbitraryScriptAttributesByDefault;
+        $newValue = $this->allowArbitraryScriptAttributesByDefault;
         $resetValue = null;
         if ($helper->arbitraryAttributesAllowed() !== $newValue) {
             $helper->setAllowArbitraryAttributes($newValue);
@@ -206,9 +193,7 @@ class AssetManager
      * @param string $script   Script code
      * @param array  $attrs    Additional attributes for the script tag
      * @param string $position Position to output script (header or footer)
-     * @param array  $options  Additional options (supported: allow_arbitrary_attributes, exclude_from_pipeline)
-     *
-     * @return static
+     * @param array  $options  Additional options (supported: exclude_from_pipeline)
      */
     public function appendScriptString(
         string $script,
@@ -226,9 +211,7 @@ class AssetManager
      * @param string $src      Script src
      * @param array  $attrs    Additional attributes for the script tag
      * @param string $position Position to output script (header or footer)
-     * @param array  $options  Additional options (supported: allow_arbitrary_attributes, exclude_from_pipeline)
-     *
-     * @return static
+     * @param array  $options  Additional options (supported: exclude_from_pipeline)
      */
     public function appendScriptLink(
         string $src,
@@ -246,9 +229,7 @@ class AssetManager
      * @param string $src      Script src
      * @param array  $attrs    Additional attributes for the script tag
      * @param string $position Position to output script (header or footer)
-     * @param array  $options  Additional options (supported: allow_arbitrary_attributes, exclude_from_pipeline)
-     *
-     * @return static
+     * @param array  $options  Additional options (supported: exclude_from_pipeline)
      */
     public function forcePrependScriptLink(
         string $src,
@@ -272,9 +253,7 @@ class AssetManager
      * @param string $script   Script code
      * @param array  $attrs    Additional attributes for the script tag
      * @param string $position Position to output script (header or footer)
-     * @param array  $options  Additional options (supported: allow_arbitrary_attributes, exclude_from_pipeline)
-     *
-     * @return static
+     * @param array  $options  Additional options (supported: exclude_from_pipeline)
      */
     public function prependScriptString(
         string $script,
@@ -288,8 +267,6 @@ class AssetManager
 
     /**
      * Clear the list of scripts.
-     *
-     * @return static
      */
     public function clearScriptList(): static
     {
@@ -302,15 +279,13 @@ class AssetManager
      * the resource could not be found in a theme.
      *
      * @param string $relPath Relative path to find in theme
-     *
-     * @return ?string
      */
     protected function applyThemeToRelativePath(string $relPath): ?string
     {
         $details = $this->themeInfo->findContainingTheme($relPath, ThemeInfo::RETURN_ALL_DETAILS);
         if (!empty($details)) {
-            $url = ($this->url)('home') . "themes/{$details['theme']}/" . $relPath;
-            $url .= strstr($url, '?') ? '&_=' : '?_=';
+            $url = $this->baseUrlPath . "themes/{$details['theme']}/" . $relPath;
+            $url .= str_contains($url, '?') ? '&_=' : '?_=';
             $url .= filemtime($details['path']);
             return $url;
         }
@@ -322,8 +297,6 @@ class AssetManager
      * Return the HTML to output script assets in the requested position.
      *
      * @param mixed $position Position of assets (header or footer)
-     *
-     * @return string
      */
     protected function outputScriptAssets($position): string
     {
@@ -348,8 +321,6 @@ class AssetManager
 
     /**
      * Return the HTML to output style assets.
-     *
-     * @return string
      */
     protected function outputStyleAssets(): string
     {
@@ -365,7 +336,7 @@ class AssetManager
             $this->headLink->appendStylesheet(
                 $sheet['href'],
                 $sheet['media'],
-                $sheet['conditionalStylesheet'],
+                '',
                 $sheet['extras']
             );
         }
@@ -379,8 +350,6 @@ class AssetManager
 
     /**
      * Output the collected assets for the header.
-     *
-     * @return string
      */
     public function outputHeaderAssets(): string
     {
@@ -392,9 +361,7 @@ class AssetManager
      *
      * @param string $script  Script code
      * @param array  $attrs   Additional attributes for the script tag
-     * @param array  $options Additional options (supported option: allow_arbitrary_attributes)
-     *
-     * @return string
+     * @param array  $options Additional options (none supported at the moment)
      */
     public function outputInlineScriptString(
         string $script,
@@ -408,7 +375,7 @@ class AssetManager
         $type = $attrs['type'] ?? 'text/javascript';
         unset($attrs['type']);
         $this->inlineScript->setScript($script, $type, $attrs);
-        $result = ($this->inlineScript)();
+        $result = (string)($this->inlineScript)();
         if ($resetArbitraryAttributes !== null) {
             $this->inlineScript->setAllowArbitraryAttributes($resetArbitraryAttributes);
         }
@@ -420,9 +387,7 @@ class AssetManager
      *
      * @param string $src     Script src
      * @param array  $attrs   Additional attributes for the script tag
-     * @param array  $options Additional options (supported option: allow_arbitrary_attributes)
-     *
-     * @return string
+     * @param array  $options Additional options (none supported at the moment)
      */
     public function outputInlineScriptLink(
         string $src,
@@ -439,7 +404,7 @@ class AssetManager
         $type = $attrs['type'] ?? 'text/javascript';
         unset($attrs['type']);
         $this->inlineScript->setFile($src, $type, $attrs);
-        $result = ($this->inlineScript)();
+        $result = (string)($this->inlineScript)();
         if ($resetArbitraryAttributes !== null) {
             $this->inlineScript->setAllowArbitraryAttributes($resetArbitraryAttributes);
         }
@@ -448,8 +413,6 @@ class AssetManager
 
     /**
      * Output the collected assets for the footer.
-     *
-     * @return string
      */
     public function outputFooterAssets(): string
     {
@@ -458,8 +421,6 @@ class AssetManager
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

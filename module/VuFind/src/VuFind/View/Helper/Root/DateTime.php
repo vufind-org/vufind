@@ -50,7 +50,6 @@ class DateTime
      * @param \VuFind\Date\Converter $converter Date converter
      * @param Translate              $translate Translate view helper
      */
-    #[Autowire]
     public function __construct(
         protected \VuFind\Date\Converter $converter,
         #[Autowire(container: 'ViewHelperManager')]
@@ -109,8 +108,6 @@ class DateTime
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

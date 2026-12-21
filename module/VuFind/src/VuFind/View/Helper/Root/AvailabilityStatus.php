@@ -46,64 +46,46 @@ class AvailabilityStatus
 {
     /**
      * Html class for available items.
-     *
-     * @var string
      */
     protected string $classAvailable = 'text-success';
 
     /**
      * Html class for unavailable items.
-     *
-     * @var string
      */
     protected string $classUnavailable = 'text-danger';
 
     /**
      * Html class for items where status is uncertain.
-     *
-     * @var string
      */
     protected string $classUncertain = 'text-warning';
 
     /**
      * Html class for items where status is unknown.
-     *
-     * @var string
      */
     protected string $classUnknown = 'text-muted';
 
     /**
      * Icon for available items.
-     *
-     * @var string
      */
     protected string $iconAvailable = 'status-available';
 
     /**
      * Icon for unavailable items.
-     *
-     * @var string
      */
     protected string $iconUnavailable = 'status-unavailable';
 
     /**
      * Icon for items where status is uncertain.
-     *
-     * @var string
      */
     protected string $iconUncertain = 'status-uncertain';
 
     /**
      * Icon for items where status is unknown.
-     *
-     * @var string
      */
     protected string $iconUnknown = 'status-unknown';
 
     /**
      * Message cache.
-     *
-     * @var array
      */
     protected array $messageCache = [];
 
@@ -112,7 +94,7 @@ class AvailabilityStatus
      *
      * @param RendererInterface $view View renderer
      */
-    #[Autowire()]
+    #[Autowire]
     public function __construct(protected RendererInterface $view)
     {
     }
@@ -121,8 +103,6 @@ class AvailabilityStatus
      * Get html class for availability status.
      *
      * @param AvailabilityStatusInterface $availabilityStatus Availability Status
-     *
-     * @return string
      */
     public function getClass(AvailabilityStatusInterface $availabilityStatus): string
     {
@@ -142,8 +122,6 @@ class AvailabilityStatus
      * Get icon name for availability status.
      *
      * @param AvailabilityStatusInterface $availabilityStatus Availability Status
-     *
-     * @return string
      */
     public function getIcon(AvailabilityStatusInterface $availabilityStatus): string
     {
@@ -163,8 +141,6 @@ class AvailabilityStatus
      * Render ajax status.
      *
      * @param AvailabilityStatusInterface $availabilityStatus Availability Status
-     *
-     * @return string
      */
     public function renderStatusForAjaxResponse(AvailabilityStatusInterface $availabilityStatus): string
     {
@@ -185,8 +161,6 @@ class AvailabilityStatus
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {

@@ -30,14 +30,18 @@
 namespace VuFind\AjaxHandler;
 
 use Psr\Http\Message\ServerRequestInterface;
+use VuFind\Application\CurrentContext;
 use VuFind\Captcha\Service\CaptchaService;
 use VuFind\Config\AccountCapabilities;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\CommentsServiceInterface;
+use VuFind\Db\Service\PluginManager as DbServicePluginManager;
+use VuFind\Http\HttpStatus;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\Ratings\RatingsService;
 use VuFind\Record\Loader as RecordLoader;
 use VuFind\Record\ResourcePopulator;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function intval;
 
@@ -61,17 +65,17 @@ class CommentRecord extends AbstractBase implements TranslatorAwareInterface
      * @param CommentsServiceInterface $commentsService     Comments database service
      * @param CaptchaService           $captcha             Captcha service
      * @param ?UserEntityInterface     $user                Logged in user (or null)
-     * @param bool                     $enabled             Are comments enabled?
      * @param RecordLoader             $recordLoader        Record loader
      * @param AccountCapabilities      $accountCapabilities Account capabilities helper
      * @param RatingsService           $ratingsService      Ratings service
      */
     public function __construct(
         protected ResourcePopulator $resourcePopulator,
+        #[Autowire(container: DbServicePluginManager::class)]
         protected CommentsServiceInterface $commentsService,
         protected CaptchaService $captcha,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
         protected ?UserEntityInterface $user,
-        protected bool $enabled,
         protected RecordLoader $recordLoader,
         protected AccountCapabilities $accountCapabilities,
         protected RatingsService $ratingsService
@@ -106,17 +110,17 @@ class CommentRecord extends AbstractBase implements TranslatorAwareInterface
     public function handleRequest(ServerRequestInterface $request): array
     {
         // Make sure comments are enabled:
-        if (!$this->enabled) {
+        if ($this->accountCapabilities->getCommentSetting() === 'disabled') {
             return $this->formatResponse(
                 $this->translate('Comments disabled'),
-                self::STATUS_HTTP_BAD_REQUEST
+                HttpStatus::BAD_REQUEST
             );
         }
 
         if (!$this->user) {
             return $this->formatResponse(
                 $this->translate('You must be logged in first'),
-                self::STATUS_HTTP_NEED_AUTH
+                HttpStatus::NEED_AUTH
             );
         }
 
@@ -126,7 +130,7 @@ class CommentRecord extends AbstractBase implements TranslatorAwareInterface
         if (empty($id) || empty($comment)) {
             return $this->formatResponse(
                 $this->translate('bulk_error_missing'),
-                self::STATUS_HTTP_BAD_REQUEST
+                HttpStatus::BAD_REQUEST
             );
         }
         $driver = $this->recordLoader->load($id, $source, false);
@@ -134,7 +138,7 @@ class CommentRecord extends AbstractBase implements TranslatorAwareInterface
         if (!$this->checkCaptcha($request)) {
             return $this->formatResponse(
                 $this->translate('captcha_not_passed'),
-                self::STATUS_HTTP_FORBIDDEN
+                HttpStatus::FORBIDDEN
             );
         }
 

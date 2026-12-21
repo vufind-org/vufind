@@ -29,6 +29,8 @@
 
 namespace VuFind\Content;
 
+use VuFind\ServiceManager\Factory\Autowire;
+
 use function count;
 
 /**
@@ -87,30 +89,39 @@ class ObalkyKnihService implements
     /**
      * Constructor.
      *
-     * @param \VuFind\Config\Config $config Configuration for service
+     * @param array                                    $config       Configuration for service
+     * @param ?\Laminas\Cache\Storage\StorageInterface $cacheStorage Cache storage
      */
-    public function __construct(\VuFind\Config\Config $config)
-    {
+    public function __construct(
+        #[Autowire(config: 'obalkyknih', path: 'ObalkyKnih', default: [])]
+        array $config,
+        #[Autowire(container: \VuFind\Cache\Manager::class, service: 'object')]
+        ?\Laminas\Cache\Storage\StorageInterface $cacheStorage = null
+    ) {
         if (
-            !isset($config->base_url) || count($config->base_url) < 1
-            || !isset($config->books_endpoint)
+            !isset($config['base_url']) || count($config['base_url']) < 1
+            || !isset($config['books_endpoint'])
         ) {
             throw new \Exception(
                 'Configuration for ObalkyKnih.cz service is not valid'
             );
         }
-        $this->baseUrls = $config->base_url;
+        $this->baseUrls = $config['base_url'];
         $this->cacheLifetime = 1800;
-        $this->referrer = $config->referrer ?? null;
-        $this->sigla = $config->sigla ?? null;
-        foreach ($config->toArray() as $configItem => $configValue) {
+        $this->referrer = $config['referrer'] ?? null;
+        $this->sigla = $config['sigla'] ?? null;
+        foreach ($config as $configItem => $configValue) {
             $parts = explode('_', $configItem);
             if ($parts[1] ?? '' === 'endpoint') {
                 $this->endpoints[$parts[0]] = $configValue;
             }
         }
         $this->checkServersAvailability
-            = $config->checkServersAvailability ?? false;
+            = $config['checkServersAvailability'] ?? false;
+
+        if ($cacheStorage) {
+            $this->setCacheStorage($cacheStorage);
+        }
     }
 
     /**
@@ -153,8 +164,6 @@ class ObalkyKnihService implements
      * Get data from cache, or from service.
      *
      * @param array $ids Record identifiers
-     *
-     * @return \stdClass|null
      */
     public function getData(array $ids): ?\stdClass
     {
@@ -172,10 +181,7 @@ class ObalkyKnihService implements
      *
      * @param array $ids Record identifiers
      *
-     * @return \stdClass|null
      * @throws \Exception
-     *
-     * @SuppressWarnings(PHPMD.UnusedLocalVariable)
      */
     protected function getFromService(array $ids): ?\stdClass
     {
@@ -207,8 +213,6 @@ class ObalkyKnihService implements
      * Get query params for service.
      *
      * @param array $ids Record identifiers
-     *
-     * @return array
      */
     protected function getServiceQuery(array $ids): array
     {
@@ -244,8 +248,6 @@ class ObalkyKnihService implements
      * Create identifier of local record.
      *
      * @param string $recordid Record identifier
-     *
-     * @return string|null
      */
     protected function createLocalIdentifier(string $recordid): ?string
     {
@@ -258,8 +260,6 @@ class ObalkyKnihService implements
 
     /**
      * Get currently available base URL.
-     *
-     * @return string
      */
     protected function getBaseUrl(): string
     {
@@ -269,8 +269,6 @@ class ObalkyKnihService implements
 
     /**
      * Check base URLs and return the first available.
-     *
-     * @return string
      */
     protected function getAliveUrl(): string
     {

@@ -29,9 +29,9 @@
 
 namespace VuFindTest\View\Helper\Root;
 
-use Laminas\Stdlib\Parameters;
 use Laminas\View\Helper\EscapeHtml;
 use PHPUnit\Framework\MockObject\MockObject;
+use VuFind\Http\RouteHelper;
 use VuFind\Search\Memory;
 use VuFind\Search\Params\PluginManager;
 use VuFind\Search\Solr\Options;
@@ -69,12 +69,8 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock Solr Params object.
-     *
-     * @param array $requestArray Request array to populate Params from.
-     *
-     * @return MockObject&Params
      */
-    protected function getMockSolrParams(array $requestArray = []): MockObject&Params
+    protected function getMockSolrParams(): MockObject&Params
     {
         $solrOptions = $this->createMock(Options::class);
         $solrOptions->expects($this->once())->method('getSearchAction')->willReturn($this->searchRoute);
@@ -85,8 +81,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a mock Solr Results object.
-     *
-     * @return MockObject&Results
      */
     protected function getMockSolrResults(): MockObject&Results
     {
@@ -120,7 +114,12 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
         });
         $searchParams = $this->createMock(PluginManager::class);
         $searchParams->method('get')->with('Solr')->willReturn($solrParams);
-        return $this->getSearchMemoryViewHelper($memory, $url, $escapeHtml, $searchParams);
+        return $this->getSearchMemoryViewHelper(
+            $memory,
+            new RouteHelper(fn () => $url),
+            $escapeHtml,
+            $searchParams
+        );
     }
 
     /**
@@ -128,8 +127,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $query                Query to parse
      * @param array  $expectedRequestArray Expected request parameters to parse
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getLastSearchParamsProvider')]
     public function testGetLastSearchParams(
@@ -138,17 +135,14 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
     ): void {
         $memory = $this->createMock(Memory::class);
         $memory->expects($this->once())->method('retrieveSearch')->willReturn($this->searchBasePath . $query);
-        $solrParams = $this->getMockSolrParams($expectedRequestArray);
-        $expectedRequest = new Parameters($expectedRequestArray);
-        $solrParams->expects($this->once())->method('initFromRequest')->with($expectedRequest);
+        $solrParams = $this->getMockSolrParams();
+        $solrParams->expects($this->once())->method('initFromRequest')->with($expectedRequestArray);
         $helper = $this->getConfiguredHelper($solrParams, $memory);
         $this->assertEquals($solrParams, $helper->getLastSearchParams('Solr'));
     }
 
     /**
      * Test search memory helper's getLastSearchUrl() method with a saved search.
-     *
-     * @return void
      */
     public function testGetLastSearchUrlWithSavedSearch(): void
     {
@@ -161,8 +155,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search memory helper's getLastSearchUrl() method with no saved search.
-     *
-     * @return void
      */
     public function testGetLastSearchUrlWithoutSavedSearch(): void
     {
@@ -175,8 +167,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search memory helper's getLastSearchLink() method with a saved search.
-     *
-     * @return void
      */
     public function testGetLastSearchLinkWithSavedSearch(): void
     {
@@ -192,8 +182,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test search memory helper's getLastSearchLink() method with no saved search.
-     *
-     * @return void
      */
     public function testGetLastSearchLinkWithoutSavedSearch(): void
     {
@@ -206,8 +194,6 @@ class SearchMemoryTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetLastSearchParams().
-     *
-     * @return \Iterator
      */
     public static function getLastSearchParamsProvider(): \Iterator
     {

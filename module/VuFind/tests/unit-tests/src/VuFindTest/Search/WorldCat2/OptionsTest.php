@@ -29,7 +29,6 @@
 
 namespace VuFindTest\Search\WorldCat2;
 
-use VuFind\Config\Config;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Search\WorldCat2\Options;
 
@@ -46,8 +45,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test configured terms limit setting.
-     *
-     * @return void
      */
     public function testGetTermsLimitWithConfiguration(): void
     {
@@ -57,8 +54,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test default terms limit setting.
-     *
-     * @return void
      */
     public function testGetTermsLimitWithDefault(): void
     {
@@ -67,8 +62,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting search action.
-     *
-     * @return void
      */
     public function testGetSearchAction(): void
     {
@@ -77,8 +70,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting advanced search action.
-     *
-     * @return void
      */
     public function testGetAdvancedSearchAction(): void
     {
@@ -89,14 +80,10 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
      * Get Params object.
      *
      * @param array $config Configuration to get from config manager
-     *
-     * @return Options
      */
     protected function getOptions(array $config = []): Options
     {
         $mockConfigManager = $this->createMock(ConfigManagerInterface::class);
-        $configObj = new Config($config);
-        $mockConfigManager->method('getConfigObject')->willReturn($configObj);
         $mockConfigManager->method('getConfigArray')->willReturn($config);
         return new Options($mockConfigManager);
     }

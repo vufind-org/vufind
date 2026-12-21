@@ -34,7 +34,6 @@ use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
-use VuFind\Config\Config;
 use VuFind\Config\Feature\SecretTrait;
 use VuFindSearch\Backend\BrowZine\Backend;
 use VuFindSearch\Backend\BrowZine\Connector;
@@ -56,17 +55,13 @@ class BrowZineBackendFactory extends AbstractBackendFactory
 
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * BrowZine configuration.
-     *
-     * @var Config
      */
-    protected Config $browzineConfig;
+    protected array $browzineConfig;
 
     /**
      * Create an object.
@@ -81,9 +76,8 @@ class BrowZineBackendFactory extends AbstractBackendFactory
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
@@ -91,7 +85,7 @@ class BrowZineBackendFactory extends AbstractBackendFactory
     ) {
         $this->setup($container);
         $this->browzineConfig = $this->getService(\VuFind\Config\ConfigManagerInterface::class)
-            ->getConfigObject('BrowZine');
+            ->getConfigArray('BrowZine');
         if ($this->serviceLocator->has(\VuFind\Log\Logger::class)) {
             $this->logger = $this->getService(\VuFind\Log\Logger::class);
         }
@@ -106,8 +100,6 @@ class BrowZineBackendFactory extends AbstractBackendFactory
      * Create the Primo Central backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
@@ -119,25 +111,23 @@ class BrowZineBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Primo Central connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
-        $token = $this->getSecretFromConfig($this->browzineConfig?->General, 'access_token');
+        $token = $this->getSecretFromConfig($this->browzineConfig['General'] ?? [], 'access_token');
         // Validate configuration:
         if ($token === null) {
             throw new \Exception('Missing access token in BrowZine.ini');
         }
-        if (empty($this->browzineConfig->General->library_id)) {
+        if (empty($this->browzineConfig['General']['library_id'])) {
             throw new \Exception('Missing library ID in BrowZine.ini');
         }
 
         // Create connector:
         $connector = new Connector(
-            $this->createHttpClient($this->browzineConfig->General->timeout ?? 30),
+            $this->createHttpClient($this->browzineConfig['General']['timeout'] ?? 30),
             $token,
-            $this->browzineConfig->General->library_id
+            $this->browzineConfig['General']['library_id']
         );
         $connector->setLogger($this->logger);
         return $connector;
@@ -145,8 +135,6 @@ class BrowZineBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Primo query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -155,8 +143,6 @@ class BrowZineBackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {

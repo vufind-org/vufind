@@ -34,7 +34,6 @@ use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
-use VuFind\Config\Config;
 use VuFindSearch\Backend\Pazpar2\Backend;
 use VuFindSearch\Backend\Pazpar2\Connector;
 use VuFindSearch\Backend\Pazpar2\QueryBuilder;
@@ -53,17 +52,13 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
 {
     /**
      * Logger.
-     *
-     * @var LoggerInterface
      */
     protected LoggerInterface $logger;
 
     /**
      * VuFind configuration.
-     *
-     * @var Config
      */
-    protected Config $config;
+    protected array $config;
 
     /**
      * Create an object.
@@ -78,9 +73,8 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
      * @throws ServiceNotCreatedException if an exception is raised when
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function __invoke(
         ContainerInterface $container,
         $requestedName,
@@ -88,7 +82,7 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
     ) {
         $this->setup($container);
         $this->config = $this->getService(\VuFind\Config\ConfigManagerInterface::class)
-            ->getConfigObject('Pazpar2');
+            ->getConfigArray('Pazpar2');
         if ($this->serviceLocator->has(\VuFind\Log\Logger::class)) {
             $this->logger = $this->getService(\VuFind\Log\Logger::class);
         }
@@ -101,20 +95,18 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
      * Create the Pazpar2 backend.
      *
      * @param Connector $connector Connector
-     *
-     * @return Backend
      */
     protected function createBackend(Connector $connector): Backend
     {
         $backend = new Backend($connector, $this->createRecordCollectionFactory());
         $backend->setLogger($this->logger);
         $backend->setQueryBuilder($this->createQueryBuilder());
-        if (isset($this->config->General->max_query_time)) {
-            $backend->setMaxQueryTime($this->config->General->max_query_time);
+        if (isset($this->config['General']['max_query_time'])) {
+            $backend->setMaxQueryTime($this->config['General']['max_query_time']);
         }
-        if (isset($this->config->General->progress_target)) {
+        if (isset($this->config['General']['progress_target'])) {
             $backend->setSearchProgressTarget(
-                $this->config->General->progress_target
+                $this->config['General']['progress_target']
             );
         }
         return $backend;
@@ -122,13 +114,11 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Pazpar2 connector.
-     *
-     * @return Connector
      */
     protected function createConnector(): Connector
     {
         $connector = new Connector(
-            $this->config->General->base_url,
+            $this->config['General']['base_url'],
             $this->createHttpClient()
         );
         $connector->setLogger($this->logger);
@@ -137,8 +127,6 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the Pazpar2 query builder.
-     *
-     * @return QueryBuilder
      */
     protected function createQueryBuilder(): QueryBuilder
     {
@@ -147,8 +135,6 @@ class Pazpar2BackendFactory extends AbstractBackendFactory
 
     /**
      * Create the record collection factory.
-     *
-     * @return RecordCollectionFactory
      */
     protected function createRecordCollectionFactory(): RecordCollectionFactory
     {

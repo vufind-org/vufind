@@ -51,8 +51,6 @@ class TagsServiceTest extends \PHPUnit\Framework\TestCase
      *
      * @param int                $maxLength         Maximum tag length
      * @param ?ResourcePopulator $resourcePopulator Resource populator service (null for default mock)
-     *
-     * @return TagsService
      */
     public function getTagsService($maxLength = 64, ?ResourcePopulator $resourcePopulator = null): TagsService
     {
@@ -60,7 +58,7 @@ class TagsServiceTest extends \PHPUnit\Framework\TestCase
             $this->createMock(TagServiceInterface::class),
             $this->createMock(ResourceTagsService::class),
             $this->createMock(UserListServiceInterface::class),
-            $resourcePopulator ?? $this->createMock(ResourcePopulator::class),
+            $resourcePopulator ?? $this->createStub(ResourcePopulator::class),
             $maxLength
         );
     }

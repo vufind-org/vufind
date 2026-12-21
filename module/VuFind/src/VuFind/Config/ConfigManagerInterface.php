@@ -53,8 +53,6 @@ interface ConfigManagerInterface
      * directory; e.g. "config" or "RecordDataFormatter/EDS")
      * @param bool   $forceReload    If cache should be ignored
      * @param bool   $useLocalConfig Use local configuration if available
-     *
-     * @return mixed
      */
     public function getConfig(string $configName, bool $forceReload = false, bool $useLocalConfig = true): mixed;
 
@@ -65,8 +63,6 @@ interface ConfigManagerInterface
      * directory; e.g. "config" or "RecordDataFormatter/EDS")
      * @param bool   $forceReload    If cache should be ignored
      * @param bool   $useLocalConfig Use local configuration if available
-     *
-     * @return array
      */
     public function getConfigArray(string $configName, bool $forceReload = false, bool $useLocalConfig = true): array;
 
@@ -78,21 +74,9 @@ interface ConfigManagerInterface
      * @param bool   $forceReload    If cache should be ignored
      * @param bool   $useLocalConfig Use local configuration if available
      *
-     * @return Config
+     * @deprecated Use getConfigArray()
      */
     public function getConfigObject(string $configName, bool $forceReload = false, bool $useLocalConfig = true): Config;
-
-    /**
-     * Get config in PluginManager style.
-     *
-     * @param string $name    Service name of plugin to retrieve.
-     * @param ?array $options Options to use when creating the instance.
-     *
-     * @return mixed
-     *
-     * @deprecated Use getConfigArray, getConfigObject or getConfig instead
-     */
-    public function get($name, ?array $options = null);
 
     /**
      * Load config from a specific location.
@@ -100,8 +84,6 @@ interface ConfigManagerInterface
      * @param ConfigLocationInterface $configLocation     Config location
      * @param bool                    $handleParentConfig If parent configuration should be handled
      * @param bool                    $forceReload        If cache should be ignored
-     *
-     * @return mixed
      */
     public function loadConfigFromLocation(
         ConfigLocationInterface $configLocation,
@@ -116,8 +98,6 @@ interface ConfigManagerInterface
      * @param array|string             $config              Configuration
      * @param ?ConfigLocationInterface $baseLocation        Optional base location that can provide additional
      * structure (e.g. comments)
-     *
-     * @return void
      */
     public function writeConfig(
         ConfigLocationInterface $destinationLocation,

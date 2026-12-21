@@ -45,8 +45,6 @@ class ExternalSearchTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for.
-     *
-     * @return Generator
      */
     public static function dataProvider(): Generator
     {
@@ -79,8 +77,6 @@ class ExternalSearchTest extends \PHPUnit\Framework\TestCase
      * @param string  $lookfor      Search query
      * @param string  $expectedUrl  Expected URL
      * @param ?string $lookforParam Name of query parameter holding $lookfor value (null for default)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProvider')]
     public function testRecommend(
@@ -92,8 +88,7 @@ class ExternalSearchTest extends \PHPUnit\Framework\TestCase
     ): void {
         $rec = new ExternalSearch();
         $rec->setConfig($label . ':' . $template . ($lookforParam ? ":$lookforParam" : ''));
-        $params = new \Laminas\Stdlib\Parameters();
-        $params->set($lookforParam ?? 'lookfor', $lookfor);
+        $params = [$lookforParam ?? 'lookfor' => $lookfor];
         $rec->init(
             $this->createMock(\VuFind\Search\Solr\Params::class),
             $params

@@ -93,8 +93,6 @@ class SortFacetList implements \VuFind\I18n\HasSorterInterface
      *
      * @param array  $values Facet value array
      * @param string $format Format string
-     *
-     * @return string
      */
     protected function facetValueToString(array $values, string $format): string
     {

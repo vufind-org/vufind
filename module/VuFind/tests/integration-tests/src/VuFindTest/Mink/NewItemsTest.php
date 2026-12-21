@@ -31,6 +31,7 @@ namespace VuFindTest\Mink;
 
 use Behat\Mink\Element\Element;
 use Behat\Mink\Session;
+use VuFind\Http\GuzzleService;
 use VuFindTest\Feature\DemoDriverTestTrait;
 
 /**
@@ -50,8 +51,6 @@ class NewItemsTest extends \VuFindTest\Integration\MinkTestCase
      * Load the new item page.
      *
      * @param Session $session Mink session
-     *
-     * @return Element
      */
     protected function loadNewItemPage(Session $session): Element
     {
@@ -64,8 +63,6 @@ class NewItemsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param int    $buttonIndex    Index of range button to press
      * @param string $expectedRanges Expected text of the range select buttons
-     *
-     * @return Element
      */
     protected function submitNewItemSearch(
         int $buttonIndex = 1,
@@ -86,8 +83,6 @@ class NewItemsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that pagination works as expected in new items.
-     *
-     * @return void
      */
     public function testSolrDrivenNewItemsPagination(): void
     {
@@ -118,9 +113,30 @@ class NewItemsTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Test that RSS works as expected for new items.
+     */
+    public function testSolrDrivenNewItemsRssFeed(): void
+    {
+        $this->changeConfigs(
+            [
+                'searches' => [
+                    'NewItem' => [
+                        'method' => 'solr',
+                    ],
+                ],
+            ]
+        );
+        $http = new GuzzleService([]);
+        $response = $http->get($this->getVuFindUrl('/Search/NewItem?range=1&view=rss'));
+        $body = (string)$response->getBody();
+        $xml = simplexml_load_string($body);
+        $this->assertEquals('New Items', $xml->channel->title);
+        $this->assertEquals('Showing 1 - 20 results of 20', $xml->channel->description);
+        $this->assertCount(20, $xml->channel->item);
+    }
+
+    /**
      * Test that Solr-powered new items work as expected (using non-default range settings).
-     *
-     * @return void
      */
     public function testSolrDrivenNewItemsWithNonDefaultRanges(): void
     {
@@ -182,8 +198,6 @@ class NewItemsTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test that when disabled a 'Page not found' message is shown and status
      * code 404 is returned.
-     *
-     * @return void
      */
     public function testDisabledPage(): void
     {

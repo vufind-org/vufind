@@ -54,8 +54,6 @@ trait AutowireTrait
      *
      * @param class-string<T>    $class     Class to build
      * @param ContainerInterface $container Container to populate
-     *
-     * @return void
      */
     protected function addMissingContainersToContainer(string $class, ContainerInterface $container): void
     {
@@ -68,9 +66,6 @@ trait AutowireTrait
 
         // Nothing to do if there are no constructor parameters:
         $reflectionParameters = $constructor->getParameters();
-        if (empty($reflectionParameters)) {
-            return;
-        }
 
         // Check for containers in constructor parameter attributes:
         foreach ($reflectionParameters as $reflectionParameter) {

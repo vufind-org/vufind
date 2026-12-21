@@ -29,8 +29,8 @@
 
 namespace VuFind\View\Helper\Root;
 
-use Laminas\View\Renderer\RendererInterface;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function in_array;
 
@@ -47,8 +47,6 @@ class IdentifierLinker
 {
     /**
      * Instance counter (used for keeping track of records).
-     *
-     * @var int
      */
     protected int $counter = 0;
 
@@ -62,13 +60,11 @@ class IdentifierLinker
     /**
      * Constructor.
      *
-     * @param Context           $contextHelper Context helper
-     * @param RendererInterface $view          View renderer
-     * @param array             $config        Identifier-based linking configuration settings
+     * @param TemplateRendererInterface $templateRenderer Template renderer
+     * @param array                     $config           Identifier-based linking configuration settings
      */
     public function __construct(
-        protected Context $contextHelper,
-        protected RendererInterface $view,
+        protected TemplateRendererInterface $templateRenderer,
         protected array $config = []
     ) {
         if (!empty($config['supportedIdentifiers'])) {
@@ -81,8 +77,6 @@ class IdentifierLinker
      *
      * @param RecordDriver $driver  The current record driver
      * @param string       $context Display context ('results', 'record' or 'holdings')
-     *
-     * @return string
      */
     public function __invoke(RecordDriver $driver, string $context): string
     {
@@ -93,8 +87,6 @@ class IdentifierLinker
      * Get all available identifiers.
      *
      * @param RecordDriver $driver The current record driver
-     *
-     * @return array
      */
     protected function getIdentifiers(RecordDriver $driver): array
     {
@@ -115,8 +107,6 @@ class IdentifierLinker
      * Render the identifier links template.
      *
      * @param RecordDriver $driver The current record driver
-     *
-     * @return string
      */
     protected function renderTemplate(RecordDriver $driver): string
     {
@@ -125,8 +115,11 @@ class IdentifierLinker
         $params = $this->getIdentifiers($driver) + compact('instance');
 
         // Render the subtemplate:
-        return ($this->contextHelper)($this->view)
-            ->renderInContext('Helpers/identifierLinks.phtml', $params);
+        return $this->templateRenderer->renderTemplateAsString(
+            template: 'Helpers/identifierLinks.phtml',
+            params: $params,
+            rootContext: true
+        );
     }
 
     /**
@@ -134,8 +127,6 @@ class IdentifierLinker
      * the specified context?
      *
      * @param string $context Display context ('results', 'record' or 'holdings')
-     *
-     * @return bool
      */
     protected function checkContext(string $context): bool
     {
@@ -152,7 +143,7 @@ class IdentifierLinker
 
         // If we got this far, use the defaults -- true for results, false for
         // everywhere else.
-        return $context == 'results';
+        return $context === 'results';
     }
 
     /**
@@ -160,8 +151,6 @@ class IdentifierLinker
      *
      * @param RecordDriver $driver  The current record driver
      * @param string       $context Display context ('results', 'record' or 'holdings')
-     *
-     * @return bool
      */
     protected function isActive(RecordDriver $driver, string $context): bool
     {

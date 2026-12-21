@@ -32,6 +32,7 @@ namespace VuFind\RecordTab;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\RecordDriver\AbstractBase as AbstractRecordDriver;
 use VuFind\RecordTab\PluginManager as RecordTabPluginManager;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function in_array;
 
@@ -48,40 +49,23 @@ class TabManager
 {
     /**
      * Settings for different tab contexts.
-     *
-     * @var array
      */
     protected array $contextSettings = [
         'record' => [
             'configFile' => 'RecordTabs',
-            'legacyConfigSection' => 'recorddriver_tabs',
         ],
         'collection' => [
             'configFile' => 'CollectionTabs',
-            'legacyConfigSection' => 'recorddriver_collection_tabs',
         ],
     ];
 
     /**
      * Tab configurations.
-     *
-     * @var array
      */
     protected array $config = [];
 
     /**
-     * Overall framework configuration (legacy way for fetching configurations).
-     *
-     * @var array
-     *
-     * @deprecated
-     */
-    protected array $legacyConfig;
-
-    /**
      * Current active context (defaults to 'record').
-     *
-     * @var string
      */
     protected string $context = 'record';
 
@@ -90,15 +74,12 @@ class TabManager
      *
      * @param RecordTabPluginManager $recordTabPluginManager RecordTab plugin manager
      * @param ConfigManagerInterface $configManager          Configuration manager
-     * @param array                  $legacyConfig           Overall framework configuration
-     * (legacy way for fetching configurations).
      */
+    #[Autowire]
     public function __construct(
         protected RecordTabPluginManager $recordTabPluginManager,
         protected ConfigManagerInterface $configManager,
-        array $legacyConfig = []
     ) {
-        $this->legacyConfig = $legacyConfig;
         // Initialize default context.
         $this->initializeCurrentContext();
     }
@@ -108,7 +89,6 @@ class TabManager
      *
      * @param string $context Context to initialize
      *
-     * @return void
      * @throws \Exception
      */
     public function setContext(string $context): void
@@ -122,28 +102,12 @@ class TabManager
 
     /**
      * Initialize the current context (if not already initialized).
-     *
-     * @return void
      */
     protected function initializeCurrentContext(): void
     {
-        if (!isset($this->config[$this->context])) {
-            $key = $this->contextSettings[$this->context]['legacyConfigSection']
-                ?? 'recorddriver_tabs';
-            $legacyConfig = $this->legacyConfig['vufind'][$key] ?? [];
-            $configFile = $this->contextSettings[$this->context]['configFile'];
-            if (!empty($legacyConfig)) {
-                trigger_error(
-                    'Using deprecated way of fetching tab configuration! ' .
-                    'Use ' . $configFile . '.ini instead.',
-                    E_USER_WARNING
-                );
-            }
-            $iniConfig = $this->configManager->getConfigArray(
-                $configFile
-            );
-            $this->config[$this->context] = array_merge($legacyConfig, $iniConfig);
-        }
+        $this->config[$this->context] ??= $this->configManager->getConfigArray(
+            $this->contextSettings[$this->context]['configFile']
+        );
     }
 
     /**
@@ -154,8 +118,6 @@ class TabManager
      * @param AbstractRecordDriver $driver  Record driver
      * @param string               $setting Key to load from configuration
      * @param array|string|null    $default Default to use if no setting found
-     *
-     * @return array|string|null
      */
     protected function getConfigByClass(
         AbstractRecordDriver $driver,
@@ -180,8 +142,6 @@ class TabManager
      * the provided tab configuration array.
      *
      * @param AbstractRecordDriver $driver Record driver
-     *
-     * @return array
      */
     protected function getTabServiceNames(AbstractRecordDriver $driver): array
     {
@@ -192,8 +152,6 @@ class TabManager
      * Get an array of tabs names configured to load via AJAX in the background.
      *
      * @param AbstractRecordDriver $driver Record driver
-     *
-     * @return array
      */
     public function getBackgroundTabNames(AbstractRecordDriver $driver): array
     {
@@ -203,8 +161,6 @@ class TabManager
     /**
      * Get an array of extra JS scripts by looking up the provided record driver in
      * the provided tab configuration array.
-     *
-     * @return array
      */
     public function getExtraScripts(): array
     {
@@ -220,8 +176,6 @@ class TabManager
      * from getTabsForRecord()).
      * @param ?string              $fallback Fallback to use if no tab specified
      * or matched.
-     *
-     * @return string
      */
     public function getDefaultTabForRecord(
         AbstractRecordDriver $driver,
@@ -254,8 +208,6 @@ class TabManager
      * @param ?\Laminas\Http\Request $request  User request (optional)
      * @param ?string                $fallback Fallback default tab to use if no
      * tab specified or matched.
-     *
-     * @return array
      */
     public function getTabDetailsForRecord(
         AbstractRecordDriver $driver,

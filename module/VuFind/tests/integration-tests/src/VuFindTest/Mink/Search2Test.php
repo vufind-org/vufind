@@ -42,8 +42,6 @@ class Search2Test extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Test that out of range search results page detection redirects to the right place.
-     *
-     * @return void
      */
     public function testOutOfRangePageDetection(): void
     {
@@ -53,6 +51,9 @@ class Search2Test extends \VuFindTest\Integration\MinkTestCase
         $page = $session->getPage();
         $this->waitForPageLoad($page);
         // We should have ended up on page 1!
-        $this->assertStringEndsWith('/Search2/Results?lookfor=id:testbug2&page=1', $session->getCurrentUrl());
+        $this->assertStringEndsWith(
+            '/Search2/Results?lookfor=' . urlencode('id:testbug2') . '&page=1',
+            $session->getCurrentUrl()
+        );
     }
 }

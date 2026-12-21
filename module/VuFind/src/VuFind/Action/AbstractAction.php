@@ -49,74 +49,57 @@ use VuFind\Session\Settings as SessionSettings;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:hierarchy_components Wiki
  */
-abstract class AbstractAction implements ActionInterface
+abstract class AbstractAction implements ActionInterface, AccessPermissionInterface
 {
     /**
      * Current request.
-     *
-     * @var ?ServerRequestInterface $request
      */
     protected ?ServerRequestInterface $request = null;
 
     /**
      * Current response.
-     *
-     * @var ?ResponseInterface $response
      */
     protected ?ResponseInterface $response = null;
 
     /**
      * Route helper.
-     *
-     * @var ?RouteHelper
      */
     protected ?RouteHelper $routeHelper = null;
 
     /**
      * Action helper plugin manager.
-     *
-     * @var ?HelperPluginManager
      */
     protected ?HelperPluginManager $helperPluginManager = null;
 
     /**
      * Session settings.
-     *
-     * @var ?SessionSettings
      */
     protected ?SessionSettings $sessionSettings = null;
 
     /**
      * Permission that must be granted to access this action (false for no restriction, null to use configured default
      * (which is usually the same as false)).
-     *
-     * @var string|bool|null
      */
-    protected $accessPermission = null;
+    protected string|false|null $accessPermission = null;
 
     /**
      * Behavior when access is denied (used unless overridden through permissionBehavior.ini). Valid values are
      * 'promptLogin' and 'exception'. Leave at null to use the defaultDeniedActionBehavior set in
      * permissionBehavior.ini (normally 'promptLogin' unless changed).
-     *
-     * @var ?string
      */
-    protected $accessDeniedBehavior = null;
+    protected ?string $accessDeniedBehavior = null;
 
     /**
      * Constructor.
      */
     public function __construct()
     {
-        $this->init();
     }
 
     /**
      * Set helper plugin manager.
      *
      * @param HelperPluginManager $helperPluginManager Helper plugin manager
-     *
-     * @return static
      */
     public function setHelperPluginManager(HelperPluginManager $helperPluginManager): static
     {
@@ -128,8 +111,6 @@ abstract class AbstractAction implements ActionInterface
      * Set route helper.
      *
      * @param RouteHelper $routeHelper Route helper
-     *
-     * @return static
      */
     public function setRouteHelper(RouteHelper $routeHelper): static
     {
@@ -141,8 +122,6 @@ abstract class AbstractAction implements ActionInterface
      * Set session settings.
      *
      * @param SessionSettings $sessionSettings Session settings
-     *
-     * @return static
      */
     public function setSessionSettings(SessionSettings $sessionSettings): static
     {
@@ -151,12 +130,56 @@ abstract class AbstractAction implements ActionInterface
     }
 
     /**
+     * Get access permission.
+     *
+     * @see AbstractAction::$accessPermission
+     */
+    public function getAccessPermission(): string|false|null
+    {
+        return $this->accessPermission;
+    }
+
+    /**
+     * Set access permission.
+     *
+     * @param string|false|null $permission Permission to require
+     *
+     * @see AbstractAction::$accessPermission
+     */
+    public function setAccessPermission(string|false|null $permission): static
+    {
+        $this->accessPermission = $permission;
+        return $this;
+    }
+
+    /**
+     * Get access denied behavior.
+     *
+     * @see AbstractAction::$accessDeniedBehavior
+     */
+    public function getAccessDeniedBehavior(): ?string
+    {
+        return $this->accessDeniedBehavior;
+    }
+
+    /**
+     * Set access denied behavior.
+     *
+     * @param ?string $behavior Access denied behavior
+     *
+     * @see AbstractAction::$accessDeniedBehavior
+     */
+    public function setAccessDeniedBehavior(?string $behavior): static
+    {
+        $this->accessDeniedBehavior = $behavior;
+        return $this;
+    }
+
+    /**
      * Invoke the action.
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function __invoke(
         ServerRequestInterface $request,
@@ -164,10 +187,24 @@ abstract class AbstractAction implements ActionInterface
     ): ResponseInterface {
         $this->request = $request;
         $this->response = $response;
+
+        $this->init();
+
         try {
+            $this->configureDefaultAccessPermission();
+
+            if ($actionConfigResponse = $this->validateActionConfig($request, $response)) {
+                return $actionConfigResponse;
+            }
+
             if ($accessDeniedResponse = $this->validateAccessPermission()) {
                 return $accessDeniedResponse;
             }
+
+            if ($preprocessResponse = $this->preprocessRequest($request, $response)) {
+                return $preprocessResponse;
+            }
+
             return $this->action($request, $response);
         } catch (Throwable $exception) {
             return $this->handleException($exception);
@@ -176,12 +213,46 @@ abstract class AbstractAction implements ActionInterface
 
     /**
      * Initialize the action.
-     *
-     * @return void
      */
     protected function init(): void
     {
-        // This function is called after constructor for any initialization required.
+        // This function is called in the beginning of action invocation for any initialization required.
+    }
+
+    /**
+     * Check that everything is in order for the action to be executed.
+     *
+     * This method is executed in the very beginning of the action invocation before any permission checks etc.
+     * It is meant for technical checks such as route-based configuration being correctly applied.
+     * It may return a suitable response or throw an exception if there are issues.
+     *
+     * @param ServerRequestInterface $request  Request
+     * @param ResponseInterface      $response Response
+     */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    protected function validateActionConfig(
+        ServerRequestInterface $request,
+        ResponseInterface $response
+    ): ?ResponseInterface {
+        return null;
+    }
+
+    /**
+     * Preprocess a request before the actual action is executed.
+     *
+     * This method is executed just before the actual action (i.e. after permission checks etc.).
+     * It is meant for preprocessing of requests in a shared base class of multiple actions.
+     * It may return a suitable response or throw an exception if there are issues.
+     *
+     * @param ServerRequestInterface $request  Request
+     * @param ResponseInterface      $response Response
+     */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    protected function preprocessRequest(
+        ServerRequestInterface $request,
+        ResponseInterface $response
+    ): ?ResponseInterface {
+        return null;
     }
 
     /**
@@ -189,8 +260,6 @@ abstract class AbstractAction implements ActionInterface
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     abstract protected function action(
         ServerRequestInterface $request,
@@ -214,8 +283,6 @@ abstract class AbstractAction implements ActionInterface
      * Handle an exception during action.
      *
      * @param Throwable $exception Exception
-     *
-     * @return ResponseInterface
      */
     protected function handleException(Throwable $exception): ResponseInterface
     {
@@ -225,8 +292,6 @@ abstract class AbstractAction implements ActionInterface
 
     /**
      * Check if method is POST.
-     *
-     * @return bool
      */
     protected function isPost(): bool
     {
@@ -236,13 +301,20 @@ abstract class AbstractAction implements ActionInterface
     /**
      * Get a parameter from POST fields or query string.
      *
-     * @param string            $param   Param name
-     * @param array|string|null $default Default value
-     *
-     * @return array|string|null
+     * @param string            $param       Param name
+     * @param array|string|null $default     Default value
+     * @param bool              $preferQuery Prefer query param if both POST and query param is available?
      */
-    protected function getPostOrQueryParam(string $param, array|string|null $default = null): array|string|null
-    {
+    protected function getPostOrQueryParam(
+        string $param,
+        array|string|null $default = null,
+        bool $preferQuery = false
+    ): array|string|null {
+        if ($preferQuery) {
+            return $this->getQueryParam($param)
+                ?? $this->getPostParam($param)
+                ?? $default;
+        }
         return $this->getPostParam($param)
             ?? $this->getQueryParam($param)
             ?? $default;
@@ -253,8 +325,6 @@ abstract class AbstractAction implements ActionInterface
      *
      * @param string            $param   Param name
      * @param array|string|null $default Default value
-     *
-     * @return array|string|null
      */
     protected function getPostParam(string $param, array|string|null $default = null): array|string|null
     {
@@ -266,8 +336,6 @@ abstract class AbstractAction implements ActionInterface
      *
      * @param string            $param   Param name
      * @param array|string|null $default Default value
-     *
-     * @return array|string|null
      */
     protected function getQueryParam(string $param, array|string|null $default = null): array|string|null
     {
@@ -279,8 +347,6 @@ abstract class AbstractAction implements ActionInterface
      *
      * @param string            $param   Param name
      * @param array|string|null $default Default value
-     *
-     * @return array|string|null
      */
     protected function getRouteParam(string $param, array|string|null $default = null): array|string|null
     {
@@ -306,8 +372,6 @@ abstract class AbstractAction implements ActionInterface
 
     /**
      * Get route helper.
-     *
-     * @return RouteHelper
      */
     protected function getRouteHelper(): RouteHelper
     {
@@ -319,8 +383,6 @@ abstract class AbstractAction implements ActionInterface
 
     /**
      * Get session settings.
-     *
-     * @return SessionSettings
      */
     protected function getSessionSettings(): SessionSettings
     {
@@ -331,11 +393,9 @@ abstract class AbstractAction implements ActionInterface
     }
 
     /**
-     * Validate any access permission for the action.
-     *
-     * @return ?ResponseInterface A response if access is denied, null otherwise
+     * Configure default access permission for the action.
      */
-    public function validateAccessPermission(): ?ResponseInterface
+    protected function configureDefaultAccessPermission(): void
     {
         $permissionBehaviorConfig = $this->getHelper(PermissionHelper::class)->getPermissionBehaviorConfig();
         $actionPermissions = $permissionBehaviorConfig['global']['actionAccess'] ?? [];
@@ -389,7 +449,15 @@ abstract class AbstractAction implements ActionInterface
             // Check for a default permission if a more specific permission was not found above:
             $this->accessPermission ??= $actionPermissions['*'] ?? null;
         }
+    }
 
+    /**
+     * Validate any access permission for the action.
+     *
+     * @return ?ResponseInterface A response if access is denied, null otherwise
+     */
+    protected function validateAccessPermission(): ?ResponseInterface
+    {
         // If there is an access permission set for this action, pass it through to the permission helper and return the
         // response:
         if ($this->accessPermission) {

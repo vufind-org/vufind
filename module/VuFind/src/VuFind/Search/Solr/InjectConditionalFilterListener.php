@@ -31,7 +31,7 @@ namespace VuFind\Search\Solr;
 
 use Laminas\EventManager\EventInterface;
 use Laminas\EventManager\SharedEventManagerInterface;
-use Lmc\Rbac\Mvc\Service\AuthorizationServiceAwareTrait;
+use VuFind\Service\AuthorizationServiceAwareTrait;
 use VuFindSearch\Backend\BackendInterface;
 use VuFindSearch\Service;
 
@@ -52,8 +52,6 @@ class InjectConditionalFilterListener
 
     /**
      * Filters to apply.
-     *
-     * @var array
      */
     protected array $filterList = [];
 
@@ -73,8 +71,6 @@ class InjectConditionalFilterListener
      * Attach listener to shared event manager.
      *
      * @param SharedEventManagerInterface $manager Shared event manager
-     *
-     * @return void
      */
     public function attach(SharedEventManagerInterface $manager): void
     {
@@ -89,8 +85,6 @@ class InjectConditionalFilterListener
      * Add a conditional filter.
      *
      * @param String $configOption Conditional Filter
-     *
-     * @return void
      */
     protected function addConditionalFilter(string $configOption): void
     {
@@ -122,8 +116,6 @@ class InjectConditionalFilterListener
      * Set up conditional hidden filters.
      *
      * @param EventInterface $event Event
-     *
-     * @return EventInterface
      */
     public function onSearchPre(EventInterface $event): EventInterface
     {

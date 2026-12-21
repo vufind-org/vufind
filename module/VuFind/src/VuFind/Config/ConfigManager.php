@@ -37,6 +37,7 @@ use VuFind\Config\Handler\PluginManager as HandlerPluginManager;
 use VuFind\Config\Location\ConfigFile;
 use VuFind\Config\Location\ConfigLocationInterface;
 use VuFind\Exception\ConfigException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function is_array;
 use function strval;
@@ -67,6 +68,7 @@ class ConfigManager implements ConfigManagerInterface
      * @param HandlerPluginManager $configHandlerManager Config handler plugin manager
      * @param CacheManager         $cacheManager         Cache manager
      */
+    #[Autowire]
     public function __construct(
         protected ConfigLoader $configLoader,
         protected HandlerPluginManager $configHandlerManager,
@@ -84,8 +86,6 @@ class ConfigManager implements ConfigManagerInterface
      * directory; e.g. "config" or "RecordDataFormatter/EDS")
      * @param bool   $forceReload    If cache should be ignored
      * @param bool   $useLocalConfig Use local configuration if available
-     *
-     * @return mixed
      */
     public function getConfig(string $configName, bool $forceReload = false, bool $useLocalConfig = true): mixed
     {
@@ -107,8 +107,6 @@ class ConfigManager implements ConfigManagerInterface
      * directory; e.g. "config" or "RecordDataFormatter/EDS")
      * @param bool   $forceReload    If cache should be ignored
      * @param bool   $useLocalConfig Use local configuration if available
-     *
-     * @return array
      */
     public function getConfigArray(string $configName, bool $forceReload = false, bool $useLocalConfig = true): array
     {
@@ -127,29 +125,11 @@ class ConfigManager implements ConfigManagerInterface
      * @param bool   $forceReload    If cache should be ignored
      * @param bool   $useLocalConfig Use local configuration if available
      *
-     * @return Config
+     * @deprecated Use getConfigArray()
      */
     public function getConfigObject(string $configName, bool $forceReload = false, bool $useLocalConfig = true): Config
     {
         return new Config($this->getConfigArray($configName, $forceReload, $useLocalConfig));
-    }
-
-    /**
-     * Get config in PluginManager style.
-     *
-     * @param string $name    Service name of plugin to retrieve.
-     * @param ?array $options Options to use when creating the instance.
-     *
-     * @return mixed
-     *
-     * @deprecated Use getConfigArray, getConfigObject or getConfig instead
-     */
-    public function get($name, ?array $options = null)
-    {
-        return $this->getConfigObject(
-            $name,
-            forceReload: $options['forceReload'] ?? false
-        );
     }
 
     /**
@@ -159,8 +139,6 @@ class ConfigManager implements ConfigManagerInterface
      * @param bool                    $handleParentConfig If parent configuration should be handled
      * @param bool                    $forceReload        If cache should be ignored
      * @param bool                    $useLocalConfig     Use local configuration if available
-     *
-     * @return mixed
      */
     public function loadConfigFromLocation(
         ConfigLocationInterface $configLocation,
@@ -204,11 +182,11 @@ class ConfigManager implements ConfigManagerInterface
                 $forceReload,
                 $useLocalConfig
             );
+            if ($useAdvancedCache) {
+                $advancedCache->setItem($cacheKey, $config);
+            }
         }
 
-        if ($useAdvancedCache) {
-            $advancedCache->setItem($cacheKey, $config);
-        }
         return $config;
     }
 
@@ -219,8 +197,6 @@ class ConfigManager implements ConfigManagerInterface
      * @param array|string             $config              Configuration
      * @param ?ConfigLocationInterface $baseLocation        Optional base location that can provide additional
      * structure (e.g. comments)
-     *
-     * @return void
      */
     public function writeConfig(
         ConfigLocationInterface $destinationLocation,

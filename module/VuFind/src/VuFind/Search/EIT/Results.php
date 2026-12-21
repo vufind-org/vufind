@@ -48,16 +48,12 @@ class Results extends \VuFind\Search\Base\Results
 {
     /**
      * Search backend identifier.
-     *
-     * @var string
      */
-    protected string $backendId = 'EIT';
+    protected ?string $backendId = 'EIT';
 
     /**
      * Support method for performAndProcessSearch -- perform a search based on the
      * parameters passed to the object.
-     *
-     * @return void
      */
     protected function performSearch(): void
     {

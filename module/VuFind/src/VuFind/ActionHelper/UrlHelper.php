@@ -30,7 +30,6 @@
 namespace VuFind\ActionHelper;
 
 use VuFind\Http\RouteHelper;
-use VuFind\Http\ServerUrlHelper;
 use VuFind\ServiceManager\Factory\Autowire;
 
 /**
@@ -46,28 +45,25 @@ class UrlHelper implements HelperInterface
 {
     /**
      * Cache for isLocalUrl.
-     *
-     * @var array
      */
     protected array $localUrlCheckCache = [];
 
     /**
      * Normalized service base URL.
-     *
-     * @var ?string
      */
     protected ?string $normalizedBaseUrl = null;
 
     /**
      * Constructor.
      *
-     * @param RouteHelper     $routeHelper     Route helper
-     * @param ServerUrlHelper $serverUrlHelper Server URL helper
+     * @param RouteHelper $routeHelper     Route helper
+     * @param string      $absoluteBaseUrl Absolute base URL
      */
-    #[Autowire()]
+    #[Autowire]
     public function __construct(
         protected RouteHelper $routeHelper,
-        protected ServerUrlHelper $serverUrlHelper,
+        #[Autowire(container: \VuFind\Application\CurrentContext::class, service: 'AbsoluteBaseUrl')]
+        protected string $absoluteBaseUrl,
     ) {
     }
 
@@ -75,8 +71,6 @@ class UrlHelper implements HelperInterface
      * Is the provided URL local to this instance?
      *
      * @param string $url URL to check
-     *
-     * @return bool
      */
     public function isLocalUrl(string $url): bool
     {
@@ -93,8 +87,6 @@ class UrlHelper implements HelperInterface
      * Normalize a URL so that inconsistencies in protocol and trailing slashes do not break comparisons.
      *
      * @param string $url URL to normalize
-     *
-     * @return string
      */
     public function normalizeUrlForComparison(string $url): string
     {
@@ -104,17 +96,11 @@ class UrlHelper implements HelperInterface
 
     /**
      * Get normalized base URL.
-     *
-     * @return string
      */
     protected function getNormalizedBaseUrl(): string
     {
         if (null === $this->normalizedBaseUrl) {
-            $this->normalizedBaseUrl = $this->normalizeUrlForComparison(
-                $this->serverUrlHelper->getUrlForPath(
-                    $this->routeHelper->getUrlFromRoute('home')
-                )
-            );
+            $this->normalizedBaseUrl = $this->normalizeUrlForComparison($this->absoluteBaseUrl);
         }
         return $this->normalizedBaseUrl;
     }

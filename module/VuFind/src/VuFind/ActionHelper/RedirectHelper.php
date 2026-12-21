@@ -49,7 +49,7 @@ class RedirectHelper implements HelperInterface
      *
      * @param RouteHelper $routeHelper Route helper
      */
-    #[Autowire()]
+    #[Autowire]
     public function __construct(
         protected RouteHelper $routeHelper,
     ) {
@@ -60,8 +60,6 @@ class RedirectHelper implements HelperInterface
      *
      * @param ResponseInterface $response Response
      * @param string            $url      URL
-     *
-     * @return ResponseInterface
      */
     public function redirectToUrl(
         ResponseInterface $response,
@@ -78,8 +76,6 @@ class RedirectHelper implements HelperInterface
      * @param string            $name        Name of the route
      * @param array             $routeParams Path parameters
      * @param array             $queryParams Query parameters
-     *
-     * @return ResponseInterface
      */
     public function redirectToRoute(
         ResponseInterface $response,
@@ -89,5 +85,15 @@ class RedirectHelper implements HelperInterface
     ): ResponseInterface {
         $url = $this->routeHelper->getUrlFromRoute($name, $routeParams, $queryParams);
         return $this->redirectToUrl($response, $url);
+    }
+
+    /**
+     * Return a response that redirects to Account/Home with any further redirects disabled.
+     *
+     * @param ResponseInterface $response Response
+     */
+    public function getNonRedirectingAccountHomeRedirect(ResponseInterface $response): ResponseInterface
+    {
+        return $this->redirectToRoute($response, 'account-home', queryParams: ['redirect' => 0]);
     }
 }

@@ -5,7 +5,7 @@
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2024.
+ * Copyright (C) The National Library of Finland 2024-2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -56,34 +56,29 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
     protected const ITEM_CONTEXT = 'item';
 
     /**
-     * Section service.
-     *
-     * @var SectionServiceInterface
-     */
-    protected SectionServiceInterface $sectionService;
-
-    /**
      * Processed and filtered menu configuration returned by getMenu().
-     *
-     * @var ?array
      */
     protected ?array $menu;
 
     /**
      * Constructor.
      *
-     * @param array $sectionConfig Section configuration
-     * @param array $config        Main configuration
+     * @param SectionServiceInterface $sectionService Section service
+     * @param array                   $sectionConfig  Section configuration
+     * @param array                   $config         Main configuration
      */
     public function __construct(
+        protected SectionServiceInterface $sectionService,
         array $sectionConfig,
-        protected array $config = []
+        protected array $config
     ) {
         $this->requiredSettings[self::GROUP_CONTEXT] ??= [];
         $this->requiredSettings[self::ITEM_CONTEXT] ??= [];
         $this->localizableSettings[self::GROUP_CONTEXT] ??= [];
         $this->localizableSettings[self::ITEM_CONTEXT] ??= [];
+        $this->setSectionService($this->sectionService);
         $this->setSectionConfig($sectionConfig);
+        $this->localizeSectionConfig();
     }
 
     /**
@@ -103,28 +98,17 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
     /**
      * Get section service.
      *
-     * @return SectionServiceInterface
      * @throws Exception if section service has not been set
      */
     public function getSectionService(): SectionServiceInterface
     {
-        // Section service must be set after constructing the object. This
-        // requirement will be removed in VuFind version 12.
-        if (!isset($this->sectionService)) {
-            throw new Exception('Section service not set');
-        }
         return $this->sectionService;
     }
 
     /**
      * Set section service.
      *
-     * This method must be called after constructing the object. This
-     * requirement will be removed in VuFind version 12.
-     *
      * @param SectionServiceInterface $sectionService Section service
-     *
-     * @return static
      */
     public function setSectionService(SectionServiceInterface $sectionService): static
     {
@@ -134,12 +118,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Localize section configuration.
-     *
-     * This method should be called after setting the section service and if
-     * setting the configuration outside the constructor. This requirement will
-     * be removed in VuFind version 12.
-     *
-     * @return static
      */
     public function localizeSectionConfig(): static
     {
@@ -169,7 +147,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
      * @param array  $settings   Settings
      * @param string $contextKey Key identifying the context (optional)
      *
-     * @return array
      * @throws BadConfig
      */
     public function validateSettings(
@@ -190,8 +167,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Return context variables that can be used to render the section.
-     *
-     * @return array
      */
     public function getSectionContext(): array
     {
@@ -203,8 +178,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
     /**
      * Get processed and filtered menu configuration with groups and items to
      * display.
-     *
-     * @return array
      */
     public function getMenu(): array
     {
@@ -219,8 +192,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
      * Process and filter groups.
      *
      * @param array $groups Groups to process and filter
-     *
-     * @return array
      */
     protected function processGroups(array $groups): array
     {
@@ -255,8 +226,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
      * Process menu items.
      *
      * @param array $items Items to process
-     *
-     * @return array
      */
     protected function processItems(array $items): array
     {
@@ -268,8 +237,6 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
      * Process any items with a 'submenuItems' key.
      *
      * @param array $items Items to process
-     *
-     * @return array
      */
     protected function processItemSubmenuItemsKey(array $items): array
     {
@@ -291,15 +258,11 @@ abstract class AbstractMenu extends AbstractBase implements NavigationInterface
 
     /**
      * Get default menu configuration.
-     *
-     * @return array
      */
     abstract public static function getDefaultMenuConfig(): array;
 
     /**
      * Check whether to show site map page item.
-     *
-     * @return bool
      */
     public function checkSiteMapPage(): bool
     {

@@ -42,19 +42,28 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
 {
     /**
      * Test that the home page is available.
-     *
-     * @return void
      */
     public function testHomePage(): void
     {
         $page = $this->getSearchHomePage();
-        $this->assertStringContainsString('VuFind', (string)$page->getContent());
+        $content = (string)$page->getContent();
+        $this->assertStringContainsString('VuFind', $content);
+        // Confirm that the system IS available by default (see testUnavailableHomePage below for the other case):
+        $this->assertStringNotContainsString('System Unavailable', $content);
+    }
+
+    /**
+     * Test that the home page can be made unavailable.
+     */
+    public function testUnavailableHomePage(): void
+    {
+        $this->changeConfigs(['config' => ['System' => ['available' => false]]]);
+        $page = $this->getSearchHomePage();
+        $this->assertStringContainsString('System Unavailable', (string)$page->getContent());
     }
 
     /**
      * Test that AJAX availability status is working.
-     *
-     * @return void
      */
     public function testAjaxStatus(): void
     {
@@ -81,8 +90,6 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test language switching by checking a link in the footer.
-     *
-     * @return void
      */
     public function testLanguage(): void
     {
@@ -96,6 +103,11 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
         $this->clickCss($page, '.language.dropdown');
         $this->clickCss($page, '.language.dropdown li a:not(.active)');
         $this->waitForPageLoad($page);
+        // Check the active language name:
+        $this->assertSame(
+            'Deutsch',
+            $this->findCssAndGetText($page, '.language.dropdown li a.active')
+        );
         // Check footer help-link
         $this->assertNotSame(
             'Search Tips',
@@ -105,8 +117,6 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test theme switching by checking for a phrase from the example theme.
-     *
-     * @return void
      */
     public function testThemeSwitcher(): void
     {
@@ -128,7 +138,7 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
         $this->waitForPageLoad($page);
 
         // Default theme does not have an h1:
-        $this->unfindCss($page, 'h1');
+        $this->unFindCss($page, 'h1');
 
         // Change the theme:
         $this->clickCss($page, '.theme-selector.dropdown');
@@ -148,8 +158,6 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
      * Note that HTML validation is disabled on this test because an improperly initialized
      * theme will not generate a fully-formed page; but we still want to confirm that it
      * at least outputs a human-readable error message.
-     *
-     * @return void
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     public function testBadThemeConfig(): void
@@ -168,11 +176,21 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
+     * Data provider for testBadSearchTabConfig.
+     */
+    public static function badSearchTabConfigTestProvider(): \Iterator
+    {
+        yield 'hide disabled tab' => [false];
+        yield 'show disabled tab' => [true];
+    }
+
+    /**
      * Test graceful handling of failed search handler in the search tabs.
      *
-     * @return void
+     * @param bool $showDisabledTab If disabled tab should be shown
      */
-    public function testBadSearchTabConfig(): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('badSearchTabConfigTestProvider')]
+    public function testBadSearchTabConfig(bool $showDisabledTab): void
     {
         // Add a bad search tab config and disable logging of that exception
         $this->changeConfigs(
@@ -182,6 +200,9 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
                         'Solr' => 'Catalog',
                         'INVALID' => 'Other Search',
                     ],
+                    'SearchTabsSettings' => [
+                        'show_disabled_tabs' => $showDisabledTab,
+                    ],
                     'Logging' => [
                         'file' => null,
                     ],
@@ -190,18 +211,23 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
         );
         $page = $this->getSearchHomePage();
         $this->assertEquals('200', $this->getMinkSession()->getStatusCode());
-        $this->assertStringNotContainsString('Other Search', (string)$page->getContent());
         $this->assertStringNotContainsString('ServiceNotFoundException', (string)$page->getContent());
         $this->assertSame(
             'Catalog',
             $this->findCssAndGetHtml($page, '#searchForm .nav-link')
         );
+        if ($showDisabledTab) {
+            $this->assertSame(
+                'Other Search',
+                $this->findCssAndGetHtml($page, '#searchForm .nav-link.disabled')
+            );
+        } else {
+            $this->assertStringNotContainsString('Other Search', (string)$page->getContent());
+        }
     }
 
     /**
      * Test graceful handling of failed search handler in the combined search box.
-     *
-     * @return void
      */
     public function testBadSearchBoxConfig(): void
     {
@@ -241,8 +267,6 @@ class BasicTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test lightbox jump links.
-     *
-     * @return void
      */
     public function testLightboxJumps(): void
     {

@@ -31,6 +31,7 @@
 namespace VuFind\ILS\Driver;
 
 use VuFind\Exception\ILS as ILSException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function call_user_func_array;
 use function func_get_args;
@@ -114,6 +115,7 @@ class MultiBackend extends AbstractMultiDriver
      * @param \VuFind\Auth\ILSAuthenticator         $ilsAuth       ILS authenticator
      * @param PluginManager                         $driverManager ILS driver manager
      */
+    #[Autowire]
     public function __construct(
         \VuFind\Config\ConfigManagerInterface $configManager,
         protected \VuFind\Auth\ILSAuthenticator $ilsAuth,
@@ -236,9 +238,8 @@ class MultiBackend extends AbstractMultiDriver
      * @return array         On success, an associative array with the following
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $source = $this->getSource($id);
@@ -275,6 +276,7 @@ class MultiBackend extends AbstractMultiDriver
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         $source = $this->getSource($id);
@@ -998,8 +1000,6 @@ class MultiBackend extends AbstractMultiDriver
      *
      * @return ?array          Associative array of patron info on successful login,
      * null on unsuccessful login.
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function patronLogin($username, $password)
     {
@@ -1023,7 +1023,7 @@ class MultiBackend extends AbstractMultiDriver
      */
     public function supportsMethod(string $method, array $params)
     {
-        if ($method == 'getLoginDrivers' || $method == 'getDefaultLoginDriver') {
+        if ($method === 'getLoginDrivers' || $method === 'getDefaultLoginDriver') {
             return true;
         }
 
@@ -1096,8 +1096,6 @@ class MultiBackend extends AbstractMultiDriver
      *
      * @param string $method Method
      * @param array  $params Parameters
-     *
-     * @return string
      */
     protected function getSourceForMethod(string $method, array $params): string
     {
@@ -1250,7 +1248,7 @@ class MultiBackend extends AbstractMultiDriver
                 if (
                     (!is_array($data)
                     || (!ctype_digit((string)$key) && in_array($key, $modifyFields)))
-                    && strncmp("$source.", $value, $prefixLen) == 0
+                    && strncmp("$source.", $value, $prefixLen) === 0
                 ) {
                     $array[$key] = substr($value, $prefixLen);
                 }
@@ -1264,8 +1262,6 @@ class MultiBackend extends AbstractMultiDriver
      *
      * @param string $driverSource Driver's source identifier
      * @param string $id           Prefixed identifier to compare with
-     *
-     * @return bool
      */
     protected function driverSupportsSource(string $driverSource, string $id): bool
     {

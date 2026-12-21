@@ -59,8 +59,6 @@ class LoginToken extends \Exception
 
     /**
      * Get the associated user ID.
-     *
-     * @return int
      */
     public function getUserId(): int
     {

@@ -158,8 +158,6 @@ class Minified
      * Turn the current object into search results.
      *
      * @param \VuFind\Search\Results\PluginManager $manager Search manager
-     *
-     * @return Results
      */
     public function deminify(\VuFind\Search\Results\PluginManager $manager): Results
     {
@@ -176,8 +174,6 @@ class Minified
     /**
      * Support method for deminify -- populate parameter class and results class
      * if missing (for legacy compatibility).
-     *
-     * @return void
      */
     protected function populateClassNames(): void
     {

@@ -54,8 +54,6 @@ class HomeAction extends AbstractSearchAndResultsAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -66,16 +64,5 @@ class HomeAction extends AbstractSearchAndResultsAction
             throw new ForbiddenException('Tags disabled');
         }
         return $this->renderSearchResults($request, $response);
-    }
-
-    /**
-     * Initialize the action.
-     *
-     * @return void
-     */
-    protected function init(): void
-    {
-        parent::init();
-        $this->searchClassId = 'Tags';
     }
 }

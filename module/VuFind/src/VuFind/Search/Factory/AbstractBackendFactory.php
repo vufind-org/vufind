@@ -33,7 +33,6 @@ use Laminas\Cache\Storage\StorageInterface;
 use Laminas\Http\Client;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 use Psr\Container\ContainerInterface;
-use VuFind\Config\Config;
 use VuFind\Service\GetServiceTrait;
 
 /**
@@ -53,8 +52,6 @@ abstract class AbstractBackendFactory implements FactoryInterface
      * Initialize the factory.
      *
      * @param ContainerInterface $sm Service manager
-     *
-     * @return void
      */
     public function setup(ContainerInterface $sm): void
     {
@@ -68,8 +65,6 @@ abstract class AbstractBackendFactory implements FactoryInterface
      * @param array   $options Other options
      * @param ?string $url     Request URL (needed for proper local address check when
      * the client is being proxified)
-     *
-     * @return Client
      */
     protected function createHttpClient(
         ?int $timeout = null,
@@ -87,16 +82,14 @@ abstract class AbstractBackendFactory implements FactoryInterface
     /**
      * Create cache for the connector if enabled in configuration.
      *
-     * @param Config $searchConfig Search configuration
-     *
-     * @return ?StorageInterface
+     * @param array $searchConfig Search configuration
      */
-    protected function createConnectorCache(Config $searchConfig): ?StorageInterface
+    protected function createConnectorCache(array $searchConfig): ?StorageInterface
     {
-        if (empty($searchConfig->SearchCache->adapter)) {
+        if (empty($searchConfig['SearchCache']['adapter'])) {
             return null;
         }
-        $cacheConfig = $searchConfig->SearchCache->toArray();
+        $cacheConfig = $searchConfig['SearchCache'];
         $options = $cacheConfig['options'] ?? [];
         if (empty($options['namespace'])) {
             $options['namespace'] = 'Index';

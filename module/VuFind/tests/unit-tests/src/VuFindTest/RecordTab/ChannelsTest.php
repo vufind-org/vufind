@@ -52,23 +52,19 @@ class ChannelsTest extends \PHPUnit\Framework\TestCase
      * @param array          $options    Config options
      * @param ?ChannelLoader $mockLoader Channel loader (null for default mock)
      * @param ?RecordDriver  $mockDriver Record driver (null for default mock)
-     *
-     * @return Channels
      */
     protected function getChannels(
         array $options = [],
         ?ChannelLoader $mockLoader = null,
         ?RecordDriver $mockDriver = null
     ): Channels {
-        $channels = new Channels($mockLoader ?? $this->createMock(ChannelLoader::class), $options);
-        $channels->setRecordDriver($mockDriver ?? $this->createMock(RecordDriver::class));
+        $channels = new Channels($mockLoader ?? $this->createStub(ChannelLoader::class), $options);
+        $channels->setRecordDriver($mockDriver ?? $this->createStub(RecordDriver::class));
         return $channels;
     }
 
     /**
      * Test getDescription().
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
@@ -80,8 +76,6 @@ class ChannelsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test supportsAjax().
-     *
-     * @return void
      */
     public function testSupportsAjax(): void
     {
@@ -90,8 +84,6 @@ class ChannelsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getContext() with default config and no request set.
-     *
-     * @return void
      */
     public function testGetContextWithoutRequest(): void
     {
@@ -109,8 +101,6 @@ class ChannelsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getContext() with default config and a request set.
-     *
-     * @return void
      */
     public function testGetContextWithRequest(): void
     {

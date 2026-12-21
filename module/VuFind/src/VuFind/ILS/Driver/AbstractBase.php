@@ -29,6 +29,8 @@
 
 namespace VuFind\ILS\Driver;
 
+use PHPMD\Attribute\SuppressWarnings;
+use PHPMD\Rule\Design\NumberOfChildren;
 use Stringable;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\I18n\TranslatableString;
@@ -45,9 +47,8 @@ use function is_callable;
  * @author   Andrew S. Nagy <vufind-tech@lists.sourceforge.net>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:ils_drivers Wiki
- *
- * @SuppressWarnings(PHPMD.NumberOfChildren)
  */
+#[SuppressWarnings(NumberOfChildren::class)]
 abstract class AbstractBase implements DriverInterface
 {
     /**
@@ -88,8 +89,6 @@ abstract class AbstractBase implements DriverInterface
      *                                                 Merges into the resulting patron array.
      *
      * @see https://vufind.org/wiki/development:plugins:ils_drivers#patronlogin
-     *
-     * @return array
      */
     protected function createPatronArray(
         string $id,
@@ -144,8 +143,6 @@ abstract class AbstractBase implements DriverInterface
      *                                                 Merges into the resulting profile array.
      *
      * @see https://vufind.org/wiki/development:plugins:ils_drivers#getmyprofile
-     *
-     * @return array
      */
     protected function createProfileArray(
         Stringable|string|null $firstname = null,
@@ -190,8 +187,6 @@ abstract class AbstractBase implements DriverInterface
      * Trim and cast value to string if it is not null, instance of TranslatableString or an array.
      *
      * @param mixed $value Value to cast.
-     *
-     * @return null|string|bool|TranslatableString|array
      */
     protected function stringNullCastFunc(mixed $value): null|string|bool|TranslatableString|array
     {
@@ -228,8 +223,6 @@ abstract class AbstractBase implements DriverInterface
      * @param string $function         Will be logged into the start of debugging result
      * @param array  $defaultFields    Default fields to be logged into the debug level log file
      * @param array  $nonDefaultFields Contains non default fields from which keys are only logged into the log file.
-     *
-     * @return void
      */
     protected function debugDriverResult(string $function, array $defaultFields, array $nonDefaultFields = []): void
     {

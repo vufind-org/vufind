@@ -30,7 +30,8 @@
 namespace VuFindTest\View\Helper\Root;
 
 use Laminas\View\Helper\EscapeHtml;
-use VuFind\Config\Config;
+use VuFind\Escaper\Escaper;
+use VuFind\Http\RouteHelper;
 use VuFind\Record\Router;
 use VuFind\Search\Base\Results;
 use VuFind\View\Helper\Root\RecordLinker;
@@ -54,8 +55,6 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test record URL creation.
-     *
-     * @return void
      */
     public function testRecordUrl(): void
     {
@@ -68,8 +67,6 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Make sure any percent signs in record ID are properly URL-encoded.
-     *
-     * @return void
      */
     public function testPercentEscaping(): void
     {
@@ -86,8 +83,6 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test behavior when there are multiple GET parameters.
-     *
-     * @return void
      */
     public function testMultiQueryParams(): void
     {
@@ -100,8 +95,6 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test record URL creation with a non-tab action.
-     *
-     * @return void
      */
     public function testGetActionUrl(): void
     {
@@ -126,8 +119,6 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGetBreadcrumbParams().
-     *
-     * @return \Iterator
      */
     public static function getBreadcrumbParamsProvider(): \Iterator
     {
@@ -139,8 +130,6 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
      * Test getBreadcrumbParams.
      *
      * @param string $breadcrumb Breadcrumb text to test with
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getBreadcrumbParamsProvider')]
     public function testGetBreadcrumbParams(string $breadcrumb): void
@@ -164,8 +153,6 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test handling of Results in __invoke.
-     *
-     * @return void
      */
     public function testInvoke(): void
     {
@@ -203,8 +190,6 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
      * Get a RecordLinker object ready for testing.
      *
      * @param array $extraHelpers Extra helpers to provide to the linker
-     *
-     * @return RecordLinker
      */
     protected function getRecordLinker(array $extraHelpers = []): RecordLinker
     {
@@ -222,17 +207,14 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
             $truncate->method('__invoke')->willReturnArgument(0);
         }
 
-        $escapeHtml = $this->createMock(EscapeHtml::class);
-        $escapeHtml->method('__invoke')->willReturnCallback(function ($str) {
-            return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
-        });
+        $escapeHtml = new EscapeHtml(new Escaper());
 
         $searchOptionManager = $this->createMock(\VuFind\Search\Options\PluginManager::class);
 
         $recordLinker = new RecordLinker(
-            new Router(new Config([])),
+            new Router([]),
             $memory,
-            $url,
+            new RouteHelper(fn () => $url),
             $searchOptionManager,
             $translate,
             $truncate,
@@ -244,8 +226,6 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a URL helper.
-     *
-     * @return Url
      */
     protected function getUrl(): Url
     {

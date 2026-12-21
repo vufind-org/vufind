@@ -30,7 +30,6 @@
 namespace VuFindTest\ILS\Logic;
 
 use PHPUnit\Framework\TestCase;
-use VuFind\Config\Config;
 use VuFind\ILS\Logic\RecordsHelper;
 use VuFind\Record\Loader;
 use VuFind\RecordDriver\AbstractBase;
@@ -48,12 +47,10 @@ class RecordsHelperTest extends TestCase
 {
     /**
      * Test getDrivers with empty array.
-     *
-     * @return void
      */
     public function testGetDriversWithEmptyArray(): void
     {
-        $config = $this->createMock(Config::class);
+        $config = [];
         $loader = $this->createMock(Loader::class);
 
         $loader->expects($this->never())
@@ -67,12 +64,10 @@ class RecordsHelperTest extends TestCase
 
     /**
      * Test getDrivers with valid records.
-     *
-     * @return void
      */
     public function testGetDriversWithValidRecords(): void
     {
-        $config = $this->createMock(Config::class);
+        $config = [];
         $loader = $this->createMock(Loader::class);
 
         $records = [
@@ -118,12 +113,10 @@ class RecordsHelperTest extends TestCase
 
     /**
      * Test getDrivers with records missing id field.
-     *
-     * @return void
      */
     public function testGetDriversWithMissingId(): void
     {
-        $config = $this->createMock(Config::class);
+        $config = [];
         $loader = $this->createMock(Loader::class);
 
         $records = [
@@ -154,12 +147,10 @@ class RecordsHelperTest extends TestCase
 
     /**
      * Test getDrivers with records using default search backend.
-     *
-     * @return void
      */
     public function testGetDriversWithDefaultSearchBackend(): void
     {
-        $config = $this->createMock(Config::class);
+        $config = [];
         $loader = $this->createMock(Loader::class);
 
         $records = [
@@ -206,14 +197,11 @@ class RecordsHelperTest extends TestCase
     /**
      * Test collectRequestStats when ajax is enabled.
      *
-     * @param array $configData Configuration data
-     *
-     * @return void
+     * @param array $config Configuration data
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('ajaxConfigProvider')]
-    public function testCollectRequestStatsWithAjaxEnabled(array $configData): void
+    public function testCollectRequestStatsWithAjaxEnabled(array $config): void
     {
-        $config = new Config($configData);
         $loader = $this->createMock(Loader::class);
 
         $ilsDetails1 = ['id' => 'record1', 'status' => 'available'];
@@ -248,12 +236,10 @@ class RecordsHelperTest extends TestCase
 
     /**
      * Test collectRequestStats when ajax is disabled.
-     *
-     * @return void
      */
     public function testCollectRequestStatsWithAjaxDisabled(): void
     {
-        $config = new Config(['Authentication' => ['enableAjax' => false]]);
+        $config = ['Authentication' => ['enableAjax' => false]];
         $loader = $this->createMock(Loader::class);
 
         $driver = $this->createMock(AbstractBase::class);
@@ -270,12 +256,10 @@ class RecordsHelperTest extends TestCase
 
     /**
      * Test collectRequestStats with empty records array.
-     *
-     * @return void
      */
     public function testCollectRequestStatsWithEmptyRecords(): void
     {
-        $config = new Config(['Authentication' => ['enableAjax' => true]]);
+        $config = ['Authentication' => ['enableAjax' => true]];
         $loader = $this->createMock(Loader::class);
 
         $helper = new RecordsHelper($config, $loader);
@@ -291,12 +275,10 @@ class RecordsHelperTest extends TestCase
 
     /**
      * Test getDrivers maintains correct order from loadBatch.
-     *
-     * @return void
      */
     public function testGetDriversMaintainsOrder(): void
     {
-        $config = $this->createMock(Config::class);
+        $config = [];
         $loader = $this->createMock(Loader::class);
 
         $records = [

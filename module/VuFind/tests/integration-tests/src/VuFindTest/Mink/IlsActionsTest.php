@@ -51,8 +51,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard setup method.
-     *
-     * @return void
      */
     public static function setUpBeforeClass(): void
     {
@@ -61,8 +59,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Get config.ini override settings for testing ILS functions.
-     *
-     * @return array
      */
     public function getConfigIniOverrides(): array
     {
@@ -79,10 +75,8 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Move the current page to a record by performing a search.
      *
      * @param string $id ID of record to access.
-     *
-     * @return Element
      */
-    protected function gotoRecordById(string $id = 'testsample1'): Element
+    protected function goToRecordById(string $id = 'testsample1'): Element
     {
         $session = $this->getMinkSession();
         $session->visit($this->getVuFindUrl() . '/Record/' . urlencode($id));
@@ -95,8 +89,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Support method to place an ILL request and end up on the ILL screen.
      *
      * @param Element $page Page element.
-     *
-     * @return void
      */
     protected function placeIllRequestAndGoToIllScreen(Element $page): void
     {
@@ -132,8 +124,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      * screen.
      *
      * @param Element $page Page element.
-     *
-     * @return void
      */
     protected function placeStorageRetrievalRequestAndGoToSRRScreen(
         Element $page
@@ -167,8 +157,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param Element $page Page element.
      * @param string  $text Text to match on link.
-     *
-     * @return void
      */
     protected function clickButtonGroupLink(Element $page, string $text): void
     {
@@ -181,11 +169,8 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Test canceling a request with the "cancel selected" button.
      *
      * @param Element $page Page element.
-     * @param string  $type Request type being tested.
-     *
-     * @return void
      */
-    protected function cancelSelectedProcedure(Element $page, string $type): void
+    protected function cancelSelectedProcedure(Element $page): void
     {
         // First make sure item is there before cancel is pushed:
         $this->assertSame(
@@ -223,11 +208,8 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Test canceling a request with the "cancel all" button.
      *
      * @param Element $page Page element.
-     * @param string  $type Request type being tested.
-     *
-     * @return void
      */
-    protected function cancelAllProcedure(Element $page, string $type): void
+    protected function cancelAllProcedure(Element $page): void
     {
         // First make sure item is there before cancel is pushed:
         $this->assertSame(
@@ -260,8 +242,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Routine to place an ILL request.
      *
      * @param Element $page Page element.
-     *
-     * @return void
      */
     protected function illRequestProcedure(Element $page): void
     {
@@ -288,8 +268,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Routine to place a storage retrieval request.
      *
      * @param Element $page Page element.
-     *
-     * @return void
      */
     protected function storageRetrievalRequestProcedure(Element $page): void
     {
@@ -316,8 +294,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      * Test that user profile action blocks login with catalog login is disabled.
      * Note that we need to run this test FIRST, because after this, VuFind will
      * remember the credentials and won't display the login form again.
-     *
-     * @return void
      */
     public function testDisabledUserLogin(): void
     {
@@ -332,7 +308,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Go to user profile screen:
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/MyResearch/Profile');
+        $session->visit($this->getVuFindUrl() . '/Account/Profile');
         $page = $session->getPage();
 
         // Set up user account:
@@ -355,8 +331,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test user profile action.
-     *
-     * @return void
      */
     public function testProfile(): void
     {
@@ -369,7 +343,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
         // Go to user profile screen:
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/MyResearch/Profile');
+        $session->visit($this->getVuFindUrl() . '/Account/Profile');
         $page = $session->getPage();
 
         // Set up user account:
@@ -392,8 +366,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test ILL requests.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testIllRequest(): void
@@ -406,7 +378,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         // Log in the user on the record page:
-        $page = $this->gotoRecordById();
+        $page = $this->goToRecordById();
         $this->illRequestProcedure($page);
 
         // Confirm that no cancel buttons appear, since they are not configured:
@@ -416,8 +388,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Set up a cancel ILL request test.
-     *
-     * @return Element
      */
     protected function setUpCancelIllTest(): Element
     {
@@ -432,39 +402,33 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         // Log in the user on the record page:
-        $page = $this->gotoRecordById();
+        $page = $this->goToRecordById();
         $this->illRequestProcedure($page);
         return $page;
     }
 
     /**
      * Test canceling an ILL request with "cancel all.".
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testCancelAllIllRequest(): void
     {
         $page = $this->setUpCancelIllTest();
-        $this->cancelAllProcedure($page, 'interlibrary loan requests');
+        $this->cancelAllProcedure($page);
     }
 
     /**
      * Test canceling an ILL request with "cancel selected.".
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testCancelSelectedIllRequest(): void
     {
         $page = $this->setUpCancelIllTest();
-        $this->cancelSelectedProcedure($page, 'interlibrary loan requests');
+        $this->cancelSelectedProcedure($page);
     }
 
     /**
      * Test storage retrieval requests.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testStorageRetrievalRequest(): void
@@ -477,7 +441,7 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         // Log in the user on the record page:
-        $page = $this->gotoRecordById();
+        $page = $this->goToRecordById();
         $this->storageRetrievalRequestProcedure($page);
 
         // Confirm that no cancel buttons appear, since they are not configured:
@@ -487,8 +451,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Set up a cancel storage retrieval request test.
-     *
-     * @return Element
      */
     protected function setUpCancelStorageRetrievalTest(): Element
     {
@@ -503,39 +465,33 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
         );
 
         // Log in the user on the record page:
-        $page = $this->gotoRecordById();
+        $page = $this->goToRecordById();
         $this->storageRetrievalRequestProcedure($page);
         return $page;
     }
 
     /**
      * Test canceling storage retrieval requests with "cancel all.".
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testCancelAllStorageRetrievalRequest(): void
     {
         $page = $this->setUpCancelStorageRetrievalTest();
-        $this->cancelAllProcedure($page, 'storage retrieval requests');
+        $this->cancelAllProcedure($page);
     }
 
     /**
      * Test canceling storage retrieval requests with "cancel selected.".
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testCancelSelectedStorageRetrievalRequest(): void
     {
         $page = $this->setUpCancelStorageRetrievalTest();
-        $this->cancelSelectedProcedure($page, 'storage retrieval requests');
+        $this->cancelSelectedProcedure($page);
     }
 
     /**
      * Test renewal action.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testRenewal(): void
@@ -547,9 +503,9 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
             ]
         );
 
-        // Go to user profile screen:
+        // Go to checkouts:
         $session = $this->getMinkSession();
-        $session->visit($this->getVuFindUrl() . '/MyResearch/CheckedOut');
+        $session->visit($this->getVuFindUrl() . '/Checkouts/List');
         $page = $session->getPage();
 
         // Log in
@@ -575,8 +531,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test loan history.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     public function testLoanHistory(): void
@@ -641,8 +595,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testLoanHistoryWithPurgeDisabled.
-     *
-     * @return \Iterator
      */
     public static function loanHistoryWithPurgeDisabledProvider(): \Iterator
     {
@@ -656,8 +608,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param bool $selected Whether to enable Purge Selected
      * @param bool $all      Whether to enable Purge All
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testProfile')]
     #[\PHPUnit\Framework\Attributes\DataProvider('loanHistoryWithPurgeDisabledProvider')]
@@ -689,8 +639,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Log in and open loan history page.
-     *
-     * @return DocumentElement
      */
     protected function goToLoanHistory(): DocumentElement
     {
@@ -708,8 +656,6 @@ final class IlsActionsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Standard teardown method.
-     *
-     * @return void
      */
     public static function tearDownAfterClass(): void
     {

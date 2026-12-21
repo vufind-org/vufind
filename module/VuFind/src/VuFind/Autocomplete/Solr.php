@@ -30,6 +30,8 @@
 
 namespace VuFind\Autocomplete;
 
+use VuFind\ServiceManager\Factory\Autowire;
+
 use function count;
 use function is_array;
 use function is_object;
@@ -84,8 +86,6 @@ class Solr implements AutocompleteInterface
 
     /**
      * Max number of search result rows.
-     *
-     * @var ?int
      */
     protected ?int $limit = null;
 
@@ -111,20 +111,13 @@ class Solr implements AutocompleteInterface
     protected $searchObject;
 
     /**
-     * Results plugin manager.
-     *
-     * @var \VuFind\Search\Results\PluginManager
-     */
-    protected $resultsManager;
-
-    /**
      * Constructor.
      *
-     * @param \VuFind\Search\Results\PluginManager $results Results plugin manager
+     * @param \VuFind\Search\Results\PluginManager $resultsManager Results plugin manager
      */
-    public function __construct(\VuFind\Search\Results\PluginManager $results)
+    #[Autowire]
+    public function __construct(protected \VuFind\Search\Results\PluginManager $resultsManager)
     {
-        $this->resultsManager = $results;
     }
 
     /**
@@ -381,8 +374,6 @@ class Solr implements AutocompleteInterface
      *
      * @param ?int $limit Limit of search result rows. Can be null to default
      * to the limit of the search class.
-     *
-     * @return void
      */
     protected function setLimit(?int $limit): void
     {

@@ -44,8 +44,6 @@ class RouteGeneratorTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test addDynamicRoutes().
-     *
-     * @return void
      */
     public function testAddDynamicRoutes(): void
     {
@@ -94,8 +92,6 @@ class RouteGeneratorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test addStaticRoutes().
-     *
-     * @return void
      */
     public function testAddStaticRoutes(): void
     {
@@ -132,8 +128,6 @@ class RouteGeneratorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test addRecordRoutes().
-     *
-     * @return void
      */
     public function testAddRecordRoutes(): void
     {
@@ -213,8 +207,6 @@ class RouteGeneratorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test addRecordRoutes() using a subclass.
-     *
-     * @return void
      */
     public function testAddRecordRoutesWithSubclass(): void
     {

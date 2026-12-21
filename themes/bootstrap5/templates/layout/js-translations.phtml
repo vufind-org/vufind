@@ -17,6 +17,8 @@ $this->jsTranslations()->addStrings(
       'close' => 'close',
       'collection_empty' => 'collection_empty',
       'del_search_num' => 'del_search_num',
+      'disable_content' => 'disable_content',
+      'enable_content' => 'enable_content',
       'eol_ellipsis' => 'eol_ellipsis',
       'error_occurred' => 'An error has occurred',
       'go_to_list' => 'go_to_list',
@@ -89,6 +91,15 @@ if ($this->config()->ajaxCoversEnabled()) {
   $this->jsTranslations()->addStrings(
       [
         'cover_source_label' => 'cover_source_label',
+      ]
+  );
+}
+
+if ($this->config()->getArray('config')['Site']['buttonToShowPasswords'] ?? false) {
+  $this->jsTranslations()->addStrings(
+      [
+        'show_password' => 'show_password',
+        'hide_password' => 'hide_password',
       ]
   );
 }

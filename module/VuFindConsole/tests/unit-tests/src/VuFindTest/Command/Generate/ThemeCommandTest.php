@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Command\Generate;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Tester\CommandTester;
 use VuFindConsole\Command\Generate\ThemeCommand;
 use VuFindTheme\ThemeGenerator;
@@ -51,7 +52,7 @@ class ThemeCommandTest extends \PHPUnit\Framework\TestCase
      */
     public function testSuccessWithMinimalParameters()
     {
-        $config = new \VuFind\Config\Config([]);
+        $config = [];
         $generator = $this->getMockGenerator();
         $generator->expects($this->once())
             ->method('generate')
@@ -78,7 +79,7 @@ class ThemeCommandTest extends \PHPUnit\Framework\TestCase
      */
     public function testFailure()
     {
-        $config = new \VuFind\Config\Config([]);
+        $config = [];
         $generator = $this->getMockGenerator();
         $generator->expects($this->once())
             ->method('generate')
@@ -100,10 +101,8 @@ class ThemeCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Create a mock generator object.
-     *
-     * @return ThemeGenerator
      */
-    protected function getMockGenerator()
+    protected function getMockGenerator(): MockObject&ThemeGenerator
     {
         return $this->createMock(ThemeGenerator::class);
     }

@@ -29,11 +29,12 @@
 
 namespace VuFindTest\AjaxHandler;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\AjaxHandler\Recommend;
-use VuFind\AjaxHandler\RecommendFactory;
 use VuFind\Recommend\PluginManager;
 use VuFind\Recommend\RecommendInterface;
 use VuFind\Search\Results\PluginManager as ResultsManager;
+use VuFind\Search\Solr\Params;
 use VuFind\Search\Solr\Results;
 use VuFind\Session\Settings;
 
@@ -50,19 +51,19 @@ use function count;
  */
 class RecommendTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 {
+    use \VuFindTest\Feature\AutowireTrait;
+
     /**
      * Get a mock params object.
      *
      * @param \VuFindSearch\Query\Query $query Query to include in container.
-     *
-     * @return \VuFind\Search\Solr\Params
      */
-    protected function getMockParams($query = null)
+    protected function getMockParams($query = null): Params&MockObject
     {
         if (null === $query) {
             $query = new \VuFindSearch\Query\Query('foo', 'bar');
         }
-        $params = $this->createMock(\VuFind\Search\Solr\Params::class);
+        $params = $this->createMock(Params::class);
         $params->method('getQuery')->willReturn($query);
         return $params;
     }
@@ -71,8 +72,6 @@ class RecommendTest extends \VuFindTest\Unit\AjaxHandlerTestCase
      * Get a mock results object.
      *
      * @param \VuFind\Search\Solr\Params $params Params to include in container.
-     *
-     * @return Results
      */
     protected function getMockResults($params = null): Results
     {
@@ -108,7 +107,7 @@ class RecommendTest extends \VuFindTest\Unit\AjaxHandlerTestCase
         $results = $this->getMockResults();
         $testRequestInitialization = function ($request) {
             // exactly one parameter: mod = foo
-            return $request->get('mod') === 'foo'
+            return $request['mod'] === 'foo'
                 && count($request) === 1;
         };
         $results->getParams()->expects($this->once())
@@ -128,8 +127,7 @@ class RecommendTest extends \VuFindTest\Unit\AjaxHandlerTestCase
         $this->container->set(\Laminas\View\HelperPluginManager::class, $plugins);
 
         // Build and test the ajax handler:
-        $factory = new RecommendFactory();
-        $handler = $factory($this->container, Recommend::class);
+        $handler = $this->getAutowiredObject(Recommend::class, $this->container);
         $this->assertEquals([null], $handler->handleRequest($this->getRequest(['mod' => 'foo'])));
     }
 }

@@ -32,8 +32,6 @@ namespace VuFind\Action;
 use Laminas\ServiceManager\Exception\ContainerModificationsNotAllowedException;
 use Laminas\ServiceManager\Exception\InvalidServiceException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
-use VuFind\ServiceManager\Factory\AbstractAutowiringFactory;
-use VuFind\ServiceManager\Factory\AutowiringFactory;
 
 use function count;
 
@@ -49,88 +47,18 @@ use function count;
 class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
-     * Default plugin aliases.
-     *
-     * Action classes are auto-discovered in autoDiscoveryNamespaces (see below) when the names follow the convention
-     * Category\Classname. Other forms will need to be mapped from 'category/action' (all lowercase) here.
-     *
-     * @var array
-     */
-    protected $aliases = [
-        'ajax/json' => Ajax\JsonAction::class,
-        'ajax/onlinepaymentnotify' => Ajax\OnlinePaymentNotifyAction::class,
-        'ajax/systemstatus' => Ajax\SystemStatusAction::class,
-        'author/facetlist' => Author\FacetListAction::class,
-        'cart/doexport' => Cart\DoExportAction::class,
-        'cart/myresearchbulk' => Cart\MyResearchBulkAction::class,
-        'cart/printcart' => Cart\PrintCartAction::class,
-        'cart/searchresultsbulk' => Cart\SearchResultsBulkAction::class,
-        'checkouts/purgehistory' => Checkouts\PurgeHistoryAction::class,
-        'collections/bytitle' => Collections\ByTitleAction::class,
-        'comments/deletecomments' => Comments\DeleteCommentsAction::class,
-        'comments/userlist' => Comments\UserListAction::class,
-        'developersettings/deleteapikey' => DeveloperSettings\DeleteApiKeyAction::class,
-        'developersettings/displaysettings' => DeveloperSettings\DisplaySettingsAction::class,
-        'developersettings/generateapikey' => DeveloperSettings\GenerateApiKeyAction::class,
-        'myresearch/cataloglogin' => MyResearch\CatalogLoginAction::class,
-        'ratings/deleteratings' => Ratings\DeleteRatingsAction::class,
-        'ratings/userlist' => Ratings\UserListAction::class,
-        'tag/deletetags' => Tag\DeleteTagsAction::class,
-        'tag/userlist' => Tag\UserListAction::class,
-    ];
-
-    /**
      * Category aliases from default case to the actual case used.
      *
      * Required for action categories not following the format Uppercase letter + lowercase letters.
-     *
-     * @var array
      */
-    protected $categoryAliases = [
-        'Authorityrecord' => 'AuthorityRecord',
-        'Browzine' => 'BrowZine',
-        'Myresearch' => 'MyResearch',
-        'Shortlink' => 'ShortLink',
-    ];
-
-    /**
-     * Default plugin factories.
-     *
-     * Autowiring factory is automatically added for any auto-discovered class unless already specified here.
-     *
-     * @var array
-     */
-    protected $factories = [
-    ];
+    protected array $categoryAliases = [];
 
     /**
      * Namespaces used for auto-discovery (excluding leading backslash).
      *
      * The namespaces are checked in order from first to last.
-     *
-     * @var array
      */
-    protected $autoDiscoveryNamespaces = [
-        __NAMESPACE__ => true,
-    ];
-
-    /**
-     * Constructor.
-     *
-     * Make sure plugins are properly initialized.
-     *
-     * @param mixed $configOrContainerInstance Configuration or container instance
-     * @param array $v3config                  If $configOrContainerInstance is a
-     * container, this value will be passed to the parent constructor.
-     */
-    public function __construct(
-        $configOrContainerInstance = null,
-        array $v3config = []
-    ) {
-        $this->addAbstractFactory(AbstractAutowiringFactory::class);
-        $this->addInitializer(ActionInitializer::class);
-        parent::__construct($configOrContainerInstance, $v3config);
-    }
+    protected array $autoDiscoveryNamespaces = [];
 
     /**
      * Configure the plugin manager.
@@ -194,8 +122,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      *
      * @param ?string $category Category name
      * @param ?string $action   Action name
-     *
-     * @return ?string
      */
     public function getActionHandlerName(?string $category, ?string $action): ?string
     {
@@ -230,8 +156,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      * Resolve alias using auto-discovery as required.
      *
      * @param string $alias Alias
-     *
-     * @return string
      */
     protected function resolveAlias(string $alias): string
     {
@@ -252,8 +176,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
             $className = $ns . '\\' . $actionClass;
             if (class_exists($className)) {
                 $this->aliases[$alias] = $className;
-                // Explicitly set the factory so that discovered classes don't need the Autowire attribute:
-                $this->factories[$className] ??= AutowiringFactory::class;
                 return $className;
             }
         }

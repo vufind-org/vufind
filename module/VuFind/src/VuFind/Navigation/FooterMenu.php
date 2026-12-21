@@ -30,6 +30,8 @@
 namespace VuFind\Navigation;
 
 use Symfony\Component\Yaml\Yaml;
+use VuFind\Section\SectionServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
 
@@ -47,12 +49,19 @@ class FooterMenu extends AbstractMenu
     /**
      * Constructor.
      *
-     * @param array $sectionConfig Menu configuration
-     * @param array $config        Main configuration
+     * @param SectionServiceInterface $sectionService Section service
+     * @param array                   $sectionConfig  Section configuration
+     * @param array                   $config         Main configuration
+     * @param array                   $searchConfig   Search configuration
      */
     public function __construct(
+        SectionServiceInterface $sectionService,
+        #[Autowire(config: 'FooterMenu')]
         array $sectionConfig,
-        array $config
+        #[Autowire(config: 'config')]
+        array $config,
+        #[Autowire(config: 'searches')]
+        protected array $searchConfig = []
     ) {
         $this->addRequiredSettings(
             [
@@ -75,7 +84,7 @@ class FooterMenu extends AbstractMenu
             ],
             self::ITEM_CONTEXT
         );
-        parent::__construct($sectionConfig, $config);
+        parent::__construct($sectionService, $sectionConfig, $config);
     }
 
     /**
@@ -88,8 +97,6 @@ class FooterMenu extends AbstractMenu
      * @param string               $setting    Setting key
      * @param array<string, mixed> $context    Setting keys and values to be used in evaluation (optional)
      * @param string               $contextKey Key identifying the context (optional)
-     *
-     * @return bool
      */
     public function isRequiredSetting(
         string $setting,
@@ -110,8 +117,6 @@ class FooterMenu extends AbstractMenu
 
     /**
      * Get default menu configuration.
-     *
-     * @return array
      */
     public static function getDefaultMenuConfig(): array
     {
@@ -120,29 +125,30 @@ class FooterMenu extends AbstractMenu
               label: footer_header_search_options
               MenuItems:
                 - label: 'Search History'
-                  route: search-history
-            
+                  route: searchhistory-list
+
                 - label: 'Advanced Search'
                   route: search-advanced
-            
+
             footer-center:
               label: footer_header_find_more
               MenuItems:
                 - label: 'Browse the Catalog'
                   route: browse-home
-            
+
                 - label: 'Browse Alphabetically'
                   route: alphabrowse-home
-            
+
                 - label: channel_explore
                   route: channels-home
-            
+
                 - label: 'Course Reserves'
                   route: search-reserves
-            
+
                 - label: 'New Items'
                   route: search-newitem
-            
+                  checkMethod: checkNewItemsSettings
+
             footer-right:
               label: footer_header_need_help
               MenuItems:
@@ -153,24 +159,24 @@ class FooterMenu extends AbstractMenu
                   attributes:
                     data-lightbox: data-lightbox
                     class: help-link
-            
+
                 - label: 'Ask a Librarian'
                   route: content-page
                   routeParams:
-                    page: askLibrary
-            
+                    page: asklibrary
+
                 - label: 'FAQs'
                   route: content-page
                   routeParams:
                     page: faq
-            
+
                 - label: 'Cookie Settings'
                   url: '#'
                   checkMethod: checkCookieSettings
                   attributes:
                     data-cc: show-preferencesModal
                     aria-haspopup: dialog
-            
+
                 - label: 'Site Map'
                   route: sitemap-home
                   checkMethod: checkSiteMapPage
@@ -180,11 +186,17 @@ class FooterMenu extends AbstractMenu
 
     /**
      * Check whether to show cookie settings item.
-     *
-     * @return bool
      */
     public function checkCookieSettings(): bool
     {
         return !empty($this->config['Cookies']['consent']);
+    }
+
+    /**
+     * Check whether to show new items entry.
+     */
+    public function checkNewItemsSettings(): bool
+    {
+        return 'disabled' !== ($this->searchConfig['NewItem']['method'] ?? 'disabled');
     }
 }

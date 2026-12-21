@@ -29,7 +29,6 @@
 
 namespace VuFind\Search\Blender;
 
-use Laminas\Stdlib\Parameters;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Search\Base\Params as BaseParams;
 use VuFind\Search\Solr\HierarchicalFacetHelper;
@@ -55,8 +54,6 @@ class Params extends \VuFind\Search\Solr\Params
 {
     /**
      * Current filters not supported by a backend.
-     *
-     * @var array
      */
     protected array $unsupportedFilters = [];
 
@@ -67,7 +64,6 @@ class Params extends \VuFind\Search\Solr\Params
      * @param ConfigManagerInterface      $configManager Config manager
      * @param HierarchicalFacetHelper     $facetHelper   Hierarchical facet helper
      * @param array                       $searchParams  Search params for backends
-     * @param \VuFind\Config\Config       $blenderConfig Blender configuration
      * @param array                       $mappings      Blender mappings
      */
     public function __construct(
@@ -75,7 +71,6 @@ class Params extends \VuFind\Search\Solr\Params
         ConfigManagerInterface $configManager,
         HierarchicalFacetHelper $facetHelper,
         protected array $searchParams,
-        protected \VuFind\Config\Config $blenderConfig,
         protected array $mappings
     ) {
         parent::__construct(
@@ -88,12 +83,10 @@ class Params extends \VuFind\Search\Solr\Params
     /**
      * Pull the search parameters.
      *
-     * @param Parameters $request Parameter object representing user
+     * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
-    public function initFromRequest(Parameters $request): void
+    public function initFromRequest(array $request): void
     {
         $this->unsupportedFilters = [];
 
@@ -108,11 +101,11 @@ class Params extends \VuFind\Search\Solr\Params
             'daterange',
         ];
         foreach ($this->searchParams as $params) {
-            $translatedRequest = clone $request;
-            foreach (array_keys($translatedRequest->getArrayCopy()) as $key) {
+            $translatedRequest = $request;
+            foreach (array_keys($translatedRequest) as $key) {
                 // Check for filtered param or advanced search types:
                 if (in_array($key, $filteredParams) || preg_match('/^type\d+$/', $key)) {
-                    $translatedRequest->offsetUnset($key);
+                    unset($translatedRequest[$key]);
                 }
             }
             $params->initFromRequest($translatedRequest);
@@ -123,35 +116,29 @@ class Params extends \VuFind\Search\Solr\Params
     /**
      * Initialize the object's search settings from a request object.
      *
-     * @param Parameters $request Parameter object representing user
+     * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
-    protected function initSearch(Parameters $request): void
+    protected function initSearch(array $request): void
     {
         foreach ($this->searchParams as $params) {
             $backendId = $params->getSearchClassId();
             // Clone request to avoid tampering the original one:
-            $translatedRequest = clone $request;
+            $translatedRequest = $request;
             // Map basic search type:
-            if ($type = $translatedRequest->get('type')) {
-                $translatedRequest->set(
-                    'type',
-                    $this->translateSearchType($type, $backendId)
-                );
+            if ($type = $translatedRequest['type'] ?? null) {
+                $translatedRequest['type'] = preg_match('/^label:(.*)$/', $type, $matches)
+                    ? $params->getOptions()->getHandlerForLabel($matches[1])
+                    : $this->translateSearchType($type, $backendId);
             }
             // Map advanced search types:
             $i = 0;
-            while ($types = $translatedRequest->get("type$i")) {
-                $translatedRequest->set(
-                    "type$i",
-                    array_map(
-                        function ($type) use ($backendId) {
-                            return $this->translateSearchType($type, $backendId);
-                        },
-                        (array)$types
-                    )
+            while ($types = $translatedRequest["type$i"] ?? null) {
+                $translatedRequest["type$i"] = array_map(
+                    function ($type) use ($backendId) {
+                        return $this->translateSearchType($type, $backendId);
+                    },
+                    (array)$types
                 );
                 ++$i;
             }
@@ -165,8 +152,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param string  $lookfor The search query
      * @param ?string $handler The search handler (null for default)
-     *
-     * @return void
      */
     public function setBasicSearch(string $lookfor, ?string $handler = null): void
     {
@@ -174,8 +159,9 @@ class Params extends \VuFind\Search\Solr\Params
             $backendId = $params->getSearchClassId();
             $params->setBasicSearch(
                 $lookfor,
-                $handler
-                    ? $this->translateSearchType($handler, $backendId) : $handler
+                ($handler && !str_starts_with($handler, 'label:'))
+                    ? $this->translateSearchType($handler, $backendId)
+                    : $handler
             );
         }
         parent::setBasicSearch($lookfor, $handler);
@@ -184,23 +170,18 @@ class Params extends \VuFind\Search\Solr\Params
     /**
      * Get the value for which type of sorting to use.
      *
-     * @param Parameters $request Parameter object representing user
+     * @param array $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
-    protected function initSort(Parameters $request): void
+    protected function initSort(array $request): void
     {
         foreach ($this->searchParams as $params) {
             $backendId = $params->getSearchClassId();
             // Clone request to avoid tampering the original one:
-            $translatedRequest = clone $request;
+            $translatedRequest = $request;
             // Map sort:
-            if ($sort = $translatedRequest->get('sort')) {
-                $translatedRequest->set(
-                    'sort',
-                    $this->translateSort($sort, $backendId)
-                );
+            if ($sort = $translatedRequest['sort'] ?? null) {
+                $translatedRequest['sort'] = $this->translateSort($sort, $backendId);
             }
             $params->initSort($translatedRequest);
         }
@@ -213,8 +194,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param ?string $sort  New sort value (null for default)
      * @param bool    $force Set sort value without validating it?
-     *
-     * @return void
      */
     public function setSort(?string $sort, bool $force = false): void
     {
@@ -233,8 +212,6 @@ class Params extends \VuFind\Search\Solr\Params
      *   array checking for duplicates.
      *
      * @param string $newFilter A filter string from url : "field:value"
-     *
-     * @return void
      */
     public function addFilter(string $newFilter): void
     {
@@ -263,8 +240,6 @@ class Params extends \VuFind\Search\Solr\Params
      *   array checking for duplicates.
      *
      * @param string $newFilter A filter string from url : "field:value"
-     *
-     * @return void
      */
     public function addHiddenFilter(string $newFilter): void
     {
@@ -292,8 +267,6 @@ class Params extends \VuFind\Search\Solr\Params
      * Remove a filter from the list.
      *
      * @param string $oldFilter A filter string from url : "field:value"
-     *
-     * @return void
      */
     public function removeFilter(string $oldFilter): void
     {
@@ -331,8 +304,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param ?string $field Name of field to remove filters from (null to remove
      * all filters from all fields)
-     *
-     * @return void
      */
     public function removeAllFilters(?string $field = null): void
     {
@@ -357,8 +328,6 @@ class Params extends \VuFind\Search\Solr\Params
      * @param string  $newField Field name
      * @param ?string $newAlias Optional on-screen display label
      * @param bool    $ored     Should we treat this as an ORed facet?
-     *
-     * @return void
      */
     public function addFacet(string $newField, ?string $newAlias = null, bool $ored = false): void
     {
@@ -380,8 +349,6 @@ class Params extends \VuFind\Search\Solr\Params
      * @param string $desc    Description to associate with the checkbox
      * @param bool   $dynamic Is this being added dynamically (true) or in response
      * to a user configuration (false)?
-     *
-     * @return void
      */
     public function addCheckboxFacet(string $filter, string $desc, bool $dynamic = false): void
     {
@@ -403,8 +370,6 @@ class Params extends \VuFind\Search\Solr\Params
 
     /**
      * Reset the current facet configuration.
-     *
-     * @return void
      */
     public function resetFacetConfig(): void
     {
@@ -413,8 +378,6 @@ class Params extends \VuFind\Search\Solr\Params
 
     /**
      * Create search backend parameters for advanced features.
-     *
-     * @return ParamBag
      */
     public function getBackendParameters(): ParamBag
     {
@@ -454,8 +417,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param BaseParams $params    Params
      * @param string     $backendId Backend ID
-     *
-     * @return void
      */
     protected function addDefaultFilters(BaseParams $params, string $backendId): void
     {
@@ -488,8 +449,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param string $method Method
      * @param array  $params Method parameters
-     *
-     * @return mixed
      */
     protected function proxyMethod(string $method, array $params): mixed
     {
@@ -505,8 +464,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param string $field     Facet field
      * @param string $backendId Backend ID
-     *
-     * @return string
      */
     protected function translateFacetName(string $field, string $backendId): string
     {
@@ -518,8 +475,6 @@ class Params extends \VuFind\Search\Solr\Params
      * Check if the filter is a special Blender filter.
      *
      * @param string $filter Filter
-     *
-     * @return bool
      */
     protected function isBlenderFilter(string $filter): bool
     {
@@ -532,8 +487,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param string $filter    Filter
      * @param string $backendId Backend ID
-     *
-     * @return array
      */
     protected function translateFilter(string $filter, string $backendId): array
     {
@@ -643,8 +596,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param string $type      Search type
      * @param string $backendId Backend ID
-     *
-     * @return string
      */
     protected function translateSearchType(string $type, string $backendId): string
     {
@@ -657,8 +608,6 @@ class Params extends \VuFind\Search\Solr\Params
      *
      * @param string $sort      Sort option
      * @param string $backendId Backend ID
-     *
-     * @return string
      */
     protected function translateSort(string $sort, string $backendId): string
     {

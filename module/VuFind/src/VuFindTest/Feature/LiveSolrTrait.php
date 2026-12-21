@@ -30,8 +30,6 @@
 namespace VuFindTest\Feature;
 
 use Laminas\EventManager\SharedEventManager;
-use VuFind\Config\ConfigManagerInterface;
-use VuFind\Config\SearchSpecsReader;
 use VuFind\Search\BackendManager;
 use VuFind\Search\Factory\UrlQueryHelperFactory;
 use VuFind\Search\Solr\HierarchicalFacetHelper;
@@ -72,25 +70,40 @@ trait LiveSolrTrait
             \VuFindHttp\HttpService::class,
             $httpFactory($container, \VuFindHttp\HttpService::class)
         );
-        $container->set(
-            SearchSpecsReader::class,
-            new SearchSpecsReader($container->get(ConfigManagerInterface::class))
-        );
         $container->set('SharedEventManager', new SharedEventManager());
         $container->set(
             \VuFind\RecordDriver\PluginManager::class,
-            new \VuFind\RecordDriver\PluginManager($container)
+            new \VuFind\RecordDriver\PluginManager($container, $config['vufind']['plugin_managers']['recorddriver'])
         );
-        $registry = new \VuFind\Search\BackendRegistry($container, $config);
+        $registry = new \VuFind\Search\BackendRegistry(
+            $container,
+            $config['vufind']['plugin_managers']['search_backend']
+        );
         $backendManager = new BackendManager($registry);
         $container->set(BackendManager::class, $backendManager);
-        foreach (['Options', 'Params', 'Results'] as $type) {
-            $class = 'VuFind\Search\\' . $type . '\PluginManager';
-            $container->set($class, new $class($container));
-        }
+        $container->set(
+            \VuFind\Search\Options\PluginManager::class,
+            new \VuFind\Search\Options\PluginManager(
+                $container,
+                $config['vufind']['plugin_managers']['search_options']
+            )
+        );
+        $container->set(
+            \VuFind\Search\Params\PluginManager::class,
+            new \VuFind\Search\Params\PluginManager(
+                $container,
+                $config['vufind']['plugin_managers']['search_params']
+            )
+        );
+        $container->set(
+            \VuFind\Search\Results\PluginManager::class,
+            new \VuFind\Search\Results\PluginManager(
+                $container,
+                $config['vufind']['plugin_managers']['search_results']
+            )
+        );
         $container->set(UrlQueryHelperFactory::class, new UrlQueryHelperFactory());
-        $container
-            ->set(HierarchicalFacetHelper::class, new HierarchicalFacetHelper());
+        $container->set(HierarchicalFacetHelper::class, new HierarchicalFacetHelper());
         $searchService = new \VuFindSearch\Service();
         $container->set(\VuFindSearch\Service::class, $searchService);
         $events = $searchService->getEventManager();

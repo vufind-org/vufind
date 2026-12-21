@@ -38,6 +38,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use VuFind\ActionHelper\ContextHelper;
 use VuFind\ActionHelper\ForwardHelper;
 use VuFind\ActionHelper\LoginHelper as ActionHelperLoginHelper;
 use VuFind\ActionHelper\RedirectHelper;
@@ -90,8 +91,6 @@ class LoginHelperTest extends TestCase
      * @param array   $extras           Associative array of extra fields to store
      * @param bool    $forward          True to forward, false to redirect
      * @param ?string $lbParent         Lightbox parent
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('forceLoginProvider')]
     public function testForceLogin(
@@ -118,7 +117,7 @@ class LoginHelperTest extends TestCase
                         string $target
                     ): ResponseInterface {
                         $this->assertSame(['forcingLogin' => true], $request->getParsedBody());
-                        $this->assertSame('myresearch/login', $target);
+                        $this->assertSame('account/login', $target);
                         return $response->withHeader('X-Method', 'forward');
                     }
                 );
@@ -127,7 +126,7 @@ class LoginHelperTest extends TestCase
                 ->method('redirectToRoute')
                 ->willReturnCallback(
                     function (ResponseInterface $response, string $target): ResponseInterface {
-                        $this->assertSame('myresearch-home', $target);
+                        $this->assertSame('account-home', $target);
                         return $response->withHeader('X-Method', 'redirect');
                     }
                 );
@@ -166,9 +165,9 @@ class LoginHelperTest extends TestCase
      */
     public static function catalogLoginProvider(): Generator
     {
-        yield 'no user' => [false, [], null, 200, 'myresearch/login', false, true];
+        yield 'no user' => [false, [], null, 200, 'account/login', false, true];
 
-        yield 'user, no credentials' => [true, [], null, 200, 'myresearch/cataloglogin', false, true];
+        yield 'user, no credentials' => [true, [], null, 200, 'account/cataloglogin', false, true];
 
         yield 'user, correct credentials' => [
             true,
@@ -195,7 +194,7 @@ class LoginHelperTest extends TestCase
             ['cat_username' => 'incorrect', 'cat_password' => 'password'],
             null,
             200,
-            'myresearch/cataloglogin',
+            'account/cataloglogin',
             false,
             true,
         ];
@@ -205,7 +204,7 @@ class LoginHelperTest extends TestCase
             ['cat_username' => 'correct', 'cat_password' => 'password'],
             'correct',
             200,
-            'myresearch/cataloglogin',
+            'account/cataloglogin',
             true,
             true,
         ];
@@ -215,7 +214,7 @@ class LoginHelperTest extends TestCase
             [],
             null,
             200,
-            'myresearch/cataloglogin',
+            'account/cataloglogin',
             true,
             true,
         ];
@@ -251,8 +250,6 @@ class LoginHelperTest extends TestCase
      * @param ?string $expectedForward  Expected forward route
      * @param bool    $ilsFailure       Should ILSAuthenticator calls throw an ILS exception?
      * @param bool    $forwardCatLogin  Should the catalogLogin call forward the request if needed?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('catalogLoginProvider')]
     public function testCatalogLogin(
@@ -333,8 +330,6 @@ class LoginHelperTest extends TestCase
 
     /**
      * Test disabled catalog login.
-     *
-     * @return void
      */
     public function testDisabledCatalogLogin(): void
     {
@@ -360,7 +355,7 @@ class LoginHelperTest extends TestCase
     public static function emailCatalogLoginProvider(): Generator
     {
         yield 'default route' => [null, []];
-        yield 'non-default route' => ['myresearch-checkedout', ['foo' => 'bar']];
+        yield 'non-default route' => ['checkouts-list', ['foo' => 'bar']];
     }
 
     /**
@@ -368,8 +363,6 @@ class LoginHelperTest extends TestCase
      *
      * @param ?string $route       Route name
      * @param array   $routeParams Route parameters
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('emailCatalogLoginProvider')]
     public function testEmailCatalogLogin(?string $route, array $routeParams): void
@@ -418,7 +411,7 @@ class LoginHelperTest extends TestCase
         $redirectHelper = $this->createMock(RedirectHelper::class);
         $redirectHelper->expects($this->once())
             ->method('redirectToRoute')
-            ->with($response, 'myresearch-verifyotp');
+            ->with($response, 'account-verifyotp');
 
         $helper = $this->getAutowiredObject(
             ActionHelperLoginHelper::class,
@@ -435,8 +428,6 @@ class LoginHelperTest extends TestCase
 
     /**
      * Test catalog login ILS connection failure.
-     *
-     * @return void
      */
     public function testCatalogLoginIlsException(): void
     {
@@ -460,12 +451,44 @@ class LoginHelperTest extends TestCase
                 AuthManager::class => $this->getAuthManager($this->createMock(User::class), true),
                 ILSAuthenticator::class => $ilsAuthenticator,
                 FlashMessengerInterface::class => $flashMessenger,
-                ForwardHelper::class => $this->getForwardHelper('myresearch/cataloglogin'),
+                ForwardHelper::class => $this->getForwardHelper('account/cataloglogin'),
             ]
         );
 
         $result = $helper->catalogLogin($request, $response);
         $this->assertSame(['forward'], $result->getHeader('X-Method'));
+    }
+
+    /**
+     * Test that a failed catalog login returns null rather than the false value produced by the ILS authenticator.
+     */
+    public function testCatalogLoginFailedLoginReturnsNull(): void
+    {
+        $request = (new ServerRequest())
+            ->withParsedBody(['cat_username' => 'foo', 'cat_password' => 'bar']);
+        $response = new Response();
+
+        $ilsAuthenticator = $this->createMock(ILSAuthenticator::class);
+        $ilsAuthenticator->expects($this->once())
+            ->method('newCatalogLogin')
+            ->willReturn(false);
+
+        $flashMessenger = $this->createMock(FlashMessenger::class);
+        $flashMessenger->expects($this->once())
+            ->method('addErrorMessage')
+            ->with('Invalid Patron Login');
+
+        $helper = $this->getAutowiredObject(
+            ActionHelperLoginHelper::class,
+            [
+                AuthManager::class => $this->getAuthManager($this->createMock(User::class), true),
+                ILSAuthenticator::class => $ilsAuthenticator,
+                FlashMessengerInterface::class => $flashMessenger,
+                ForwardHelper::class => $this->getForwardHelper(null),
+            ]
+        );
+
+        $this->assertNull($helper->catalogLogin($request, $response, false));
     }
 
     /**
@@ -486,8 +509,6 @@ class LoginHelperTest extends TestCase
      * @param string $expectedMethod    Expected return value of getILSLoginMethod()
      * @param array  $patronLoginConfig Configuration for patronLogin method
      * @param string $target            Target to pass to getILSLoginMethod()
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getILSLoginMethodProvider')]
     public function testGetILSLoginMethod(string $expectedMethod, array $patronLoginConfig, string $target): void
@@ -498,11 +519,9 @@ class LoginHelperTest extends TestCase
     }
 
     /**
-     * Data provider for testSetFollowupToReferer.
-     *
-     * @return \Iterator
+     * Data provider for testSetFollowupToReferrer.
      */
-    public static function setFollowupToRefererProvider(): \Iterator
+    public static function setFollowupToReferrerProvider(): \Iterator
     {
         yield 'no referrer' => [null, true, [], null, []];
         yield 'referrer' => ['http://localhost/vufind/foo', true, [], 'http://localhost/vufind/foo', []];
@@ -534,21 +553,33 @@ class LoginHelperTest extends TestCase
             null,
             [],
         ];
+        yield 'Login URL not allowed as referrer' => [
+            'http://localhost/vufind/Account/UserLogin?foo=bar',
+            true,
+            [],
+            null,
+            [],
+        ];
+        yield 'Account/Home not allowed as referrer' => [
+            'http://localhost/vufind/Account/Home',
+            true,
+            [],
+            null,
+            [],
+        ];
     }
 
     /**
-     * Test the setFollowupUrlToReferer method.
+     * Test the setFollowupUrlToReferrer method.
      *
-     * @param ?string $referrer               Referer
+     * @param ?string $referrer               Referrer
      * @param bool    $allowCurrent           Allow current URL as referrer?
      * @param array   $extras                 Extra information to store
      * @param ?string $expectedStoredReferrer Expected referrer to be stored
      * @param array   $expectedStoredExtras   Expected extras to be stored
-     *
-     * @return void
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('setFollowupToRefererProvider')]
-    public function testSetFollowupToReferer(
+    #[\PHPUnit\Framework\Attributes\DataProvider('setFollowupToReferrerProvider')]
+    public function testSetFollowupToReferrer(
         ?string $referrer,
         bool $allowCurrent,
         array $extras,
@@ -571,8 +602,8 @@ class LoginHelperTest extends TestCase
                 function (string $route): string {
                     return match ($route) {
                         'home' => '/',
-                        'myresearch-home' => '/MyResearch/Home',
-                        'myresearch-userlogin' => '/MyResearch/UserLogin'
+                        'account-home' => '/Account/Home',
+                        'account-userlogin' => '/Account/UserLogin'
                     };
                 }
             );
@@ -589,6 +620,7 @@ class LoginHelperTest extends TestCase
         $followupHelper->expects($expectedStoredReferrer ? $this->once() : $this->never())
             ->method('store')
             ->with($expectedStoredExtras, $expectedStoredReferrer);
+
         $helper = $this->getAutowiredObject(
             ActionHelperLoginHelper::class,
             [
@@ -596,13 +628,14 @@ class LoginHelperTest extends TestCase
                 RouteHelper::class => $routeHelper,
                 ServerUrlHelper::class => $serverUrlHelper,
                 UrlHelper::class => $urlHelper,
+                ContextHelper::class => new ContextHelper($urlHelper),
             ]
         );
         $request = new ServerRequest(uri: 'http://localhost/vufind/current');
         if (null !== $referrer) {
             $request = $request->withHeader('Referer', $referrer);
         }
-        $helper->setFollowupUrlToReferer($request, $allowCurrent, $extras);
+        $helper->setFollowupUrlToReferrer($request, $allowCurrent, $extras);
     }
 
     /**
@@ -650,6 +683,7 @@ class LoginHelperTest extends TestCase
      *
      * @return MockObject&ForwardHelper
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getForwardHelper(?string $expectedRoute): ForwardHelper
     {
         $forwardHelper = $this->createMock(ForwardHelper::class);

@@ -30,7 +30,6 @@
 namespace VuFindTest\AjaxHandler;
 
 use VuFind\AjaxHandler\GetResolverLinks;
-use VuFind\AjaxHandler\GetResolverLinksFactory;
 use VuFind\Resolver\Driver\DriverInterface;
 use VuFind\Resolver\Driver\PluginManager;
 use VuFind\Session\Settings;
@@ -48,13 +47,12 @@ use VuFind\View\Renderer\TemplateRendererInterface;
 class GetResolverLinksTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 {
     use \VuFindTest\Feature\ConfigRelatedServicesTrait;
+    use \VuFindTest\Feature\AutowireTrait;
 
     /**
      * Set up configuration for a test.
      *
      * @param array $config Configuration to set.
-     *
-     * @return void
      */
     protected function setupConfig($config = []): void
     {
@@ -66,8 +64,6 @@ class GetResolverLinksTest extends \VuFindTest\Unit\AjaxHandlerTestCase
 
     /**
      * Test the AJAX handler's basic response.
-     *
-     * @return void
      */
     public function testResponse(): void
     {
@@ -151,8 +147,7 @@ class GetResolverLinksTest extends \VuFindTest\Unit\AjaxHandlerTestCase
         $this->setupConfig();
 
         // Build and test the ajax handler:
-        $factory = new GetResolverLinksFactory();
-        $handler = $factory($this->container, GetResolverLinks::class);
+        $handler = $this->getAutowiredObject(GetResolverLinks::class, $this->container);
         $this->assertEquals(
             [
                 [

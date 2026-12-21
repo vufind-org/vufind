@@ -29,7 +29,6 @@
 
 namespace VuFindTest\Search\Summon;
 
-use VuFind\Config\Config;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Search\Summon\Options;
 use VuFindTest\Feature\ReflectionTrait;
@@ -49,8 +48,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting facet list action.
-     *
-     * @return void
      */
     public function testGetFacetListAction(): void
     {
@@ -59,8 +56,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting search action.
-     *
-     * @return void
      */
     public function testGetSearchAction(): void
     {
@@ -69,8 +64,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting advanced search action.
-     *
-     * @return void
      */
     public function testGetAdvancedSearchAction(): void
     {
@@ -79,8 +72,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getTranslatedFacets().
-     *
-     * @return void
      */
     public function testGetTranslatedFacets(): void
     {
@@ -94,8 +85,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getSpecialAdvancedFacets().
-     *
-     * @return void
      */
     public function testGetSpecialAdvancedFacets(): void
     {
@@ -109,8 +98,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test limit settings.
-     *
-     * @return void
      */
     public function testLimits(): void
     {
@@ -121,8 +108,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test spelling and highlighting settings.
-     *
-     * @return void
      */
     public function testSpellingAndHighlighting(): void
     {
@@ -137,8 +122,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test default filters.
-     *
-     * @return void
      */
     public function testDefaultFilters(): void
     {
@@ -149,8 +132,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test result limit.
-     *
-     * @return void
      */
     public function testResultLimit(): void
     {
@@ -162,8 +143,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test handler configuration.
-     *
-     * @return void
      */
     public function testHandlerConfigs(): void
     {
@@ -178,8 +157,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test sort options.
-     *
-     * @return void
      */
     public function testSort(): void
     {
@@ -196,8 +173,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test empty search relevance override.
-     *
-     * @return void
      */
     public function testEmptySearchRelevanceOverride(): void
     {
@@ -207,8 +182,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test list views.
-     *
-     * @return void
      */
     public function testListView(): void
     {
@@ -220,14 +193,10 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
      * Get Params object.
      *
      * @param array $config Configuration to get from config manager
-     *
-     * @return Options
      */
     protected function getOptions(array $config = []): Options
     {
         $mockConfigManager = $this->createMock(ConfigManagerInterface::class);
-        $configObj = new Config($config);
-        $mockConfigManager->method('getConfigObject')->willReturn($configObj);
         $mockConfigManager->method('getConfigArray')->willReturn($config);
         return new Options($mockConfigManager);
     }

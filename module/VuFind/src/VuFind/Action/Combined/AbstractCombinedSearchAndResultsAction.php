@@ -47,24 +47,11 @@ use function is_array;
 abstract class AbstractCombinedSearchAndResultsAction extends AbstractSearchAndResultsAction
 {
     /**
-     * Initialize the action.
-     *
-     * @return void
-     */
-    protected function init(): void
-    {
-        $this->searchClassId = 'Combined';
-        parent::init();
-    }
-
-    /**
      * Adjust the query context to reflect the current settings.
      *
      * @param ServerRequestInterface $request    Request to adjust
      * @param array                  $settings   Settings
      * @param string                 $searchType Override for search handler name
-     *
-     * @return ServerRequestInterface
      */
     protected function adjustQueryForSettings(
         ServerRequestInterface $request,
@@ -107,9 +94,17 @@ abstract class AbstractCombinedSearchAndResultsAction extends AbstractSearchAndR
         $noRecommend = [];
         $includeRecommendSetting = $settings['include_recommendations'] ?? false;
         if (is_array($includeRecommendSetting)) {
-            $recommendOverride['top'] = $settings['include_recommendations'];
+            $recommendOverride['top'] = $includeRecommendSetting;
         } elseif (!$includeRecommendSetting) {
             $noRecommend[] = 'top';
+        }
+
+        // Display or hide bottom based on include_recommendations_bottom setting.
+        $includeRecommendBottomSetting = $settings['include_recommendations_bottom'] ?? false;
+        if (is_array($includeRecommendBottomSetting)) {
+            $recommendOverride['bottom'] = $includeRecommendBottomSetting;
+        } elseif (!$includeRecommendBottomSetting) {
+            $noRecommend[] = 'bottom';
         }
 
         // Display or hide side based on include_recommendations_side setting.
