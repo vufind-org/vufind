@@ -53,8 +53,6 @@ class ResultAction extends AbstractCombinedSearchAndResultsAction implements Log
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -67,7 +65,7 @@ class ResultAction extends AbstractCombinedSearchAndResultsAction implements Log
 
         // Validate configuration:
         $sectionId = $this->getQueryParam('id');
-        $combinedOptions = $this->searchOptionsPluginManager->get('combined');
+        $combinedOptions = $this->searchOptionsPluginManager->get('Combined');
         $tabConfig = $combinedOptions->getTabConfig();
         if (!isset($tabConfig[$sectionId])) {
             throw new \Exception('Illegal ID');

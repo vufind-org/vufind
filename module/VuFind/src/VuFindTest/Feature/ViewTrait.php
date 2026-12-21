@@ -37,7 +37,7 @@ use Laminas\View\HelperPluginManager;
 use Laminas\View\Renderer\PhpRenderer;
 use Laminas\View\View;
 use Psr\Container\ContainerInterface;
-use VuFind\Application\UriRegistry;
+use VuFind\Application\CurrentContext;
 use VuFind\Cache\Manager as CacheManager;
 use VuFind\Config\ConfigManagerInterface;
 use VuFind\Escaper\Escaper;
@@ -73,8 +73,6 @@ trait ViewTrait
      * Get a working AssetManager helper.
      *
      * @param HelperPluginManager $helperPluginManager View helper plugin manager
-     *
-     * @return AssetManager
      */
     protected function getAssetManager(HelperPluginManager $helperPluginManager): AssetManager
     {
@@ -92,14 +90,14 @@ trait ViewTrait
                 $helperPluginManager->setService($key, $value);
             }
         }
-        $mockUriRegistry = $this->createMock(UriRegistry::class);
-        $mockUriRegistry->method('get')
+        $mockCurrentContext = $this->createMock(CurrentContext::class);
+        $mockCurrentContext->method('get')
             ->willReturnCallback(
                 fn ($s) => match ($s) {
                     'BaseUrlPath' => '/',
                 }
             );
-        $container->set(UriRegistry::class, $mockUriRegistry);
+        $container->set(CurrentContext::class, $mockCurrentContext);
         $container->set(HelperPluginManager::class, $helperPluginManager);
         $factory = new AssetManagerFactory();
         $assetManager = $factory($container, AssetManager::class);
@@ -112,8 +110,6 @@ trait ViewTrait
      *
      * @param array               $plugins   Plugins
      * @param ?ContainerInterface $container Container
-     *
-     * @return HelperPluginManager
      */
     protected function getHelperPluginManager(
         array $plugins = [],
@@ -163,8 +159,6 @@ trait ViewTrait
      * @param ?HelperPluginManager $helperPluginManager Configured helper plugin manager
      * @param string               $theme               Theme directory to load from
      * @param ?PhpRenderer         $renderer            Laminas PHP renderer
-     *
-     * @return TemplateRendererInterface
      */
     protected function getTemplateRenderer(
         ?HelperPluginManager $helperPluginManager = null,
@@ -209,8 +203,6 @@ trait ViewTrait
      * @param ?RouteHelper   $routeHelper  Route helper
      * @param ?EscapeHtml    $escapeHtml   EscapeHtml helper
      * @param ?PluginManager $searchParams SearchParams helper
-     *
-     * @return SearchMemory
      */
     protected function getSearchMemoryViewHelper(
         ?Memory $memory = null,
@@ -230,8 +222,6 @@ trait ViewTrait
 
     /**
      * Create the cleanHtml helper.
-     *
-     * @return CleanHtml
      */
     protected function createCleanHtmlHelper(): CleanHtml
     {
@@ -239,8 +229,6 @@ trait ViewTrait
         $cacheOptions = new class () extends AdapterOptions {
             /**
              * Get cache dir.
-             *
-             * @return string
              */
             public function getCacheDir(): string
             {

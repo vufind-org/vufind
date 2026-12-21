@@ -87,7 +87,7 @@ class FixBasicConfigAction extends AbstractInstallAction
         HttpService $httpService,
         #[Autowire(container: DbServicePluginManager::class)]
         TagServiceInterface $tagService,
-        #[Autowire(container: \VuFind\Application\UriRegistry::class, service: 'AbsoluteBaseUrl')]
+        #[Autowire(container: \VuFind\Application\CurrentContext::class, service: 'AbsoluteBaseUrl')]
         protected string $absoluteBaseUrl,
     ) {
         parent::__construct(
@@ -108,8 +108,6 @@ class FixBasicConfigAction extends AbstractInstallAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -143,8 +141,6 @@ class FixBasicConfigAction extends AbstractInstallAction
      * the initial config.ini file.
      *
      * Return null if no custom Solr URL can be found.
-     *
-     * @return ?string
      */
     protected function getSolrUrlFromImportConfig(): ?string
     {

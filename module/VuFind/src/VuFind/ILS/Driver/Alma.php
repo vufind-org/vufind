@@ -909,7 +909,6 @@ class Alma extends AbstractBase implements
      *
      * @return mixed        Array of the patron's holds on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyHolds($patron)
     {
         $holdList = [];
@@ -1096,7 +1095,6 @@ class Alma extends AbstractBase implements
      *
      * @return mixed        Array of the patron's holds
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyStorageRetrievalRequests($patron)
     {
         $xml = $this->makeRequest(
@@ -1136,7 +1134,6 @@ class Alma extends AbstractBase implements
      *
      * @return mixed        Array of the patron's ILL requests
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyILLRequests($patron)
     {
         $xml = $this->makeRequest(

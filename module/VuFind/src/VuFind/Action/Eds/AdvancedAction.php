@@ -57,8 +57,6 @@ class AdvancedAction extends AbstractSearchAndResultsAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -80,8 +78,6 @@ class AdvancedAction extends AbstractSearchAndResultsAction
 
     /**
      * Return an array containing advanced facet information. This data may come from the cache.
-     *
-     * @return array
      */
     protected function getAdvancedFacets(): array
     {

@@ -37,6 +37,7 @@ use VuFind\Db\Service\ChangeTrackerServiceInterface;
 use VuFind\Db\Service\OaiResumptionServiceInterface;
 use VuFind\Exception\RecordMissing as RecordMissingException;
 use VuFind\RecordDriver\AbstractBase as AbstractRecordDriver;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\SimpleXML;
 use VuFindApi\Formatter\RecordFormatter;
 
@@ -239,7 +240,9 @@ class Server
     public function __construct(
         protected \VuFind\Search\Results\PluginManager $resultsManager,
         protected \VuFind\Record\Loader $recordLoader,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ChangeTrackerServiceInterface $trackerService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         OaiResumptionServiceInterface $resumptionService
     ) {
         $this->setResumptionService($resumptionService);
@@ -892,7 +895,7 @@ class Server
                 $params,
                 $currentCursor,
                 $listSize,
-                $nextCursorMark
+                $nextCursorMark ?? ''
             );
         } elseif ($params['cursor'] > 0) {
             // If we reached the end of the list but there is more than one page, we
@@ -1190,8 +1193,6 @@ class Server
      * Check if a DateTime was successfully created without errors or warnings.
      *
      * @param \DateTime|false $dt DateTime or false (return value of createFromFormat)
-     *
-     * @return bool
      */
     protected function dateTimeCreationSuccessful(\DateTime|false $dt): bool
     {

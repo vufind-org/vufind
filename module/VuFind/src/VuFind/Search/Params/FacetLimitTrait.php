@@ -44,15 +44,11 @@ trait FacetLimitTrait
 {
     /**
      * Default facet result limit.
-     *
-     * @var int
      */
     protected int $facetLimit = 30;
 
     /**
      * Per-field facet result limit.
-     *
-     * @var array
      */
     protected array $facetLimitByField = [];
 
@@ -60,8 +56,6 @@ trait FacetLimitTrait
      * Hierarchical facet limit when facets are requested.
      *
      * -1 = unlimited
-     *
-     * @var int
      */
     protected int $hierarchicalFacetLimit = -1;
 
@@ -69,8 +63,6 @@ trait FacetLimitTrait
      * Initialize facet limit from a Config array.
      *
      * @param ?array $config Configuration
-     *
-     * @return void
      */
     protected function initFacetLimitsFromConfig(?array $config = null): void
     {
@@ -86,8 +78,6 @@ trait FacetLimitTrait
      * Set Facet Limit.
      *
      * @param int $l the new limit value
-     *
-     * @return void
      */
     public function setFacetLimit(int $l): void
     {
@@ -98,8 +88,6 @@ trait FacetLimitTrait
      * Set Facet Limit by Field.
      *
      * @param array $new Associative array of $field name => $limit
-     *
-     * @return void
      */
     public function setFacetLimitByField(array $new): void
     {
@@ -108,8 +96,6 @@ trait FacetLimitTrait
 
     /**
      * Get current limit for hierarchical facets.
-     *
-     * @return int
      */
     public function getHierarchicalFacetLimit(): int
     {
@@ -120,8 +106,6 @@ trait FacetLimitTrait
      * Set limit for hierarchical facets.
      *
      * @param int $limit New limit
-     *
-     * @return void
      */
     public function setHierarchicalFacetLimit(int $limit): void
     {
@@ -132,8 +116,6 @@ trait FacetLimitTrait
      * Get the facet limit for the specified field.
      *
      * @param string $field Field to look up
-     *
-     * @return int
      */
     protected function getFacetLimitForField(string $field): int
     {

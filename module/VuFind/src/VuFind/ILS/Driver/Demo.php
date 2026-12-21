@@ -748,7 +748,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * @return mixed     On success, an associative array with the following keys:
      * id, availability (boolean), status, location, reserve, callnumber.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function getSimulatedStatus($id, ?array $patron = null)
     {
         $id = (string)$id;
@@ -861,8 +860,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Generate random notes and summary for inclusion in a status/holding array.
      *
      * @param int $itemNum Number of item having notes generated
-     *
-     * @return array
      */
     protected function getNotesAndSummary(int $itemNum): array
     {
@@ -882,8 +879,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
 
     /**
      * Get loan type data for inclusion in a holding entry.
-     *
-     * @return array
      */
     protected function getLoanTypeForHolding(): array
     {
@@ -908,6 +903,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $this->checkIntermittentFailure();
@@ -1001,6 +997,7 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return array     An array with the acquisitions data on success.
      */
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         $this->checkIntermittentFailure();
@@ -1088,8 +1085,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
 
     /**
      * Generate random fines.
-     *
-     * @return array
      */
     protected function getRandomFines(): array
     {
@@ -1160,7 +1155,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed        Array of the patron's fines on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyFines($patron)
     {
         $this->checkIntermittentFailure();
@@ -1241,7 +1235,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed        Array of the patron's holds on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyHolds($patron, $params = [])
     {
         $this->checkIntermittentFailure();
@@ -1271,7 +1264,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed        Array of the patron's holds
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyStorageRetrievalRequests($patron)
     {
         $this->checkIntermittentFailure();
@@ -1292,7 +1284,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed        Array of the patron's ILL requests
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyILLRequests($patron)
     {
         $this->checkIntermittentFailure();
@@ -1425,7 +1416,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed        Array of the patron's transactions on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyTransactions($patron, $params = [])
     {
         $this->checkIntermittentFailure();
@@ -1549,7 +1539,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed        Array of the patron's historic transactions on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getMyTransactionHistory($patron, $params)
     {
         $this->checkIntermittentFailure();
@@ -1848,8 +1837,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Determine a course ID for findReserves.
      *
      * @param string $course Course ID (or empty for a random choice)
-     *
-     * @return string
      */
     protected function getCourseId(string $course = ''): string
     {
@@ -1860,8 +1847,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Determine a department ID for findReserves.
      *
      * @param string $dept Department ID (or empty for a random choice)
-     *
-     * @return string
      */
     protected function getDepartmentId(string $dept = ''): string
     {
@@ -1872,8 +1857,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Determine an instructor ID for findReserves.
      *
      * @param string $inst Instructor ID (or empty for a random choice)
-     *
-     * @return string
      */
     protected function getInstructorId(string $inst = ''): string
     {
@@ -1891,7 +1874,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      *
      * @return mixed An array of associative arrays representing reserve items.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function findReserves($course, $inst, $dept)
     {
         $this->checkIntermittentFailure();
@@ -2970,8 +2952,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Get list of users for whom the provided patron is a proxy.
      *
      * @param array $patron The patron array with username and password
-     *
-     * @return array
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getProxiedUsers(array $patron): array
@@ -2983,8 +2963,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * Get list of users who act as proxies for the provided patron.
      *
      * @param array $patron The patron array with username and password
-     *
-     * @return array
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getProxyingUsers(array $patron): array
@@ -2997,8 +2975,6 @@ class Demo extends AbstractBase implements \VuFind\I18n\HasSorterInterface
      * driver's getURLs method) for the specified bibliographic record.
      *
      * @param string $id Bibliographic record ID
-     *
-     * @return array
      */
     public function getUrlsForRecord(string $id): array
     {

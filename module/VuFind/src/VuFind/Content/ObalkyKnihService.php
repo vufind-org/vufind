@@ -29,8 +29,6 @@
 
 namespace VuFind\Content;
 
-use PHPMD\Attribute\SuppressWarnings;
-use PHPMD\Rule\UnusedLocalVariable;
 use VuFind\ServiceManager\Factory\Autowire;
 
 use function count;
@@ -166,8 +164,6 @@ class ObalkyKnihService implements
      * Get data from cache, or from service.
      *
      * @param array $ids Record identifiers
-     *
-     * @return \stdClass|null
      */
     public function getData(array $ids): ?\stdClass
     {
@@ -185,10 +181,8 @@ class ObalkyKnihService implements
      *
      * @param array $ids Record identifiers
      *
-     * @return \stdClass|null
      * @throws \Exception
      */
-    #[SuppressWarnings(UnusedLocalVariable::class)]
     protected function getFromService(array $ids): ?\stdClass
     {
         $param = 'multi';
@@ -219,8 +213,6 @@ class ObalkyKnihService implements
      * Get query params for service.
      *
      * @param array $ids Record identifiers
-     *
-     * @return array
      */
     protected function getServiceQuery(array $ids): array
     {
@@ -256,8 +248,6 @@ class ObalkyKnihService implements
      * Create identifier of local record.
      *
      * @param string $recordid Record identifier
-     *
-     * @return string|null
      */
     protected function createLocalIdentifier(string $recordid): ?string
     {
@@ -270,8 +260,6 @@ class ObalkyKnihService implements
 
     /**
      * Get currently available base URL.
-     *
-     * @return string
      */
     protected function getBaseUrl(): string
     {
@@ -281,8 +269,6 @@ class ObalkyKnihService implements
 
     /**
      * Check base URLs and return the first available.
-     *
-     * @return string
      */
     protected function getAliveUrl(): string
     {

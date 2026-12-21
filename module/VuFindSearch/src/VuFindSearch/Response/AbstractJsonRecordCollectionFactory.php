@@ -110,8 +110,6 @@ abstract class AbstractJsonRecordCollectionFactory implements RecordCollectionFa
 
     /**
      * Get the class name of the record collection to use by default.
-     *
-     * @return string
      */
     abstract protected function getDefaultRecordCollectionClass(): string;
 
@@ -119,8 +117,6 @@ abstract class AbstractJsonRecordCollectionFactory implements RecordCollectionFa
      * Given a backend response, return an array of documents.
      *
      * @param array $response Backend response
-     *
-     * @return array
      */
     abstract protected function getDocumentListFromResponse($response): array;
 }

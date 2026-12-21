@@ -66,8 +66,6 @@ abstract class AbstractQRCodeAction extends AbstractTemplateRenderingAction
      * Support method -- return the rendered qrcode currently found in QRCode loader.
      *
      * @param ResponseInterface $response Response
-     *
-     * @return ResponseInterface
      */
     protected function displayQRCode(ResponseInterface $response): ResponseInterface
     {

@@ -37,6 +37,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use VuFind\Db\Service\RecordServiceInterface;
 use VuFind\Db\Service\ResourceServiceInterface;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * Console command: purge a record from cache.
@@ -62,7 +63,9 @@ class PurgeCachedRecordCommand extends Command
      * must be set in configure()
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected RecordServiceInterface $recordService,
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected ResourceServiceInterface $resourceService,
         ?string $name = null
     ) {
@@ -95,7 +98,7 @@ class PurgeCachedRecordCommand extends Command
      *
      * @return int 0 for success
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $source = $input->getArgument('source');

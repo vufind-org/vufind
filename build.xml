@@ -78,7 +78,7 @@
   <property name="marc_bib_dir" value="${srcdir}/tests/data" /><!-- directory containing MARC bib records for test environment -->
   <property name="marc_authority_dir" value="${marc_bib_dir}/authority" /><!-- directory containing MARC authority records for test environment -->
 
-  <property name="version" value="11.1.1" />
+  <property name="version" value="11.1.2" />
 
   <property name="mysqlconnectionargs" value="-h ${mysqlhost} -P ${mysqlport}" />
   <!-- Add user if not empty -->
@@ -937,6 +937,10 @@ return [
         <!-- build database -->
         <exec executable="php" passthru="true" checkreturn="true">
           <arg line="${srcdir}/public/index.php install/database --dbHost=${mysqlhost}:${mysqlport} --vufindHost=% --rootUser=${mysqlrootuser} --rootPass=${mysqlrootpass} ${vufinddb} ${vufinddbuser} ${vufinddbpass}" />
+        </exec>
+        <!-- prime MySQL server RSA public key cache for the vufinddbuser -->
+        <exec executable="mysql" passthru="true" checkreturn="true">
+          <arg line="-h ${mysqlhost} -P ${mysqlport} -u ${vufinddbuser} -p${vufinddbpass} ${vufinddb} -e &quot;SELECT 1;&quot;" />
         </exec>
       </else>
     </if>

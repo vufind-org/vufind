@@ -54,8 +54,6 @@ class NoticeManager implements LocaleSettingsAwareInterface
 
     /**
      * Notices cache.
-     *
-     * @var ?array
      */
     protected ?array $notices = null;
 
@@ -78,8 +76,6 @@ class NoticeManager implements LocaleSettingsAwareInterface
 
     /**
      * Get notice config.
-     *
-     * @return array
      */
     public function getNoticeConfig(): array
     {
@@ -88,8 +84,6 @@ class NoticeManager implements LocaleSettingsAwareInterface
 
     /**
      * Get notice defaults.
-     *
-     * @return array
      */
     public function getDefaults(): array
     {
@@ -97,6 +91,7 @@ class NoticeManager implements LocaleSettingsAwareInterface
         $contexts = $noticeFormConfig['contexts'] ?? [];
         $context = $contexts[array_key_first($contexts)] ?? [];
         return [
+            'enabled' => true,
             'position' => $context['position'] ?? 'default',
             'conditions' => $context['conditions'] ?? [],
             'contentType' => $noticeFormConfig['contentTypes'][0] ?? 'text',
@@ -106,8 +101,6 @@ class NoticeManager implements LocaleSettingsAwareInterface
 
     /**
      * Get notice list to be changed by admins.
-     *
-     * @return array
      */
     public function getAdminList(): array
     {
@@ -118,15 +111,14 @@ class NoticeManager implements LocaleSettingsAwareInterface
      * Get all active notices.
      *
      * @param ?string $position Optionally filter by this position
-     *
-     * @return array
      */
     public function getActiveList(?string $position = null): array
     {
         $activeNotices = [];
         foreach ($this->getNotices() as $notice) {
             if (
-                ($position === null || $position === ($notice['position'] ?? 'default'))
+                ($notice['enabled'] ?? true)
+                && ($position === null || $position === ($notice['position'] ?? 'default'))
                 && $this->conditionManager->evaluateConditions($notice['conditions'] ?? [])
             ) {
                 $activeNotices[] = $notice;
@@ -137,8 +129,6 @@ class NoticeManager implements LocaleSettingsAwareInterface
 
     /**
      * Get notices.
-     *
-     * @return array
      */
     protected function getNotices(): array
     {
@@ -150,8 +140,6 @@ class NoticeManager implements LocaleSettingsAwareInterface
 
     /**
      * Load notices.
-     *
-     * @return void
      */
     protected function loadNotices(): void
     {
@@ -171,8 +159,6 @@ class NoticeManager implements LocaleSettingsAwareInterface
 
     /**
      * Get notices from the database.
-     *
-     * @return array
      */
     protected function getNoticesFromDatabase(): array
     {
@@ -186,8 +172,6 @@ class NoticeManager implements LocaleSettingsAwareInterface
      * Get notice from the database by id.
      *
      * @param int $id Notice id
-     *
-     * @return ?array
      */
     public function getByDatabaseId(int $id): ?array
     {
@@ -202,8 +186,6 @@ class NoticeManager implements LocaleSettingsAwareInterface
      * Add notice to the database.
      *
      * @param array $notice Notice data
-     *
-     * @return void
      */
     public function addNoticeToDatabase(array $notice): void
     {
@@ -215,8 +197,6 @@ class NoticeManager implements LocaleSettingsAwareInterface
      *
      * @param int   $id     Notice id
      * @param array $notice Notice data
-     *
-     * @return void
      */
     public function editDatabaseNotice(int $id, array $notice): void
     {
@@ -227,8 +207,6 @@ class NoticeManager implements LocaleSettingsAwareInterface
      * Delete notice from the database by id.
      *
      * @param int $id Notice id
-     *
-     * @return void
      */
     public function deleteByDatabaseId(int $id): void
     {
@@ -239,8 +217,6 @@ class NoticeManager implements LocaleSettingsAwareInterface
      * Map a notice db entity to the array format.
      *
      * @param NoticeEntityInterface $noticeEntity Notice entity
-     *
-     * @return array
      */
     protected function noticeEntityToArray(NoticeEntityInterface $noticeEntity): array
     {

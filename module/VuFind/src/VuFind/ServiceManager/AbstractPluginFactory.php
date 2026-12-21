@@ -44,20 +44,6 @@ use Psr\Container\ContainerInterface;
 class AbstractPluginFactory implements AbstractFactoryInterface
 {
     /**
-     * Default namespace for building class names (null to use class names as-is).
-     *
-     * @var ?string
-     */
-    protected $defaultNamespace = null;
-
-    /**
-     * Optional suffix to append to class names (ignored when defaultNamespace is null).
-     *
-     * @var string
-     */
-    protected $classSuffix = '';
-
-    /**
      * Lookup table of factories for classes.
      *
      * @var array
@@ -66,22 +52,16 @@ class AbstractPluginFactory implements AbstractFactoryInterface
 
     /**
      * Default factory to use when autodetection fails (null for none).
-     *
-     * @var ?string
      */
     protected ?string $defaultFactory = null;
 
     /**
      * Factory detector.
-     *
-     * @var FactoryDetector
      */
     protected ?FactoryDetector $factoryDetector = null;
 
     /**
      * Get factory detector.
-     *
-     * @return FactoryDetector
      */
     protected function getFactoryDetector(): FactoryDetector
     {
@@ -90,32 +70,9 @@ class AbstractPluginFactory implements AbstractFactoryInterface
     }
 
     /**
-     * Get the name of a class for a given plugin name.
-     *
-     * @param string $requestedName Name of service
-     *
-     * @return string               Fully qualified class name
-     */
-    protected function getClassName($requestedName)
-    {
-        // If class name generation is disabled or we have a FQCN that refers to an existing class, return it as-is:
-        if (null === $this->defaultNamespace || (str_contains($requestedName, '\\') && class_exists($requestedName))) {
-            return $requestedName;
-        }
-        // First try the raw service name, then try a normalized version:
-        $finalName = $this->defaultNamespace . '\\' . $requestedName . $this->classSuffix;
-        if (!class_exists($finalName)) {
-            $finalName = $this->defaultNamespace . '\\' . ucwords(strtolower($requestedName)) . $this->classSuffix;
-        }
-        return $finalName;
-    }
-
-    /**
      * Given a class name, find the best matching factory. Return null if none can be found.
      *
      * @param string $class Class name
-     *
-     * @return ?string
      */
     protected function getFactoryForClass(string $class): ?string
     {
@@ -134,11 +91,10 @@ class AbstractPluginFactory implements AbstractFactoryInterface
      *
      * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function canCreate(ContainerInterface $container, $requestedName)
     {
-        $className = $this->getClassName($requestedName);
-        return class_exists($className) && null !== $this->getFactoryForClass($className);
+        return class_exists($requestedName) && null !== $this->getFactoryForClass($requestedName);
     }
 
     /**
@@ -155,12 +111,11 @@ class AbstractPluginFactory implements AbstractFactoryInterface
         $requestedName,
         ?array $options = null
     ) {
-        $class = $this->getClassName($requestedName);
-        $factoryName = $this->getFactoryForClass($class);
+        $factoryName = $this->getFactoryForClass($requestedName);
         if (!$factoryName) {
-            throw new \Exception("Cannot determine factory for $class");
+            throw new \Exception("Cannot determine factory for $requestedName");
         }
         $factory = new $factoryName();
-        return $factory($container, $class, $options);
+        return $factory($container, $requestedName, $options);
     }
 }

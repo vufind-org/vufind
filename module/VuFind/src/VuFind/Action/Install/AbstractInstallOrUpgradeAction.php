@@ -86,8 +86,6 @@ abstract class AbstractInstallOrUpgradeAction extends AbstractTemplateRenderingA
      *
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
-     *
-     * @return ?ResponseInterface
      */
     protected function validateActionConfig(
         ServerRequestInterface $request,
@@ -104,8 +102,6 @@ abstract class AbstractInstallOrUpgradeAction extends AbstractTemplateRenderingA
      * Get path to base configuration file.
      *
      * @param string $configName Configuration name
-     *
-     * @return string
      */
     protected function getBaseConfigFilePath(string $configName): string
     {
@@ -118,8 +114,6 @@ abstract class AbstractInstallOrUpgradeAction extends AbstractTemplateRenderingA
      * Get path to local configuration file (even if it does not yet exist).
      *
      * @param string $configName Configuration name
-     *
-     * @return string
      */
     protected function getForcedLocalConfigPath(string $configName): string
     {
@@ -131,8 +125,6 @@ abstract class AbstractInstallOrUpgradeAction extends AbstractTemplateRenderingA
     /**
      * Get an array containing an ILS encryption algorithm and a randomly generated
      * key.
-     *
-     * @return array
      */
     protected function getSecureAlgorithmAndKey(): array
     {
@@ -144,8 +136,6 @@ abstract class AbstractInstallOrUpgradeAction extends AbstractTemplateRenderingA
 
     /**
      * Does the instance have secure database configuration and contents?
-     *
-     * @return bool
      */
     protected function hasSecureDatabase(): bool
     {

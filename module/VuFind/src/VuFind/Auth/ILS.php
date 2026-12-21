@@ -35,6 +35,7 @@ use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\UserServiceInterface;
 use VuFind\Exception\Auth as AuthException;
 use VuFind\Exception\ILS as ILSException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 /**
  * ILS authentication module.
@@ -62,6 +63,7 @@ class ILS extends AbstractBase
      * @param \VuFind\Auth\ILSAuthenticator $authenticator      ILS authenticator
      * @param ?EmailAuthenticator           $emailAuthenticator Email authenticator
      */
+    #[Autowire]
     public function __construct(
         \VuFind\ILS\Connection $connection,
         protected \VuFind\Auth\ILSAuthenticator $authenticator,
@@ -134,10 +136,8 @@ class ILS extends AbstractBase
      * Does this authentication method support password recovery.
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function supportsPasswordRecovery(?string $target = null): bool
     {
         return !empty($this->getCatalog()->checkFunction('resetPassword'));
@@ -145,8 +145,6 @@ class ILS extends AbstractBase
 
     /**
      * Does this authentication method support password changing.
-     *
-     * @return bool
      */
     public function supportsPasswordChange(): bool
     {
@@ -164,8 +162,6 @@ class ILS extends AbstractBase
      * Password policy for a new password (e.g. minLength, maxLength).
      *
      * @param ?string $target Authentication target for methods that support target selection
-     *
-     * @return array
      */
     public function getPasswordPolicy(?string $target = null): array
     {
@@ -305,8 +301,6 @@ class ILS extends AbstractBase
      * @param string $target      MultiILS login target
      * @param string $username    User name
      * @param string $loginMethod Login method
-     *
-     * @return ?array
      */
     protected function handlePreAuthentication(
         string $target,

@@ -45,15 +45,11 @@ class UserTags
 {
     /**
      * Tag mode (enabled or disabled).
-     *
-     * @var string
      */
     protected string $mode;
 
     /**
      * List tag mode (enabled or disabled).
-     *
-     * @var string
      */
     protected string $listMode;
 

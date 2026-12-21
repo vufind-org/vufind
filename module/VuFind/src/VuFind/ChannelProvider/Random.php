@@ -33,6 +33,7 @@ use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Params;
 use VuFind\Search\Base\Results;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\RandomCommand;
 
 use function count;
@@ -59,33 +60,18 @@ class Random extends AbstractChannelProvider implements TranslatorAwareInterface
     protected $mode;
 
     /**
-     * Search service.
-     *
-     * @var \VuFindSearch\Service
-     */
-    protected $searchService;
-
-    /**
-     * Params manager.
-     *
-     * @var \VuFind\Search\Params\PluginManager
-     */
-    protected $paramManager;
-
-    /**
      * Constructor.
      *
-     * @param \VuFindSearch\Service               $search       Search service
-     * @param \VuFind\Search\Params\PluginManager $paramManager Params manager
-     * @param array                               $options      Settings (optional)
+     * @param \VuFindSearch\Service               $searchService Search service
+     * @param \VuFind\Search\Params\PluginManager $paramManager  Params manager
+     * @param array                               $options       Settings (optional)
      */
+    #[Autowire]
     public function __construct(
-        \VuFindSearch\Service $search,
-        \VuFind\Search\Params\PluginManager $paramManager,
+        protected \VuFindSearch\Service $searchService,
+        protected \VuFind\Search\Params\PluginManager $paramManager,
         array $options = []
     ) {
-        $this->searchService = $search;
-        $this->paramManager = $paramManager;
         $this->setOptions($options);
     }
 
@@ -110,10 +96,8 @@ class Random extends AbstractChannelProvider implements TranslatorAwareInterface
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      * @param string       $context      Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -130,10 +114,8 @@ class Random extends AbstractChannelProvider implements TranslatorAwareInterface
      * @param Results $results      Search results
      * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded) -- not used in this provider
-     *
-     * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         $params = $results->getParams();

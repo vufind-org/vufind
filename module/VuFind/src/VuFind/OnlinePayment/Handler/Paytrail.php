@@ -70,8 +70,6 @@ class Paytrail extends AbstractBase
 
     /**
      * Mappings from fine organizations to merchant identifiers for shop-in-shop support.
-     *
-     * @var array
      */
     protected array $organizationMerchantIdMappings = [];
 
@@ -79,8 +77,6 @@ class Paytrail extends AbstractBase
      * Initialize the handler.
      *
      * @param array $paymentConfig Online payment configuration
-     *
-     * @return void
      */
     public function init(array $paymentConfig): void
     {
@@ -101,8 +97,6 @@ class Paytrail extends AbstractBase
      * @param int                 $amount        Amount (excluding service fee)
      * @param array               $fines         Fines data
      * @param string              $paymentParam  Payment status URL parameter
-     *
-     * @return Response
      *
      * @throws PaymentException
      */
@@ -314,8 +308,6 @@ class Paytrail extends AbstractBase
 
     /**
      * Initialize the Paytrail client.
-     *
-     * @return Client
      */
     protected function initClient(): Client
     {
@@ -338,8 +330,6 @@ class Paytrail extends AbstractBase
      *
      * @param ?string $str       Value or null
      * @param int     $maxLength Maximum allowed string length
-     *
-     * @return ?string
      */
     protected function truncate(?string $str, int $maxLength): ?string
     {

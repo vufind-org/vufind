@@ -50,8 +50,6 @@ class EPFTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test getThumbnail for a record.
-     *
-     * @return void
      */
     public function testGetThumbnail(): void
     {
@@ -61,8 +59,6 @@ class EPFTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getFullTextHoldings for a record.
-     *
-     * @return void
      */
     public function testGetFullTextHoldings(): void
     {
@@ -75,8 +71,6 @@ class EPFTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getIssns for a record.
-     *
-     * @return void
      */
     public function testGetIssns(): void
     {
@@ -89,8 +83,6 @@ class EPFTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get a record driver with fake identifier data.
-     *
-     * @return EPF
      */
     protected function getDriverWithIdentifierData(): EPF
     {
@@ -134,8 +126,6 @@ class EPFTest extends \PHPUnit\Framework\TestCase
      * Get a record driver with fake data.
      *
      * @param array $overrides Raw data for testing
-     *
-     * @return EPF
      */
     protected function getDriver($overrides = []): EPF
     {

@@ -65,7 +65,7 @@ class Google extends \VuFind\Content\AbstractCover implements \VuFind\Http\Cachi
      *
      * @return string|bool URL of the image, or false if no valid image is found
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getUrl($key, $size, $ids)
     {
         // Get an array of ISBNs; note that (array) casting won't have the desired
@@ -128,7 +128,10 @@ class Google extends \VuFind\Content\AbstractCover implements \VuFind\Http\Cachi
             throw new \Exception('CachingDownloader initialization failed.');
         }
 
-        $json = $this->cachingDownloader->download($url, [], $decodeCallback);
+        $json = $this->cachingDownloader->download(
+            url: $url,
+            decodeCallback: $decodeCallback
+        );
         // find the first thumbnail URL and process it:
         foreach ((array)$json as $current) {
             if (isset($current['thumbnail_url'])) {

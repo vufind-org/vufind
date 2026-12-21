@@ -34,7 +34,7 @@ namespace VuFind\Form\Handler;
 
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerAwareInterface;
-use VuFind\Application\UriRegistry;
+use VuFind\Application\CurrentContext;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\FeedbackServiceInterface;
 use VuFind\Db\Service\PluginManager as DbServicePluginManager;
@@ -66,7 +66,7 @@ class Database implements HandlerInterface, LoggerAwareInterface
         #[Autowire(container: DbServicePluginManager::class)]
         protected FeedbackServiceInterface $feedbackService,
         protected UserService $userService,
-        #[Autowire(container: UriRegistry::class, service: 'AbsoluteBaseUrl')]
+        #[Autowire(container: CurrentContext::class, service: 'AbsoluteBaseUrl')]
         protected string $baseUrl,
     ) {
     }
@@ -77,8 +77,6 @@ class Database implements HandlerInterface, LoggerAwareInterface
      * @param \VuFind\Form\Form      $form    Submitted form
      * @param ServerRequestInterface $request Request
      * @param ?UserEntityInterface   $user    Authenticated user
-     *
-     * @return bool
      */
     public function handle(
         \VuFind\Form\Form $form,

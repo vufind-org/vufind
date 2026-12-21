@@ -52,8 +52,6 @@ class HoldsHelperTest extends TestCase
 
     /**
      * Test validateIds method.
-     *
-     * @return void
      */
     public function testValidateIds(): void
     {

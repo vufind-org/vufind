@@ -44,12 +44,10 @@ use VuFind\Config\ConfigManagerInterface;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class ResultsFactory extends \VuFind\Search\Results\ResultsFactory
+class ResultsFactory extends \VuFind\Search\Base\ResultsFactory
 {
     /**
      * Config filename.
-     *
-     * @var string
      */
     protected string $configName = 'EDS';
 

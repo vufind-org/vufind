@@ -86,8 +86,6 @@ class Solr implements AutocompleteInterface
 
     /**
      * Max number of search result rows.
-     *
-     * @var ?int
      */
     protected ?int $limit = null;
 
@@ -376,8 +374,6 @@ class Solr implements AutocompleteInterface
      *
      * @param ?int $limit Limit of search result rows. Can be null to default
      * to the limit of the search class.
-     *
-     * @return void
      */
     protected function setLimit(?int $limit): void
     {

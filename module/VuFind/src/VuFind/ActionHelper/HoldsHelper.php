@@ -215,8 +215,6 @@ class HoldsHelper extends AbstractRequestBase
      * @param string $requiredBy        User-specified required-by date
      * @param array  $enabledFormFields Hold form fields enabled by
      * configuration/driver
-     *
-     * @return array
      */
     public function validateDates(
         ?string $startDate,
@@ -300,8 +298,6 @@ class HoldsHelper extends AbstractRequestBase
      * @param string $frozenThrough   User-specified "frozen through" date
      * @param array  $extraHoldFields Hold form fields enabled by
      * configuration/driver
-     *
-     * @return array
      */
     public function validateFrozenThrough(
         ?string $frozenThrough,

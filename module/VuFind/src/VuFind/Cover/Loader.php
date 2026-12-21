@@ -465,10 +465,11 @@ class Loader extends \VuFind\ImageLoader
         if ($this->uuid && strlen($this->uuid) > 0) {
             $ids['uuid'] = $this->uuid;
         }
-        if ($this->recordid && strlen($this->recordid) > 0) {
+        if (
+            $this->recordid && strlen($this->recordid) > 0
+            && $this->source && strlen($this->source) > 0
+        ) {
             $ids['recordid'] = $this->recordid;
-        }
-        if ($this->source && strlen($this->source) > 0) {
             $ids['source'] = $this->source;
         }
         return $ids;
@@ -754,7 +755,7 @@ class Loader extends \VuFind\ImageLoader
         $providers = explode(',', $this->config['Content']['coverimages']);
         foreach ($providers as $provider) {
             $provider = explode(':', trim($provider));
-            $apiName = strtolower(trim($provider[0]));
+            $apiName = trim($provider[0]);
             $key = isset($provider[1]) ? trim($provider[1]) : null;
             yield [
                 'key' => $key,

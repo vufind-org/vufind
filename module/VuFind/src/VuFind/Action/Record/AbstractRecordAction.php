@@ -40,7 +40,7 @@ use VuFind\Action\CheckEnabledInterface;
 use VuFind\Action\DefaultTabInterface;
 use VuFind\ActionHelper\LoginHelper;
 use VuFind\ActionHelper\RedirectHelper;
-use VuFind\Auth\Manager as AuthManager;
+use VuFind\Application\CurrentContext;
 use VuFind\Config\ConfigManager;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Exception\ConfigException;
@@ -74,8 +74,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 {
     /**
      * Array of available tab options.
-     *
-     * @var ?array
      */
     protected ?array $allTabs = null;
 
@@ -84,36 +82,26 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      *
      * Note that false is only used internally to indicate that the defaults were loaded but a default tab was not
      * specified.
-     *
-     * @var string|null|false
      */
     protected string|null|false $defaultTab = null;
 
     /**
      * Default tab to display (fallback used if no record driver configuration).
-     *
-     * @var ?string
      */
     protected ?string $fallbackDefaultTab = null;
 
     /**
      * Array of background tabs.
-     *
-     * @var ?array
      */
     protected ?array $backgroundTabs = null;
 
     /**
      * Array of extra scripts for tabs.
-     *
-     * @var ?array
      */
     protected ?array $tabsExtraScripts = null;
 
     /**
      * Type of record to display.
-     *
-     * @var ?string
      */
     protected ?string $sourceId = null;
 
@@ -124,27 +112,26 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Record driver.
-     *
-     * @var ?AbstractRecordDriver
      */
     protected ?AbstractRecordDriver $driver = null;
 
     /**
      * Constructor.
      *
-     * @param SearchMemory   $searchMemory   Search memory
-     * @param TabManager     $tabManager     Tab manager
-     * @param AuthManager    $authManager    Authentication manager
-     * @param ConfigManager  $configManager  Configuration manager
-     * @param RecordLoader   $recordLoader   Record loader
-     * @param RecordRouter   $recordRouter   Record router
-     * @param ResultScroller $resultScroller Result scroller
-     * @param array          $config         VuFind configuration
+     * @param SearchMemory         $searchMemory   Search memory
+     * @param TabManager           $tabManager     Tab manager
+     * @param ?UserEntityInterface $currentUser    Current user
+     * @param ConfigManager        $configManager  Configuration manager
+     * @param RecordLoader         $recordLoader   Record loader
+     * @param RecordRouter         $recordRouter   Record router
+     * @param ResultScroller       $resultScroller Result scroller
+     * @param array                $config         VuFind configuration
      */
     public function __construct(
         protected SearchMemory $searchMemory,
         protected TabManager $tabManager,
-        protected AuthManager $authManager,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        protected ?UserEntityInterface $currentUser,
         protected ConfigManager $configManager,
         protected RecordLoader $recordLoader,
         protected RecordRouter $recordRouter,
@@ -157,8 +144,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get backend identifier.
-     *
-     * @return string
      */
     public function getBackendId(): string
     {
@@ -172,8 +157,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Set backend identifier.
      *
      * @param string $id Backend identifier
-     *
-     * @return static
      */
     public function setBackendId(string $id): static
     {
@@ -183,8 +166,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get "check enabled" flag.
-     *
-     * @return bool
      */
     public function getCheckEnabled(): bool
     {
@@ -195,8 +176,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Set "check enabled" flag.
      *
      * @param bool $checkEnabled Check enabled?
-     *
-     * @return static
      */
     public function setCheckEnabled(bool $checkEnabled): static
     {
@@ -206,8 +185,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get default tab.
-     *
-     * @return ?string
      */
     public function getDefaultTab(): ?string
     {
@@ -222,8 +199,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Set default tab.
      *
      * @param ?string $tab Default tab
-     *
-     * @return static
      */
     public function setDefaultTab(?string $tab): static
     {
@@ -233,8 +208,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get fallback default tab.
-     *
-     * @return ?string
      */
     public function getFallbackDefaultTab(): ?string
     {
@@ -245,8 +218,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Set fallback default tab.
      *
      * @param ?string $tab Fallback default tab
-     *
-     * @return static
      */
     public function setFallbackDefaultTab(?string $tab): static
     {
@@ -263,8 +234,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      *
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
-     *
-     * @return ?ResponseInterface
      */
     protected function validateActionConfig(
         ServerRequestInterface $request,
@@ -293,8 +262,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Create view params array.
      *
      * @param array $params Parameters
-     *
-     * @return array
      */
     protected function getTemplateParams(array $params = []): array
     {
@@ -311,8 +278,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * @param ?ParamBag $params Search backend parameters
      * @param bool      $force  Set to true to force a reload of the record, even if
      * already loaded (useful if loading a record using different parameters)
-     *
-     * @return AbstractRecordDriver
      */
     protected function loadRecord(?ParamBag $params = null, bool $force = false): AbstractRecordDriver
     {
@@ -337,8 +302,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Support method to load tab information from the RecordTab PluginManager.
-     *
-     * @return void
      */
     protected function loadTabDetails(): void
     {
@@ -354,8 +317,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get all tab information for a given driver.
-     *
-     * @return array
      */
     protected function getAllTabs(): array
     {
@@ -367,8 +328,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
 
     /**
      * Get names of tabs to be loaded in the background.
-     *
-     * @return array
      */
     protected function getBackgroundTabs(): array
     {
@@ -382,8 +341,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Get extra scripts required by tabs.
      *
      * @param array $tabs Tab names to consider
-     *
-     * @return array
      */
     protected function getTabsExtraScripts(array $tabs): array
     {
@@ -404,17 +361,12 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      *
      * @param string $tab  Name of tab to display
      * @param bool   $ajax Are we in AJAX mode?
-     *
-     * @return ResponseInterface
      */
     protected function showTab(string $tab, bool $ajax = false): ResponseInterface
     {
         // Special case -- handle login request (currently needed for holdings tab when driver-based holds mode is
         // enabled, but may also be useful in other circumstances):
-        if (
-            $this->getQueryParam('login') == 'true'
-            && !$this->getUser()
-        ) {
+        if (!$this->currentUser && $this->getQueryParam('login') == 'true') {
             return $this->getHelper(LoginHelper::class)->forceLogin($this->request, $this->response);
         } elseif (
             $this->getQueryParam('catalogLogin') == 'true'
@@ -455,8 +407,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Get the template to use for rendering a record tab.
      *
      * @param bool $ajax Is this an AJAX tab request?
-     *
-     * @return string
      */
     protected function getTabTemplate(bool $ajax): string
     {
@@ -467,8 +417,6 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
      * Get tab manager.
      *
      * This may be overridden e.g. to set the context.
-     *
-     * @return TabManager
      */
     protected function getRecordTabManager(): TabManager
     {
@@ -476,22 +424,10 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
     }
 
     /**
-     * Get the user object if logged in, false otherwise.
-     *
-     * @return ?UserEntityInterface
-     */
-    protected function getUser(): ?UserEntityInterface
-    {
-        return $this->authManager->getUserObject();
-    }
-
-    /**
      * Redirect the user to the main record view.
      *
      * @param string  $params Parameters to append to record URL.
      * @param ?string $tab    Record tab to display (null for default).
-     *
-     * @return ResponseInterface
      */
     protected function redirectToRecord(string $params = '', ?string $tab = null): ResponseInterface
     {

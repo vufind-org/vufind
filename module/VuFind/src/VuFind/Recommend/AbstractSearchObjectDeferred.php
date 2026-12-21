@@ -105,8 +105,6 @@ abstract class AbstractSearchObjectDeferred implements RecommendInterface
      * @param \VuFind\Search\Base\Params $params  Search parameter object
      * @param array                      $request Parameter array representing user
      * request.
-     *
-     * @return void
      */
     public function init(\VuFind\Search\Base\Params $params, array $request): void
     {
@@ -157,7 +155,7 @@ abstract class AbstractSearchObjectDeferred implements RecommendInterface
      *
      * @return void
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function process($results)
     {
         // No action needed

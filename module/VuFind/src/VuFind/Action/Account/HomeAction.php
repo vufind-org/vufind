@@ -90,7 +90,7 @@ class HomeAction extends AbstractAccountAction
         UserSessionPersistenceInterface $userSessionService,
         #[Autowire(container: DbServicePluginManager::class)]
         AuditEventServiceInterface $auditEventService,
-        #[Autowire(container: \VuFind\Application\UriRegistry::class, service: 'AbsoluteBaseUrl')]
+        #[Autowire(container: \VuFind\Application\CurrentContext::class, service: 'AbsoluteBaseUrl')]
         string $absoluteBaseUrl,
         Mailer $mailer,
         Connection $ilsConnection,
@@ -117,8 +117,6 @@ class HomeAction extends AbstractAccountAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -128,7 +126,6 @@ class HomeAction extends AbstractAccountAction
         // external login provider):
         if (
             $this->getPostParam('processLogin')
-            || $this->authManager->hasSessionInitiator()
             || $this->getPostOrQueryParam('auth_method')
         ) {
             $loginHelper = $this->getHelper(LoginHelper::class);
@@ -193,8 +190,6 @@ class HomeAction extends AbstractAccountAction
      * Map Account pages to correct actions.
      *
      * @param string $page Page
-     *
-     * @return string
      */
     protected function mapAccountPage(string $page): string
     {

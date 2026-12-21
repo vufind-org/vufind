@@ -34,6 +34,7 @@ use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Params;
 use VuFind\Search\Base\Results;
 use VuFind\Search\NewItemsHelper;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFindSearch\Command\SearchCommand;
 
 use function count;
@@ -74,6 +75,7 @@ class NewSearchItems extends AbstractChannelProvider implements TranslatorAwareI
      * @param NewItemsHelper                      $newItems      New items helper
      * @param array                               $options       Settings (optional)
      */
+    #[Autowire]
     public function __construct(
         protected \VuFindSearch\Service $searchService,
         protected \VuFind\Search\Params\PluginManager $paramManager,
@@ -105,10 +107,8 @@ class NewSearchItems extends AbstractChannelProvider implements TranslatorAwareI
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      * @param string       $context      Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -125,10 +125,8 @@ class NewSearchItems extends AbstractChannelProvider implements TranslatorAwareI
      * @param Results $results      Search results
      * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded) -- not used in this provider
-     *
-     * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         $params = $this->paramManager->get($results->getParams()->getSearchClassId());

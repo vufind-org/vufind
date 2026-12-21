@@ -92,10 +92,8 @@ class Interval extends AbstractBase implements TranslatorAwareInterface
      *
      * @param array $postParams  POST params
      * @param array $queryParams Query params
-     *
-     * @return bool
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function verify(array $postParams, array $queryParams): bool
     {
         if (isset($this->sessionData->lastProtectedActionTime)) {
@@ -122,8 +120,6 @@ class Interval extends AbstractBase implements TranslatorAwareInterface
     /**
      * Get any error message after a failed captcha verification. The message can be
      * displayed to the user.
-     *
-     * @return string
      */
     public function getErrorMessage(): string
     {

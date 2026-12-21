@@ -31,7 +31,6 @@ namespace VuFindTest\Auth;
 
 use DateTime;
 use Laminas\Http\Request;
-use Laminas\Session\ManagerInterface;
 use PHPUnit\Event\NoPreviousThrowableException;
 use PHPUnit\Framework\InvalidArgumentException;
 use PHPUnit\Framework\MockObject\Exception;
@@ -62,7 +61,7 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
     /**
      * Get an EmailAuthenticator to test.
      *
-     * @param ?ManagerInterface          $sessionManager  Session manager
+     * @param ?string                    $sessionId       Session ID
      * @param ?RandomHash                $randomHash      Random hash generator
      * @param ?Mailer                    $mailer          Mailer service
      * @param ?TemplateRendererInterface $renderer        Template renderer
@@ -72,13 +71,12 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
      * @param array                      $config          Configuration settings
      * @param ?AuthHashServiceInterface  $authHashService AuthHash database service
      *
-     * @return EmailAuthenticator
      * @throws InvalidArgumentException
      * @throws Exception
      * @throws NoPreviousThrowableException
      */
     protected function getEmailAuthenticator(
-        ?ManagerInterface $sessionManager = null,
+        ?string $sessionId = null,
         ?RandomHash $randomHash = null,
         ?Mailer $mailer = null,
         ?TemplateRendererInterface $renderer = null,
@@ -89,7 +87,7 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
         ?AuthHashServiceInterface $authHashService = null
     ): EmailAuthenticator {
         $authenticator = new EmailAuthenticator(
-            $sessionManager ?? $this->createStub(ManagerInterface::class),
+            $sessionId ?? '---',
             $randomHash ?? $this->createStub(RandomHash::class),
             $mailer ?? $this->createStub(Mailer::class),
             $renderer ?? $this->createStub(TemplateRendererInterface::class),
@@ -105,21 +103,17 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that we can't send links too frequently.
-     *
-     * @return void
      */
     public function testRecoveryInterval(): void
     {
         $this->expectExceptionMessage('authentication_error_in_progress');
-        $sessionManager = $this->createMock(ManagerInterface::class);
-        $sessionManager->expects($this->once())->method('getId')->willReturn('foo-session');
         $authHashService = $this->createMock(AuthHashServiceInterface::class);
         $row = $this->createMock(AuthHashEntityInterface::class);
         $row->expects($this->once())->method('getCreated')->willReturn(new DateTime());
         $authHashService->expects($this->once())->method('getLatestBySessionId')->with('foo-session')
             ->willReturn($row);
         $authenticator = $this->getEmailAuthenticator(
-            sessionManager: $sessionManager,
+            sessionId: 'foo-session',
             authHashService: $authHashService
         );
         $authenticator->sendAuthenticationLink('', [], []);
@@ -127,13 +121,9 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that a link is sent when everything is successful.
-     *
-     * @return void
      */
     public function testSendAuthenticationLink(): void
     {
-        $sessionManager = $this->createMock(ManagerInterface::class);
-        $sessionManager->expects($this->once())->method('getId')->willReturn('foo-session');
         $authHashService = $this->createMock(AuthHashServiceInterface::class);
         $row = $this->createMock(AuthHashEntityInterface::class);
         $row->expects($this->once())->method('setSessionId')->with('foo-session')->willReturn($row);
@@ -190,7 +180,7 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
         $userIpReader = $this->createMock(userIpReader::class);
         $userIpReader->expects($this->once())->method('getUserIp')->willReturn('foo-ip');
         $authenticator = $this->getEmailAuthenticator(
-            sessionManager: $sessionManager,
+            sessionId: 'foo-session',
             randomHash: $randomHash,
             mailer: $mailer,
             renderer: $renderer,
@@ -205,8 +195,6 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * If no hash can be found in the table, an exception should be thrown.
-     *
-     * @return void
      */
     public function testExpiredHash(): void
     {
@@ -217,8 +205,6 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * If there's a session/IP mismatch, an exception should be thrown.
-     *
-     * @return void
      */
     public function testSessionAndIpMismatch(): void
     {
@@ -229,10 +215,8 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
         $authHashService = $this->createMock(AuthHashServiceInterface::class);
         $authHashService->expects($this->once())->method('getByHashAndType')->with('foo-hash', 'email')
             ->willReturn($row);
-        $sessionManager = $this->createMock(ManagerInterface::class);
-        $sessionManager->expects($this->once())->method('getId')->willReturn('foo-session');
         $authenticator = $this->getEmailAuthenticator(
-            sessionManager: $sessionManager,
+            sessionId: 'foo-session',
             authHashService: $authHashService
         );
         $authenticator->authenticate('foo-hash');
@@ -240,8 +224,6 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a successful authentication.
-     *
-     * @return void
      */
     public function testSuccessfulAuthentication(): void
     {
@@ -252,10 +234,8 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
         $authHashService = $this->createMock(AuthHashServiceInterface::class);
         $authHashService->expects($this->once())->method('getByHashAndType')->with('foo-hash', 'email')
             ->willReturn($row);
-        $sessionManager = $this->createMock(ManagerInterface::class);
-        $sessionManager->expects($this->once())->method('getId')->willReturn('foo-session');
         $authenticator = $this->getEmailAuthenticator(
-            sessionManager: $sessionManager,
+            sessionId: 'foo-session',
             authHashService: $authHashService
         );
         $this->assertEquals(['bar'], $authenticator->authenticate('foo-hash'));
@@ -263,8 +243,6 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test invalid login request.
-     *
-     * @return void
      */
     public function testInvalidLoginRequest(): void
     {
@@ -274,8 +252,6 @@ class EmailAuthenticatorTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test valid login request.
-     *
-     * @return void
      */
     public function testValidLoginRequest(): void
     {

@@ -30,6 +30,7 @@
 namespace VuFindTest\Config;
 
 use VuFind\Config\ConfigManagerInterface;
+use VuFind\Config\ConfigSettingCaseChecker;
 use VuFind\Config\PathResolver;
 use VuFind\Config\Upgrade;
 use VuFindTest\Integration\ConfigTestCase;
@@ -47,8 +48,6 @@ class ConfigUpgradeTest extends ConfigTestCase
 {
     /**
      * Target upgrade version.
-     *
-     * @var string
      */
     protected static string $targetVersion = '11.0';
 
@@ -56,8 +55,6 @@ class ConfigUpgradeTest extends ConfigTestCase
      * Get an upgrade object for the specified source version:
      *
      * @param string $fixture Fixture to use
-     *
-     * @return Upgrade
      */
     protected function getUpgrader(string $fixture): Upgrade
     {
@@ -66,13 +63,12 @@ class ConfigUpgradeTest extends ConfigTestCase
         return new Upgrade(
             $container->get(PathResolver::class),
             $container->get(ConfigManagerInterface::class),
+            new ConfigSettingCaseChecker([])
         );
     }
 
     /**
      * Test old config backup.
-     *
-     * @return void
      */
     public function testOldConfigBackup(): void
     {
@@ -97,8 +93,6 @@ class ConfigUpgradeTest extends ConfigTestCase
 
     /**
      * Upgrade test provider.
-     *
-     * @return \Iterator
      */
     public static function upgradeTestProvider(): \Iterator
     {
@@ -117,8 +111,6 @@ class ConfigUpgradeTest extends ConfigTestCase
      *
      * @param string $fixture           Fixture
      * @param string $expectedGenerator Expected Generator
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('upgradeTestProvider')]
     public function testUpgrade($fixture, $expectedGenerator): void
@@ -139,8 +131,6 @@ class ConfigUpgradeTest extends ConfigTestCase
 
     /**
      * Test that legacy RecordDataFormatter.ini is moved to RecordDataFormatter/DefaultRecord.ini.
-     *
-     * @return void
      */
     public function testMovingOfRecordDataFormatterConfig(): void
     {
@@ -157,8 +147,6 @@ class ConfigUpgradeTest extends ConfigTestCase
 
     /**
      * Upgrade with subdirectories test provider.
-     *
-     * @return \Iterator
      */
     public static function upgradeWithSubdirectoryTestProvider(): \Iterator
     {
@@ -174,8 +162,6 @@ class ConfigUpgradeTest extends ConfigTestCase
      * Test upgrading with config subdirectories.
      *
      * @param string $fixture Fixture
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('upgradeWithSubdirectoryTestProvider')]
     public function testUpgradingInSubdirectoryWithoutExistingDir(string $fixture): void

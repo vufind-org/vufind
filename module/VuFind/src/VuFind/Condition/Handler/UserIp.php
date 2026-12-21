@@ -61,10 +61,8 @@ class UserIp extends AbstractBase
      * Get base value to check.
      *
      * @param array $condition Optionally used for handler specific parameters
-     *
-     * @return string
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     protected function getBaseValue(array $condition): string
     {
         return $this->userIpReader->getUserIp();

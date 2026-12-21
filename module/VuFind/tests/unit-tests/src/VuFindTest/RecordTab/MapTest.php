@@ -69,8 +69,6 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting Description.
-     *
-     * @return void
      */
     public function testGetDescription(): void
     {
@@ -81,8 +79,6 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test if the tab loaded via AJAX.
-     *
-     * @return void
      */
     public function testSupportsAjax(): void
     {
@@ -92,8 +88,6 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting Graticule.
-     *
-     * @return void
      */
     public function testGetMapGraticule(): void
     {
@@ -105,8 +99,6 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getting basemap Configuration.
-     *
-     * @return void
      */
     public function testGetBasemap(): void
     {
@@ -117,8 +109,6 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test if the tab is Active.
-     *
-     * @return void
      */
     public function testIsActive(): void
     {
@@ -134,8 +124,6 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test get map display coordinates.
-     *
-     * @return void
      */
     public function testGetDisplayCoords(): void
     {
@@ -152,8 +140,6 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test geo-location coordinates.
-     *
-     * @return void
      */
     public function testGetGeoLocationCoords(): void
     {
@@ -170,8 +156,6 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test construction of map-coordinates and labels.
-     *
-     * @return void
      */
     public function testGetMapTabData(): void
     {

@@ -44,8 +44,6 @@ interface FeedbackEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
@@ -53,15 +51,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Message setter.
      *
      * @param string $message Message
-     *
-     * @return static
      */
     public function setMessage(string $message): static;
 
     /**
      * Message getter.
-     *
-     * @return string
      */
     public function getMessage(): string;
 
@@ -69,15 +63,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Form data setter.
      *
      * @param ?array $data Form data
-     *
-     * @return static
      */
     public function setFormData(?array $data): static;
 
     /**
      * Form data getter.
-     *
-     * @return ?array
      */
     public function getFormData(): ?array;
 
@@ -85,15 +75,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Form name setter.
      *
      * @param string $name Form name
-     *
-     * @return static
      */
     public function setFormName(string $name): static;
 
     /**
      * Form name getter.
-     *
-     * @return string
      */
     public function getFormName(): string;
 
@@ -101,15 +87,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Created setter.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setCreated(DateTime $dateTime): static;
 
     /**
      * Created getter.
-     *
-     * @return DateTime
      */
     public function getCreated(): DateTime;
 
@@ -117,15 +99,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Updated setter.
      *
      * @param DateTime $dateTime Last update date
-     *
-     * @return static
      */
     public function setUpdated(DateTime $dateTime): static;
 
     /**
      * Updated getter.
-     *
-     * @return DateTime
      */
     public function getUpdated(): DateTime;
 
@@ -133,15 +111,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Status setter.
      *
      * @param string $status Status
-     *
-     * @return static
      */
     public function setStatus(string $status): static;
 
     /**
      * Status getter.
-     *
-     * @return string
      */
     public function getStatus(): string;
 
@@ -149,15 +123,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Site URL setter.
      *
      * @param string $url Site URL
-     *
-     * @return static
      */
     public function setSiteUrl(string $url): static;
 
     /**
      * Site URL getter.
-     *
-     * @return string
      */
     public function getSiteUrl(): string;
 
@@ -165,15 +135,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * User setter.
      *
      * @param ?UserEntityInterface $user User that created request
-     *
-     * @return static
      */
     public function setUser(?UserEntityInterface $user): static;
 
     /**
      * User getter.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUser(): ?UserEntityInterface;
 
@@ -181,15 +147,11 @@ interface FeedbackEntityInterface extends EntityInterface
      * Updatedby setter.
      *
      * @param ?UserEntityInterface $user User that updated request
-     *
-     * @return static
      */
     public function setUpdatedBy(?UserEntityInterface $user): static;
 
     /**
      * Updatedby getter.
-     *
-     * @return ?UserEntityInterface
      */
     public function getUpdatedBy(): ?UserEntityInterface;
 }

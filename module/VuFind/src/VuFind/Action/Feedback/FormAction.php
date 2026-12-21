@@ -37,7 +37,7 @@ use VuFind\ActionHelper\ContextHelper;
 use VuFind\ActionHelper\FlashMessagesHelper;
 use VuFind\ActionHelper\FormHelper;
 use VuFind\ActionHelper\LoginHelper;
-use VuFind\Auth\Manager as AuthManager;
+use VuFind\Application\CurrentContext;
 use VuFind\Captcha\Service\CaptchaService;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Form\Form;
@@ -65,13 +65,14 @@ class FormAction extends AbstractTemplateRenderingAction
     /**
      * Constructor.
      *
-     * @param AuthManager    $authManager    Authentication manager
-     * @param Form           $form           Form
-     * @param CaptchaService $captchaService Captcha service
-     * @param array          $config         VuFind configuration
+     * @param ?UserEntityInterface $currentUser    Current user
+     * @param Form                 $form           Form
+     * @param CaptchaService       $captchaService Captcha service
+     * @param array                $config         VuFind configuration
      */
     public function __construct(
-        protected AuthManager $authManager,
+        #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
+        protected ?UserEntityInterface $currentUser,
         protected Form $form,
         protected CaptchaService $captchaService,
         #[Autowire(config: 'config')]
@@ -87,8 +88,6 @@ class FormAction extends AbstractTemplateRenderingAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -98,8 +97,6 @@ class FormAction extends AbstractTemplateRenderingAction
         if (!$formId) {
             $formId = 'FeedbackSite';
         }
-
-        $user = $this->authManager->getUserObject();
 
         $prefill = $request->getQueryParams();
         $params = [];
@@ -116,10 +113,11 @@ class FormAction extends AbstractTemplateRenderingAction
             throw new \VuFind\Exception\Forbidden("Form '$formId' is disabled");
         }
 
-        if (!$user && $form->showOnlyForLoggedUsers()) {
+        if (!$this->currentUser && $form->showOnlyForLoggedUsers()) {
             return $this->getHelper(LoginHelper::class)->forceLogin($request, $response);
         }
 
+        $user = $this->currentUser;
         $templateParams = compact('form', 'formId', 'user');
         $templateParams['useCaptcha'] = $form->useCaptcha() && $this->captchaService->active('feedback');
 
@@ -129,7 +127,7 @@ class FormAction extends AbstractTemplateRenderingAction
         if (
             !$this->getHelper(FormHelper::class)->formWasSubmitted($request, useCaptcha: $templateParams['useCaptcha'])
         ) {
-            $this->prefillUserInfo($form, $user);
+            $this->prefillUserInfo($form);
         } elseif ($form->isValid()) {
             if ($this->senderIsBlocked($form)) {
                 $this->getHelper(FlashMessagesHelper::class)->addErrorMessage('could_not_process_feedback');
@@ -138,7 +136,7 @@ class FormAction extends AbstractTemplateRenderingAction
                 $template = 'feedback/response';
             } else {
                 $primaryHandler = $form->getPrimaryHandler();
-                $success = $primaryHandler->handle($form, $request, $user);
+                $success = $primaryHandler->handle($form, $request, $this->currentUser);
                 if ($success) {
                     $templateParams['successMessage'] = $form->getSubmitResponse();
                     $template = 'feedback/response';
@@ -150,7 +148,7 @@ class FormAction extends AbstractTemplateRenderingAction
                 $handlers = $form->getSecondaryHandlers();
                 foreach ($handlers as $handler) {
                     try {
-                        $handler->handle($form, $request, $user);
+                        $handler->handle($form, $request, $this->currentUser);
                     } catch (\Exception $e) {
                         $this->logError($e->getMessage());
                     }
@@ -164,18 +162,15 @@ class FormAction extends AbstractTemplateRenderingAction
     /**
      * Prefill form sender fields for logged in users.
      *
-     * @param Form                 $form Form
-     * @param ?UserEntityInterface $user User
-     *
-     * @return Form
+     * @param Form $form Form
      */
-    protected function prefillUserInfo(Form $form, ?UserEntityInterface $user): Form
+    protected function prefillUserInfo(Form $form): Form
     {
-        if ($user) {
+        if ($this->currentUser) {
             $form->setData(
                 [
-                    'name' => $user->getFirstname() . ' ' . $user->getLastname(),
-                    'email' => $user->getEmail(),
+                    'name' => $this->currentUser->getFirstname() . ' ' . $this->currentUser->getLastname(),
+                    'email' => $this->currentUser->getEmail(),
                 ]
             );
         }
@@ -186,8 +181,6 @@ class FormAction extends AbstractTemplateRenderingAction
      * Check if sender email is blocked.
      *
      * @param Form $form Form
-     *
-     * @return bool
      */
     protected function senderIsBlocked(Form $form): bool
     {
@@ -198,8 +191,6 @@ class FormAction extends AbstractTemplateRenderingAction
      * Check if sender email is ignored.
      *
      * @param Form $form Form
-     *
-     * @return bool
      */
     protected function senderIsIgnored(Form $form): bool
     {
@@ -211,8 +202,6 @@ class FormAction extends AbstractTemplateRenderingAction
      *
      * @param Form  $form     Form
      * @param array $patterns Patterns (substring or regexp)
-     *
-     * @return bool
      */
     protected function senderEmailMatchesPattern(Form $form, array $patterns): bool
     {

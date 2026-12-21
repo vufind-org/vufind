@@ -34,6 +34,7 @@ use VuFind\Db\Service\UserListServiceInterface;
 use VuFind\Http\RouteHelper;
 use VuFind\RecordDriver\AbstractBase as RecordDriver;
 use VuFind\Search\Base\Results;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Tags\TagsService;
 
 use function count;
@@ -98,6 +99,7 @@ class ListItems extends AbstractChannelProvider
      * @param array                                $options         Settings (optional)
      */
     public function __construct(
+        #[Autowire(container: \VuFind\Db\Service\PluginManager::class)]
         protected UserListServiceInterface $userListService,
         protected RouteHelper $routeHelper,
         protected \VuFind\Search\Results\PluginManager $resultsManager,
@@ -136,10 +138,8 @@ class ListItems extends AbstractChannelProvider
      * to load (if omitted, all channels will be loaded) -- not used in this provider
      * @param string       $context      Context of channel load ('default' for normal
      * Channels page, 'tab' for record tab)
-     *
-     * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getFromRecord(
         RecordDriver $driver,
         ?string $channelToken = null,
@@ -154,10 +154,8 @@ class ListItems extends AbstractChannelProvider
      * @param Results $results      Search results
      * @param ?string $channelToken Token identifying a single specific channel
      * to load (if omitted, all channels will be loaded)
-     *
-     * @return array
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getFromSearch(Results $results, ?string $channelToken = null): array
     {
         return $this->buildListChannels($channelToken);
@@ -261,8 +259,6 @@ class ListItems extends AbstractChannelProvider
      *
      * @param UserListEntityInterface $list      User list
      * @param bool                    $tokenOnly Return only token information?
-     *
-     * @return array
      */
     protected function getChannelFromList(UserListEntityInterface $list, bool $tokenOnly): array
     {

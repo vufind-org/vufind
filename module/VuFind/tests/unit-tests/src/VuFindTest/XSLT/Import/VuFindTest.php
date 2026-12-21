@@ -98,13 +98,29 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
+     * Data provider for testStripBadChars.
+     */
+    public static function stripBadCharsProvider(): \Iterator
+    {
+        yield 'control character' => ['f' . chr(8) . 'oo', 'f oo'];
+        yield 'null character' => ['f' . chr(0) . 'oo', 'f oo'];
+        yield 'punctuation' => ['a.b, (c) d-e/f & "g"!', 'a.b, (c) d-e/f & "g"!'];
+        yield 'white space' => ["a\tb\r\nc", "a\tb\r\nc"];
+        yield 'multi-byte characters' => ['Äpfel 漢字 😀', 'Äpfel 漢字 😀'];
+        yield 'illegal multi-byte character' => ["a\u{FFFF}b", 'a b'];
+        yield 'invalid UTF-8' => ["Äpfel\xFF, b", 'Äpfel?, b'];
+    }
+
+    /**
      * Test the stripBadChars helper.
      *
-     * @return void
+     * @param string $input    Input to test
+     * @param string $expected Expected output of test
      */
-    public function testStripBadChars()
+    #[\PHPUnit\Framework\Attributes\DataProvider('stripBadCharsProvider')]
+    public function testStripBadChars(string $input, string $expected): void
     {
-        $this->assertEquals('f oo', VuFind::stripBadChars('f' . chr(8) . 'oo'));
+        $this->assertSame($expected, VuFind::stripBadChars($input));
     }
 
     /**
@@ -246,8 +262,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * DataProvider for name-related tests.
-     *
-     * @return array
      */
     public static function nameProvider(): array
     {
@@ -260,8 +274,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * DataProvider for testIsInvertedName().
-     *
-     * @return \Iterator
      */
     public static function isInvertedNameProvider(): \Iterator
     {
@@ -276,8 +288,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $input  Input to test
      * @param bool   $output Expected output of test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('isInvertedNameProvider')]
     public function testIsInvertedName(string $input, bool $output): void
@@ -290,8 +300,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $input  Input to test
      * @param string $output Expected output of test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('nameProvider')]
     public function testInvertName(string $input, string $output): void
@@ -301,8 +309,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the invertNames helper.
-     *
-     * @return void
      */
     public function testInvertNames(): void
     {
@@ -322,8 +328,6 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testTitleSortLower().
-     *
-     * @return \Iterator
      */
     public static function titleSortLowerProvider(): \Iterator
     {
@@ -346,12 +350,59 @@ class VuFindTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $input    Input to test
      * @param string $expected Expected output of test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('titleSortLowerProvider')]
     public function testTitleSortLower($input, $expected): void
     {
         $this->assertEquals($expected, VuFind::titleSortLower($input));
+    }
+
+    /**
+     * Test that the Tika command is built without exposing its input to a shell.
+     */
+    public function testGetTikaCommand(): void
+    {
+        $container = $this->getMockContainer();
+        $configManager = $this->createMock(\VuFind\Config\ConfigManagerInterface::class);
+        $configManager->method('getConfigArray')->with('fulltext')
+            ->willReturn(['Tika' => ['path' => '/opt/my tika/tika.jar']]);
+        $container->set(\VuFind\Config\ConfigManagerInterface::class, $configManager);
+        VuFind::setServiceLocator($container);
+        $url = 'http://localhost/a.pdf?x=1&y=2;echo $(id)';
+        [$command] = VuFind::getTikaCommand($url, '/tmp/out', '--text  --foo');
+        $this->assertSame(
+            ['java', '-jar', '/opt/my tika/tika.jar', '--text', '--foo', '--encoding=UTF8', $url],
+            $command
+        );
+    }
+
+    /**
+     * Data provider for testGetApertureCommand.
+     */
+    public static function getApertureCommandProvider(): \Iterator
+    {
+        yield 'default method' => [[], '/opt/my aperture/webcrawler.sh'];
+        yield 'file crawler' => [['filecrawler'], '/opt/my aperture/filecrawler.sh'];
+    }
+
+    /**
+     * Test that the Aperture command passes on its arguments unchanged.
+     *
+     * @param array  $extraArgs       Extra arguments for getApertureCommand
+     * @param string $expectedProgram Expected program to run
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getApertureCommandProvider')]
+    public function testGetApertureCommand(array $extraArgs, string $expectedProgram): void
+    {
+        $container = $this->getMockContainer();
+        $configManager = $this->createMock(\VuFind\Config\ConfigManagerInterface::class);
+        $config = ['Aperture' => ['webcrawler' => '/opt/my aperture/webcrawler.sh']];
+        $configManager->method('getConfigArray')->with('fulltext')
+            ->willReturn($config);
+        $container->set(\VuFind\Config\ConfigManagerInterface::class, $configManager);
+        VuFind::setServiceLocator($container);
+        $url = 'http://localhost/a file.pdf?x=1&y=2';
+        [$command] = VuFind::getApertureCommand($url, '/tmp/out', ...$extraArgs);
+        $this->assertSame([$expectedProgram, '-o', '/tmp/out', '-x', $url], $command);
     }
 }

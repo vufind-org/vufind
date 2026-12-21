@@ -58,8 +58,6 @@ class RecordDataFormatter
 {
     /**
      * Record driver object.
-     *
-     * @var ?RecordDriver
      */
     protected ?RecordDriver $driver = null;
 
@@ -87,8 +85,6 @@ class RecordDataFormatter
      * data can be rendered.
      *
      * @param ?RecordDriver $driver Record driver object.
-     *
-     * @return RecordDataFormatter
      */
     public function __invoke(?RecordDriver $driver = null): RecordDataFormatter
     {
@@ -101,8 +97,6 @@ class RecordDataFormatter
      *
      * @param array $a First value to compare
      * @param array $b Second value to compare
-     *
-     * @return int
      */
     protected function sortCallback(array $a, array $b): int
     {
@@ -122,8 +116,6 @@ class RecordDataFormatter
      * @param mixed $value            Data to check for zero value.
      * @param array $options          Rendering options.
      * @param bool  $ignoreCombineAlt If value should always be allowed when renderType is CombineAlt
-     *
-     * @return bool
      */
     protected function allowValue(mixed $value, array $options, bool $ignoreCombineAlt = false): bool
     {
@@ -143,8 +135,6 @@ class RecordDataFormatter
      * @param string $field   Field being rendered (i.e. default label)
      * @param mixed  $data    Data to render
      * @param array  $options Rendering options
-     *
-     * @return ?array
      */
     protected function render(string $field, mixed $data, array $options): ?array
     {
@@ -209,8 +199,6 @@ class RecordDataFormatter
      * The second or first argument is an array containing formatting specifications.
      *
      * @param array ...$args Record driver object and/or formatting specifications.
-     *
-     * @return array
      */
     public function getData(...$args): array
     {
@@ -246,8 +234,6 @@ class RecordDataFormatter
      * Get default configuration.
      *
      * @param string $key Key for configuration to look up.
-     *
-     * @return array
      */
     public function getDefaults(string $key): array
     {
@@ -260,8 +246,6 @@ class RecordDataFormatter
 
     /**
      * Get matching spec plugin for the driver.
-     *
-     * @return ?SpecInterface
      */
     protected function getSpecPluginForDriver(): ?SpecInterface
     {
@@ -279,8 +263,6 @@ class RecordDataFormatter
      * Extract data (usually from the record driver).
      *
      * @param array $options Incoming options
-     *
-     * @return mixed
      */
     protected function extractData(array $options): mixed
     {
@@ -319,8 +301,6 @@ class RecordDataFormatter
      *
      * @param mixed $data    Data to render
      * @param array $options Rendering options.
-     *
-     * @return array
      */
     protected function renderMulti(
         mixed $data,
@@ -387,8 +367,6 @@ class RecordDataFormatter
      *
      * @param array $input   Lines returned by the multiFunction callback
      * @param array $options Rendering options.
-     *
-     * @return array
      */
     protected function addMissingAltDataLines(array $input, array $options): array
     {
@@ -416,8 +394,6 @@ class RecordDataFormatter
      *
      * @param mixed $data    Data to render
      * @param array $options Rendering options.
-     *
-     * @return string
      */
     protected function renderRecordHelper(
         mixed $data,
@@ -435,8 +411,6 @@ class RecordDataFormatter
      *
      * @param mixed $data    Data to render
      * @param array $options Rendering options.
-     *
-     * @return string
      */
     protected function renderRecordDriverTemplate(
         mixed $data,
@@ -460,8 +434,6 @@ class RecordDataFormatter
      *
      * @param string $value   Value associated with link.
      * @param array  $options Rendering options.
-     *
-     * @return string|bool
      */
     protected function getLink(string $value, array $options): string|bool
     {
@@ -476,8 +448,6 @@ class RecordDataFormatter
      *
      * @param mixed $data    Data to render
      * @param array $options Rendering options.
-     *
-     * @return ?string
      */
     protected function renderCombineAlt(
         mixed $data,
@@ -524,10 +494,7 @@ class RecordDataFormatter
      *
      * @param mixed $data    Data to render
      * @param array $options Rendering options.
-     *
-     * @return string
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function renderSimple(mixed $data, array $options): string
     {
         $escaper = ($options['translate'] ?? false)

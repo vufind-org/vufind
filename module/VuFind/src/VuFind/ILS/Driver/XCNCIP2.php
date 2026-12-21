@@ -929,7 +929,6 @@ class XCNCIP2 extends AbstractBase implements
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function getConsortialHoldings(
         $id,
         ?array $patron = null,
@@ -1026,7 +1025,7 @@ class XCNCIP2 extends AbstractBase implements
      * keys: id, availability (boolean), status, location, reserve, callnumber,
      * duedate, number, barcode.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getHolding($id, ?array $patron = null, array $options = [])
     {
         $ids = null;
@@ -1055,7 +1054,7 @@ class XCNCIP2 extends AbstractBase implements
      * @throws ILSException
      * @return array     An array with the acquisitions data on success.
      */
-    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
+    #[\Override]
     public function getPurchaseHistory($id)
     {
         // NCIP is not able to send acquisition data
@@ -1647,7 +1646,6 @@ class XCNCIP2 extends AbstractBase implements
      *
      * @param array $patron Patron from patronLogin
      *
-     * @return bool
      * @throws ILSException
      */
     protected function isPatronBlocked(?array $patron): bool
@@ -2578,8 +2576,6 @@ class XCNCIP2 extends AbstractBase implements
      * Check if item is holdable.
      *
      * @param \SimpleXMLElement $itemInformation Item information element
-     *
-     * @return bool
      */
     protected function isItemHoldable(\SimpleXMLElement $itemInformation): bool
     {
@@ -2631,7 +2627,6 @@ class XCNCIP2 extends AbstractBase implements
      * @param string      $username User name
      * @param string|null $password User password
      *
-     * @return \SimpleXMLElement
      * @throws ILSException
      */
     protected function getLookupUserResponse(
@@ -2657,8 +2652,6 @@ class XCNCIP2 extends AbstractBase implements
 
     /**
      * Creates array for Lookup user desired information.
-     *
-     * @return array
      */
     protected function getLookupUserExtras(): array
     {
@@ -2678,7 +2671,6 @@ class XCNCIP2 extends AbstractBase implements
      *
      * @param string $xmlString XML string
      *
-     * @return \SimpleXMLElement
      * @throws ILSException
      */
     protected function parseXml(string $xmlString): \SimpleXMLElement
@@ -2704,8 +2696,6 @@ class XCNCIP2 extends AbstractBase implements
      * Parse all reported problem and return its string representation.
      *
      * @param string $xmlString XML string
-     *
-     * @return string
      */
     protected function parseProblem(string $xmlString): string
     {
@@ -2726,8 +2716,6 @@ class XCNCIP2 extends AbstractBase implements
      * ProblemElement and ProblemValue
      * @param bool              $withElementNames Whether to add element names as
      * value labels (for example for debug purposes)
-     *
-     * @return string
      */
     protected function getProblemDescription(
         \SimpleXMLElement $xml,
@@ -2827,8 +2815,6 @@ class XCNCIP2 extends AbstractBase implements
      * Translate a message from ILS.
      *
      * @param string $message Message to be translated
-     *
-     * @return string
      */
     protected function translateMessage(string $message): string
     {
@@ -2840,8 +2826,6 @@ class XCNCIP2 extends AbstractBase implements
      *
      * @param string $message NCIP message type - currently only 'LookupUser'
      * @param string $key     Cache key (For LookupUser its cat_username)
-     *
-     * @return void
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function invalidateResponseCache(string $message, string $key): void
@@ -2887,8 +2871,6 @@ class XCNCIP2 extends AbstractBase implements
      *
      * @param \SimpleXMLElement[] $nextItemToken Next item token elements from NCIP
      * Response
-     *
-     * @return bool
      */
     protected function isNextItemTokenEmpty(array $nextItemToken): bool
     {
