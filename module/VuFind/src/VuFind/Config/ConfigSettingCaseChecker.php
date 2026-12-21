@@ -58,7 +58,6 @@ class ConfigSettingCaseChecker
      * The following rules are available:
      *   string pluginManager         Plugin manager class
      *   string pluginManagerSection  Plugin manager configuration section to use for getting aliases
-     *   array  special               Any special cases (currently supported: 'BackendRegistry')
      *   array  valueMap              Additional mappings not included in plugin manager configuration (lowercase key
      *                                to value in correct case)
      *   string delimiter             Delimiter character if the setting is a multi-valued string
@@ -514,8 +513,6 @@ class ConfigSettingCaseChecker
                     [
                         'pluginManager' => \VuFind\Search\BackendRegistry::class,
                         'pluginManagerSection' => 'search_backend',
-                        // A special flag indicating that the plugin manager needs to be created via the BackendManager:
-                        'special' => ['BackendRegistry'],
                     ],
                 ],
             ],
@@ -579,8 +576,6 @@ class ConfigSettingCaseChecker
                 [
                     'pluginManager' => \VuFind\Search\BackendRegistry::class,
                     'pluginManagerSection' => 'search_backend',
-                    // A special flag indicating that the plugin manager needs to be created via the BackendManager:
-                    'special' => ['BackendRegistry'],
                     'split' => '.',
                     'index' => 1,
                 ],
