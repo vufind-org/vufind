@@ -394,7 +394,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
 
         // Associate the temporary search id with the search id.
         $sid = $templateParams['results']->getSearchId();
-        if ($sid != null) {
+        if ($sid !== null) {
             $tempSearchId = $this->getTempSearchId($sid);
             $tempSearchIds = $this->session->tempSearchIds ?? [];
             if (array_key_exists($tempSearchId, $tempSearchIds)) {
