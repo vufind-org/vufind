@@ -73,10 +73,8 @@ class InjectHighlightingListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test attaching listener.
-     *
-     * @return void
      */
-    public function testAttach()
+    public function testAttach(): void
     {
         $mock = $this->createMock(\Laminas\EventManager\SharedEventManagerInterface::class);
         $mock->expects($this->once())
@@ -87,10 +85,8 @@ class InjectHighlightingListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that appropriate parameters are sent to connector.
-     *
-     * @return void
      */
-    public function testParameters()
+    public function testParameters(): void
     {
         $params = new ParamBag(
             [

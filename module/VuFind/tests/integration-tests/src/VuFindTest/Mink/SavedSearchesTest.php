@@ -332,11 +332,9 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that notifications are accessible via the search toolbar.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testSaveSearch')]
-    public function testNotificationsInSearchToolbar()
+    public function testNotificationsInSearchToolbar(): void
     {
         // Add a search to history...
         $page = $this->performSearch('employment');
@@ -372,11 +370,9 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test that accessing the "manage schedule" screen properly deduplicates
      * existing saved searches if clicked prior to user login.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testNotificationsInSearchToolbar')]
-    public function testNotificationsInSearchToolbarDeduplication()
+    public function testNotificationsInSearchToolbarDeduplication(): void
     {
         // Perform the same search as the previous test, and turn on notifications.
         $this->performSearch('employment');
@@ -404,11 +400,9 @@ final class SavedSearchesTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test that scheduling a search from the history screen properly deduplicates
      * existing saved searches if clicked prior to user login.
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\Depends('testNotificationsInSearchToolbar')]
-    public function testNotificationsInSearchHistoryDeduplication()
+    public function testNotificationsInSearchHistoryDeduplication(): void
     {
         // Perform the same search as the previous test, and turn on notifications.
         $this->performSearch('employment');

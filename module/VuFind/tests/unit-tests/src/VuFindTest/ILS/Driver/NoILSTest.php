@@ -73,40 +73,32 @@ class NoILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that driver defaults to 'ils-offline' mode when no config is provided.
-     *
-     * @return void
      */
-    public function testDefaultOfflineMode()
+    public function testDefaultOfflineMode(): void
     {
         $this->assertEquals('ils-offline', $this->driver->getOfflineMode());
     }
 
     /**
      * Test that driver defaults to visible login mode when no config is provided.
-     *
-     * @return void
      */
-    public function testDefaultLoginVisibility()
+    public function testDefaultLoginVisibility(): void
     {
         $this->assertFalse($this->driver->loginIsHidden());
     }
 
     /**
      * Test that driver defaults to hidden holdings mode when no config is provided.
-     *
-     * @return void
      */
-    public function testDefaultHoldingsVisibility()
+    public function testDefaultHoldingsVisibility(): void
     {
         $this->assertFalse($this->driver->hasHoldings('foo'));
     }
 
     /**
      * Test that driver makes holdings visible when in custom mode.
-     *
-     * @return void
      */
-    public function testCustomHoldingsVisibility()
+    public function testCustomHoldingsVisibility(): void
     {
         $this->driver->setConfig(
             [
@@ -128,10 +120,8 @@ class NoILSTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test various methods that aren't expected to actually do anything.
-     *
-     * @return void
      */
-    public function testUnsupportedFunctions()
+    public function testUnsupportedFunctions(): void
     {
         $this->assertEquals([], $this->driver->getPurchaseHistory('foo'));
         $this->assertEquals(null, $this->driver->patronLogin('foo', 'bar'));

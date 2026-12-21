@@ -53,10 +53,8 @@ class EuropeanaResultsTest extends \PHPUnit\Framework\TestCase
      * This is a bare minimum test to confirm that Laminas\Feed deals with the RSS
      * response correctly. More work should be done to confirm that URL generation
      * works appropriately, optional configuration parameters are respected, etc.
-     *
-     * @return void
      */
-    public function testResponseParsing()
+    public function testResponseParsing(): void
     {
         $europeana = new EuropeanaResults('fakekey');
         $europeana->setHttpService($this->getHttpService());

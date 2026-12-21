@@ -52,10 +52,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test performing an autocomplete.
-     *
-     * @return void
      */
-    public function testAutocomplete()
+    public function testAutocomplete(): void
     {
         $conn = $this->getConnectorMock(['call']);
         $expectedUri = 'http://foo?idx=rawdata&token=auth1234'
@@ -88,10 +86,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving an EDS record.
-     *
-     * @return void
      */
-    public function testRetrieveEdsItem()
+    public function testRetrieveEdsItem(): void
     {
         $conn = $this->getConnectorMock(['retrieveEdsItem']);
         $conn->expects($this->once())
@@ -122,10 +118,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test retrieving an EPF record.
-     *
-     * @return void
      */
-    public function testRetrieveEpfItem()
+    public function testRetrieveEpfItem(): void
     {
         $conn = $this->getConnectorMock(['retrieveEpfItem']);
         $conn->expects($this->once())
@@ -156,10 +150,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test performing a search.
-     *
-     * @return void
      */
-    public function testSearch()
+    public function testSearch(): void
     {
         $conn = $this->getConnectorMock(['search']);
         $conn->expects($this->once())
@@ -218,10 +210,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting a query builder.
-     *
-     * @return void
      */
-    public function testSetQueryBuilder()
+    public function testSetQueryBuilder(): void
     {
         $qb = new \VuFindSearch\Backend\EDS\QueryBuilder();
         $back = $this->getBackend($this->getConnectorMock());
@@ -231,10 +221,8 @@ class BackendTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting a custom record collection factory.
-     *
-     * @return void
      */
-    public function testConstructorSetters()
+    public function testConstructorSetters(): void
     {
         $fact = $this->createMock(\VuFindSearch\Response\RecordCollectionFactoryInterface::class);
         $conn = $this->getConnectorMock();

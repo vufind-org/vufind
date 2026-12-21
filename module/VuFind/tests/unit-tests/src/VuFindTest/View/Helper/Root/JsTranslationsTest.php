@@ -49,10 +49,8 @@ class JsTranslationsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test JS translations.
-     *
-     * @return void
      */
-    public function testHelper()
+    public function testHelper(): void
     {
         $translate = $this->getTranslateHelper();
         $escapeHtml = new \Laminas\View\Helper\EscapeHtml();

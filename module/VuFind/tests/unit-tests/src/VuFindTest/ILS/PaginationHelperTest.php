@@ -44,10 +44,8 @@ class PaginationHelperTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test options supporting pagination.
-     *
-     * @return void
      */
-    public function testPaginationSupported()
+    public function testPaginationSupported(): void
     {
         $helper = new PaginationHelper();
 
@@ -151,10 +149,8 @@ class PaginationHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test options not supporting pagination.
-     *
-     * @return void
      */
-    public function testPaginationNotSupported()
+    public function testPaginationNotSupported(): void
     {
         $helper = new PaginationHelper();
 

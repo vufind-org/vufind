@@ -47,10 +47,8 @@ class OptimizeDocumentTest extends TestCase
 {
     /**
      * Test creation of XML document.
-     *
-     * @return void
      */
-    public function testAsXML()
+    public function testAsXML(): void
     {
         $document = new OptimizeDocument(false);
         $this->assertSame(
@@ -66,10 +64,8 @@ class OptimizeDocumentTest extends TestCase
 
     /**
      * Test creation of XML document with WaitSearcher.
-     *
-     * @return void
      */
-    public function testAsXMLWithWaitSearcher()
+    public function testAsXMLWithWaitSearcher(): void
     {
         $document = new OptimizeDocument(true, true);
         $xml = $document->getContent();

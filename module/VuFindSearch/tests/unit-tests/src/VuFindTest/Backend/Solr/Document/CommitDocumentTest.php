@@ -47,10 +47,8 @@ class CommitDocumentTest extends TestCase
 {
     /**
      * Test creation of XML document.
-     *
-     * @return void
      */
-    public function testAsXML()
+    public function testAsXML(): void
     {
         $document = new CommitDocument(30000);
         $this->assertSame(

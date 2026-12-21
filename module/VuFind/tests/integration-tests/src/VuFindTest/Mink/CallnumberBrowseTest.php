@@ -184,10 +184,8 @@ class CallnumberBrowseTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test with multiple_call_nos set to first
      * and multiple_locations set to msg.
-     *
-     * @return void
      */
-    public function testFirstAndMsg()
+    public function testFirstAndMsg(): void
     {
         $this->validateSetting('first');
     }
@@ -195,10 +193,8 @@ class CallnumberBrowseTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test with multiple_call_nos set to first
      * and multiple_locations set to msg.
-     *
-     * @return void
      */
-    public function testAllAndMsg()
+    public function testAllAndMsg(): void
     {
         $this->validateSetting('all');
     }
@@ -206,10 +202,8 @@ class CallnumberBrowseTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test with multiple_call_nos set to first
      * and multiple_locations set to msg.
-     *
-     * @return void
      */
-    public function testMsgAndMsg()
+    public function testMsgAndMsg(): void
     {
         $this->validateSetting('msg', 'msg', false);
     }
@@ -217,10 +211,8 @@ class CallnumberBrowseTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test with multiple_call_nos set to first
      * and multiple_locations set to group.
-     *
-     * @return void
      */
-    public function testFirstAndGroup()
+    public function testFirstAndGroup(): void
     {
         $this->validateSetting('first', 'group');
     }
@@ -228,10 +220,8 @@ class CallnumberBrowseTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test with multiple_call_nos set to all
      * and multiple_locations set to msg.
-     *
-     * @return void
      */
-    public function testAllAndGroup()
+    public function testAllAndGroup(): void
     {
         $this->validateSetting('all', 'group');
     }
@@ -239,20 +229,16 @@ class CallnumberBrowseTest extends \VuFindTest\Integration\MinkTestCase
     /**
      * Test with multiple_call_nos set to msg
      * and multiple_locations set to group.
-     *
-     * @return void
      */
-    public function testMsgAndGroup()
+    public function testMsgAndGroup(): void
     {
         $this->validateSetting('msg', 'group', false);
     }
 
     /**
      * Test with show_full_status set to true.
-     *
-     * @return void
      */
-    public function testStatusFull()
+    public function testStatusFull(): void
     {
         $this->validateSetting('first', 'msg', true, true);
     }

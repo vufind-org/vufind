@@ -99,11 +99,9 @@ class MethodTimedBlocksTest extends \PHPUnit\Framework\TestCase
      * @param string $expected    Expected result
      * @param string $service     Service display name
      * @param bool   $blocked     Is the method blocked
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('methodTimedBlocksProvider')]
-    public function testMethodTimedBlocks(array $timedBlocks, string $expected, string $service = '', $blocked = true)
+    public function testMethodTimedBlocks(array $timedBlocks, string $expected, string $service = '', $blocked = true): void
     {
         $helpers = $this->getDependencies($timedBlocks, $blocked);
         $helper = new MethodTimedBlocks(

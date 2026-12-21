@@ -61,10 +61,8 @@ class ComponentTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test basic Component conversion.
-     *
-     * @return void
      */
-    public function testComponent()
+    public function testComponent(): void
     {
         $helper = $this->getHelper();
 

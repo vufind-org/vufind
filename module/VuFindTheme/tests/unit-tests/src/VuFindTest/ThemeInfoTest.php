@@ -64,20 +64,16 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getBaseDir.
-     *
-     * @return void
      */
-    public function testGetBaseDir()
+    public function testGetBaseDir(): void
     {
         $this->assertEquals($this->fixturePath, $this->getThemeInfo()->getBaseDir());
     }
 
     /**
      * Test get/setTheme.
-     *
-     * @return void
      */
-    public function testThemeSetting()
+    public function testThemeSetting(): void
     {
         $ti = $this->getThemeInfo();
         $this->assertEquals('parent', $ti->getTheme()); // default
@@ -87,10 +83,8 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test setting invalid theme.
-     *
-     * @return void
      */
-    public function testInvalidTheme()
+    public function testInvalidTheme(): void
     {
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('Cannot load theme: invalid');
@@ -100,10 +94,8 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test theme info.
-     *
-     * @return void
      */
-    public function testGetThemeInfo()
+    public function testGetThemeInfo(): void
     {
         $ti = $this->getThemeInfo();
         $ti->setTheme('child');
@@ -121,10 +113,8 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test theme info with a mixin.
-     *
-     * @return void
      */
-    public function testGetThemeInfoWithMixin()
+    public function testGetThemeInfoWithMixin(): void
     {
         $ti = $this->getThemeInfo();
         $ti->setTheme('mixin_user');
@@ -150,20 +140,16 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unfindable item.
-     *
-     * @return void
      */
-    public function testUnfindableItem()
+    public function testUnfindableItem(): void
     {
         $this->assertNull($this->getThemeInfo()->findContainingTheme('does-not-exist'));
     }
 
     /**
      * Test findContainingTheme().
-     *
-     * @return void
      */
-    public function testFindContainingTheme()
+    public function testFindContainingTheme(): void
     {
         $ti = $this->getThemeInfo();
         $ti->setTheme('child');
@@ -183,10 +169,8 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test findContainingTheme() with a mixin.
-     *
-     * @return void
      */
-    public function testFindContainingThemeWithMixin()
+    public function testFindContainingThemeWithMixin(): void
     {
         $ti = $this->getThemeInfo();
         $ti->setTheme('mixin_user');
@@ -196,10 +180,8 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test findInThemes().
-     *
-     * @return void
      */
-    public function testFindInThemes()
+    public function testFindInThemes(): void
     {
         $ti = $this->getThemeInfo();
         $ti->setTheme('child');
@@ -230,10 +212,8 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getMergedConfig() with a basic theme.
-     *
-     * @return void
      */
-    public function testGetMergedConfigParentOnly()
+    public function testGetMergedConfigParentOnly(): void
     {
         // Parent
         $ti = $this->getThemeInfo();
@@ -249,10 +229,8 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getMergedConfig() using a child theme.
-     *
-     * @return void
      */
-    public function testGetMergedConfigChild()
+    public function testGetMergedConfigChild(): void
     {
         // Child with parents merged in
         $ti = $this->getThemeInfo();
@@ -269,10 +247,8 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getMergedConfig() using a mixin.
-     *
-     * @return void
      */
-    public function testGetMergedConfigMixin()
+    public function testGetMergedConfigMixin(): void
     {
         // Theme using a mixin
         $ti = $this->getThemeInfo();
@@ -288,10 +264,8 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getMergedConfig() on string value in config.
-     *
-     * @return void
      */
-    public function testGetMergedConfigReturnString()
+    public function testGetMergedConfigReturnString(): void
     {
         $ti = $this->getThemeInfo();
         $doctype = $ti->getMergedConfig('doctype');
@@ -300,10 +274,8 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getMergedConfig() with no key (return all).
-     *
-     * @return void
      */
-    public function testGetMergedConfigNoKey()
+    public function testGetMergedConfigNoKey(): void
     {
         $ti = $this->getThemeInfo();
         $config = $ti->getMergedConfig();
@@ -319,11 +291,9 @@ class ThemeInfoTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $test     Test data
      * @param array $expected Expected response
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('mergeEdgeCasesProvider')]
-    public function testMergeWithoutOverrideEdgeCases($test, $expected)
+    public function testMergeWithoutOverrideEdgeCases($test, $expected): void
     {
         $ti = $this->getThemeInfo();
 

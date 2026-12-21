@@ -63,11 +63,9 @@ class QueryAdapterTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $type   Search type
      * @param bool   $legacy Whether to test legacy version deminification
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('conversionsProvider')]
-    public function testConversions(string $type, bool $legacy)
+    public function testConversions(string $type, bool $legacy): void
     {
         // Load minified, unminified, and Query object data:
         $min = unserialize($this->getFixture('searches/' . $type . '/min'));
@@ -93,10 +91,8 @@ class QueryAdapterTest extends \PHPUnit\Framework\TestCase
      * query contain an operator. (We want to be sure that in cases where the first
      * part of the query has no operator associated with it, a blank value is filled
      * in as a placeholder.
-     *
-     * @return void
      */
-    public function testOperatorDefinedEverywhere()
+    public function testOperatorDefinedEverywhere(): void
     {
         $q = unserialize($this->getFixture('searches/operators'));
         $adapter = $this->getQueryAdapter();
@@ -120,10 +116,8 @@ class QueryAdapterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test building an advanced query from a request.
-     *
-     * @return void
      */
-    public function testAdvancedRequest()
+    public function testAdvancedRequest(): void
     {
         $req = unserialize($this->getFixture('searches/advanced/request'));
         $q = unserialize($this->getFixture('searches/advanced/query'));
@@ -132,20 +126,16 @@ class QueryAdapterTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test building an advanced query from an empty request.
-     *
-     * @return void
      */
-    public function testEmptyRequest()
+    public function testEmptyRequest(): void
     {
         $this->assertEquals(new Query(), $this->getQueryAdapter()->fromRequest([], 'AllFields'));
     }
 
     /**
      * Test display capabilities.
-     *
-     * @return void
      */
-    public function testDisplay()
+    public function testDisplay(): void
     {
         // Array of fixture directory => expected display query
         $cases = [

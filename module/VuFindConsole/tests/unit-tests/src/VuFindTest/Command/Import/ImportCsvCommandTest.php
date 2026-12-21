@@ -47,10 +47,8 @@ class ImportCsvCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test that missing parameters yield an error message.
-     *
-     * @return void
      */
-    public function testWithoutParameters()
+    public function testWithoutParameters(): void
     {
         $this->expectException(
             \Symfony\Component\Console\Exception\RuntimeException::class
@@ -67,10 +65,8 @@ class ImportCsvCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the simplest possible success case.
-     *
-     * @return void
      */
-    public function testSuccessWithMinimalParameters()
+    public function testSuccessWithMinimalParameters(): void
     {
         $importer = $this->getMockImporter();
         $importer->expects($this->once())->method('save')
@@ -97,10 +93,8 @@ class ImportCsvCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a failure scenario.
-     *
-     * @return void
      */
-    public function testFailure()
+    public function testFailure(): void
     {
         $e = new \Exception('foo', 0, new \Exception('bar'));
         $importer = $this->getMockImporter();

@@ -135,10 +135,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the handler without configuration.
      * This should throw an Exception.
-     *
-     * @return void
      */
-    public function testWithoutConfig()
+    public function testWithoutConfig(): void
     {
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('No institutionCode found.');
@@ -149,10 +147,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the handler without setting an authorization service.
      * This should always return false.
-     *
-     * @return void
      */
-    public function testWithoutAuthorizationService()
+    public function testWithoutAuthorizationService(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfig);
         $this->assertEquals(false, $handler->hasPermission());
@@ -161,10 +157,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the handler code if permission matches
      * This should return the actual institution code (depending on config).
-     *
-     * @return void
      */
-    public function testHandlerCodeSuccessfull()
+    public function testHandlerCodeSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfig);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -180,10 +174,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
      * Test the handler if permission does not match
      * This should return the default institution code
      * (if this is configured, for this test it is configured).
-     *
-     * @return void
      */
-    public function testHandlerDefaultCode()
+    public function testHandlerDefaultCode(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfig);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -205,10 +197,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the institution code setter.
-     *
-     * @return void
      */
-    public function testSetInstCode()
+    public function testSetInstCode(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfig);
         $handler->setInstCode('MEMBER');
@@ -217,10 +207,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler if permission via member code matches.
-     *
-     * @return void
      */
-    public function testHandlerMemberAuthSuccessfull()
+    public function testHandlerMemberAuthSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfig);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -242,10 +230,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler if permission (member and default) does not match.
-     *
-     * @return void
      */
-    public function testHandlerMemberAuthNotSuccessfull()
+    public function testHandlerMemberAuthNotSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfig);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -267,10 +253,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler if permission does not match.
-     *
-     * @return void
      */
-    public function testHandlerDefaultAuthSuccessfull()
+    public function testHandlerDefaultAuthSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfig);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -292,10 +276,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler if permission does not match.
-     *
-     * @return void
      */
-    public function testHandlerDefaultAuthNotSuccessfull()
+    public function testHandlerDefaultAuthNotSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfig);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -317,10 +299,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler if permission does not exist.
-     *
-     * @return void
      */
-    public function testAuthNotExisting()
+    public function testAuthNotExisting(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfig);
         $handler->setInstCode('NOTEXISTING');
@@ -335,13 +315,10 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
     /*****************
      * Tests with configuration without default
      ************/
-
     /**
      * Test the handler if permission matches.
-     *
-     * @return void
      */
-    public function testHandlerWithoutDefaultAuthSuccessfull()
+    public function testHandlerWithoutDefaultAuthSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigWithoutDefault);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -363,10 +340,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler if permission (member and default) does not match.
-     *
-     * @return void
      */
-    public function testHandlerWithoutDefaultAuthNotSuccessfull()
+    public function testHandlerWithoutDefaultAuthNotSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigWithoutDefault);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -388,10 +363,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler code if permission matches.
-     *
-     * @return void
      */
-    public function testHandlerWithoutDefaultCodeSuccessfull()
+    public function testHandlerWithoutDefaultCodeSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigWithoutDefault);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -407,10 +380,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
      * Test the handler if permission does not match
      * This should return the default PrimoInstance code
      * (if this is configured, for this test it is configured).
-     *
-     * @return void
      */
-    public function testHandlerWithoutDefaultCodeAuthNotSuccessfull()
+    public function testHandlerWithoutDefaultCodeAuthNotSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigWithoutDefault);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -424,10 +395,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler if permission does not match.
-     *
-     * @return void
      */
-    public function testHandlerWithoutDefaultDefaultAuthSuccessfull()
+    public function testHandlerWithoutDefaultDefaultAuthSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigWithoutDefault);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -449,10 +418,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler if permission does not match.
-     *
-     * @return void
      */
-    public function testHandlerWithoutDefaultDefaultAuthNotSuccessfull()
+    public function testHandlerWithoutDefaultDefaultAuthNotSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigWithoutDefault);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -475,13 +442,10 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
     /*****************
      * Tests with configuration with default and onCampusRule for default
      ************/
-
     /**
      * Test the handler if permission (member and default) does not match.
-     *
-     * @return void
      */
-    public function testHandlerDefaultOnlyAuthNotSuccessfull()
+    public function testHandlerDefaultOnlyAuthNotSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigDefaultOnly);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -505,10 +469,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
      * Test the handler if permission does not match
      * This should return the default PrimoInstance code
      * (if this is configured, for this test it is configured).
-     *
-     * @return void
      */
-    public function testHandlerDefaultOnlyCodeAuthNotSuccessfull()
+    public function testHandlerDefaultOnlyCodeAuthNotSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigDefaultOnly);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -530,10 +492,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler if permission does not match.
-     *
-     * @return void
      */
-    public function testHandlerDefaultOnlyDefaultAuthSuccessfull()
+    public function testHandlerDefaultOnlyDefaultAuthSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigDefaultOnly);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -555,10 +515,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler if permission does not match.
-     *
-     * @return void
      */
-    public function testHandlerDefaultOnlyDefaultAuthNotSuccessfull()
+    public function testHandlerDefaultOnlyDefaultAuthNotSuccessfull(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigDefaultOnly);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -581,13 +539,10 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
     /*****************
      * Tests with configuration with one member and onCampusRule
      ************/
-
     /**
      * Test the handler if permission (member and default) does not match.
-     *
-     * @return void
      */
-    public function testHandlerMemberIsOnCampusWithDefault()
+    public function testHandlerMemberIsOnCampusWithDefault(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigInstitutionCode);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -613,10 +568,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
      * Test the handler if permission does not match
      * This should return the default PrimoInstance code
      * (if this is configured, for this test it is configured).
-     *
-     * @return void
      */
-    public function testHandlerMemberIsNotOnCampusWithDefault()
+    public function testHandlerMemberIsNotOnCampusWithDefault(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigInstitutionCode);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -640,10 +593,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler if permission does not match.
-     *
-     * @return void
      */
-    public function testHandlerIsNotAMemberAndNotDefaultOnCampus()
+    public function testHandlerIsNotAMemberAndNotDefaultOnCampus(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigInstitutionCode);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -667,10 +618,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler if permission does not exist.
-     *
-     * @return void
      */
-    public function testHandlerIsNotAMemberButOnDefaultCampus()
+    public function testHandlerIsNotAMemberButOnDefaultCampus(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigInstitutionCode);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -695,13 +644,10 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
     /*****************
      * Tests with configuration with one member and onCampusRule
      ************/
-
     /**
      * Test the handler if permission (member and default) does not match.
-     *
-     * @return void
      */
-    public function testHandlerMemberIsOnCampus()
+    public function testHandlerMemberIsOnCampus(): void
     {
         $handler = new PrimoPermissionHandler(
             $this->primoConfigWithoutDefaultWithInstCode
@@ -728,10 +674,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
      * Test the handler if permission does not match
      * This should return the default PrimoInstance code
      * (if this is configured, for this test it is configured).
-     *
-     * @return void
      */
-    public function testHandlerMemberIsNotOnCampus()
+    public function testHandlerMemberIsNotOnCampus(): void
     {
         $handler = new PrimoPermissionHandler(
             $this->primoConfigWithoutDefaultWithInstCode
@@ -756,10 +700,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the handler if permission does not match.
-     *
-     * @return void
      */
-    public function testHandlerIsNotAMember()
+    public function testHandlerIsNotAMember(): void
     {
         $handler = new PrimoPermissionHandler(
             $this->primoConfigWithoutDefaultWithInstCode
@@ -785,13 +727,10 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
     /*****************
      * Tests with configuration with default only (no default onCampusRule)
      ************/
-
     /**
      * Permission cannot be granted without an onCampusRule.
-     *
-     * @return void
      */
-    public function testHandlerDefaultOnlyNoOncampus()
+    public function testHandlerDefaultOnlyNoOncampus(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigDefaultOnlyNoOnCampusRule);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);
@@ -806,10 +745,8 @@ class PrimoPermissionHandlerTest extends \PHPUnit\Framework\TestCase
      * Test the handler if permission does not match
      * This should return the default PrimoInstance code
      * (if this is configured, for this test it is configured).
-     *
-     * @return void
      */
-    public function testHandlerDefaultOnlyCodeNoOncampus()
+    public function testHandlerDefaultOnlyCodeNoOncampus(): void
     {
         $handler = new PrimoPermissionHandler($this->primoConfigDefaultOnlyNoOnCampusRule);
         $mockAuth = $this->createMock(AuthorizationServiceInterface::class);

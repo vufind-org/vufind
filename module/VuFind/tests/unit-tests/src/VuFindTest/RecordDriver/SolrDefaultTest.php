@@ -49,10 +49,8 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an OpenURL for a book.
-     *
-     * @return void
      */
-    public function testBookOpenURL()
+    public function testBookOpenURL(): void
     {
         $driver = $this->getDriver();
         $this->assertEquals(
@@ -63,10 +61,8 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a snippet caption.
-     *
-     * @return void
      */
-    public function testGetSnippetCaption()
+    public function testGetSnippetCaption(): void
     {
         $config = ['Snippet_Captions' => ['foo' => 'bar']];
         $driver = $this->getDriver([], $config);
@@ -75,10 +71,8 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an OpenURL for an article.
-     *
-     * @return void
      */
-    public function testArticleOpenURL()
+    public function testArticleOpenURL(): void
     {
         $overrides = [
             'format' => ['Article'],
@@ -96,10 +90,8 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an OpenURL for a journal.
-     *
-     * @return void
      */
-    public function testJournalOpenURL()
+    public function testJournalOpenURL(): void
     {
         $overrides = [
             'format' => ['Journal'],
@@ -114,10 +106,8 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an OpenURL for an unknown material type with no ISBN or ISSN.
-     *
-     * @return void
      */
-    public function testUnknownTypeOpenURL()
+    public function testUnknownTypeOpenURL(): void
     {
         $overrides = [
             'format' => ['Thingie'],
@@ -132,10 +122,8 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an OpenURL for an unknown material type with only ISBNs.
-     *
-     * @return void
      */
-    public function testUnknownTypeOnlyISBNsOpenURL()
+    public function testUnknownTypeOnlyISBNsOpenURL(): void
     {
         $overrides = [
             'format' => ['Thingie'],
@@ -149,10 +137,8 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an OpenURL for an unknown material type with both ISBN and ISSN.
-     *
-     * @return void
      */
-    public function testUnknownTypeBothISBNsandISSNsOpenURL()
+    public function testUnknownTypeBothISBNsandISSNsOpenURL(): void
     {
         $overrides = [
             'format' => ['Thingie'],
@@ -167,10 +153,8 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test Dublin Core conversion.
-     *
-     * @return void
      */
-    public function testDublinCore()
+    public function testDublinCore(): void
     {
         $expected = $this->getFixture('oai/dc.xml');
         $xml = $this->getDriver()->getXML('oai_dc');
@@ -179,50 +163,40 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getContainerRecordID for a record.
-     *
-     * @return void
      */
-    public function testGetContainerRecordID()
+    public function testGetContainerRecordID(): void
     {
         $this->assertEquals('', $this->getDriver()->getContainerRecordID());
     }
 
     /**
      * Test getChildRecordCount for a record.
-     *
-     * @return void
      */
-    public function testGetChildRecordCount()
+    public function testGetChildRecordCount(): void
     {
         $this->assertEquals(0, $this->getDriver()->getChildRecordCount());
     }
 
     /**
      * Test getHighlightedTitle for a record.
-     *
-     * @return void
      */
-    public function testGetHighlightedTitle()
+    public function testGetHighlightedTitle(): void
     {
         $this->assertEquals('', $this->getDriver()->getHighlightedTitle());
     }
 
     /**
      * Test getHighlightedSnippet for an empty record.
-     *
-     * @return void
      */
-    public function testEmptyGetHighlightedSnippet()
+    public function testEmptyGetHighlightedSnippet(): void
     {
         $this->assertEquals(false, $this->getDriver()->getHighlightedSnippet());
     }
 
     /**
      * Test getHighlightedSnippet for a record when empty snippet data is given.
-     *
-     * @return void
      */
-    public function testGetHighlightedSnippetAllEmpty()
+    public function testGetHighlightedSnippetAllEmpty(): void
     {
         $overrides = [
             'General' => ['snippets' => true],
@@ -235,10 +209,8 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHighlightedSnippet for a record when the first snippet is empty.
-     *
-     * @return void
      */
-    public function testGetHighlightedSnippetFirstEmpty()
+    public function testGetHighlightedSnippetFirstEmpty(): void
     {
         $overrides = [
             'General' => ['snippets' => true],
@@ -255,10 +227,8 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHighlightedSnippet for a record when multiple preferred snippet fields exist.
-     *
-     * @return void
      */
-    public function testGetHighlightedSnippetInPreferredFieldOrder()
+    public function testGetHighlightedSnippetInPreferredFieldOrder(): void
     {
         $overrides = [
             'General' => ['snippets' => true],
@@ -278,10 +248,8 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getHighlightedSnippet for a record when no preferred snippet fields exist.
-     *
-     * @return void
      */
-    public function testGetHighlightedSnippetNonForbiddenField()
+    public function testGetHighlightedSnippetNonForbiddenField(): void
     {
         $overrides = [
             'General' => ['snippets' => true],
@@ -301,10 +269,8 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test HighlightDetails for a record.
-     *
-     * @return void
      */
-    public function testHighlightDetails()
+    public function testHighlightDetails(): void
     {
         $details = ['author' => 'test'];
         $driver = $this->getDriver();
@@ -314,10 +280,8 @@ class SolrDefaultTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getRawAuthorHighlights for a record.
-     *
-     * @return void
      */
-    public function testGetRawAuthorHighlights()
+    public function testGetRawAuthorHighlights(): void
     {
         $this->assertEquals([], $this->getDriver()->getRawAuthorHighlights());
     }

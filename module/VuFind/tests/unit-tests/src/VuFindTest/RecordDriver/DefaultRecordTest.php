@@ -50,10 +50,8 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPublicationDates for a record.
-     *
-     * @return void
      */
-    public function testGetPublicationDates()
+    public function testGetPublicationDates(): void
     {
         $pubDates = ['1992'];
         $this->assertEquals($pubDates, $this->getDriver()->getPublicationDates());
@@ -61,10 +59,8 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getCoordinateLabels for a record.
-     *
-     * @return void
      */
-    public function testGetCoordinateLabels()
+    public function testGetCoordinateLabels(): void
     {
         $coordinateLabels = [];
         $this->assertEquals($coordinateLabels, $this->getDriver()->getCoordinateLabels());
@@ -72,10 +68,8 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getDisplayCoordinates for a record.
-     *
-     * @return void
      */
-    public function testGetDisplayCoordinates()
+    public function testGetDisplayCoordinates(): void
     {
         $displayCoordinates = [];
         $this->assertEquals($displayCoordinates, $this->getDriver()->getDisplayCoordinates());
@@ -83,10 +77,8 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getDisplayCoordinates for a record.
-     *
-     * @return void
      */
-    public function testGetGeoLocation()
+    public function testGetGeoLocation(): void
     {
         $geoLoc = [];
         $this->assertEquals($geoLoc, $this->getDriver()->getGeoLocation());
@@ -94,10 +86,8 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getSchemaOrgFormatsArray for a record.
-     *
-     * @return void
      */
-    public function testGetSchemaOrgFormatsArray()
+    public function testGetSchemaOrgFormatsArray(): void
     {
         $formats = ['Book'];
         $this->assertEquals($formats, $this->getDriver()->getSchemaOrgFormatsArray());
@@ -105,10 +95,8 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getSchemaOrgFormats for a record.
-     *
-     * @return void
      */
-    public function testGetSchemaOrgFormats()
+    public function testGetSchemaOrgFormats(): void
     {
         $formats = 'Book';
         $this->assertEquals($formats, $this->getDriver()->getSchemaOrgFormats());
@@ -116,10 +104,8 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getSortTitle for a record.
-     *
-     * @return void
      */
-    public function testGetSortTitle()
+    public function testGetSortTitle(): void
     {
         $this->assertEquals(
             'congiura dei principi napoletani 1701 :(prima e seconda stesura)',
@@ -129,20 +115,16 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getContainerReference for a record.
-     *
-     * @return void
      */
-    public function testGetContainerReference()
+    public function testGetContainerReference(): void
     {
         $this->assertEquals('', $this->getDriver()->getContainerReference());
     }
 
     /**
      * Test getThumbnail for a record.
-     *
-     * @return void
      */
-    public function testGetThumbnail()
+    public function testGetThumbnail(): void
     {
         $thumbnail = [
           'author' => 'Vico, Giambattista, 1668-1744.',
@@ -159,10 +141,8 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getURLs for a record.
-     *
-     * @return void
      */
-    public function testGetURLs()
+    public function testGetURLs(): void
     {
         $testURL = [['url' => 'http://fictional.com/sample/url']];
         $this->assertEquals($testURL, $this->getDriver()->getURLs());
@@ -170,50 +150,40 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getURLs for a record.
-     *
-     * @return void
      */
-    public function testGetTOC()
+    public function testGetTOC(): void
     {
         $this->assertEquals([], $this->getDriver()->getTOC());
     }
 
     /**
      * Test getSummary for a record.
-     *
-     * @return void
      */
-    public function testGetSummary()
+    public function testGetSummary(): void
     {
         $this->assertEquals([], $this->getDriver()->getSummary());
     }
 
     /**
      * Test getSubtitle for a record.
-     *
-     * @return void
      */
-    public function testGetSubtitle()
+    public function testGetSubtitle(): void
     {
         $this->assertEquals('(prima e seconda stesura) /', $this->getDriver()->getSubtitle());
     }
 
     /**
      * Test getSecondaryAuthorsRoles for a record.
-     *
-     * @return void
      */
-    public function testGetSecondaryAuthorsRoles()
+    public function testGetSecondaryAuthorsRoles(): void
     {
         $this->assertEquals([], $this->getDriver()->getSecondaryAuthorsRoles());
     }
 
     /**
      * Test getSecondaryAuthors for a record.
-     *
-     * @return void
      */
-    public function testGetSecondaryAuthors()
+    public function testGetSecondaryAuthors(): void
     {
         $author2 = ['Pandolfi, Claudia.'];
         $this->assertEquals($author2, $this->getDriver()->getSecondaryAuthors());
@@ -221,10 +191,8 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPublicationDetails for a record.
-     *
-     * @return void
      */
-    public function testGetPublicationDetails()
+    public function testGetPublicationDetails(): void
     {
         $pubDetails = [new PublicationDetails('', 'Centro di Studi Vichiani,', '1992')];
         $this->assertEquals($pubDetails, $this->getDriver()->getPublicationDetails());
@@ -232,40 +200,32 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getPrimaryAuthorsRoles for a record.
-     *
-     * @return void
      */
-    public function testGetPrimaryAuthorsRoles()
+    public function testGetPrimaryAuthorsRoles(): void
     {
         $this->assertEquals([], $this->getDriver()->getPrimaryAuthorsRoles());
     }
 
     /**
      * Test getPrimaryAuthor for a record.
-     *
-     * @return void
      */
-    public function testGetPrimaryAuthor()
+    public function testGetPrimaryAuthor(): void
     {
         $this->assertEquals('Vico, Giambattista, 1668-1744.', $this->getDriver()->getPrimaryAuthor());
     }
 
     /**
      * Test getPreviousTitles for a record.
-     *
-     * @return void
      */
-    public function testGetPreviousTitles()
+    public function testGetPreviousTitles(): void
     {
         $this->assertEquals([], $this->getDriver()->getPreviousTitles());
     }
 
     /**
      * Test getPhysicalDescriptions for a record.
-     *
-     * @return void
      */
-    public function testGetPhysicalDescriptions()
+    public function testGetPhysicalDescriptions(): void
     {
         $physical = ['296 p. : ill. ; 24 cm.'];
         $this->assertEquals($physical, $this->getDriver()->getPhysicalDescriptions());
@@ -273,10 +233,8 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getCoinsOpenUrl for a record.
-     *
-     * @return void
      */
-    public function testGetCoinsOpenUrl()
+    public function testGetCoinsOpenUrl(): void
     {
         $coinsOpenUrl = 'url_ver=Z39.88-2004&ctx_ver=Z39.88-2004&ctx_enc=info%3Aofi%2Fenc%3A'
             . 'UTF-8&rfr_id=info%3Asid%2Fvufind.svn.sourceforge.net%3Agenerator&rft.title=La+co'
@@ -291,10 +249,8 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getOpenUrl for a record.
-     *
-     * @return void
      */
-    public function testGetOpenUrl()
+    public function testGetOpenUrl(): void
     {
         $openUrl = 'url_ver=Z39.88-2004&ctx_ver=Z39.88-2004&ctx_enc=info%3Aofi%2Fenc%3A'
             . 'UTF-8&rfr_id=info%3Asid%2Fvufind.svn.sourceforge.net%3Agenerator&rft.title=La+co'
@@ -342,30 +298,24 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getNewerTitles for a record.
-     *
-     * @return void
      */
-    public function testGetNewerTitles()
+    public function testGetNewerTitles(): void
     {
         $this->assertEquals([], $this->getDriver()->getNewerTitles());
     }
 
     /**
      * Test getLCCN for a record.
-     *
-     * @return void
      */
-    public function testGetLCCN()
+    public function testGetLCCN(): void
     {
         $this->assertEquals('', $this->getDriver()->getLCCN());
     }
 
     /**
      * Test getInstitutions for a record.
-     *
-     * @return void
      */
-    public function testGetInstitutions()
+    public function testGetInstitutions(): void
     {
         $institution = ['MyInstitution'];
         $this->assertEquals($institution, $this->getDriver()->getInstitutions());
@@ -373,20 +323,16 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getLastIndexed for a record.
-     *
-     * @return void
      */
-    public function testGetLastIndexed()
+    public function testGetLastIndexed(): void
     {
         $this->assertEquals('', $this->getDriver()->getLastIndexed());
     }
 
     /**
      * Test getPrimaryAuthorsWithHighlighting for a record.
-     *
-     * @return void
      */
-    public function testGetPrimaryAuthorsWithHighlighting()
+    public function testGetPrimaryAuthorsWithHighlighting(): void
     {
         $primAuthHighlight = ['Vico, Giambattista, 1668-1744.'];
         $this->assertEquals($primAuthHighlight, $this->getDriver()->getPrimaryAuthorsWithHighlighting());
@@ -394,40 +340,32 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getDateSpan for a record.
-     *
-     * @return void
      */
-    public function testGetDateSpan()
+    public function testGetDateSpan(): void
     {
         $this->assertEquals([], $this->getDriver()->getDateSpan());
     }
 
     /**
      * Test getCorporateAuthorsRoles for a record.
-     *
-     * @return void
      */
-    public function testGetCorporateAuthorsRoles()
+    public function testGetCorporateAuthorsRoles(): void
     {
         $this->assertEquals([], $this->getDriver()->getCorporateAuthorsRoles());
     }
 
     /**
      * Test getCorporateAuthors for a record.
-     *
-     * @return void
      */
-    public function testGetCorporateAuthors()
+    public function testGetCorporateAuthors(): void
     {
         $this->assertEquals([], $this->getDriver()->getCorporateAuthors());
     }
 
     /**
      * Test getCleanDOI for a record.
-     *
-     * @return void
      */
-    public function testGetCleanDOI()
+    public function testGetCleanDOI(): void
     {
         $cleanDOI = false;
         $this->assertEquals($cleanDOI, $this->getDriver()->getCleanDOI());
@@ -435,20 +373,16 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getCallNumber for a record.
-     *
-     * @return void
      */
-    public function testGetCallNumber()
+    public function testGetCallNumber(): void
     {
         $this->assertEquals('', $this->getDriver()->getCallNumber());
     }
 
     /**
      * Test getBreadcrumb for a record.
-     *
-     * @return void
      */
-    public function testGetBreadcrumb()
+    public function testGetBreadcrumb(): void
     {
         $breadcrumb = 'La congiura dei Principi Napoletani 1701 :';
         $this->assertEquals($breadcrumb, $this->getDriver()->getBreadcrumb());
@@ -456,10 +390,8 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test citation behavior.
-     *
-     * @return void
      */
-    public function testCitationBehavior()
+    public function testCitationBehavior(): void
     {
         // The DefaultRecord driver should have some supported formats:
         $driver = $this->getDriver();
@@ -534,21 +466,17 @@ class DefaultRecordTest extends \PHPUnit\Framework\TestCase
      * @param array  $result        Expected result
      * @param string $mode          Retrieval mode
      * @param bool   $filterInvalid Should we filter invalid ISBNs?
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getCleanISBNsProvider')]
-    public function testGetCleanISBNs($result, $mode, $filterInvalid)
+    public function testGetCleanISBNs($result, $mode, $filterInvalid): void
     {
         $this->assertEquals($result, $this->getDriver()->getCleanISBNs($mode, $filterInvalid));
     }
 
     /**
      * Test whether author deduplication works correctly.
-     *
-     * @return void
      */
-    public function testGetDeduplicatedAuthors()
+    public function testGetDeduplicatedAuthors(): void
     {
         $authorName = 'Tester, Marc';
 

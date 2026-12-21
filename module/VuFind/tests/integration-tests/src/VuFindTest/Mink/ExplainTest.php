@@ -83,11 +83,9 @@ class ExplainTest extends \VuFindTest\Integration\MinkTestCase
      * Test that explain charts are displayed in the result list.
      *
      * @param string $searchPath Path for search
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('resultListTestProvider')]
-    public function testResultList(string $searchPath)
+    public function testResultList(string $searchPath): void
     {
         $this->setUpTest();
         $session = $this->getMinkSession();
@@ -134,11 +132,9 @@ class ExplainTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $path           Path of the explanation
      * @param array  $expectedFields Expected fields in explanation
      * @param int    $synonymCount   Number of synonyms
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('explanationTestProvider')]
-    public function testExplanation(string $path, array $expectedFields, int $synonymCount = 1)
+    public function testExplanation(string $path, array $expectedFields, int $synonymCount = 1): void
     {
         // set up test
         $this->setUpTest();

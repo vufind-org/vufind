@@ -62,10 +62,8 @@ class UrlQueryHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the basic functionality of the helper.
-     *
-     * @return void
      */
-    public function testBasicGetters()
+    public function testBasicGetters(): void
     {
         // Test basic getters
         $helper = $this->getHelper();
@@ -83,10 +81,8 @@ class UrlQueryHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the behavior of setDefaultParameters.
-     *
-     * @return void
      */
-    public function testSetDefaultParameters()
+    public function testSetDefaultParameters(): void
     {
         $helper = $this->getHelper();
 
@@ -118,10 +114,8 @@ class UrlQueryHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test query suppression.
-     *
-     * @return void
      */
-    public function testQuerySuppression()
+    public function testQuerySuppression(): void
     {
         $helper = $this->getHelper();
         $this->assertEquals(false, $helper->isQuerySuppressed());
@@ -135,10 +129,8 @@ class UrlQueryHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test replacing query terms.
-     *
-     * @return void
      */
-    public function testReplacingQueryTerms()
+    public function testReplacingQueryTerms(): void
     {
         $helper = $this->getHelper();
         $this->assertEquals(
@@ -153,10 +145,8 @@ class UrlQueryHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test adding/removing facets and filters.
-     *
-     * @return void
      */
-    public function testFacetsAndFilters()
+    public function testFacetsAndFilters(): void
     {
         $helper = $this->getHelper();
         $faceted = $helper->addFacet('f', '1')->addFilter('f:2');
@@ -180,10 +170,8 @@ class UrlQueryHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test stacking setters.
-     *
-     * @return void
      */
-    public function testStackingSetters()
+    public function testStackingSetters(): void
     {
         $helper = $this->getHelper();
         $this->assertEquals(
@@ -195,10 +183,8 @@ class UrlQueryHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test advanced search param building.
-     *
-     * @return void
      */
-    public function testAdvancedSearch()
+    public function testAdvancedSearch(): void
     {
         $q = unserialize($this->getFixture('searches/advanced/query'));
         $helper = new UrlQueryHelper([], $q);
@@ -214,10 +200,8 @@ class UrlQueryHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the factory does its job properly.
-     *
-     * @return void
      */
-    public function testFactory()
+    public function testFactory(): void
     {
         $factory = new UrlQueryHelperFactory();
         $config = $this->createMock(ConfigManagerInterface::class);

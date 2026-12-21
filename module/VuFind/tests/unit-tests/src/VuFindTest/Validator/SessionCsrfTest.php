@@ -45,10 +45,8 @@ class SessionCsrfTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test counting behavior.
-     *
-     * @return void
      */
-    public function testCounting()
+    public function testCounting(): void
     {
         $csrf = new SessionCsrf(['session' => new Container('csrftest1')]);
         $this->assertEquals(0, $csrf->getTokenCount());
@@ -60,10 +58,8 @@ class SessionCsrfTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test trimming behavior.
-     *
-     * @return void
      */
-    public function testTrimming()
+    public function testTrimming(): void
     {
         $csrf = new SessionCsrf(['session' => new Container('csrftest2')]);
         // Try trimming an empty list:

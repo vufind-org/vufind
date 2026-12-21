@@ -45,10 +45,8 @@ class LintMarcCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test that missing parameters yield an error message.
-     *
-     * @return void
      */
-    public function testWithoutParameters()
+    public function testWithoutParameters(): void
     {
         $this->expectException(
             \Symfony\Component\Console\Exception\RuntimeException::class
@@ -63,10 +61,8 @@ class LintMarcCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that linting a file yields useful messages.
-     *
-     * @return void
      */
-    public function testLintingFile()
+    public function testLintingFile(): void
     {
         $command = new LintMarcCommand();
         $commandTester = new CommandTester($command);

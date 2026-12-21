@@ -67,10 +67,8 @@ class DemoTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that patron login method always returns a fake user.
-     *
-     * @return void
      */
-    public function testPatronLogin()
+    public function testPatronLogin(): void
     {
         $patron = $this->driver->patronLogin('foo', 'bar');
         $this->assertTrue(isset($patron['id']));

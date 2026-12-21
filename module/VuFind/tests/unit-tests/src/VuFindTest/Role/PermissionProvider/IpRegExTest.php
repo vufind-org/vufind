@@ -60,10 +60,8 @@ class IpRegExTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a matching regular expression.
-     *
-     * @return void
      */
-    public function testMatchingRegEx()
+    public function testMatchingRegEx(): void
     {
         $regEx = '/123\.124\..*/';
         $provider = $this->getPermissionProvider('123.124.125.126');
@@ -75,10 +73,8 @@ class IpRegExTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an array of non-matching regular expressions.
-     *
-     * @return void
      */
-    public function testNonMatchingRegExArray()
+    public function testNonMatchingRegExArray(): void
     {
         $regEx = [
             '/123\.124\..*/',

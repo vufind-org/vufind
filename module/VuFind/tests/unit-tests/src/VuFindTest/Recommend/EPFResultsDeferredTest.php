@@ -44,10 +44,8 @@ class EPFResultsDeferredTest extends \VuFindTest\Unit\RecommendDeferredTestCase
 {
     /**
      * Test standard operation.
-     *
-     * @return void
      */
-    public function testStandardOperation()
+    public function testStandardOperation(): void
     {
         $mod = $this->getRecommend(
             \VuFind\Recommend\EPFResultsDeferred::class,

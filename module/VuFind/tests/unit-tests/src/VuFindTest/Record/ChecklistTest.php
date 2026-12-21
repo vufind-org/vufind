@@ -44,10 +44,8 @@ class ChecklistTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test checklists.
-     *
-     * @return void
      */
-    public function testChecklist()
+    public function testChecklist(): void
     {
         $list = new Checklist(['a', 'b', 'c']);
         $this->assertFalse($list->hasChecked());

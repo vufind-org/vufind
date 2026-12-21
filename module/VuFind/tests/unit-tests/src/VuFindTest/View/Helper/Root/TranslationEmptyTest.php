@@ -47,10 +47,8 @@ class TranslationEmptyTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test TranslationEmpty.
-     *
-     * @return void
      */
-    public function testTranslationEmpty()
+    public function testTranslationEmpty(): void
     {
         $translationEmpty = new TranslationEmpty();
         $translationEmpty->setTranslator(

@@ -47,10 +47,8 @@ class QueryBuilderTest extends TestCase
 {
     /**
      * Test basic query parsing.
-     *
-     * @return void
      */
-    public function testBasic()
+    public function testBasic(): void
     {
         $q = new Query('query1');
         $qb = new QueryBuilder();
@@ -61,10 +59,8 @@ class QueryBuilderTest extends TestCase
 
     /**
      * Test advanced query parsing (not currently supported).
-     *
-     * @return void
      */
-    public function testAdvanced()
+    public function testAdvanced(): void
     {
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('Query groups not supported');

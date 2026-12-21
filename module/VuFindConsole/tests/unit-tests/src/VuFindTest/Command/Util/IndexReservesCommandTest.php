@@ -141,10 +141,8 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test bad parameter combination with template.
-     *
-     * @return void
      */
-    public function testBadParameterCombinationTemplate()
+    public function testBadParameterCombinationTemplate(): void
     {
         $command = $this->getCommand();
         $commandTester = new CommandTester($command);
@@ -158,10 +156,8 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test bad parameter combination with delimiter.
-     *
-     * @return void
      */
-    public function testBadParameterCombinationDelimiter()
+    public function testBadParameterCombinationDelimiter(): void
     {
         $command = $this->getCommand();
         $commandTester = new CommandTester($command);
@@ -175,10 +171,8 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test missing file.
-     *
-     * @return void
      */
-    public function testBadFilename()
+    public function testBadFilename(): void
     {
         $command = $this->getCommand();
         $commandTester = new CommandTester($command);
@@ -192,10 +186,8 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful file loading.
-     *
-     * @return void
      */
-    public function testSuccessWithMultipleFiles()
+    public function testSuccessWithMultipleFiles(): void
     {
         $writer = $this->getMockSolrWriter();
         $writer->expects($this->once())->method('deleteAll')
@@ -267,10 +259,8 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unsuccessful ILS loading (missing data elements).
-     *
-     * @return void
      */
-    public function testMissingData()
+    public function testMissingData(): void
     {
         $commandTester = $this->getMockIlsCommandTesterWithCourseData();
         $commandTester->execute([]);
@@ -284,10 +274,8 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful ILS loading.
-     *
-     * @return void
      */
-    public function testSuccessWithILS()
+    public function testSuccessWithILS(): void
     {
         $instructors = ['inst1' => 'inst1', 'inst2' => 'inst2', 'inst3' => 'inst3'];
         $courses = [
@@ -365,10 +353,8 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful ILS loading with some invalid data in reserves.
-     *
-     * @return void
      */
-    public function testSuccessWithILSWithInvalidData()
+    public function testSuccessWithILSWithInvalidData(): void
     {
         $instructors = ['inst1' => 'inst1'];
         $courses = ['course1' => 'course1'];
@@ -424,10 +410,8 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful ILS loading with some missing data in reserves.
-     *
-     * @return void
      */
-    public function testSuccessWithILSWithMissingData()
+    public function testSuccessWithILSWithMissingData(): void
     {
         $instructors = ['inst1' => 'inst1'];
         $courses = ['course1' => 'course1'];
@@ -475,10 +459,8 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful ILS loading with some missing required fields.
-     *
-     * @return void
      */
-    public function testSuccessWithILSWithMissingRequiredData()
+    public function testSuccessWithILSWithMissingRequiredData(): void
     {
         $instructors = ['inst1' => 'inst1'];
         $courses = ['course1' => 'course1'];
@@ -502,10 +484,8 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test unsuccessful ILS call that raises exception.
-     *
-     * @return void
      */
-    public function testILSException()
+    public function testILSException(): void
     {
         $exception = new \VuFind\Exception\ILS('Simulated exception');
         $ils = $this->getMockIlsConnection();
@@ -533,10 +513,8 @@ class IndexReservesCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test different ini setting.
-     *
-     * @return void
      */
-    public function testShortIniSetting()
+    public function testShortIniSetting(): void
     {
         $command = $this->getCommand();
         $commandTester = new CommandTester($command);

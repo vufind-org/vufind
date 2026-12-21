@@ -45,10 +45,8 @@ class RawCSVDocumentTest extends TestCase
 {
     /**
      * Test creation of CSV document.
-     *
-     * @return void
      */
-    public function testBasicBehavior()
+    public function testBasicBehavior(): void
     {
         $document = new RawCSVDocument('a,b,c');
         $this->assertSame(

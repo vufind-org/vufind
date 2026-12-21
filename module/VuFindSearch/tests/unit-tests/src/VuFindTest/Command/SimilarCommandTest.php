@@ -67,10 +67,8 @@ class SimilarCommandTest extends TestCase
 
     /**
      * Test setter and getter of Search Parameters.
-     *
-     * @return void
      */
-    public function testSearchParameters()
+    public function testSearchParameters(): void
     {
         $command = $this->getCommand();
         $this->assertEquals(
@@ -84,10 +82,8 @@ class SimilarCommandTest extends TestCase
 
     /**
      * Test setter and getter of target backend identifier.
-     *
-     * @return void
      */
-    public function testTargetBackendIdentifier()
+    public function testTargetBackendIdentifier(): void
     {
         $backendId = 'bar';
         $command = $this->getCommand();
@@ -98,10 +94,8 @@ class SimilarCommandTest extends TestCase
 
     /**
      * Test setter and getter of command context.
-     *
-     * @return void
      */
-    public function testCommandContext()
+    public function testCommandContext(): void
     {
         $command = $this->getCommand();
         $this->assertEquals('similar', $command->getContext());

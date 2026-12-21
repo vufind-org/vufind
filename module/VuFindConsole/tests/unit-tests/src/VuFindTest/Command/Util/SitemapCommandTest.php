@@ -45,10 +45,8 @@ class SitemapCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test success with all options set.
-     *
-     * @return void
      */
-    public function testSuccessWithOptions()
+    public function testSuccessWithOptions(): void
     {
         $generator = $this->createMock(\VuFind\Sitemap\Generator::class);
         $generator->expects($this->once())->method('setBaseUrl')

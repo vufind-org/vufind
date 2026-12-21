@@ -139,10 +139,8 @@ class MultiIndexListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Strip fields from a field facet.
-     *
-     * @return void
      */
-    public function testStripFacetFields()
+    public function testStripFacetFields(): void
     {
         $params = new ParamBag(
             [
@@ -165,10 +163,8 @@ class MultiIndexListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that loading a record overrides the shard settings.
-     *
-     * @return void
      */
-    public function testAllShardsUsedForRecordRetrieval()
+    public function testAllShardsUsedForRecordRetrieval(): void
     {
         $params   = new ParamBag(
             [
@@ -192,10 +188,8 @@ class MultiIndexListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test attaching listener.
-     *
-     * @return void
      */
-    public function testAttach()
+    public function testAttach(): void
     {
         $mock = $this->createMock(\Laminas\EventManager\SharedEventManagerInterface::class);
         $mock->expects($this->once())->method('attach')->with(
@@ -208,10 +202,8 @@ class MultiIndexListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Apply strip to empty specs.
-     *
-     * @return void
      */
-    public function testStripSpecsEmptySpecs()
+    public function testStripSpecsEmptySpecs(): void
     {
         $this->setProperty($this->listener, 'specs', []);
         $specs = $this->callMethod($this->listener, 'getSearchSpecs', [['A', 'B', 'E']]);
@@ -220,10 +212,8 @@ class MultiIndexListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Don't strip anything.
-     *
-     * @return void
      */
-    public function testStripSpecsNoFieldsToStrip()
+    public function testStripSpecsNoFieldsToStrip(): void
     {
         $specs = $this->callMethod($this->listener, 'getSearchSpecs', [['F', 'G', 'H']]);
         $this->assertEquals($specs, self::$specs);
@@ -231,10 +221,8 @@ class MultiIndexListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Strip specs.
-     *
-     * @return void
      */
-    public function testStripSpecsStrip()
+    public function testStripSpecsStrip(): void
     {
         $specs = $this->callMethod($this->listener, 'getSearchSpecs', [['A', 'B', 'E']]);
         $this->assertEquals(
@@ -259,10 +247,8 @@ class MultiIndexListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Strip an entire QueryFields section.
-     *
-     * @return void
      */
-    public function testStripSpecsAllQueryFields()
+    public function testStripSpecsAllQueryFields(): void
     {
         $specs = $this->callMethod($this->listener, 'getSearchSpecs', [['A', 'B', 'C', 'D', 'E']]);
         $this->assertEquals(

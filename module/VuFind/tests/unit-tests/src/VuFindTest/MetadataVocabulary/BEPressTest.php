@@ -46,10 +46,8 @@ class BEPressTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test basic functionality of the class.
-     *
-     * @return void
      */
-    public function testMappings()
+    public function testMappings(): void
     {
         $meta = new BEPress();
         $this->assertEquals(

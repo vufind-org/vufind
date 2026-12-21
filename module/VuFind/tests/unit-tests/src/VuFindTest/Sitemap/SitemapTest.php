@@ -44,10 +44,8 @@ class SitemapTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test toString().
-     *
-     * @return void
      */
-    public function testToString()
+    public function testToString(): void
     {
         $sm = new Sitemap();
         $sm->addUrl('http://foo');
@@ -75,10 +73,8 @@ class SitemapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test toString() with multiple languages.
-     *
-     * @return void
      */
-    public function testToStringWithLanguagesAndFrequencies()
+    public function testToStringWithLanguagesAndFrequencies(): void
     {
         $sm = new Sitemap();
         $sm->addUrl(

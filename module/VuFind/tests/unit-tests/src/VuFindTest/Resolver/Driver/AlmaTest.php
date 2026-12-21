@@ -183,10 +183,8 @@ class AlmaTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test.
-     *
-     * @return void
      */
-    public function testParseLinks()
+    public function testParseLinks(): void
     {
         $conn = $this->createConnector('alma.xml');
         $openUrl = 'url_ver=Z39.88-2004&ctx_ver=Z39.88-2004';
@@ -196,10 +194,8 @@ class AlmaTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test link parser without ignored filters.
-     *
-     * @return void
      */
-    public function testParseLinksWithoutIgnoredFiltering()
+    public function testParseLinksWithoutIgnoredFiltering(): void
     {
         $conn = $this->createConnector('alma.xml', ['ignoredFilterReasons' => '']);
         $openUrl = 'url_ver=Z39.88-2004&ctx_ver=Z39.88-2004';

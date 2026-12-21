@@ -110,10 +110,8 @@ class ConditionalFilterListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test attaching listener.
-     *
-     * @return void
      */
-    public function testAttach()
+    public function testAttach(): void
     {
         $listener = new InjectConditionalFilterListener($this->backend, self::$emptySearchConfig);
         $mock = $this->createMock(\Laminas\EventManager\SharedEventManagerInterface::class);
@@ -128,10 +126,8 @@ class ConditionalFilterListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the listener without setting an authorization service.
      * This should return an empty array.
-     *
-     * @return void
      */
-    public function testConditionalFilterWithoutAuthorizationService()
+    public function testConditionalFilterWithoutAuthorizationService(): void
     {
         $params = new ParamBag([]);
         $listener = new InjectConditionalFilterListener($this->backend, self::$searchConfig);
@@ -147,10 +143,8 @@ class ConditionalFilterListenerTest extends \PHPUnit\Framework\TestCase
      * Test the listener without setting an authorization service,
      * but with fq-parameters.
      * This should not touch the parameters.
-     *
-     * @return void
      */
-    public function testConditionalFilterWithoutAuthorizationServiceWithParams()
+    public function testConditionalFilterWithoutAuthorizationServiceWithParams(): void
     {
         $params = new ParamBag(
             [
@@ -172,10 +166,8 @@ class ConditionalFilterListenerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the listener with an empty conditional filter config.
-     *
-     * @return void
      */
-    public function testConditionalFilterEmptyConfig()
+    public function testConditionalFilterEmptyConfig(): void
     {
         $params = new ParamBag([]);
         $listener = new InjectConditionalFilterListener($this->backend, self::$emptySearchConfig);
@@ -192,10 +184,8 @@ class ConditionalFilterListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the listener with an empty conditional filter config,
      * but with given fq parameters.
-     *
-     * @return void
      */
-    public function testConditionalFilterEmptyConfigWithFQ()
+    public function testConditionalFilterEmptyConfigWithFQ(): void
     {
         $params = new ParamBag(
             [
@@ -220,10 +210,8 @@ class ConditionalFilterListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the listener without preset fq parameters
      * if the conditional filter is granted.
-     *
-     * @return void
      */
-    public function testConditionalFilter()
+    public function testConditionalFilter(): void
     {
         $params = new ParamBag([]);
         $listener = new InjectConditionalFilterListener($this->backend, self::$searchConfig);
@@ -252,10 +240,8 @@ class ConditionalFilterListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the listener without preset fq parameters
      * if the conditional filter is not granted.
-     *
-     * @return void
      */
-    public function testNegativeConditionalFilter()
+    public function testNegativeConditionalFilter(): void
     {
         $params = new ParamBag([]);
 
@@ -275,10 +261,8 @@ class ConditionalFilterListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the listener with preset fq-parameters
      * if the conditional filter is not granted.
-     *
-     * @return void
      */
-    public function testNegativeConditionalFilterWithFQ()
+    public function testNegativeConditionalFilterWithFQ(): void
     {
         $params = new ParamBag(
             [
@@ -308,10 +292,8 @@ class ConditionalFilterListenerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test the listener with preset fq-parameters
      * if the conditional filter is granted.
-     *
-     * @return void
      */
-    public function testConditionalFilterWithFQ()
+    public function testConditionalFilterWithFQ(): void
     {
         $params = new ParamBag(
             [

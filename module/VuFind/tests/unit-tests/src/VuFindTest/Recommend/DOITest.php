@@ -45,10 +45,8 @@ class DOITest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test an empty query.
-     *
-     * @return void
      */
-    public function testEmptyQuery()
+    public function testEmptyQuery(): void
     {
         $doi = $this->getDOI();
         $this->assertNull($doi->getDOI());
@@ -59,10 +57,8 @@ class DOITest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a non-DOI query.
-     *
-     * @return void
      */
-    public function testNonDoiQuery()
+    public function testNonDoiQuery(): void
     {
         $doi = $this->getDOI($this->getMockResults('hello world'));
         $this->assertNull($doi->getDOI());
@@ -73,10 +69,8 @@ class DOITest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test an exact DOI query.
-     *
-     * @return void
      */
-    public function testExactDoiQuery()
+    public function testExactDoiQuery(): void
     {
         $doi = $this->getDOI($this->getMockResults('10.1109/CC.2018.8485472'));
         $this->assertEquals('10.1109/CC.2018.8485472', $doi->getDOI());
@@ -87,10 +81,8 @@ class DOITest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a non-exact DOI query.
-     *
-     * @return void
      */
-    public function testNonExactDoiQuery()
+    public function testNonExactDoiQuery(): void
     {
         $doi = $this->getDOI($this->getMockResults('Yes 10.1109/CC.2018.8485472'));
         $this->assertEquals('10.1109/CC.2018.8485472', $doi->getDOI());
@@ -101,10 +93,8 @@ class DOITest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test configuration of the redirect setting:
-     *
-     * @return void
      */
-    public function testDoiRedirectConfigs()
+    public function testDoiRedirectConfigs(): void
     {
         $testData = [
             'true' => true,

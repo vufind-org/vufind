@@ -82,10 +82,8 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test no results coming back from ILS.
-     *
-     * @return void
      */
-    public function testNoRecordsToDelete()
+    public function testNoRecordsToDelete(): void
     {
         $ils = $this->getMockIlsConnection();
         $ils->expects($this->once())->method('__call')
@@ -103,10 +101,8 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test successful Solr update.
-     *
-     * @return void
      */
-    public function testRecordsToDelete()
+    public function testRecordsToDelete(): void
     {
         $ils = $this->getMockIlsConnection();
         $ils->expects($this->once())->method('__call')
@@ -128,10 +124,8 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test no results coming back from ILS.
-     *
-     * @return void
      */
-    public function testNoAuthorityRecordsToDelete()
+    public function testNoAuthorityRecordsToDelete(): void
     {
         $ils = $this->getMockIlsConnection();
         $ils->expects($this->once())->method('__call')
@@ -149,10 +143,8 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test write to file.
-     *
-     * @return void
      */
-    public function testWriteToFile()
+    public function testWriteToFile(): void
     {
         $ils = $this->getMockIlsConnection();
         $ils->expects($this->once())->method('__call')
@@ -170,10 +162,8 @@ class SuppressedCommandTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test failed write to file.
-     *
-     * @return void
      */
-    public function testFailedWriteToFile()
+    public function testFailedWriteToFile(): void
     {
         $ils = $this->getMockIlsConnection();
         $ils->expects($this->once())->method('__call')

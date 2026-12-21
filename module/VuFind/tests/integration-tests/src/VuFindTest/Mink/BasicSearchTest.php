@@ -72,10 +72,8 @@ class BasicSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that an out-of-bounds page number redirects to an in-bounds page.
-     *
-     * @return void
      */
-    public function testOutOfBoundsPage()
+    public function testOutOfBoundsPage(): void
     {
         $session = $this->getMinkSession();
         $baseUrl = $this->getVuFindUrl() . '/Search/Results?lookfor=' . urlencode('id:testbug1');
@@ -90,10 +88,8 @@ class BasicSearchTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test that loading an out-of-bounds page with JS results in an in-bounds page.
-     *
-     * @return void
      */
-    public function testOutOfBoundsPageWithJS()
+    public function testOutOfBoundsPageWithJS(): void
     {
         $session = $this->getMinkSession();
         $session->visit($this->getVuFindUrl() . '/Search/Results?lookfor=Author&type=AllFields&limit=5');

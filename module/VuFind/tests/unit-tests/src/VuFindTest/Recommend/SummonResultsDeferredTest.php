@@ -42,10 +42,8 @@ class SummonResultsDeferredTest extends \VuFindTest\Unit\RecommendDeferredTestCa
 {
     /**
      * Test standard operation.
-     *
-     * @return void
      */
-    public function testStandardOperation()
+    public function testStandardOperation(): void
     {
         $results = $this->getMockResults();
         $params = $results->getParams();

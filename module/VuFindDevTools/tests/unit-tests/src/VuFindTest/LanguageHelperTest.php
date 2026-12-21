@@ -45,10 +45,8 @@ class LanguageHelperTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test language mappings.
-     *
-     * @return void
      */
-    public function testGetLangName()
+    public function testGetLangName(): void
     {
         $h = $this->getMockHelper();
 
@@ -65,10 +63,8 @@ class LanguageHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test language comparison.
-     *
-     * @return void
      */
-    public function testComparison()
+    public function testComparison(): void
     {
         $l1 = new TextDomain(['1' => 'one', '2' => 'two', '3' => 'three']);
         $l2 = new TextDomain(['2' => 'two', '4' => 'four']);

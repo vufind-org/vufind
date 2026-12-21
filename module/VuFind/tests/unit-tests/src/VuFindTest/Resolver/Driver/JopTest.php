@@ -71,10 +71,8 @@ class JopTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test link parsing.
-     *
-     * @return void
      */
-    public function testParseLinks()
+    public function testParseLinks(): void
     {
         $conn = $this->createConnector('jop.xml');
 
@@ -140,10 +138,8 @@ class JopTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test URL generation.
-     *
-     * @return void
      */
-    public function testGetResolverUrl()
+    public function testGetResolverUrl(): void
     {
         $ipAddr = '1.2.3.4';
         $connector = $this->createConnector(null, $ipAddr);
@@ -157,10 +153,8 @@ class JopTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test implicit downgrade of open url.
-     *
-     * @return void
      */
-    public function testDowngradeOpenUrl()
+    public function testDowngradeOpenUrl(): void
     {
         $ipAddr = '1.2.3.4';
         $connector = $this->createConnector(null, $ipAddr);
@@ -191,10 +185,8 @@ class JopTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test implicit call of downgradeOpenUrl.
-     *
-     * @return void
      */
-    public function testDowngradeOpenUrlWithoutMappingKey()
+    public function testDowngradeOpenUrlWithoutMappingKey(): void
     {
         $ipAddr = '1.2.3.4';
         $connector = $this->createConnector(null, $ipAddr);

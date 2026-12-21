@@ -69,10 +69,8 @@ class ContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test getters and setters.
-     *
-     * @return void
      */
-    public function testSettersAndGetters()
+    public function testSettersAndGetters(): void
     {
         // Test get/set of single value:
         $this->container->value = 'tmp';
@@ -91,10 +89,8 @@ class ContainerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test isset/unset.
-     *
-     * @return void
      */
-    public function testIssetAndUnset()
+    public function testIssetAndUnset(): void
     {
         // Test isset before setting a value:
         $this->assertFalse(isset($this->container->value));

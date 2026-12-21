@@ -47,10 +47,8 @@ class RawXMLDocumentTest extends TestCase
 {
     /**
      * Test creation of XML document.
-     *
-     * @return void
      */
-    public function testBasicBehavior()
+    public function testBasicBehavior(): void
     {
         $document = new RawXMLDocument('<empty />');
         $this->assertSame(

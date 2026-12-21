@@ -56,10 +56,8 @@ class PluginManagerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test expected interface.
-     *
-     * @return void
      */
-    public function testExpectedInterface()
+    public function testExpectedInterface(): void
     {
         $this->expectException(\Laminas\ServiceManager\Exception\InvalidServiceException::class);
         $this->expectExceptionMessage('Plugin ArrayObject does not belong to VuFind\\Auth\\AuthInterface');

@@ -51,10 +51,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
      * Test next_prev_nav bug
      * Expect next_prev to behave like it's disabled if the last search didn't return
      * any results.
-     *
-     * @return void
      */
-    public function testNextPrevNavBug()
+    public function testNextPrevNavBug(): void
     {
         $results = $this->getMockResults(0, 0, 0, true, 'sorted');
         $plugin = $this->getMockResultScroller($results);
@@ -76,10 +74,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test disabled behavior.
-     *
-     * @return void
      */
-    public function testDisabled()
+    public function testDisabled(): void
     {
         $mockManager = $this->createMock(\VuFind\Search\Results\PluginManager::class);
         $mockMemory = $this->createMock(\VuFind\Search\Memory::class);
@@ -106,10 +102,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test scrolling on single-record set.
-     *
-     * @return void
      */
-    public function testScrollingOnSingleRecord()
+    public function testScrollingOnSingleRecord(): void
     {
         $results = $this->getMockResults(1, 10, 1);
         $plugin = $this->getMockResultScroller($results);
@@ -127,10 +121,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test scrolling for a record in the middle of the page.
-     *
-     * @return void
      */
-    public function testScrollingInMiddleOfPage()
+    public function testScrollingInMiddleOfPage(): void
     {
         $results = $this->getMockResults(1, 10, 10);
         $plugin = $this->getMockResultScroller($results);
@@ -148,10 +140,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test scrolling to the first record in a set.
-     *
-     * @return void
      */
-    public function testScrollingToFirstRecord()
+    public function testScrollingToFirstRecord(): void
     {
         $results = $this->getMockResults(5, 2, 10);
         $plugin = $this->getMockResultScroller($results);
@@ -169,10 +159,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test scrolling to the first record in a set (with page size set to 1).
-     *
-     * @return void
      */
-    public function testScrollingToFirstRecordWithPageSize1()
+    public function testScrollingToFirstRecordWithPageSize1(): void
     {
         $results = $this->getMockResults(10, 1, 10);
         $plugin = $this->getMockResultScroller($results);
@@ -191,10 +179,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test scrolling to the last record in a set (with multiple records on the
      * last page of results).
-     *
-     * @return void
      */
-    public function testScrollingToLastRecord()
+    public function testScrollingToLastRecord(): void
     {
         $results = $this->getMockResults(1, 2, 10);
         $plugin = $this->getMockResultScroller($results);
@@ -213,10 +199,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test scrolling to the last record in a set (with only one record on the
      * last page of results).
-     *
-     * @return void
      */
-    public function testScrollingToLastRecordAcrossPageBoundaries()
+    public function testScrollingToLastRecordAcrossPageBoundaries(): void
     {
         $results = $this->getMockResults(1, 2, 9);
         $plugin = $this->getMockResultScroller($results);
@@ -235,10 +219,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that first/last results can be disabled (this is the same as the
      * testScrollingInMiddleOfPage() test, but with first/last setting off).
-     *
-     * @return void
      */
-    public function testDisabledFirstLast()
+    public function testDisabledFirstLast(): void
     {
         $results = $this->getMockResults(1, 10, 10, false);
         $plugin = $this->getMockResultScroller($results);
@@ -256,10 +238,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test scrolling for a record at the start of the first page.
-     *
-     * @return void
      */
-    public function testScrollingAtStartOfFirstPage()
+    public function testScrollingAtStartOfFirstPage(): void
     {
         $results = $this->getMockResults(1, 10, 10);
         $plugin = $this->getMockResultScroller($results);
@@ -277,10 +257,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test scrolling for a record at the end of the last page (single-page example).
-     *
-     * @return void
      */
-    public function testScrollingAtEndOfLastPage()
+    public function testScrollingAtEndOfLastPage(): void
     {
         $results = $this->getMockResults(1, 10, 10);
         $plugin = $this->getMockResultScroller($results);
@@ -298,10 +276,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test scrolling for a record at the end of the last page (multi-page example).
-     *
-     * @return void
      */
-    public function testScrollingAtEndOfLastPageInMultiPageScenario()
+    public function testScrollingAtEndOfLastPageInMultiPageScenario(): void
     {
         $results = $this->getMockResults(2, 10, 17);
         $plugin = $this->getMockResultScroller($results);
@@ -319,10 +295,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test scrolling at beginning of middle page.
-     *
-     * @return void
      */
-    public function testScrollingAtStartOfMiddlePage()
+    public function testScrollingAtStartOfMiddlePage(): void
     {
         $results = $this->getMockResults(2, 10, 30);
         $plugin = $this->getMockResultScroller($results);
@@ -350,10 +324,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test scrolling at end of middle page.
-     *
-     * @return void
      */
-    public function testScrollingAtEndOfMiddlePage()
+    public function testScrollingAtEndOfMiddlePage(): void
     {
         $results = $this->getMockResults(2, 10, 30);
         $plugin = $this->getMockResultScroller($results);
@@ -371,10 +343,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test scrolling at end of middle page with sorting.
-     *
-     * @return void
      */
-    public function testScrollingAtEndOfMiddlePageWithSorting()
+    public function testScrollingAtEndOfMiddlePageWithSorting(): void
     {
         $results = $this->getMockResults(2, 10, 30, true, 'sorted');
         $plugin = $this->getMockResultScroller($results);
@@ -394,10 +364,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test scrolling at end of middle page.
-     *
-     * @return void
      */
-    public function testReducingTotalResults()
+    public function testReducingTotalResults(): void
     {
         $results = $this->getMockResults(1, 2, 6);
         $plugin = $this->getMockResultScroller($results);
@@ -441,10 +409,8 @@ class ResultScrollerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test scrolling at end of middle page.
-     *
-     * @return void
      */
-    public function testReducingTotalResultsWithDisabledFirstLast()
+    public function testReducingTotalResultsWithDisabledFirstLast(): void
     {
         $results = $this->getMockResults(1, 2, 6, false);
         $plugin = $this->getMockResultScroller($results);

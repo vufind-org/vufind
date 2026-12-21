@@ -44,10 +44,8 @@ class HttpDownloadExceptionTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test the exception.
-     *
-     * @return void
      */
-    public function testException()
+    public function testException(): void
     {
         $message = 'Not Found';
         $url = 'https://mock.codes/404';

@@ -77,10 +77,8 @@ class ThemeCompilerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the compiler.
-     *
-     * @return void
      */
-    public function testStandardCompilation()
+    public function testStandardCompilation(): void
     {
         $baseDir = $this->info->getBaseDir();
         $parentDir = $baseDir . '/parent';
@@ -131,10 +129,8 @@ class ThemeCompilerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the compiler with a mixin.
-     *
-     * @return void
      */
-    public function testStandardCompilationWithMixin()
+    public function testStandardCompilationWithMixin(): void
     {
         $baseDir = $this->info->getBaseDir();
         $parentDir = $baseDir . '/parent';
@@ -191,10 +187,8 @@ class ThemeCompilerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test overwrite protection.
-     *
-     * @return void
      */
-    public function testOverwriteProtection()
+    public function testOverwriteProtection(): void
     {
         // First, compile the theme:
         $compiler = $this->getThemeCompiler();

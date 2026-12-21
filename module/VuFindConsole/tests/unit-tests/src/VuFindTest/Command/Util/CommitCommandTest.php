@@ -45,10 +45,8 @@ class CommitCommandTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test success with all options set.
-     *
-     * @return void
      */
-    public function testSuccessWithOptions()
+    public function testSuccessWithOptions(): void
     {
         $writer = $this->createMock(\VuFind\Solr\Writer::class);
         $writer->expects($this->once())->method('commit')

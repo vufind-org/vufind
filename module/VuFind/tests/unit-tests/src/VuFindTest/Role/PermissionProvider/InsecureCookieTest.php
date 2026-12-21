@@ -48,11 +48,9 @@ class InsecureCookieTest extends \PHPUnit\Framework\TestCase
      *
      * @param string|string[] $options       Cookie(s) to check
      * @param array           $expectedRoles Expected roles from provider
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('getPermissionsProvider')]
-    public function testGetPermissions(string|array $options, array $expectedRoles)
+    public function testGetPermissions(string|array $options, array $expectedRoles): void
     {
         $cookieProvider = $this->createMock(CookieManager::class);
         $map = [
