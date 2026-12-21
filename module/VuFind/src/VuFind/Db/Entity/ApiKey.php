@@ -30,6 +30,7 @@
 namespace VuFind\Db\Entity;
 
 use DateTime;
+use Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp;
 use Doctrine\ORM\Mapping as ORM;
 use VuFind\Db\Feature\DateTimeTrait;
 
@@ -68,13 +69,13 @@ class ApiKey implements ApiKeyEntityInterface
     /**
      * Creation date.
      */
-    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'created', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
     protected DateTime $created;
 
     /**
      * Last used date.
      */
-    #[ORM\Column(name: 'last_used', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    #[ORM\Column(name: 'last_used', type: 'datetime', nullable: false, options: ['default' => new CurrentTimestamp()])]
     protected DateTime $lastUsed;
 
     /**

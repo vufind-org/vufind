@@ -23,6 +23,14 @@ $btn-default-border:     #ccc !default;
   &:not(.facet) {
     @extend .toolbar-btn;
   }
+
+  // Facet more/less buttons have no button variant, so Bootstrap's focus box-shadow
+  // gets no color while the outline is still removed. Show a focus ring instead,
+  // inside the button because the truncated facet list clips anything outside it:
+  &.facet:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+  }
 }
 
 .btn-link:hover {
