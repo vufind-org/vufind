@@ -31,6 +31,7 @@ namespace VuFindTheme\View\Helper;
 
 use Laminas\View\Helper\HeadMeta;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\GlobalsContainer;
 use VuFind\View\Helper\Root\HeadLink;
 use VuFindTheme\ResourceContainer;
 
@@ -56,6 +57,7 @@ class SetupThemeResources
      * @param AssetManager      $assetManager HeadMeta helper
      * @param HeadLink          $headLink     HeadLink helper
      * @param ImageLink         $imageLink    ImageLink helper
+     * @param GlobalsContainer $globalsContainer Global data container
      */
     public function __construct(
         protected \VuFindTheme\ResourceContainer $container,
@@ -67,6 +69,7 @@ class SetupThemeResources
         protected HeadLink $headLink,
         #[Autowire(container: 'ViewHelperManager')]
         protected ImageLink $imageLink,
+        protected GlobalsContainer $globalsContainer,
     ) {
     }
 
@@ -105,6 +108,13 @@ class SetupThemeResources
         $generator = $this->container->getGenerator();
         if (!empty($generator)) {
             ($this->headMeta)->appendName('Generator', $generator);
+        }
+
+        // Add any other meta tags:
+        foreach ($this->globalsContainer['metaTags'] ?? [] as $field => $values) {
+            foreach ($values as $value) {
+                $this->headMeta->appendName($field, $value);
+            }
         }
     }
 

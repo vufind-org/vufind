@@ -7,7 +7,7 @@ return [
         ],
         'factories' => [
             \Laminas\View\Helper\EscapeHtmlAttr::class => \VuFind\View\Helper\Root\EscapeHtmlAttrFactory::class,
-            \Laminas\View\Helper\HeadTitle::class => \VuFind\View\Helper\Root\HeadTitleFactory::class,
+            \VuFind\View\Helper\Root\HeadTitle::class => \VuFind\View\Helper\Root\HeadTitleFactory::class,
             'authorNotes' => \VuFind\View\Helper\Root\ContentLoaderFactory::class,
             'summaries' => \VuFind\View\Helper\Root\ContentLoaderFactory::class,
         ],
@@ -72,6 +72,7 @@ return [
             'overdrive' => \VuFind\View\Helper\Root\Overdrive::class,
             'paginationControl' => \VuFind\View\Helper\Root\PaginationControl::class,
             'permission' => \VuFind\View\Helper\Root\Permission::class,
+            'plugin' => \VuFind\View\Helper\Root\Plugin::class,
             'printArrayHtml' => \VuFind\View\Helper\Root\PrintArrayHtml::class,
             'printms' => \VuFind\View\Helper\Root\Printms::class,
             'proxyUrl' => \VuFind\View\Helper\Root\ProxyUrl::class,
@@ -112,8 +113,9 @@ return [
             'userlist' => \VuFind\View\Helper\Root\UserList::class,
             'usertags' => \VuFind\View\Helper\Root\UserTags::class,
 
-            // Legacy class name alias:
-            'Laminas\View\Helper\Url' => \VuFind\View\Helper\Root\Url::class,
-        ],
+            // Overrides:
+            \Laminas\View\Helper\HeadLink::class => \VuFind\View\Helper\Root\HeadLink::class,
+            \Laminas\View\Helper\HeadTitle::class => \VuFind\View\Helper\Root\HeadTitle::class,
+       ],
     ],
 ];
