@@ -128,8 +128,6 @@ class EntityManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInt
      * Get list of entity aliases.
      *
      * @param ContainerInterface $container Service manager
-     *
-     * @return array
      */
     protected function getEntityAliases(ContainerInterface $container): array
     {

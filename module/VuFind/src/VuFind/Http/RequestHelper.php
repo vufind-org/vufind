@@ -49,8 +49,6 @@ class RequestHelper
 {
     /**
      * Base path of the request.
-     *
-     * @var ?string
      */
     protected ?string $basePath = null;
 
@@ -69,8 +67,6 @@ class RequestHelper
      * Set server context.
      *
      * @param array $context New server context
-     *
-     * @return static
      */
     public function setServerContext(array $context): static
     {
@@ -80,8 +76,6 @@ class RequestHelper
 
     /**
      * Get the base path of the request.
-     *
-     * @return string
      */
     public function getBasePath(): string
     {
@@ -93,8 +87,6 @@ class RequestHelper
 
     /**
      * Create request from globals.
-     *
-     * @return ServerRequestInterface
      */
     public function createServerRequest(): ServerRequestInterface
     {
@@ -108,8 +100,6 @@ class RequestHelper
      * document root).
      *
      * Adapted from Laminas Request class.
-     *
-     * @return string
      */
     protected function detectBasePath(): string
     {
@@ -190,8 +180,6 @@ class RequestHelper
      * Adapted from Laminas Request class.
      *
      * @param array $serverParams Server parameters
-     *
-     * @return string
      */
     protected function detectRequestUri(array $serverParams): string
     {
@@ -215,8 +203,6 @@ class RequestHelper
 
     /**
      * Get server context.
-     *
-     * @return array
      */
     protected function getServerContext(): array
     {

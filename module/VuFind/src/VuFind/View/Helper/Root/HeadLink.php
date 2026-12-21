@@ -50,8 +50,6 @@ class HeadLink implements Stringable
 {
     /**
      * Wrapped helper.
-     *
-     * @var \Laminas\View\Helper\HeadLink
      */
     protected \Laminas\View\Helper\HeadLink $headLink;
 
@@ -75,8 +73,6 @@ class HeadLink implements Stringable
      * @param string $href  URL
      * @param string $type  Media type
      * @param string $title Title
-     *
-     * @return void
      */
     public function appendAlternate(string $href, string $type, string $title): void
     {
@@ -88,8 +84,6 @@ class HeadLink implements Stringable
      * Proxy invocation to the wrapped helper.
      *
      * @param ?array $attributes Any attributes for a link to add
-     *
-     * @return static
      */
     public function __invoke(?array $attributes = null): static
     {
@@ -101,8 +95,6 @@ class HeadLink implements Stringable
 
     /**
      * Convert to string.
-     *
-     * @return string
      */
     public function __toString(): string
     {
@@ -114,8 +106,6 @@ class HeadLink implements Stringable
      *
      * @param string $methodName The name of the called method
      * @param array  $params     Array of passed parameters
-     *
-     * @return mixed
      */
     public function __call(string $methodName, array $params): mixed
     {

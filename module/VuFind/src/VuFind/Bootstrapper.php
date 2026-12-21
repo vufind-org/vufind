@@ -369,8 +369,6 @@ class Bootstrapper
      *
      * @param RateLimiterManager $rateLimiterManager The RateLimiterManager
      * @param EventInterface     $event              The current event
-     *
-     * @return ResponseInterface
      */
     protected function presentTurnstileChallenge(
         RateLimiterManager $rateLimiterManager,

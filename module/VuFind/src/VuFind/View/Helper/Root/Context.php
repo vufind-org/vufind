@@ -46,8 +46,6 @@ class Context
 {
     /**
      * Current template.
-     *
-     * @var ?Template
      */
     protected ?Template $template = null;
 
@@ -66,8 +64,6 @@ class Context
      * Set current template.
      *
      * @param ?Template $template Template
-     *
-     * @return static
      */
     public function setTemplate(?Template $template): static
     {
@@ -105,8 +101,6 @@ class Context
      * Return this helper instance.
      *
      * @param ?Template $template Template
-     *
-     * @return static
      */
     public function __invoke(?Template $template = null): static
     {

@@ -42,8 +42,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
 {
     /**
      * List of available commands.
-     *
-     * @var array
      */
     protected array $commands;
 

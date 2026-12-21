@@ -121,8 +121,6 @@ trait MockContainerTrait
      *
      * @param string $rawId   Identifier of the entry to look for.
      * @param array  $options Additional options (used for method list here)
-     *
-     * @return mixed
      */
     public function get(string $rawId, ?array $options = []): mixed
     {
@@ -138,8 +136,6 @@ trait MockContainerTrait
      * Returns false otherwise.
      *
      * @param string $rawId Identifier of the entry to look for.
-     *
-     * @return bool
      */
     public function has(string $rawId): bool
     {
@@ -179,8 +175,6 @@ trait MockContainerTrait
      *
      * @param string $alias  Alias of the service.
      * @param string $target Target service.
-     *
-     * @return void
      */
     public function setAlias(string $alias, string $target): void
     {

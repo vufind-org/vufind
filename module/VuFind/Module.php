@@ -49,8 +49,6 @@ class Module implements ModuleInterface
 {
     /**
      * Get module configuration.
-     *
-     * @return array
      */
     public function getConfig(): array
     {
@@ -61,8 +59,6 @@ class Module implements ModuleInterface
      * Initialize the module.
      *
      * @param ContainerInterface $container Service manager
-     *
-     * @return void
      */
     public function initialize(ContainerInterface $container): void
     {
@@ -76,8 +72,6 @@ class Module implements ModuleInterface
      * @param EventInterface        $event        Event
      * @param ContainerInterface    $container    Service manager
      * @param EventManagerInterface $eventManager Event manager
-     *
-     * @return void
      */
     public function onBootstrap(
         EventInterface $event,

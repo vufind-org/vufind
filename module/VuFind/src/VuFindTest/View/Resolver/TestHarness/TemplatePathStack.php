@@ -57,8 +57,6 @@ class TemplatePathStack implements ResolverInterface
 
     /**
      * Returns stack of paths.
-     *
-     * @return SplStack
      */
     public function getPaths(): SplStack
     {

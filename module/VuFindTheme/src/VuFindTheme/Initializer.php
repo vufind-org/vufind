@@ -201,8 +201,6 @@ class Initializer
      * @param array                  $themes  Data on all available themes (must include at minimum a 'standard' key)
      * @param ServerRequestInterface $request Request object (for obtaining user parameters); set to null if no request
      * context is available.
-     *
-     * @return string
      */
     protected function getSelectedUI(array $themes, ?ServerRequestInterface $request): string
     {

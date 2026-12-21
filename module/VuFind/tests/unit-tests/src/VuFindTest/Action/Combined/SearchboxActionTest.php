@@ -33,7 +33,6 @@ declare(strict_types=1);
 namespace VuFindTest\Action\Combined;
 
 use Laminas\Diactoros\Response as DiactorosResponse;
-use Laminas\View\HelperPluginManager;
 use Laminas\View\HelperPluginManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\Action\Combined\SearchboxAction;

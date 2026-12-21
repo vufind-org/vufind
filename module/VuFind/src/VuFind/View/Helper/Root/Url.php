@@ -120,8 +120,6 @@ class Url
      *
      * @param array $params             Key-paired parameters
      * @param bool  $reuseMatchedParams Whether to reuse matched parameters
-     *
-     * @return string
      */
     public function addQueryParameters(array $params, bool $reuseMatchedParams = true): string
     {
@@ -136,8 +134,6 @@ class Url
 
     /**
      * Get route match from application, if available.
-     *
-     * @return ?RouteMatchInterface
      */
     protected function getRouteMatch(): ?RouteMatchInterface
     {

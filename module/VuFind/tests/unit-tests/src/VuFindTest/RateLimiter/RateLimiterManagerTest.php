@@ -30,10 +30,7 @@
 namespace VuFindTest\RateLimiter;
 
 use GuzzleHttp\Psr7\ServerRequest;
-use Laminas\Http\PhpEnvironment\Request;
-use Laminas\Mvc\MvcEvent;
 use Laminas\Router\Http\HttpRouteMatch;
-use Laminas\Router\RouteMatch;
 use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\EventManager\Event;
 use VuFind\EventManager\EventInterface;

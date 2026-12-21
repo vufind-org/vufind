@@ -81,50 +81,36 @@ class Event implements EventInterface
 
     /**
      * Event name.
-     *
-     * @var string
      */
     protected string $name = '';
 
     /**
      * Propagation stopped flag.
-     *
-     * @var bool
      */
     protected bool $propagationStopped = false;
 
     /**
      * Request.
-     *
-     * @var ?ServerRequestInterface
      */
     protected ?ServerRequestInterface $request = null;
 
     /**
      * Response.
-     *
-     * @var ?ResponseInterface
      */
     protected ?ResponseInterface $response = null;
 
     /**
      * Route match.
-     *
-     * @var ?RouteMatchInterface
      */
     protected ?RouteMatchInterface $routeMatch = null;
 
     /**
      * Parameters.
-     *
-     * @var array
      */
     protected array $params = [];
 
     /**
      * Event target.
-     *
-     * @var object|string|null
      */
     protected object|string|null $target = null;
 
@@ -153,8 +139,6 @@ class Event implements EventInterface
 
     /**
      * Get propagation stopped flag.
-     *
-     * @return bool
      */
     public function propagationIsStopped(): bool
     {
@@ -176,8 +160,6 @@ class Event implements EventInterface
 
     /**
      * Get request.
-     *
-     * @return ?ServerRequestInterface
      */
     public function getRequest(): ?ServerRequestInterface
     {
@@ -188,8 +170,6 @@ class Event implements EventInterface
      * Set request.
      *
      * @param ?ServerRequestInterface $request Request
-     *
-     * @return static
      */
     public function setRequest(?ServerRequestInterface $request): static
     {
@@ -199,8 +179,6 @@ class Event implements EventInterface
 
     /**
      * Get response.
-     *
-     * @return ?ResponseInterface
      */
     public function getResponse(): ?ResponseInterface
     {
@@ -211,8 +189,6 @@ class Event implements EventInterface
      * Set response.
      *
      * @param ?ResponseInterface $response Response
-     *
-     * @return static
      */
     public function setResponse(?ResponseInterface $response): static
     {
@@ -222,8 +198,6 @@ class Event implements EventInterface
 
     /**
      * Get route match.
-     *
-     * @return ?RouteMatchInterface
      */
     public function getRouteMatch(): ?RouteMatchInterface
     {
@@ -234,8 +208,6 @@ class Event implements EventInterface
      * Set route match.
      *
      * @param ?RouteMatchInterface $routeMatch Route match
-     *
-     * @return static
      */
     public function setRouteMatch(?RouteMatchInterface $routeMatch): static
     {

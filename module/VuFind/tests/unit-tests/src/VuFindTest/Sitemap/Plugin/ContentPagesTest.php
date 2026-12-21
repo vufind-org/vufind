@@ -144,8 +144,6 @@ class ContentPagesTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get mock route helper.
-     *
-     * @return RouteHelper
      */
     protected function getMockRouteHelper(): RouteHelper
     {

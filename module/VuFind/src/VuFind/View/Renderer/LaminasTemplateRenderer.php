@@ -60,8 +60,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
 {
     /**
      * Parsed theme prefixes.
-     *
-     * @var ?array
      */
     protected ?array $parsedThemePrefixes = null;
 
@@ -301,8 +299,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
      * Inflect a name to a normalized value.
      *
      * @param string $name Name to inflect
-     *
-     * @return string
      */
     protected function inflectName(string $name): string
     {
@@ -316,8 +312,6 @@ class LaminasTemplateRenderer implements TemplateRendererInterface
 
     /**
      * Get template prefixes.
-     *
-     * @return array
      */
     protected function getThemePrefixes(): array
     {

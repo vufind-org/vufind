@@ -59,8 +59,6 @@ class HeadTitle
      * overwrites it.
      *
      * @param ?string $title Title
-     *
-     * @return static
      */
     public function __invoke(?string $title = null): static
     {
@@ -72,8 +70,6 @@ class HeadTitle
 
     /**
      * Return the rendered title unescaped.
-     *
-     * @return string
      */
     public function renderUnescapedTitle(): string
     {
@@ -86,8 +82,6 @@ class HeadTitle
      *
      * @param string $methodName The name of the called method
      * @param array  $params     Array of passed parameters
-     *
-     * @return mixed
      */
     public function __call(string $methodName, array $params): mixed
     {

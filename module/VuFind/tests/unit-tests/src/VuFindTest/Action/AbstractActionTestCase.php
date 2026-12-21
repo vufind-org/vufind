@@ -115,7 +115,7 @@ abstract class AbstractActionTestCase extends TestCase
         }
         $manager = $this->createMock(HelperPluginManager::class);
         $manager->method('get')->willReturnCallback(
-            fn ($name) => $helpers[$name] ?? throw new \Exception("Unexpected helper requested: $name")
+            fn (string $name): mixed => $helpers[$name] ?? throw new \Exception("Unexpected helper requested: $name")
         );
         return $manager;
     }

@@ -62,8 +62,6 @@ interface EventInterface extends \Laminas\EventManager\EventInterface
 
     /**
      * Get request.
-     *
-     * @return ?ServerRequestInterface
      */
     public function getRequest(): ?ServerRequestInterface;
 
@@ -71,15 +69,11 @@ interface EventInterface extends \Laminas\EventManager\EventInterface
      * Set request.
      *
      * @param ?ServerRequestInterface $request Request
-     *
-     * @return static
      */
     public function setRequest(?ServerRequestInterface $request): static;
 
     /**
      * Get response.
-     *
-     * @return ?ResponseInterface
      */
     public function getResponse(): ?ResponseInterface;
 
@@ -87,15 +81,11 @@ interface EventInterface extends \Laminas\EventManager\EventInterface
      * Set response.
      *
      * @param ?ResponseInterface $response Response
-     *
-     * @return static
      */
     public function setResponse(?ResponseInterface $response): static;
 
     /**
      * Get route match.
-     *
-     * @return ?RouteMatchInterface
      */
     public function getRouteMatch(): ?RouteMatchInterface;
 
@@ -103,8 +93,6 @@ interface EventInterface extends \Laminas\EventManager\EventInterface
      * Set route match.
      *
      * @param ?RouteMatchInterface $routeMatch Route match
-     *
-     * @return static
      */
     public function setRouteMatch(?RouteMatchInterface $routeMatch): static;
 

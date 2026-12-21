@@ -53,8 +53,6 @@ class SessionCsrf implements CsrfInterface
 
     /**
      * Session container.
-     *
-     * @var Container
      */
     protected Container $sessionContainer;
 
@@ -117,8 +115,6 @@ class SessionCsrf implements CsrfInterface
      * Returns true if the CSRF token is valid.
      *
      * @param mixed $value Token to validate
-     *
-     * @return bool
      */
     public function isValid(mixed $value): bool
     {

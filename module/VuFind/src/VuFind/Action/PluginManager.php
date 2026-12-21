@@ -65,8 +65,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      *
      * @param array $config Plugin manager configuration
      *
-     * @return static
-     *
      * @throws ContainerModificationsNotAllowedException If the allow
      *     override flag has been toggled off, and a service instance
      *     exists for a given service.
@@ -107,8 +105,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      * Check if an action is available.
      *
      * @param string|class-string $name Name
-     *
-     * @return bool
      */
     public function has(string $name): bool
     {

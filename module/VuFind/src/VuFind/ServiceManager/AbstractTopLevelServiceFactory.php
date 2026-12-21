@@ -47,8 +47,6 @@ class AbstractTopLevelServiceFactory extends AbstractPluginFactory
      *
      * @param ContainerInterface $container     Service container
      * @param string             $requestedName Name of service
-     *
-     * @return bool
      */
     #[\Override]
     public function canCreate(ContainerInterface $container, string $requestedName): bool

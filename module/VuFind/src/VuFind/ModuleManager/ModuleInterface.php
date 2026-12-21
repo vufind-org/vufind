@@ -44,8 +44,6 @@ interface ModuleInterface
 {
     /**
      * Get module configuration.
-     *
-     * @return array
      */
     public function getConfig(): array;
 
@@ -53,8 +51,6 @@ interface ModuleInterface
      * Initialize the module.
      *
      * @param ContainerInterface $container Service manager
-     *
-     * @return void
      */
     public function initialize(ContainerInterface $container): void;
 }

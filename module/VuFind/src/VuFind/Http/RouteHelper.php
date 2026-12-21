@@ -69,8 +69,6 @@ class RouteHelper
      * @param array  $queryParams Query parameters
      *
      * @see \Laminas\Router\RouteInterface::assemble()
-     *
-     * @return string
      */
     public function getUrlFromRoute(
         string $name,

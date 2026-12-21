@@ -58,8 +58,6 @@ class Plugin
      * Get a plugin.
      *
      * @param string $plugin Plugin
-     *
-     * @return object
      */
     public function __invoke(string $plugin): object
     {

@@ -52,8 +52,6 @@ class ResponseHelper
 
     /**
      * Create a default response.
-     *
-     * @return ResponseInterface
      */
     public function createResponse(): ResponseInterface
     {
@@ -64,8 +62,6 @@ class ResponseHelper
      * Output a response.
      *
      * @param ResponseInterface $response Response
-     *
-     * @return void
      */
     public function outputResponse(ResponseInterface $response): void
     {
@@ -77,8 +73,6 @@ class ResponseHelper
      * Output response headers.
      *
      * @param ResponseInterface $response Response
-     *
-     * @return void
      */
     protected function outputHeaders(ResponseInterface $response): void
     {
@@ -105,8 +99,6 @@ class ResponseHelper
      * Output response body.
      *
      * @param ResponseInterface $response Response
-     *
-     * @return void
      */
     protected function outputBody(ResponseInterface $response): void
     {

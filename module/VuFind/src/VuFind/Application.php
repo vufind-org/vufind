@@ -63,15 +63,11 @@ class Application
 {
     /**
      * Request.
-     *
-     * @var ?ServerRequestInterface
      */
     protected ?ServerRequestInterface $request = null;
 
     /**
      * Response.
-     *
-     * @var ?ResponseInterface
      */
     protected ?ResponseInterface $response = null;
 
@@ -96,8 +92,6 @@ class Application
 
     /**
      * Run the application.
-     *
-     * @return void
      */
     public function run(): void
     {
@@ -187,8 +181,6 @@ class Application
 
     /**
      * Get the request.
-     *
-     * @return ?ServerRequestInterface
      */
     public function getRequest(): ?ServerRequestInterface
     {
@@ -197,8 +189,6 @@ class Application
 
     /**
      * Get the response.
-     *
-     * @return ?ResponseInterface
      */
     public function getResponse(): ?ResponseInterface
     {
@@ -207,8 +197,6 @@ class Application
 
     /**
      * Create a view model.
-     *
-     * @return ModelInterface
      */
     protected function createViewModel(): ModelInterface
     {
@@ -220,8 +208,6 @@ class Application
      *
      * @param EventInterface $event     Event prototype
      * @param string         $eventName Event name
-     *
-     * @return mixed
      */
     protected function triggerEvent(EventInterface $event, string $eventName): mixed
     {

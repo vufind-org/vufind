@@ -334,8 +334,6 @@ class AssetManager
      *
      * @param string $script Script code
      * @param array  $attrs  Additional attributes for the script tag
-     *
-     * @return string
      */
     public function outputInlineScriptString(
         string $script,
@@ -354,8 +352,6 @@ class AssetManager
      *
      * @param string $src   Script src
      * @param array  $attrs Additional attributes for the script tag
-     *
-     * @return string
      */
     public function outputInlineScriptLink(
         string $src,

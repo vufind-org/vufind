@@ -42,8 +42,6 @@ interface ModuleManagerInterface
 {
     /**
      * Load modules.
-     *
-     * @return void
      */
     public function loadModules(): void;
 
@@ -67,8 +65,6 @@ interface ModuleManagerInterface
 
     /**
      * Get the list of modules.
-     *
-     * @return array
      */
     public function getModules(): array;
 
@@ -76,15 +72,11 @@ interface ModuleManagerInterface
      * Set the list of modules.
      *
      * @param array $modules Module names
-     *
-     * @return static
      */
     public function setModules(array $modules): static;
 
     /**
      * Get merged module configuration.
-     *
-     * @return array
      */
     public function getMergedConfig(): array;
 }

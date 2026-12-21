@@ -45,8 +45,6 @@ class Module implements ModuleInterface
 {
     /**
      * Return generic configuration.
-     *
-     * @return array
      */
     public function getConfig(): array
     {
@@ -80,8 +78,6 @@ class Module implements ModuleInterface
      * Initialize the module.
      *
      * @param ContainerInterface $container Service manager
-     *
-     * @return void
      */
     public function initialize(ContainerInterface $container): void
     {
@@ -89,8 +85,6 @@ class Module implements ModuleInterface
 
     /**
      * Get view helper configuration.
-     *
-     * @return array
      */
     protected function getViewHelperConfig(): array
     {

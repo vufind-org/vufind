@@ -47,22 +47,16 @@ class ModuleManager implements ModuleManagerInterface
 {
     /**
      * All loaded modules.
-     *
-     * @var array
      */
     protected array $loadedModules = [];
 
     /**
      * All module-specific configs.
-     *
-     * @var array
      */
     protected array $allConfigs = [];
 
     /**
      * Have modules been initialized?
-     *
-     * @var bool
      */
     protected bool $initialized = false;
 
@@ -84,8 +78,6 @@ class ModuleManager implements ModuleManagerInterface
 
     /**
      * Load and initialize modules.
-     *
-     * @return void
      */
     public function initialize(): void
     {
@@ -102,8 +94,6 @@ class ModuleManager implements ModuleManagerInterface
 
     /**
      * Load modules.
-     *
-     * @return void
      */
     public function loadModules(): void
     {
@@ -163,8 +153,6 @@ class ModuleManager implements ModuleManagerInterface
 
     /**
      * Get the list of modules.
-     *
-     * @return array
      */
     public function getModules(): array
     {
@@ -175,8 +163,6 @@ class ModuleManager implements ModuleManagerInterface
      * Set the list of modules.
      *
      * @param array $modules Module names
-     *
-     * @return static
      */
     public function setModules(array $modules): static
     {
@@ -186,8 +172,6 @@ class ModuleManager implements ModuleManagerInterface
 
     /**
      * Get merged module configuration.
-     *
-     * @return array
      */
     public function getMergedConfig(): array
     {
@@ -210,8 +194,6 @@ class ModuleManager implements ModuleManagerInterface
 
     /**
      * Update service manager with merged module configuration.
-     *
-     * @return void
      */
     protected function updateServiceManager(): void
     {
@@ -226,8 +208,6 @@ class ModuleManager implements ModuleManagerInterface
 
     /**
      * Initialize loaded modules.
-     *
-     * @return void
      */
     protected function initializeModules(): void
     {

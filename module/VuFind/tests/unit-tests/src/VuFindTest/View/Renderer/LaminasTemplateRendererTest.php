@@ -195,8 +195,6 @@ class LaminasTemplateRendererTest extends TestCase
 
     /**
      * Test template name prefix processing.
-     *
-     * @return void
      */
     public function testTemplateNamePrefixProcessing(): void
     {
@@ -220,8 +218,6 @@ class LaminasTemplateRendererTest extends TestCase
 
     /**
      * Test template name camelCase handling.
-     *
-     * @return void
      */
     public function testTemplateNameInflectionCamelCaseToLowerCase(): void
     {

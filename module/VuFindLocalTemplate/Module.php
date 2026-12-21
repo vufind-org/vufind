@@ -47,8 +47,6 @@ class Module implements ModuleInterface
 {
     /**
      * Get module configuration.
-     *
-     * @return array
      */
     public function getConfig(): array
     {
@@ -59,8 +57,6 @@ class Module implements ModuleInterface
      * Initialize the module.
      *
      * @param ContainerInterface $container Service manager
-     *
-     * @return void
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function initialize(ContainerInterface $container): void
@@ -74,8 +70,6 @@ class Module implements ModuleInterface
      *
      * @param Event              $event     Event
      * @param ContainerInterface $container Service manager
-     *
-     * @return void
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function onBootstrap(Event $event, ContainerInterface $container): void

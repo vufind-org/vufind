@@ -35,8 +35,8 @@ use Laminas\Stdlib\SplStack;
 use Laminas\View\Resolver\ResolverInterface;
 use VuFind\ServiceManager\Factory\Autowire;
 
-use function is_callable;
 use function in_array;
+use function is_callable;
 
 /**
  * Helper to get path to a parent template (for including).

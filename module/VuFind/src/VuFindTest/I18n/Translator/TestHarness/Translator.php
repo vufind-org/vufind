@@ -44,8 +44,6 @@ class Translator implements TranslatorInterface
 {
     /**
      * Translator locale.
-     *
-     * @var string
      */
     protected string $locale = 'en';
 
@@ -64,8 +62,6 @@ class Translator implements TranslatorInterface
      * @param string  $message    Message
      * @param string  $textDomain Text domain
      * @param ?string $locale     Locale
-     *
-     * @return string
      */
     public function translate(
         string $message,
@@ -85,8 +81,6 @@ class Translator implements TranslatorInterface
      * @param int     $number     Number to compare
      * @param string  $textDomain Text domain
      * @param ?string $locale     Locale
-     *
-     * @return string
      */
     public function translatePlural(
         string $singular,
@@ -101,8 +95,6 @@ class Translator implements TranslatorInterface
 
     /**
      * Get locale.
-     *
-     * @return string
      */
     public function getLocale(): string
     {
@@ -113,8 +105,6 @@ class Translator implements TranslatorInterface
      * Set locale.
      *
      * @param string $locale Locale
-     *
-     * @return void
      */
     public function setLocale(string $locale): void
     {

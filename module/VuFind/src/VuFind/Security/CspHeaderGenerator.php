@@ -29,6 +29,8 @@
 
 namespace VuFind\Security;
 
+use VuFind\ServiceManager\Factory\Autowire;
+
 use function in_array;
 use function sprintf;
 
@@ -64,8 +66,6 @@ class CspHeaderGenerator implements
 
     /**
      * Is CSP active?
-     *
-     * @var bool
      */
     protected bool $active = true;
 
@@ -85,8 +85,6 @@ class CspHeaderGenerator implements
 
     /**
      * Is CSP active?
-     *
-     * @return bool
      */
     public function getActive(): bool
     {
@@ -97,8 +95,6 @@ class CspHeaderGenerator implements
      * Toggle active flag.
      *
      * @param bool $active Active flag
-     *
-     * @return static
      */
     public function setActive(bool $active): static
     {
@@ -108,8 +104,6 @@ class CspHeaderGenerator implements
 
     /**
      * Create all relevant CSP-related headers based on given configuration.
-     *
-     * @return array
      */
     public function getHeaders(): array
     {
@@ -128,8 +122,6 @@ class CspHeaderGenerator implements
 
     /**
      * Create CSP header base on given configuration.
-     *
-     * @return ?array
      */
     public function getCspHeader(): ?array
     {
@@ -163,8 +155,6 @@ class CspHeaderGenerator implements
 
     /**
      * Get CSP header to use.
-     *
-     * @return ?string
      */
     protected function getCSPHeaderName(): ?string
     {
@@ -178,8 +168,6 @@ class CspHeaderGenerator implements
 
     /**
      * Create Report-To header based on given configuration.
-     *
-     * @return ?array
      */
     public function getReportToHeader(): ?array
     {
@@ -216,8 +204,6 @@ class CspHeaderGenerator implements
 
     /**
      * Create NEL (Network Error Logging) header based on given configuration.
-     *
-     * @return ?array
      */
     public function getNetworkErrorLoggingHeader(): ?array
     {

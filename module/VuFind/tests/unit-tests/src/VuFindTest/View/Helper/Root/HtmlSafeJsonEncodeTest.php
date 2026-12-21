@@ -51,8 +51,6 @@ class HtmlSafeJsonEncodeTest extends \PHPUnit\Framework\TestCase
      * Get helper to test.
      *
      * @param ?HelperPluginManagerInterface $viewHelperManager View Helper Manager
-     *
-     * @return HtmlSafeJsonEncode
      */
     protected function getHelper(?HelperPluginManagerInterface $viewHelperManager = null): HtmlSafeJsonEncode
     {

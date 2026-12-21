@@ -80,7 +80,7 @@ class NormalizedSearchTest extends \PHPUnit\Framework\TestCase
         $finalResults = $results ?? $this->getResults();
         $manager = $this->getResultsManager();
         $manager->method('get')->willReturnCallback(
-            fn ($cl) => match ($cl) {
+            fn (string $cl): mixed => match ($cl) {
                 'Solr' => $finalResults,
                 // Use Solr Results object here too to ensure it doesn't actually get compared:
                 'Foo' => $this->getResults(),

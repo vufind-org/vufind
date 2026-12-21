@@ -86,8 +86,6 @@ class ActionDispatcher
      * @param ServerRequestInterface $request           Request
      * @param ResponseInterface      $response          Response
      * @param callable               $exceptionCallback Callback to call on exception
-     *
-     * @return ResponseInterface
      */
     public function dispatch(
         ServerRequestInterface $request,
@@ -127,8 +125,6 @@ class ActionDispatcher
      * @param ServerRequestInterface $request   Request
      * @param ResponseInterface      $response  Response
      * @param Throwable              $exception Exeption
-     *
-     * @return ResponseInterface
      */
     protected function getExceptionResponse(
         ServerRequestInterface $request,
@@ -155,8 +151,6 @@ class ActionDispatcher
      *
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
-     *
-     * @return ?ResponseInterface
      */
     protected function getRedirectResponse(
         ServerRequestInterface $request,

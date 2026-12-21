@@ -64,26 +64,6 @@ class MetadataTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock HeadMeta helper.
-     */
-    protected function getMetaHelper(): MockObject&HeadMeta
-    {
-        $mock = $this->createMock(HeadMeta::class);
-        $mock->expects($this->once())->method('__call')
-            ->willReturnCallback(
-                function ($method, $args) use ($mock) {
-                    if ($method === 'appendName') {
-                        $this->assertEquals('prism.title', $args[0]);
-                        $this->assertEquals('Fake Title', $args[1]);
-                        return $mock;
-                    }
-                    return null;
-                }
-            );
-        return $mock;
-    }
-
-    /**
      * Get a mock plugin manager.
      */
     protected function getPluginManager(): MockObject&PluginManager

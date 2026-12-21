@@ -228,8 +228,6 @@ class RecordLinkerTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Get RouteHelper.
-     *
-     * @return RouteHelper
      */
     protected function getRouteHelper(): RouteHelper
     {

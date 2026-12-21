@@ -98,8 +98,6 @@ trait LanguageInitializerTrait
      * @param DynamicFileListCollector $collector Translation collector
      * @param LocaleSettings           $settings  Locale settings
      * @param string                   $language  Language to set up
-     *
-     * @return void
      */
     protected function addLanguageToTranslationCollector(
         DynamicFileListCollector $collector,

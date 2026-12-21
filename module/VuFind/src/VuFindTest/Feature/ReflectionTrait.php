@@ -93,8 +93,6 @@ trait ReflectionTrait
      * @param string        $property Property name
      *
      * @throws \ReflectionException Property does not exist
-     *
-     * @return mixed
      */
     protected function findClosestProperty(object|string $object, string $property): mixed
     {

@@ -56,8 +56,6 @@ class ServerParam implements
 
     /**
      * Aliases for server param names (default: none).
-     *
-     * @var array
      */
     protected array $aliases = [];
 

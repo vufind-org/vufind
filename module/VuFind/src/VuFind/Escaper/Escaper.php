@@ -45,8 +45,6 @@ class Escaper implements EscaperInterface
 {
     /**
      * Wrapped escaper.
-     *
-     * @var \Laminas\Escaper\Escaper
      */
     protected \Laminas\Escaper\Escaper $escaper;
 

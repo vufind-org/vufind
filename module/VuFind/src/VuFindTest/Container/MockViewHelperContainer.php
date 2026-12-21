@@ -57,8 +57,6 @@ class MockViewHelperContainer extends AbstractPluginManager implements HelperPlu
 
     /**
      * Reset stateful helpers.
-     *
-     * @return void
      */
     public function resetState(): void
     {

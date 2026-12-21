@@ -39,6 +39,7 @@ use VuFind\Net\IpAddressUtils;
 use VuFind\RateLimiter\Turnstile\Turnstile;
 
 use function in_array;
+use function is_array;
 use function is_bool;
 use function is_string;
 
@@ -316,8 +317,6 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
      *
      * @param EventInterface $event  Event
      * @param array          $filter Filter from configuration
-     *
-     * @return bool
      */
     protected function eventMatchesFilter(EventInterface $event, array $filter): bool
     {
@@ -403,8 +402,6 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
      *
      * @param EventInterface $event  Request event
      * @param array          $result Rate limiter result
-     *
-     * @return string
      */
     protected function getTooManyRequestsResponseMessage(EventInterface $event, array $result): string
     {
@@ -423,8 +420,6 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
      * Check if the request is from a crawler.
      *
      * @param EventInterface $event Request event
-     *
-     * @return bool
      */
     protected function isCrawlerRequest(EventInterface $event): bool
     {

@@ -49,8 +49,6 @@ class DynamicFileListCollector implements TranslationCollectorInterface
 {
     /**
      * Translation files.
-     *
-     * @var array
      */
     protected array $files = [];
 
@@ -70,8 +68,6 @@ class DynamicFileListCollector implements TranslationCollectorInterface
      *
      * @param string $textDomain Text domain
      * @param string $locale     Locale
-     *
-     * @return TextDomain
      */
     public function collect(string $textDomain, string $locale): TextDomain
     {
@@ -99,8 +95,6 @@ class DynamicFileListCollector implements TranslationCollectorInterface
      * @param string  $filename   Filename
      * @param string  $textDomain Text domain
      * @param ?string $locale     Locale
-     *
-     * @return void
      */
     public function addTranslationFile(
         string $type,
