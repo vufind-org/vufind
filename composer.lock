@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e15a7f27f0ed1f4a44b64a07c72bdbd4",
+    "content-hash": "33cacd5cab04cf750678f78473f78a56",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -11381,16 +11381,16 @@
         },
         {
             "name": "dmore/chrome-mink-driver",
-            "version": "2.11.2",
+            "version": "2.11.4",
             "source": {
                 "type": "git",
                 "url": "https://gitlab.com/behat-chrome/chrome-mink-driver.git",
-                "reference": "60465e55b7cd3cab9465c14044eccfdbf6eec29d"
+                "reference": "f40969d3efe678cbf36d983c536e673784471738"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/behat-chrome%2Fchrome-mink-driver/repository/archive.zip?sha=60465e55b7cd3cab9465c14044eccfdbf6eec29d",
-                "reference": "60465e55b7cd3cab9465c14044eccfdbf6eec29d",
+                "url": "https://gitlab.com/api/v4/projects/behat-chrome%2Fchrome-mink-driver/repository/archive.zip?sha=f40969d3efe678cbf36d983c536e673784471738",
+                "reference": "f40969d3efe678cbf36d983c536e673784471738",
                 "shasum": ""
             },
             "require": {
@@ -11427,9 +11427,9 @@
             "homepage": "https://gitlab.com/behat-chrome/chrome-mink-driver",
             "support": {
                 "issues": "https://gitlab.com/behat-chrome/chrome-mink-driver/-/issues",
-                "source": "https://gitlab.com/behat-chrome/chrome-mink-driver/-/tree/2.11.2"
+                "source": "https://gitlab.com/behat-chrome/chrome-mink-driver/-/tree/2.11.4"
             },
-            "time": "2026-10-30T12:09:46+00:00"
+            "time": "2026-11-30T18:51:14+00:00"
         },
         {
             "name": "ergebnis/agent-detector",
@@ -13165,16 +13165,16 @@
         },
         {
             "name": "phrity/websocket",
-            "version": "3.8.1",
+            "version": "3.8.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sirn-se/websocket-php.git",
-                "reference": "674caab6f35bfc476a75ec0748adca3fd6a2282a"
+                "reference": "14eb797645d44464699e7e31bcf6bc3d92136348"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sirn-se/websocket-php/zipball/674caab6f35bfc476a75ec0748adca3fd6a2282a",
-                "reference": "674caab6f35bfc476a75ec0748adca3fd6a2282a",
+                "url": "https://api.github.com/repos/sirn-se/websocket-php/zipball/14eb797645d44464699e7e31bcf6bc3d92136348",
+                "reference": "14eb797645d44464699e7e31bcf6bc3d92136348",
                 "shasum": ""
             },
             "require": {
@@ -13185,7 +13185,8 @@
                 "phrity/net-uri": "^2.1",
                 "psr/http-factory": "^1.0",
                 "psr/http-message": "^1.1 || ^2.0",
-                "psr/log": "^1.0 || ^2.0 || ^3.0"
+                "psr/log": "^1.0 || ^2.0 || ^3.0",
+                "symfony/polyfill-php82": "^1.0"
             },
             "require-dev": {
                 "phpstan/phpstan": "^2.0",
@@ -13225,9 +13226,9 @@
             ],
             "support": {
                 "issues": "https://github.com/sirn-se/websocket-php/issues",
-                "source": "https://github.com/sirn-se/websocket-php/tree/3.8.1"
+                "source": "https://github.com/sirn-se/websocket-php/tree/3.8.2"
             },
-            "time": "2026-08-15T14:09:44+00:00"
+            "time": "2026-12-18T19:15:44+00:00"
         },
         {
             "name": "pietercolpaert/hardf",
@@ -15254,6 +15255,86 @@
                 }
             ],
             "time": "2026-05-26T12:45:58+00:00"
+        },
+        {
+            "name": "symfony/polyfill-php82",
+            "version": "v1.43.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-php82.git",
+                "reference": "843bbe8b2a7934307b749751eede0f111f5d1cfc"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/polyfill-php82/zipball/843bbe8b2a7934307b749751eede0f111f5d1cfc",
+                "reference": "843bbe8b2a7934307b749751eede0f111f5d1cfc",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.2"
+            },
+            "type": "library",
+            "extra": {
+                "thanks": {
+                    "url": "https://github.com/symfony/polyfill",
+                    "name": "symfony/polyfill"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ],
+                "psr-4": {
+                    "Symfony\\Polyfill\\Php82\\": ""
+                },
+                "classmap": [
+                    "Resources/stubs"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nicolas Grekas",
+                    "email": "p@tchwork.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Symfony polyfill backporting some PHP 8.2+ features to lower PHP versions",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "compatibility",
+                "polyfill",
+                "portable",
+                "shim"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/polyfill-php82/tree/v1.43.0"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-09-25T15:50:05+00:00"
         },
         {
             "name": "symfony/process",

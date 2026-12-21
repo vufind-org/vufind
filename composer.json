@@ -123,7 +123,7 @@
     "require-dev": {
         "behat/mink": "1.13.0",
         "behat/mink-selenium2-driver": "1.7.0",
-        "dmore/chrome-mink-driver": "2.11.2",
+        "dmore/chrome-mink-driver": "2.11.4",
         "friendsofphp/php-cs-fixer": "3.95.27",
         "phpmd/phpmd": "3.0.0",
         "phpstan/phpstan": "2.4.0",
