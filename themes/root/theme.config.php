@@ -36,6 +36,7 @@ return [
             'cookieManager' => \VuFind\View\Helper\Root\CookieManager::class,
             'csp' => \VuFind\View\Helper\Root\Csp::class,
             'currentPath' => \VuFind\View\Helper\Root\CurrentPath::class,
+            'customLinks' => \VuFind\View\Helper\Root\CustomLinks::class,
             'dateTime' => \VuFind\View\Helper\Root\DateTime::class,
             'developerSettings' => \VuFind\View\Helper\Root\DeveloperSettings::class,
             'displayLanguageOption' => \VuFind\View\Helper\Root\DisplayLanguageOption::class,
