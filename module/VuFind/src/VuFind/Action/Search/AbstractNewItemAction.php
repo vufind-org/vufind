@@ -87,9 +87,9 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
      * @param ThemeInfo                  $themeInfo                  Theme info
      * @param SearchHistory              $searchHistory              Search history
      * @param SearchOptionsPluginManager $searchOptionsPluginManager Search options plugin manager
-     * @param SessionContainerRegistry   $registry                   Registry for session containers
      * @param FacetCachePluginManager    $facetCachePluginManager    Facet cache plugin manager
      * @param HierarchicalFacetHelper    $hierarchicalFacetHelper    Hierarchical facet helper
+     * @param SessionContainerRegistry   $registry                   Registry for session containers
      * @param NewItemsHelper             $newItemsHelper             New items helper
      * @param SearchTabs                 $searchTabsHelper           Search tabs view helper
      */
@@ -138,9 +138,9 @@ abstract class AbstractNewItemAction extends AbstractSearchAndResultsFacetingAct
             $themeInfo,
             $searchHistory,
             $searchOptionsPluginManager,
+            $registry,
             $facetCachePluginManager,
             $hierarchicalFacetHelper,
-            $registry,
         );
     }
 
