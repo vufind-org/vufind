@@ -33,6 +33,7 @@ use Laminas\View\Helper\Doctype;
 use Laminas\View\Helper\HeadMeta;
 use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\Escaper\Escaper;
+use VuFind\View\GlobalsContainer;
 use VuFind\View\Helper\Root\HeadLink;
 use VuFindTheme\ResourceContainer;
 use VuFindTheme\View\Helper\AssetManager;
@@ -69,6 +70,7 @@ class SetupThemeResourcesTest extends \PHPUnit\Framework\TestCase
             $this->getMockAssetManager(),
             $headLink,
             $this->getMockImageLink(),
+            new GlobalsContainer()
         );
         $helper();
 

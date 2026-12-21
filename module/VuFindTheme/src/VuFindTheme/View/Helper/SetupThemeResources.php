@@ -52,12 +52,12 @@ class SetupThemeResources
     /**
      * Constructor.
      *
-     * @param ResourceContainer $container    Theme resource container
-     * @param HeadMeta          $headMeta     HeadMeta helper
-     * @param AssetManager      $assetManager HeadMeta helper
-     * @param HeadLink          $headLink     HeadLink helper
-     * @param ImageLink         $imageLink    ImageLink helper
-     * @param GlobalsContainer $globalsContainer Global data container
+     * @param ResourceContainer $container        Theme resource container
+     * @param HeadMeta          $headMeta         HeadMeta helper
+     * @param AssetManager      $assetManager     HeadMeta helper
+     * @param HeadLink          $headLink         HeadLink helper
+     * @param ImageLink         $imageLink        ImageLink helper
+     * @param GlobalsContainer  $globalsContainer Global data container
      */
     public function __construct(
         protected \VuFindTheme\ResourceContainer $container,

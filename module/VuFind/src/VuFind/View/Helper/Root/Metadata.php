@@ -46,9 +46,9 @@ class Metadata
     /**
      * Constructor.
      *
-     * @param \VuFind\MetadataVocabulary\PluginManager $pluginManager Plugin manager
-     * @param array                                    $config        Configuration
-     * @param GlobalsContainer $globalsContainer Global data container
+     * @param \VuFind\MetadataVocabulary\PluginManager $pluginManager    Plugin manager
+     * @param array                                    $config           Configuration
+     * @param GlobalsContainer                         $globalsContainer Global data container
      */
     public function __construct(
         protected \VuFind\MetadataVocabulary\PluginManager $pluginManager,
@@ -95,7 +95,7 @@ class Metadata
             if ($mappedFields = $vocabulary->getMappedData($driver)) {
                 $this->globalsContainer['metaTags'] = [
                     ...($this->globalsContainer['metaTags'] ?? []),
-                    ...$mappedFields
+                    ...$mappedFields,
                 ];
             }
         }

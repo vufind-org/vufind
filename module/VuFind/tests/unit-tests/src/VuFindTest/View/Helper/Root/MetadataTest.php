@@ -29,12 +29,10 @@
 
 namespace VuFindTest\View\Helper\Root;
 
-use Laminas\View\Helper\Doctype;
-use Laminas\View\Helper\HeadMeta;
 use PHPUnit\Framework\MockObject\MockObject;
-use VuFind\Escaper\Escaper;
 use VuFind\MetadataVocabulary\PluginManager;
 use VuFind\MetadataVocabulary\PRISM;
+use VuFind\View\GlobalsContainer;
 use VuFind\View\Helper\Root\Metadata;
 use VuFindTest\RecordDriver\TestHarness;
 
@@ -85,19 +83,21 @@ class MetadataTest extends \PHPUnit\Framework\TestCase
      */
     public function testMetadata()
     {
-        $metaHelper = new HeadMeta(new Escaper(), new Doctype());
+        $globalsContainer = new GlobalsContainer();
         $helper = new Metadata(
             $this->getPluginManager(),
             ['Vocabularies' => [TestHarness::class => ['PRISM']]],
-            $metaHelper,
+            $globalsContainer,
         );
         $helper->generateMetatags(
             $this->getDriver(['Title' => 'Fake Title'])
         );
 
         $this->assertSame(
-            '<meta content="Fake Title" name="prism.title">',
-            $metaHelper->toString()
+            [
+                'prism.title' => ['Fake Title'],
+            ],
+            $globalsContainer['metaTags'] ?? []
         );
     }
 }
