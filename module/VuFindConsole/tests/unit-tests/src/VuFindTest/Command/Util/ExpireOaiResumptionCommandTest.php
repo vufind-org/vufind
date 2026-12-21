@@ -82,5 +82,5 @@ class ExpireOaiResumptionCommandTest extends AbstractExpireCommandTestCase
      *
      * @var ?float
      */
-    protected $expectedMinAge = null;
+    protected $expectedMinAge;
 }

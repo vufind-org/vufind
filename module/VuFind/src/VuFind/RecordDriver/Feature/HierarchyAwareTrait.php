@@ -51,14 +51,14 @@ trait HierarchyAwareTrait
      *
      * @var \VuFind\Hierarchy\Driver\PluginManager
      */
-    protected $hierarchyDriverManager = null;
+    protected $hierarchyDriverManager;
 
     /**
      * Hierarchy driver for current object.
      *
      * @var \VuFind\Hierarchy\Driver\AbstractBase
      */
-    protected $hierarchyDriver = null;
+    protected $hierarchyDriver;
 
     /**
      * Get a hierarchy driver appropriate to the current object. (May be false if

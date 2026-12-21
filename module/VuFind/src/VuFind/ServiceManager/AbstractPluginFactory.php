@@ -48,7 +48,7 @@ class AbstractPluginFactory implements AbstractFactoryInterface
      *
      * @var ?string
      */
-    protected $defaultNamespace = null;
+    protected $defaultNamespace;
 
     /**
      * Optional suffix to append to class names (ignored when defaultNamespace is null).

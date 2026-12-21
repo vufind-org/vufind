@@ -50,7 +50,7 @@ trait VersionAwareTrait
      *
      * @var int
      */
-    protected $otherVersionsCount = null;
+    protected $otherVersionsCount;
 
     /**
      * Cached result of other versions (work expressions).

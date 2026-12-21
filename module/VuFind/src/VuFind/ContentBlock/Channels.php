@@ -49,7 +49,7 @@ class Channels implements ContentBlockInterface
      *
      * @var string
      */
-    protected $source = null;
+    protected $source;
 
     /**
      * Constructor.

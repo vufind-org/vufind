@@ -57,7 +57,7 @@ class GuzzleConnector extends \SerialsSolutions_Summon_Base implements LoggerAwa
      *
      * @var ?LoggerInterface
      */
-    protected $logger = null;
+    protected $logger;
 
     /**
      * Constructor.

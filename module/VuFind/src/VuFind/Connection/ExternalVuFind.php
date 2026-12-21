@@ -53,7 +53,7 @@ class ExternalVuFind implements
      *
      * @var string
      */
-    protected $baseUrl = null;
+    protected $baseUrl;
 
     /**
      * Constructor.

@@ -245,7 +245,7 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
      *
      * @var object
      */
-    protected $configManager = null;
+    protected $configManager;
 
     /**
      * Test that we get the correct search class ID.

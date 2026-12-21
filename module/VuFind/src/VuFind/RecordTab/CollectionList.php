@@ -51,7 +51,7 @@ class CollectionList extends AbstractBase
      *
      * @var \VuFind\Search\SolrCollection\Results
      */
-    protected $results = null;
+    protected $results;
 
     /**
      * Search class id.

@@ -64,7 +64,7 @@ class ResourceContainer
      *
      * @var string|array|null
      */
-    protected $favicon = null;
+    protected $favicon;
 
     /**
      * Encoding type.

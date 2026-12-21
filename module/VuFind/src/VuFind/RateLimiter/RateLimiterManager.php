@@ -62,7 +62,7 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
      *
      * @var ?Turnstile
      */
-    protected $turnstile = null;
+    protected $turnstile;
 
     /**
      * Current event description for logging.

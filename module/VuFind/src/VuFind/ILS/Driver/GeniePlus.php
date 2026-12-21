@@ -57,7 +57,7 @@ class GeniePlus extends AbstractAPI
      *
      * @var string
      */
-    protected $token = null;
+    protected $token;
 
     /**
      * Factory function for constructing the SessionContainer.

@@ -118,7 +118,7 @@ class SolrDefault extends DefaultRecord implements
      *
      * @var \VuFindSearch\Service
      */
-    protected $searchService = null;
+    protected $searchService;
 
     /**
      * If the explain feature is enabled.

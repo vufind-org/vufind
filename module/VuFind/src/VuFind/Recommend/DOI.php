@@ -49,7 +49,7 @@ class DOI implements RecommendInterface
      *
      * @var string
      */
-    protected $match = null;
+    protected $match;
 
     /**
      * URL prefix for resolving DOIs.

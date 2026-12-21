@@ -60,7 +60,7 @@ class Backend extends AbstractBackend
      *
      * @var QueryBuilder
      */
-    protected $queryBuilder = null;
+    protected $queryBuilder;
 
     /**
      * Constructor.

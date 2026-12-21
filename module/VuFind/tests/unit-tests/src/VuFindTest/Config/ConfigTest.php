@@ -47,7 +47,7 @@ class ConfigTest extends \PHPUnit\Framework\TestCase
      *
      * @var ?Config
      */
-    protected $config = null;
+    protected $config;
 
     /**
      * Test configuration data.

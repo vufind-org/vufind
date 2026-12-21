@@ -66,7 +66,7 @@ abstract class CallMethodCommand extends AbstractBase
      *
      * @var ?array
      */
-    protected $extraRequestDetails = null;
+    protected $extraRequestDetails;
 
     /**
      * CallMethodCommand constructor.

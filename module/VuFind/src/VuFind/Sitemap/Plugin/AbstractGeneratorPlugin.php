@@ -45,7 +45,7 @@ abstract class AbstractGeneratorPlugin implements GeneratorPluginInterface
      *
      * @var callable
      */
-    protected $verboseMessageCallback = null;
+    protected $verboseMessageCallback;
 
     /**
      * Set plugin options.

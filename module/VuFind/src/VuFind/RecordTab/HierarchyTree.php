@@ -53,7 +53,7 @@ class HierarchyTree extends AbstractBase
      *
      * @var array
      */
-    protected $treeList = null;
+    protected $treeList;
 
     /**
      * Constructor.

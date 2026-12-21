@@ -54,7 +54,7 @@ class Initializer
      *
      * @var ?array
      */
-    protected $themeMap =  null;
+    protected $themeMap;
 
     /**
      * Laminas MVC Event.

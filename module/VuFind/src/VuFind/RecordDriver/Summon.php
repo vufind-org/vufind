@@ -64,7 +64,7 @@ class Summon extends DefaultRecord implements Feature\PreviousUniqueIdInterface
      *
      * @var \VuFind\Date\Converter
      */
-    protected $dateConverter = null;
+    protected $dateConverter;
 
     /**
      * Get all subject headings associated with this record. Each heading is

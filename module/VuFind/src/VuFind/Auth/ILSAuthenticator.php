@@ -59,7 +59,7 @@ class ILSAuthenticator implements DbServiceAwareInterface
      *
      * @var Manager
      */
-    protected $authManager = null;
+    protected $authManager;
 
     /**
      * Cache for ILS account information (keyed by username).
@@ -73,14 +73,14 @@ class ILSAuthenticator implements DbServiceAwareInterface
      *
      * @var bool
      */
-    protected $encryptionEnabled = null;
+    protected $encryptionEnabled;
 
     /**
      * Encryption key used for catalog passwords (null if encryption disabled):
      *
      * @var string
      */
-    protected $encryptionKey = null;
+    protected $encryptionKey;
 
     /**
      * Audit event service (optional).

@@ -54,7 +54,7 @@ class GeneratorTest extends \PHPUnit\Framework\TestCase
      *
      * @var MockContainer
      */
-    protected $container = null;
+    protected $container;
 
     /**
      * Standard setup method.

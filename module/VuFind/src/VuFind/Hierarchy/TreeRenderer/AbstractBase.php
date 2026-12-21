@@ -49,14 +49,14 @@ abstract class AbstractBase
      *
      * @var \VuFind\RecordDriver\AbstractBase
      */
-    protected $recordDriver = null;
+    protected $recordDriver;
 
     /**
      * Source of hierarchy data.
      *
      * @var \VuFind\Hierarchy\TreeDataSource\AbstractBase
      */
-    protected $dataSource = null;
+    protected $dataSource;
 
     /**
      * Set the record driver to operate on.

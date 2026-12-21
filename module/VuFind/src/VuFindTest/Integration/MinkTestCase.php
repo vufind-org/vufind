@@ -107,14 +107,14 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
      *
      * @var ?Session
      */
-    protected $session = null;
+    protected $session;
 
     /**
      * Shared Mink session.
      *
      * @var ?Session
      */
-    protected static $sharedSession = null;
+    protected static $sharedSession;
 
     /**
      * Configuration file path resolver.

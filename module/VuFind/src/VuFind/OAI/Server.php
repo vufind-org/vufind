@@ -115,7 +115,7 @@ class Server
      *
      * @var string
      */
-    protected $setField = null;
+    protected $setField;
 
     /**
      * Supported metadata formats.
@@ -129,7 +129,7 @@ class Server
      *
      * @var string
      */
-    protected $idNamespace = null;
+    protected $idNamespace;
 
     /**
      * Repository name used in "Identify" response.
@@ -157,7 +157,7 @@ class Server
      *
      * @var \VuFind\View\Helper\Root\RecordLinker
      */
-    protected $recordLinkerHelper = null;
+    protected $recordLinkerHelper;
 
     /**
      * Set queries.
@@ -178,7 +178,7 @@ class Server
      *
      * @var RecordFormatter
      */
-    protected $recordFormatter = null;
+    protected $recordFormatter;
 
     /**
      * Fields to return when the 'vufind' format is requested. Empty array means the
@@ -201,7 +201,7 @@ class Server
      *
      * @var int
      */
-    protected $deleteLifetime = null;
+    protected $deleteLifetime;
 
     /**
      * Should we use cursorMarks for Solr retrieval? Normally this is the best

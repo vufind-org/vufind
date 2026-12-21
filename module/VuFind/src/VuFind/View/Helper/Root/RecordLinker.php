@@ -59,7 +59,7 @@ class RecordLinker
      *
      * @var \VuFind\Search\Base\Results
      */
-    protected $results = null;
+    protected $results;
 
     /**
      * Cached record URLs.

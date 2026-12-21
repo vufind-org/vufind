@@ -45,7 +45,7 @@ trait RecordCacheAwareTrait
      *
      * @var \VuFind\Record\Cache
      */
-    protected $recordCache = null;
+    protected $recordCache;
 
     /**
      * Set record cache.

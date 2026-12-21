@@ -58,7 +58,7 @@ abstract class AbstractThemeUtility
      *
      * @var string
      */
-    protected $lastError = null;
+    protected $lastError;
 
     /**
      * Constructor.

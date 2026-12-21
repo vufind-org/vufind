@@ -46,7 +46,7 @@ trait PreviousUniqueIdTrait
      *
      * @var string
      */
-    protected $previousUniqueId = null;
+    protected $previousUniqueId;
 
     /**
      * Get previous unique ID (or null if not applicable).

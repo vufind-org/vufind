@@ -77,7 +77,7 @@ class DAIA extends AbstractBase implements
      *
      * @var string
      */
-    protected $daiaTimeout = null;
+    protected $daiaTimeout;
 
     /**
      * Flag to switch on/off caching for DAIA items.

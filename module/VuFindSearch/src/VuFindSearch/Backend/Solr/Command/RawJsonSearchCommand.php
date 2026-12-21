@@ -55,7 +55,7 @@ class RawJsonSearchCommand extends \VuFindSearch\Command\CallMethodCommand
      *
      * @var ?bool
      */
-    protected $asArray = null;
+    protected $asArray;
 
     /**
      * Constructor.

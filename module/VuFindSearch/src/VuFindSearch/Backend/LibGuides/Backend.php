@@ -61,7 +61,7 @@ class Backend extends AbstractBackend
      *
      * @var QueryBuilder
      */
-    protected $queryBuilder = null;
+    protected $queryBuilder;
 
     /**
      * Default search (performed if another search has 0 results; null to disable.

@@ -76,7 +76,7 @@ class CookieConsent implements TranslatorAwareInterface
      *
      * @var string
      */
-    protected $hostName = null;
+    protected $hostName;
 
     /**
      * Category configuration elements exposed to client JavaScript.

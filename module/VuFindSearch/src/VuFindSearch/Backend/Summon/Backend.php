@@ -67,7 +67,7 @@ class Backend extends AbstractBackend implements RetrieveBatchInterface
      *
      * @var QueryBuilder
      */
-    protected $queryBuilder = null;
+    protected $queryBuilder;
 
     /**
      * Constructor.

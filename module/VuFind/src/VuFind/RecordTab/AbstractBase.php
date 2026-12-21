@@ -53,14 +53,14 @@ abstract class AbstractBase implements
      *
      * @var string
      */
-    protected $accessPermission = null;
+    protected $accessPermission;
 
     /**
      * Record driver associated with the tab.
      *
      * @var ?\VuFind\RecordDriver\AbstractBase
      */
-    protected $driver = null;
+    protected $driver;
 
     /**
      * User request associated with the tab (false for none).

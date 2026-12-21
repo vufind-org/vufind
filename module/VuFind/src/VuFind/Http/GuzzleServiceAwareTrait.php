@@ -45,7 +45,7 @@ trait GuzzleServiceAwareTrait
      *
      * @var ?GuzzleService
      */
-    protected $guzzleService = null;
+    protected $guzzleService;
 
     /**
      * Set the GuzzleService.

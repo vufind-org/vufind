@@ -62,7 +62,7 @@ class LoggerProxy implements LoggerInterface, ExtendedLoggerInterface
      *
      * @var Logger
      */
-    protected $logger = null;
+    protected $logger;
 
     /**
      * Constructor.
