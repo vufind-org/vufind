@@ -196,7 +196,10 @@ class Upgrade implements LoggerAwareInterface
     }
 
     /**
-     * Get upgraded configurations.
+     * Get a list of the names of all upgraded configurations (configs where getNewConfigs values differ from
+     * getOldConfigs values).
+     *
+     * @return string[]
      */
     public function getUpgradedConfigs(): array
     {
