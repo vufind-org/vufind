@@ -103,9 +103,9 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
     public static function basicRecordProvider(): Generator
     {
         yield 'default config' => [6, []];
-        yield 'custom similaritems provider config' => [
+        yield 'custom SimilarItems provider config' => [
             5,
-            ['channels' => ['provider.similaritems' => ['itemsPerRow' => 5]]],
+            ['channels' => ['provider.SimilarItems' => ['itemsPerRow' => 5]]],
         ];
     }
 
@@ -305,7 +305,7 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
      */
     public static function deprecatedChannelProvider(): \Iterator
     {
-        yield 'New ILS Items' => ['newilsitems'];
+        yield 'New ILS Items' => ['NewILSItems'];
     }
 
     /**
@@ -339,8 +339,8 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
      */
     public static function ilsChannelProvider(): \Iterator
     {
-        yield 'Recently Returned' => ['recentlyreturned', 'Recently Returned'];
-        yield 'Trending ILS Items' => ['trendingilsitems', 'Trending Items'];
+        yield 'Recently Returned' => ['RecentlyReturned', 'Recently Returned'];
+        yield 'Trending ILS Items' => ['TrendingILSItems', 'Trending Items'];
     }
 
     /**
@@ -393,7 +393,7 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
                         'cache_home_channels' => false,
                     ],
                     'source.Solr' => [
-                        'home' => ['newsearchitems'],
+                        'home' => ['NewSearchItems'],
                     ],
                 ],
             ],
@@ -419,7 +419,7 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
                         'cache_home_channels' => false,
                     ],
                     'source.Solr' => [
-                        'home' => ['random'],
+                        'home' => ['Random'],
                     ],
                 ],
             ],
@@ -463,9 +463,9 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
                         'cache_home_channels' => false,
                     ],
                     'source.Solr' => [
-                        'home' => ['facets:provider.facets.home'],
+                        'home' => ['Facets:provider.Facets.home'],
                     ],
-                    'provider.facets.home' => [
+                    'provider.Facets.home' => [
                         'maxFieldsToSuggest' => 2,
                         'maxValuesToSuggestPerField' => 2,
                         'itemsPerRow' => $itemsPerRow,
@@ -548,12 +548,12 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
         $this->changeConfigs(
             [
                 'channels' => [
-                    'source.Solr' => ['record' => ['alphabrowse']],
+                    'source.Solr' => ['record' => ['AlphaBrowse']],
                 ],
             ]
         );
         $channelUrl = $this->getVuFindUrl()
-            . '/Channels/Record?id=0000183626-0&source=Solr&layout=lightbox&channelProvider=alphabrowse';
+            . '/Channels/Record?id=0000183626-0&source=Solr&layout=lightbox&channelProvider=AlphaBrowse';
         $session = $this->getMinkSession();
 
         // Set up some helpful variables for use below:

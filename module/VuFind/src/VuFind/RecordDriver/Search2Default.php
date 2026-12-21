@@ -60,6 +60,6 @@ class Search2Default extends SolrDefault
      */
     public function getHierarchyType()
     {
-        return parent::getHierarchyType() ? 'search2' : false;
+        return parent::getHierarchyType() ? 'Search2' : false;
     }
 }

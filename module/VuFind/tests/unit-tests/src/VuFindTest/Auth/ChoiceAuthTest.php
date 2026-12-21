@@ -236,7 +236,7 @@ class ChoiceAuthTest extends \PHPUnit\Framework\TestCase
             $container,
             [
                 'abstract_factories' => [
-                    \VuFind\Auth\PluginFactory::class,
+                    \VuFind\ServiceManager\AbstractPluginFactory::class,
                 ],
                 'initializers' => [
                     \VuFind\ServiceManager\ServiceInitializer::class,
