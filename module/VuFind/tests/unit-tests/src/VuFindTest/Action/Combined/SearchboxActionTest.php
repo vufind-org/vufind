@@ -30,7 +30,7 @@
 
 declare(strict_types=1);
 
-namespace VuFindTest\Controller;
+namespace VuFindTest\Action\Combined;
 
 use Laminas\Diactoros\Response as DiactorosResponse;
 use Laminas\View\HelperPluginManager;
