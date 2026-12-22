@@ -288,7 +288,7 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
      */
     protected function checkRequestForApiKey(): bool
     {
-        $apiKey = $this->request->getHeaderLine($this->apiKeyHeaderField);
+        $apiKey = $this->request->getHeaderLine($this->apiKeyHeaderField) ?: null;
         return $this->developerSettingsService->isApiKeyAllowed($apiKey);
     }
 

@@ -29,7 +29,6 @@
 
 namespace VuFind;
 
-use GuzzleHttp\Psr7\Message;
 use Laminas\EventManager\EventManagerInterface;
 use Laminas\Router\Http\HttpRouteMatch;
 use Psr\Container\ContainerInterface;

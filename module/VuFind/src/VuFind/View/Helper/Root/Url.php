@@ -38,7 +38,6 @@ use VuFind\Http\RouteHelper;
 use VuFind\ServiceManager\Factory\Autowire;
 
 use function func_num_args;
-use function is_bool;
 
 /**
  * Url view helper.
