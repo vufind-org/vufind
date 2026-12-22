@@ -38,8 +38,6 @@ use VuFind\Application\CurrentContext;
 use VuFind\Cookie\CookieManager;
 use VuFind\EventManager\Event;
 use VuFind\EventManager\EventInterface;
-use VuFind\Http\RouteHelper;
-use VuFind\Http\ServerUrlHelper;
 use VuFind\I18n\Locale\LocaleSettings;
 use VuFind\RateLimiter\RateLimiterManager;
 use VuFind\View\GlobalsContainer;
@@ -261,30 +259,6 @@ class Bootstrapper
             \VuFindSearch\Service::EVENT_RESOLVE,
             [$bm, 'onResolve']
         );
-    }
-
-    /**
-     * Set up logging.
-     */
-    protected function initErrorLogging(): void
-    {
-        $callback = function ($event): void {
-            if ($this->container->has(\VuFind\Log\Logger::class)) {
-                $log = $this->container->get(\VuFind\Log\Logger::class);
-                if ($log instanceof \VuFind\Log\ExtendedLoggerInterface) {
-                    $exception = $event->getParam('exception');
-                    // Console request does not include server,
-                    // so use a dummy in that case.
-                    $server = (PHP_SAPI === 'cli')
-                        ? ['env' => 'console']
-                        : Message::toString($event->getRequest());
-                    if (!empty($exception)) {
-                        $log->logException($exception, $server);
-                    }
-                }
-            }
-        };
-        $this->events->attach(Event::EVENT_DISPATCH_ERROR, $callback);
     }
 
     /**

@@ -45,6 +45,8 @@ use VuFind\EventManager\EventInterface;
 use VuFind\Exception\Forbidden;
 use VuFind\Http\RequestHelper;
 use VuFind\Http\ResponseHelper;
+use VuFind\Log\Logger;
+use VuFind\Log\LoggerAwareTrait;
 use VuFind\ServiceManager\Factory\Autowire;
 
 use function strlen;
@@ -61,6 +63,8 @@ use function strlen;
  */
 class Application
 {
+    use LoggerAwareTrait;
+
     /**
      * Request.
      */
@@ -88,6 +92,7 @@ class Application
         protected RequestHelper $requestHelper,
         protected ResponseHelper $responseHelper,
     ) {
+        $this->setLogger($container->get(Logger::class));
     }
 
     /**
@@ -170,6 +175,7 @@ class Application
 
             $this->responseHelper->outputResponse($this->response);
         } catch (\Exception $e) {
+            $this->logException($e);
             if ($whoops) {
                 $whoops->handleException($e);
             }
