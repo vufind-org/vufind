@@ -59,8 +59,6 @@ class ResultsAction extends AbstractCombinedSearchAndResultsAction implements Lo
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -79,7 +77,7 @@ class ResultsAction extends AbstractCombinedSearchAndResultsAction implements Lo
 
         // Gather combined results:
         $combinedResults = [];
-        $combinedOptions = $this->searchOptionsPluginManager->get('combined');
+        $combinedOptions = $this->searchOptionsPluginManager->get('Combined');
         // Save the initial type value, since it may get manipulated below:
         $initialType = $this->getQueryParam('type');
         foreach ($combinedOptions->getTabConfig() as $current => $currentSearch) {

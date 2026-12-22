@@ -47,8 +47,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that the API is not called on construction.
-     *
-     * @return void
      */
     public function testApiIsNotCalledOnConstruction(): void
     {
@@ -61,8 +59,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testViewOptions.
-     *
-     * @return \Iterator
      */
     public static function viewOptionsProvider(): \Iterator
     {
@@ -177,8 +173,6 @@ class OptionsTest extends \PHPUnit\Framework\TestCase
      * @param array  $apiInfo             Info from the EDS API
      * @param string $expectedEbscoView   Expected EBSCO view
      * @param string $expectedViewOptions Expected view options
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('viewOptionsProvider')]
     public function testViewOptions(

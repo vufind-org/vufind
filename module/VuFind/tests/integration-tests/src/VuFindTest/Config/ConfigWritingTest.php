@@ -46,8 +46,6 @@ class ConfigWritingTest extends ConfigTestCase
 {
     /**
      * Write with inheritance fails test provider.
-     *
-     * @return \Iterator
      */
     public static function writeWithInheritanceFailsTestProvider(): \Iterator
     {
@@ -84,8 +82,6 @@ class ConfigWritingTest extends ConfigTestCase
      * @param string $fixture          Fixture
      * @param string $configName       Config name
      * @param string $exceptionMessage Expected exception message
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('writeWithInheritanceFailsTestProvider')]
     public function testWritingWithInheritanceFails(string $fixture, string $configName, string $exceptionMessage): void
@@ -100,6 +96,7 @@ class ConfigWritingTest extends ConfigTestCase
 
         $baseDirPath = $pathResolver->getBaseConfigDirPath();
         $baseConfigLocation = $pathResolver->getMatchingConfigLocation($baseDirPath, $configName);
+        $this->assertInstanceOf(\VuFind\Config\Location\ConfigLocationInterface::class, $baseConfigLocation);
 
         $destinationLocation = clone $baseConfigLocation;
         $destinationLocation->setBasePath($this->localDirPath);
@@ -113,8 +110,6 @@ class ConfigWritingTest extends ConfigTestCase
 
     /**
      * Write test provider.
-     *
-     * @return \Iterator
      */
     public static function writeTestProvider(): \Iterator
     {
@@ -137,8 +132,6 @@ class ConfigWritingTest extends ConfigTestCase
      *
      * @param string $fixture    Fixture
      * @param string $configName Config name
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('writeTestProvider')]
     public function testWritingWithoutExistingDestination(string $fixture, string $configName): void
@@ -152,6 +145,7 @@ class ConfigWritingTest extends ConfigTestCase
 
         $baseDirPath = $pathResolver->getBaseConfigDirPath();
         $baseConfigLocation = $pathResolver->getMatchingConfigLocation($baseDirPath, $configName);
+        $this->assertInstanceOf(\VuFind\Config\Location\ConfigLocationInterface::class, $baseConfigLocation);
 
         $destinationLocation = clone $baseConfigLocation;
         $destinationLocation->setBasePath($this->localDirPath);
@@ -169,8 +163,6 @@ class ConfigWritingTest extends ConfigTestCase
      *
      * @param string $fixture    Fixture
      * @param string $configName Config name
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('writeTestProvider')]
     public function testWritingWithExistingDestination(string $fixture, string $configName): void
@@ -185,6 +177,7 @@ class ConfigWritingTest extends ConfigTestCase
 
         $baseDirPath = $pathResolver->getBaseConfigDirPath();
         $baseConfigLocation = $pathResolver->getMatchingConfigLocation($baseDirPath, $configName);
+        $this->assertInstanceOf(\VuFind\Config\Location\ConfigLocationInterface::class, $baseConfigLocation);
 
         $destinationLocation = clone $baseConfigLocation;
         $destinationLocation->setBasePath($this->localDirPath);
@@ -196,6 +189,7 @@ class ConfigWritingTest extends ConfigTestCase
 
         $newConfigDir = $fixtureDir . '/new';
         $newConfigLocation = $pathResolver->getMatchingConfigLocation($newConfigDir, $configName);
+        $this->assertInstanceOf(\VuFind\Config\Location\ConfigLocationInterface::class, $newConfigLocation);
         $config = $configManager->loadConfigFromLocation($newConfigLocation);
         $configManager->writeConfig($destinationLocation, $config, $baseConfigLocation);
 
@@ -206,8 +200,6 @@ class ConfigWritingTest extends ConfigTestCase
 
     /**
      * Test writing when the base and destination locations are identical.
-     *
-     * @return void
      */
     public function testWritingWithIdenticalBaseAndDestination(): void
     {
@@ -235,8 +227,6 @@ class ConfigWritingTest extends ConfigTestCase
      * @param string $expected      Expected directory
      * @param string $actual        Actual directory
      * @param bool   $ignoreBackups If backup files should be ignored
-     *
-     * @return void
      */
     protected function assertDirsEqual(string $expected, string $actual, bool $ignoreBackups = false): void
     {
@@ -274,8 +264,6 @@ class ConfigWritingTest extends ConfigTestCase
      * Read file and clean up whitespaces.
      *
      * @param string $path File path
-     *
-     * @return string
      */
     protected function readFileAndNormalizeWhitespace(string $path): string
     {

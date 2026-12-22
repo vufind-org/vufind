@@ -58,8 +58,6 @@ class RecordCollection extends AbstractRecordCollection
 
     /**
      * If the results only provide a restricted view.
-     *
-     * @var bool
      */
     protected bool $restrictedView = false;
 
@@ -124,8 +122,6 @@ class RecordCollection extends AbstractRecordCollection
      * Set facets.
      *
      * @param array $facets Facet fields
-     *
-     * @return void
      */
     public function setFacets(array $facets): void
     {
@@ -160,8 +156,6 @@ class RecordCollection extends AbstractRecordCollection
      * Set if the results only provide a restricted view.
      *
      * @param bool $restrictedView If restricted view
-     *
-     * @return void
      */
     public function setRestrictedView(bool $restrictedView): void
     {

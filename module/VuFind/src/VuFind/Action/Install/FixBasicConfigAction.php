@@ -108,8 +108,6 @@ class FixBasicConfigAction extends AbstractInstallAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -143,8 +141,6 @@ class FixBasicConfigAction extends AbstractInstallAction
      * the initial config.ini file.
      *
      * Return null if no custom Solr URL can be found.
-     *
-     * @return ?string
      */
     protected function getSolrUrlFromImportConfig(): ?string
     {

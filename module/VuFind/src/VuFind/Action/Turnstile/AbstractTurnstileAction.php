@@ -80,8 +80,6 @@ abstract class AbstractTurnstileAction extends AbstractTemplateRenderingAction
 
     /**
      * Get the siteKey setting.
-     *
-     * @return string
      */
     protected function getSiteKey(): string
     {

@@ -53,8 +53,6 @@ class FixSslCertsAction extends AbstractInstallAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,
@@ -95,8 +93,6 @@ class FixSslCertsAction extends AbstractInstallAction
      * Switch to a specific SSL configuration.
      *
      * @param array $config Setting(s) to add to [Http] section of config.ini.
-     *
-     * @return void
      */
     protected function updateSslCertConfig($config): void
     {

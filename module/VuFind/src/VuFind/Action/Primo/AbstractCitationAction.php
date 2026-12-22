@@ -34,7 +34,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Action\Search\AbstractSearchAndResultsAction;
 use VuFind\ActionHelper\ForwardHelper;
 use VuFind\Application\CurrentContext;
-use VuFind\Config\ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\ContentBlock\BlockLoader;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\Service\PluginManager as DbServicePluginManager;
@@ -50,6 +50,7 @@ use VuFind\Search\ResultScroller;
 use VuFind\Search\SearchNormalizer;
 use VuFind\Search\SearchRunner;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Session\SessionContainerRegistry;
 use VuFind\View\Helper\Root\ResultFeed;
 use VuFindTheme\ThemeInfo;
 
@@ -73,7 +74,7 @@ abstract class AbstractCitationAction extends AbstractSearchAndResultsAction
      * @param RecommendPluginManager     $recommendPluginManager     Recommendation plugin manager
      * @param SearchMemory               $searchMemory               Search memoy
      * @param BlockLoader                $blockLoader                Content block loader
-     * @param ConfigManager              $configManager              Configuration manager
+     * @param ConfigManagerInterface     $configManager              Configuration manager
      * @param RecordRouter               $recordRouter               Record router
      * @param string                     $sessionId                  Session ID
      * @param SearchServiceInterface     $searchService              Search service
@@ -83,6 +84,7 @@ abstract class AbstractCitationAction extends AbstractSearchAndResultsAction
      * @param ThemeInfo                  $themeInfo                  Theme info
      * @param SearchHistory              $searchHistory              Search history
      * @param SearchOptionsPluginManager $searchOptionsPluginManager Search options plugin manager
+     * @param SessionContainerRegistry   $registry                   Registry for session containers
      * @param RecordLoader               $recordLoader               Record loader
      */
     public function __construct(
@@ -92,7 +94,7 @@ abstract class AbstractCitationAction extends AbstractSearchAndResultsAction
         RecommendPluginManager $recommendPluginManager,
         SearchMemory $searchMemory,
         BlockLoader $blockLoader,
-        ConfigManager $configManager,
+        ConfigManagerInterface $configManager,
         RecordRouter $recordRouter,
         #[Autowire(container: CurrentContext::class, service: 'SessionId')]
         string $sessionId,
@@ -106,6 +108,7 @@ abstract class AbstractCitationAction extends AbstractSearchAndResultsAction
         ThemeInfo $themeInfo,
         SearchHistory $searchHistory,
         SearchOptionsPluginManager $searchOptionsPluginManager,
+        SessionContainerRegistry $registry,
         protected RecordLoader $recordLoader,
     ) {
         parent::__construct(
@@ -125,6 +128,7 @@ abstract class AbstractCitationAction extends AbstractSearchAndResultsAction
             $themeInfo,
             $searchHistory,
             $searchOptionsPluginManager,
+            $registry,
         );
     }
 
@@ -133,8 +137,6 @@ abstract class AbstractCitationAction extends AbstractSearchAndResultsAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return mixed
      */
     #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     protected function performCitationSearch(

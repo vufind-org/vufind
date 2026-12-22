@@ -44,15 +44,11 @@ interface UserResourceEntityInterface extends EntityInterface
 {
     /**
      * Get identifier (returns null for an uninitialized or non-persisted object).
-     *
-     * @return ?int
      */
     public function getId(): ?int;
 
     /**
      * Get user.
-     *
-     * @return UserEntityInterface
      */
     public function getUser(): UserEntityInterface;
 
@@ -60,15 +56,11 @@ interface UserResourceEntityInterface extends EntityInterface
      * Set user.
      *
      * @param UserEntityInterface $user User
-     *
-     * @return static
      */
     public function setUser(UserEntityInterface $user): static;
 
     /**
      * Get resource.
-     *
-     * @return ResourceEntityInterface
      */
     public function getResource(): ResourceEntityInterface;
 
@@ -76,15 +68,11 @@ interface UserResourceEntityInterface extends EntityInterface
      * Set resource.
      *
      * @param ResourceEntityInterface $resource Resource
-     *
-     * @return static
      */
     public function setResource(ResourceEntityInterface $resource): static;
 
     /**
      * Get user list.
-     *
-     * @return ?UserListEntityInterface
      */
     public function getUserList(): ?UserListEntityInterface;
 
@@ -92,15 +80,11 @@ interface UserResourceEntityInterface extends EntityInterface
      * Set user list.
      *
      * @param ?UserListEntityInterface $list User list
-     *
-     * @return static
      */
     public function setUserList(?UserListEntityInterface $list): static;
 
     /**
      * Get notes.
-     *
-     * @return ?string
      */
     public function getNotes(): ?string;
 
@@ -108,15 +92,11 @@ interface UserResourceEntityInterface extends EntityInterface
      * Set notes.
      *
      * @param ?string $notes Notes associated with the resource
-     *
-     * @return static
      */
     public function setNotes(?string $notes): static;
 
     /**
      * Get saved date.
-     *
-     * @return DateTime
      */
     public function getSaved(): DateTime;
 
@@ -124,8 +104,6 @@ interface UserResourceEntityInterface extends EntityInterface
      * Set saved date.
      *
      * @param DateTime $dateTime Created date
-     *
-     * @return static
      */
     public function setSaved(DateTime $dateTime): static;
 }

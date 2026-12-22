@@ -95,8 +95,6 @@ class NamedList implements Countable, Iterator
 
     /**
      * Return count of elements.
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -107,8 +105,6 @@ class NamedList implements Countable, Iterator
 
     /**
      * Return current element value.
-     *
-     * @return mixed
      */
     public function current(): mixed
     {
@@ -127,8 +123,6 @@ class NamedList implements Countable, Iterator
 
     /**
      * Move to next element.
-     *
-     * @return void
      */
     public function next(): void
     {
@@ -137,8 +131,6 @@ class NamedList implements Countable, Iterator
 
     /**
      * Return true if the iterator is at a valid position.
-     *
-     * @return bool
      */
     public function valid(): bool
     {
@@ -147,8 +139,6 @@ class NamedList implements Countable, Iterator
 
     /**
      * Rewind iterator.
-     *
-     * @return void
      */
     public function rewind(): void
     {

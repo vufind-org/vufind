@@ -53,22 +53,16 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Selector for finding a complete channel.
-     *
-     * @var string
      */
     protected string $channelSelector = 'div.channel';
 
     /**
      * Selector for finding all visible items in a channel.
-     *
-     * @var string
      */
     protected string $visibleItemsSelector = 'li.channel-item:not(.hidden-batch-item)';
 
     /**
      * Get a reference to a standard channels home page.
-     *
-     * @return Element
      */
     protected function getChannelsHomePage(): Element
     {
@@ -81,8 +75,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
      * Get a reference to a standard record-based results page.
      *
      * @param string $id Record to look up
-     *
-     * @return Element
      */
     protected function getChannelsRecordPage(string $id = 'testsample1'): Element
     {
@@ -96,8 +88,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
      * Get a reference to a standard search results page.
      *
      * @param string $q Search to perform on Channels page
-     *
-     * @return Element
      */
     protected function getChannelsSearchPage(string $q = 'building:"weird_ids.mrc"'): Element
     {
@@ -109,15 +99,13 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testBasicRecord.
-     *
-     * @return Generator
      */
     public static function basicRecordProvider(): Generator
     {
         yield 'default config' => [6, []];
-        yield 'custom similaritems provider config' => [
+        yield 'custom SimilarItems provider config' => [
             5,
-            ['channels' => ['provider.similaritems' => ['itemsPerRow' => 5]]],
+            ['channels' => ['provider.SimilarItems' => ['itemsPerRow' => 5]]],
         ];
     }
 
@@ -126,8 +114,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param int   $expectedSimilarItems Expected count of visible items in first similar items channel
      * @param array $extraConfigs         Extra configurations to apply during the test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('basicRecordProvider')]
     public function testBasicRecord(int $expectedSimilarItems, array $extraConfigs = []): void
@@ -156,8 +142,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Make sure the search page works, channels exists, search.
-     *
-     * @return void
      */
     public function testBasicSearch(): void
     {
@@ -176,8 +160,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Add channels button.
-     *
-     * @return void
      */
     public function testAddChannels(): void
     {
@@ -204,8 +186,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Switch to search.
-     *
-     * @return void
      */
     public function testSwitchToSearch(): void
     {
@@ -233,8 +213,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testPopovers.
-     *
-     * @return \Iterator
      */
     public static function popoversProvider(): \Iterator
     {
@@ -263,7 +241,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
      * @param Element $page          Page element
      * @param string  $expectedTitle Expected title for popover
      *
-     * @return string
      * @throws Exception
      * @throws ExpectationFailedException
      */
@@ -289,8 +266,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $record2             ID of second record
      * @param string $title2              Title of second record
      * @param ?int   $record2ChannelIndex Index of channel containing second record (needed when $record1 === $record2)
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('popoversProvider')]
     public function testQuickLookPopovers(
@@ -330,15 +305,13 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
      */
     public static function deprecatedChannelProvider(): \Iterator
     {
-        yield 'New ILS Items' => ['newilsitems'];
+        yield 'New ILS Items' => ['NewILSItems'];
     }
 
     /**
      * Test deprecated channels.
      *
      * @param string $channel Name of channel to test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('deprecatedChannelProvider')]
     public function testDeprecatedChannel(string $channel): void
@@ -363,13 +336,11 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testILSChannel().
-     *
-     * @return \Iterator
      */
     public static function ilsChannelProvider(): \Iterator
     {
-        yield 'Recently Returned' => ['recentlyreturned', 'Recently Returned'];
-        yield 'Trending ILS Items' => ['trendingilsitems', 'Trending Items'];
+        yield 'Recently Returned' => ['RecentlyReturned', 'Recently Returned'];
+        yield 'Trending ILS Items' => ['TrendingILSItems', 'Trending Items'];
     }
 
     /**
@@ -379,8 +350,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
      * @param string $expectedTitle Expected channel title
      * @param string $bibId1        First test record to include in channel
      * @param string $bibId2        Second test record to include in channel
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('ilsChannelProvider')]
     public function testILSChannel(
@@ -414,8 +383,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test Solr-powered new items channel.
-     *
-     * @return void
      */
     public function testNewItemsChannel(): void
     {
@@ -426,7 +393,7 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
                         'cache_home_channels' => false,
                     ],
                     'source.Solr' => [
-                        'home' => ['newsearchitems'],
+                        'home' => ['NewSearchItems'],
                     ],
                 ],
             ],
@@ -442,8 +409,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test Random channel.
-     *
-     * @return void
      */
     public function testRandomChannel(): void
     {
@@ -454,7 +419,7 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
                         'cache_home_channels' => false,
                     ],
                     'source.Solr' => [
-                        'home' => ['random'],
+                        'home' => ['Random'],
                     ],
                 ],
             ],
@@ -472,8 +437,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Data provider for testDeepPaginationOfFacetsChannel().
-     *
-     * @return Generator
      */
     public static function deepPaginationProvider(): Generator
     {
@@ -489,8 +452,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
      *
      * @param int $itemsPerRow  Items per row setting to test
      * @param int $maxBatchSize Max batch size setting to test
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('deepPaginationProvider')]
     public function testDeepPaginationOfFacetsChannel(int $itemsPerRow = 6, int $maxBatchSize = 48): void
@@ -502,9 +463,9 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
                         'cache_home_channels' => false,
                     ],
                     'source.Solr' => [
-                        'home' => ['facets:provider.facets.home'],
+                        'home' => ['Facets:provider.Facets.home'],
                     ],
-                    'provider.facets.home' => [
+                    'provider.Facets.home' => [
                         'maxFieldsToSuggest' => 2,
                         'maxValuesToSuggestPerField' => 2,
                         'itemsPerRow' => $itemsPerRow,
@@ -560,8 +521,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test loading channels in the Similar Items tab.
-     *
-     * @return void
      */
     public function testSimilarItemsTab(): void
     {
@@ -582,8 +541,6 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
 
     /**
      * Test pagination of the AlphaBrowse channel.
-     *
-     * @return void
      */
     #[\VuFindTest\Attribute\HtmlValidation(false)]
     public function testAlphabrowsePagination(): void
@@ -591,12 +548,12 @@ class ChannelsTest extends \VuFindTest\Integration\MinkTestCase
         $this->changeConfigs(
             [
                 'channels' => [
-                    'source.Solr' => ['record' => ['alphabrowse']],
+                    'source.Solr' => ['record' => ['AlphaBrowse']],
                 ],
             ]
         );
         $channelUrl = $this->getVuFindUrl()
-            . '/Channels/Record?id=0000183626-0&source=Solr&layout=lightbox&channelProvider=alphabrowse';
+            . '/Channels/Record?id=0000183626-0&source=Solr&layout=lightbox&channelProvider=AlphaBrowse';
         $session = $this->getMinkSession();
 
         // Set up some helpful variables for use below:

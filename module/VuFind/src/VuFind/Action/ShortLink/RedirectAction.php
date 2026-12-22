@@ -77,8 +77,6 @@ class RedirectAction extends AbstractTemplateRenderingAction
      * Redirect to given URL by using a HTML meta redirect mechanism.
      *
      * @param string $url Redirect target
-     *
-     * @return ResponseInterface
      */
     protected function redirectViaHtml(string $url): ResponseInterface
     {
@@ -93,8 +91,6 @@ class RedirectAction extends AbstractTemplateRenderingAction
      * Redirect to given URL by using a HTTP header.
      *
      * @param string $url Redirect target
-     *
-     * @return ResponseInterface
      */
     protected function redirectViaHttp($url): ResponseInterface
     {
@@ -106,8 +102,6 @@ class RedirectAction extends AbstractTemplateRenderingAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,

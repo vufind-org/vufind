@@ -107,8 +107,6 @@ class ExtendedIniNormalizer
      * Load a language file into an array of lines, stripping UTF-8 BOM if necessary.
      *
      * @param string $filename File to load
-     *
-     * @return array
      */
     public function loadFileIntoArray(string $filename): array
     {
@@ -127,8 +125,6 @@ class ExtendedIniNormalizer
      * Normalize an array of lines from a file and return the result as a string.
      *
      * @param string[] $fileArray Array of lines to normalize
-     *
-     * @return string
      */
     public function normalizeArray(array $fileArray): string
     {
@@ -210,8 +206,6 @@ class ExtendedIniNormalizer
      *
      * @param string $filename Filename
      * @param string $filter   Filter
-     *
-     * @return bool
      */
     protected function filenameMatchesFilter(string $filename, string $filter): bool
     {
@@ -231,7 +225,6 @@ class ExtendedIniNormalizer
      * @param array  $lines    File contents
      * @param string $filename Filename
      *
-     * @return void
      * @throws \Exception
      */
     protected function checkFileFormat(array $lines, string $filename): void

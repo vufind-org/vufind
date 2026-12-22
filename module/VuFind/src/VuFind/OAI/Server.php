@@ -895,7 +895,7 @@ class Server
                 $params,
                 $currentCursor,
                 $listSize,
-                $nextCursorMark
+                $nextCursorMark ?? ''
             );
         } elseif ($params['cursor'] > 0) {
             // If we reached the end of the list but there is more than one page, we
@@ -1193,8 +1193,6 @@ class Server
      * Check if a DateTime was successfully created without errors or warnings.
      *
      * @param \DateTime|false $dt DateTime or false (return value of createFromFormat)
-     *
-     * @return bool
      */
     protected function dateTimeCreationSuccessful(\DateTime|false $dt): bool
     {

@@ -46,8 +46,6 @@ class EmailAddressValidatorTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Data provider for testValidation().
-     *
-     * @return Generator
      */
     public static function addressProvider(): Generator
     {
@@ -60,8 +58,6 @@ class EmailAddressValidatorTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $address        Address to check
      * @param bool   $expectedResult Expected result of validation
-     *
-     * @return void
      */
     #[DataProvider('addressProvider')]
     public function testValidation(string $address, bool $expectedResult): void

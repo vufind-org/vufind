@@ -30,6 +30,7 @@
 
 namespace VuFindTest\Search\Solr;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\I18n\Sorter;
 use VuFind\Search\Solr\HierarchicalFacetHelper;
 
@@ -151,8 +152,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Setup.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -164,8 +163,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
      * Tests for sortFacetList (default/count sort -- at present these should
      * make no changes to the input data and can thus both be tested in a single
      * test method).
-     *
-     * @return void
      */
     public function testSortFacetListDefault(): void
     {
@@ -190,8 +187,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Tests for sortFacetList (top level only, specified with boolean).
-     *
-     * @return void
      */
     public function testSortFacetListTopLevelBooleanTrue(): void
     {
@@ -208,8 +203,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Tests for sortFacetList (top level only, specified with string).
-     *
-     * @return void
      */
     public function testSortFacetListTopLevelStringConfig(): void
     {
@@ -226,8 +219,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Tests for sortFacetList (all levels, specified with boolean).
-     *
-     * @return void
      */
     public function testSortFacetListAllLevelsBooleanFalse(): void
     {
@@ -244,8 +235,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Tests for sortFacetList (all levels, specified with string).
-     *
-     * @return void
      */
     public function testSortFacetListAllLevelsStringConfig(): void
     {
@@ -262,8 +251,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Tests for sortFacetList (top level only by field value).
-     *
-     * @return void
      */
     public function testSortFacetListTopLevelByFieldValue(): void
     {
@@ -280,8 +267,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Tests for sortFacetList (all levels by field value).
-     *
-     * @return void
      */
     public function testSortFacetListAllLevelsByFieldValue(): void
     {
@@ -298,8 +283,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Tests for buildFacetArray.
-     *
-     * @return void
      */
     public function testBuildFacetArray(): void
     {
@@ -340,8 +323,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Tests for buildFacetArray with invalid values.
-     *
-     * @return void
      */
     public function testBuildFacetArrayInvalidValues(): void
     {
@@ -367,8 +348,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Tests for flattenFacetHierarchy.
-     *
-     * @return void
      */
     public function testFlattenFacetHierarchy(): void
     {
@@ -389,8 +368,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Tests for formatDisplayText.
-     *
-     * @return void
      */
     public function testFormatDisplayText(): void
     {
@@ -428,8 +405,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Tests for isDeepestFacetLevel.
-     *
-     * @return void
      */
     public function testIsDeepestFacetLevel(): void
     {
@@ -457,8 +432,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Tests for getFilterStringParts.
-     *
-     * @return void
      */
     public function testGetFilterStringParts(): void
     {
@@ -489,8 +462,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test hierarchical exclude filters.
-     *
-     * @return void
      */
     public function testHierarchicalExcludeFilters(): void
     {
@@ -561,8 +532,6 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test hierarchical facet filters.
-     *
-     * @return void
      */
     public function testHierarchicalFacetFilters(): void
     {
@@ -646,10 +615,8 @@ class HierarchicalFacetHelperTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Create mock options class.
-     *
-     * @return \PHPUnit\Framework\MockObject\MockObject
      */
-    protected function getMockOptions(): \PHPUnit\Framework\MockObject\MockObject
+    protected function getMockOptions(): MockObject&\VuFind\Search\Base\Options
     {
         return $this->createMock(\VuFind\Search\Base\Options::class);
     }

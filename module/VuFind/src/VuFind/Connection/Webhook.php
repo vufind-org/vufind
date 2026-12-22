@@ -59,8 +59,6 @@ class Webhook implements
      * @param string $url                Target URL (required for proper proxy setup for non-local addresses)
      * @param ?float $timeout            Request timeout in seconds (overrides configuration)
      * @param array  $successStatusCodes Array of status codes to treat as a successful post
-     *
-     * @return void
      */
     public function post(string $url, ?float $timeout = null, array $successStatusCodes = [200, 204]): void
     {

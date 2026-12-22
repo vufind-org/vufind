@@ -33,20 +33,27 @@
 
 namespace VuFind\AjaxHandler;
 
+use Exception;
 use Psr\Http\Message\ServerRequestInterface;
+use Psr\Log\LoggerAwareInterface;
+use Throwable;
+use VuFind\Exception\BadConfig;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\GetThis\GetThisLoader;
 use VuFind\Http\RouteHelper;
 use VuFind\I18n\Translator\TranslatorAwareInterface;
 use VuFind\ILS\Connection;
+use VuFind\ILS\Logic\AvailabilityStatus;
 use VuFind\ILS\Logic\AvailabilityStatusInterface;
 use VuFind\ILS\Logic\AvailabilityStatusManager;
 use VuFind\ILS\Logic\Holds;
+use VuFind\Log\LoggerAwareTrait;
 use VuFind\Session\Settings as SessionSettings;
 use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function array_map;
 use function array_unique;
+use function call_user_func;
 use function count;
 use function in_array;
 use function is_array;
@@ -69,10 +76,12 @@ use function is_string;
  */
 class GetItemStatuses extends AbstractBase implements
     TranslatorAwareInterface,
-    \VuFind\I18n\HasSorterInterface
+    \VuFind\I18n\HasSorterInterface,
+    LoggerAwareInterface
 {
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
     use \VuFind\I18n\HasSorterTrait;
+    use LoggerAwareTrait;
 
     /**
      * Constructor.
@@ -107,7 +116,7 @@ class GetItemStatuses extends AbstractBase implements
      *
      * @return array        Filtered version of $record
      */
-    protected function filterSuppressedLocations($record)
+    protected function filterSuppressedLocations(array $record): array
     {
         static $hideHoldings = false;
         if ($hideHoldings === false) {
@@ -128,10 +137,8 @@ class GetItemStatuses extends AbstractBase implements
      *
      * @param string $transPrefix Translation prefix
      * @param array  $list        List of values to translate
-     *
-     * @return array
      */
-    protected function translateList($transPrefix, $list)
+    protected function translateList(string $transPrefix, array $list): array
     {
         $transList = [];
         foreach ($list as $current) {
@@ -145,24 +152,26 @@ class GetItemStatuses extends AbstractBase implements
      * Support method for getItemStatuses() -- when presented with multiple values,
      * pick which one(s) to send back via AJAX.
      *
-     * @param array  $rawList     Array of values to choose from.
-     * @param string $mode        config.ini setting -- first, all or msg
-     * @param string $msg         Message to display if $mode == "msg"
-     * @param string $transPrefix Translator prefix to apply to values (false to omit translation of values)
-     *
-     * @return array
+     * @param array       $rawList     Array of values to choose from.
+     * @param string      $mode        config.ini setting -- first, all or msg
+     * @param string      $msg         Message to display if $mode == "msg"
+     * @param bool|string $transPrefix Translator prefix to apply to values (false to omit translation of values)
      */
-    protected function pickValue($rawList, $mode, $msg, $transPrefix = false)
-    {
+    protected function pickValue(
+        array $rawList,
+        string $mode,
+        string $msg,
+        false | string $transPrefix = false
+    ): array {
         // Make sure array contains only unique values:
         // array unique for multidimensional arrays due to callnumber array,
         // can be slow for larger/more complex arrays
         $list = array_map('unserialize', array_unique(array_map('serialize', $rawList)));
 
         // If we're in "first" mode, reduce list to first list value:
-        if ($mode == 'first' && count($list) > 0) {
+        if ($mode === 'first' && count($list) > 0) {
             $list = [$list[0]];
-        } elseif ($mode == 'msg' && count($list) > 1) {
+        } elseif ($mode === 'msg' && count($list) > 1) {
             // Message mode?  Return the specified message, translated to the
             // appropriate language.
             return [$this->translate($msg)];
@@ -175,12 +184,10 @@ class GetItemStatuses extends AbstractBase implements
      * Based on settings and the number of callnumbers, return callnumber handler
      * Use callnumbers before pickValue is run.
      *
-     * @param array  $list           Array of callnumbers.
-     * @param string $displaySetting config.ini setting -- first, all or msg
-     *
-     * @return string
+     * @param ?array  $list           Array of callnumbers.
+     * @param ?string $displaySetting config.ini setting -- first, all or msg
      */
-    protected function getCallnumberHandler($list = null, $displaySetting = null)
+    protected function getCallnumberHandler(?array $list = null, ?string $displaySetting = null): string
     {
         if ($displaySetting == 'msg' && count($list) > 1) {
             return false;
@@ -191,19 +198,24 @@ class GetItemStatuses extends AbstractBase implements
     /**
      * Reduce an array of service names to a human-readable string.
      *
-     * @param ServerRequestInterface $request     Request
-     * @param array                  $rawServices Names of available services
-     *
-     * @return string
+     * @param array $rawServices Names of available services
      */
-    protected function reduceServices(ServerRequestInterface $request, array $rawServices)
+    protected function reduceServices(array $rawServices): array
     {
         // Normalize, dedup and sort available services
         $normalize = function ($in) {
             return strtolower(preg_replace('/[^A-Za-z]/', '', $in));
         };
         $services = array_map($normalize, array_unique($rawServices));
-        $this->getSorter()->sort($services);
+        try {
+            $this->getSorter()->sort($services);
+        } catch (BadConfig $e) {
+            $this->logError(
+                'Could not get sorter : '
+                . $e->getMessage() . ' line ' . $e->getLine() . ' of file ' . $e->getFile(),
+                $e->getTrace()
+            );
+        }
 
         // Do we need to deal with a preferred service?
         $preferred = isset($this->config['Item_Status']['preferred_service'])
@@ -212,11 +224,7 @@ class GetItemStatuses extends AbstractBase implements
             $services = [$preferred];
         }
 
-        return $this->renderer->renderTemplateAsString(
-            $request,
-            'ajax/status-available-services.phtml',
-            ['services' => $services]
-        );
+        return $services;
     }
 
     /**
@@ -243,8 +251,6 @@ class GetItemStatuses extends AbstractBase implements
      * @param ServerRequestInterface $request           Request
      * @param string                 $callnumberSetting The callnumber mode setting
      * @param array                  $callnumbers       Callnumbers to render
-     *
-     * @return string
      */
     protected function renderCallnumbers(
         ServerRequestInterface $request,
@@ -280,29 +286,28 @@ class GetItemStatuses extends AbstractBase implements
      * Support method for getItemStatuses() -- process a single bibliographic record
      * for location settings other than "group".
      *
-     * @param ServerRequestInterface $request           Request
-     * @param array                  $record            Information on items linked to a single bib record
-     * @param string                 $locationSetting   The location mode setting used for pickValue()
-     * @param string                 $callnumberSetting The callnumber mode setting used for pickValue()
+     * @param array  $record            Information on items linked to a single bib record
+     * @param string $locationSetting   The location mode setting used for pickValue()
+     * @param string $callnumberSetting The callnumber mode setting used for pickValue()
      *
      * @return array{
      *     id: string,
      *     availability: string,
-     *     availability_message: string,
+     *     combinedAvailability: AvailabilityStatus,
+     *     services: array,
      *     location: string,
      *     locationList: bool,
      *     reserve: string,
      *     reserve_message: string,
-     *     callnumberHtml: string,
+     *     callnumber: string,
      *     getThisURL: string,
      * } Summarized availability information
      */
     protected function getItemStatus(
-        ServerRequestInterface $request,
-        $record,
-        $locationSetting,
-        $callnumberSetting
-    ) {
+        array $record,
+        string $locationSetting,
+        string $callnumberSetting
+    ): array {
         if (isset($this->getThisLoader)) {
             $itemIdParams = empty($record[0]['item_id']) ? [] : ['item_id' => $record[0]['item_id']];
             $getThisURL = $this->routeHelper->getUrlFromRoute(
@@ -348,25 +353,20 @@ class GetItemStatuses extends AbstractBase implements
         $combinedInfo = $this->availabilityStatusManager->combine($record);
         $combinedAvailability = $combinedInfo['availability'];
 
-        if (!empty($services)) {
-            $availabilityMessage = $this->reduceServices($request, $services);
-        } else {
-            $availabilityMessage = $this->getAvailabilityMessage($request, $combinedAvailability);
-        }
-
         $reserve = ($record[0]['reserve'] ?? 'N') === 'Y';
 
         // Send back the collected details:
         return [
             'id' => $record[0]['id'] ?? '',
             'availability' => $combinedAvailability->availabilityAsString(),
-            'availability_message' => $availabilityMessage,
+            'combinedAvailability' => $combinedAvailability,
+            'services' => $services,
             'location' => implode(",\t", $location),
             'locationList' => false,
             'reserve' => $reserve ? 'true' : 'false',
             'reserve_message'
                 => $this->translate($reserve ? 'on_reserve' : 'Not On Reserve'),
-            'callnumberHtml' => $this->renderCallnumbers($request, $callnumberSetting, $callNumber),
+            'callnumber' => $callNumber,
             'getThisURL' => $getThisURL,
         ];
     }
@@ -375,13 +375,21 @@ class GetItemStatuses extends AbstractBase implements
      * Support method for getItemStatuses() -- process a single bibliographic record
      * for "group" location setting.
      *
-     * @param ServerRequestInterface $request           Request,
-     * @param array                  $record            Information on items linked to a single bib record
-     * @param string                 $callnumberSetting The callnumber mode setting used for pickValue()
+     * @param array  $record            Information on items linked to a single bib record
+     * @param string $callnumberSetting The callnumber mode setting used for pickValue()
      *
-     * @return array                    Summarized availability information
+     * @return array{
+     *      id: string,
+     *      availability: string,
+     *      combinedAvailability: AvailabilityStatus,
+     *      location: string,
+     *      locationList: bool,
+     *      reserve: string,
+     *      reserve_message: string,
+     *      callnumber: null,
+     *  } Summarized availability information
      */
-    protected function getItemStatusGroup(ServerRequestInterface $request, $record, $callnumberSetting)
+    protected function getItemStatusGroup(array $record, string $callnumberSetting): array
     {
         // Summarize call number, location and availability info across all items:
         $locations = [];
@@ -394,7 +402,100 @@ class GetItemStatuses extends AbstractBase implements
         if (isset($this->getThisLoader)) {
             $this->getThisLoader->setItems($record);
         }
-        // Build list split out by location:
+
+        $locationList = $this->getLocationList($locations, $callnumberSetting, $record[0]['id']);
+
+        // Get combined availability
+        $combinedInfo = $this->availabilityStatusManager->combine($record);
+        $combinedAvailability = $combinedInfo['availability'];
+
+        $reserve = ($record[0]['reserve'] ?? 'N') === 'Y';
+
+        // Send back the collected details:
+        return [
+            'id' => $record[0]['id'],
+            'availability' => $combinedAvailability->availabilityAsString(),
+            'combinedAvailability' => $combinedAvailability,
+            'location' => false,
+            'locationList' => $locationList,
+            'reserve' => $reserve ? 'true' : 'false',
+            'reserve_message'
+                => $this->translate($reserve ? 'on_reserve' : 'Not On Reserve'),
+            'callnumber' => null,
+        ];
+    }
+
+    /**
+     * Support method for getItemStatuses() -- process a failed record.
+     *
+     * @param array $record Information on items linked to a single bib record
+     *
+     * @return array{
+     *       id: string,
+     *       error: string,
+     *       availability: string,
+     *       location: string,
+     *       locationList: bool,
+     *       reserve: string,
+     *       reserve_message: string,
+     *       callnumber: null,
+     *   } Summarized availability information
+     */
+    protected function getItemStatusError(array $record): array
+    {
+        return [
+            'id' => $record[0]['id'],
+            'error' => $this->translate($record[0]['error']),
+            'availability' => false,
+            'location' => false,
+            'locationList' => [],
+            'reserve' => false,
+            'reserve_message' => '',
+            'callnumber' => null,
+        ];
+    }
+
+    /**
+     * Get full item status data to pass for rendering.
+     *
+     * @param array $record       Record
+     * @param array $simpleStatus Simple status result
+     * @param array $values       Additional values for the template
+     */
+    protected function getFullStatusData(array $record, array $simpleStatus, array $values = []): array
+    {
+        // Default case: no extra holdings fields are shown
+        $holdingsTextFieldsToShow = [];
+
+        if ($this->config['Item_Status']['include_holdings_text_fields'] ?? false) {
+            // If we are showing additional holdings text fields, the set of fields shown is
+            // either config.ini's displayed_holdings_text_fields[] (if set), or the set of
+            // all fields reported by the ILS driver otherwise.
+            $holdingsTextFieldsToShow = $this->config['Item_Status']['displayed_holdings_text_fields']
+                ?? $this->ils->getHoldingsTextFieldNames();
+        }
+
+        return array_merge(
+            [
+                'getThisLoader' => $this->getThisLoader,
+                'statusItems' => $record,
+                'simpleStatus' => $simpleStatus,
+                'callnumberHandler' => $this->getCallnumberHandler(),
+                'holdingsTextFieldNames' => $holdingsTextFieldsToShow,
+            ],
+            $values
+        );
+    }
+
+    /**
+     * Build list split out by location.
+     *
+     * @param array   $locations         Available locations
+     * @param string  $callnumberSetting Callnumber setting
+     * @param ?string $id                Holding id
+     */
+    public function getLocationList(array $locations, string $callnumberSetting, ?string $id): array
+    {
         $locationList = [];
         foreach ($locations as $location => $details) {
             // Determine call number string based on findings:
@@ -410,10 +511,11 @@ class GetItemStatuses extends AbstractBase implements
                 isset($this->getThisLoader)
                 && !$this->getThisLoader->isOnlineResource($locationStatus['item_id'] ?? null)
             ) {
-                $itemIdParams = empty($locationStatus['item_id']) ? [] : ['item_id' => $locationStatus['item_id']];
+                $itemIdParams = empty($locationStatus['item_id']) ? []
+                    : ['item_id' => $locationStatus['item_id']];
                 $getThisURL = $this->routeHelper->getUrlFromRoute(
                     'record-getthis',
-                    ['id' => $record[0]['id'] ?? null],
+                    ['id' => $id ?? null],
                     $itemIdParams
                 );
             } else {
@@ -423,111 +525,164 @@ class GetItemStatuses extends AbstractBase implements
             $locationInfo = [
                 'availability' => $locationStatus['availability'],
                 'location' => $this->translateWithPrefix('location_', $location),
-                'callnumberHtml' =>
-                    $this->renderCallnumbers($request, $callnumberSetting, $locationCallnumbers),
+                'locationCallnumbers' => $locationCallnumbers,
                 'getThisURL' => $getThisURL,
             ];
             $locationList[] = $locationInfo;
         }
-
-        // Get combined availability
-        $combinedInfo = $this->availabilityStatusManager->combine($record);
-        $combinedAvailability = $combinedInfo['availability'];
-
-        $reserve = ($record[0]['reserve'] ?? 'N') === 'Y';
-
-        // Send back the collected details:
-        return [
-            'id' => $record[0]['id'],
-            'availability' => $combinedAvailability->availabilityAsString(),
-            'availability_message' => $this->getAvailabilityMessage($request, $combinedAvailability),
-            'location' => false,
-            'locationList' => $this->renderer
-                ->renderTemplateAsString($request, 'ajax/itemLocationList', ['locationList' => $locationList]),
-            'reserve' => $reserve ? 'true' : 'false',
-            'reserve_message'
-                => $this->translate($reserve ? 'on_reserve' : 'Not On Reserve'),
-            'callnumberHtml' => false,
-        ];
+        return $locationList;
     }
 
     /**
-     * Support method for getItemStatuses() -- process a failed record.
+     * Sort statuses according to given config (by default it come from config.ini).
      *
-     * @param array  $record Information on items linked to a single bib record
-     * @param string $msg    Availability message
-     *
-     * @return array Summarized availability information
+     * @param array[]             $holdings      The holdings to sort
+     * @param array<string,mixed> $sortingFields Config on how to sort the fields
+     *                                           (first values are prioritized for sorting)
      */
-    protected function getItemStatusError($record, $msg = '')
+    protected function sortStatuses(array &$holdings, array $sortingFields): void
     {
-        return [
-            'id' => $record[0]['id'],
-            'error' => $this->translate($record[0]['error']),
-            'availability' => false,
-            'availability_message' => $msg,
-            'location' => false,
-            'locationList' => [],
-            'reserve' => false,
-            'reserve_message' => '',
-            'callnumber' => false,
-        ];
+        usort($holdings, function ($a, $b) use ($sortingFields) {
+            foreach ($sortingFields as $field => $order) {
+                if (isset($a[$field], $b[$field])) {
+                    $result = $a[$field] <=> $b[$field];
+                } elseif (method_exists($this, $field)) {
+                    if (!str_ends_with('SortCallback', $field)) {
+                        $message = 'Sorting method used for sorting statuses has to have a name ' .
+                            'ending with SortCallback "' . htmlentities($field) . '" does not.';
+                        $this->logError($message);
+                    }
+                    try {
+                        $result = call_user_func([$this, $field], $a, $b);
+                    } catch (Throwable $e) {
+                        $this->logError(
+                            'An error happened during call to function "' . $field . '" : '
+                            . $e->getMessage() . ' line ' . $e->getLine() . ' of file ' . $e->getFile()
+                        );
+                        continue;
+                    }
+                } else {
+                    continue;
+                }
+                if ($result === 0) {
+                    continue;
+                }
+                return $order !== 'descending' ? $result : -$result;
+            }
+            return 0;
+        });
     }
 
     /**
-     * Get a message for availability status.
+     * Parse a single record.
      *
-     * @param ServerRequestInterface      $request      Request
-     * @param AvailabilityStatusInterface $availability Availability Status
-     *
-     * @return string
+     * @param array  $ids               Request ids
+     * @param array  $record            Record to parse
+     * @param string $callnumberSetting Setting for callnumber
+     * @param string $locationSetting   Setting for location
+     * @param bool   $attachRecord      Whether to attach the record in the array
      */
-    protected function getAvailabilityMessage(
-        ServerRequestInterface $request,
-        AvailabilityStatusInterface $availability
-    ): string {
-        return $this->renderer->renderTemplateAsString(
-            $request,
-            'ajax/status.phtml',
-            ['availabilityStatus' => $availability]
-        );
-    }
-
-    /**
-     * Render full item status.
-     *
-     * @param ServerRequestInterface $request      Request
-     * @param array                  $record       Record
-     * @param array                  $simpleStatus Simple status result
-     * @param array                  $values       Additional values for the template
-     *
-     * @return string
-     */
-    protected function renderFullStatus(ServerRequestInterface $request, $record, $simpleStatus, array $values = [])
-    {
-        // Default case: no extra holdings fields are shown
-        $holdingsTextFieldsToShow = [];
-
-        if ($this->config['Item_Status']['include_holdings_text_fields'] ?? false) {
-            // If we are showing additional holdings text fields, the set of fields shown is
-            // either config.ini's displayed_holdings_text_fields[] (if set), or the set of
-            // all fields reported by the ILS driver otherwise.
-            $holdingsTextFieldsToShow = $this->config['Item_Status']['displayed_holdings_text_fields']
-                ?? $this->ils->getHoldingsTextFieldNames();
+    protected function parseRecordStatusFromIlsData(
+        array $ids,
+        array $record,
+        string $callnumberSetting,
+        string $locationSetting,
+        bool $attachRecord = false
+    ): array {
+        if (is_array($sortConfig = $this->config['Record']['getStatusesSorting'] ?? null)) {
+            $this->sortStatuses($record, $sortConfig);
         }
 
-        $values = array_merge(
-            [
-                'getThisLoader' => $this->getThisLoader,
-                'statusItems' => $record,
-                'simpleStatus' => $simpleStatus,
-                'callnumberHandler' => $this->getCallnumberHandler(),
-                'holdingsTextFieldNames' => $holdingsTextFieldsToShow,
-            ],
-            $values
-        );
+        // Check for errors
+        if (!empty($record[0]['error'])) {
+            $current = $this->getItemStatusError($record);
+        } elseif ($locationSetting === 'group') {
+            $current = $this->getItemStatusGroup(
+                $record,
+                $callnumberSetting
+            );
+        } else {
+            $current = $this->getItemStatus(
+                $record,
+                $locationSetting,
+                $callnumberSetting
+            );
+        }
 
-        return $this->renderer->renderTemplateAsString($request, 'ajax/status-full.phtml', $values);
+        $current['record_number'] = array_search($current['id'], $ids);
+
+        if ($attachRecord) {
+            $current['record'] = $record;
+        }
+
+        return $current;
+    }
+
+    /**
+     * Parse the data returned by the ILS.
+     *
+     * @param array  $ids               Ids from the request
+     * @param array  $records           Records from the ILS
+     * @param string $callnumberSetting Setting for callnumber
+     * @param mixed  $locationSetting   Setting for location
+     * @param bool   $attachRecord      Whether to attach the record in the array
+     */
+    public function parseRecordsStatusesFromIlsData(
+        array $ids,
+        array $records,
+        string $callnumberSetting,
+        string $locationSetting,
+        bool $attachRecord = false
+    ): array {
+        // In order to detect IDs missing from the status response, create an
+        // array with a key for every requested ID. We will clear keys as we
+        // encounter IDs in the response -- anything left will be problems that
+        // need special handling.
+        $missingIds = array_flip($ids);
+
+        // Loop through all the status information that came back
+        $statuses = [];
+        foreach ($records as $record) {
+            // Filter out suppressed locations:
+            $record = $this->filterSuppressedLocations($record);
+
+            // Skip empty records:
+            if (empty($record)) {
+                continue;
+            }
+            $current = $this->parseRecordStatusFromIlsData(
+                $ids,
+                $record,
+                $callnumberSetting,
+                $locationSetting,
+                $attachRecord
+            );
+            $statuses[] = $current;
+
+            // The current ID is not missing -- remove it from the missing list.
+            unset($missingIds[$current['id']]);
+        }
+
+        // If any IDs were missing, send back appropriate dummy data
+        foreach ($missingIds as $missingId => $recordNumber) {
+            $status = [
+                'id' => (string)$missingId, // array_flip may have converted to int
+                'availability' => 'false',
+                'location' => $this->translate('Unknown'),
+                'locationList' => false,
+                'reserve' => 'false',
+                'reserve_message' => $this->translate('Not On Reserve'),
+                'callnumber' => '',
+                'missing_data' => true,
+                'record_number' => $recordNumber,
+            ];
+            if ($attachRecord) {
+                $status['record'] = [];
+            }
+
+            $statuses[] = $status;
+        }
+        return $statuses;
     }
 
     /**
@@ -536,6 +691,7 @@ class GetItemStatuses extends AbstractBase implements
      * @param ServerRequestInterface $request Request
      *
      * @return array [response data, HTTP status code]
+     * @throws Exception
      */
     public function handleRequest(ServerRequestInterface $request): array
     {
@@ -565,82 +721,77 @@ class GetItemStatuses extends AbstractBase implements
             $results = [];
         }
 
-        // In order to detect IDs missing from the status response, create an
-        // array with a key for every requested ID. We will clear keys as we
-        // encounter IDs in the response -- anything left will be problems that
-        // need special handling.
-        $missingIds = array_flip($ids);
-
         // Load callnumber and location settings:
         $callnumberSetting = $this->config['Item_Status']['multiple_call_nos'] ?? 'msg';
         $locationSetting = $this->config['Item_Status']['multiple_locations'] ?? 'msg';
         $showFullStatus = $this->config['Item_Status']['show_full_status'] ?? false;
 
-        // Loop through all the status information that came back
-        $statuses = [];
-        foreach ($results as $recordNumber => $record) {
-            // Filter out suppressed locations:
-            $record = $this->filterSuppressedLocations($record);
+        $statuses = $this->parseRecordsStatusesFromIlsData(
+            $ids,
+            $results,
+            $callnumberSetting,
+            $locationSetting,
+            $showFullStatus
+        );
 
-            // Skip empty records:
-            if (count($record)) {
-                // Check for errors
-                if (!empty($record[0]['error'])) {
+        foreach ($statuses as $i => $status) {
+            // If a full status display has been requested and no errors were
+            // encountered, append the HTML:
+            if ($showFullStatus && empty($status['record'][0]['error'])) {
+                $fullStatusData = $this->getFullStatusData(
+                    $status['record'],
+                    $status,
+                    compact('searchId'),
+                );
+                $statuses[$i]['full_status'] = $this->renderer->renderTemplateAsString(
+                    $request,
+                    'ajax/status-full.phtml',
+                    $fullStatusData
+                );
+                unset($statuses[$i]['record']);
+            }
+            if (!empty($status['services'])) {
+                $statuses[$i]['availability_message'] = $this->renderer->renderTemplateAsString(
+                    $request,
+                    'ajax/status-available-services.phtml',
+                    ['services' => $this->reduceServices($status['services'])]
+                );
+            } else {
+                if (!empty($status['combinedAvailability'])) {
+                    $availabilityMessageData =  ['availabilityStatus' => $status['combinedAvailability']];
+                } else {
                     $unknownStatus = $this->availabilityStatusManager->createAvailabilityStatus(
                         AvailabilityStatusInterface::STATUS_UNKNOWN
                     );
-                    $current = $this
-                        ->getItemStatusError(
-                            $record,
-                            $this->getAvailabilityMessage($request, $unknownStatus)
-                        );
-                } elseif ($locationSetting === 'group') {
-                    $current = $this->getItemStatusGroup(
-                        $request,
-                        $record,
-                        $callnumberSetting
-                    );
-                } else {
-                    $current = $this->getItemStatus(
-                        $request,
-                        $record,
-                        $locationSetting,
-                        $callnumberSetting
-                    );
+                    $availabilityMessageData = ['availabilityStatus' => $unknownStatus];
                 }
-                // If a full status display has been requested and no errors were
-                // encountered, append the HTML:
-                if ($showFullStatus && empty($record[0]['error'])) {
-                    $current['full_status'] = $this->renderFullStatus(
-                        $request,
-                        $record,
-                        $current,
-                        compact('searchId', 'current'),
-                    );
-                }
-                $current['record_number'] = array_search($current['id'], $ids);
-                $statuses[] = $current;
-
-                // The current ID is not missing -- remove it from the missing list.
-                unset($missingIds[$current['id']]);
+                $statuses[$i]['availability_message'] = $this->renderer->renderTemplateAsString(
+                    $request,
+                    'ajax/status.phtml',
+                    $availabilityMessageData
+                );
             }
-        }
-
-        // If any IDs were missing, send back appropriate dummy data
-        foreach ($missingIds as $missingId => $recordNumber) {
-            $availabilityStatus = $this->availabilityStatusManager->createAvailabilityStatus(false);
-            $statuses[] = [
-                'id'                   => (string)$missingId, // array_flip may have converted to int
-                'availability'         => 'false',
-                'availability_message' => $this->getAvailabilityMessage($request, $availabilityStatus),
-                'location'             => $this->translate('Unknown'),
-                'locationList'         => false,
-                'reserve'              => 'false',
-                'reserve_message'      => $this->translate('Not On Reserve'),
-                'callnumber'           => '',
-                'missing_data'         => true,
-                'record_number'        => $recordNumber,
-            ];
+            if (!empty($status['locationList'])) {
+                foreach ($status['locationList'] as $location => $value) {
+                    $status['locationList'][$location]['callnumberHtml'] = $this->renderCallnumbers(
+                        $request,
+                        $callnumberSetting,
+                        $status['locationList'][$location]['locationCallnumbers']
+                    );
+                }
+                $statuses[$i]['locationList'] = $this->renderer->renderTemplateAsString(
+                    $request,
+                    'ajax/itemLocationList',
+                    ['locationList' => $status['locationList']]
+                );
+            }
+            $statuses[$i]['callnumberHtml'] = empty($status['callnumber'])
+                ? false
+                : $this->renderCallnumbers(
+                    $request,
+                    $callnumberSetting,
+                    $status['callnumber']
+                );
         }
 
         // Done

@@ -51,8 +51,6 @@ interface HandlerInterface
      * Initialize the handler.
      *
      * @param array $config Online payment configuration
-     *
-     * @return void
      */
     public function init(array $config): void;
 
@@ -68,8 +66,6 @@ interface HandlerInterface
      * @param int                 $amount        Amount (excluding service fee)
      * @param array               $fines         Fines data
      * @param string              $paymentParam  Payment status URL parameter
-     *
-     * @return Response
      *
      * @throws PaymentException
      */

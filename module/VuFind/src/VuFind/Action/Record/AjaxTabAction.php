@@ -34,7 +34,7 @@ namespace VuFind\Action\Record;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Application\CurrentContext;
-use VuFind\Config\ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Record\Loader as RecordLoader;
 use VuFind\Record\Router as RecordRouter;
@@ -59,22 +59,22 @@ class AjaxTabAction extends AbstractRecordAction
     /**
      * Constructor.
      *
-     * @param SearchMemory         $searchMemory     Search memory
-     * @param TabManager           $tabManager       Tab manager
-     * @param ?UserEntityInterface $currentUser      Current user
-     * @param ConfigManager        $configManager    Configuration manager
-     * @param RecordLoader         $recordLoader     Record loader
-     * @param RecordRouter         $recordRouter     Record router
-     * @param ResultScroller       $resultScroller   Result scroller
-     * @param array                $config           VuFind configuration
-     * @param GlobalsContainer     $globalsContainer Global data container
+     * @param SearchMemory           $searchMemory     Search memory
+     * @param TabManager             $tabManager       Tab manager
+     * @param ?UserEntityInterface   $currentUser      Current user
+     * @param ConfigManagerInterface $configManager    Configuration manager
+     * @param RecordLoader           $recordLoader     Record loader
+     * @param RecordRouter           $recordRouter     Record router
+     * @param ResultScroller         $resultScroller   Result scroller
+     * @param array                  $config           VuFind configuration
+     * @param GlobalsContainer       $globalsContainer Global data container
      */
     public function __construct(
         SearchMemory $searchMemory,
         TabManager $tabManager,
         #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
         ?UserEntityInterface $currentUser,
-        ConfigManager $configManager,
+        ConfigManagerInterface $configManager,
         RecordLoader $recordLoader,
         RecordRouter $recordRouter,
         ResultScroller $resultScroller,
@@ -99,8 +99,6 @@ class AjaxTabAction extends AbstractRecordAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,

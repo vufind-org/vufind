@@ -37,7 +37,7 @@ use VuFind\ActionHelper\FlashMessagesHelper;
 use VuFind\ActionHelper\LoginHelper;
 use VuFind\ActionHelper\UserContentHelper;
 use VuFind\Application\CurrentContext;
-use VuFind\Config\ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Exception\Forbidden as ForbiddenException;
 use VuFind\Record\Loader as RecordLoader;
@@ -63,22 +63,22 @@ class AddTagAction extends AbstractRecordAction
     /**
      * Constructor.
      *
-     * @param SearchMemory         $searchMemory   Search memory
-     * @param TabManager           $tabManager     Tab manager
-     * @param ?UserEntityInterface $currentUser    Current user
-     * @param ConfigManager        $configManager  Configuration manager
-     * @param RecordLoader         $recordLoader   Record loader
-     * @param RecordRouter         $recordRouter   Record router
-     * @param ResultScroller       $resultScroller Result scroller
-     * @param array                $config         VuFind configuration
-     * @param TagsService          $tagsService    Tags service
+     * @param SearchMemory           $searchMemory   Search memory
+     * @param TabManager             $tabManager     Tab manager
+     * @param ?UserEntityInterface   $currentUser    Current user
+     * @param ConfigManagerInterface $configManager  Configuration manager
+     * @param RecordLoader           $recordLoader   Record loader
+     * @param RecordRouter           $recordRouter   Record router
+     * @param ResultScroller         $resultScroller Result scroller
+     * @param array                  $config         VuFind configuration
+     * @param TagsService            $tagsService    Tags service
      */
     public function __construct(
         SearchMemory $searchMemory,
         TabManager $tabManager,
         #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
         ?UserEntityInterface $currentUser,
-        ConfigManager $configManager,
+        ConfigManagerInterface $configManager,
         RecordLoader $recordLoader,
         RecordRouter $recordRouter,
         ResultScroller $resultScroller,
@@ -103,8 +103,6 @@ class AddTagAction extends AbstractRecordAction
      *
      * @param ServerRequestInterface $request  Server request
      * @param ResponseInterface      $response Response
-     *
-     * @return ResponseInterface
      */
     public function action(
         ServerRequestInterface $request,

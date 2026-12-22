@@ -32,6 +32,7 @@
 namespace VuFind\ILS\Driver;
 
 use VuFind\Exception\ILS as ILSException;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function array_key_exists;
 use function is_callable;
@@ -84,6 +85,7 @@ abstract class AbstractMultiDriver extends AbstractBase implements \Psr\Log\Logg
      * @param \VuFind\Config\ConfigManagerInterface $configManager Configuration manager
      * @param PluginManager                         $driverManager ILS driver manager
      */
+    #[Autowire]
     public function __construct(
         protected \VuFind\Config\ConfigManagerInterface $configManager,
         protected PluginManager $driverManager

@@ -44,8 +44,6 @@ class AccessTokenRepositoryTest extends AbstractTokenRepositoryTestCase
 {
     /**
      * Test access token repository.
-     *
-     * @return void
      */
     public function testAccessTokenRepository(): void
     {
@@ -91,8 +89,6 @@ class AccessTokenRepositoryTest extends AbstractTokenRepositoryTestCase
 
     /**
      * Test persisting wrong type of token.
-     *
-     * @return void
      */
     public function testPersistInvalidTokenClass(): void
     {

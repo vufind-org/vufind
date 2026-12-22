@@ -46,8 +46,6 @@ class SpecBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test the spec builder.
-     *
-     * @return void
      */
     public function testBuilder(): void
     {

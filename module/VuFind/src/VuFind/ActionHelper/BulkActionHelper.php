@@ -34,7 +34,7 @@ use Laminas\Session\ManagerInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\ActionHelper\PluginManager as HelperPluginManager;
-use VuFind\Config\ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\Export;
 use VuFind\Feature\BulkActionTrait;
 use VuFind\Http\RouteHelper;
@@ -63,7 +63,7 @@ class BulkActionHelper implements HelperInterface
      * @param ManagerInterface        $sessionManager Session manager
      * @param RouteHelper             $routeHelper    Route helper
      * @param Export                  $export         Export handler
-     * @param ConfigManager           $configManager  Config manager
+     * @param ConfigManagerInterface  $configManager  Config manager
      * @param ContextHelper           $contextHelper  Context helper
      * @param UrlHelper               $urlHelper      URL helper
      * @param RedirectHelper          $redirectHelper Redirect helper
@@ -73,7 +73,7 @@ class BulkActionHelper implements HelperInterface
         protected ManagerInterface $sessionManager,
         protected RouteHelper $routeHelper,
         protected Export $export,
-        protected ConfigManager $configManager,
+        protected ConfigManagerInterface $configManager,
         #[Autowire(container: HelperPluginManager::class)]
         protected ContextHelper $contextHelper,
         #[Autowire(container: HelperPluginManager::class)]
@@ -92,8 +92,6 @@ class BulkActionHelper implements HelperInterface
      * 'error', or null for none)
      * @param string|array|null      $flashMsg           Flash message to set (ignored if namespace null)
      * @param bool                   $redirectInLightbox If the redirects are performed even if in lightbox
-     *
-     * @return ?ResponseInterface
      */
     public function redirectToSource(
         ServerRequestInterface $request,
@@ -136,8 +134,6 @@ class BulkActionHelper implements HelperInterface
 
     /**
      * Get cart followup session container.
-     *
-     * @return Container
      */
     public function getCartFollowupSession(): Container
     {
@@ -148,8 +144,6 @@ class BulkActionHelper implements HelperInterface
      * Get selected ids.
      *
      * @param ServerRequestInterface $request Request
-     *
-     * @return array
      */
     public function getSelectedIds(ServerRequestInterface $request): array
     {

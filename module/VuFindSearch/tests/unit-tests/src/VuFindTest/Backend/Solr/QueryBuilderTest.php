@@ -96,8 +96,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $input  Query input
      * @param string $output Expected builder output
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('normalizationProvider')]
     public function testNormalization(string $input, string $output): void
@@ -111,8 +109,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Return array of [test query, expected result] arrays.
-     *
-     * @return array
      */
     protected function getQuestionTests(): array
     {
@@ -150,8 +146,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
      * @param QueryBuilder $qb      Query builder
      * @param string       $handler Search handler: dismax|edismax|standard
      * @param array        $test    Test to run
-     *
-     * @return void
      */
     protected function runBasicQuestionTest(QueryBuilder $qb, string $handler, array $test): void
     {
@@ -182,8 +176,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
      * @param QueryBuilder $qb      Query builder
      * @param string       $handler Search handler: dismax|edismax|standard
      * @param array        $test    Test to run
-     *
-     * @return void
      */
     protected function runAdvancedQuestionTest(QueryBuilder $qb, string $handler, array $test): void
     {
@@ -210,8 +202,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
      *
      * @param array  $builderParams Parameters for QueryBuilder constructor
      * @param string $handler       Search handler: dismax|edismax|standard
-     *
-     * @return void
      */
     protected function runQuestionTests(array $builderParams, string $handler): void
     {
@@ -226,8 +216,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generation with a query handler.
-     *
-     * @return void
      */
     public function testQueryHandler(): void
     {
@@ -241,8 +229,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generation with a query handler with regular dismax.
-     *
-     * @return void
      */
     public function testQueryHandlerWithDismax(): void
     {
@@ -256,8 +242,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generation with a query handler with edismax.
-     *
-     * @return void
      */
     public function testQueryHandlerWithEdismax(): void
     {
@@ -272,8 +256,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
     /**
      * Test that the appropriate handler gets called for a quoted search when exact
      * settings are enabled.
-     *
-     * @return void
      */
     public function testExactQueryHandler(): void
     {
@@ -303,8 +285,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generation with a query handler with a filter set and DisMax settings.
-     *
-     * @return void
      */
     public function testQueryHandlerWithFilterQueryAndDisMax(): void
     {
@@ -321,8 +301,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generation with a query handler with a filter set and no DisMax settings.
-     *
-     * @return void
      */
     public function testQueryHandlerWithFilterQueryAndNoDisMax(): void
     {
@@ -340,8 +318,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
     /**
      * Test generation with a query handler with a filter set and no DisMax settings
      * when the query is "all records".
-     *
-     * @return void
      */
     public function testMatchAllQueryWithFilterQueryAndNoDisMax(): void
     {
@@ -361,8 +337,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
      * is set, and a query contains advanced syntax, VuFind manipulates the query
      * to trigger the boost and sets hl.q to prevent the highlighter from matching
      * the wrong words.
-     *
-     * @return void
      */
     public function testHlQ(): void
     {
@@ -388,8 +362,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generation with highlighting, using the setFieldsToHighlight() method.
-     *
-     * @return void
      */
     public function testSetFieldsToHighlight(): void
     {
@@ -429,8 +401,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generation with spelling, using the setCreateSpellingQuery() method.
-     *
-     * @return void
      */
     public function testSetCreateSpellingQuery(): void
     {
@@ -460,8 +430,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generation from a QueryGroup.
-     *
-     * @return void
      */
     public function testQueryGroup(): void
     {
@@ -491,8 +459,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generation from a QueryGroup with advanced syntax.
-     *
-     * @return void
      */
     public function testQueryGroupWithAdvancedSyntax(): void
     {
@@ -526,8 +492,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generation with multiple quoted phrases.
-     *
-     * @return void
      */
     public function testMultipleQuotedPhrases(): void
     {
@@ -550,8 +514,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generation with mix of quoted and unquoted phrases.
-     *
-     * @return void
      */
     public function testMixedQuotedPhrases(): void
     {
@@ -574,8 +536,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test generation with mix of quoted and unquoted phrases.
-     *
-     * @return void
      */
     public function testMixedQuotedPhrasesWithEscapedQuote(): void
     {
@@ -598,8 +558,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testIndividualQueryHandlerWithGlobalExtraParams().
-     *
-     * @return Iterator
      */
     public static function globalExtraParamsIndividualQueryDataProvider(): Iterator
     {
@@ -776,8 +734,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
      * @param ?array $globalExtraParams Global extra parameters
      * @param array  $expected1         First set of expected fields
      * @param array  $expected2         Second set of expected fields
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('globalExtraParamsIndividualQueryDataProvider')]
     public function testIndividualQueryHandlerWithGlobalExtraParams(
@@ -825,8 +781,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Data provider for testGroupedQueryHandlerWithGlobalExtraParams().
-     *
-     * @return Iterator
      */
     public static function globalExtraParamsGroupedQueryDataProvider(): Iterator
     {
@@ -901,8 +855,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
      *
      * @param array $globalExtraParams Global extra parameters
      * @param array $expectedFields    Expected fields
-     *
-     * @return void
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('globalExtraParamsGroupedQueryDataProvider')]
     public function testGroupedQueryHandlerWithGlobalExtraParams(
@@ -937,8 +889,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a fully negated query.
-     *
-     * @return void
      */
     public function testNegatedQuery(): void
     {
@@ -950,8 +900,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a negated clause of an AND query.
-     *
-     * @return void
      */
     public function testNegatedAndQuery(): void
     {
@@ -968,8 +916,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test a negated clause of an OR query.
-     *
-     * @return void
      */
     public function testNegatedOrQuery(): void
     {
@@ -986,8 +932,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test dismax munge.
-     *
-     * @return void
      */
     public function testDismaxMunge(): void
     {
@@ -1023,8 +967,6 @@ class QueryBuilderTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test that dismax munge is only applied once in query group.
-     *
-     * @return void
      */
     public function testDismaxMungeQueryGroupOnlyOnce(): void
     {

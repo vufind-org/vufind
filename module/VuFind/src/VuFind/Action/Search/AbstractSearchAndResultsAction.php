@@ -33,8 +33,10 @@
 namespace VuFind\Action\Search;
 
 use Exception;
+use Laminas\Session\Container;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use Ramsey\Uuid\Uuid;
 use VuFind\Action\AbstractTemplateRenderingAction;
 use VuFind\Action\BackendIdInterface;
 use VuFind\Action\CheckEnabledInterface;
@@ -42,7 +44,7 @@ use VuFind\Action\SearchClassIdInterface;
 use VuFind\ActionHelper\FlashMessagesHelper;
 use VuFind\ActionHelper\RedirectHelper;
 use VuFind\Application\CurrentContext;
-use VuFind\Config\ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\ContentBlock\BlockLoader;
 use VuFind\Db\Entity\SearchEntityInterface;
 use VuFind\Db\Entity\UserEntityInterface;
@@ -62,10 +64,13 @@ use VuFind\Search\ResultScroller;
 use VuFind\Search\SearchNormalizer;
 use VuFind\Search\SearchRunner;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Session\SessionContainerRegistry;
 use VuFind\Solr\Utils as SolrUtils;
 use VuFind\View\Helper\Root\ResultFeed;
 use VuFindTheme\ThemeInfo;
 
+use function array_key_exists;
+use function array_search;
 use function count;
 use function in_array;
 use function intval;
@@ -88,30 +93,29 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
     SearchClassIdInterface
 {
     /**
-     * Search backend to use.
+     * Maximum length for the array saving temporary search ids in the session.
      *
-     * @var ?string
+     * @var int
+     */
+    public const MAX_TEMP_SEARCH_IDS = 100;
+
+    /**
+     * Search backend to use.
      */
     protected ?string $backendId = null;
 
     /**
      * Search class to use.
-     *
-     * @var ?string
      */
     protected ?string $searchClassId = null;
 
     /**
      * Should we save searches to history?
-     *
-     * @var bool
      */
     protected bool $saveToHistory = true;
 
     /**
      * Should we remember the search for breadcrumb purposes?
-     *
-     * @var bool
      */
     protected bool $rememberSearch = true;
 
@@ -119,6 +123,11 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Should we check the config that the backend is enabled?
      */
     protected bool $checkEnabled = false;
+
+    /**
+     * Session data.
+     */
+    protected Container $session;
 
     /**
      * Constructor.
@@ -129,7 +138,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param RecommendPluginManager     $recommendPluginManager     Recommendation plugin manager
      * @param SearchMemory               $searchMemory               Search memoy
      * @param BlockLoader                $blockLoader                Content block loader
-     * @param ConfigManager              $configManager              Configuration manager
+     * @param ConfigManagerInterface     $configManager              Configuration manager
      * @param RecordRouter               $recordRouter               Record router
      * @param string                     $sessionId                  Session ID
      * @param SearchServiceInterface     $searchService              Search service
@@ -139,6 +148,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param ThemeInfo                  $themeInfo                  Theme info
      * @param SearchHistory              $searchHistory              Search history
      * @param SearchOptionsPluginManager $searchOptionsPluginManager Search options plugin manager
+     * @param SessionContainerRegistry   $registry                   Registry for session containers
      */
     public function __construct(
         protected SearchRunner $searchRunner,
@@ -147,7 +157,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         protected RecommendPluginManager $recommendPluginManager,
         protected SearchMemory $searchMemory,
         protected BlockLoader $blockLoader,
-        protected ConfigManager $configManager,
+        protected ConfigManagerInterface $configManager,
         protected RecordRouter $recordRouter,
         #[Autowire(container: CurrentContext::class, service: 'SessionId')]
         protected string $sessionId,
@@ -161,14 +171,14 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         protected ThemeInfo $themeInfo,
         protected SearchHistory $searchHistory,
         protected SearchOptionsPluginManager $searchOptionsPluginManager,
+        protected SessionContainerRegistry $registry,
     ) {
         parent::__construct();
+        $this->session = $registry->get('AbstractSearchAndResultsAction_Helper');
     }
 
     /**
      * Get backend identifier.
-     *
-     * @return string
      */
     public function getBackendId(): string
     {
@@ -182,8 +192,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Set backend identifier.
      *
      * @param string $id Backend identifier
-     *
-     * @return static
      */
     public function setBackendId(string $id): static
     {
@@ -193,8 +201,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
 
     /**
      * Get search class identifier.
-     *
-     * @return string
      */
     public function getSearchClassId(): string
     {
@@ -206,8 +212,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Set search class identifier.
      *
      * @param string $id Search class identifier
-     *
-     * @return static
      */
     public function setSearchClassId(string $id): static
     {
@@ -217,8 +221,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
 
     /**
      * Get "check enabled" flag.
-     *
-     * @return bool
      */
     public function getCheckEnabled(): bool
     {
@@ -229,8 +231,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Set "check enabled" flag.
      *
      * @param bool $checkEnabled Check enabled?
-     *
-     * @return static
      */
     public function setCheckEnabled(bool $checkEnabled): static
     {
@@ -247,8 +247,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      *
      * @param ServerRequestInterface $request  Request
      * @param ResponseInterface      $response Response
-     *
-     * @return ?ResponseInterface
      */
     protected function validateActionConfig(
         ServerRequestInterface $request,
@@ -281,8 +279,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
 
     /**
      * Render search home page.
-     *
-     * @return ResponseInterface
      */
     protected function renderHomePage(): ResponseInterface
     {
@@ -298,8 +294,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Render advanced search page.
      *
      * @param ?callable $setupCallback Optional callback for setting up additional template parameters
-     *
-     * @return ResponseInterface
      */
     protected function renderAdvancedSearch(?callable $setupCallback = null): ResponseInterface
     {
@@ -313,6 +307,15 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         // the correct type is passed to restoreAdvancedSearch.
         $saved = null;
         $searchId = intval($this->getQueryParam('sid') ?? $this->getQueryParam('edit') ?? 0);
+
+        // Get a temporary search id.
+        $tempSearchId = $this->getTempSearchId($searchId);
+        // If needed and possible, get the search id from the temporary search id.
+        if ($searchId === 0) {
+            $tempSearchIds = $this->session->tempSearchIds ?? [];
+            $searchId = $tempSearchIds[$tempSearchId] ?? 0;
+        }
+
         if ($searchId > 0) {
             $saved = $this->restoreAdvancedSearch($searchId);
         }
@@ -325,6 +328,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         }
 
         $templateParams = $this->createTemplateParams(compact('options', 'saved'));
+        $templateParams['tempSearchId'] = $tempSearchId;
         if ($setupCallback) {
             $templateParams = $setupCallback($templateParams);
         }
@@ -338,8 +342,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param ServerRequestInterface $request       Server request
      * @param ResponseInterface      $response      Response
      * @param ?callable              $setupCallback Optional setup callback that overrides the default one
-     *
-     * @return ResponseInterface
      */
     protected function renderSearchResults(
         ServerRequestInterface $request,
@@ -390,6 +392,17 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
             $this->saveSearchToHistory($templateParams['results']);
         }
 
+        // Associate the temporary search id with the search id.
+        $sid = $templateParams['results']->getSearchId();
+        if ($sid !== null) {
+            $tempSearchId = $this->getTempSearchId($sid);
+            $tempSearchIds = $this->session->tempSearchIds ?? [];
+            if (array_key_exists($tempSearchId, $tempSearchIds)) {
+                $tempSearchIds[$tempSearchId] = $sid;
+                $this->session->tempSearchIds = $tempSearchIds;
+            }
+        }
+
         // Jump to only result, if configured:
         if ($jump = $this->processJumpToOnlyResult($templateParams['results'])) {
             return $jump;
@@ -414,8 +427,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param ServerRequestInterface $request       Server request
      * @param string                 $searchClassId Search class id
      * @param ?callable              $setupCallback Optional setup callback that overrides the default one
-     *
-     * @return array
      */
     protected function getSearchResultsTemplateParams(
         ServerRequestInterface $request,
@@ -476,8 +487,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Parameters:
      * facet        The facet to retrieve
      * searchParams Facet search params from $results->getUrlQuery()->getParams()
-     *
-     * @return ResponseInterface
      */
     public function renderFacetList(): ResponseInterface
     {
@@ -559,8 +568,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Create an array of template parameters.
      *
      * @param array $params Parameters to pass to template renderer.
-     *
-     * @return array
      */
     protected function createTemplateParams(array $params = []): array
     {
@@ -573,8 +580,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Given a saved search ID, redirect the user to the appropriate place.
      *
      * @param int $id ID from search history
-     *
-     * @return ResponseInterface
      */
     protected function redirectToSavedSearch(int $id): ResponseInterface
     {
@@ -605,8 +610,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Store the URL of the provided search (if appropriate).
      *
      * @param Results $results Search results object
-     *
-     * @return void
      */
     protected function rememberSearch(Results $results): void
     {
@@ -627,8 +630,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Get active recommendation module settings.
      *
      * @param ServerRequestInterface $request Current request
-     *
-     * @return array
      */
     protected function getActiveRecommendationSettings(ServerRequestInterface $request): array
     {
@@ -650,8 +651,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Get a callback for setting up a search (or null if callback is unnecessary).
      *
      * @param ServerRequestInterface $request Current request
-     *
-     * @return ?callable
      */
     protected function getSearchSetupCallback(ServerRequestInterface $request): ?callable
     {
@@ -711,9 +710,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
     /**
      * Support method for renderSearchResults() -- return the search results reformatted as an RSS feed.
      *
-     * @param $templateParams Template parameters
-     *
-     * @return ResponseInterface
+     * @param array $templateParams Template parameters
      */
     protected function getRssSearchResponse(array $templateParams): ResponseInterface
     {
@@ -747,8 +744,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Get the value multiFacetsSelection from the config.
      *
      * @param array $config The config containing multiFacetsSelection
-     *
-     * @return string
      */
     protected static function getMultiSelectionValueFromConfig(array $config): string
     {
@@ -764,8 +759,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Process the jumpto parameter -- either redirect to a specific record, or ignore the parameter and return null.
      *
      * @param Results $results Search results object.
-     *
-     * @return ?ResponseInterface
      */
     protected function processJumpTo(Results $results): ?ResponseInterface
     {
@@ -785,8 +778,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Process jump to record if there is only one result.
      *
      * @param Results $results Search results object.
-     *
-     * @return ?ResponseInterface
      */
     protected function processJumpToOnlyResult(Results $results): ?ResponseInterface
     {
@@ -813,8 +804,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      *
      * @param \VuFind\RecordDriver\AbstractBase $record      Record driver
      * @param array                             $queryParams Any query parameters
-     *
-     * @return ?ResponseInterface
      */
     protected function getRedirectForRecord(
         \VuFind\RecordDriver\AbstractBase $record,
@@ -837,8 +826,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * otherwise.
      *
      * @param int $searchId Primary key value
-     *
-     * @return ?SearchEntityInterface
      */
     protected function retrieveSearchSecurely(int $searchId): ?SearchEntityInterface
     {
@@ -849,8 +836,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Save a search to the history in the database.
      *
      * @param Results $results Search results
-     *
-     * @return void
      */
     protected function saveSearchToHistory(Results $results): void
     {
@@ -898,8 +883,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param array    $fields      Fields to check
      * @param string   $type        Type of range to include in return value
      * @param ?Results $savedSearch Saved search object (null if none)
-     *
-     * @return array
      */
     protected function getRangeSettings(array $fields, string $type, ?Results $savedSearch = null): array
     {
@@ -940,8 +923,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param string $config  Name of config file
      * @param string $section Configuration section to check
      * @param array  $filter  List of fields to include (if empty, all fields will be returned)
-     *
-     * @return array
      */
     protected function getRangeFieldList(string $config, string $section, array $filter): array
     {
@@ -961,8 +942,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param ?Results $savedSearch Saved search object (null if none)
      * @param string   $config      Name of config file
      * @param array    $filter      List of fields to include (if empty, all fields will be returned)
-     *
-     * @return array
      */
     protected function getDateRangeSettings(
         ?Results $savedSearch = null,
@@ -979,8 +958,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param ?Results $savedSearch Saved search object (null if none)
      * @param string   $config      Name of config file
      * @param array    $filter      List of fields to include (if empty, all fields will be returned)
-     *
-     * @return array
      */
     protected function getFullDateRangeSettings(
         ?Results $savedSearch = null,
@@ -997,8 +974,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param ?Results $savedSearch Saved search object (null if none)
      * @param string   $config      Name of config file
      * @param array    $filter      List of fields to include (if empty, all fields will be returned)
-     *
-     * @return array
      */
     protected function getGenericRangeSettings(
         ?Results $savedSearch = null,
@@ -1015,8 +990,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param ?Results $savedSearch Saved search object (false if none)
      * @param string   $config      Name of config file
      * @param array    $filter      List of fields to include (if empty, all fields will be returned)
-     *
-     * @return array
      */
     protected function getNumericRangeSettings(
         ?Results $savedSearch = null,
@@ -1033,8 +1006,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * @param array    $specialFacets Special facet setting (in parsed format)
      * @param ?Results $savedSearch   Saved search object (null if none)
      * @param string   $config        Name of config file
-     *
-     * @return array
      */
     protected function getAllRangeSettings(
         array $specialFacets,
@@ -1081,8 +1052,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      * Parse the "special facets" setting.
      *
      * @param string $specialFacets Unparsed string
-     *
-     * @return array
      */
     protected function parseSpecialFacetsSetting(string $specialFacets): array
     {
@@ -1101,8 +1070,6 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
      *
      * @param array    $params      Parameters to the checkbox setting
      * @param ?Results $savedSearch Saved search object (null if none)
-     *
-     * @return array
      */
     protected function processAdvancedCheckboxes(array $params, ?Results $savedSearch = null): array
     {
@@ -1142,11 +1109,68 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
 
     /**
      * Get proper options file for search class.
-     *
-     * @return \VuFind\Search\Base\Options
      */
     protected function getOptionsForClass(): \VuFind\Search\Base\Options
     {
         return $this->searchOptionsPluginManager->get($this->getSearchClassId());
+    }
+
+    /**
+     * Create a new temporary search id, save it into the session, and return it to be used as a parameter.
+     *
+     * @param int $searchId search id or 0
+     */
+    protected function createTempSearchId(int $searchId): string
+    {
+        $tempSearchIds = $this->session->tempSearchIds ?? [];
+        // Use a UUID as opposed to an incremented counter so that a user bookmarking the Advanced search home page
+        // and using it in another session will not see values of a previous search.
+        $tempSearchId = Uuid::uuid4()->toString();
+        // Before adding a new temporary search id, truncate the array if it is too large
+        if (count($tempSearchIds) >= self::MAX_TEMP_SEARCH_IDS) {
+            array_splice($tempSearchIds, 0, (int)(count($tempSearchIds) / 2));
+        }
+        // If the search id is not given, the value will be changed when it is created.
+        $tempSearchIds[$tempSearchId] = $searchId === 0 ? null : $searchId;
+        $this->session->tempSearchIds = $tempSearchIds;
+        return $tempSearchId;
+    }
+
+    /**
+     * Return a provided temporary search id query parameter, assuming it is valid,
+     * or a temporary search id matching the given search id, if any.
+     * Return a new temporary search id if none is found.
+     *
+     * @param int $searchId search id or 0
+     */
+    protected function getTempSearchId(int $searchId): string
+    {
+        // Try to use a provided temporary search id.
+        $tempSearchId = $this->getQueryParam('tempSearchId');
+        // Discard if it is invalid or unknown.
+        $tempSearchIds = $this->session->tempSearchIds ?? [];
+        if (
+            $tempSearchId !== null
+            && (
+                !Uuid::isValid($tempSearchId)
+                || !array_key_exists($tempSearchId, $tempSearchIds)
+            )
+        ) {
+            $tempSearchId = null;
+        }
+        // If a search id is given, look for a matching temporary search id.
+        if ($tempSearchId === null && $searchId > 0) {
+            $key = array_search($searchId, $tempSearchIds);
+            if ($key !== false) {
+                $tempSearchId = $key;
+            }
+        }
+        // If we still don't have a temporary search id, create a new one and save it in the session.
+        // We need a temporary search id even if there is a search id
+        // (because otherwise we might come back to an old search instead of the last edited one).
+        if ($tempSearchId === null) {
+            $tempSearchId = $this->createTempSearchId($searchId);
+        }
+        return $tempSearchId;
     }
 }

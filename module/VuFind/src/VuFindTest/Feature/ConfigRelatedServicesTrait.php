@@ -63,8 +63,6 @@ trait ConfigRelatedServicesTrait
      * @param ?string $localDir    Optional directory to override LOCAL_OVERRIDE_DIR
      * @param ?string $baseSubDir  Optional subdirectory for base directories (for simplified fixture dirs)
      * @param ?string $localSubDir Optional subdirectory for local directories (for simplified fixture dirs)
-     *
-     * @return PathResolver
      */
     protected function getPathResolver(
         ?string $baseDir = null,
@@ -89,8 +87,6 @@ trait ConfigRelatedServicesTrait
      * @param ?string $localDir     Optional directory to override LOCAL_OVERRIDE_DIR
      * @param ?string $baseSubDir   Optional subdirectory for base directories (for simplified fixture dirs)
      * @param ?string $localSubDir  Optional subdirectory for local directories (for simplified fixture dirs)
-     *
-     * @return MockContainer
      */
     protected function getContainerWithConfigRelatedServices(
         ?array $moduleConfig = null,
@@ -121,8 +117,6 @@ trait ConfigRelatedServicesTrait
      * @param ?string       $localDir     Optional directory to override LOCAL_OVERRIDE_DIR
      * @param ?string       $baseSubDir   Optional subdirectory for base directories (for simplified fixture dirs)
      * @param ?string       $localSubDir  Optional subdirectory for local directories (for simplified fixture dirs)
-     *
-     * @return void
      */
     protected function addConfigRelatedServicesToContainer(
         MockContainer $container,

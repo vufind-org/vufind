@@ -52,8 +52,6 @@ trait KeyGeneratorTrait
      * @param ?string           $suffix Optional suffix that will get appended to the
      * object class name calling getCacheKey()
      * @param ?StorageInterface $cache  Optional non-default cache
-     *
-     * @return string
      */
     protected function getCacheKey(?string $suffix = null, ?StorageInterface $cache = null): string
     {

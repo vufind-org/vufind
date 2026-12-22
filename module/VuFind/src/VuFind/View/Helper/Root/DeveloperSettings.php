@@ -55,8 +55,6 @@ class DeveloperSettings
 
     /**
      * Are developer settings enabled? This includes in example: API keys.
-     *
-     * @return bool
      */
     public function isEnabled(): bool
     {
@@ -65,8 +63,6 @@ class DeveloperSettings
 
     /**
      * Make helper invokable.
-     *
-     * @return static
      */
     public function __invoke(): static
     {
