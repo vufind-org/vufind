@@ -929,6 +929,7 @@ return [
             'DublinCore' => \VuFind\MetadataVocabulary\DublinCore::class,
             'Eprints' => \VuFind\MetadataVocabulary\Eprints::class,
             'HighwirePress' => \VuFind\MetadataVocabulary\HighwirePress::class,
+            'OpenGraph' => \VuFind\MetadataVocabulary\OpenGraph::class,
             'PRISM' => \VuFind\MetadataVocabulary\PRISM::class,
         ],
     ],
