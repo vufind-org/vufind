@@ -508,7 +508,7 @@ abstract class MinkTestCase extends \PHPUnit\Framework\TestCase
         }
         if (!$relative) {
             $urlParts = parse_url($base);
-            $port = empty($urlParts['port']) ? '' : ":{urlParts['port']}";
+            $port = empty($urlParts['port']) ? '' : ":{$urlParts['port']}";
             return "{$urlParts['scheme']}://{$urlParts['host']}{$port}{$path}";
         }
         return $base . $path;

@@ -27,7 +27,7 @@
  * @link     https://vufind.org
  */
 
-namespace VuFindTest\Controller;
+namespace VuFindTest\Action\DevTools;
 
 use GuzzleHttp\Psr7\Response;
 use Laminas\I18n\Translator\TextDomain;

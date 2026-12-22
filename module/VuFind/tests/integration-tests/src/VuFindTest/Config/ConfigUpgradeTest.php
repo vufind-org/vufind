@@ -30,6 +30,7 @@
 namespace VuFindTest\Config;
 
 use VuFind\Config\ConfigManagerInterface;
+use VuFind\Config\ConfigSettingCaseChecker;
 use VuFind\Config\PathResolver;
 use VuFind\Config\Upgrade;
 use VuFindTest\Integration\ConfigTestCase;
@@ -62,6 +63,7 @@ class ConfigUpgradeTest extends ConfigTestCase
         return new Upgrade(
             $container->get(PathResolver::class),
             $container->get(ConfigManagerInterface::class),
+            new ConfigSettingCaseChecker([])
         );
     }
 

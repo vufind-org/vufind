@@ -122,10 +122,13 @@ class RecordDataFormatterTest extends \PHPUnit\Framework\TestCase
             $container,
             [
                 'abstract_factories' => [
-                    \VuFind\Search\Options\PluginFactory::class,
+                    \VuFind\ServiceManager\AbstractPluginFactory::class,
                 ],
                 'initializers' => [
                     \VuFind\ServiceManager\ServiceInitializer::class,
+                ],
+                'aliases' => [
+                    'Solr' => \VuFind\Search\Solr\Options::class,
                 ],
             ]
         );

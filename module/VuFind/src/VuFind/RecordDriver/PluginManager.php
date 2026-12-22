@@ -65,9 +65,7 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
         $keyPrefix = 'Solr',
         $defaultKeySuffix = 'Default'
     ) {
-        $key = $keyPrefix . ucwords(
-            $data['record_format'] ?? $data['recordtype'] ?? $defaultKeySuffix
-        );
+        $key = $keyPrefix . ucwords(strtolower($data['record_format'] ?? $data['recordtype'] ?? $defaultKeySuffix));
         $recordType = $this->has($key) ? $key : $keyPrefix . $defaultKeySuffix;
 
         // Extract highlighting details injected earlier by
