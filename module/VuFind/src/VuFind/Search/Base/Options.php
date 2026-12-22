@@ -379,7 +379,7 @@ abstract class Options implements TranslatorAwareInterface
         $this->defaultLimit = $this->searchSettings['General']['default_limit'] ?? 20;
         $this->limitOptions = $this->explodeListSetting(
             $this->searchSettings['General']['limit_options'] ?? '',
-            'intval'
+            intval(...)
         );
         $this->resultLimit = (int)($this->searchSettings['General']['result_limit'] ?? $this->defaultResultLimit);
         if ($this->maxResultLimit) {

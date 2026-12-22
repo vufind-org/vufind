@@ -68,7 +68,7 @@ class IpAddressUtils
             }
 
             // Get rid of leading zeros etc.
-            $ip = implode('.', array_map('intval', $addr));
+            $ip = implode('.', array_map(intval(...), $addr));
             if (!defined('AF_INET6')) {
                 return inet_pton($ip);
             }
