@@ -94,8 +94,6 @@ class CspTest extends \PHPUnit\Framework\TestCase
         $nonceGenerator = new \VuFind\Security\NonceGenerator();
         $cspHeaderGenerator = new \VuFind\Security\CspHeaderGenerator($config, $nonceGenerator);
 
-        $response = new \Laminas\Http\Response();
-        $headers = $response->getHeaders();
         $header = $cspHeaderGenerator->getCspHeader();
         $this->assertIsArray($header);
         $this->assertSame('Content-Security-Policy-Report-Only', $header['name'] ?? null);
