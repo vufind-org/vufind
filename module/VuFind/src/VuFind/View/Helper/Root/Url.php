@@ -90,11 +90,6 @@ class Url
             return $this;
         }
 
-        if (3 === func_num_args() && is_bool($options)) {
-            $reuseMatchedParams = $options;
-            $options            = [];
-        }
-
         if ($name === null) {
             if (null === ($routeMatch = $this->getRouteMatch())) {
                 throw new RuntimeException('No route-match in request');
