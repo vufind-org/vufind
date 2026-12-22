@@ -69,7 +69,7 @@ class FixDependenciesActionTest extends AbstractInstallActionTestCase
     {
         $flashMessagesHelper = $this->createMock(FlashMessagesHelper::class);
         $flashMessagesHelper->expects($this->once())->method('addErrorMessage')
-            ->with($this->stringContains('requires PHP version 8.2.0'));
+            ->with($this->stringContains('requires PHP version 8.3.0'));
 
         $action = $this->buildActionMock(
             FixDependenciesAction::class,
@@ -78,7 +78,7 @@ class FixDependenciesActionTest extends AbstractInstallActionTestCase
             [FlashMessagesHelper::class => $flashMessagesHelper]
         );
         $action->method('phpVersionIsNewEnough')->willReturn(false);
-        $action->method('getMinimalPhpVersion')->willReturn('8.2.0');
+        $action->method('getMinimalPhpVersion')->willReturn('8.3.0');
         $action->method('getMissingExtensions')->willReturn(['GD']);
         $action($this->getServerRequest(), new Response());
 

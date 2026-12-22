@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Factory for controller plugins extending AbstractRequestBase.
+ * HTTP router factory.
  *
  * PHP version 8
  *
- * Copyright (C) Villanova University 2019.
+ * Copyright (C) The National Library of Finland 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,30 +21,34 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
- * @package  Controller_Plugins
- * @author   Demian Katz <demian.katz@villanova.edu>
+ * @package  Http
+ * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org Main Page
+ * @link     https://vufind.org/wiki/development Wiki
  */
 
-namespace VuFind\Controller\Plugin;
+namespace VuFind\Http;
 
+use Laminas\Router\RoutePluginManager;
+use Laminas\Router\RouteStackInterface;
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 
+use function assert;
+
 /**
- * Factory for controller plugins extending AbstractRequestBase.
+ * HTTP router factory.
  *
  * @category VuFind
- * @package  Controller_Plugins
- * @author   Demian Katz <demian.katz@villanova.edu>
+ * @package  Http
+ * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:plugins:recommendation_modules Wiki
+ * @link     https://vufind.org/wiki/development Wiki
  */
-class AbstractRequestBaseFactory implements FactoryInterface
+class HttpRouterFactory implements FactoryInterface
 {
     /**
      * Create an object.
@@ -62,16 +66,24 @@ class AbstractRequestBaseFactory implements FactoryInterface
      */
     public function __invoke(
         ContainerInterface $container,
-        $requestedName,
+        string $requestedName,
         ?array $options = null
-    ) {
-        if (!empty($options)) {
-            throw new \Exception('Unexpected options passed to factory.');
-        }
-        return new $requestedName(
-            $container->get(\VuFind\Crypt\HMAC::class),
-            $container->get(\Laminas\Session\ManagerInterface::class),
-            $container->get(\VuFind\Date\Converter::class)
-        );
+    ): mixed {
+        $config = $container->get('config');
+        $class              = $config['router']['router_class'];
+        $routePluginManager = $container->get($config['router']['route_plugins']);
+
+        assert($routePluginManager instanceof RoutePluginManager);
+
+        $config['route_plugins'] = $routePluginManager;
+
+        // Copy routes from laminas-router v2 config for back-compatibility:
+        $config['routes'] = $config['router']['routes'];
+
+        $router = $class::factory($config);
+
+        assert($router instanceof RouteStackInterface);
+
+        return $router;
     }
 }

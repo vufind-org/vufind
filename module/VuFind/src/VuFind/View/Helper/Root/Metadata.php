@@ -30,6 +30,7 @@
 namespace VuFind\View\Helper\Root;
 
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\GlobalsContainer;
 
 /**
  * Metadata view helper.
@@ -45,16 +46,15 @@ class Metadata
     /**
      * Constructor.
      *
-     * @param \VuFind\MetadataVocabulary\PluginManager $pluginManager Plugin manager
-     * @param array                                    $config        Configuration
-     * @param \Laminas\View\Helper\HeadMeta            $metaHelper    Head meta helper
+     * @param \VuFind\MetadataVocabulary\PluginManager $pluginManager    Plugin manager
+     * @param array                                    $config           Configuration
+     * @param GlobalsContainer                         $globalsContainer Global data container
      */
     public function __construct(
         protected \VuFind\MetadataVocabulary\PluginManager $pluginManager,
         #[Autowire(config: 'metadata', configType: 'array')]
         protected array $config,
-        #[Autowire(container: 'ViewHelperManager')]
-        protected \Laminas\View\Helper\HeadMeta $metaHelper
+        protected GlobalsContainer $globalsContainer,
     ) {
     }
 
@@ -92,11 +92,11 @@ class Metadata
     {
         foreach ($this->getVocabularies($driver) as $metatagType) {
             $vocabulary = $this->pluginManager->get($metatagType);
-            $mappedFields = $vocabulary->getMappedData($driver);
-            foreach ($mappedFields as $field => $values) {
-                foreach ($values as $value) {
-                    $this->metaHelper->appendName($field, $value);
-                }
+            if ($mappedFields = $vocabulary->getMappedData($driver)) {
+                $this->globalsContainer['metaTags'] = [
+                    ...($this->globalsContainer['metaTags'] ?? []),
+                    ...$mappedFields,
+                ];
             }
         }
     }

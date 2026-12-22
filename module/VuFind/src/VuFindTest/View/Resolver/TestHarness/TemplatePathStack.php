@@ -1,11 +1,11 @@
 <?php
 
 /**
- * View Helper Initializer.
+ * Test template resolver.
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2024.
+ * Copyright (C) The National Library of Finland 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,42 +21,45 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
- * @package  View_Helpers
+ * @package  I18n
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development Wiki
+ * @link     https://vufind.org Main Page
  */
 
-namespace VuFind\View\Helper\Root;
+namespace VuFindTest\View\Resolver\TestHarness;
 
-use Laminas\ServiceManager\Initializer\InitializerInterface;
-use Laminas\View\Helper\Placeholder\Container\AbstractStandalone;
-use Psr\Container\ContainerInterface;
+use Laminas\Stdlib\SplStack;
+use Laminas\View\Resolver\ResolverInterface;
 
 /**
- * View Helper Initializer.
+ * Test template resolver.
  *
  * @category VuFind
- * @package  View_Helpers
+ * @package  I18n
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development Wiki
+ * @link     https://vufind.org Main Page
  */
-class HelperInitializer implements InitializerInterface
+class TemplatePathStack implements ResolverInterface
 {
     /**
-     * Given an instance and a Service Manager, initialize the instance.
+     * Resolve a template/pattern name to a resource the renderer can consume.
      *
-     * @param ContainerInterface $container Service manager
-     * @param object             $instance  Instance to initialize
+     * @param string $name Route name
      *
-     * @return object
+     * @return string|false
      */
-    public function __invoke(ContainerInterface $container, $instance)
+    public function resolve(string $name): string|false
     {
-        if ($instance instanceof AbstractStandalone) {
-            $instance->setEscaper($container->get(\VuFind\Escaper\Escaper::class));
-        }
-        return $instance;
+        return false;
+    }
+
+    /**
+     * Returns stack of paths.
+     */
+    public function getPaths(): SplStack
+    {
+        return new SplStack();
     }
 }

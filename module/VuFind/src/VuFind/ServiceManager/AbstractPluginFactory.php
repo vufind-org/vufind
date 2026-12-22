@@ -88,11 +88,9 @@ class AbstractPluginFactory implements AbstractFactoryInterface
      *
      * @param ContainerInterface $container     Service container
      * @param string             $requestedName Name of service
-     *
-     * @return bool
      */
     #[\Override]
-    public function canCreate(ContainerInterface $container, $requestedName)
+    public function canCreate(ContainerInterface $container, string $requestedName): bool
     {
         return class_exists($requestedName) && null !== $this->getFactoryForClass($requestedName);
     }
@@ -108,9 +106,9 @@ class AbstractPluginFactory implements AbstractFactoryInterface
      */
     public function __invoke(
         ContainerInterface $container,
-        $requestedName,
+        string $requestedName,
         ?array $options = null
-    ) {
+    ): mixed {
         $factoryName = $this->getFactoryForClass($requestedName);
         if (!$factoryName) {
             throw new \Exception("Cannot determine factory for $requestedName");

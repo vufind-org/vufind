@@ -66,10 +66,8 @@ abstract class AbstractValueContainer implements ContainerInterface
      * Check if a value is available.
      *
      * @param string $id Identifier of the value
-     *
-     * @return bool
      */
-    public function has(string $id)
+    public function has(string $id): bool
     {
         $method = $this->getMethodName($id);
         return method_exists($this, $method);

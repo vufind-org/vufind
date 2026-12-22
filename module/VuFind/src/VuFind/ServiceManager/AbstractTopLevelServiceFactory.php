@@ -47,11 +47,9 @@ class AbstractTopLevelServiceFactory extends AbstractPluginFactory
      *
      * @param ContainerInterface $container     Service container
      * @param string             $requestedName Name of service
-     *
-     * @return bool
      */
     #[\Override]
-    public function canCreate(ContainerInterface $container, $requestedName)
+    public function canCreate(ContainerInterface $container, string $requestedName): bool
     {
         // We don't want to override abstract factories from modules outside of the
         // VuFind namespace, so we should only apply abstract factory logic to classes

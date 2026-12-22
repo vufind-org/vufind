@@ -29,6 +29,7 @@
 
 namespace VuFindTest\Container;
 
+use Laminas\View\HelperPluginManagerInterface;
 use PHPUnit\Framework\MockObject\MockBuilder;
 use PHPUnit\Framework\TestCase;
 
@@ -65,7 +66,7 @@ trait MockContainerTrait
      * @var array
      */
     protected $mockAliases = [
-        'ViewHelperManager' => \Laminas\View\HelperPluginManager::class,
+        'ViewHelperManager' => HelperPluginManagerInterface::class,
     ];
 
     /**
@@ -120,10 +121,8 @@ trait MockContainerTrait
      *
      * @param string $rawId   Identifier of the entry to look for.
      * @param array  $options Additional options (used for method list here)
-     *
-     * @return mixed
      */
-    public function get($rawId, ?array $options = [])
+    public function get(string $rawId, ?array $options = []): mixed
     {
         $id = $this->mockAliases[$rawId] ?? $rawId;
         if (!isset($this->mockServices[$id])) {
@@ -137,10 +136,8 @@ trait MockContainerTrait
      * Returns false otherwise.
      *
      * @param string $rawId Identifier of the entry to look for.
-     *
-     * @return bool
      */
-    public function has($rawId)
+    public function has(string $rawId): bool
     {
         $id = $this->mockAliases[$rawId] ?? $rawId;
         // Assume every service exists unless explicitly disabled
@@ -178,13 +175,10 @@ trait MockContainerTrait
      *
      * @param string $alias  Alias of the service.
      * @param string $target Target service.
-     *
-     * @return object
      */
-    public function setAlias($alias, $target)
+    public function setAlias(string $alias, string $target): void
     {
         $this->mockAliases[$alias] = $target;
-        return $this;
     }
 
     /**

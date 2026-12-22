@@ -30,7 +30,6 @@
 namespace VuFind\AjaxHandler;
 
 use Laminas\View\Helper\EscapeHtml;
-use Laminas\View\Helper\PaginationControl;
 use Laminas\View\HelperPluginManager;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Application\CurrentContext;
@@ -45,6 +44,7 @@ use VuFind\Search\SearchNormalizer;
 use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\Session\Settings as SessionSettings;
 use VuFind\View\Helper\Root\LocalizedNumber;
+use VuFind\View\Helper\Root\PaginationControl;
 use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function call_user_func;

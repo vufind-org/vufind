@@ -30,10 +30,13 @@
 namespace VuFindTheme\View\Helper;
 
 use Exception;
-use Laminas\View\Resolver\TemplatePathStack;
+use IteratorAggregate;
+use Laminas\Stdlib\SplStack;
+use Laminas\View\Resolver\ResolverInterface;
 use VuFind\ServiceManager\Factory\Autowire;
 
 use function in_array;
+use function is_callable;
 
 /**
  * Helper to get path to a parent template (for including).
@@ -49,10 +52,10 @@ class ParentTemplate
     /**
      * Constructor.
      *
-     * @param TemplatePathStack $templatePathStack Inheritance stack of template paths
+     * @param ResolverInterface $templatePathStack Inheritance stack of template paths
      */
     #[Autowire]
-    public function __construct(protected TemplatePathStack $templatePathStack)
+    public function __construct(protected ResolverInterface $templatePathStack)
     {
     }
 
@@ -73,29 +76,40 @@ class ParentTemplate
             debug_backtrace(~DEBUG_BACKTRACE_PROVIDE_OBJECT | DEBUG_BACKTRACE_IGNORE_ARGS, 10),
             'file'
         );
-        $paths = $this->templatePathStack->getPaths();
 
-        // rewind to fix problems with multiple invokes
-        $paths->rewind();
+        $paths = new SplStack();
+        if ($this->templatePathStack instanceof IteratorAggregate) {
+            foreach ($this->templatePathStack as $current) {
+                if (is_callable([$current, 'getPaths'])) {
+                    $paths = [
+                        ...$paths,
+                        ...$current->getPaths()->toArray(),
+                    ];
+                }
+            }
+        } else {
+            if (!is_callable([$this->templatePathStack, 'getPaths'])) {
+                throw new Exception('Template path stack must implement the getPaths method');
+            }
+            $paths = $this->templatePathStack->getPaths()->toArray();
+        }
+
         // skip current theme
-        $paths->next();
+        array_shift($paths);
 
-        while (
-            $paths->current() &&
-            (
+        foreach ($paths as $path) {
+            if (
                 // Skip the file if it doesn't exist:
-                !file_exists($paths->current() . $template) ||
+                !file_exists($path . $template)
                 // Skip the file if it was used to call this helper (no infinite loops!):
-                in_array($paths->current() . $template, $context) ||
+                || in_array($path . $template, $context)
                 // Skip the file if i tis not part of the target theme:
-                (!empty($targetTheme) && !str_ends_with($paths->current(), "$targetTheme/templates/"))
-            )
-        ) {
-            $paths->next();
+                || (!empty($targetTheme) && !str_ends_with($path, "$targetTheme/templates/"))
+            ) {
+                continue;
+            }
+            return $path . $template;
         }
-        if ($paths->current() == null) {
-            throw new \Exception('not found in parent themes: ' . $template);
-        }
-        return $paths->current() . $template;
+        throw new \Exception('not found in parent themes: ' . $template);
     }
 }

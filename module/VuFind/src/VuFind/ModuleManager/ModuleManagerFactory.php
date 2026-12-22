@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Factory for Permission controller plugin.
+ * Module manager factory.
  *
  * PHP version 8
  *
- * Copyright (C) Villanova University 2019.
+ * Copyright (C) The National Library of Finland 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,30 +21,29 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
- * @package  Controller_Plugins
- * @author   Demian Katz <demian.katz@villanova.edu>
+ * @package  ModuleManager
+ * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org Main Page
+ * @link     https://vufind.org/wiki/development Wiki
  */
 
-namespace VuFind\Controller\Plugin;
+namespace VuFind\ModuleManager;
 
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
-use Laminas\ServiceManager\Factory\FactoryInterface;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 
 /**
- * Factory for Permission controller plugin.
+ * Module manager factory.
  *
  * @category VuFind
- * @package  Controller_Plugins
- * @author   Demian Katz <demian.katz@villanova.edu>
+ * @package  ModuleManager
+ * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:plugins:recommendation_modules Wiki
+ * @link     https://vufind.org/wiki/development Wiki
  */
-class PermissionFactory implements FactoryInterface
+class ModuleManagerFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
 {
     /**
      * Create an object.
@@ -60,17 +59,25 @@ class PermissionFactory implements FactoryInterface
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function __invoke(
         ContainerInterface $container,
-        $requestedName,
+        string $requestedName,
         ?array $options = null
-    ) {
-        if (!empty($options)) {
-            throw new \Exception('Unexpected options passed to factory.');
+    ): mixed {
+        $configuration = $container->get('ApplicationConfig');
+
+        $cacheFile = null;
+        if ($configuration['module_listener_options']['config_cache_enabled'] ?? false) {
+            $cacheFile = ($configuration['module_listener_options']['cache_dir'] ?? '')
+                . DIRECTORY_SEPARATOR . 'module-config.php';
         }
-        $pdm = $container->get(\VuFind\Role\PermissionDeniedManager::class);
-        $pm = $container->get(\VuFind\Role\PermissionManager::class);
-        $auth = $container->get(\VuFind\Auth\Manager::class);
-        return new $requestedName($pm, $pdm, $auth);
+
+        return new $requestedName(
+            $container,
+            $configuration['modules'] ?? [],
+            $configuration['config_providers'] ?? [],
+            $cacheFile
+        );
     }
 }

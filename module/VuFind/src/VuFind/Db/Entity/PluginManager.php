@@ -50,12 +50,4 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
     {
         return EntityInterface::class;
     }
-
-    /**
-     * Get aliases.
-     */
-    public function getAliases(): array
-    {
-        return $this->aliases;
-    }
 }

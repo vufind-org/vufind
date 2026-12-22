@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Laminas template renderer factory.
+ * Event manager factory.
  *
  * PHP version 8
  *
@@ -21,32 +21,33 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
- * @package  View
+ * @package  EventManager
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:plugins:hierarchy_components Wiki
+ * @link     https://vufind.org/wiki/development Wiki
  */
 
-namespace VuFind\View\Renderer;
+namespace VuFind\EventManager;
 
-use Exception;
+use Laminas\EventManager\EventManager;
+use Laminas\ServiceManager\Factory\FactoryInterface;
 use Psr\Container\ContainerInterface;
-use VuFind\Http\ServerUrlHelper;
-use VuFindTheme\InjectTemplateListener;
 
 /**
- * Laminas template renderer factory.
+ * Event manager factory.
  *
  * @category VuFind
- * @package  View
+ * @package  EventManager
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development:plugins:hierarchy_components Wiki
+ * @link     https://vufind.org/wiki/development Wiki
  */
-class LaminasTemplateRendererFactory
+class EventManagerFactory implements FactoryInterface
 {
     /**
-     * Create an object.
+     * Create an EventManager instance.
+     *
+     * Creates a new EventManager instance, seeding it with a shared instance of SharedEventManager.
      *
      * @param ContainerInterface $container     Service manager
      * @param string             $requestedName Service being created
@@ -54,21 +55,12 @@ class LaminasTemplateRendererFactory
      *
      * @return object
      */
-    public function __invoke(
-        ContainerInterface $container,
-        $requestedName,
-        ?array $options = null
-    ) {
-        if (!empty($options)) {
-            throw new Exception('Unexpected options passed to factory.');
-        }
-        $config = $container->get('config');
-        return new $requestedName(
-            $container->get(ServerUrlHelper::class),
-            $container->get('ViewRenderer'),
-            $container->get('ViewManager'),
-            $container->get(InjectTemplateListener::class),
-            $config['view_manager'] ?? [],
-        );
+    public function __invoke(ContainerInterface $container, string $requestedName, ?array $options = null): mixed
+    {
+        $shared = $container->has('SharedEventManager') ? $container->get('SharedEventManager') : null;
+
+        $result = new $requestedName($shared);
+        $result->setEventPrototype(new Event());
+        return $result;
     }
 }

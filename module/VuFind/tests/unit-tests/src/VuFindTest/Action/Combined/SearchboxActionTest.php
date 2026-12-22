@@ -34,7 +34,7 @@ namespace VuFindTest\Action\Combined;
 
 use Laminas\Diactoros\Response as DiactorosResponse;
 use Laminas\Session\ManagerInterface;
-use Laminas\View\HelperPluginManager;
+use Laminas\View\HelperPluginManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use VuFind\Action\Combined\SearchboxAction;
 use VuFind\ActionHelper\RedirectHelper;
@@ -128,7 +128,7 @@ class SearchboxActionTest extends AbstractActionTestCase
         $currentContext = $this->createMock(CurrentContext::class);
         $currentContext->method('get')
             ->willReturnCallback(fn (string $value) => $value === 'CurrentUser' ? null : "$value-foo");
-        $helperManager = $this->createMock(HelperPluginManager::class);
+        $helperManager = $this->createMock(HelperPluginManagerInterface::class);
         $helperManager->method('get')->willReturn($this->createMock(ResultFeed::class));
         $redirectHelper = $this->createMock(RedirectHelper::class);
         $routeArgs = null;
@@ -140,7 +140,7 @@ class SearchboxActionTest extends AbstractActionTestCase
             ConfigManagerInterface::class => $this->getMockConfigManager($configs),
             CurrentContext::class => $currentContext,
             OptionsManager::class => $optionsManager,
-            HelperPluginManager::class => $helperManager,
+            HelperPluginManagerInterface::class => $helperManager,
             SessionContainerRegistry::class => $sessionContainerRegistry,
         ]);
         $action->setBackendId('Combined');

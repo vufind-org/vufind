@@ -29,10 +29,11 @@
 
 namespace VuFindTest\RateLimiter;
 
-use Laminas\Http\PhpEnvironment\Request;
-use Laminas\Mvc\MvcEvent;
-use Laminas\Router\RouteMatch;
+use GuzzleHttp\Psr7\ServerRequest;
+use Laminas\Router\Http\HttpRouteMatch;
 use PHPUnit\Framework\Attributes\DataProvider;
+use VuFind\EventManager\Event;
+use VuFind\EventManager\EventInterface;
 use VuFind\Net\IpAddressUtils;
 use VuFind\RateLimiter\RateLimiterManager;
 
@@ -69,13 +70,13 @@ class RateLimiterManagerTest extends \PHPUnit\Framework\TestCase
      * @param array $routeParams Route match parameters
      * @param array $query       Query parameters
      */
-    protected function getEvent(array $routeParams, array $query = []): MvcEvent
+    protected function getEvent(array $routeParams, array $query = []): EventInterface
     {
-        $request = new Request();
-        $request->getQuery()->fromArray($query);
-        $event = new MvcEvent();
+        $request = (new ServerRequest('GET', 'http://localhost/'))
+            ->withQueryParams($query);
+        $event = new Event();
         $event->setRequest($request);
-        $event->setRouteMatch(new RouteMatch($routeParams));
+        $event->setRouteMatch(new HttpRouteMatch($routeParams, 'test-route'));
         return $event;
     }
 

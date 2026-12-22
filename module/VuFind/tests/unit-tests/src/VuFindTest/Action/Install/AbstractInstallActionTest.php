@@ -71,7 +71,7 @@ class AbstractInstallActionTest extends \PHPUnit\Framework\TestCase
         // Test the method in the abstract base class by instantiating a concrete class extending it:
         $action = $this->getAutowiredObject(HomeAction::class);
         $this->assertEquals(
-            '8.2.0',
+            '8.3.0',
             $this->callMethod($action, 'getMinimalPhpVersion')
         );
     }

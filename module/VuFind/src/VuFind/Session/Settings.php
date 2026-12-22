@@ -74,16 +74,17 @@ class Settings
         // Set the flag
         $this->disableWrite = true;
 
-        // If the session manager is already instantiated, close it!
+        // We can't completely close any session because we need to be able to access existing data in session
+        // containers, but if the session manager is already instantiated, try to disable writes in the save handler so
+        // that it doesn't actually write anything:
         if (null !== $this->manager) {
-            // Try to disable writes so that writeClose() below doesn't actually
-            // write anything:
             $saveHandler = $this->manager->getSaveHandler();
-            if (is_callable([$saveHandler, 'disableWrites'])) {
-                $saveHandler->disableWrites();
+            if (!is_callable([$saveHandler, 'disableWrites'])) {
+                throw new \Exception(
+                    'Session save handler ' . $saveHandler::class . ' does not implement the disableWrites method'
+                );
             }
-            // Close the session:
-            $this->manager->writeClose();
+            $saveHandler->disableWrites();
         }
     }
 

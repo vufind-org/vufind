@@ -65,13 +65,11 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      *
      * @param array $config Plugin manager configuration
      *
-     * @return static
-     *
      * @throws ContainerModificationsNotAllowedException If the allow
      *     override flag has been toggled off, and a service instance
      *     exists for a given service.
      */
-    public function configure(array $config)
+    public function configure(array $config): static
     {
         parent::configure($config);
         $this->categoryAliases = ($config['category_aliases'] ?? []) + $this->categoryAliases;
@@ -90,8 +88,7 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
     /**
      * Get an action.
      *
-     * @param class-string<InstanceType>|string $name    Service name of plugin to retrieve.
-     * @param null|array<mixed>                 $options Options to use when creating the instance.
+     * @param class-string<InstanceType>|string $name Service name of plugin to retrieve.
      *
      * @return mixed
      *
@@ -99,19 +96,17 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
      * and the service is not auto-invokable.
      * @throws InvalidServiceException  If the plugin created is invalid for the plugin context.
      */
-    public function get($name, ?array $options = null)
+    public function get(string $name): mixed
     {
-        return parent::get($this->resolveAlias($name), $options);
+        return parent::get($this->resolveAlias($name));
     }
 
     /**
      * Check if an action is available.
      *
      * @param string|class-string $name Name
-     *
-     * @return bool
      */
-    public function has($name)
+    public function has(string $name): bool
     {
         return parent::has($this->resolveAlias($name));
     }

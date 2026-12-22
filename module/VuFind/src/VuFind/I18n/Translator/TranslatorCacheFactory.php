@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Ajax controller factory.
+ * Translator cache factory.
  *
  * PHP version 8
  *
- * Copyright (C) Villanova University 2018.
+ * Copyright (C) The National Library of Finland 2026
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,14 +21,15 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
- * @package  Controller
- * @author   Demian Katz <demian.katz@villanova.edu>
+ * @package  Cache
+ * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
- * @link     https://vufind.org/wiki/development Wiki
+ * @link     https://vufind.org Main Page
  */
 
-namespace VuFind\Controller;
+namespace VuFind\I18n\Translator;
 
+use Laminas\Cache\Psr\CacheItemPool\CacheItemPoolDecorator;
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Laminas\ServiceManager\Factory\FactoryInterface;
@@ -36,15 +37,15 @@ use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 
 /**
- * Ajax controller factory.
+ * Translator cache factory.
  *
  * @category VuFind
- * @package  Controller
- * @author   Demian Katz <demian.katz@villanova.edu>
+ * @package  Cache
+ * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class AjaxControllerFactory implements FactoryInterface
+class TranslatorCacheFactory implements FactoryInterface
 {
     /**
      * Create an object.
@@ -62,13 +63,10 @@ class AjaxControllerFactory implements FactoryInterface
      */
     public function __invoke(
         ContainerInterface $container,
-        $requestedName,
+        string $requestedName,
         ?array $options = null
-    ) {
-        if (!empty($options)) {
-            throw new \Exception('Unexpected options passed to factory.');
-        }
-        $pm = $container->get(\VuFind\AjaxHandler\PluginManager::class);
-        return new $requestedName($pm);
+    ): mixed {
+        $cache = $container->get(\VuFind\Cache\Manager::class)->getCache('language');
+        return new CacheItemPoolDecorator($cache);
     }
 }

@@ -74,6 +74,7 @@ abstract class AbstractChannelProvider implements ChannelProviderInterface
      *
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function applyPaginationFromRequest(HttpRequest $request): void
     {
         // No action necessary by default; see override in BatchTrait.

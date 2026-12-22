@@ -50,11 +50,9 @@ class AbstractAutowiringFactory extends AutowiringFactory implements AbstractFac
      *
      * @param ContainerInterface $container     Service container
      * @param string             $requestedName Name of service
-     *
-     * @return bool
      */
     #[\Override]
-    public function canCreate(ContainerInterface $container, $requestedName)
+    public function canCreate(ContainerInterface $container, string $requestedName): bool
     {
         return $this->isAutowireable($requestedName);
     }

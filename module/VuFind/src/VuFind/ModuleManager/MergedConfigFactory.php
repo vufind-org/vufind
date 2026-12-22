@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Url helper factory.
+ * Merged module config factory.
  *
  * PHP version 8
  *
- * Copyright (C) Villanova University 2019.
+ * Copyright (C) The National Library of Finland 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,31 +21,29 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
- * @package  View_Helpers
- * @author   Chris Hallberg <challber@villanova.edu>
+ * @package  ModuleManager
+ * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
 
-namespace VuFind\View\Helper\Root;
+namespace VuFind\ModuleManager;
 
-use Laminas\Router\RouteMatch;
 use Laminas\ServiceManager\Exception\ServiceNotCreatedException;
 use Laminas\ServiceManager\Exception\ServiceNotFoundException;
-use Laminas\ServiceManager\Factory\FactoryInterface;
 use Psr\Container\ContainerExceptionInterface as ContainerException;
 use Psr\Container\ContainerInterface;
 
 /**
- * Url helper factory.
+ * Merged module config factory.
  *
  * @category VuFind
- * @package  View_Helpers
- * @author   Chris Hallberg <challber@villanova.edu>
+ * @package  ModuleManager
+ * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class UrlFactory implements FactoryInterface
+class MergedConfigFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
 {
     /**
      * Create an object.
@@ -61,30 +59,14 @@ class UrlFactory implements FactoryInterface
      * creating a service.
      * @throws ContainerException&\Throwable if any other error occurs
      */
+    #[\PHPMD\Attribute\SuppressWarnings(\PHPMD\Rule\UnusedFormalParameter::class)]
     public function __invoke(
         ContainerInterface $container,
-        $requestedName,
+        string $requestedName,
         ?array $options = null
-    ) {
-        if (!empty($options)) {
-            throw new \Exception('Unexpected options passed to factory.');
-        }
-
-        $request = $container->get('Request');
-        if (!($request instanceof \Laminas\Http\PhpEnvironment\Request)) {
-            $request = null;
-        }
-        $helper = new $requestedName($request);
-        $helper->setRouter($container->get('HttpRouter'));
-
-        $match = $container->get('Application')
-            ->getMvcEvent()
-            ?->getRouteMatch();
-
-        if ($match instanceof RouteMatch) {
-            $helper->setRouteMatch($match);
-        }
-
-        return $helper;
+    ): mixed {
+        $moduleManager = $container->get(ModuleManagerInterface::class);
+        $moduleManager->initialize();
+        return $moduleManager->getMergedConfig();
     }
 }

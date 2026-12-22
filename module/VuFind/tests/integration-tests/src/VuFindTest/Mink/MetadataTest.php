@@ -82,10 +82,10 @@ class MetadataTest extends \VuFindTest\Integration\MinkTestCase
         $http = new GuzzleService([]);
         $response = $http->get($this->getVuFindUrl('/Record/jnl1-1'));
         $body = (string)$response->getBody();
-        preg_match_all('/meta name="([^"]*)" content="([^"]*)"/', $body, $matches);
+        preg_match_all('/meta content="([^"]*)" name="([^"]*)"/', $body, $matches);
         $metadata = [];
-        foreach ($matches[1] as $i => $key) {
-            $metadata[$key] = $matches[2][$i] ?? null;
+        foreach ($matches[2] ?? [] as $i => $key) {
+            $metadata[$key] = $matches[1][$i] ?? null;
         }
         $fieldsToCheck = array_intersect_key($metadata, $expectedMetadata);
         $this->assertSame($expectedMetadata, $fieldsToCheck, 'Actual metadata: ' . var_export($metadata, true));

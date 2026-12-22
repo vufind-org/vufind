@@ -30,9 +30,9 @@
 namespace VuFindTest\RateLimiter\Turnstile;
 
 use Laminas\Http\Response;
-use Laminas\Mvc\MvcEvent;
-use Laminas\Router\Http\RouteMatch;
+use Laminas\Router\Http\HttpRouteMatch;
 use PHPUnit\Framework\Attributes\DataProvider;
+use VuFind\EventManager\Event;
 use VuFind\RateLimiter\Turnstile\Turnstile;
 use VuFindHttp\HttpService;
 
@@ -79,9 +79,25 @@ class TurnstileTest extends \PHPUnit\Framework\TestCase
     #[DataProvider('isChallengeAllowedProvider')]
     public function testIsChallengeAllowed(string $controller, bool $expected): void
     {
-        $event = new MvcEvent();
-        $event->setRouteMatch(new RouteMatch(['controller' => $controller]));
-        $this->assertSame($expected, $this->buildTurnstile()->isChallengeAllowed($event));
+        $event = new Event();
+        $turnstile = $this->buildTurnstile();
+
+        // Configured to skip the challenge in the default config
+        $event->setRouteMatch(new HttpRouteMatch(['controller' => 'AJAX'], ''));
+        $this->assertFalse($turnstile->isChallengeAllowed($event));
+
+        $event->setRouteMatch(new HttpRouteMatch(['controller' => 'SearchApi'], ''));
+        $this->assertFalse($turnstile->isChallengeAllowed($event));
+
+        $event->setRouteMatch(new HttpRouteMatch(['controller' => 'Cover'], ''));
+        $this->assertFalse($turnstile->isChallengeAllowed($event));
+
+        // Other example routes
+        $event->setRouteMatch(new HttpRouteMatch(['controller' => 'Search'], ''));
+        $this->assertTrue($turnstile->isChallengeAllowed($event));
+
+        $event->setRouteMatch(new HttpRouteMatch(['controller' => 'Record'], ''));
+        $this->assertTrue($turnstile->isChallengeAllowed($event));
     }
 
     /**

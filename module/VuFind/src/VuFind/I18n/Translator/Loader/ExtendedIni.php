@@ -87,10 +87,8 @@ class ExtendedIni implements FileLoaderInterface
 
     /**
      * Map of translation aliases.
-     *
-     * @var array
      */
-    protected $aliases = [];
+    protected array $aliases = [];
 
     /**
      * List of loaded alias configuration files.
@@ -145,13 +143,12 @@ class ExtendedIni implements FileLoaderInterface
      * @param string $filename Relative base path for language file (used for
      * loading text domains; optional)
      *
-     * @return TextDomain
      * @throws InvalidArgumentException
      */
-    public function load($locale, $filename)
+    public function load(string $locale, string $filename): TextDomain
     {
-        if ($locale == 'debug') {
-            return null;
+        if ($locale === 'debug') {
+            return new TextDomain();
         }
 
         // Reset loaded aliases:

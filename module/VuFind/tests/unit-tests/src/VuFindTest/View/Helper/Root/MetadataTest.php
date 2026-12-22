@@ -29,10 +29,10 @@
 
 namespace VuFindTest\View\Helper\Root;
 
-use Laminas\View\Helper\HeadMeta;
 use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\MetadataVocabulary\PluginManager;
 use VuFind\MetadataVocabulary\PRISM;
+use VuFind\View\GlobalsContainer;
 use VuFind\View\Helper\Root\Metadata;
 use VuFindTest\RecordDriver\TestHarness;
 
@@ -62,26 +62,6 @@ class MetadataTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * Get a mock HeadMeta helper.
-     */
-    protected function getMetaHelper(): MockObject&HeadMeta
-    {
-        $mock = $this->createMock(HeadMeta::class);
-        $mock->expects($this->once())->method('__call')
-            ->willReturnCallback(
-                function ($method, $args) use ($mock) {
-                    if ($method === 'appendName') {
-                        $this->assertEquals('prism.title', $args[0]);
-                        $this->assertEquals('Fake Title', $args[1]);
-                        return $mock;
-                    }
-                    return null;
-                }
-            );
-        return $mock;
-    }
-
-    /**
      * Get a mock plugin manager.
      */
     protected function getPluginManager(): MockObject&PluginManager
@@ -103,13 +83,21 @@ class MetadataTest extends \PHPUnit\Framework\TestCase
      */
     public function testMetadata()
     {
+        $globalsContainer = new GlobalsContainer();
         $helper = new Metadata(
             $this->getPluginManager(),
             ['Vocabularies' => [TestHarness::class => ['PRISM']]],
-            $this->getMetaHelper()
+            $globalsContainer,
         );
         $helper->generateMetatags(
             $this->getDriver(['Title' => 'Fake Title'])
+        );
+
+        $this->assertSame(
+            [
+                'prism.title' => ['Fake Title'],
+            ],
+            $globalsContainer['metaTags'] ?? []
         );
     }
 }
