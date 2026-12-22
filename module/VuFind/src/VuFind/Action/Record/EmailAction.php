@@ -40,7 +40,7 @@ use VuFind\ActionHelper\LoginHelper;
 use VuFind\Application\CurrentContext;
 use VuFind\Captcha\Service\CaptchaService;
 use VuFind\Config\AccountCapabilities;
-use VuFind\Config\ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Exception\Forbidden as ForbiddenException;
 use VuFind\Exception\Mail as MailException;
@@ -72,24 +72,24 @@ class EmailAction extends AbstractRecordAction implements TranslatorAwareInterfa
     /**
      * Constructor.
      *
-     * @param SearchMemory         $searchMemory        Search memory
-     * @param TabManager           $tabManager          Tab manager
-     * @param ?UserEntityInterface $currentUser         Current user
-     * @param ConfigManager        $configManager       Configuration manager
-     * @param RecordLoader         $recordLoader        Record loader
-     * @param RecordRouter         $recordRouter        Record router
-     * @param ResultScroller       $resultScroller      Result scroller
-     * @param array                $config              VuFind configuration
-     * @param AccountCapabilities  $accountCapabilities Account capabilities helper
-     * @param Mailer               $mailer              Mailer
-     * @param CaptchaService       $captchaService      Captcha service
+     * @param SearchMemory           $searchMemory        Search memory
+     * @param TabManager             $tabManager          Tab manager
+     * @param ?UserEntityInterface   $currentUser         Current user
+     * @param ConfigManagerInterface $configManager       Configuration manager
+     * @param RecordLoader           $recordLoader        Record loader
+     * @param RecordRouter           $recordRouter        Record router
+     * @param ResultScroller         $resultScroller      Result scroller
+     * @param array                  $config              VuFind configuration
+     * @param AccountCapabilities    $accountCapabilities Account capabilities helper
+     * @param Mailer                 $mailer              Mailer
+     * @param CaptchaService         $captchaService      Captcha service
      */
     public function __construct(
         SearchMemory $searchMemory,
         TabManager $tabManager,
         #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
         ?UserEntityInterface $currentUser,
-        ConfigManager $configManager,
+        ConfigManagerInterface $configManager,
         RecordLoader $recordLoader,
         RecordRouter $recordRouter,
         ResultScroller $resultScroller,

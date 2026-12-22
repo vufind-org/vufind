@@ -34,7 +34,7 @@ namespace VuFind\Action\Record;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Application\CurrentContext;
-use VuFind\Config\ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Record\Loader as RecordLoader;
 use VuFind\Record\Router as RecordRouter;
@@ -62,7 +62,7 @@ class ExplainAction extends AbstractRecordAction
      * @param SearchMemory             $searchMemory             Search memory
      * @param TabManager               $tabManager               Tab manager
      * @param ?UserEntityInterface     $currentUser              Current user
-     * @param ConfigManager            $configManager            Configuration manager
+     * @param ConfigManagerInterface   $configManager            Configuration manager
      * @param RecordLoader             $recordLoader             Record loader
      * @param RecordRouter             $recordRouter             Record router
      * @param ResultScroller           $resultScroller           Result scroller
@@ -74,7 +74,7 @@ class ExplainAction extends AbstractRecordAction
         TabManager $tabManager,
         #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
         ?UserEntityInterface $currentUser,
-        ConfigManager $configManager,
+        ConfigManagerInterface $configManager,
         RecordLoader $recordLoader,
         RecordRouter $recordRouter,
         ResultScroller $resultScroller,

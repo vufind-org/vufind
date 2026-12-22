@@ -41,7 +41,7 @@ use VuFind\Action\DefaultTabInterface;
 use VuFind\ActionHelper\LoginHelper;
 use VuFind\ActionHelper\RedirectHelper;
 use VuFind\Application\CurrentContext;
-use VuFind\Config\ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Exception\ConfigException;
 use VuFind\Exception\Forbidden as ForbiddenException;
@@ -118,21 +118,21 @@ abstract class AbstractRecordAction extends AbstractTemplateRenderingAction impl
     /**
      * Constructor.
      *
-     * @param SearchMemory         $searchMemory   Search memory
-     * @param TabManager           $tabManager     Tab manager
-     * @param ?UserEntityInterface $currentUser    Current user
-     * @param ConfigManager        $configManager  Configuration manager
-     * @param RecordLoader         $recordLoader   Record loader
-     * @param RecordRouter         $recordRouter   Record router
-     * @param ResultScroller       $resultScroller Result scroller
-     * @param array                $config         VuFind configuration
+     * @param SearchMemory           $searchMemory   Search memory
+     * @param TabManager             $tabManager     Tab manager
+     * @param ?UserEntityInterface   $currentUser    Current user
+     * @param ConfigManagerInterface $configManager  Configuration manager
+     * @param RecordLoader           $recordLoader   Record loader
+     * @param RecordRouter           $recordRouter   Record router
+     * @param ResultScroller         $resultScroller Result scroller
+     * @param array                  $config         VuFind configuration
      */
     public function __construct(
         protected SearchMemory $searchMemory,
         protected TabManager $tabManager,
         #[Autowire(container: CurrentContext::class, service: 'CurrentUser')]
         protected ?UserEntityInterface $currentUser,
-        protected ConfigManager $configManager,
+        protected ConfigManagerInterface $configManager,
         protected RecordLoader $recordLoader,
         protected RecordRouter $recordRouter,
         protected ResultScroller $resultScroller,

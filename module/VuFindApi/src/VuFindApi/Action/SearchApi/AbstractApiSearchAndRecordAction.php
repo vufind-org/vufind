@@ -35,7 +35,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use VuFind\Action\BackendIdInterface;
 use VuFind\Action\CustomConfigInterface;
 use VuFind\Action\SearchClassIdInterface;
-use VuFind\Config\ConfigManager;
+use VuFind\Config\ConfigManagerInterface;
 use VuFind\DeveloperSettings\DeveloperSettingsService;
 use VuFind\Exception\ConfigException;
 use VuFind\Search\Options\PluginManager as SearchOptionsPluginManager;
@@ -143,7 +143,7 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
      * @param DeveloperSettingsService      $developerSettingsService   Developer settings service
      * @param array                         $config                     VuFind configuration
      * @param RecordFormatter               $recordFormatter            Record formatter
-     * @param ConfigManager                 $configManager              Configuration manager
+     * @param ConfigManagerInterface        $configManager              Configuration manager
      * @param SearchOptionsPluginManager    $searchOptionsPluginManager Search options plugin manager
      */
     public function __construct(
@@ -152,7 +152,7 @@ abstract class AbstractApiSearchAndRecordAction extends AbstractApiAction implem
         #[Autowire(config: 'config')]
         array $config,
         protected RecordFormatter $recordFormatter,
-        protected ConfigManager $configManager,
+        protected ConfigManagerInterface $configManager,
         protected SearchOptionsPluginManager $searchOptionsPluginManager,
     ) {
         parent::__construct($authorizationService, $developerSettingsService, $config);
