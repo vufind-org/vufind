@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f4c890c348d2111603a4090eb607be3a",
+    "content-hash": "54d4bc3306ce79f4fe4e12922acef941",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -6502,16 +6502,16 @@
         },
         {
             "name": "paytrail/paytrail-php-sdk",
-            "version": "2.8.1",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/paytrail/paytrail-php-sdk.git",
-                "reference": "078274b048575e9bbbd98bb6acfc1e534b7b8480"
+                "reference": "c3e2f3c17662b6a48edf62429a92521fc3ef39b8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/paytrail/paytrail-php-sdk/zipball/078274b048575e9bbbd98bb6acfc1e534b7b8480",
-                "reference": "078274b048575e9bbbd98bb6acfc1e534b7b8480",
+                "url": "https://api.github.com/repos/paytrail/paytrail-php-sdk/zipball/c3e2f3c17662b6a48edf62429a92521fc3ef39b8",
+                "reference": "c3e2f3c17662b6a48edf62429a92521fc3ef39b8",
                 "shasum": ""
             },
             "require": {
@@ -6521,7 +6521,7 @@
                 "php": ">=7.3"
             },
             "require-dev": {
-                "guzzlehttp/guzzle": "^7.0|^6.0",
+                "guzzlehttp/guzzle": "^8.0|^7.0|^6.0",
                 "mockery/mockery": "^1.5",
                 "phpcompatibility/php-compatibility": "^9.3",
                 "phpmd/phpmd": "^2.10",
@@ -6555,9 +6555,9 @@
             ],
             "support": {
                 "issues": "https://github.com/paytrail/paytrail-php-sdk/issues",
-                "source": "https://github.com/paytrail/paytrail-php-sdk/tree/2.8.1"
+                "source": "https://github.com/paytrail/paytrail-php-sdk/tree/3.0.0"
             },
-            "time": "2026-07-01T12:03:36+00:00"
+            "time": "2026-12-17T11:24:44+00:00"
         },
         {
             "name": "pcrov/jsonreader",
