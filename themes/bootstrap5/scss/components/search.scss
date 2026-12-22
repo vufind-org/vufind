@@ -1017,6 +1017,8 @@ table.search-history-table {
 
 /* Simple pagination */
 .pagination-simple {
+  // .page-link gets its focus ring from a variable that Bootstrap only sets on .pagination:
+  --#{$prefix}pagination-focus-box-shadow: #{$pagination-focus-box-shadow};
   margin: 0;
   text-align: inherit;
   li {
