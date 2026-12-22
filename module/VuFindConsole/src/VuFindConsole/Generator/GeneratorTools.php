@@ -365,17 +365,11 @@ class GeneratorTools
     ) {
         // Set things up differently depending on whether this is a top-level
         // service or a class in a plugin manager.
-        $cm = $container->get('ControllerManager');
-        $cpm = $container->get('ControllerPluginManager');
         $configPath = [];
         $delegators = [];
         if ($container->has($class)) {
             $factory = $this->getFactoryFromContainer($container, $class);
             $configPath = ['service_manager'];
-        } elseif ($factory = $this->getFactoryFromContainer($cm, $class)) {
-            $configPath = ['controllers'];
-        } elseif ($factory = $this->getFactoryFromContainer($cpm, $class)) {
-            $configPath = ['controller_plugins'];
         } elseif ($pm = $this->getPluginManagerContainingClass($container, $class)) {
             $apmFactory = new \VuFind\ServiceManager\AbstractPluginManagerFactory();
             $pmKey = $apmFactory->getConfigKey($pm::class);

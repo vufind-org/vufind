@@ -493,7 +493,7 @@ class Matomo
         }
         $path = (string)$request->getUri();
         // Replace 'AjaxTab' with tab name in record page URLs:
-        $routeMatch = $this->router->match($request);
+        $routeMatch = $request->getAttribute('route-match');
         if (
             $routeMatch
             && ($tab = $request->getParsedBody()['tab'] ?? null)

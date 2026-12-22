@@ -102,7 +102,9 @@ class ResponseHelper
      */
     protected function outputBody(ResponseInterface $response): void
     {
-        ob_end_flush();
+        if (ob_get_level()) {
+            ob_end_flush();
+        }
         $body = $response->getBody();
         $body->rewind();
         while (!$body->eof()) {

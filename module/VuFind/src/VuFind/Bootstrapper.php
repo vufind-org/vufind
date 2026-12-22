@@ -38,6 +38,7 @@ use VuFind\Application\CurrentContext;
 use VuFind\Cookie\CookieManager;
 use VuFind\EventManager\Event;
 use VuFind\EventManager\EventInterface;
+use VuFind\Http\RouteHelper;
 use VuFind\Http\ServerUrlHelper;
 use VuFind\I18n\Locale\LocaleSettings;
 use VuFind\RateLimiter\RateLimiterManager;
@@ -379,15 +380,17 @@ class Bootstrapper
         $response = $event->getResponse();
         $response = $response->withStatus(307);
         $policyId = $rateLimiterManager->getPolicyIdForEvent($event);
+        $uri = $event->getRequest()->getUri();
+        $destination = $uri->getPath();
+        if ($query = $uri->getQuery()) {
+            $destination .= '?' . $query;
+        }
         // base64_encoding the destination URL is just further obfuscation
-        $context = base64_encode(json_encode([
-            'policyId' => $policyId,
-            'destination' => (string)$event->getRequest()->getUri(),
-        ]));
-        $serverUrlHelper = $this->container->get(ServerUrlHelper::class);
+        $context = base64_encode(json_encode(compact('policyId', 'destination')));
+        $path = $this->container->get(CurrentContext::class)->get('BaseUrlPath');
         $response = $response->withHeader(
             'Location',
-            $serverUrlHelper->getBaseUrl() . '/Turnstile/Challenge?context=' . $context
+            $path . 'Turnstile/Challenge?context=' . $context
         );
         return $response;
     }
