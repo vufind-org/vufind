@@ -80,7 +80,7 @@ class RequestHelper
     public function getBasePath(): string
     {
         if (null === $this->basePath) {
-            $this->basePath = $this->detectBasePath();
+            $this->basePath = rtrim($this->detectBasePath(), '/');
         }
         return $this->basePath;
     }
