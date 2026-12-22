@@ -485,8 +485,6 @@ class ParamsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Test index sorting configuration.
-     *
-     * @return void
      */
     public function testIndexSortingConfiguration(): void
     {
