@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "33cacd5cab04cf750678f78473f78a56",
+    "content-hash": "f4c890c348d2111603a4090eb607be3a",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -10976,16 +10976,16 @@
         },
         {
             "name": "yajra/laravel-pdo-via-oci8",
-            "version": "v3.7.3",
+            "version": "v3.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yajra/pdo-via-oci8.git",
-                "reference": "a18f7195fb7cbe5924d501b5a1837da6c05b52eb"
+                "reference": "e9a315d2866f8369680ad9b81b1bc61a62a9b9ba"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yajra/pdo-via-oci8/zipball/a18f7195fb7cbe5924d501b5a1837da6c05b52eb",
-                "reference": "a18f7195fb7cbe5924d501b5a1837da6c05b52eb",
+                "url": "https://api.github.com/repos/yajra/pdo-via-oci8/zipball/e9a315d2866f8369680ad9b81b1bc61a62a9b9ba",
+                "reference": "e9a315d2866f8369680ad9b81b1bc61a62a9b9ba",
                 "shasum": ""
             },
             "require": {
@@ -11020,7 +11020,7 @@
             "description": "PDO userspace driver proxying calls to PHP OCI8 driver",
             "support": {
                 "issues": "https://github.com/yajra/pdo-via-oci8/issues",
-                "source": "https://github.com/yajra/pdo-via-oci8/tree/v3.7.3"
+                "source": "https://github.com/yajra/pdo-via-oci8/tree/v3.10.0"
             },
             "funding": [
                 {
@@ -11036,7 +11036,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2025-12-17T07:09:38+00:00"
+            "time": "2026-12-16T02:52:01+00:00"
         }
     ],
     "packages-dev": [
