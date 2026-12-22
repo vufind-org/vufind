@@ -55,9 +55,9 @@ class CspTest extends \VuFindTest\Integration\MinkTestCase
                 'CSP' => [
                     'use_nonce' => true,
                     'enabled' => [
-                        'development' => "report_only",
-                        'production' => "report_only",
-                        'testing' => "report_only",
+                        'development' => 'report_only',
+                        'production' => 'report_only',
+                        'testing' => 'report_only',
                     ],
                 ],
             ],
@@ -127,7 +127,7 @@ class CspTest extends \VuFindTest\Integration\MinkTestCase
                         'testing' => false,
                     ],
                 ],
-            ]
+            ],
         ]);
 
         $response = $this->httpGet($this->getVuFindUrl());
