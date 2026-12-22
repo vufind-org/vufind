@@ -33,6 +33,7 @@ use InvalidArgumentException;
 use Laminas\Session\Container;
 use Laminas\Session\Validator\Csrf;
 
+use function array_slice;
 use function count;
 
 /**
@@ -79,7 +80,14 @@ class SessionCsrf implements CsrfInterface
      */
     public function trimTokenList($limit)
     {
-        // This method only exists for back-compatibility.
+        if ($limit < 1) {
+            // Reset the array if necessary:
+            $this->sessionContainer->tokenList = [];
+        } elseif ($limit < $this->getTokenCount()) {
+            // Trim the array if necessary:
+            $this->sessionContainer->tokenList
+                = array_slice($this->sessionContainer->tokenList, -1 * $limit, null, true);
+        }
     }
 
     /**
@@ -89,7 +97,6 @@ class SessionCsrf implements CsrfInterface
      */
     public function getTokenCount()
     {
-        // This method only exists for back-compatibility.
         return count($this->sessionContainer->tokenList ?? []);
     }
 
