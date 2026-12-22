@@ -43,7 +43,7 @@ use Psr\Container\ContainerInterface;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class OptionsFactory extends \VuFind\Search\Options\OptionsFactory
+class OptionsFactory extends \VuFind\Search\Base\OptionsFactory
 {
     /**
      * Create an object.

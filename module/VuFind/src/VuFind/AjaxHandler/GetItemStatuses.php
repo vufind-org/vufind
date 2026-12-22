@@ -36,6 +36,7 @@ namespace VuFind\AjaxHandler;
 use Exception;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerAwareInterface;
+use Throwable;
 use VuFind\Exception\BadConfig;
 use VuFind\Exception\ILS as ILSException;
 use VuFind\GetThis\GetThisLoader;
@@ -52,6 +53,7 @@ use VuFind\View\Renderer\TemplateRendererInterface;
 
 use function array_map;
 use function array_unique;
+use function call_user_func;
 use function count;
 use function in_array;
 use function is_array;
@@ -384,7 +386,7 @@ class GetItemStatuses extends AbstractBase implements
      *      locationList: bool,
      *      reserve: string,
      *      reserve_message: string,
-     *      callnumber: bool,
+     *      callnumber: null,
      *  } Summarized availability information
      */
     protected function getItemStatusGroup(array $record, string $callnumberSetting): array
@@ -419,7 +421,7 @@ class GetItemStatuses extends AbstractBase implements
             'reserve' => $reserve ? 'true' : 'false',
             'reserve_message'
                 => $this->translate($reserve ? 'on_reserve' : 'Not On Reserve'),
-            'callnumber' => false,
+            'callnumber' => null,
         ];
     }
 
@@ -436,7 +438,7 @@ class GetItemStatuses extends AbstractBase implements
      *       locationList: bool,
      *       reserve: string,
      *       reserve_message: string,
-     *       callnumber: bool,
+     *       callnumber: null,
      *   } Summarized availability information
      */
     protected function getItemStatusError(array $record): array
@@ -449,7 +451,7 @@ class GetItemStatuses extends AbstractBase implements
             'locationList' => [],
             'reserve' => false,
             'reserve_message' => '',
-            'callnumber' => false,
+            'callnumber' => null,
         ];
     }
 
@@ -532,21 +534,65 @@ class GetItemStatuses extends AbstractBase implements
     }
 
     /**
+     * Sort statuses according to given config (by default it come from config.ini).
+     *
+     * @param array[]             $holdings      The holdings to sort
+     * @param array<string,mixed> $sortingFields Config on how to sort the fields
+     *                                           (first values are prioritized for sorting)
+     */
+    protected function sortStatuses(array &$holdings, array $sortingFields): void
+    {
+        usort($holdings, function ($a, $b) use ($sortingFields) {
+            foreach ($sortingFields as $field => $order) {
+                if (isset($a[$field], $b[$field])) {
+                    $result = $a[$field] <=> $b[$field];
+                } elseif (method_exists($this, $field)) {
+                    if (!str_ends_with('SortCallback', $field)) {
+                        $message = 'Sorting method used for sorting statuses has to have a name ' .
+                            'ending with SortCallback "' . htmlentities($field) . '" does not.';
+                        $this->logError($message);
+                    }
+                    try {
+                        $result = call_user_func([$this, $field], $a, $b);
+                    } catch (Throwable $e) {
+                        $this->logError(
+                            'An error happened during call to function "' . $field . '" : '
+                            . $e->getMessage() . ' line ' . $e->getLine() . ' of file ' . $e->getFile()
+                        );
+                        continue;
+                    }
+                } else {
+                    continue;
+                }
+                if ($result === 0) {
+                    continue;
+                }
+                return $order !== 'descending' ? $result : -$result;
+            }
+            return 0;
+        });
+    }
+
+    /**
      * Parse a single record.
      *
      * @param array  $ids               Request ids
      * @param array  $record            Record to parse
-     * @param mixed  $locationSetting   Setting for location
      * @param string $callnumberSetting Setting for callnumber
+     * @param string $locationSetting   Setting for location
      * @param bool   $attachRecord      Whether to attach the record in the array
      */
     protected function parseRecordStatusFromIlsData(
         array $ids,
         array $record,
-        string $locationSetting,
         string $callnumberSetting,
+        string $locationSetting,
         bool $attachRecord = false
     ): array {
+        if (is_array($sortConfig = $this->config['Record']['getStatusesSorting'] ?? null)) {
+            $this->sortStatuses($record, $sortConfig);
+        }
+
         // Check for errors
         if (!empty($record[0]['error'])) {
             $current = $this->getItemStatusError($record);
@@ -607,8 +653,8 @@ class GetItemStatuses extends AbstractBase implements
             $current = $this->parseRecordStatusFromIlsData(
                 $ids,
                 $record,
-                $locationSetting,
                 $callnumberSetting,
+                $locationSetting,
                 $attachRecord
             );
             $statuses[] = $current;

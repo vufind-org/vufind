@@ -91,20 +91,30 @@ class Upgrade implements LoggerAwareInterface
     protected bool $writeMode = true;
 
     /**
-     * Track which configs have already been written.
+     * Track which configs have already been processed.
+     *
+     * This is used to prevent duplicate processing, and files will be added to this list whether or not their contents
+     * have changed; see $upgradedConfigs below for a property tracking files that have actually changed.
      */
-    protected array $writtenConfig = [];
+    protected array $processedConfigs = [];
+
+    /**
+     * Track which configs have actually been upgraded.
+     */
+    protected array $upgradedConfigs = [];
 
     /**
      * Constructor.
      *
-     * @param PathResolver           $pathResolver  Path Resolver
-     * @param ConfigManagerInterface $configManager Config Manager
+     * @param PathResolver             $pathResolver             Path Resolver
+     * @param ConfigManagerInterface   $configManager            Config Manager
+     * @param ConfigSettingCaseChecker $configSettingCaseChecker Config setting character case checker
      */
     #[Autowire]
     public function __construct(
         protected PathResolver $pathResolver,
         protected ConfigManagerInterface $configManager,
+        protected ConfigSettingCaseChecker $configSettingCaseChecker,
     ) {
     }
 
@@ -127,7 +137,8 @@ class Upgrade implements LoggerAwareInterface
     {
         // Reset upgrading state
         $this->permissionsModified = false;
-        $this->writtenConfig = [];
+        $this->processedConfigs = [];
+        $this->upgradedConfigs = [];
 
         // Move RecordDataFormatter.ini to RecordDataFormatter/DefaultRecord.ini
         $this->moveRenamedConfig('RecordDataFormatter.ini', 'RecordDataFormatter/DefaultRecord.ini');
@@ -149,14 +160,19 @@ class Upgrade implements LoggerAwareInterface
         $this->upgradeSummon();
         $this->upgradePrimo();
         $this->upgradePermissionBehavior();
-
-        // The previous upgrade routines may have added values to permissions.ini,
-        // so we should save it last. It doesn't have its own upgrade routine.
-        $this->saveModifiedConfig('permissions', $this->permissionsModified);
+        $this->upgradeSearch2();
+        $this->upgradeCombined();
+        $this->upgradeRecordTabs();
+        $this->upgradeHierarchyConfigs();
+        $this->upgradeSitemap();
+        $this->upgradeChannels();
+        $this->upgradeMetadata();
+        // The previous upgrade routines may have added values to permissions.ini, so we should process it last.
+        $this->upgradePermissions();
 
         // Make sure to update any remaining configurations that were not explicitly updated above.
         foreach (array_keys($this->newConfigs) as $configName) {
-            if (!in_array($configName, $this->writtenConfig)) {
+            if (!in_array($configName, $this->processedConfigs)) {
                 $this->applyOldSettings($configName);
                 $this->saveModifiedConfig($configName);
             }
@@ -164,11 +180,30 @@ class Upgrade implements LoggerAwareInterface
     }
 
     /**
-     * Get processed configurations (used by test routines).
+     * Get unprocessed configurations.
+     */
+    public function getOldConfigs(): array
+    {
+        return $this->oldConfigs;
+    }
+
+    /**
+     * Get processed configurations.
      */
     public function getNewConfigs(): array
     {
         return $this->newConfigs;
+    }
+
+    /**
+     * Get a list of the names of all upgraded configurations (configs where getNewConfigs values differ from
+     * getOldConfigs values).
+     *
+     * @return string[]
+     */
+    public function getUpgradedConfigs(): array
+    {
+        return $this->upgradedConfigs;
     }
 
     /**
@@ -304,18 +339,21 @@ class Upgrade implements LoggerAwareInterface
      */
     protected function saveModifiedConfig(string $configName, bool $forceCreation = false): void
     {
-        $this->writtenConfig[] = $configName;
-
-        // don't write to files when write mode is disabled.
-        if (!$this->writeMode) {
-            return;
-        }
+        $this->processedConfigs[] = $configName;
 
         // If the source config is empty, there is usually no point in upgrading anything (the config doesn't exist).
         if (
             empty($this->oldConfigs[$configName])
             && !$forceCreation
         ) {
+            return;
+        }
+
+        // Track upgraded files for change report regardless of write mode.
+        $this->upgradedConfigs[] = $configName;
+
+        // Don't write to files when write mode is disabled.
+        if (!$this->writeMode) {
             return;
         }
 
@@ -655,6 +693,7 @@ class Upgrade implements LoggerAwareInterface
             unset($newConfig['Record']['citation_formats']);
         }
 
+        // Update RecordDataFormatter settings
         $this->applyOldSettings('RecordDataFormatter/DefaultRecord');
         if ($subjectLimit = $newConfig['Record']['subjectLimit'] ?? null) {
             unset($newConfig['Record']['subjectLimit']);
@@ -665,6 +704,9 @@ class Upgrade implements LoggerAwareInterface
             ];
             $this->saveModifiedConfig('RecordDataFormatter/DefaultRecord', true);
         }
+
+        // Ensure that various settings use the correct case
+        $newConfig = $this->configSettingCaseChecker->normalizeConfigSettingCase($newConfig);
 
         // Translate obsolete permission settings:
         $this->upgradeAdminPermissions();
@@ -814,6 +856,10 @@ class Upgrade implements LoggerAwareInterface
         }
         unset($newConfig['NewItem']['result_pages']); // obsolete setting
 
+        // Ensure that various settings use the correct case
+        $newConfig = $this->configSettingCaseChecker->normalizeContentBlockSettingCase($newConfig);
+        $newConfig = $this->configSettingCaseChecker->normalizeSearchSettingCase($newConfig);
+
         // save the configuration
         $this->saveModifiedConfig('searches');
     }
@@ -924,6 +970,10 @@ class Upgrade implements LoggerAwareInterface
         }
         unset($newBaseConfig['AuthorDisplay']);
 
+        // Ensure that various settings use the correct case
+        $newBaseConfig = $this->configSettingCaseChecker->normalizeContentBlockSettingCase($newBaseConfig);
+        $newBaseConfig = $this->configSettingCaseChecker->normalizeSearchSettingCase($newBaseConfig);
+
         // save the configuration
         $this->saveModifiedConfig($configName);
         $this->saveModifiedConfig('RecordDataFormatter/' . $configName, $recordDataFormatterConfigModified);
@@ -971,6 +1021,11 @@ class Upgrade implements LoggerAwareInterface
 
         // update permission settings
         $this->upgradeSummonPermissions();
+
+        $this->newConfigs['Summon']
+            = $this->configSettingCaseChecker->normalizeContentBlockSettingCase($this->newConfigs['Summon']);
+        $this->newConfigs['Summon']
+            = $this->configSettingCaseChecker->normalizeSearchSettingCase($this->newConfigs['Summon']);
 
         // save the configuration
         $this->saveModifiedConfig('Summon');
@@ -1192,5 +1247,142 @@ class Upgrade implements LoggerAwareInterface
 
         // save the configuration
         $this->saveModifiedConfig('permissionBehavior');
+    }
+
+    /**
+     * Upgrade Search2.ini.
+     *
+     * @throws FileAccessException
+     */
+    protected function upgradeSearch2(): void
+    {
+        // Carry over old settings
+        $this->applyOldSettings('Search2');
+
+        $this->newConfigs['Search2']
+            = $this->configSettingCaseChecker->normalizeContentBlockSettingCase($this->newConfigs['Search2']);
+        $this->newConfigs['Search2']
+            = $this->configSettingCaseChecker->normalizeSearchSettingCase($this->newConfigs['Search2']);
+
+        // Save the configuration
+        $this->saveModifiedConfig('Search2');
+    }
+
+    /**
+     * Upgrade combined.ini.
+     *
+     * @throws FileAccessException
+     */
+    protected function upgradeCombined(): void
+    {
+        // Carry over old settings
+        $this->applyOldSettings('combined');
+
+        $this->newConfigs['combined']
+            = $this->configSettingCaseChecker->normalizeContentBlockSettingCase($this->newConfigs['combined']);
+
+        // Save the configuration
+        $this->saveModifiedConfig('combined');
+    }
+
+    /**
+     * Upgrade RecordTabs.ini.
+     *
+     * @throws FileAccessException
+     */
+    protected function upgradeRecordTabs(): void
+    {
+        // Carry over old settings
+        $this->applyOldSettings('RecordTabs');
+
+        $this->newConfigs['RecordTabs']
+            = $this->configSettingCaseChecker->normalizeRecordTabsSettingCase($this->newConfigs['RecordTabs']);
+
+        // Save the configuration
+        $this->saveModifiedConfig('RecordTabs');
+    }
+
+    /**
+     * Upgrade HierarchyDefault.ini and HierarchyFlat.ini.
+     *
+     * @throws FileAccessException
+     */
+    protected function upgradeHierarchyConfigs(): void
+    {
+        // Carry over old settings
+        $this->applyOldSettings('HierarchyDefault');
+        $this->applyOldSettings('HierarchyFlat');
+
+        $this->newConfigs['HierarchyDefault']
+            = $this->configSettingCaseChecker->normalizeHierarchySettingCase($this->newConfigs['HierarchyDefault']);
+        $this->newConfigs['HierarchyFlat']
+            = $this->configSettingCaseChecker->normalizeHierarchySettingCase($this->newConfigs['HierarchyFlat']);
+
+        // Save the configuration
+        $this->saveModifiedConfig('HierarchyDefault');
+        $this->saveModifiedConfig('HierarchyFlat');
+    }
+
+    /**
+     * Upgrade permissions.ini.
+     *
+     * @throws FileAccessException
+     */
+    protected function upgradePermissions(): void
+    {
+        $this->newConfigs['permissions']
+            = $this->configSettingCaseChecker->normalizePermissionSettingCase($this->newConfigs['permissions']);
+        $this->saveModifiedConfig('permissions', $this->permissionsModified);
+    }
+
+    /**
+     * Upgrade sitemap.ini.
+     *
+     * @throws FileAccessException
+     */
+    protected function upgradeSitemap(): void
+    {
+        // Carry over old settings
+        $this->applyOldSettings('sitemap');
+
+        $this->newConfigs['sitemap']
+            = $this->configSettingCaseChecker->normalizeSitemapSettingCase($this->newConfigs['sitemap']);
+
+        // Save the configuration
+        $this->saveModifiedConfig('sitemap');
+    }
+
+    /**
+     * Upgrade channels.ini.
+     *
+     * @throws FileAccessException
+     */
+    protected function upgradeChannels(): void
+    {
+        // Carry over old settings
+        $this->applyOldSettings('channels');
+
+        $this->newConfigs['channels']
+            = $this->configSettingCaseChecker->normalizeChannelsSettingCase($this->newConfigs['channels']);
+
+        // Save the configuration
+        $this->saveModifiedConfig('channels');
+    }
+
+    /**
+     * Upgrade metadata.ini.
+     *
+     * @throws FileAccessException
+     */
+    protected function upgradeMetadata(): void
+    {
+        // Carry over old settings
+        $this->applyOldSettings('metadata');
+
+        $this->newConfigs['metadata']
+            = $this->configSettingCaseChecker->normalizeMetadataSettingCase($this->newConfigs['metadata']);
+
+        // Save the configuration
+        $this->saveModifiedConfig('metadata');
     }
 }

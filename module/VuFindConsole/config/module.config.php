@@ -18,7 +18,7 @@ $config = [
             // Configuration for VuFindConsole\Command\PluginManager
             'command' => [
                 'abstract_factories' => [
-                    \VuFindConsole\Command\PluginFactory::class,
+                    \VuFind\ServiceManager\AbstractPluginFactory::class,
                 ],
                 'initializers' => [
                     \VuFind\ServiceManager\ServiceInitializer::class,
@@ -52,6 +52,7 @@ $config = [
                     'upgrade/config' => \VuFindConsole\Command\Upgrade\ConfigCommand::class,
                     'upgrade/database' => \VuFindConsole\Command\Upgrade\DatabaseCommand::class,
                     'util/browscap' => \VuFindConsole\Command\Util\BrowscapCommand::class,
+                    'util/check_config' => \VuFindConsole\Command\Util\CheckConfigCommand::class,
                     'util/cleanuprecordcache' => \VuFindConsole\Command\Util\CleanUpRecordCacheCommand::class,
                     'util/cleanup_record_cache' => \VuFindConsole\Command\Util\CleanUpRecordCacheCommand::class,
                     'util/commit' => \VuFindConsole\Command\Util\CommitCommand::class,
