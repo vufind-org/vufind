@@ -30,9 +30,13 @@
 namespace VuFindConsole\Command\Util;
 
 use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 use VuFind\Db\Service\Feature\DeleteExpiredInterface;
+use VuFind\Db\Service\PluginManager as ServiceManager;
 use VuFind\Db\Service\SessionServiceInterface;
 use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\Session\SessionRelatedTablesTrait;
 
 /**
  * Console command: expire sessions.
@@ -48,15 +52,19 @@ use VuFind\ServiceManager\Factory\Autowire;
 )]
 class ExpireSessionsCommand extends AbstractExpireCommand
 {
+    use SessionRelatedTablesTrait;
+
     /**
      * Constructor.
      *
-     * @param SessionServiceInterface&DeleteExpiredInterface $service Service on which to expire rows
-     * @param ?string                                        $name    The name of the command
+     * @param SessionServiceInterface&DeleteExpiredInterface $service        Service on which to expire rows
+     * @param ServiceManager                                 $serviceManager Service manager
+     * @param ?string                                        $name           The name of the command
      */
     public function __construct(
         #[Autowire(container: \VuFind\Db\Service\PluginManager::class, service: SessionServiceInterface::class)]
         SessionServiceInterface $service,
+        protected ServiceManager $serviceManager,
         ?string $name = null
     ) {
         parent::__construct($service, $name);
@@ -90,4 +98,23 @@ class ExpireSessionsCommand extends AbstractExpireCommand
      * @var string
      */
     protected $rowLabel = 'sessions';
+
+    /**
+     * Run some processes after expiring.
+     *
+     * @param InputInterface  $input  Input object
+     * @param OutputInterface $output Output object
+     */
+    protected function postProcess(InputInterface $input, OutputInterface $output): void
+    {
+        $batchSize = $input->getOption('batch');
+        $sleepTime = $input->getOption('sleep');
+        foreach ($this->getSessionDatabaseServices() as $serviceName => $serviceClass) {
+            $service = $this->serviceManager->get($serviceClass);
+            $total = $service->deleteRowsWithoutSession($sleepTime, $batchSize);
+            $output->writeln(
+                $this->getTimestampedMessage("Total $total {$serviceName} deleted.")
+            );
+        }
+    }
 }

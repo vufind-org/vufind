@@ -29,6 +29,8 @@
 
 namespace VuFindTest\Command\Util;
 
+use VuFind\Db\Service\Feature\DeleteExpiredInterface;
+use VuFind\Session\SessionRelatedTablesTrait;
 use VuFindConsole\Command\Util\ExpireSessionsCommand;
 
 /**
@@ -42,6 +44,8 @@ use VuFindConsole\Command\Util\ExpireSessionsCommand;
  */
 class ExpireSessionsCommandTest extends AbstractExpireCommandTestCase
 {
+    use SessionRelatedTablesTrait;
+
     /**
      * Name of class being tested.
      *
@@ -76,4 +80,35 @@ class ExpireSessionsCommandTest extends AbstractExpireCommandTestCase
      * @var ?float
      */
     protected $expectedMinAge = 0.1;
+
+    /**
+     * Get extra expected lines.
+     */
+    protected function getExtraExpectedLines(): array
+    {
+        $lines = [];
+        $i = 0;
+        foreach (array_keys($this->getSessionDatabaseServices()) as $serviceName) {
+            $lines[] = "Total {$i} {$serviceName} deleted.";
+            $i++;
+        }
+        return $lines;
+    }
+
+    /**
+     * Get the command constructor arguments.
+     *
+     * @param DeleteExpiredInterface $service Table to process
+     */
+    protected function getCommandConstructorArgs(DeleteExpiredInterface $service): array
+    {
+        $serviceManager = new \VuFindTest\Container\MockDbServicePluginManager($this);
+        $i = 0;
+        foreach ($this->getSessionDatabaseServices() as $databaseService) {
+            $serviceMock = $this->createMock($databaseService);
+            $serviceMock->method('deleteRowsWithoutSession')->willReturn($i++);
+            $serviceManager->set($databaseService, $serviceMock);
+        }
+        return [$service, $serviceManager, 'foo'];
+    }
 }
