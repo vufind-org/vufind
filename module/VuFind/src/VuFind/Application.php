@@ -154,7 +154,7 @@ class Application
                         ResponseInterface $response,
                         Throwable $exception
                     ) use ($whoops): ?ResponseInterface {
-                        if (!($exception instanceof Forbidden)) {
+                        if ($whoops && !($exception instanceof Forbidden)) {
                             $whoops->handleException($exception);
                         }
                         return null;
