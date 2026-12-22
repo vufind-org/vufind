@@ -29,8 +29,6 @@
 
 namespace VuFind\RecordDriver;
 
-use VuFind\Db\Service\CommentsServiceInterface;
-use VuFind\Db\Service\UserListServiceInterface;
 use VuFind\XSLT\Import\VuFind as ArticleStripper;
 
 use function is_callable;
@@ -47,11 +45,9 @@ use function is_callable;
  * @link     https://vufind.org Main Page
  */
 abstract class AbstractBase implements
-    \VuFind\Db\Service\DbServiceAwareInterface,
     \VuFind\I18n\Translator\TranslatorAwareInterface,
     \VuFindSearch\Response\RecordInterface
 {
-    use \VuFind\Db\Service\DbServiceAwareTrait;
     use \VuFind\I18n\Translator\TranslatorAwareTrait;
     use \VuFindSearch\Response\RecordTrait;
 
@@ -145,21 +141,6 @@ abstract class AbstractBase implements
     abstract public function getUniqueID();
 
     /**
-     * Get comments associated with this record.
-     *
-     * @return array
-     *
-     * @deprecated Use CommentsServiceInterface::getRecordComments()
-     */
-    public function getComments()
-    {
-        return $this->getDbService(CommentsServiceInterface::class)->getRecordComments(
-            $this->getUniqueID(),
-            $this->getSourceIdentifier()
-        );
-    }
-
-    /**
      * Get a sortable title for the record (i.e. no leading articles).
      *
      * @return string
@@ -171,80 +152,6 @@ abstract class AbstractBase implements
         // in the absence of a better plan, we'll just use the XSLT Importer's strip
         // articles functionality.
         return ArticleStripper::stripArticles($this->getBreadcrumb());
-    }
-
-    /**
-     * Get rating information for this record.
-     *
-     * Returns an array with the following keys:
-     *
-     * rating - average rating (0-100)
-     * count  - count of ratings
-     *
-     * @param ?int $userId User ID, or null for all users
-     *
-     * @return array
-     *
-     * @deprecated Use \VuFind\Ratings\RatingsService::getRatingData()
-     */
-    public function getRatingData(?int $userId = null)
-    {
-        // Cache data since comments list may ask for same information repeatedly:
-        $cacheKey = $userId ?? '-';
-        if (!isset($this->ratingCache[$cacheKey])) {
-            $ratingsService = $this->getDbService(
-                \VuFind\Db\Service\RatingsServiceInterface::class
-            );
-            $this->ratingCache[$cacheKey] = $ratingsService->getRecordRatings(
-                $this->getUniqueID(),
-                $this->getSourceIdentifier(),
-                $userId
-            );
-        }
-        return $this->ratingCache[$cacheKey];
-    }
-
-    /**
-     * Get rating breakdown for this record.
-     *
-     * Returns an array with the following keys:
-     *
-     * rating - average rating (0-100)
-     * count  - count of ratings
-     * groups - grouped counts
-     *
-     * @param array $groups Group definition (key => [min, max])
-     *
-     * @return array
-     *
-     * @deprecated Use \VuFind\Ratings\RatingsService::getRatingBreakdown()
-     */
-    public function getRatingBreakdown(array $groups)
-    {
-        return $this->getDbService(\VuFind\Db\Service\RatingsServiceInterface::class)
-            ->getCountsForRecord(
-                $this->getUniqueID(),
-                $this->getSourceIdentifier(),
-                $groups
-            );
-    }
-
-    /**
-     * Get a list of lists containing this record.
-     *
-     * @param int $user_id ID of user to load tags from (null for all users)
-     *
-     * @return array
-     *
-     * @deprecated Use UserListServiceInterface::getListsContainingRecord()
-     */
-    public function getContainingLists($user_id = null)
-    {
-        return $this->getDbService(UserListServiceInterface::class)->getListsContainingRecord(
-            $this->getUniqueID(),
-            $this->getSourceIdentifier(),
-            $user_id
-        );
     }
 
     /**
