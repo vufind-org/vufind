@@ -87,7 +87,6 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
      * @param RecordLinker    $recordLinker    Record Linker Helper
      * @param RouteHelper     $routeHelper     Route helper
      * @param ServerUrlHelper $serverUrlHelper Server Url helper
-     * @param string          $absoluteBaseUrl Absolute Base Url
      */
     public function __construct(
         #[Autowire(config: 'config')]
@@ -97,9 +96,7 @@ class OpenGraph extends \VuFind\MetadataVocabulary\AbstractBase
         #[Autowire(container: 'ViewHelperManager')]
         protected RecordLinker $recordLinker,
         protected RouteHelper $routeHelper,
-        protected ServerUrlHelper $serverUrlHelper,
-        #[Autowire(container: \VuFind\Application\CurrentContext::class, service: 'AbsoluteBaseUrl')]
-        protected string $absoluteBaseUrl
+        protected ServerUrlHelper $serverUrlHelper
     ) {
         foreach ($openGraphConfig['MappedFormats'] as $key => $value) {
             $this->mappedFormats[strtolower($key)] = (array)$value;
