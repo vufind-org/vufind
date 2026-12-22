@@ -128,9 +128,8 @@ class Application
             // Trigger route event:
             $event->setRouteMatch($routeMatch);
             $result = $this->triggerEvent($event, Event::EVENT_ROUTE)->last();
-            if ($result instanceof HttpRouteMatch) {
-                $routeMatch = $result;
-            }
+            // Update with any changes from event listeners:
+            $routeMatch = $result instanceof HttpRouteMatch ? $result : $event->getRouteMatch();
 
             $this->request = $this->request
                 ->withAttribute('route-match', $routeMatch)
@@ -164,11 +163,10 @@ class Application
 
             // Trigger finish event:
             $event->setResponse($this->response);
-            $result = $this->eventManager->trigger(Event::EVENT_FINISH)->last();
-            // Update with any changes from event listeners:
-            if ($result instanceof ResponseInterface) {
-                $this->response = $result;
-            }
+            $result = $this->triggerEvent($event, Event::EVENT_FINISH)->last();
+            // Update with any changes from event listeners (both cases treated the same as there's nothing further to
+            // do):
+            $this->response = $result instanceof ResponseInterface ? $result : $event->getResponse();
 
             $this->responseHelper->outputResponse($this->response);
         } catch (\Exception $e) {
@@ -213,7 +211,7 @@ class Application
     {
         // Callback that stops event propagation on results:
         $callback = static function ($result): bool {
-            return $result instanceof ResponseInterface;
+            return null !== $result;
         };
 
         $event->setName($eventName);

@@ -306,7 +306,7 @@ class Bootstrapper
                             params: compact('redirectUrl')
                         )
                     );
-                    return $response;
+                    $event->setResponse($response);
                 }
             }
             return null;
