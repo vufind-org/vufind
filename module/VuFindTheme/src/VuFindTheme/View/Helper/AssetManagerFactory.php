@@ -61,11 +61,11 @@ class AssetManagerFactory implements FactoryInterface
         $default = false;
         if (isset($config['Site']['asset_pipeline'])) {
             $settings = array_map(
-                'trim',
+                trim(...),
                 explode(';', $config['Site']['asset_pipeline'])
             );
             foreach ($settings as $setting) {
-                $parts = array_map('trim', explode(':', $setting));
+                $parts = array_map(trim(...), explode(':', $setting));
                 if (APPLICATION_ENV === $parts[0]) {
                     return $parts[1];
                 } elseif (count($parts) === 1) {

@@ -403,7 +403,7 @@ class Connection implements TranslatorAwareInterface, LoggerAwareInterface
             }
             if (!empty($functionConfig['updateFields'])) {
                 $response['updateFields'] = array_map(
-                    'trim',
+                    trim(...),
                     explode(':', $functionConfig['updateFields'])
                 );
             }

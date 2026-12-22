@@ -253,7 +253,7 @@ class ChannelLoader
 
         // Set up the cache, if appropriate:
         if ($this->config['General']['cache_home_channels'] ?? false) {
-            $providerIds = array_map('get_class', $providers);
+            $providerIds = array_map(get_class(...), $providers);
             $parts = [implode(',', $providerIds), $source, $token, $this->locale];
             $cacheKey = md5(implode('-', $parts));
             $cache = $this->cacheManager->getCache('object', 'homeChannels');

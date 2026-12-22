@@ -103,7 +103,7 @@ class SourceAndIdList
      */
     public function getIdsBySource()
     {
-        return array_map('array_keys', $this->bySource);
+        return array_map(array_keys(...), $this->bySource);
     }
 
     /**

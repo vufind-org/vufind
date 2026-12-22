@@ -86,7 +86,7 @@ trait LanguageInitializerTrait
         $domains = [];
         foreach ($languagePathParts as $current) {
             $places = glob($current . '/*', GLOB_ONLYDIR | GLOB_NOSORT);
-            $domains = array_merge($domains, array_map('basename', $places));
+            $domains = array_merge($domains, array_map(basename(...), $places));
         }
 
         return array_unique($domains);

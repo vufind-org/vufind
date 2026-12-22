@@ -378,7 +378,7 @@ class XCNCIP2 extends AbstractBase implements
                     $this->config['Catalog']['otherAcceptedHttpStatusCodes']
                 );
             $this->otherAcceptedHttpStatusCodes = array_map(
-                'trim',
+                trim(...),
                 $otherAcceptedHttpStatusCodes
             );
         }
@@ -389,7 +389,7 @@ class XCNCIP2 extends AbstractBase implements
                     ',',
                     $this->config['Catalog']['holdProblemsDisplay']
                 );
-            $this->holdProblemsDisplay = array_map('trim', $holdProblemsDisplay);
+            $this->holdProblemsDisplay = array_map(trim(...), $holdProblemsDisplay);
         }
 
         $this->itemUseRestrictionTypesForStatus

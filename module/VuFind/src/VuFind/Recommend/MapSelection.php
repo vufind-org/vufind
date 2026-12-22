@@ -346,7 +346,7 @@ class MapSelection implements
                 $title = mb_convert_encoding($title, 'UTF-8');
                 $patternStr = '/ENVELOPE\((.*),(.*),(.*),(.*)\)/';
                 if (preg_match($patternStr, $coord, $match)) {
-                    $floats = array_map('floatval', $match);
+                    $floats = array_map(floatval(...), $match);
                     $recCoords = [$floats[1], $floats[2], $floats[3], $floats[4]];
                 }
                 $results[] = [$recId, $title, $recCoords[0],

@@ -103,7 +103,7 @@ class IdentifierLinksLookup extends AbstractBase
         // DOI config section is supported as a legacy fallback for back-compatibility:
         $idConfig = $config['IdentifierLinks'] ?? $config['DOI'] ?? [];
         $this->resolvers
-            = array_map('trim', explode(',', $idConfig['resolver'] ?? ''));
+            = array_map(trim(...), explode(',', $idConfig['resolver'] ?? ''));
         // Behavior to use when multiple resolvers to find results for the same
         // identifier set (may be 'first' -- use first match, or 'merge' -- use all
         // results):

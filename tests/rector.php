@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\CodeQuality\Rector\Equal\UseIdenticalOverEqualWithSameTypeRector;
+use Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
 use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
@@ -43,6 +44,7 @@ return RectorConfig::configure()
         FinalizeTestCaseClassRector::class,
     ])
     ->withRules([
+        FunctionFirstClassCallableRector::class,
         RemoveUselessReturnTagRector::class,
         RemoveUselessVarTagRector::class,
         UseIdenticalOverEqualWithSameTypeRector::class,

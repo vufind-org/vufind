@@ -162,7 +162,7 @@ class Horizon extends AbstractBase implements LoggerAwareInterface
         // config values, use the configuration otherwise execute the switch
         if (!$statuses == null) {
             // break out the values
-            $arrayValues = array_map('strtolower', explode(',', $statuses));
+            $arrayValues = array_map(strtolower(...), explode(',', $statuses));
 
             //set the variables based on what we find in the config file
             if (in_array(strtolower('available:1'), $arrayValues)) {

@@ -110,7 +110,7 @@ class AssetPipeline implements LoggerAwareInterface
         if ($config == '*' || $config === 'on' || $config === 'true' || $config === true || $config === '1') {
             return true;
         }
-        $settings = array_map('trim', explode(',', $config));
+        $settings = array_map(trim(...), explode(',', $config));
         return in_array($fileType, $settings);
     }
 

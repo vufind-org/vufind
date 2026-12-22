@@ -634,7 +634,7 @@ class Loader extends \VuFind\ImageLoader
             } elseif (in_array($conf, [false, 0, '0', 'false'], true)) {
                 $cache = false;
             } else {
-                $conf = array_map('trim', explode(',', $conf));
+                $conf = array_map(trim(...), explode(',', $conf));
                 $source = strtolower($source);
                 $cache = in_array($source, $conf);
             }

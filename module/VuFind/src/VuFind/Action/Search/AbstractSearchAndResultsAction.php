@@ -643,7 +643,7 @@ abstract class AbstractSearchAndResultsAction extends AbstractTemplateRenderingA
         }
         return array_diff(
             $all,
-            array_map('trim', explode(',', strtolower($noRecommend)))
+            array_map(trim(...), explode(',', strtolower($noRecommend)))
         );
     }
 

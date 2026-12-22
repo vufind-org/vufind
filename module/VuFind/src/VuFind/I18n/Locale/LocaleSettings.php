@@ -207,7 +207,7 @@ class LocaleSettings
     protected function parseFallbackLocales(array $config): array
     {
         $value = trim($config['Site']['fallback_languages'] ?? '', ',');
-        $languages = $value ? array_map('trim', explode(',', $value)) : [];
+        $languages = $value ? array_map(trim(...), explode(',', $value)) : [];
         return array_unique(
             [
                 ...$languages,
@@ -227,7 +227,7 @@ class LocaleSettings
     protected function parseRightToLeftLocales(array $config): array
     {
         $value = trim($config['LanguageSettings']['rtl_langs'] ?? '', ',');
-        return $value ? array_map('trim', explode(',', $value)) : [];
+        return $value ? array_map(trim(...), explode(',', $value)) : [];
     }
 
     /**
@@ -361,7 +361,7 @@ class LocaleSettings
         };
 
         $acceptedLanguages = [];
-        foreach (array_map('trim', explode(',', $header)) as $idx => $current) {
+        foreach (array_map(trim(...), explode(',', $header)) as $idx => $current) {
             $parts = explode(';', $current);
             $acceptedLanguages[] = [
                 'idx' => $idx,

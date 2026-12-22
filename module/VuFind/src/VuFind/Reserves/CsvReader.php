@@ -128,7 +128,7 @@ class CsvReader
         }
 
         // Convert template from comma-delimited list to map of name => index:
-        $this->template = array_flip(array_map('trim', explode(',', $template)));
+        $this->template = array_flip(array_map(trim(...), explode(',', $template)));
 
         if (!isset($this->template['BIB_ID'])) {
             throw new \Exception('Template must include BIB_ID field.');

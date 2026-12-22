@@ -179,7 +179,7 @@ class Manager implements LoggerAwareInterface
      */
     protected function makeAuth(string $method): AuthInterface
     {
-        $legalAuthList = array_map('strtolower', $this->legalAuthOptions);
+        $legalAuthList = array_map(strtolower(...), $this->legalAuthOptions);
         // If an illegal option was passed in, don't allow the object to load:
         if (!in_array(strtolower($method), $legalAuthList)) {
             throw new \Exception("Illegal authentication method: $method");

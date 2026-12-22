@@ -115,7 +115,7 @@ class ChoiceAuth extends AbstractBase
     {
         parent::setConfig($config);
         $this->strategies = array_map(
-            'trim',
+            trim(...),
             explode(',', $this->getConfig()['ChoiceAuth']['choice_order'])
         );
     }
@@ -372,7 +372,7 @@ class ChoiceAuth extends AbstractBase
         // Do a case-insensitive search of the strategy list:
         return in_array(
             strtolower($this->strategy),
-            array_map('strtolower', $this->strategies)
+            array_map(strtolower(...), $this->strategies)
         );
     }
 

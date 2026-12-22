@@ -289,7 +289,7 @@ class Importer
         $callable = $matches[1];
         $this->injectCallbackDependencies($callable);
         $arglist = array_map(
-            'trim',
+            trim(...),
             explode(
                 ',',
                 ltrim(rtrim($matches[2] ?? '$$csv$$', ')'), '(')

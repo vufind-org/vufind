@@ -328,7 +328,7 @@ class QueryBuilder implements QueryBuilderInterface
             return $this->fieldsToHighlight;
         }
         // Account for possibility of comma OR space delimiters:
-        $fields = array_map('trim', preg_split('/[, ]/', $this->fieldsToHighlight));
+        $fields = array_map(trim(...), preg_split('/[, ]/', $this->fieldsToHighlight));
         // Wildcard in field list? Return filter as-is; otherwise, use intersection.
         $list = in_array('*', $fields) ? $filter : array_intersect($fields, $filter);
         return implode(',', $list);

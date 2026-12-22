@@ -190,7 +190,7 @@ class Export
             return $retVal->asXML();
         } elseif (in_array('Content-type: application/json', $this->getHeaders($format))) {
             // JSON mode -- create a JSON array from the individual JSON documents:
-            return json_encode(array_map('json_decode', $parts));
+            return json_encode(array_map(json_decode(...), $parts));
         } else {
             // Not in XML or JSON mode -- just concatenate everything together:
             return implode('', $parts);

@@ -1209,7 +1209,7 @@ abstract class Options implements TranslatorAwareInterface
         $limits = $this->facetSettings['Advanced_Settings']['limitOrderOverride'] ?? [];
         $delimiter = $this->facetSettings['Advanced_Settings']['limitDelimiter'] ?? '::';
         $limitConf = $limits[$limit] ?? '';
-        return array_map('trim', explode($delimiter, $limitConf));
+        return array_map(trim(...), explode($delimiter, $limitConf));
     }
 
     /**

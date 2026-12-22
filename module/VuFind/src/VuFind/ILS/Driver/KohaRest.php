@@ -2106,7 +2106,7 @@ class KohaRest extends \VuFind\ILS\Driver\AbstractBase implements
         }
 
         if (is_array($request['path'])) {
-            $apiUrl .= implode('/', array_map('urlencode', $request['path']));
+            $apiUrl .= implode('/', array_map(urlencode(...), $request['path']));
         } else {
             $apiUrl .= $request['path'];
         }

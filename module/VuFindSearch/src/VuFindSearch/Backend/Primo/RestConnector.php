@@ -489,7 +489,7 @@ class RestConnector implements ConnectorInterface, \Psr\Log\LoggerAwareInterface
             // creators (use the search fields instead of display (if available) to get them as an array instead of a
             // long string):
             if ($search->creator ?? null) {
-                $item['creator'] = array_map('trim', $search->creator);
+                $item['creator'] = array_map(trim(...), $search->creator);
             } elseif ($creators = $display->creator ?? null) {
                 if (is_string($creators)) {
                     $creators = explode(';', $creators);

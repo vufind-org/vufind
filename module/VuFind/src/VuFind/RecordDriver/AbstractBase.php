@@ -323,7 +323,7 @@ abstract class AbstractBase implements
         }
 
         // Filter based on include list:
-        $allowed = array_map('trim', explode(',', $formatSetting));
+        $allowed = array_map(trim(...), explode(',', $formatSetting));
         return array_intersect($allowed, $this->getSupportedCitationFormats());
     }
 

@@ -1913,7 +1913,7 @@ class Params
         }
         if (isset($config[$facetSettings]['orFacets'])) {
             $orFields
-                = array_map('trim', explode(',', $config[$facetSettings]['orFacets']));
+                = array_map(trim(...), explode(',', $config[$facetSettings]['orFacets']));
         } else {
             $orFields = [];
         }

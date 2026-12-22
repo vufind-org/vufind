@@ -454,7 +454,7 @@ class Generator
             $filter = [];
         } else {
             $filter = array_map(
-                'trim',
+                trim(...),
                 explode(',', $this->config['Sitemap']['indexLanguageVersions'])
             );
         }
