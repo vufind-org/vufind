@@ -70,7 +70,6 @@ class PluginManager extends \VuFind\ServiceManager\AbstractPluginManager
     public function getCommandList()
     {
         return $this->commands;
-        return array_values($this->aliases);
     }
 
     /**
