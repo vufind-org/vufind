@@ -29,7 +29,9 @@
 
 namespace VuFindTest\RecordTab;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use VuFind\RecordTab\Versions;
+use VuFind\Search\Options\PluginManager;
 
 /**
  * Versions Test Class.
@@ -108,11 +110,9 @@ class VersionsTest extends \PHPUnit\Framework\TestCase
 
     /**
      * Build a mock plugin manager.
-     *
-     * @return PluginManager
      */
-    protected function getMockPluginManager()
+    protected function getMockPluginManager(): MockObject&PluginManager
     {
-        return $this->createMock(\VuFind\Search\Options\PluginManager::class);
+        return $this->createMock(PluginManager::class);
     }
 }

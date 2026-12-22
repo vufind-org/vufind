@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Sitemap generator plugin factory.
+ * Render a template in root (main template) context.
  *
  * PHP version 8
  *
- * Copyright (C) The National Library of Finland 2021.
+ * Copyright (C) The National Library of Finland 2026.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -21,30 +21,47 @@
  * <https://www.gnu.org/licenses/>.
  *
  * @category VuFind
- * @package  Sitemap
+ * @package  View_Helpers
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
 
-namespace VuFind\Sitemap;
+namespace VuFind\View\Helper\Root;
+
+use VuFind\ServiceManager\Factory\Autowire;
+use VuFind\View\Renderer\TemplateRendererInterface;
 
 /**
- * Sitemap generator plugin factory.
+ * Render a template in root (main template) context.
  *
  * @category VuFind
- * @package  Sitemap
+ * @package  View_Helpers
  * @author   Ere Maijala <ere.maijala@helsinki.fi>
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development Wiki
  */
-class PluginFactory extends \VuFind\ServiceManager\AbstractPluginFactory
+class Render
 {
     /**
      * Constructor.
+     *
+     * @param TemplateRendererInterface $templateRenderer Template renderer
      */
-    public function __construct()
+    #[Autowire]
+    public function __construct(
+        protected TemplateRendererInterface $templateRenderer,
+    ) {
+    }
+
+    /**
+     * Render a template.
+     *
+     * @param string $template Template
+     * @param array  $params   Additional parameters
+     */
+    public function __invoke(string $template, array $params = []): string
     {
-        $this->defaultNamespace = 'VuFind\Sitemap\Plugin';
+        return $this->templateRenderer->renderTemplateAsString(template: $template, params: $params, rootContext: true);
     }
 }

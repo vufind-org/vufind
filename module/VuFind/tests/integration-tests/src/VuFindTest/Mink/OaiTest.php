@@ -31,6 +31,9 @@ declare(strict_types=1);
 
 namespace VuFindTest\Mink;
 
+use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
  * OAI-PMH test class.
  *
@@ -116,11 +119,27 @@ class OaiTest extends \VuFindTest\Integration\MinkTestCase
     }
 
     /**
-     * Test the ListRecords verb.
+     * Data provider for testListRecords.
+     *
+     * @return Generator<string, array>
      */
-    public function testListRecords(): void
+    public static function listRecordsProvider(): Generator
     {
-        $this->changeConfigs(['config' => $this->defaultOaiConfig]);
+        yield 'with cursor mark' => [true];
+        yield 'without cursor mark' => [false];
+    }
+
+    /**
+     * Test the ListRecords verb.
+     *
+     * @param bool $useCursor OAI server use_cursor setting during test
+     */
+    #[DataProvider('listRecordsProvider')]
+    public function testListRecords(bool $useCursor): void
+    {
+        $config = $this->defaultOaiConfig;
+        $config['OAI']['use_cursor'] = $useCursor;
+        $this->changeConfigs(compact('config'));
 
         // Get the first page of results. We expect 22 total results because we only turned on change
         // tracking in the demo setup for one 20-record file, plus we've created 2 fake deleted records

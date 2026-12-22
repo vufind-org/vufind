@@ -773,7 +773,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
                         'cache_home_channels' => false,
                     ],
                     'source.Solr' => [
-                        'home' => ['listitems'],
+                        'home' => ['ListItems'],
                     ],
                 ],
             ]
@@ -839,7 +839,7 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
      * Test that a public list can be tagged and displayed as a channel.
      *
      * @param string $listTags      Tags to assign to the list
-     * @param array  $channelConfig Config array for listitems channel
+     * @param array  $channelConfig Config array for ListItems channel
      * @param bool   $caseSensitive Use case sensitive tags?
      * @param bool   $matchExpected Do we expect the list to show up in channel?
      */
@@ -858,9 +858,9 @@ final class FavoritesTest extends \VuFindTest\Integration\MinkTestCase
                         'cache_home_channels' => false,
                     ],
                     'source.Solr' => [
-                        'home' => ['listitems'],
+                        'home' => ['ListItems'],
                     ],
-                    'provider.listitems' => $channelConfig,
+                    'provider.ListItems' => $channelConfig,
                 ],
                 'config' => [
                     'Social' => [

@@ -27,7 +27,7 @@
  * @link     https://vufind.org
  */
 
-namespace VuFindTest\Controller;
+namespace VuFindTest;
 
 use Laminas\I18n\Translator\TextDomain;
 use VuFindDevTools\LanguageHelper;
