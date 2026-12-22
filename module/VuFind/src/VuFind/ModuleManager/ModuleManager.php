@@ -90,6 +90,7 @@ class ModuleManager implements ModuleManagerInterface
         $this->loadModules();
         $this->updateServiceManager();
         $this->initializeModules();
+        $this->initialized = true;
     }
 
     /**
@@ -97,7 +98,7 @@ class ModuleManager implements ModuleManagerInterface
      */
     public function loadModules(): void
     {
-        foreach (array_diff($this->modules, $this->loadedModules) as $moduleName) {
+        foreach (array_diff($this->modules, array_keys($this->loadedModules)) as $moduleName) {
             $this->loadModule($moduleName);
         }
     }
