@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f4c890c348d2111603a4090eb607be3a",
+    "content-hash": "639563ba61641a5ba1cb3d43771cc5a5",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -8270,28 +8270,29 @@
         },
         {
             "name": "stripe/stripe-php",
-            "version": "v21.3.1",
+            "version": "v24.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/stripe/stripe-php.git",
-                "reference": "12986995cd5e229cc094d4b57de056f8e2e6e5a9"
+                "reference": "de33b89b68a161a0792323fe369f1eb6a33a8568"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/stripe/stripe-php/zipball/12986995cd5e229cc094d4b57de056f8e2e6e5a9",
-                "reference": "12986995cd5e229cc094d4b57de056f8e2e6e5a9",
+                "url": "https://api.github.com/repos/stripe/stripe-php/zipball/de33b89b68a161a0792323fe369f1eb6a33a8568",
+                "reference": "de33b89b68a161a0792323fe369f1eb6a33a8568",
                 "shasum": ""
             },
             "require": {
                 "ext-curl": "*",
                 "ext-json": "*",
                 "ext-mbstring": "*",
-                "php": ">=7.2.0"
+                "php": ">=7.4.0"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "3.94.0",
                 "phpstan/phpstan": "^1.2",
-                "phpunit/phpunit": "^8.0 || ^9.0"
+                "phpunit/phpunit": "^8.0 || ^9.0",
+                "symfony/var-dumper": "^5.4 || ^6.4 || ^7.4 || ^8.0"
             },
             "type": "library",
             "extra": {
@@ -8326,9 +8327,9 @@
             ],
             "support": {
                 "issues": "https://github.com/stripe/stripe-php/issues",
-                "source": "https://github.com/stripe/stripe-php/tree/v21.3.1"
+                "source": "https://github.com/stripe/stripe-php/tree/v24.0.0"
             },
-            "time": "2026-09-01T18:42:58+00:00"
+            "time": "2026-12-17T20:04:04+00:00"
         },
         {
             "name": "swagger-api/swagger-ui",
