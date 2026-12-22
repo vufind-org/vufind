@@ -855,8 +855,8 @@ class ConfigSettingCaseChecker
             // Add lowercase variants of service names to value map:
             $aliases = array_keys($this->appConfig['vufind']['plugin_managers'][$pmSection]['aliases'] ?? []);
             $factories = array_keys($this->appConfig['vufind']['plugin_managers'][$pmSection]['factories'] ?? []);
-            $valueMap += array_combine(array_map('strtolower', $aliases), $aliases)
-                + array_combine(array_map('strtolower', $factories), $factories);
+            $valueMap += array_combine(array_map(strtolower(...), $aliases), $aliases)
+                + array_combine(array_map(strtolower(...), $factories), $factories);
         }
         return $valueMap;
     }
