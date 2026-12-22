@@ -299,7 +299,7 @@ class Bootstrapper
             if ($response instanceof ResponseInterface && $response->getStatusCode() === 302) {
                 $body = $response->getBody();
                 if ($body->getSize() === 0) {
-                    $redirectUrl = $response->getHeader('Location')[0] ?? null;
+                    $redirectUrl = $response->getHeaderLine('Location');
                     $templateRenderer = $this->container->get(TemplateRendererInterface::class);
                     $body->write(
                         $templateRenderer->renderTemplateAsString(

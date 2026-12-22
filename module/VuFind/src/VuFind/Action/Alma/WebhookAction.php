@@ -458,7 +458,7 @@ class WebhookAction extends AbstractAction implements LoggerAwareInterface, Tran
         $requestBodyString = (string)$request->getBody();
 
         // Get hashed message signature from request header of Alma webhook request
-        $almaSignature = $request->getHeader('X-Exl-Signature')[0] ?? null;
+        $almaSignature = $request->getHeaderLine('X-Exl-Signature');
 
         // Get the webhook secret defined in Alma.ini
         $secretConfig = $this->configAlma['Webhook']['secret'] ?? null;
@@ -475,7 +475,7 @@ class WebhookAction extends AbstractAction implements LoggerAwareInterface, Tran
         );
 
         // Check for correct signature
-        if ($almaSignature != $calculatedHash) {
+        if ($almaSignature !== $calculatedHash) {
             $this->logError(
                 '[Alma] Unauthorized: Signature value not correct! ' .
                 'Hash from Alma: "' . $almaSignature . '". ' .

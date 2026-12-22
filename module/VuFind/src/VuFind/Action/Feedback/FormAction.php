@@ -103,7 +103,7 @@ class FormAction extends AbstractTemplateRenderingAction
         if ($referrer = $this->getHelper(ContextHelper::class)->getReferrer($request)) {
             $params['referrer'] = $referrer;
         }
-        if ($userAgent = $request->getHeader('User-Agent')[0] ?? null) {
+        if ($userAgent = $request->getHeaderLine('User-Agent')) {
             $params['userAgent'] = $userAgent;
         }
         $form = clone $this->form;

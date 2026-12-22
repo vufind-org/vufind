@@ -90,7 +90,7 @@ class ResponseHelper
 
         foreach ($response->getHeaders() as $header => $values) {
             foreach ($values as $value) {
-                header("$header: $value");
+                header("$header: $value", false);
             }
         }
     }

@@ -84,7 +84,7 @@ class ContextHelper implements HelperInterface
     ): ?string {
         // lbreferer is the stored current url of the lightbox which overrides the url from the request when present
         $referrer = $checkLightboxReferrer ? ($request->getQueryParams()['lbreferer'] ?? null) : null;
-        $referrer ??= $request->getHeader('Referer')[0] ?? null;
+        $referrer ??= $request->getHeaderLine('Referer');
         if ($referrer && !$allowExternalUrls && !$this->urlHelper->isLocalUrl($referrer)) {
             return null;
         }

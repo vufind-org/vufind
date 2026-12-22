@@ -325,7 +325,7 @@ class LocaleSettings
     {
         if (
             !$this->browserLanguageDetectionEnabled()
-            || !($acceptLanguageHeader = $request->getHeader('Accept-Language')[0] ?? null)
+            || !($acceptLanguageHeader = $request->getHeaderLine('Accept-Language'))
         ) {
             return null;
         }

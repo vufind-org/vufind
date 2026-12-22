@@ -423,8 +423,7 @@ class RateLimiterManager implements LoggerAwareInterface, TranslatorAwareInterfa
      */
     protected function isCrawlerRequest(EventInterface $event): bool
     {
-        $headers = $event->getRequest()->getHeaders();
-        if (!($agent = $headers['User-Agent'][0] ?? null)) {
+        if (!($agent = $event->getRequest()->getHeaderLine('User-Agent'))) {
             return false;
         }
         $crawlerDetect = new \Jaybizzle\CrawlerDetect\CrawlerDetect();

@@ -248,9 +248,9 @@ final class OAuth2Test extends \VuFindTest\Integration\MinkTestCase
         $response = $this->getHttpService()->createGuzzleClient($tokenEndpointUrl)
             ->request('OPTIONS', $tokenEndpointUrl);
         $this->assertSame(204, $response->getStatusCode());
-        $this->assertSame('GET, POST, OPTIONS', $response->getHeader('Access-Control-Allow-Methods')[0] ?? null);
-        $this->assertSame('*', $response->getHeader('Access-Control-Allow-Origin')[0] ?? null);
-        $this->assertSame('86400', $response->getHeader('Access-Control-Max-Age')[0] ?? null);
+        $this->assertSame('GET, POST, OPTIONS', $response->getHeaderLine('Access-Control-Allow-Methods'));
+        $this->assertSame('*', $response->getHeaderLine('Access-Control-Allow-Origin'));
+        $this->assertSame('86400', $response->getHeaderLine('Access-Control-Max-Age'));
 
         // Fetch and check idToken with back-channel requests:
         $tokenParams = [

@@ -168,9 +168,9 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
             FILTER_VALIDATE_BOOLEAN
         );
         $this->outputMode = empty($this->jsonpCallback) ? 'json' : 'jsonp';
-        $charsetHeader = $this->request->getHeader('Accept-Charset')[0] ?? null;
+        $charsetHeader = $this->request->getHeaderLine('Accept-Charset');
         if (!$charsetHeader) {
-            $charsetHeader = $this->request->getHeader('Accept')[0] ?? null;
+            $charsetHeader = $this->request->getHeaderLine('Accept');
         }
         if ($charsetHeader && preg_match('/utf-8/i', $charsetHeader)) {
             $this->returnUnicode = true;
@@ -288,7 +288,7 @@ abstract class AbstractApiAction extends AbstractTemplateRenderingAction impleme
      */
     protected function checkRequestForApiKey(): bool
     {
-        $apiKey = $this->request->getHeader($this->apiKeyHeaderField)[0] ?? null;
+        $apiKey = $this->request->getHeaderLine($this->apiKeyHeaderField);
         return $this->developerSettingsService->isApiKeyAllowed($apiKey);
     }
 
