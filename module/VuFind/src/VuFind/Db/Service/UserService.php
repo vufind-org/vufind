@@ -189,7 +189,10 @@ class UserService extends AbstractDbService implements
      */
     public function getUserByVerifyHash(string $hash): ?UserEntityInterface
     {
-        return $this->getUserByField('verify_hash', $hash);
+        $user = $this->getUserByField('verify_hash', $hash);
+        $hash = $user?->getPasswordHash();
+        // Only return the retrieved user if it has a non-empty hash (to prevent shenanigans):
+        return empty($hash) ? null : $user;
     }
 
     /**
