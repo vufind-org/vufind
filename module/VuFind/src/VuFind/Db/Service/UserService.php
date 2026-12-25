@@ -34,7 +34,6 @@ use Doctrine\ORM\EntityManager;
 use Laminas\Session\Container as SessionContainer;
 use VuFind\Auth\UserSessionPersistenceInterface;
 use VuFind\Db\Entity\PluginManager as EntityPluginManager;
-use VuFind\Db\Entity\User;
 use VuFind\Db\Entity\UserEntityInterface;
 use VuFind\Db\PersistenceManager;
 
@@ -205,7 +204,10 @@ class UserService extends AbstractDbService implements
      */
     public function getUserByVerifyHash(string $hash): ?UserEntityInterface
     {
-        return $this->getUserByField('verify_hash', $hash);
+        $user = $this->getUserByField('verify_hash', $hash);
+        $hash = $user?->getPasswordHash();
+        // Only return the retrieved user if it has a non-empty hash (to prevent shenanigans):
+        return empty($hash) ? null : $user;
     }
 
     /**
