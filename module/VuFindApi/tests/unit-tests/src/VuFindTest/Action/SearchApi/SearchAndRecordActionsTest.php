@@ -169,14 +169,16 @@ class SearchAndRecordActionsTest extends AbstractActionTestCase
      *
      * @param bool  $recordAction Create record action instead of search action?
      * @param array $config       Main config
+     * @param array $facetConfig  Facet config
      */
     protected function createAction(
         bool $recordAction,
         array $config = [],
+        array $facetConfig = [],
     ): SearchAction|RecordAction {
         $solrOptions = $this->createMock(Options::class);
         $solrOptions->method('getAPISettings')->willReturn([]);
-        $solrOptions->method('getFacetsIni')->willReturn('');
+        $solrOptions->method('getFacetsIni')->willReturn('facets');
         $optionsPluginManager = $this->createMock(SearchPluginManager::class);
         $optionsPluginManager->method('get')->willReturn($solrOptions);
         $apiKeyMode = DeveloperSettingsStatus::fromSetting($config['API_Keys']['mode'] ?? '');
@@ -224,7 +226,9 @@ class SearchAndRecordActionsTest extends AbstractActionTestCase
             ],
         ]);
         $configManager = $this->createMock(ConfigManager::class);
-        $configManager->method('getConfigArray')->willReturn($config);
+        $configManager->method('getConfigArray')->willReturnCallback(
+            fn (string $name): array => $name === 'facets' ? $facetConfig : $config
+        );
 
         $authorizationService = $this->createMock(AuthorizationServiceInterface::class);
 
@@ -240,6 +244,12 @@ class SearchAndRecordActionsTest extends AbstractActionTestCase
             );
         } else {
             $facetFormatter = $this->createMock(FacetFormatter::class);
+            $facetFormatter->method('format')->willReturnCallback(
+                fn ($request, $results, $hierarchicalFacetData) => [
+                    'requested' => $request['facet'],
+                    'hierarchical' => array_keys($hierarchicalFacetData),
+                ]
+            );
             $resultsPluginManager = $this->createMock(ResultsPluginManager::class);
             $results = $this->createMock(Results::class);
             $results->method('getResults')
@@ -301,6 +311,38 @@ class SearchAndRecordActionsTest extends AbstractActionTestCase
     public function testSearch(array $config, array $requestParams, array $expected): void
     {
         $this->doTest(false, $config, $requestParams, $expected);
+    }
+
+    /**
+     * Data provider for testSearchWithFacets.
+     */
+    public static function getTestSearchWithFacetsData(): Generator
+    {
+        yield 'no hierarchical facets configured' => [[], []];
+        yield 'one facet configured as hierarchical' => [
+            ['SpecialFacets' => ['hierarchical' => ['building']]],
+            ['building'],
+        ];
+    }
+
+    /**
+     * Test that facets can be requested from the search endpoint.
+     *
+     * @param array $facetConfig  Facet config
+     * @param array $hierarchical Facets expected to be handled as hierarchical
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getTestSearchWithFacetsData')]
+    public function testSearchWithFacets(array $facetConfig, array $hierarchical): void
+    {
+        $action = $this->createAction(false, facetConfig: $facetConfig);
+        $request = $this->getServerRequest(queryParams: ['lookfor' => 'test', 'facet' => ['format', 'building']]);
+        $result = $action($request, (new Response())->withStatus(200));
+        $this->assertSame(200, $result->getStatusCode());
+        $body = json_decode((string)$result->getBody(), true);
+        $this->assertEquals(
+            ['requested' => ['format', 'building'], 'hierarchical' => $hierarchical],
+            $body['facets']
+        );
     }
 
     /**

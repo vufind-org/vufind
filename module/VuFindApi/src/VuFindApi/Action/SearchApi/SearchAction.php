@@ -197,6 +197,8 @@ class SearchAction extends AbstractApiSearchAndRecordAction
     {
         $options = $this->searchOptionsPluginManager->get($this->getSearchClassId());
         $settings = $options->getAPISettings();
+        $this->facetConfig = $this->configManager->getConfigArray($options->getFacetsIni());
+        $this->hierarchicalFacets = $this->facetConfig['SpecialFacets']['hierarchical'] ?? [];
         if (null !== ($maxLimit = $settings['maxLimit'] ?? null)) {
             $this->maxLimit = $maxLimit;
         }
