@@ -101,8 +101,6 @@ class Autowire
             $failOnServiceOrContainer('config', $service, $container);
         } elseif (null !== $configType) {
             throw new LogicException('#[Autowire] attribute cannot contain configType without config.');
-        } elseif (null !== $path) {
-            throw new LogicException('#[Autowire] attribute cannot contain path without config.');
         }
         if (null !== $default) {
             $failOnServiceOrContainer('default', $service, $container);
