@@ -41,6 +41,7 @@ use VuFind\Cache\Manager as CacheManager;
 use VuFind\Db\Connection;
 use VuFind\Db\ConnectionFactory;
 use VuFind\Db\Migration\MigrationManager;
+use VuFind\ServiceManager\Factory\Autowire;
 
 use function is_callable;
 
@@ -69,10 +70,11 @@ class DatabaseCommand extends Command
      * must be set in configure()
      */
     public function __construct(
+        #[Autowire(service: MigrationManager::class, lazyLoad: true)]
         protected Closure $migrationManagerFactory,
         protected ConnectionFactory $connectionFactory,
         protected CacheManager $cacheManager,
-        $name = null
+        ?string $name = null
     ) {
         parent::__construct($name);
     }

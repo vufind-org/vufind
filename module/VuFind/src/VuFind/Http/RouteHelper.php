@@ -31,6 +31,7 @@
 namespace VuFind\Http;
 
 use Closure;
+use VuFind\ServiceManager\Factory\Autowire;
 use VuFind\View\Helper\Root\Url;
 
 /**
@@ -57,8 +58,10 @@ class RouteHelper
      *
      * @return void
      */
-    public function __construct(protected Closure $urlHelperFactory)
-    {
+    public function __construct(
+        #[Autowire(container: 'ViewHelperManager', service: Url::class, lazyLoad: true)]
+        protected Closure $urlHelperFactory
+    ) {
     }
 
     /**
