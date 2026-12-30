@@ -7,18 +7,22 @@
 function confirmCancelRequest(link, action) {
   $('#cancelConfirm').val(1);
   $('#submitType').attr('name', action);
-  $(link).parents('form').trigger("submit");
+  $(btn).parents('form').trigger("submit");
 }
 
 $(function setupRequests() {
-  $('#confirm_cancel_selected_yes').on("click", function cancelSelectedRequests(e) {
+  $('#srr_cancel_selected .confirm__confirm').on("click", function cancelSelectedRequests(e) {
     e.preventDefault();
     confirmCancelRequest(this, 'cancelSelected');
   });
-  $('#confirm_cancel_all_yes').on("click", function cancelAllRequests(e) {
+  $('#srr_cancel_all .confirm__confirm').on("click", function cancelAllRequests(e) {
     e.preventDefault();
     confirmCancelRequest(this, 'cancelAll');
   });
+
+  // #todo: cover all requests
+  // #todo: remove unnecessary cancels
+
   $('.confirm_cancel_no').on("click", function doNotCancelRequest(e) {
     e.preventDefault();
   });
