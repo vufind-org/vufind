@@ -14,6 +14,9 @@
 /downloads
 /Gruntfile.local.js
 /solr/vendor
+# Generated at startup by solr.sh / solr.bat (see solr.sh for details)
+/solr/vufind/biblio/lib/
+/solr/vufind/biblio/lib-vufind.txt
 /themes/minktest
 /vendor
 ChangeLog
