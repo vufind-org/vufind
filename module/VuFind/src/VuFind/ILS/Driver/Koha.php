@@ -321,14 +321,19 @@ class Koha extends AbstractBase
         try {
             $id = $patron['id'];
             $sql = 'select round(accountlines.amount*100) as AMOUNT, ' .
-                'issues.issuedate as CHECKOUT, ' .
+                'coalesce(issues.issuedate, old_issues.issuedate) as CHECKOUT, ' .
                 'accountlines.description as FINE, ' .
                 'round(accountlines.amountoutstanding*100) as BALANCE, ' .
-                'issues.date_due as DUEDATE, items.biblionumber as BIBNO ' .
-                'from accountlines join issues on ' .
+                'coalesce(issues.date_due, old_issues.date_due) as DUEDATE, ' .
+                'items.biblionumber as BIBNO ' .
+                'from accountlines ' .
+                'left join issues on ' .
                 'accountlines.borrowernumber = issues.borrowernumber and ' .
                 'accountlines.itemnumber = issues.itemnumber ' .
-                'join items on accountlines.itemnumber = items.itemnumber ' .
+                'left join old_issues on ' .
+                'accountlines.borrowernumber = old_issues.borrowernumber and ' .
+                'accountlines.itemnumber = old_issues.itemnumber ' .
+                'left join items on accountlines.itemnumber = items.itemnumber ' .
                 'where accountlines.borrowernumber = :id';
             $sqlStmt = $this->db->prepare($sql);
             $sqlStmt->execute([':id' => $id]);
