@@ -25,6 +25,7 @@ $config = [
                 ],
                 'aliases' => [
                     'compile/theme' => \VuFindConsole\Command\Compile\ThemeCommand::class,
+                    'generate/composerpackagetemplate' => \VuFindConsole\Command\Generate\ComposerPackageTemplateCommand::class,
                     'generate/dynamicroute' => \VuFindConsole\Command\Generate\DynamicRouteCommand::class,
                     'generate/extendclass' => \VuFindConsole\Command\Generate\ExtendClassCommand::class,
                     'generate/extendservice' => \VuFindConsole\Command\Generate\ExtendServiceCommand::class,
