@@ -43,10 +43,23 @@ use VuFind\Db\Entity\UserEntityInterface;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://vufind.org/wiki/development:plugins:database_gateways Wiki
  */
-class SearchService extends AbstractDbService implements
+class SearchService extends AbstractSessionRelatedDataService implements
     SearchServiceInterface,
     Feature\DeleteExpiredInterface
 {
+    /**
+     * Additional conditions when deleting sessions.
+     */
+    protected string $additionalDeleteConditions = ' AND e.saved = false';
+
+    /**
+     * Get class name of entity managed by the service.
+     */
+    protected function getEntityClass(): string
+    {
+        return SearchEntityInterface::class;
+    }
+
     /**
      * Create a search entity.
      */
@@ -89,7 +102,7 @@ class SearchService extends AbstractDbService implements
      * @param string                       $sessionId Session ID of current user.
      * @param UserEntityInterface|int|null $userOrId  User entity or ID of current user (optional).
      */
-    public function destroySession(string $sessionId, UserEntityInterface|int|null $userOrId = null): void
+    public function deleteUnsaved(string $sessionId, UserEntityInterface|int|null $userOrId = null): void
     {
         $userId = $userOrId instanceof UserEntityInterface ? $userOrId->getId() : $userOrId;
         $parameters = ['saved' => false, 'sessionId' => $sessionId];
